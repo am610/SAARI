@@ -1,0 +1,104 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,microtype}
+\usepackage[hidelinks]{hyperref}
+
+\title{Saari's conjecture for four bodies in the plane}
+\author{Working research note}
+\date{November 21, 2026}
+
+\begin{document}
+\maketitle
+
+\noindent Can four positive point masses change shape under Newtonian gravity
+while keeping their moment of inertia exactly constant? This note develops
+a check on any proposed answer. If four equal masses form a square at any
+instant, the first four derivatives of the moment of inertia already exclude
+every velocity except rigid rotation at the circular speed. The argument
+allows arbitrary planar velocities at that instant. Configurations of other
+shapes remain the main research question.
+
+\section{The derivative test}
+
+Work in the center of mass frame, set the gravitational constant to one,
+and consider a time interval free of collisions. For positions \(q_i\),
+velocities \(v_i\), masses \(m_i>0\), and separations \(r_{ij}=|q_i-q_j|\), set
+\[
+ I=\sum_i m_i |q_i|^2,\qquad
+ U=\sum_{i<j}\frac{m_i m_j}{r_{ij}},\qquad
+ H=\frac12\sum_i m_i |v_i|^2-U.
+\]
+Newton's equations give \(I''=4H+2U\). Since the total energy is
+conserved, \(I'''=2U'\) and \(I^{(4)}=2U''\).
+Moeckel used constraints of this type in a proof for three bodies
+with arbitrary positive masses~\cite{moeckel}.
+
+To compute \(U''\), write \(s=q_i-q_j\), \(u=v_i-v_j\),
+\(\alpha=\ddot q_i-\ddot q_j\), and \(r=|s|\) for a single pair. Product
+and chain rules give
+\[
+ \frac{d^2}{dt^2}\frac{1}{r} =
+ \frac{3(s\cdot u)^2}{r^5} -
+ \frac{|u|^2+s\cdot\alpha}{r^3},
+ \qquad
+ \ddot q_i=\sum_{j\ne i}m_j\frac{q_j-q_i}{r_{ij}^3}.
+\]
+These formulas determine the first four derivatives from a single state.
+A nonzero derivative rules out constant inertia on an interval containing
+that state. Vanishing at a single instant generally gives necessary
+conditions only.
+
+\newpage
+\section{An exact check at the square}
+
+Take unit masses at \(q_1=(1,0),q_2=(-1,0),q_3=(0,1),q_4=(0,-1)\).
+All have acceleration \(\ddot q_i=-\lambda q_i\), with
+\(\lambda=(1+2\sqrt 2)/4\). Every centered velocity assignment has the form
+\[
+ v_i=Aq_i+\epsilon_i w,\qquad
+ A=\begin{pmatrix}a&b\\ c&d\end{pmatrix},\qquad w=(p,q),\qquad
+ (\epsilon_1,\epsilon_2,\epsilon_3,\epsilon_4)=(1,1,-1,-1).
+\]
+Indeed, the columns of \(A\) are half the differences within the opposite
+pairs. The two pair means are \(w\) and \(-w\).
+
+Direct substitution gives \(I'=4(a+d)\). Set \(d=-a\). Summing the six
+pair contributions yields \(I'''=0\) and
+\[
+ I^{(4)}+\lambda I''=
+ 6a^2+3\sqrt{2}\,(b+c)^2+(2+8\sqrt{2})(p^2+q^2).
+\]
+For a solution with constant \(I\), the left side vanishes. Positivity of
+each coefficient forces \(a=d=p=q=0\) and \(c=-b\). The velocities are
+therefore those of a rigid rotation. Substituting into \(I''\) gives
+\(I''=8(b^2-\lambda)\), so the angular speed is \(\sqrt{\lambda}\).
+The uniformly rotating square solves Newton's equations for these initial
+data, and uniqueness determines the motion. Scaling, translating, and
+rotating the configuration gives the same conclusion for a square of any
+size with four identical positive masses.
+
+\paragraph{A false lead caught by the test.}
+Take \(w=0\) and \(A=\sqrt{\lambda}\,\mathrm{diag}(1,-1)\). One diameter
+grows while the other shrinks. At the initial instant \(I'=I''=I'''=0\),
+but \(I^{(4)}=6\lambda>0\). This example tests whether a proposed search
+can distinguish a changing shape that temporarily satisfies the lower
+order conditions from an orbit of constant inertia.
+
+\paragraph{Next calculation.}
+Move the equal masses to a rectangle with sides 6 and 8. Its diagonal
+length is 10, so the initial pair distances are rational. Retain all
+centered planar velocities and determine whether the four derivative
+conditions admit a real velocity with a changing mutual distance there.
+The result would concern that initial geometry. The general four body
+problem remains open.
+
+\begin{thebibliography}{1}
+\bibitem{moeckel}
+R. Moeckel, \emph{A proof of Saari's conjecture for the three body
+problem in \(\mathbb{R}^d\)}, Discrete and Continuous Dynamical Systems S
+1 (2008), pages 631 to 646.
+\href{https://doi.org/10.3934/dcdss.2008.1.631}{Published article}.
+\end{thebibliography}
+\end{document}

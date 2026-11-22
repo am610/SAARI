@@ -1,0 +1,8 @@
+__pycache__/
+.venv/
+.DS_Store
+/main.aux
+/main.log
+/main.out
+/main.pdf
+/main.synctex.gz
