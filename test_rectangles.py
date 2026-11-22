@@ -7,6 +7,7 @@ import sympy as sp
 from rectangle_family import B, C, P, Q, T, analyze_rectangle, feasible_roots, pythagorean_rectangle
 from rectangle_symbolic import U, family_derivatives, polynomial_no_root_certificate
 from rectangle_exceptions import modular_resultant_certificate
+from rectangle_global import fixed_pseudo_remainder, physical_factor_record
 from taylor_dynamics import inertia_derivatives_from_taylor, position_taylor_coefficients
 
 
@@ -95,6 +96,30 @@ class SymbolicRectangleTests(unittest.TestCase):
             modular_resultant_certificate(first, second, sp.Poly(U**2 + 1, U))
         proof = modular_resultant_certificate(first, second, sp.Poly(U**2 + 2, U))
         self.assertEqual(proof["velocity_degrees"], [1, 2])
+
+
+class GlobalCertificateTests(unittest.TestCase):
+    def test_fixed_pseudodivision_matches_independent_field_remainder(self):
+        t = sp.Symbol("t")
+        domain = sp.QQ.poly_ring(U)
+        polynomial = sp.Poly(t**5 + U * t**3 + 2 * t + 1, t, domain=domain)
+        divisor = sp.Poly((U + 2) * t**2 + U * t + 1, t, domain=domain)
+        result = fixed_pseudo_remainder(polynomial, divisor, 8)
+        field_domain = sp.QQ.frac_field(U)
+        expected = sp.Poly((U + 2)**7 * polynomial.as_expr(), t, domain=field_domain).rem(
+            sp.Poly(divisor.as_expr(), t, domain=field_domain))
+        self.assertEqual(sp.Poly(result.as_expr() - expected.as_expr(), t, domain=field_domain),
+                         sp.Poly(0, t, domain=field_domain))
+        with self.assertRaises(ArithmeticError):
+            fixed_pseudo_remainder(polynomial, divisor, 4)
+
+    def test_physical_factor_classification_rejects_an_unhandled_shape(self):
+        quartic = U**4 - 2 * U**3 + 2 * U**2 + 2 * U + 1
+        factors = physical_factor_record(sp.Poly((U**2 + 2 * U - 1)**2 * quartic, U))
+        self.assertEqual({item["category"] for item in factors},
+                         {"square", "no_root_in_open_physical_domain"})
+        with self.assertRaises(ArithmeticError):
+            physical_factor_record(sp.Poly(2 * U - 1, U))
 
 
 if __name__ == "__main__":

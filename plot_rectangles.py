@@ -125,6 +125,41 @@ def branch_figure(survey, directory):
     save_figure(figure, directory, "rectangle_branch_survivors")
 
 
+def global_coverage_figure(survey, certificate, directory):
+    sampled = [min(float(sp.Rational(row["half_sides"][0]) / sp.Rational(row["half_sides"][1])),
+                   float(sp.Rational(row["half_sides"][1]) / sp.Rational(row["half_sides"][0])))
+               for row in survey["rectangles"]]
+    checked = []
+    for branch in ("p_zero", "q_zero"):
+        for factor in certificate["branches"][branch]["resultant_factors"]:
+            if factor["degree"] not in (12, 347):
+                continue
+            for bounds in factor["isolated_roots_in_physical_parameter_domain"]:
+                ratio = side_ratio(sum(sp.Rational(value) for value in bounds) / 2)
+                if not any(abs(ratio - value) < 1e-7 for value in checked):
+                    checked.append(ratio)
+    figure, ax = plt.subplots(figsize=(10, 4.3))
+    ax.plot([0, 1], [2, 2], color=GREEN, lw=7, solid_capstyle="butt", zorder=2)
+    ax.scatter([0, 1], [2, 2], s=65, facecolors="white", edgecolors=GREEN, linewidths=1.5, zorder=3)
+    ax.scatter([1], [2], marker="s", s=50, color=INK, zorder=4)
+    ax.annotate("Square: rigid rotation only", xy=(1, 2), xytext=(.99, 2.4), ha="right", fontsize=10)
+    ax.text(.48, 2.18, "Constant inertia excluded for every nonsquare rectangle", ha="center", color=GREEN)
+    ax.scatter(sampled, [1] * len(sampled), color=BLUE, marker="D", s=45)
+    ax.scatter(checked, [0] * len(checked), color=GREEN, marker="|", s=250, linewidths=1.8)
+    ax.set_yticks([0, 1, 2], ["Algebraic branch checks", "Exact survey checks", "Complete family proof"])
+    ax.set_xlim(-.01, 1.025)
+    ax.set_ylim(-.6, 2.8)
+    ax.set_xlabel("Short side / long side")
+    ax.set_title("Four equal masses: every rectangle is covered", loc="left", weight="bold", pad=12)
+    ax.spines[["top", "right", "left"]].set_visible(False)
+    ax.tick_params(axis="y", length=0, pad=10)
+    ax.grid(axis="x", alpha=.18)
+    figure.text(.21, .025, "The zero ratio is a degenerate limit. The theorem concerns rectangles with positive side lengths.",
+                fontsize=9, color=INK)
+    figure.subplots_adjust(left=.22, right=.97, top=.87, bottom=.2)
+    save_figure(figure, directory, "rectangle_coverage")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path, default=Path("figures"))
@@ -134,12 +169,17 @@ def main():
     certificate = json.loads((root / "rectangle_interval_certificate.json").read_text())
     exception_file = root / "rectangle_exception_certificate.json"
     resolved = json.loads(exception_file.read_text()) if exception_file.exists() else None
+    global_file = root / "rectangle_global_certificate.json"
+    global_result = json.loads(global_file.read_text()) if global_file.exists() else None
     args.output_dir.mkdir(parents=True, exist_ok=True)
     plt.rcdefaults()
     plt.rcParams.update({"font.size": 10, "font.family": "DejaVu Sans", "font.weight": "normal", "axes.labelcolor": INK,
                          "text.color": INK, "xtick.color": INK, "ytick.color": INK,
                          "pdf.fonttype": 42, "ps.fonttype": 42})
-    coverage_figure(survey, certificate, args.output_dir, resolved)
+    if global_result and global_result.get("rectangle_family_exclusion_complete") is True:
+        global_coverage_figure(survey, certificate, args.output_dir)
+    else:
+        coverage_figure(survey, certificate, args.output_dir, resolved)
     branch_figure(survey, args.output_dir)
     print(f"Saved two figures as PDF and PNG in {args.output_dir}")
 

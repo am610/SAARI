@@ -14,17 +14,16 @@
 \maketitle
 
 \noindent Can four positive point masses change shape under Newtonian gravity
-while keeping their moment of inertia exactly constant? This note develops
-a check on any proposed answer. If four equal masses form a square at any
-instant, the first four derivatives of the moment of inertia already exclude
-every velocity except rigid rotation at the circular speed. The argument
-allows arbitrary planar velocities at that instant. An exact calculation at
-a rectangle with sides 6 and 8 excludes every centered planar velocity
-by the eighth derivative. A symbolic extension establishes the same
-exclusion throughout a continuous interval of rectangle aspect ratios.
-Higher derivative certificates also resolve 22 isolated parameter values.
-These statements concern the specified initial geometries. They do not
-decide the conjecture for general configurations or for every rectangle.
+while keeping their moment of inertia exactly constant? For four identical
+positive masses, this note gives an exact computational answer whenever
+the initial geometry is a rectangle. At a nonsquare rectangle, no centered
+real planar velocity makes the first ten inertia derivatives all vanish.
+At a square, the first four derivatives force circular rigid rotation.
+Consequently, a solution with constant inertia that passes through a
+rectangular geometry must be a uniformly rotating square. All centered
+planar velocities are allowed. The calculation concerns rectangular
+initial geometries with identical masses; it does not decide Saari's
+conjecture for arbitrary four body configurations or unequal masses.
 
 \section{The derivative test}
 
@@ -347,12 +346,10 @@ Side ratio&\(p=0\) roots&\(q=0\) roots&Exclusion by order\\
 \hline
 \end{tabular}
 \end{center}
-These isolated exclusions do not fill the gaps outside the proved
-continuous interval. The symbolic resultants have real zeros elsewhere
-in \(0<u<1\). Such zeros identify parameter values where this
-particular elimination needs further analysis. They do not establish
-physical velocities preserving inertia, or counterexamples to the
-conjecture.
+These calculations supply exact controls for the global argument in
+Section~\ref{sec:global}. The symbolic resultants have real zeros
+elsewhere in \(0<u<1\). Those zeros require the separate algebraic
+case analysis developed below. They do not establish counterexamples.
 
 \newpage
 \section{Resolving the large algebraic exceptions}\label{sec:exceptions}
@@ -403,12 +400,124 @@ those rational intervals exclude real velocities. The mixed case
 polynomial coprimality. Thus every branch is excluded at each of
 the 22 parameter roots.
 
-\paragraph{What remains.}
-The two degree 347 factors are resolved. This does not prove the
-claim for every rectangle. The degree 12 factors, special
-normalization values, and the mixed branch away from the certified
-sets still need analysis. A resultant zero alone is not a physical
-counterexample.
+\paragraph{Completion of the family.}
+The two degree 347 factors are resolved by this calculation. The
+smaller factors and the mixed branch over the rest of the physical
+parameter domain are treated in the following global argument.
+
+\newpage
+\section{Every nonsquare rectangle is excluded}\label{sec:global}
+
+\paragraph{Result.}
+For four unit masses at the corners of any nonsquare rectangle,
+there is no centered real planar velocity satisfying
+\[
+ I'=I''=\cdots=I^{(10)}=0.
+\]
+Together with the square result, this proves that a solution with
+constant inertia passing through a rectangular configuration of
+four identical positive masses is a circular rigidly rotating square.
+Scaling the positions, mass, and time transfers the unit calculation
+to every size and identical positive mass.
+
+Every positive rectangle aspect ratio is represented, up to scale,
+by \(x=1-u^2\), \(y=2u\), with real \(0<u<1\). The square is the
+single physical root of
+\[
+ S(u)=u^2+2u-1.
+\]
+Write also
+\[
+ K(u)=u^4-2u^3+2u^2+2u+1
+     =(u^2-u)^2+(u+1)^2>0.
+\]
+The earlier linear constraints force \(a=d=0\) off the square, and
+the fifth derivative splits all velocities into the same three branches.
+
+\paragraph{The mixed branch globally.}
+For \(pq\ne0\), set \(c=-x^3b/y^3\). If \(b\ne0\), the equations
+\(I''=I^{(4)}=I^{(7)}=0\) form a linear system in \(b^2,p^2,q^2\).
+At a singular determinant, the original Cramer numerator is nonzero:
+their numerator polynomials are coprime. Thus the singular system is
+inconsistent. At a nonsingular determinant, substitute its unique
+solution into the sixth and eighth derivatives. Their numerator gcd is
+\[
+ S(u)^2K(u)^2.
+\]
+It has no nonsquare physical root, so those derivatives cannot both
+vanish. If \(b=0\), then \(c=0\). The two initial even constraints
+give a nonsingular system away from the square, and the resulting
+sixth and eighth derivative numerators are coprime. This excludes
+the entire mixed branch by order eight.
+
+\paragraph{The two zero mode branches globally.}
+For \(p=0\) or \(q=0\), consider first \(b=0\). If the squared mode
+system is singular, its determinant numerator and a Cramer numerator
+are coprime, so it is inconsistent. Otherwise, the sixth and eighth
+derivative remainders have coprime numerators. Thus this case is
+excluded throughout the nonsquare physical domain.
+
+For \(b\ne0\), retain \(t=c/b\) and \(X=b^2\). The raw sixth and
+eighth derivative numerators agree with the earlier normalized
+polynomials up to nonzero rational constants. Those constants are
+\((-15,-345)\) for \(p=0\) and \((7,35)\) for \(q=0\).
+Hence their earlier normalization introduces no parameter exceptions.
+The exact resultant factorizations have no physical nonsquare roots
+except the degree 12 and degree 347 factors. All other factors have
+zero coefficient sign changes under \(u=z/(1+z)\), \(z>0\), or are
+the square factor \(S\). The degree 347 factors are excluded by the
+tenth derivative calculation of Section~\ref{sec:exceptions}.
+
+\paragraph{The degree 12 cases without invalid division.}
+At a root of a degree 12 factor \(H\), Cramer's numerator for \(X\)
+vanishes. Instead of dividing by that numerator, use the original
+second derivative to express the remaining squared mode in terms
+of \(X\) and \(t\). Its coefficient is the constant 8. The fourth
+derivative then requires
+\[
+ X D(u,t)=0.
+\]
+Since \(b\ne0\), one has \(X\ne0\), so the quadratic
+\(D=At^2+Bt+C\) must vanish. The sixth and eighth derivatives give
+two polynomial equations in \(X\), of degrees 2 and 3. Their
+resultant in \(X\), denoted \(R(u,t)\), has degree at most 24 in
+\(t\). A fixed sequence of 23 pseudodivision steps gives
+\[
+ A^{23}R(u,t)\equiv L(u)t+M(u)\pmod{D(u,t)}.
+\]
+Any common state must therefore satisfy the necessary condition
+\[
+ N(u)=C L^2-BLM+AM^2=0.
+\]
+The leading coefficient \(A\) is nonzero at all roots of \(H\).
+The computation verifies, modulo 101 with the relevant degrees
+preserved,
+\[
+ \gcd(\overline H,\overline N)=1
+\]
+for both degree 12 factors. The fixed operation sequence ensures
+that reduction modulo 101 commutes with this elimination. Thus
+\(H\) and \(N\) are coprime over \(\mathbb Q\), and no critical
+parameter supports the required velocity. These cases are excluded
+already by order eight.
+
+This exhausts the three velocity branches, including singular and
+zero velocity cases. All rational function denominators are checked
+against the positive pair distances and the explicitly treated
+determinants. The physical domain excludes \(u=0,1\), which would
+give a zero rectangle side. The computation covers every real
+parameter in the open domain, not only rational samples.
+
+\paragraph{Certificate dependencies.}
+The global script reconstructs the raw derivative polynomials and
+checks their constant relation to the base resultant definitions.
+It uses the exact factorization supplied by
+\texttt{rectangle\_symbolic.py}, records the base file's SHA256 hash,
+and performs the remaining eliminations independently. Its optional
+\texttt{-{}-recompute-base-resultants} flag repeats that base
+calculation. This is an exact computational certificate; no
+priority over the literature is asserted.
+The complete output is \texttt{rectangle\_global\_certificate.json}.
 
 \newpage
 \section{Reproduction and independent checks}\label{sec:verification}
@@ -449,6 +558,8 @@ The script \texttt{rectangle\_exceptions.py} computes the derivatives
 through order ten, verifies the modular resultant certificates,
 and checks every velocity case at the isolated roots of the two
 large factors.
+The script \texttt{rectangle\_global.py} completes the rectangle
+classification by treating every remaining parameter and velocity case.
 
 The test suite compares all position coefficients with a known circular
 binary through order eight, compares the first four inertia derivatives
@@ -460,15 +571,15 @@ the velocity branches, and rejection of interval certificates containing
 an interior or endpoint root. Both zero mode calculations are also
 compared with independent Newtonian series through order ten. A
 control rejects a genuine common parameter in the modular
-resultant test. Twelve tests pass.
+resultant test. Additional controls compare fixed pseudodivision
+with an independent field remainder and reject an unhandled physical
+parameter factor. Fourteen tests pass.
 
 \paragraph{Next calculation.}
-Extend the exact sign analysis outside \(J\) and resolve the smaller
-parameter factors. At each exceptional parameter, return to the
-original derivative equations before dividing by a vanishing factor.
-The square at \(u=\sqrt2-1\) uses its separate rank condition and
-the earlier square proof. The target remains a result covering
-every rectangle; that target has not yet been achieved.
+The rectangle calculation should receive an independent algebraic
+audit and a complete literature review. A next geometric target is
+a general centered parallelogram, retaining all six centered planar
+velocity components. That calculation has not been performed here.
 
 \paragraph{Literature and priority.}
 Derivative constraints and algebraic elimination already occur in
@@ -485,8 +596,8 @@ search is not a complete literature review.
 \includegraphics[width=\linewidth]{figures/rectangle_coverage.pdf}
 \end{center}
 \noindent\small Figure 1. Exact continuous and isolated exclusions.
-Orange marks are remaining roots of the order eight resultants.
-Blank regions have no exclusion asserted by this figure.\normalsize
+The green interval excludes constant inertia at every nonsquare
+rectangle; the square admits circular rigid rotation only.\normalsize
 
 \begin{center}
 \includegraphics[width=\linewidth]{figures/rectangle_branch_survivors.pdf}

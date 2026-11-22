@@ -1,8 +1,10 @@
 # Saari's conjecture for four bodies
 
-Can four gravitating bodies with positive masses continually change shape while their moment of inertia stays constant? The long term target is the planar Newtonian problem. Exact calculations now cover equal masses at a square, 11 individual rectangle aspect ratios, and a continuous interval of rectangle aspect ratios. Every calculation permits all centered planar velocities.
+Can four gravitating bodies with positive masses continually change shape while their moment of inertia stays constant? The long term target is the planar Newtonian problem. The exact calculation now covers **every rectangle with four identical positive masses**, permitting all centered planar velocities.
 
-At the square, the first four inertia derivatives force rigid rotation at the circular speed. At the rectangle with sides 6 and 8, no velocity satisfies all eight derivative conditions. Some candidates survive through order seven. The same exclusion now holds for every short to long side ratio in the closed interval **[7399/10200, 7599/9800]**, approximately **[0.7254, 0.7754]**. This interval includes irrational ratios. Exact tenth derivative calculations also exclude all 22 physical parameter roots of the two degree 347 resultant factors, with every velocity branch checked at those parameters. The result for every rectangle remains unfinished, and no priority claim is made.
+At every nonsquare rectangle, no centered real planar velocity satisfies all ten inertia derivative conditions. At the square, the first four derivatives force circular rigid rotation. Consequently, a solution with constant inertia passing through a rectangular configuration of four identical masses must be a uniformly rotating square. This is a result for rectangular initial geometries. The general four body conjecture and unequal masses remain outside its scope, and no priority claim is made.
+
+The square, the rectangle with sides 6 and 8, the 11 shape survey, the continuous interval, and the isolated algebraic cases remain as independently checkable stages and controls. Some lower order candidates survive through the seventh or eighth derivative. The global argument includes every velocity branch and every singular linear case.
 
 ## Run on a laptop
 
@@ -14,6 +16,7 @@ python3 rectangle_pilot.py
 python3 rectangle_family.py --output rectangle_survey.json
 python3 rectangle_symbolic.py --output rectangle_interval_certificate.json
 python3 rectangle_exceptions.py --output rectangle_exception_certificate.json
+python3 rectangle_global.py --output rectangle_global_certificate.json
 python3 -m unittest -v test_dynamics test_rectangles
 ~~~
 
@@ -25,9 +28,11 @@ The independent Taylor module expands Newton's equations directly. The tests che
 
 The general rectangle script retains all three factors of the fifth derivative and includes every case where a divided velocity is zero. Its default survey checks 11 rational shapes, from 119:120 to 199:19800. Every surveyed shape is excluded by order eight. The listed derivative orders are upper bounds. They are not asserted to be minimal.
 
-The symbolic script computes over the rational function field in the shape parameter. For `49/100 <= u <= 51/100`, it proves that the required resultants, determinants, and normalization divisors stay nonzero. A Mobius transformation and Descartes' rule certify the full closed interval. The symbolic calculation is checked against a separate implementation through order eight at two exact shapes, and through order ten in both zero mode branches. Twelve tests pass.
+The symbolic script computes over the rational function field in the shape parameter. Its original interval proof covers `49/100 <= u <= 51/100` using a Mobius transformation and Descartes' rule. The symbolic force calculation is checked against a separate implementation through order eight at two exact shapes, and through order ten in both zero mode branches. Additional controls check fixed pseudodivision and rejection of an unhandled physical parameter. Fourteen tests pass.
 
 The exception script computes the sixth and tenth derivative resultants modulo 101 and certifies coprimality with each degree 347 parameter factor. It also checks the other zero mode branch, all zero velocity charts, and the mixed branch at every isolated real root in the physical parameter domain. All 22 parameter roots are excluded by order ten. Exchanging the rectangle axes can give two parameter descriptions of one shape, so 22 parameter roots does not mean 22 distinct aspect ratios.
+
+The global script proves the mixed branch exclusion throughout the nonsquare physical domain, handles all zero velocity charts, and resolves both degree 12 factors without dividing by their vanishing Cramer numerators. A fixed sequence of pseudodivision operations makes the modular critical case elimination valid under specialization. It also verifies that the earlier polynomial normalizations differ from the raw equations only by nonzero rational constants.
 
 On a fresh machine, install the dependency in a Python environment with the following command.
 
@@ -49,6 +54,8 @@ The [survey certificate](rectangle_survey.json) records all branches for each li
 
 The [exception certificate](rectangle_exception_certificate.json) contains the tenth derivative numerators, modular resultant identities, and branch checks that resolve the two large parameter factors. Its scope is those isolated parameter roots. It does not assert exclusion at every parameter outside the earlier continuous interval.
 
+The [global certificate](rectangle_global_certificate.json) completes the nonsquare rectangle exclusion. It records the mixed branch gcds, singular case checks, all resultant factor classifications, the tenth derivative identities, and the direct critical factor eliminations. It uses the exact base factorizations produced by `rectangle_symbolic.py` and records that input file's SHA256 hash. Its independently reconstructed raw numerators are checked against the base polynomial definitions. Use `--recompute-base-resultants` to repeat the already verified base resultant construction as well.
+
 For an individual geometry or a chosen parameter list, use
 
 ~~~sh
@@ -67,15 +74,15 @@ pdflatex -interaction=nonstopmode -halt-on-error main.tex
 
 ## Continue the calculation
 
-Extend the interval certificate outside its current range and analyze the remaining parameter factors. Half sides `1-u**2` and `2*u` give diagonal `1+u**2` for `0 < u < 1`. The two degree 347 factors are now resolved by order ten. The degree 12 factors, special normalization values, and the mixed branch away from the certified sets still require analysis. At such values, return to the original equations before dividing by a vanishing determinant or normalization factor. A resultant zero alone is not a physical candidate.
+The rectangle family calculation is complete at the level of the exact computational certificate. Its mathematical argument should receive an independent algebraic audit and a complete literature review. The next proposed geometric family is a general centered parallelogram, retaining every centered planar velocity. That calculation has not been performed here.
 
-The square is a special case where the initial linear constraints change rank. Keep all six centered velocity components free until those constraints are applied. The next broad target is still every rectangle with four equal masses.
+The square remains a separate case where the initial linear constraints change rank. Keep all six centered velocity components free until derivative constraints are applied in any extension to another family.
 
 A surviving velocity is a candidate for the next derivative test. A counterexample requires a solution that preserves inertia throughout an interval while changing shape. Use the laptop for the next symbolic reduction. Perlmutter CPU nodes become useful if a measured elimination exceeds local memory or requires many independent exact calculations.
 
 ## Figures
 
-The coverage figure separates the continuous interval proof, individual exact survey results, and the algebraic parameter values now excluded by order ten. Orange marks show remaining roots of the stored order eight resultants and do not establish physical candidates. The square has its separate rigid rotation result.
+The coverage figure shows the full nonsquare rectangle exclusion and the separate square rigid rotation result. The survey and algebraic parameter checks remain visible as verification stages.
 
 ![Rectangle coverage](figures/rectangle_coverage.png)
 
@@ -98,4 +105,4 @@ The arXiv entry titled [A proof of Saari's conjecture](https://arxiv.org/abs/221
 
 ## Edit in Overleaf
 
-The main document is [main.tex](main.tex). It compiles with pdfLaTeX and includes its references. In Overleaf, link your GitHub account, select **New project → GitHub repo**, choose **am610/SAARI**, and import. GitHub synchronization requires premium access, which can include an institutional subscription. For a one time import, create a blank project and upload main.tex. [Overleaf instructions](https://docs.overleaf.com/integrations-and-add-ons/git-integration-and-github-synchronization/github-synchronization)
+The main document is [main.tex](main.tex). It compiles with pdfLaTeX and includes its references. In Overleaf, link your GitHub account, select **New project → GitHub repo**, choose **am610/SAARI**, and import. GitHub synchronization requires premium access, which can include an institutional subscription. For a one time import, upload main.tex and the figures folder containing both PDF figures. [Overleaf instructions](https://docs.overleaf.com/integrations-and-add-ons/git-integration-and-github-synchronization/github-synchronization)
