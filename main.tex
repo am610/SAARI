@@ -3,6 +3,7 @@
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage{amsmath,amssymb,microtype}
+\usepackage{graphicx}
 \usepackage[hidelinks]{hyperref}
 
 \title{Saari's conjecture for four bodies in the plane}
@@ -21,6 +22,7 @@ allows arbitrary planar velocities at that instant. An exact calculation at
 a rectangle with sides 6 and 8 excludes every centered planar velocity
 by the eighth derivative. A symbolic extension establishes the same
 exclusion throughout a continuous interval of rectangle aspect ratios.
+Higher derivative certificates also resolve 22 isolated parameter values.
 These statements concern the specified initial geometries. They do not
 decide the conjecture for general configurations or for every rectangle.
 
@@ -353,6 +355,62 @@ physical velocities preserving inertia, or counterexamples to the
 conjecture.
 
 \newpage
+\section{Resolving the large algebraic exceptions}\label{sec:exceptions}
+
+Each zero mode resultant has one factor of degree 347 in \(u\).
+Each such factor has 11 real roots in \(0<u<1\), isolated by the
+earlier certificate. At every one of these 22 parameter values, no
+centered real planar velocity makes the first ten inertia derivatives
+vanish. Exchanging the rectangle axes can give two parameter
+descriptions of one shape, so these are not counted as 22 distinct
+aspect ratios.
+
+\paragraph{The tenth derivative test.}
+Let \(H_p\) and \(H_q\) denote the two factors. On the corresponding
+zero mode branch, retain \(t=c/b\) for \(b\ne0\). After solving the
+first two even constraints, clear the common Cramer denominator in
+\(I^{(6)}\) and \(I^{(10)}\). This gives integer polynomials
+\(F_6(u,t)\) and \(F_{10}(u,t)\) of degrees 4 and 8 in \(t\).
+Parameter factors are retained. Set
+\(R_{6,10}(u)=\operatorname{Res}_t(F_6,F_{10})\).
+Exact computations modulo 101 give
+\[
+ \gcd(\overline H_p,\overline R_{6,10,p})=1,\qquad
+ \gcd(\overline H_q,\overline R_{6,10,q})=1.
+\]
+All relevant velocity degrees and the degree 347 parameter factors
+are preserved by reduction. The modular resultants have degrees
+958 and 944 in \(u\), respectively. Explicit Bezout identities are
+stored in the exception certificate. Modular coprimality and
+preservation of the parameter degree imply coprimality over
+\(\mathbb Q\). Hence a root of either \(H\) cannot support a common
+zero of the corresponding sixth and tenth derivative numerators.
+
+\paragraph{Every other velocity case.}
+Before excluding a complete geometry, the calculation checks
+Cramer's constant numerator, all zero velocity determinants, and
+their sixth derivative remainders at every root of the selected
+factor. These are all nonzero. For the other zero mode branch,
+every factor of its earlier resultant is coprime to the selected
+degree 347 factor, and its normalization functions are nonzero
+there. That branch is excluded by order eight.
+
+For the mixed branch with \(b\ne0\), each isolating interval has a
+nonzero linear system determinant and a strictly negative value of
+either \(p^2\) or \(q^2\). Exact polynomial sign certificates on
+those rational intervals exclude real velocities. The mixed case
+\(b=c=0\) has a nonzero sixth derivative remainder, verified by
+polynomial coprimality. Thus every branch is excluded at each of
+the 22 parameter roots.
+
+\paragraph{What remains.}
+The two degree 347 factors are resolved. This does not prove the
+claim for every rectangle. The degree 12 factors, special
+normalization values, and the mixed branch away from the certified
+sets still need analysis. A resultant zero alone is not a physical
+counterexample.
+
+\newpage
 \section{Reproduction and independent checks}\label{sec:verification}
 
 The script \texttt{rectangle\_pilot.py} constructs the full velocity
@@ -387,6 +445,10 @@ computes the resultants, and verifies the continuous interval
 certificate. Its polynomial ring calculation is compared with the
 independent position series implementation at two exact shapes
 through order eight.
+The script \texttt{rectangle\_exceptions.py} computes the derivatives
+through order ten, verifies the modular resultant certificates,
+and checks every velocity case at the isolated roots of the two
+large factors.
 
 The test suite compares all position coefficients with a known circular
 binary through order eight, compares the first four inertia derivatives
@@ -395,17 +457,18 @@ checks energy conservation through order six at that state. The
 original unequal mass triangle and square controls also remain valid.
 Additional tests check exchange of the rectangle axes, completeness of
 the velocity branches, and rejection of interval certificates containing
-an interior or endpoint root. Ten tests pass.
+an interior or endpoint root. Both zero mode calculations are also
+compared with independent Newtonian series through order ten. A
+control rejects a genuine common parameter in the modular
+resultant test. Twelve tests pass.
 
 \paragraph{Next calculation.}
-Extend the exact sign analysis outside \(J\), isolating the real
-zeros of the resultants and the normalization factors. At each
-exceptional parameter, return to the original derivative equations
-before dividing by a vanishing factor. Determine whether the
-corresponding real velocity modes exist, then test higher derivatives
-when necessary. The square at \(u=\sqrt2-1\) uses its separate rank
-condition and the earlier square proof. The target remains a result
-covering every rectangle; that target has not yet been achieved.
+Extend the exact sign analysis outside \(J\) and resolve the smaller
+parameter factors. At each exceptional parameter, return to the
+original derivative equations before dividing by a vanishing factor.
+The square at \(u=\sqrt2-1\) uses its separate rank condition and
+the earlier square proof. The target remains a result covering
+every rectangle; that target has not yet been achieved.
 
 \paragraph{Literature and priority.}
 Derivative constraints and algebraic elimination already occur in
@@ -415,6 +478,22 @@ using jet transversality~\cite{schmah}. Their genericity statements do
 not by themselves certify this fixed Newtonian rectangle calculation.
 The present computations make no claim of priority. A focused source
 search is not a complete literature review.
+
+\newpage
+\section{Figures}
+\begin{center}
+\includegraphics[width=\linewidth]{figures/rectangle_coverage.pdf}
+\end{center}
+\noindent\small Figure 1. Exact continuous and isolated exclusions.
+Orange marks are remaining roots of the order eight resultants.
+Blank regions have no exclusion asserted by this figure.\normalsize
+
+\begin{center}
+\includegraphics[width=\linewidth]{figures/rectangle_branch_survivors.pdf}
+\end{center}
+\noindent\small Figure 2. Feasible isolated velocity ratios in the
+surveyed zero mode branches. All are excluded by order eight.
+The other velocity cases are checked separately.\normalsize
 
 \newpage
 \appendix

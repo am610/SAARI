@@ -29,7 +29,7 @@ def save_figure(figure, directory, name):
     plt.close(figure)
 
 
-def coverage_figure(survey, certificate, directory):
+def coverage_figure(survey, certificate, directory, resolved=None):
     bounds = [float(sp.Rational(value)) for value in certificate["closed_short_to_long_side_interval"]]
     sampled = [min(float(sp.Rational(row["half_sides"][0]) / sp.Rational(row["half_sides"][1])),
                    float(sp.Rational(row["half_sides"][1]) / sp.Rational(row["half_sides"][0])))
@@ -45,16 +45,37 @@ def coverage_figure(survey, certificate, directory):
                 midpoint = sum(sp.Rational(value) for value in interval) / 2
                 values.append(side_ratio(midpoint))
         exceptions[branch] = values
+    resolved_ratios, remaining = [], []
+    if resolved:
+        for branch in ("p_zero", "q_zero"):
+            for item in resolved["branches"][branch]["mixed_branch_root_intervals"]:
+                midpoint = sum(sp.Rational(value) for value in item["interval"]) / 2
+                ratio = side_ratio(midpoint)
+                if not any(abs(ratio - value) < 1e-7 for value in resolved_ratios):
+                    resolved_ratios.append(ratio)
+            for item in certificate["branches"][branch]["resultant_factors"]:
+                if item["degree"] in (1, 2, 347):
+                    continue
+                for root_bounds in item["isolated_roots_in_physical_parameter_domain"]:
+                    midpoint = sum(sp.Rational(value) for value in root_bounds) / 2
+                    remaining.append(side_ratio(midpoint))
     figure, axes = plt.subplots(2, 1, figsize=(10, 5.6), gridspec_kw={"height_ratios": [1.3, 1]})
     for ax in axes:
         ax.fill_between(bounds, 2.68, 3.32, color=GREEN, alpha=.25)
         ax.plot(bounds, [3, 3], color=GREEN, lw=5, solid_capstyle="butt")
         ax.scatter(sampled, [2] * len(sampled), marker="D", color=BLUE, s=42, zorder=3)
-        for branch, height in (("p_zero", 1), ("q_zero", 0)):
-            ax.scatter(exceptions[branch], [height] * len(exceptions[branch]), marker="|",
-                       color=ORANGE, s=220, linewidths=1.6)
-        ax.set_yticks([0, 1, 2, 3], [r"Exceptions: $q=0$", r"Exceptions: $p=0$",
-                                    "Exact survey", "Exact interval proof"])
+        if resolved:
+            ax.scatter(resolved_ratios, [1] * len(resolved_ratios), marker="|", color=GREEN,
+                       s=220, linewidths=1.8)
+            ax.scatter(remaining, [0] * len(remaining), marker="|", color=ORANGE,
+                       s=220, linewidths=1.6)
+            labels = ["Other resultant roots", "Exact order ten cases", "Exact survey", "Exact interval proof"]
+        else:
+            for branch, height in (("p_zero", 1), ("q_zero", 0)):
+                ax.scatter(exceptions[branch], [height] * len(exceptions[branch]), marker="|",
+                           color=ORANGE, s=220, linewidths=1.6)
+            labels = [r"Exceptions: $q=0$", r"Exceptions: $p=0$", "Exact survey", "Exact interval proof"]
+        ax.set_yticks([0, 1, 2, 3], labels)
         ax.set_ylim(-.55, 3.65)
         ax.grid(axis="x", alpha=.18)
         ax.spines[["top", "right", "left"]].set_visible(False)
@@ -68,7 +89,9 @@ def coverage_figure(survey, certificate, directory):
     axes[1].set_xlim(.68, .82)
     axes[1].set_title("Detail of the continuous interval", loc="left", fontsize=11)
     axes[1].text(sum(bounds) / 2, 3.42, "7399/10200 to 7599/9800", ha="center", fontsize=9, color=GREEN)
-    figure.text(.18, .015, "Orange marks are algebraic elimination exceptions. They are not established physical candidates.",
+    caption = ("Green ticks have exact order ten exclusions. Orange marks are remaining roots of the order eight resultants."
+               if resolved else "Orange marks are algebraic elimination exceptions. They are not established physical candidates.")
+    figure.text(.18, .015, caption,
                 fontsize=9, color=INK)
     figure.subplots_adjust(left=.2, right=.97, top=.91, bottom=.13, hspace=.64)
     save_figure(figure, directory, "rectangle_coverage")
@@ -109,12 +132,14 @@ def main():
     root = Path(__file__).resolve().parent
     survey = json.loads((root / "rectangle_survey.json").read_text())
     certificate = json.loads((root / "rectangle_interval_certificate.json").read_text())
+    exception_file = root / "rectangle_exception_certificate.json"
+    resolved = json.loads(exception_file.read_text()) if exception_file.exists() else None
     args.output_dir.mkdir(parents=True, exist_ok=True)
     plt.rcdefaults()
     plt.rcParams.update({"font.size": 10, "font.family": "DejaVu Sans", "font.weight": "normal", "axes.labelcolor": INK,
                          "text.color": INK, "xtick.color": INK, "ytick.color": INK,
                          "pdf.fonttype": 42, "ps.fonttype": 42})
-    coverage_figure(survey, certificate, args.output_dir)
+    coverage_figure(survey, certificate, args.output_dir, resolved)
     branch_figure(survey, args.output_dir)
     print(f"Saved two figures as PDF and PNG in {args.output_dir}")
 

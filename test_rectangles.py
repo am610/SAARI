@@ -6,6 +6,7 @@ import sympy as sp
 
 from rectangle_family import B, C, P, Q, T, analyze_rectangle, feasible_roots, pythagorean_rectangle
 from rectangle_symbolic import U, family_derivatives, polynomial_no_root_certificate
+from rectangle_exceptions import modular_resultant_certificate
 from taylor_dynamics import inertia_derivatives_from_taylor, position_taylor_coefficients
 
 
@@ -70,6 +71,30 @@ class SymbolicRectangleTests(unittest.TestCase):
         for polynomial in (U - sp.Rational(1, 2), U - lower, U - upper):
             with self.assertRaises(ArithmeticError):
                 polynomial_no_root_certificate(polynomial, lower, upper)
+
+    def test_both_zero_modes_through_order_ten_against_independent_dynamics(self):
+        parameter = sp.Rational(1, 2)
+        x, y = 1 - parameter**2, 2 * parameter
+        positions = [sp.Matrix(point) for point in [(x, y), (-x, y), (-x, -y), (x, -y)]]
+        for zero_mode in (P, Q):
+            with self.subTest(zero_mode=zero_mode):
+                symbolic = family_derivatives(10, zero_mode=zero_mode)
+                velocities = [sp.Matrix([B * Y + P * X * Y / (x * y),
+                                         C * X + Q * X * Y / (x * y)]).subs(zero_mode, 0)
+                              for X, Y in positions]
+                independent = inertia_derivatives_from_taylor(
+                    [1] * 4, position_taylor_coefficients([1] * 4, positions, velocities, 10))
+                for first, second in zip(symbolic, independent):
+                    self.assertEqual(sp.Poly(first.subs(U, parameter) - second, B, C, P, Q),
+                                     sp.Poly(0, B, C, P, Q))
+
+    def test_modular_resultant_rejects_a_genuine_common_parameter(self):
+        t = sp.Symbol("t")
+        first, second = t - U, t**2 + 1
+        with self.assertRaises(ArithmeticError):
+            modular_resultant_certificate(first, second, sp.Poly(U**2 + 1, U))
+        proof = modular_resultant_certificate(first, second, sp.Poly(U**2 + 2, U))
+        self.assertEqual(proof["velocity_degrees"], [1, 2])
 
 
 if __name__ == "__main__":

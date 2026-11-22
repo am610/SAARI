@@ -24,17 +24,23 @@ U = sp.Symbol("u")
 RATIO = sp.Symbol("t")
 
 
-def family_derivatives(order=8):
+def family_derivatives(order=8, zero_mode=None):
     """Expand the rectangle force over QQ(u)[b,c,p,q].
 
     Pair radii are explicitly 2x, 2y, or 2(1+u**2). They are positive
     throughout the stated physical domain. This avoids symbolic square
     root branch assumptions.
     """
-    if order < 2 or order > 8:
-        raise ValueError("Supported derivative orders run from two through eight")
+    if order < 2 or order > 10:
+        raise ValueError("Supported derivative orders run from two through ten")
+    if zero_mode not in (None, P, Q):
+        raise ValueError("A zero mode must be p or q")
     K, u = field((U,), QQ)
     R, b, c, p, q = ring((B, C, P, Q), K.to_domain())
+    if zero_mode == P:
+        p = R.zero
+    elif zero_mode == Q:
+        q = R.zero
     x, y, diagonal = 1 - u**2, 2 * u, 1 + u**2
     points = [(x, y), (-x, y), (-x, -y), (x, -y)]
     jets = [[(R.ground_new(X), R.ground_new(Y)), (b * Y + p * sign, c * X + q * sign)]
