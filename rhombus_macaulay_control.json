@@ -1,0 +1,1446 @@
+{
+  "schema": 1,
+  "scope": "This fixed parallelogram geometry, arbitrary centered real planar velocities",
+  "input_half_vectors": [
+    [
+      "25",
+      "0"
+    ],
+    [
+      "7",
+      "24"
+    ]
+  ],
+  "normalizing_length": "25",
+  "normalized_half_vectors": [
+    [
+      "1",
+      "0"
+    ],
+    [
+      "7/25",
+      "24/25"
+    ]
+  ],
+  "normalized_positions": [
+    [
+      "32/25",
+      "24/25"
+    ],
+    [
+      "-18/25",
+      "24/25"
+    ],
+    [
+      "-32/25",
+      "-24/25"
+    ],
+    [
+      "18/25",
+      "-24/25"
+    ]
+  ],
+  "normalized_pair_distances": [
+    "2",
+    "16/5",
+    "2",
+    "2",
+    "12/5",
+    "2"
+  ],
+  "short_to_long_side_ratio": "1.0",
+  "absolute_angle_cosine": "7/25",
+  "velocity_reduction": {
+    "linear_constraint_matrix": [
+      [
+        "8",
+        "0",
+        "56/25",
+        "192/25"
+      ],
+      [
+        "-131/48",
+        "185/576",
+        "-547/1200",
+        "-39023/14400"
+      ]
+    ],
+    "rotation_vector": [
+      "0",
+      "1",
+      "-24/25",
+      "7/25"
+    ],
+    "canonical_cofactor_tangent": [
+      "-185/36",
+      "0",
+      "259/180",
+      "74/15"
+    ],
+    "fixed_tangent_multiplier": "-180/37",
+    "shape_tangent": [
+      "25",
+      "0",
+      "-7",
+      "-24"
+    ],
+    "free_velocity_variables": [
+      "omega",
+      "sigma",
+      "p",
+      "q"
+    ],
+    "full_centered_velocity_dimension": 6,
+    "linear_kernel_dimension": 4
+  },
+  "fixed_derivative_multipliers": [
+    "24",
+    "829440000",
+    "625/72",
+    "716636160000000",
+    "250000",
+    "49533891379200000000000"
+  ],
+  "derivatives_checked_through": 8,
+  "status": "unresolved",
+  "algebraic_certificate": {
+    "status": "unresolved",
+    "field": "Rationals",
+    "modular_prime": 101,
+    "homogeneous_matrix_degree": 9,
+    "matrix_shape": [
+      715,
+      1101
+    ],
+    "rank_mod_prime": 702,
+    "pivot_columns": [],
+    "minor_determinant_mod_prime": null,
+    "variables": [
+      "omega",
+      "sigma",
+      "p",
+      "q"
+    ],
+    "homogenizing_variable": "h",
+    "row_order": "Descending lexicographic exponent tuples of the fixed homogeneous degree",
+    "column_order": "Generator order, then descending lexicographic multiplier tuples",
+    "generators": [
+      {
+        "inertia_derivative_order": 2,
+        "homogeneous_degree": 2,
+        "terms": [
+          {
+            "powers": [
+              2,
+              0,
+              0,
+              0
+            ],
+            "coefficient": "384"
+          },
+          {
+            "powers": [
+              0,
+              2,
+              0,
+              0
+            ],
+            "coefficient": "240000"
+          },
+          {
+            "powers": [
+              0,
+              0,
+              2,
+              0
+            ],
+            "coefficient": "192"
+          },
+          {
+            "powers": [
+              0,
+              0,
+              0,
+              2
+            ],
+            "coefficient": "192"
+          },
+          {
+            "powers": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "coefficient": "-131"
+          }
+        ]
+      },
+      {
+        "inertia_derivative_order": 4,
+        "homogeneous_degree": 2,
+        "terms": [
+          {
+            "powers": [
+              2,
+              0,
+              0,
+              0
+            ],
+            "coefficient": "-4527360000"
+          },
+          {
+            "powers": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "coefficient": "-26640000000"
+          },
+          {
+            "powers": [
+              0,
+              2,
+              0,
+              0
+            ],
+            "coefficient": "3196950000000"
+          },
+          {
+            "powers": [
+              0,
+              0,
+              2,
+              0
+            ],
+            "coefficient": "2049048576"
+          },
+          {
+            "powers": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "coefficient": "2675441664"
+          },
+          {
+            "powers": [
+              0,
+              0,
+              0,
+              2
+            ],
+            "coefficient": "1268711424"
+          },
+          {
+            "powers": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "coefficient": "1565880625"
+          }
+        ]
+      },
+      {
+        "inertia_derivative_order": 5,
+        "homogeneous_degree": 3,
+        "terms": [
+          {
+            "powers": [
+              1,
+              0,
+              2,
+              0
+            ],
+            "coefficient": "-84"
+          },
+          {
+            "powers": [
+              1,
+              0,
+              1,
+              1
+            ],
+            "coefficient": "49"
+          },
+          {
+            "powers": [
+              1,
+              0,
+              0,
+              2
+            ],
+            "coefficient": "84"
+          },
+          {
+            "powers": [
+              0,
+              1,
+              2,
+              0
+            ],
+            "coefficient": "-10800"
+          },
+          {
+            "powers": [
+              0,
+              1,
+              1,
+              1
+            ],
+            "coefficient": "6300"
+          },
+          {
+            "powers": [
+              0,
+              1,
+              0,
+              2
+            ],
+            "coefficient": "10800"
+          }
+        ]
+      },
+      {
+        "inertia_derivative_order": 6,
+        "homogeneous_degree": 4,
+        "terms": [
+          {
+            "powers": [
+              4,
+              0,
+              0,
+              0
+            ],
+            "coefficient": "35204751360000000"
+          },
+          {
+            "powers": [
+              3,
+              1,
+              0,
+              0
+            ],
+            "coefficient": "414305280000000000"
+          },
+          {
+            "powers": [
+              2,
+              2,
+              0,
+              0
+            ],
+            "coefficient": "-84659644800000000000"
+          },
+          {
+            "powers": [
+              2,
+              0,
+              2,
+              0
+            ],
+            "coefficient": "-39957339045888000"
+          },
+          {
+            "powers": [
+              2,
+              0,
+              1,
+              1
+            ],
+            "coefficient": "-97086427103232000"
+          },
+          {
+            "powers": [
+              2,
+              0,
+              0,
+              2
+            ],
+            "coefficient": "-11640464474112000"
+          },
+          {
+            "powers": [
+              2,
+              0,
+              0,
+              0
+            ],
+            "coefficient": "-22999654620000000"
+          },
+          {
+            "powers": [
+              1,
+              3,
+              0,
+              0
+            ],
+            "coefficient": "689974200000000000000"
+          },
+          {
+            "powers": [
+              1,
+              1,
+              2,
+              0
+            ],
+            "coefficient": "-2773897917235200000"
+          },
+          {
+            "powers": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "coefficient": "-19021014289612800000"
+          },
+          {
+            "powers": [
+              1,
+              1,
+              0,
+              2
+            ],
+            "coefficient": "2773897917235200000"
+          },
+          {
+            "powers": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "coefficient": "-103509303750000000"
+          },
+          {
+            "powers": [
+              0,
+              4,
+              0,
+              0
+            ],
+            "coefficient": "34007601937500000000000"
+          },
+          {
+            "powers": [
+              0,
+              2,
+              2,
+              0
+            ],
+            "coefficient": "79667008634880000000"
+          },
+          {
+            "powers": [
+              0,
+              2,
+              1,
+              1
+            ],
+            "coefficient": "104021171896320000000"
+          },
+          {
+            "powers": [
+              0,
+              2,
+              0,
+              2
+            ],
+            "coefficient": "49327500165120000000"
+          },
+          {
+            "powers": [
+              0,
+              2,
+              0,
+              0
+            ],
+            "coefficient": "23446710522656250000"
+          },
+          {
+            "powers": [
+              0,
+              0,
+              4,
+              0
+            ],
+            "coefficient": "38109834972758016"
+          },
+          {
+            "powers": [
+              0,
+              0,
+              3,
+              1
+            ],
+            "coefficient": "-56661488122724352"
+          },
+          {
+            "powers": [
+              0,
+              0,
+              2,
+              2
+            ],
+            "coefficient": "-141149135066628096"
+          },
+          {
+            "powers": [
+              0,
+              0,
+              2,
+              0
+            ],
+            "coefficient": "16451529670656000"
+          },
+          {
+            "powers": [
+              0,
+              0,
+              1,
+              3
+            ],
+            "coefficient": "79777304099684352"
+          },
+          {
+            "powers": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "coefficient": "25638088605696000"
+          },
+          {
+            "powers": [
+              0,
+              0,
+              0,
+              4
+            ],
+            "coefficient": "34738778476118016"
+          },
+          {
+            "powers": [
+              0,
+              0,
+              0,
+              2
+            ],
+            "coefficient": "8973753827328000"
+          },
+          {
+            "powers": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "coefficient": "3741242808671875"
+          }
+        ]
+      },
+      {
+        "inertia_derivative_order": 7,
+        "homogeneous_degree": 5,
+        "terms": [
+          {
+            "powers": [
+              3,
+              0,
+              2,
+              0
+            ],
+            "coefficient": "120960000"
+          },
+          {
+            "powers": [
+              3,
+              0,
+              1,
+              1
+            ],
+            "coefficient": "-70560000"
+          },
+          {
+            "powers": [
+              3,
+              0,
+              0,
+              2
+            ],
+            "coefficient": "-120960000"
+          },
+          {
+            "powers": [
+              2,
+              1,
+              2,
+              0
+            ],
+            "coefficient": "36288000000"
+          },
+          {
+            "powers": [
+              2,
+              1,
+              1,
+              1
+            ],
+            "coefficient": "-21168000000"
+          },
+          {
+            "powers": [
+              2,
+              1,
+              0,
+              2
+            ],
+            "coefficient": "-36288000000"
+          },
+          {
+            "powers": [
+              1,
+              2,
+              2,
+              0
+            ],
+            "coefficient": "-302400000000"
+          },
+          {
+            "powers": [
+              1,
+              2,
+              1,
+              1
+            ],
+            "coefficient": "176400000000"
+          },
+          {
+            "powers": [
+              1,
+              2,
+              0,
+              2
+            ],
+            "coefficient": "302400000000"
+          },
+          {
+            "powers": [
+              1,
+              0,
+              4,
+              0
+            ],
+            "coefficient": "98832384"
+          },
+          {
+            "powers": [
+              1,
+              0,
+              3,
+              1
+            ],
+            "coefficient": "758295552"
+          },
+          {
+            "powers": [
+              1,
+              0,
+              2,
+              2
+            ],
+            "coefficient": "-713954304"
+          },
+          {
+            "powers": [
+              1,
+              0,
+              2,
+              0
+            ],
+            "coefficient": "-48557700"
+          },
+          {
+            "powers": [
+              1,
+              0,
+              1,
+              3
+            ],
+            "coefficient": "-734775552"
+          },
+          {
+            "powers": [
+              1,
+              0,
+              1,
+              1
+            ],
+            "coefficient": "28325325"
+          },
+          {
+            "powers": [
+              1,
+              0,
+              0,
+              4
+            ],
+            "coefficient": "139152384"
+          },
+          {
+            "powers": [
+              1,
+              0,
+              0,
+              2
+            ],
+            "coefficient": "48557700"
+          },
+          {
+            "powers": [
+              0,
+              3,
+              2,
+              0
+            ],
+            "coefficient": "-12960000000000"
+          },
+          {
+            "powers": [
+              0,
+              3,
+              1,
+              1
+            ],
+            "coefficient": "7560000000000"
+          },
+          {
+            "powers": [
+              0,
+              3,
+              0,
+              2
+            ],
+            "coefficient": "12960000000000"
+          },
+          {
+            "powers": [
+              0,
+              1,
+              4,
+              0
+            ],
+            "coefficient": "-6690816000"
+          },
+          {
+            "powers": [
+              0,
+              1,
+              3,
+              1
+            ],
+            "coefficient": "-12354048000"
+          },
+          {
+            "powers": [
+              0,
+              1,
+              2,
+              2
+            ],
+            "coefficient": "14224896000"
+          },
+          {
+            "powers": [
+              0,
+              1,
+              2,
+              0
+            ],
+            "coefficient": "-5926890000"
+          },
+          {
+            "powers": [
+              0,
+              1,
+              1,
+              3
+            ],
+            "coefficient": "17394048000"
+          },
+          {
+            "powers": [
+              0,
+              1,
+              1,
+              1
+            ],
+            "coefficient": "3457352500"
+          },
+          {
+            "powers": [
+              0,
+              1,
+              0,
+              4
+            ],
+            "coefficient": "1949184000"
+          },
+          {
+            "powers": [
+              0,
+              1,
+              0,
+              2
+            ],
+            "coefficient": "5926890000"
+          }
+        ]
+      },
+      {
+        "inertia_derivative_order": 8,
+        "homogeneous_degree": 6,
+        "terms": [
+          {
+            "powers": [
+              6,
+              0,
+              0,
+              0
+            ],
+            "coefficient": "-60833810350080000000000000"
+          },
+          {
+            "powers": [
+              5,
+              1,
+              0,
+              0
+            ],
+            "coefficient": "-1073879285760000000000000000"
+          },
+          {
+            "powers": [
+              4,
+              2,
+              0,
+              0
+            ],
+            "coefficient": "310004037734400000000000000000"
+          },
+          {
+            "powers": [
+              4,
+              0,
+              2,
+              0
+            ],
+            "coefficient": "124540091061239808000000000"
+          },
+          {
+            "powers": [
+              4,
+              0,
+              1,
+              1
+            ],
+            "coefficient": "395446887081050112000000000"
+          },
+          {
+            "powers": [
+              4,
+              0,
+              0,
+              2
+            ],
+            "coefficient": "9201415662600192000000000"
+          },
+          {
+            "powers": [
+              4,
+              0,
+              0,
+              0
+            ],
+            "coefficient": "58072125592627200000000000"
+          },
+          {
+            "powers": [
+              3,
+              3,
+              0,
+              0
+            ],
+            "coefficient": "-5961377088000000000000000000000"
+          },
+          {
+            "powers": [
+              3,
+              1,
+              2,
+              0
+            ],
+            "coefficient": "21569830204420915200000000000"
+          },
+          {
+            "powers": [
+              3,
+              1,
+              1,
+              1
+            ],
+            "coefficient": "147907407116029132800000000000"
+          },
+          {
+            "powers": [
+              3,
+              1,
+              0,
+              2
+            ],
+            "coefficient": "-21569830204420915200000000000"
+          },
+          {
+            "powers": [
+              3,
+              1,
+              0,
+              0
+            ],
+            "coefficient": "499541858899200000000000000"
+          },
+          {
+            "powers": [
+              2,
+              4,
+              0,
+              0
+            ],
+            "coefficient": "-602848903212000000000000000000000"
+          },
+          {
+            "powers": [
+              2,
+              2,
+              2,
+              0
+            ],
+            "coefficient": "-776770671052062720000000000000"
+          },
+          {
+            "powers": [
+              2,
+              2,
+              1,
+              1
+            ],
+            "coefficient": "-1887360142886830080000000000000"
+          },
+          {
+            "powers": [
+              2,
+              2,
+              0,
+              2
+            ],
+            "coefficient": "-226290629376737280000000000000"
+          },
+          {
+            "powers": [
+              2,
+              2,
+              0,
+              0
+            ],
+            "coefficient": "-167608292590692000000000000000"
+          },
+          {
+            "powers": [
+              2,
+              0,
+              4,
+              0
+            ],
+            "coefficient": "-648297338571959618764800000"
+          },
+          {
+            "powers": [
+              2,
+              0,
+              3,
+              1
+            ],
+            "coefficient": "1377478116627925539225600000"
+          },
+          {
+            "powers": [
+              2,
+              0,
+              2,
+              2
+            ],
+            "coefficient": "3394191504115896208588800000"
+          },
+          {
+            "powers": [
+              2,
+              0,
+              2,
+              0
+            ],
+            "coefficient": "-97897950752475709440000000"
+          },
+          {
+            "powers": [
+              2,
+              0,
+              1,
+              3
+            ],
+            "coefficient": "-1593176418672134691225600000"
+          },
+          {
+            "powers": [
+              2,
+              0,
+              1,
+              1
+            ],
+            "coefficient": "-252831363903069880320000000"
+          },
+          {
+            "powers": [
+              2,
+              0,
+              0,
+              4
+            ],
+            "coefficient": "-616841336190512450764800000"
+          },
+          {
+            "powers": [
+              2,
+              0,
+              0,
+              2
+            ],
+            "coefficient": "-24155469614080327680000000"
+          },
+          {
+            "powers": [
+              2,
+              0,
+              0,
+              0
+            ],
+            "coefficient": "-18342978451133400000000000"
+          },
+          {
+            "powers": [
+              1,
+              5,
+              0,
+              0
+            ],
+            "coefficient": "-2196380589750000000000000000000000"
+          },
+          {
+            "powers": [
+              1,
+              3,
+              2,
+              0
+            ],
+            "coefficient": "-17974858503684096000000000000000"
+          },
+          {
+            "powers": [
+              1,
+              3,
+              1,
+              1
+            ],
+            "coefficient": "-123256172596690944000000000000000"
+          },
+          {
+            "powers": [
+              1,
+              3,
+              0,
+              2
+            ],
+            "coefficient": "17974858503684096000000000000000"
+          },
+          {
+            "powers": [
+              1,
+              3,
+              0,
+              0
+            ],
+            "coefficient": "2062773503489250000000000000000"
+          },
+          {
+            "powers": [
+              1,
+              1,
+              4,
+              0
+            ],
+            "coefficient": "17623989265692182446080000000"
+          },
+          {
+            "powers": [
+              1,
+              1,
+              3,
+              1
+            ],
+            "coefficient": "-78765624536189380853760000000"
+          },
+          {
+            "powers": [
+              1,
+              1,
+              2,
+              2
+            ],
+            "coefficient": "-127313765798574009876480000000"
+          },
+          {
+            "powers": [
+              1,
+              1,
+              2,
+              0
+            ],
+            "coefficient": "-6306241070902542336000000000"
+          },
+          {
+            "powers": [
+              1,
+              1,
+              1,
+              3
+            ],
+            "coefficient": "29463155497513003253760000000"
+          },
+          {
+            "powers": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "coefficient": "-38936358777696288768000000000"
+          },
+          {
+            "powers": [
+              1,
+              1,
+              0,
+              4
+            ],
+            "coefficient": "24813932667165820846080000000"
+          },
+          {
+            "powers": [
+              1,
+              1,
+              0,
+              2
+            ],
+            "coefficient": "5050196905925541888000000000"
+          },
+          {
+            "powers": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "coefficient": "-56207669562337500000000000"
+          },
+          {
+            "powers": [
+              0,
+              6,
+              0,
+              0
+            ],
+            "coefficient": "21785646718968750000000000000000000"
+          },
+          {
+            "powers": [
+              0,
+              4,
+              2,
+              0
+            ],
+            "coefficient": "258121107977011200000000000000000"
+          },
+          {
+            "powers": [
+              0,
+              4,
+              1,
+              1
+            ],
+            "coefficient": "337028596944076800000000000000000"
+          },
+          {
+            "powers": [
+              0,
+              4,
+              0,
+              2
+            ],
+            "coefficient": "159821100534988800000000000000000"
+          },
+          {
+            "powers": [
+              0,
+              4,
+              0,
+              0
+            ],
+            "coefficient": "95965341269454140625000000000000"
+          },
+          {
+            "powers": [
+              0,
+              2,
+              4,
+              0
+            ],
+            "coefficient": "740855191870415831040000000000"
+          },
+          {
+            "powers": [
+              0,
+              2,
+              3,
+              1
+            ],
+            "coefficient": "-1101499329105761402880000000000"
+          },
+          {
+            "powers": [
+              0,
+              2,
+              2,
+              2
+            ],
+            "coefficient": "-2743939185695250186240000000000"
+          },
+          {
+            "powers": [
+              0,
+              2,
+              2,
+              0
+            ],
+            "coefficient": "294680424396187238400000000000"
+          },
+          {
+            "powers": [
+              0,
+              2,
+              1,
+              3
+            ],
+            "coefficient": "1550870791697863802880000000000"
+          },
+          {
+            "powers": [
+              0,
+              2,
+              1,
+              1
+            ],
+            "coefficient": "344146473177396019200000000000"
+          },
+          {
+            "powers": [
+              0,
+              2,
+              0,
+              4
+            ],
+            "coefficient": "675321853575734231040000000000"
+          },
+          {
+            "powers": [
+              0,
+              2,
+              0,
+              2
+            ],
+            "coefficient": "194304369719446732800000000000"
+          },
+          {
+            "powers": [
+              0,
+              2,
+              0,
+              0
+            ],
+            "coefficient": "23034136887210914062500000000"
+          },
+          {
+            "powers": [
+              0,
+              0,
+              6,
+              0
+            ],
+            "coefficient": "77601950119021376723484672"
+          },
+          {
+            "powers": [
+              0,
+              0,
+              5,
+              1
+            ],
+            "coefficient": "143481470566394338763341824"
+          },
+          {
+            "powers": [
+              0,
+              0,
+              4,
+              2
+            ],
+            "coefficient": "-626958283364614939953070080"
+          },
+          {
+            "powers": [
+              0,
+              0,
+              4,
+              0
+            ],
+            "coefficient": "101687772772544607682560000"
+          },
+          {
+            "powers": [
+              0,
+              0,
+              3,
+              3
+            ],
+            "coefficient": "-606578505201745364338606080"
+          },
+          {
+            "powers": [
+              0,
+              0,
+              3,
+              1
+            ],
+            "coefficient": "-138040978751835498086400000"
+          },
+          {
+            "powers": [
+              0,
+              0,
+              2,
+              4
+            ],
+            "coefficient": "460939751198530925053870080"
+          },
+          {
+            "powers": [
+              0,
+              0,
+              2,
+              2
+            ],
+            "coefficient": "-297976967164184273879040000"
+          },
+          {
+            "powers": [
+              0,
+              0,
+              2,
+              0
+            ],
+            "coefficient": "17831683729590883319808000"
+          },
+          {
+            "powers": [
+              0,
+              0,
+              1,
+              5
+            ],
+            "coefficient": "270795236364968348639821824"
+          },
+          {
+            "powers": [
+              0,
+              0,
+              1,
+              3
+            ],
+            "coefficient": "177900792407879382466560000"
+          },
+          {
+            "powers": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "coefficient": "30017031498510034010112000"
+          },
+          {
+            "powers": [
+              0,
+              0,
+              0,
+              6
+            ],
+            "coefficient": "182258555475426256355328"
+          },
+          {
+            "powers": [
+              0,
+              0,
+              0,
+              4
+            ],
+            "coefficient": "95874883281038207877120000"
+          },
+          {
+            "powers": [
+              0,
+              0,
+              0,
+              2
+            ],
+            "coefficient": "9076716209192123400192000"
+          },
+          {
+            "powers": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "coefficient": "1921728918241778662109375"
+          }
+        ]
+      }
+    ],
+    "interpretation": "A deficient modular rank does not establish a physical velocity candidate"
+  },
+  "all_parallelograms_proved": false
+}

@@ -16,14 +16,18 @@
 \noindent Can four positive point masses change shape under Newtonian gravity
 while keeping their moment of inertia exactly constant? For four identical
 positive masses, this note gives an exact computational answer whenever
-the initial geometry is a rectangle. At a nonsquare rectangle, no centered
+the initial geometry is a rectangle or a rhombus. At a nonsquare shape in
+either family, no centered
 real planar velocity makes the first ten inertia derivatives all vanish.
 At a square, the first four derivatives force circular rigid rotation.
 Consequently, a solution with constant inertia that passes through a
-rectangular geometry must be a uniformly rotating square. All centered
-planar velocities are allowed. The calculation concerns rectangular
-initial geometries with identical masses; it does not decide Saari's
-conjecture for arbitrary four body configurations or unequal masses.
+rectangular or rhombic geometry must be a uniformly rotating square.
+All centered planar velocities are allowed. A fixed analytic determinant
+also excludes an open dense set of general equal mass shapes through
+derivative seven, and an open dense set in the joint space of shapes and
+positive masses. The exceptional analytic zero set remains unclassified.
+These results do not decide the conjecture for every four body shape
+or for every fixed unequal mass vector.
 
 \section{The derivative test}
 
@@ -575,11 +579,205 @@ resultant test. Additional controls compare fixed pseudodivision
 with an independent field remainder and reject an unhandled physical
 parameter factor. Fourteen tests pass.
 
-\paragraph{Next calculation.}
-The rectangle calculation should receive an independent algebraic
-audit and a complete literature review. A next geometric target is
-a general centered parallelogram, retaining all six centered planar
-velocity components. That calculation has not been performed here.
+The continuation controls additionally verify the full parallelogram and
+general mass velocity kernels, the rhombus series through order ten,
+the oblique metric at an irrational Cartesian height, and the modular
+rank lifting safeguards. The complete suite has 31 passing tests.
+
+\newpage
+\section{Continuation beyond rectangles}
+
+\subsection{A homogeneous exclusion certificate}
+
+At a fixed exact geometry, the necessary linear constraints \(I'=I'''=0\)
+usually reduce six centered velocity components to four variables
+\(z=(z_0,z_1,z_2,z_3)\). Let \(F_n(z)\) be a fixed nonzero rational
+multiple of \(I^{(n)}(0)\), with integer coefficients. Homogenize \(F_2\)
+at degree two and \(F_n\), for \(n\ge4\), at degree \(n-2\), using a fifth
+variable \(h\). These are fixed physical degree bounds, even if a leading
+coefficient vanishes upon reduction modulo a prime.
+
+For a chosen degree \(D\), form a matrix whose rows are all monomials
+of degree \(D\) in \((z,h)\). Each column is the coefficient vector of a
+monomial multiple of one homogenized generator, also of degree \(D\).
+If the matrix has full row rank, every degree \(D\) monomial lies in
+the homogeneous ideal. A common projective zero would then have every
+coordinate equal to zero, a contradiction. Thus full row rank excludes
+all complex affine zeros and, in particular, every real initial velocity.
+
+The implementation exhibits a square minor nonzero modulo a prime.
+Because the matrix has integer entries, this minor is nonzero over
+the rationals as well. The saved generators and selected columns allow
+the minor to be reconstructed and checked. This reasoning requires a
+full homogeneous rank witness. An affine unit ideal modulo a prime
+alone is insufficient: \(101x-1\) becomes a unit modulo 101 but has
+the genuine rational root \(1/101\). A test retains this counterexample.
+A deficient modular rank is therefore recorded as unresolved, with
+additional primes tested before drawing any conclusion.
+
+\subsection{All nonsquare rhombi}
+
+Set \(x=1-u^2\), \(y=2u\), \(r=1+u^2\), with \(0<u<1\), and take
+\[
+ q_1=(x,0),\quad q_2=(-x,0),\quad q_3=(0,y),\quad q_4=(0,-y).
+\]
+Every centered velocity has the representation used at the square,
+\(v_i=Aq_i+\epsilon_i(p,q)\). The first and third derivatives are
+\[
+ I'=4(x^2a+y^2d),\qquad
+ I'''=-\frac{a}{x}-\frac{d}{y}
+         -\frac{8(x^2a+y^2d)}{r^3}.
+\]
+Their vanishing forces \(a=d=0\) whenever \(x\ne y\). The remaining
+fifth derivative factors as
+\[
+ I^{(5)}=\frac{576pq}{r^7}(L_b b+L_c c),\qquad
+ L_b=y^2(y^2-4x^2),\quad L_c=x^2(x^2-4y^2).
+\]
+Each coefficient can vanish individually at a physical shape, but
+they never vanish together. For \(pq\ne0\), use
+\(b=L_c z\), \(c=-L_b z\), avoiding division by either coefficient.
+For \(z\ne0\), the second, fourth and seventh derivatives give a
+linear system in \(z^2,p^2,q^2\). Its singular case is excluded by
+coprimality of the determinant with an original Cramer numerator.
+After substitution, the sixth and eighth derivative numerators have
+only the square factor in common. The \(z=0\) case is checked directly.
+
+On \(p=0\), eliminate the squared modes with \(t=c/b\) in the chart
+\(b\ne0\). The sixth and eighth numerator resultant has degree 668
+in \(u\). Besides endpoint, square and strictly positive factors, it
+contains a degree 20 factor at which a Cramer numerator vanishes and
+a degree 320 ordinary factor. At the degree 20 factor, retain the
+original equations in \(X=b^2\). Fixed pseudodivision gives a necessary
+polynomial coprime to that factor modulo 101. At the degree 320 factor,
+the sixth and tenth resultant is coprime to it modulo 101. Both
+identities have saved polynomial Bezout witnesses. The \(b=0\) chart
+is checked independently.
+
+Rotation and exchange of the diagonal axes send
+\[
+ u\longmapsto\frac{1-u}{1+u},\qquad
+ (b,c,p,q)\longmapsto(-c,-b,q,-p).
+\]
+The length scale is \(2/(1+u)^2\). Ninety three exact coefficient
+identities through order eight verify this transformation, and
+Newtonian rotation and relabeling equivariance apply at every order.
+The \(q=0\) branch consequently follows from \(p=0\), including its
+tenth derivative test. The file
+\texttt{rhombus\_global\_certificate.json} records every branch and
+parameter factor. Hence every nonsquare equal mass rhombus is excluded
+by the first ten inertia conditions. The square has its separate
+rigid rotation result.
+
+\subsection{Skew parallelograms and a rational shape chart}
+
+Write the corners as \(q_{\xi,\eta}=\xi U+\eta V\), with
+\(U=(1,0)\), \(V=(s,t)\), \(t>0\), and \(\xi,\eta\in\{1,-1\}\).
+Every centered velocity is
+\[
+ v_{\xi,\eta}=\xi\alpha+\eta\beta+\xi\eta w.
+\]
+Thus all six components are retained. The first and third derivatives
+constrain only the four components of \((\alpha,\beta)\). Off the
+square, the two constraint rows are independent. Indeed, dependence
+would give a central configuration. Resolving its accelerations along
+the independent side vectors forces equal side lengths and equal
+diagonal lengths, hence orthogonal equal sides. The square is the
+only such parallelogram.
+
+One kernel vector is rotation,
+\(R=(0,1,-t,s)\). A second vector is the signed cofactor vector of
+the three rows consisting of the first derivative row, the third
+derivative row and \(R^{\mathsf T}\). It is orthogonal to \(R\) and
+nonzero off the square. Thus \((\alpha,\beta)=\omega R+\sigma T\),
+with the two components of \(w\) unrestricted, is a complete reduction.
+At \((s,t)=(2/7,15/28)\), tests through order seven give full row rank
+1820 at homogeneous degree 12. The selected integer minor is 75
+modulo 101. Eight exact skew shapes are excluded through order eight.
+
+To avoid irrational Cartesian heights, an additional chart uses a
+fixed oblique basis. Let \(S\in(-1,1)\), \(k>1+|S|\), and put
+\[
+ R_0=\frac{k+(1-S^2)/k}{2},\quad
+ b_0=\frac{k-(1-S^2)/k}{2},\quad
+ g=R_0S,\qquad
+ G=\begin{pmatrix}1&g\\g&b_0^2\end{pmatrix}.
+\]
+The pair half lengths are \(1,b_0,R_0+S,R_0-S\), and
+\(\det G=(R_0^2-1)(1-S^2)>0\). Every nondegenerate parallelogram is
+covered up to similarity: from its diagonal half lengths \(d_+,d_-\),
+take \(S=(d_+-d_-)/2\), \(R_0=(d_++d_-)/2\), \(k=R_0+b_0\).
+For rational \((S,k)\), all force and inertia coefficients are
+rational, even when the Cartesian height \(\sqrt{\det G}\) is irrational.
+The basis is fixed in inertial space, and every scalar product uses
+\(G\). Twelve further skew shapes have exact order eight certificates.
+An independent Cartesian Taylor calculation verifies the oblique
+implementation at an irrational height through order six.
+
+\subsection{An open dense exclusion for general shapes}
+
+The fixed degree homogeneous witness extends beyond parallelograms.
+Use the connected normalized shape chart
+\[
+ P_4=(0,0),\quad P_3=(1,0),\quad P_2=(s,t),\quad
+ P_1=(r,v),\qquad t>0,
+\]
+with all points distinct, and let every mass be positive. Center the
+positions. Take the first three body velocities as six free components
+and set \(v_4=-\sum_{i=1}^3m_i v_i/m_4\). The two linear constraint
+rows, indexed by \(i=1,2,3\) and coordinate \(a\), are
+\[
+ L_{0,ia}=2m_i(P_i-P_4)_a,\qquad
+ L_{1,ia}=2m_i(\ddot q_i-\ddot q_4)_a.
+\]
+Fix two pivot columns and write the corresponding blocks as
+\(L=(A\ B)\), after a fixed column permutation. A kernel matrix is
+\[
+ K=\begin{pmatrix}-\operatorname{adj}(A)B\\
+                 \det(A)\,\operatorname{Id}_4\end{pmatrix}.
+\]
+It obeys \(LK=0\) without division by the pivot
+\(M=\det(A)\). Whenever \(M\ne0\), it has rank four and spans every
+velocity satisfying the necessary linear constraints.
+
+At the equal mass base
+\[
+ (P_1,P_2,P_3,P_4)=
+ ((9/7,15/28),(2/7,15/28),(1,0),(0,0)),
+\]
+the order seven degree 12 matrix has full row rank 1820. Its selected
+integer minor is 20 modulo 101. Fix these columns, the column scales
+of \(K\), and the rational derivative multipliers at this base. Reuse
+these constants throughout the shape and mass chart. The resulting
+minor \(\Delta\) is real analytic everywhere in the chart because
+pair distances and positive mass denominators never vanish. The
+division free definition of \(K\) also remains analytic where \(M=0\).
+
+The product \(\Phi=M\Delta\) is nonzero at the base. The chart is
+connected: its collision subsets have real codimension two. The real
+analytic identity principle therefore makes \(\Phi\ne0\) an open dense
+set. At every such point the complete velocity reduction is valid and
+the homogeneous witness excludes every centered real velocity through
+order seven. The same base belongs to the connected equal mass slice,
+so the open dense conclusion holds separately on that slice.
+The construction and base specialization are verified in
+\texttt{configuration\_generic.py}.
+
+This proves an open dense result in the joint mass and shape space,
+not a result for every fixed unequal mass vector. The complete zero
+set \(\Phi=0\) remains unclassified. Separate fixed shape calculations
+exclude a nonparallelogram equal mass example through order eight and
+the same geometry with masses \((1,2,3,4)\) through order eight. All
+these statements concern initial configurations and retain every
+centered real planar velocity.
+
+\paragraph{Continuing calculation.}
+The remaining mathematical target is the exceptional shape set of the
+explicit analytic minors. The rectangle and rhombus subfamilies are
+settled by their separate exact calculations. The complete calculation
+should also receive an independent algebraic audit and a complete
+literature review. The general four body conjecture remains unresolved
+by this note.
 
 \paragraph{Literature and priority.}
 Derivative constraints and algebraic elimination already occur in
@@ -605,6 +803,16 @@ rectangle; the square admits circular rigid rotation only.\normalsize
 \noindent\small Figure 2. Feasible isolated velocity ratios in the
 surveyed zero mode branches. All are excluded by order eight.
 The other velocity cases are checked separately.\normalsize
+
+\newpage
+\begin{center}
+\includegraphics[width=\linewidth]{figures/continuation_scope.pdf}
+\end{center}
+\noindent\small Figure 3. Scope of the continuation calculations.
+The rectangle and rhombus boundaries have complete family exclusions.
+Interior marks are exact fixed shape certificates. The generic
+analytic conclusion has an unclassified exceptional set, whose
+location is not inferred from this sampling.\normalsize
 
 \newpage
 \appendix

@@ -24,7 +24,7 @@ U = sp.Symbol("u")
 RATIO = sp.Symbol("t")
 
 
-def family_derivatives(order=8, zero_mode=None):
+def family_derivatives(order=8, zero_mode=None, geometry="rectangle"):
     """Expand the rectangle force over QQ(u)[b,c,p,q].
 
     Pair radii are explicitly 2x, 2y, or 2(1+u**2). They are positive
@@ -35,6 +35,8 @@ def family_derivatives(order=8, zero_mode=None):
         raise ValueError("Supported derivative orders run from two through ten")
     if zero_mode not in (None, P, Q):
         raise ValueError("A zero mode must be p or q")
+    if geometry not in ("rectangle", "rhombus"):
+        raise ValueError("Unknown symmetric geometry")
     K, u = field((U,), QQ)
     R, b, c, p, q = ring((B, C, P, Q), K.to_domain())
     if zero_mode == P:
@@ -42,13 +44,16 @@ def family_derivatives(order=8, zero_mode=None):
     elif zero_mode == Q:
         q = R.zero
     x, y, diagonal = 1 - u**2, 2 * u, 1 + u**2
-    points = [(x, y), (-x, y), (-x, -y), (x, -y)]
+    points = ([(x, y), (-x, y), (-x, -y), (x, -y)] if geometry == "rectangle" else
+              [(x, K.zero), (-x, K.zero), (K.zero, y), (K.zero, -y)])
+    signs = (1, -1, 1, -1) if geometry == "rectangle" else (1, 1, -1, -1)
     jets = [[(R.ground_new(X), R.ground_new(Y)), (b * Y + p * sign, c * X + q * sign)]
-            for (X, Y), sign in zip(points, (1, -1, 1, -1))]
+            for (X, Y), sign in zip(points, signs)]
     pairs = {}
     for i, j in combinations(range(4), 2):
         radius = (2 * y if points[i][0] == points[j][0] else
-                  2 * x if points[i][1] == points[j][1] else 2 * diagonal)
+                  2 * x if points[i][1] == points[j][1] else
+                  (2 * diagonal if geometry == "rectangle" else diagonal))
         pairs[i, j] = ([], [], radius)
     for n in range(order - 1):
         acceleration = [[R.zero, R.zero] for _ in points]
