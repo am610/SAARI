@@ -68,6 +68,23 @@ The square is a special case where the initial linear constraints change rank. K
 
 A surviving velocity is a candidate for the next derivative test. A counterexample requires a solution that preserves inertia throughout an interval while changing shape. Use the laptop for the next symbolic reduction. Perlmutter CPU nodes become useful if a measured elimination exceeds local memory or requires many independent exact calculations.
 
+## Figures
+
+The coverage figure separates the continuous interval proof, individual exact survey results, and algebraic elimination exceptions. Orange marks do not establish physical candidates. The square has its separate rigid rotation result.
+
+![Rectangle coverage](figures/rectangle_coverage.png)
+
+The branch figure counts feasible isolated velocity ratios after the sixth derivative, then shows their exclusion by the eighth derivative for the surveyed shapes. Counts concern the chart with nonzero `b`; the other velocity cases are verified separately.
+
+![Surviving velocity ratios](figures/rectangle_branch_survivors.png)
+
+Both figures are also saved as vector PDFs in `figures`. Regenerate them from the exact JSON certificates with
+
+~~~sh
+python3 -m pip install -r requirements-plots.txt
+python3 plot_rectangles.py
+~~~
+
 ## Literature and scope
 
 [Moeckel's three body proof](https://www.aimsciences.org/article/doi/10.3934/dcdss.2008.1.631) provides precedent for derivative constraints and algebraic elimination. [Schmah and Stoica](https://www.cs.toronto.edu/~schmah/pubs/SchSt07_Saari.pdf) study generic vector fields and potentials through jet transversality. A genericity theorem does not directly certify this particular Newtonian calculation.

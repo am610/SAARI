@@ -1,0 +1,123 @@
+"""Create scientific figures from the verified rectangle certificates."""
+
+import argparse
+import json
+from pathlib import Path
+
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import numpy as np
+import sympy as sp
+
+
+BLUE = "#1764a0"
+GREEN = "#208060"
+ORANGE = "#bb681d"
+INK = "#253245"
+
+
+def side_ratio(parameter):
+    value = float(parameter)
+    ratio = (1 - value**2) / (2 * value)
+    return min(ratio, 1 / ratio)
+
+
+def save_figure(figure, directory, name):
+    figure.savefig(directory / (name + ".pdf"), bbox_inches="tight")
+    figure.savefig(directory / (name + ".png"), dpi=220, bbox_inches="tight")
+    plt.close(figure)
+
+
+def coverage_figure(survey, certificate, directory):
+    bounds = [float(sp.Rational(value)) for value in certificate["closed_short_to_long_side_interval"]]
+    sampled = [min(float(sp.Rational(row["half_sides"][0]) / sp.Rational(row["half_sides"][1])),
+                   float(sp.Rational(row["half_sides"][1]) / sp.Rational(row["half_sides"][0])))
+               for row in survey["rectangles"]]
+    exceptions = {}
+    for branch in ("p_zero", "q_zero"):
+        values = []
+        for factor in certificate["branches"][branch]["resultant_factors"]:
+            # The square is covered by its separate rigid rotation theorem.
+            if factor["degree"] in (1, 2):
+                continue
+            for interval in factor["isolated_roots_in_physical_parameter_domain"]:
+                midpoint = sum(sp.Rational(value) for value in interval) / 2
+                values.append(side_ratio(midpoint))
+        exceptions[branch] = values
+    figure, axes = plt.subplots(2, 1, figsize=(10, 5.6), gridspec_kw={"height_ratios": [1.3, 1]})
+    for ax in axes:
+        ax.fill_between(bounds, 2.68, 3.32, color=GREEN, alpha=.25)
+        ax.plot(bounds, [3, 3], color=GREEN, lw=5, solid_capstyle="butt")
+        ax.scatter(sampled, [2] * len(sampled), marker="D", color=BLUE, s=42, zorder=3)
+        for branch, height in (("p_zero", 1), ("q_zero", 0)):
+            ax.scatter(exceptions[branch], [height] * len(exceptions[branch]), marker="|",
+                       color=ORANGE, s=220, linewidths=1.6)
+        ax.set_yticks([0, 1, 2, 3], [r"Exceptions: $q=0$", r"Exceptions: $p=0$",
+                                    "Exact survey", "Exact interval proof"])
+        ax.set_ylim(-.55, 3.65)
+        ax.grid(axis="x", alpha=.18)
+        ax.spines[["top", "right", "left"]].set_visible(False)
+        ax.tick_params(axis="y", length=0, pad=10)
+        ax.set_xlabel("Short side / long side")
+    axes[0].set_xlim(0, 1.025)
+    axes[0].set_title("Rectangle coverage", loc="left", weight="bold", pad=12)
+    axes[0].scatter([1], [3], marker="s", s=45, color=INK)
+    axes[0].annotate("Square: rigid rotation only", xy=(1, 3), xytext=(.98, 3.52),
+                     ha="right", color=INK, fontsize=9)
+    axes[1].set_xlim(.68, .82)
+    axes[1].set_title("Detail of the continuous interval", loc="left", fontsize=11)
+    axes[1].text(sum(bounds) / 2, 3.42, "7399/10200 to 7599/9800", ha="center", fontsize=9, color=GREEN)
+    figure.text(.18, .015, "Orange marks are algebraic elimination exceptions. They are not established physical candidates.",
+                fontsize=9, color=INK)
+    figure.subplots_adjust(left=.2, right=.97, top=.91, bottom=.13, hspace=.64)
+    save_figure(figure, directory, "rectangle_coverage")
+
+
+def branch_figure(survey, directory):
+    records = sorted(survey["rectangles"], key=lambda row:
+                     sp.Rational(row["half_sides"][0]) / sp.Rational(row["half_sides"][1]), reverse=True)
+    labels = [":".join(record["half_sides"]) for record in records]
+    counts = {branch: [len(row["branches"][branch]["ratio_chart"]["feasible_sixth_roots"])
+                       for row in records] for branch in ("p_zero", "q_zero")}
+    figure, ax = plt.subplots(figsize=(10, 4.7))
+    locations = np.arange(len(records))
+    ax.bar(locations - .18, counts["p_zero"], width=.34, color=BLUE, label=r"After order six: $p=0$")
+    ax.bar(locations + .18, counts["q_zero"], width=.34, color=ORANGE, label=r"After order six: $q=0$")
+    ax.scatter(locations, [0] * len(records), marker="o", facecolors="white", edgecolors=INK,
+               s=32, zorder=4, label="After order eight: zero in both branches")
+    ax.set_xticks(locations, labels, rotation=35, ha="right")
+    ax.set_yticks(range(5))
+    ax.set_ylim(-.23, 5.35)
+    ax.set_ylabel(r"Feasible isolated ratios $t=c/b$")
+    ax.set_xlabel("Rectangle side ratio")
+    ax.set_title("Higher derivatives remove the surviving ratios", loc="left", weight="bold", pad=12)
+    ax.spines[["top", "right"]].set_visible(False)
+    ax.set_axisbelow(True)
+    ax.grid(axis="y", alpha=.18)
+    ax.legend(loc="upper right", frameon=False, fontsize=9)
+    figure.text(.12, .018, r"Counts concern the $b\ne0$ chart. Zero velocity charts and the mixed branch are checked separately.",
+                fontsize=9, color=INK)
+    figure.subplots_adjust(left=.1, right=.97, top=.88, bottom=.25)
+    save_figure(figure, directory, "rectangle_branch_survivors")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output-dir", type=Path, default=Path("figures"))
+    args = parser.parse_args()
+    root = Path(__file__).resolve().parent
+    survey = json.loads((root / "rectangle_survey.json").read_text())
+    certificate = json.loads((root / "rectangle_interval_certificate.json").read_text())
+    args.output_dir.mkdir(parents=True, exist_ok=True)
+    plt.rcdefaults()
+    plt.rcParams.update({"font.size": 10, "font.family": "DejaVu Sans", "font.weight": "normal", "axes.labelcolor": INK,
+                         "text.color": INK, "xtick.color": INK, "ytick.color": INK,
+                         "pdf.fonttype": 42, "ps.fonttype": 42})
+    coverage_figure(survey, certificate, args.output_dir)
+    branch_figure(survey, args.output_dir)
+    print(f"Saved two figures as PDF and PNG in {args.output_dir}")
+
+
+if __name__ == "__main__":
+    main()
