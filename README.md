@@ -1,16 +1,30 @@
 # Saari's conjecture for four bodies
 
-Can four gravitating bodies with positive masses continually change shape while their moment of inertia stays constant? The long term target is the planar Newtonian problem. The first calculation considers equal masses at a square and permits every centered planar velocity. It is a benchmark for the search.
+Can four gravitating bodies with positive masses continually change shape while their moment of inertia stays constant? The long term target is the planar Newtonian problem. Exact calculations now cover equal masses at a square, 11 individual rectangle aspect ratios, and a continuous interval of rectangle aspect ratios. Every calculation permits all centered planar velocities.
+
+At the square, the first four inertia derivatives force rigid rotation at the circular speed. At the rectangle with sides 6 and 8, no velocity satisfies all eight derivative conditions. Some candidates survive through order seven. The same exclusion now holds for every short to long side ratio in the closed interval **[7399/10200, 7599/9800]**, approximately **[0.7254, 0.7754]**. This interval includes irrational ratios. The proof uses exact symbolic resultants and polynomial sign certificates. The result for every rectangle remains unfinished, and no priority claim is made.
 
 ## Run on a laptop
 
-The starting calculation uses Python and SymPy on the CPU. From this directory, with the dependency in requirements.txt installed, run
+The calculations use Python and SymPy on the CPU. From this directory, with the dependency in requirements.txt installed, run
 
 ~~~sh
 python3 square_pilot.py
+python3 rectangle_pilot.py
+python3 rectangle_family.py --output rectangle_survey.json
+python3 rectangle_symbolic.py --output rectangle_interval_certificate.json
+python3 -m unittest -v test_dynamics test_rectangles
 ~~~
 
-The script checks a rotating triangle with masses 1, 2, and 3, verifies a symbolic identity for all velocities at the square, and distinguishes a rigid rotation from a changing shape that passes the first three derivative tests. The tests use exact arithmetic. On the M3 Pro with 18 GB of memory the pilot took under one second with Python 3.11 and SymPy 1.14.0.
+The square script checks a rotating triangle with masses 1, 2, and 3, verifies a symbolic identity for all velocities at the square, and distinguishes a rigid rotation from a changing shape that passes the first three derivative tests.
+
+The rectangle script starts with six free centered velocity components. The first and third derivative constraints remove two components. The fifth derivative splits the remaining search into branches. Exact Sturm counts exclude one branch at order six, and polynomial coprimality excludes the other at order eight. An explicit changing shape control passes the first five derivatives and fails the sixth. The completed rectangle run took about one second in this workspace with Python 3.11 and SymPy 1.14.0.
+
+The independent Taylor module expands Newton's equations directly. The tests check a known circular binary through order eight, the original pair formulas at a rational rectangle state, and energy conservation. The rectangle script also checks the potential identities through every computed derivative. All calculations use exact arithmetic.
+
+The general rectangle script retains all three factors of the fifth derivative and includes every case where a divided velocity is zero. Its default survey checks 11 rational shapes, from 119:120 to 199:19800. Every surveyed shape is excluded by order eight. The listed derivative orders are upper bounds. They are not asserted to be minimal.
+
+The symbolic script computes over the rational function field in the shape parameter. For `49/100 <= u <= 51/100`, it proves that the required resultants, determinants, and normalization divisors stay nonzero. A Mobius transformation and Descartes' rule certify the full closed interval. The symbolic calculation is also checked against a separate implementation through order eight at two exact shapes. Ten tests pass.
 
 On a fresh machine, install the dependency in a Python environment with the following command.
 
@@ -18,9 +32,47 @@ On a fresh machine, install the dependency in a Python environment with the foll
 python3 -m pip install -r requirements.txt
 ~~~
 
+## Reproduce the certificate and note
+
+Regenerate the checked integer polynomials, rational intervals, and modular Bezout identity with
+
+~~~sh
+python3 rectangle_pilot.py --certificate rectangle_certificate.json
+~~~
+
+The [certificate](rectangle_certificate.json) records the exact polynomial coefficients in descending powers of the velocity ratio. The [research note](main.tex) gives the branch argument, full numerator coefficients, and the limits of the result. A compiled copy is available locally as [main.pdf](main.pdf). The PDF is generated locally and excluded from Git; Overleaf builds it from the source.
+
+The [survey certificate](rectangle_survey.json) records all branches for each listed shape. The [interval certificate](rectangle_interval_certificate.json) contains the symbolic numerator polynomials, resultant factors, normalization checks, and polynomial sign certificates for the continuous interval. It also isolates the real roots of every resultant factor in the physical parameter domain, providing exact locations for the next investigation. These locations are elimination exceptions and are not established physical candidates. Integer coefficients in these two files are stored as strings to preserve exactness in JSON readers.
+
+For an individual geometry or a chosen parameter list, use
+
+~~~sh
+python3 rectangle_family.py --half-sides 5 12 --output rectangle_5_12.json
+python3 rectangle_family.py --u 1/2 3/5 2/3 --output selected_rectangles.json
+~~~
+
+The current general survey requires positive rational half sides and a rational half diagonal. The square uses its separate benchmark. The symbolic interval proof covers real parameter values throughout its stated interval.
+
+Build the PDF with pdfLaTeX or Tectonic. Run pdfLaTeX twice to resolve the internal references.
+
+~~~sh
+pdflatex -interaction=nonstopmode -halt-on-error main.tex
+pdflatex -interaction=nonstopmode -halt-on-error main.tex
+~~~
+
 ## Continue the calculation
 
-Start with the rectangle with sides 6 and 8 in the last paragraph of the [research note](main.tex). Keep the six centered velocity components free before imposing the derivative constraints. A surviving velocity is a candidate for the next derivative test. A counterexample requires a solution that preserves inertia throughout an interval while changing shape. Use the laptop for the next symbolic reduction. Perlmutter CPU nodes become useful if a measured elimination exceeds local memory or requires many independent exact calculations.
+Extend the interval certificate outside its current range. Half sides `1-u**2` and `2*u` give diagonal `1+u**2` for `0 < u < 1`. The symbolic resultants have isolated real zeros elsewhere in this parameter range. At such values, return to the original equations before dividing by a vanishing determinant or normalization factor. Check whether the corresponding squared velocity modes are real and nonnegative, then evaluate higher derivatives if a candidate survives. A resultant zero alone is not a physical candidate.
+
+The square is a special case where the initial linear constraints change rank. Keep all six centered velocity components free until those constraints are applied. The next broad target is still every rectangle with four equal masses.
+
+A surviving velocity is a candidate for the next derivative test. A counterexample requires a solution that preserves inertia throughout an interval while changing shape. Use the laptop for the next symbolic reduction. Perlmutter CPU nodes become useful if a measured elimination exceeds local memory or requires many independent exact calculations.
+
+## Literature and scope
+
+[Moeckel's three body proof](https://www.aimsciences.org/article/doi/10.3934/dcdss.2008.1.631) provides precedent for derivative constraints and algebraic elimination. [Schmah and Stoica](https://www.cs.toronto.edu/~schmah/pubs/SchSt07_Saari.pdf) study generic vector fields and potentials through jet transversality. A genericity theorem does not directly certify this particular Newtonian calculation.
+
+The arXiv entry titled [A proof of Saari's conjecture](https://arxiv.org/abs/2212.09718) was checked on November 22, 2026. Its current version is withdrawn and says the proof is incomplete. It is not used as an established proof here. This focused search does not establish novelty or replace a complete literature review.
 
 ## Edit in Overleaf
 

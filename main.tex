@@ -7,7 +7,7 @@
 
 \title{Saari's conjecture for four bodies in the plane}
 \author{Working research note}
-\date{November 21, 2026}
+\date{November 22, 2026}
 
 \begin{document}
 \maketitle
@@ -17,8 +17,12 @@ while keeping their moment of inertia exactly constant? This note develops
 a check on any proposed answer. If four equal masses form a square at any
 instant, the first four derivatives of the moment of inertia already exclude
 every velocity except rigid rotation at the circular speed. The argument
-allows arbitrary planar velocities at that instant. Configurations of other
-shapes remain the main research question.
+allows arbitrary planar velocities at that instant. An exact calculation at
+a rectangle with sides 6 and 8 excludes every centered planar velocity
+by the eighth derivative. A symbolic extension establishes the same
+exclusion throughout a continuous interval of rectangle aspect ratios.
+These statements concern the specified initial geometries. They do not
+decide the conjecture for general configurations or for every rectangle.
 
 \section{The derivative test}
 
@@ -86,19 +90,383 @@ but \(I^{(4)}=6\lambda>0\). This example tests whether a proposed search
 can distinguish a changing shape that temporarily satisfies the lower
 order conditions from an orbit of constant inertia.
 
-\paragraph{Next calculation.}
-Move the equal masses to a rectangle with sides 6 and 8. Its diagonal
-length is 10, so the initial pair distances are rational. Retain all
-centered planar velocities and determine whether the four derivative
-conditions admit a real velocity with a changing mutual distance there.
-The result would concern that initial geometry. The general four body
-problem remains open.
+\newpage
+\section{Exclusion at a rectangle with sides 6 and 8}
 
-\begin{thebibliography}{1}
+\paragraph{Result.}
+For four unit masses at
+\[
+ q_1=(3,4),\quad q_2=(-3,4),\quad q_3=(-3,-4),\quad q_4=(3,-4),
+\]
+there is no centered real planar velocity for which
+\(I'=I''=\cdots=I^{(8)}=0\). Consequently, no solution with constant
+inertia on an interval can pass through this geometry. Similarity gives
+the same exclusion for equal positive masses at any rectangle with this
+aspect ratio. The proof below uses exact polynomial calculations.
+
+\paragraph{All centered velocities.}
+For a corner \((x,y)\), put \(\sigma=xy/12\) and write
+\[
+ v(x,y)=(ax+by+p\sigma,\;cx+dy+q\sigma).
+\]
+The three scalar patterns \(x,y,\sigma\) are independent and span the
+centered functions on the four vertices. Thus these six parameters
+describe every centered velocity, including velocities that break the
+rectangle's symmetry immediately. Direct differentiation gives
+\[
+ I'=8(9a+16d),\qquad I'''=-\frac{608a+567d}{750}.
+\]
+Setting both to zero forces \(a=d=0\). For the remaining four parameters,
+define \(N_2=30I''\) and \(N_4=129600000I^{(4)}\). Then
+\begin{align*}
+ N_2={}&3840b^2+2160c^2+240p^2+240q^2-47,\\
+ N_4={}&-62145792b^2+71663616bc-69230592c^2\\
+       &+15150000p^2-1500000q^2+1761605,\\
+ I^{(5)}={}&\frac{pq(27b+64c)}{48}.
+\end{align*}
+The first four derivatives agree between the direct pair calculation
+and the Taylor recurrence described in Section~\ref{sec:verification}.
+
+\paragraph{A bound on the velocity ratio.}
+First, \(b\ne0\) whenever \(N_2=N_4=0\), since at \(b=0\)
+\[
+ N_4+\frac{160256}{5}N_2
+ =\frac{1275993}{5}+22842288p^2+6192288q^2>0.
+\]
+Set \(t=c/b\) and define
+\begin{align*}
+ G(t)&=11483937t^2+70170624t+80077312,\\
+ D_p(t)&=1027902960t^2-358318080t+1522728960,\\
+ D_q(t)&=278652960t^2-358318080t+190728960.
+\end{align*}
+Eliminating \(b^2\) between \(N_2=N_4=0\) gives
+\[
+ G(t)+D_p(t)p^2+D_q(t)q^2=0.
+\]
+Both \(D_p\) and \(D_q\) have positive leading coefficient and negative
+discriminant. Therefore \(G(t)\le0\). Its two roots lie inside
+\[
+ (L,R)=\left(-\frac{23}{5},-\frac{759}{500}\right),
+\]
+as follows from \(G(L)>0\), \(G(-3)<0\), and \(G(R)>0\).
+Also \(G(-27/64)=215113621753/4096>0\). The factor
+\(27b+64c\) in \(I^{(5)}\) cannot vanish for a feasible velocity.
+Hence only the branches \(p=0\) and \(q=0\) remain.
+
+\paragraph{The branch \(p=0\).}
+Let \(K(t)=580527t^2-746496t+397352\). Solving the two even
+constraints gives
+\[
+ b^2=\frac{489285}{32K(t)},\qquad
+ q^2=-\frac{G(t)}{480K(t)},\qquad
+ I^{(6)}=-\frac{A(t)}{829440000000K(t)^2}.
+\]
+The polynomial \(K\) is strictly positive. The quartic \(A\) is recorded
+in Appendix~\ref{sec:polynomials}. Its exact Sturm sign variations at
+\(L\) and \(R\) are both 3. Thus it has no root in the feasible interval,
+and no velocity on this branch survives the sixth derivative.
+
+\paragraph{The branch \(q=0\).}
+Put \(M(t)=4282929t^2-1492992t+6344704\). Here
+\[
+ b^2=\frac{98510}{M(t)},\qquad p^2=-\frac{G(t)}{240M(t)},
+\]
+and the next even derivatives reduce to
+\[
+ I^{(6)}=\frac{B(t)}{116640000000M(t)^2},\qquad
+ I^{(8)}=-\frac{C(t)}{20155392000000000M(t)^3}.
+\]
+Again \(M\) is strictly positive. All odd inertia derivatives on this
+branch vanish: reflection across the horizontal axis reverses the
+initial velocity, and Newtonian uniqueness makes \(I(t)\) an even
+function of time about the initial state. The quartic \(B\) has two
+feasible roots, isolated by the rational intervals
+\[
+ \left(-\frac{659}{349},-\frac{980}{519}\right),\qquad
+ \left(-\frac{691}{441},-\frac{937}{598}\right).
+\]
+These roots give real velocities passing every derivative through
+order seven. However, \(B\) and the sextic \(C\) are coprime.
+A short certificate reduces them modulo 101:
+\begin{align*}
+ \overline B&=-23t^4+3t^3+40t^2-5t-26,\\
+ \overline C&=18t^6-29t^5-3t^4-7t^3-41t^2+29.
+\end{align*}
+Their degrees are preserved, and in \(\mathbb F_{101}[t]\),
+\[
+ S\overline B+T\overline C=1,
+\]
+where
+\begin{align*}
+ S&=-25t^5-47t^4+39t^3+25t^2-45t+20,\\
+ T&=41t^3+27t^2-16t+11.
+\end{align*}
+It follows that \(B\) and \(C\) have no common root over
+\(\mathbb C\), so this branch fails by order eight. Both branches
+are excluded, proving the stated result.
+
+\paragraph{An explicit lower order false lead.}
+Set \(q=0\), \(c=-3b\), and take the positive square roots in
+\[
+ b^2=\frac{98510}{49370041},\qquad
+ p^2=\frac{27079127}{11848809840}.
+\]
+Then the first five inertia derivatives vanish, but
+\[
+ I^{(6)}=\frac{61380737164782664711487}{284298446614573671840000000}>0.
+\]
+The first horizontal distance has derivative \(r_{12}'=2p>0\), so the
+shape is changing. This provides a control beyond the square's
+stretching example.
+
+\newpage
+\section{A continuous family of rectangles}\label{sec:family}
+
+\paragraph{Interval result.}
+Let four identical positive masses form a rectangle at an instant, and
+let \(\rho\) be its short side divided by its long side. If
+\[
+ \frac{7399}{10200}\le\rho\le\frac{7599}{9800},
+ \qquad\text{approximately }0.7254\le\rho\le0.7754,
+\]
+no centered real planar velocity makes all eight inertia derivatives
+vanish. Thus a solution with constant inertia cannot pass through any
+rectangle in this interval. This is a calculation with the aspect ratio
+kept symbolic. It covers every real ratio in the interval, including
+irrational ratios.
+
+\paragraph{Parameter and linear reduction.}
+Take half sides \(x=1-u^2\) and \(y=2u\), where \(0<u<1\).
+The half diagonal is \(1+u^2\). For a corner \((X,Y)\), all centered
+velocities again have the form
+\[
+ v(X,Y)=(aX+bY+p\sigma,\;cX+dY+q\sigma),\qquad
+ \sigma=\frac{XY}{xy}.
+\]
+Summing the horizontal, vertical, and diagonal pairs gives
+\[
+ I'=8(x^2a+y^2d),\qquad
+ I'''=-2\left(\frac ax+\frac dy+
+                    \frac{x^2a+y^2d}{(x^2+y^2)^{3/2}}\right).
+\]
+Under \(I'=0\), the two linear conditions have determinant
+\((x^3-y^3)/(xy)\). Hence a nonsquare rectangle requires \(a=d=0\).
+The symbolic force expansion then gives
+\[
+ I^{(5)}=36pq\left(\frac{b}{y^3}+\frac{c}{x^3}\right).
+\]
+All three branches must be retained for a general rectangle. The
+interval proof uses
+\[
+ J=\left[\frac{49}{100},\frac{51}{100}\right]
+\]
+for \(u\). The decreasing function \((1-u^2)/(2u)\) maps \(J\)
+onto the stated interval for \(\rho\).
+
+\paragraph{The branches \(p=0\) and \(q=0\).}
+When \(b\ne0\), set \(t=c/b\) and solve \(I''=I^{(4)}=0\) for
+\(b^2\) and the remaining squared mode. Cramer's numerator for \(b^2\)
+is independent of \(t\) and is nonzero on \(J\). A zero determinant
+therefore makes those original equations inconsistent, rather than
+creating an omitted velocity. Away from that determinant, substitute
+the squared modes into \(I^{(6)}\) and \(I^{(8)}\). Their normalized
+numerators have degrees 4 and 6 in \(t\). The resultants in \(t\) are
+nonzero throughout \(J\). The computation also checks that every
+normalization divisor stays nonzero throughout \(J\).
+
+The two resultants have the following sizes. The interval certificate
+records the large coefficients and isolates their real parameter roots.
+\begin{center}
+\begin{tabular}{c r r}
+\hline
+Branch&Resultant degree in \(u\)&Largest factor degree\\
+\hline
+\(p=0\)&714&347\\
+\(q=0\)&706&347\\
+\hline
+\end{tabular}
+\end{center}
+For \(b=0\), the program separately solves the two initial even
+constraints for \(c^2\) and the remaining squared mode. The determinant
+and the resulting sixth derivative are nonzero on \(J\), excluding
+this case as well.
+
+\paragraph{The mixed branch.}
+Suppose \(pq\ne0\). The fifth derivative forces
+\(c=-x^3b/y^3\). If \(b\ne0\), the seventh derivative factors as
+\(pqb\) times a linear expression in \(b^2,p^2,q^2\). Together with
+\(I''=I^{(4)}=0\), this gives a nonsingular linear system on \(J\).
+Its unique value of \(p^2\) is strictly negative throughout \(J\),
+contradicting real velocities. If \(b=0\), then \(c=0\). Solving the
+first two even constraints for \(p^2,q^2\) gives a nonzero sixth
+derivative on \(J\). This exhausts the mixed branch.
+
+\paragraph{Exact interval verification.}
+Every required sign is certified by integer polynomial arithmetic.
+For a polynomial \(f\) of degree \(n\), the substitution
+\[
+ u=\frac{51z+49}{100(z+1)},\qquad z>0,
+\]
+maps the positive real axis onto the interior of \(J\). The polynomial
+\[
+ [100(z+1)]^n f\left(\frac{51z+49}{100(z+1)}\right)
+\]
+has zero coefficient sign changes for every factor used in the proof.
+Descartes' rule excludes positive roots. Direct checks exclude roots
+at both endpoints of \(J\). Applying this to each numerator and
+denominator fixes the sign of the corresponding rational function.
+In particular, both resultants are nonzero at every real \(u\in J\).
+No sampling argument or floating point estimate is used in this
+interval exclusion.
+
+\paragraph{Exact survey beyond the interval.}
+The general script also checks the following individual geometries.
+The counts list feasible real roots of the sixth derivative after the
+first two even constraints on the chart \(b\ne0\). Zero velocity
+cases and the mixed branch are checked separately. The last column
+is a certified upper bound, not a claim that the listed order is
+minimal.
+\begin{center}
+\begin{tabular}{r r r r}
+\hline
+Side ratio&\(p=0\) roots&\(q=0\) roots&Exclusion by order\\
+\hline
+\(119:120\)&0&0&7\\
+\(20:21\)&0&0&7\\
+\(207:224\)&0&0&7\\
+\(3:4\)&0&2&8\\
+\(8:15\)&0&2&8\\
+\(5:12\)&3&1&8\\
+\(7:24\)&4&0&8\\
+\(9:40\)&4&0&8\\
+\(19:180\)&4&0&8\\
+\(39:760\)&4&0&8\\
+\(199:19800\)&4&0&8\\
+\hline
+\end{tabular}
+\end{center}
+These isolated exclusions do not fill the gaps outside the proved
+continuous interval. The symbolic resultants have real zeros elsewhere
+in \(0<u<1\). Such zeros identify parameter values where this
+particular elimination needs further analysis. They do not establish
+physical velocities preserving inertia, or counterexamples to the
+conjecture.
+
+\newpage
+\section{Reproduction and independent checks}\label{sec:verification}
+
+The script \texttt{rectangle\_pilot.py} constructs the full velocity
+space, performs the reductions, verifies every positivity statement,
+counts roots exactly, and checks both rational coprimality and the
+modular certificate. Its optional \texttt{-{}-certificate}
+argument writes the polynomial coefficients and rational intervals to
+\texttt{rectangle\_certificate.json}. No numerical integration or
+floating point root search enters the exclusion.
+
+The separate module \texttt{taylor\_dynamics.py} expands Newton's
+equations directly. Write
+\(q_i(t)=\sum_n Q_{i,n}t^n\), and let \(S(t)=|q_i(t)-q_j(t)|^2\).
+If \(F(t)=S(t)^\alpha\), its coefficients obey
+\[
+ F_0=S_0^\alpha,\qquad
+ F_n=\frac{1}{nS_0}\sum_{k=1}^{n}
+       ((\alpha+1)k-n)S_kF_{n-k}.
+\]
+Use \(\alpha=-3/2\) for the force. Its coefficient at order \(n\)
+determines \(Q_{i,n+2}\) after division by \((n+1)(n+2)\).
+Inertia derivatives are computed by multiplying the position series.
+Independently expanding the positive potential with \(\alpha=-1/2\)
+checks \(I^{(n)}=2U^{(n-2)}\) for every computed \(n\ge3\).
+
+The script \texttt{rectangle\_family.py} accepts rational half sides
+with rational half diagonal, or rational values of \(u\), and checks
+all three velocity branches. It records both ratio and zero velocity
+cases. Its default survey produces \texttt{rectangle\_survey.json}.
+The script \texttt{rectangle\_symbolic.py} retains \(u\) symbolically,
+computes the resultants, and verifies the continuous interval
+certificate. Its polynomial ring calculation is compared with the
+independent position series implementation at two exact shapes
+through order eight.
+
+The test suite compares all position coefficients with a known circular
+binary through order eight, compares the first four inertia derivatives
+with the original pair formulas at a rational rectangle state, and
+checks energy conservation through order six at that state. The
+original unequal mass triangle and square controls also remain valid.
+Additional tests check exchange of the rectangle axes, completeness of
+the velocity branches, and rejection of interval certificates containing
+an interior or endpoint root. Ten tests pass.
+
+\paragraph{Next calculation.}
+Extend the exact sign analysis outside \(J\), isolating the real
+zeros of the resultants and the normalization factors. At each
+exceptional parameter, return to the original derivative equations
+before dividing by a vanishing factor. Determine whether the
+corresponding real velocity modes exist, then test higher derivatives
+when necessary. The square at \(u=\sqrt2-1\) uses its separate rank
+condition and the earlier square proof. The target remains a result
+covering every rectangle; that target has not yet been achieved.
+
+\paragraph{Literature and priority.}
+Derivative constraints and algebraic elimination already occur in
+Moeckel's three body proof~\cite{moeckel}. Schmah and Stoica study
+related constraints through generic vector fields and potentials
+using jet transversality~\cite{schmah}. Their genericity statements do
+not by themselves certify this fixed Newtonian rectangle calculation.
+The present computations make no claim of priority. A focused source
+search is not a complete literature review.
+
+\newpage
+\appendix
+\section{Exact numerator polynomials}\label{sec:polynomials}
+
+For \(A(t)=\sum_{k=0}^{4}A_kt^k\) and
+\(B(t)=\sum_{k=0}^{4}B_kt^k\), the coefficients are
+\begin{center}
+\small
+\begin{tabular}{r r r}
+\hline
+\(k\)&\(A_k\)&\(B_k\)\\
+\hline
+4&468229768442932537107&5267706939917413941807\\
+3&4836200788736419350528&20093448152609444579328\\
+2&4277141608441499430192&18919558004835343063392\\
+1&\(-8585492697706466230272\)&\(-5476073088150210281472\)\\
+0&\(-8473493909824215175168\)&\(-9484666156041579347968\)\\
+\hline
+\end{tabular}
+\end{center}
+For \(C(t)=\sum_{k=0}^{6}C_kt^k\), the coefficients are
+\begin{center}
+\small
+\begin{tabular}{r r}
+\hline
+\(k\)&\(C_k\)\\
+\hline
+6&1378478892213674646925694857510401\\
+5&7186212698617216005782313081747456\\
+4&9725086020873402449365621385960640\\
+3&\(-645057387763061028559956553236480\)\\
+2&\(-5825770931958533723116932977295360\)\\
+1&455398685418791307848206207942656\\
+0&1236317051920445582648519558168576\\
+\hline
+\end{tabular}
+\end{center}
+The exact coefficient lists, in descending powers, are also stored in
+\texttt{rectangle\_certificate.json} and regenerated from Newton's
+equations by the pilot script.
+
+\begin{thebibliography}{2}
 \bibitem{moeckel}
 R. Moeckel, \emph{A proof of Saari's conjecture for the three body
 problem in \(\mathbb{R}^d\)}, Discrete and Continuous Dynamical Systems S
 1 (2008), pages 631 to 646.
 \href{https://doi.org/10.3934/dcdss.2008.1.631}{Published article}.
+\bibitem{schmah}
+T. Schmah and C. Stoica, \emph{Saari's conjecture is true for generic
+vector fields}, Transactions of the American Mathematical Society
+359 (2007), pages 4429 to 4448.
+\href{https://www.cs.toronto.edu/~schmah/pubs/SchSt07_Saari.pdf}{Author copy}.
 \end{thebibliography}
 \end{document}

@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "scope": "Four unit masses at (3,4), (-3,4), (-3,-4), (3,-4), with G = 1",
+  "conclusion": "No centered real velocity makes inertia derivatives one through eight all vanish",
+  "coefficient_order": "Descending powers of t = c/b",
+  "feasible_ratio_polynomial": [
+    11483937,
+    70170624,
+    80077312
+  ],
+  "feasible_ratio_outer_interval": [
+    "-23/5",
+    "-759/500"
+  ],
+  "positive_mode_coefficients": {
+    "p_squared": [
+      1027902960,
+      -358318080,
+      1522728960
+    ],
+    "q_squared": [
+      278652960,
+      -358318080,
+      190728960
+    ]
+  },
+  "branch_p_zero": {
+    "b_squared": "489285/(32*(580527*t**2 - 746496*t + 397352))",
+    "q_squared": "-(11483937*t**2 + 70170624*t + 80077312)/(480*(580527*t**2 - 746496*t + 397352))",
+    "sixth_primitive_numerator": [
+      468229768442932537107,
+      4836200788736419350528,
+      4277141608441499430192,
+      -8585492697706466230272,
+      -8473493909824215175168
+    ],
+    "sixth_roots_in_outer_interval": 0
+  },
+  "branch_q_zero": {
+    "b_squared": "98510/(4282929*t**2 - 1492992*t + 6344704)",
+    "p_squared": "-(11483937*t**2 + 70170624*t + 80077312)/(240*(4282929*t**2 - 1492992*t + 6344704))",
+    "sixth_primitive_numerator": [
+      5267706939917413941807,
+      20093448152609444579328,
+      18919558004835343063392,
+      -5476073088150210281472,
+      -9484666156041579347968
+    ],
+    "eighth_primitive_numerator": [
+      1378478892213674646925694857510401,
+      7186212698617216005782313081747456,
+      9725086020873402449365621385960640,
+      -645057387763061028559956553236480,
+      -5825770931958533723116932977295360,
+      455398685418791307848206207942656,
+      1236317051920445582648519558168576
+    ],
+    "ratios_surviving_order_seven": [
+      [
+        "-659/349",
+        "-980/519"
+      ],
+      [
+        "-691/441",
+        "-937/598"
+      ]
+    ],
+    "rational_polynomial_gcd": 1,
+    "bezout_mod_prime": {
+      "prime": 101,
+      "S": [
+        -25,
+        -47,
+        39,
+        25,
+        -45,
+        20
+      ],
+      "T": [
+        41,
+        27,
+        -16,
+        11
+      ],
+      "identity": "S * sixth + T * eighth = 1 modulo prime"
+    }
+  },
+  "changing_shape_control": {
+    "ratio": -3,
+    "b_squared": "98510/49370041",
+    "p_squared": "27079127/11848809840",
+    "q": 0,
+    "passes_through_order": 5,
+    "sixth_derivative": "61380737164782664711487/284298446614573671840000000",
+    "first_horizontal_distance_derivative": "2p > 0"
+  }
+}
