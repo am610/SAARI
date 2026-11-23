@@ -587,8 +587,10 @@ general mass velocity kernels, the rhombus series through order ten,
 the oblique metric at an irrational Cartesian height, and the modular
 rank lifting safeguards. The exceptional configuration controls also
 check the mass transition, critical endpoint, longer surviving
-velocities, and the completed exact CAS basis. The complete suite
-has 40 passing tests.
+velocities, and the completed exact CAS basis. Symbolic mass
+specializations agree with separate fixed mass dynamics, and the real
+mean velocity frame includes every angular direction. The complete
+suite has 52 passing tests.
 
 \newpage
 \section{Continuation beyond rectangles}
@@ -928,9 +930,65 @@ show that the order eight cutoff is sharp for this geometry.
 The completed exact inputs and outputs are saved in \path{audit/}.
 The source \path{central_triangle_global.py} checks their provenance,
 independent polynomial consistency, and rigid controls. It supports
-full exact replay with \texttt{--recompute}. A separate transformation
-witness for a proof assistant has not been exported. The result uses
-exact characteristic zero basis computations with reproducible inputs.
+full exact replay with \texttt{--recompute}. The result uses exact
+characteristic zero basis computations with reproducible inputs.
+
+\paragraph{A real mean velocity frame and an explicit witness.}
+For a nonzero real mean velocity write
+\(p=\rho\cos\theta\), \(q=\rho\sin\theta\), with \(\rho>0\), and set
+\[
+ a=\rho(X\cos\theta+Y\sin\theta),\qquad
+ t=\rho(Y\cos\theta-X\sin\theta),
+ \qquad b=\rho\cos3\theta,\quad c=\rho\sin3\theta.
+\]
+The triangle symmetry permits exact Fourier reduction to polynomials
+in \(X,Y,b,c,\omega,\mu\), with \(b^2+c^2=\rho^2\).
+The fourth condition becomes
+\[
+ A(X^2+Y^2)+2CX+B=0.
+\]
+Reduction by the second condition and division of the higher
+conditions only by \(\rho^2>0\) give six polynomial generators
+\(F_2,F_4,F_5,F_6,F_7,F_8\). Every real nonrigid velocity maps to
+a zero of these generators. This includes vertical mean velocities;
+there is no division by \(p\). The zero mean case is already rigid.
+
+At \(\mu=1\), a separate exact calculation gives the unit ideal in
+this frame. Six explicit multiplier polynomials \(U_j\) are saved in
+\path{audit/central_triangle_frame_mu_one_identity.json.gz}, satisfying
+\[
+ U_2F_2+U_4F_4+U_5F_5+U_6F_6+U_7F_7+U_8F_8=1
+ \quad\hbox{over }\mathbb Q(\sqrt3).
+\]
+The verifier \path{central_triangle_frame_audit.py} reconstructs the
+generators and checks this identity by rational polynomial arithmetic,
+reducing only by \(h^2=3\). It does not invoke Singular. This supplies
+an explicit arithmetic witness for the equal mass case. It has not
+been formalized in Lean.
+
+\paragraph{Symbolic mass diagnostics.}
+Exact equations over \(\mathbb Q(\sqrt3)(\mu)\) are now generated
+through order ten. The polynomial exporter clears only powers of
+\(\mu\) and nonzero constants. Thus no positive mass is discarded
+in preparing the symbolic input. Independent specialization checks
+use \(\mu=4/5,3/2,2\).
+
+A modular sweep at twelve rational mass ratios above \(\mu_*\)
+finds the order eight \(r^2+1\) obstruction in every sampled case.
+These computations are diagnostic only. In the real frame, a completed
+calculation modulo 101 with \(\mu\) retained as a polynomial variable
+gives a mass eliminator of degree 185 at order eight. Reducing the
+ninth and tenth conditions by this basis and continuing incrementally
+reduces the possible mass factor to
+\[
+ (\mu+3)(\mu+34h),\qquad h^2=3\quad\hbox{in characteristic }101.
+\]
+Here \(34=1/3\) in the finite coefficient field. A direct calculation
+modulo 103 returns the same factor, with \(1/3=-34\). This suggests a
+specific exact elimination target, but does not establish an identity
+in characteristic zero or exclude any further positive mass in this
+note. The completed continuation and its inputs are recorded in
+\path{central_triangle_mass_elimination.json}.
 
 This settles the equal mass triangle and center configuration inside
 \(\Phi=0\), as well as the earlier stated interval of central mass ratios.

@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "scope": "All centered real velocities at the equilateral triangle with central mass one",
+  "identity_verified": true,
+  "arithmetic_backend": "python-flint rational multivariate polynomials",
+  "coefficient_relation": "h**2=3",
+  "identity_target_nonzero": true,
+  "source_equations": "central_triangle_symbolic_equations.json",
+  "source_sha256": "3d1295b032ec51da555f4fe7c92538ad85d2651ad3ef3825e733a795b985d5c4",
+  "source_script_sha256": "66eca7bfb1bcedf38fb4a0c90422acbce7115669defaaf75735f89bd380e1786",
+  "witness_archive": "audit/central_triangle_frame_mu_one_identity.json.gz",
+  "witness_sha256": "3c71c0d969317eb5f249e0f1092d227b0f6c69459d4a61465d31e0262e3fde82",
+  "multiplier_term_counts": [
+    1126,
+    2788,
+    1122,
+    766,
+    312,
+    74
+  ],
+  "checked_through_derivative": 8,
+  "nonzero_mean_branch_excluded_by_identity": true,
+  "zero_mean_branch": "The fourth identity is alpha*(a**2+t**2)=0 with alpha=9+3*sqrt(3)>0",
+  "all_centered_velocities_at_mass_one_proved": true,
+  "all_positive_masses_proved": false,
+  "lean_formalization_completed": false,
+  "verification_seconds": 14.36
+}

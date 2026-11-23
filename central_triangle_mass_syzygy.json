@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "scope": "Attempt to construct a characteristic zero multiplier identity for all central masses",
+  "target": "(mu+3)*(3*mu+sqrt(3))",
+  "source_equations": "central_triangle_symbolic_order_ten.json",
+  "source_sha256": "c7ea8cf812166e77786128f46a6a211bbe096bc9d170135a531d450ffd24d1b8",
+  "script_sha256": "d1ee6523dd2be5429821d16d98be5daf63680197614a1fb3453f7eccb1a1d9de",
+  "status": "timeout",
+  "all_positive_masses_proved": false,
+  "independent_multiplier_verification_completed": false,
+  "timeout_seconds": 300,
+  "cas_pid": 73063,
+  "partial_stdout": "SYZYGY_START\n",
+  "elapsed_seconds": 300.099
+}

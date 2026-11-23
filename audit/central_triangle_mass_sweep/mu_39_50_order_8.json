@@ -1,0 +1,2930 @@
+{
+  "schema": 1,
+  "identity": {
+    "geometry": "Three unit outer masses at an equilateral triangle of radius one and a central mass mu>0",
+    "full_centered_velocity_dimension": 6,
+    "after_first_constraint_dimension": 5,
+    "velocity_definition": "v_outer=[[a,t-omega],[t+omega,-a]]*q+(p,q); v_center=-3*(p,q)/mu",
+    "central_acceleration_coefficient": "mu + sqrt(3)/3",
+    "generic_constraint_rank": 1,
+    "lies_in_general_Phi_zero": true,
+    "full_first_derivative": "3*a + 3*trace_half + sqrt(3)*(-sqrt(3)*a/2 - omega/2 + q - t/2 + sqrt(3)*trace_half/2) - sqrt(3)*(sqrt(3)*a/2 - omega/2 + q - t/2 - sqrt(3)*trace_half/2)",
+    "full_third_derivative": "-2*trace_half*(3*mu + sqrt(3))",
+    "second_derivative": "6*a**2 - 6*mu + 6*omega**2 + 6*t**2 + 6*(1 + 3/mu)*(p**2 + q**2) - 2*sqrt(3)",
+    "fourth_plus_lambda_second": "(a**2 + t**2)*(9*mu + 3*sqrt(3)) + (18*mu + 54)*(a*p - q*t) + (mu + 3)*(p**2 + q**2)*(9*mu + 2*sqrt(3) + 9)/mu",
+    "alpha": "9*mu + 3*sqrt(3)",
+    "beta": "(mu + 3)*(9*mu + 2*sqrt(3) + 9)/mu",
+    "gamma": "9*mu + 27",
+    "block_determinant": "(-162 + 45*sqrt(3))*(mu + 3)*(mu - 64*sqrt(3)/249 - 27/83)/mu",
+    "critical_mass": "27/83 + 64*sqrt(3)/249",
+    "strict_positive_mass_interval": "0<mu<(81+64*sqrt(3))/249",
+    "conclusion_below_transition": "The first four inertia conditions force a=t=p=q=0 and omega**2=mu+1/sqrt(3), hence rigid rotation",
+    "equal_mass_fourth_test_inconclusive": true,
+    "all_positive_central_masses_proved": false
+  },
+  "central_mass": "39/50",
+  "critical_semidefinite_kernel": false,
+  "scope": "Exact derivative equations for this mass ratio",
+  "equations_only_certificate": true,
+  "computed_through_order": 8,
+  "derivatives": [
+    {
+      "inertia_derivative_order": 1,
+      "terms": []
+    },
+    {
+      "inertia_derivative_order": 2,
+      "terms": [
+        {
+          "powers": [
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          "coefficient": "6"
+        },
+        {
+          "powers": [
+            0,
+            2,
+            0,
+            0,
+            0
+          ],
+          "coefficient": "6"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            2,
+            0,
+            0
+          ],
+          "coefficient": "6"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            0,
+            2,
+            0
+          ],
+          "coefficient": "378/13"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            0,
+            0,
+            2
+          ],
+          "coefficient": "378/13"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "coefficient": "-117/25 - 2*sqrt(3)"
+        }
+      ]
+    },
+    {
+      "inertia_derivative_order": 3,
+      "terms": []
+    },
+    {
+      "inertia_derivative_order": 4,
+      "terms": [
+        {
+          "powers": [
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          "coefficient": "sqrt(3) + 117/50"
+        },
+        {
+          "powers": [
+            1,
+            0,
+            0,
+            1,
+            0
+          ],
+          "coefficient": "1701/25"
+        },
+        {
+          "powers": [
+            0,
+            2,
+            0,
+            0,
+            0
+          ],
+          "coefficient": "sqrt(3) + 117/50"
+        },
+        {
+          "powers": [
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          "coefficient": "-1701/25"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            2,
+            0,
+            0
+          ],
+          "coefficient": "-117/25 - 2*sqrt(3)"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            0,
+            2,
+            0
+          ],
+          "coefficient": "35721/650"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            0,
+            0,
+            2
+          ],
+          "coefficient": "35721/650"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "coefficient": "78*sqrt(3)/25 + 7063/1250"
+        }
+      ]
+    },
+    {
+      "inertia_derivative_order": 5,
+      "terms": [
+        {
+          "powers": [
+            3,
+            0,
+            0,
+            0,
+            0
+          ],
+          "coefficient": "-351/20 + 15*sqrt(3)/2"
+        },
+        {
+          "powers": [
+            2,
+            0,
+            0,
+            1,
+            0
+          ],
+          "coefficient": "-5103/100"
+        },
+        {
+          "powers": [
+            1,
+            2,
+            0,
+            0,
+            0
+          ],
+          "coefficient": "1053/20 - 45*sqrt(3)/2"
+        },
+        {
+          "powers": [
+            1,
+            1,
+            0,
+            0,
+            1
+          ],
+          "coefficient": "-5103/50"
+        },
+        {
+          "powers": [
+            1,
+            0,
+            1,
+            0,
+            1
+          ],
+          "coefficient": "10206/25"
+        },
+        {
+          "powers": [
+            1,
+            0,
+            0,
+            2,
+            0
+          ],
+          "coefficient": "-321489/1300"
+        },
+        {
+          "powers": [
+            1,
+            0,
+            0,
+            0,
+            2
+          ],
+          "coefficient": "321489/1300"
+        },
+        {
+          "powers": [
+            0,
+            2,
+            0,
+            1,
+            0
+          ],
+          "coefficient": "5103/100"
+        },
+        {
+          "powers": [
+            0,
+            1,
+            1,
+            1,
+            0
+          ],
+          "coefficient": "10206/25"
+        },
+        {
+          "powers": [
+            0,
+            1,
+            0,
+            1,
+            1
+          ],
+          "coefficient": "-321489/650"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            0,
+            3,
+            0
+          ],
+          "coefficient": "-6751269/3380"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            0,
+            1,
+            2
+          ],
+          "coefficient": "20253807/3380"
+        }
+      ]
+    },
+    {
+      "inertia_derivative_order": 6,
+      "terms": [
+        {
+          "powers": [
+            4,
+            0,
+            0,
+            0,
+            0
+          ],
+          "coefficient": "27*sqrt(3)/4 + 3159/200"
+        },
+        {
+          "powers": [
+            3,
+            0,
+            0,
+            1,
+            0
+          ],
+          "coefficient": "5103/10"
+        },
+        {
+          "powers": [
+            2,
+            2,
+            0,
+            0,
+            0
+          ],
+          "coefficient": "27*sqrt(3)/2 + 3159/100"
+        },
+        {
+          "powers": [
+            2,
+            1,
+            1,
+            0,
+            0
+          ],
+          "coefficient": "-3159/5 + 270*sqrt(3)"
+        },
+        {
+          "powers": [
+            2,
+            1,
+            0,
+            0,
+            1
+          ],
+          "coefficient": "-5103/10"
+        },
+        {
+          "powers": [
+            2,
+            0,
+            2,
+            0,
+            0
+          ],
+          "coefficient": "-1053/25 - 18*sqrt(3)"
+        },
+        {
+          "powers": [
+            2,
+            0,
+            1,
+            0,
+            1
+          ],
+          "coefficient": "5103/25"
+        },
+        {
+          "powers": [
+            2,
+            0,
+            0,
+            2,
+            0
+          ],
+          "coefficient": "13181049/1300"
+        },
+        {
+          "powers": [
+            2,
+            0,
+            0,
+            0,
+            2
+          ],
+          "coefficient": "-9323181/1300"
+        },
+        {
+          "powers": [
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          "coefficient": "897*sqrt(3)/25 + 560483/2500"
+        },
+        {
+          "powers": [
+            1,
+            2,
+            0,
+            1,
+            0
+          ],
+          "coefficient": "5103/10"
+        },
+        {
+          "powers": [
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "coefficient": "-10206/25"
+        },
+        {
+          "powers": [
+            1,
+            1,
+            0,
+            1,
+            1
+          ],
+          "coefficient": "-2250423/65"
+        },
+        {
+          "powers": [
+            1,
+            0,
+            2,
+            1,
+            0
+          ],
+          "coefficient": "-71442/25"
+        },
+        {
+          "powers": [
+            1,
+            0,
+            1,
+            1,
+            1
+          ],
+          "coefficient": "-642978/325"
+        },
+        {
+          "powers": [
+            1,
+            0,
+            0,
+            3,
+            0
+          ],
+          "coefficient": "20253807/1690"
+        },
+        {
+          "powers": [
+            1,
+            0,
+            0,
+            1,
+            2
+          ],
+          "coefficient": "20253807/1690"
+        },
+        {
+          "powers": [
+            1,
+            0,
+            0,
+            1,
+            0
+          ],
+          "coefficient": "13041*sqrt(3)/25 + 86751/50"
+        },
+        {
+          "powers": [
+            0,
+            4,
+            0,
+            0,
+            0
+          ],
+          "coefficient": "27*sqrt(3)/4 + 3159/200"
+        },
+        {
+          "powers": [
+            0,
+            3,
+            1,
+            0,
+            0
+          ],
+          "coefficient": "1053/5 - 90*sqrt(3)"
+        },
+        {
+          "powers": [
+            0,
+            3,
+            0,
+            0,
+            1
+          ],
+          "coefficient": "-5103/10"
+        },
+        {
+          "powers": [
+            0,
+            2,
+            2,
+            0,
+            0
+          ],
+          "coefficient": "-1053/25 - 18*sqrt(3)"
+        },
+        {
+          "powers": [
+            0,
+            2,
+            1,
+            0,
+            1
+          ],
+          "coefficient": "-5103/25"
+        },
+        {
+          "powers": [
+            0,
+            2,
+            0,
+            2,
+            0
+          ],
+          "coefficient": "-9323181/1300"
+        },
+        {
+          "powers": [
+            0,
+            2,
+            0,
+            0,
+            2
+          ],
+          "coefficient": "13181049/1300"
+        },
+        {
+          "powers": [
+            0,
+            2,
+            0,
+            0,
+            0
+          ],
+          "coefficient": "897*sqrt(3)/25 + 560483/2500"
+        },
+        {
+          "powers": [
+            0,
+            1,
+            2,
+            0,
+            1
+          ],
+          "coefficient": "71442/25"
+        },
+        {
+          "powers": [
+            0,
+            1,
+            1,
+            2,
+            0
+          ],
+          "coefficient": "321489/325"
+        },
+        {
+          "powers": [
+            0,
+            1,
+            1,
+            0,
+            2
+          ],
+          "coefficient": "-321489/325"
+        },
+        {
+          "powers": [
+            0,
+            1,
+            0,
+            2,
+            1
+          ],
+          "coefficient": "-20253807/1690"
+        },
+        {
+          "powers": [
+            0,
+            1,
+            0,
+            0,
+            3
+          ],
+          "coefficient": "-20253807/1690"
+        },
+        {
+          "powers": [
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          "coefficient": "-86751/50 - 13041*sqrt(3)/25"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            4,
+            0,
+            0
+          ],
+          "coefficient": "18*sqrt(3) + 1053/25"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            2,
+            2,
+            0
+          ],
+          "coefficient": "-321489/325"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            2,
+            0,
+            2
+          ],
+          "coefficient": "-321489/325"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            2,
+            0,
+            0
+          ],
+          "coefficient": "-120071/1250 - 1326*sqrt(3)/25"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            1,
+            2,
+            1
+          ],
+          "coefficient": "-60761421/845"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            1,
+            0,
+            3
+          ],
+          "coefficient": "20253807/845"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            0,
+            4,
+            0
+          ],
+          "coefficient": "3827969523/439400"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            0,
+            2,
+            2
+          ],
+          "coefficient": "3827969523/219700"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            0,
+            2,
+            0
+          ],
+          "coefficient": "250047*sqrt(3)/650 + 67834179/32500"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            0,
+            0,
+            4
+          ],
+          "coefficient": "3827969523/439400"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            0,
+            0,
+            2
+          ],
+          "coefficient": "250047*sqrt(3)/650 + 67834179/32500"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "coefficient": "64756*sqrt(3)/1875 + 940914/15625"
+        }
+      ]
+    },
+    {
+      "inertia_derivative_order": 7,
+      "terms": [
+        {
+          "powers": [
+            5,
+            0,
+            0,
+            0,
+            0
+          ],
+          "coefficient": "-2457/16 + 525*sqrt(3)/8"
+        },
+        {
+          "powers": [
+            4,
+            0,
+            0,
+            1,
+            0
+          ],
+          "coefficient": "-127575/16"
+        },
+        {
+          "powers": [
+            3,
+            2,
+            0,
+            0,
+            0
+          ],
+          "coefficient": "2457/8 - 525*sqrt(3)/4"
+        },
+        {
+          "powers": [
+            3,
+            1,
+            0,
+            0,
+            1
+          ],
+          "coefficient": "96957/4"
+        },
+        {
+          "powers": [
+            3,
+            0,
+            2,
+            0,
+            0
+          ],
+          "coefficient": "4563/2 - 975*sqrt(3)"
+        },
+        {
+          "powers": [
+            3,
+            0,
+            1,
+            0,
+            1
+          ],
+          "coefficient": "5103"
+        },
+        {
+          "powers": [
+            3,
+            0,
+            0,
+            2,
+            0
+          ],
+          "coefficient": "-2464749/104"
+        },
+        {
+          "powers": [
+            3,
+            0,
+            0,
+            0,
+            2
+          ],
+          "coefficient": "-535815/104"
+        },
+        {
+          "powers": [
+            3,
+            0,
+            0,
+            0,
+            0
+          ],
+          "coefficient": "-617259/1000"
+        },
+        {
+          "powers": [
+            2,
+            2,
+            0,
+            1,
+            0
+          ],
+          "coefficient": "321489/8"
+        },
+        {
+          "powers": [
+            2,
+            1,
+            1,
+            1,
+            0
+          ],
+          "coefficient": "5103"
+        },
+        {
+          "powers": [
+            2,
+            1,
+            0,
+            1,
+            1
+          ],
+          "coefficient": "-964467/52"
+        },
+        {
+          "powers": [
+            2,
+            0,
+            2,
+            1,
+            0
+          ],
+          "coefficient": "5103/2"
+        },
+        {
+          "powers": [
+            2,
+            0,
+            1,
+            1,
+            1
+          ],
+          "coefficient": "4500846/13"
+        },
+        {
+          "powers": [
+            2,
+            0,
+            0,
+            3,
+            0
+          ],
+          "coefficient": "-155279187/1352"
+        },
+        {
+          "powers": [
+            2,
+            0,
+            0,
+            1,
+            2
+          ],
+          "coefficient": "222791877/1352"
+        },
+        {
+          "powers": [
+            2,
+            0,
+            0,
+            1,
+            0
+          ],
+          "coefficient": "-34093143/5000 - 39123*sqrt(3)/200"
+        },
+        {
+          "powers": [
+            1,
+            4,
+            0,
+            0,
+            0
+          ],
+          "coefficient": "7371/16 - 1575*sqrt(3)/8"
+        },
+        {
+          "powers": [
+            1,
+            3,
+            0,
+            0,
+            1
+          ],
+          "coefficient": "-117369/4"
+        },
+        {
+          "powers": [
+            1,
+            2,
+            2,
+            0,
+            0
+          ],
+          "coefficient": "-13689/2 + 2925*sqrt(3)"
+        },
+        {
+          "powers": [
+            1,
+            2,
+            1,
+            0,
+            1
+          ],
+          "coefficient": "5103"
+        },
+        {
+          "powers": [
+            1,
+            2,
+            0,
+            2,
+            0
+          ],
+          "coefficient": "3536379/104"
+        },
+        {
+          "powers": [
+            1,
+            2,
+            0,
+            0,
+            2
+          ],
+          "coefficient": "5465313/104"
+        },
+        {
+          "powers": [
+            1,
+            2,
+            0,
+            0,
+            0
+          ],
+          "coefficient": "1851777/1000"
+        },
+        {
+          "powers": [
+            1,
+            1,
+            2,
+            0,
+            1
+          ],
+          "coefficient": "5103"
+        },
+        {
+          "powers": [
+            1,
+            1,
+            1,
+            2,
+            0
+          ],
+          "coefficient": "4500846/13"
+        },
+        {
+          "powers": [
+            1,
+            1,
+            1,
+            0,
+            2
+          ],
+          "coefficient": "-4500846/13"
+        },
+        {
+          "powers": [
+            1,
+            1,
+            0,
+            2,
+            1
+          ],
+          "coefficient": "-60761421/676"
+        },
+        {
+          "powers": [
+            1,
+            1,
+            0,
+            0,
+            3
+          ],
+          "coefficient": "-60761421/676"
+        },
+        {
+          "powers": [
+            1,
+            1,
+            0,
+            0,
+            1
+          ],
+          "coefficient": "-34093143/2500 - 39123*sqrt(3)/100"
+        },
+        {
+          "powers": [
+            1,
+            0,
+            3,
+            0,
+            1
+          ],
+          "coefficient": "-20412"
+        },
+        {
+          "powers": [
+            1,
+            0,
+            2,
+            2,
+            0
+          ],
+          "coefficient": "321489/26"
+        },
+        {
+          "powers": [
+            1,
+            0,
+            2,
+            0,
+            2
+          ],
+          "coefficient": "-321489/26"
+        },
+        {
+          "powers": [
+            1,
+            0,
+            1,
+            2,
+            1
+          ],
+          "coefficient": "20253807/169"
+        },
+        {
+          "powers": [
+            1,
+            0,
+            1,
+            0,
+            3
+          ],
+          "coefficient": "20253807/169"
+        },
+        {
+          "powers": [
+            1,
+            0,
+            1,
+            0,
+            1
+          ],
+          "coefficient": "141183*sqrt(3)/25 + 10670373/625"
+        },
+        {
+          "powers": [
+            1,
+            0,
+            0,
+            4,
+            0
+          ],
+          "coefficient": "-31899746025/35152"
+        },
+        {
+          "powers": [
+            1,
+            0,
+            0,
+            2,
+            2
+          ],
+          "coefficient": "80387359983/17576"
+        },
+        {
+          "powers": [
+            1,
+            0,
+            0,
+            2,
+            0
+          ],
+          "coefficient": "-3353451759/65000 - 9966159*sqrt(3)/2600"
+        },
+        {
+          "powers": [
+            1,
+            0,
+            0,
+            0,
+            4
+          ],
+          "coefficient": "-21691827297/35152"
+        },
+        {
+          "powers": [
+            1,
+            0,
+            0,
+            0,
+            2
+          ],
+          "coefficient": "9966159*sqrt(3)/2600 + 3353451759/65000"
+        },
+        {
+          "powers": [
+            0,
+            4,
+            0,
+            1,
+            0
+          ],
+          "coefficient": "-86751/16"
+        },
+        {
+          "powers": [
+            0,
+            3,
+            1,
+            1,
+            0
+          ],
+          "coefficient": "5103"
+        },
+        {
+          "powers": [
+            0,
+            3,
+            0,
+            1,
+            1
+          ],
+          "coefficient": "-964467/52"
+        },
+        {
+          "powers": [
+            0,
+            2,
+            2,
+            1,
+            0
+          ],
+          "coefficient": "-5103/2"
+        },
+        {
+          "powers": [
+            0,
+            2,
+            1,
+            1,
+            1
+          ],
+          "coefficient": "-4500846/13"
+        },
+        {
+          "powers": [
+            0,
+            2,
+            0,
+            3,
+            0
+          ],
+          "coefficient": "-33756345/1352"
+        },
+        {
+          "powers": [
+            0,
+            2,
+            0,
+            1,
+            2
+          ],
+          "coefficient": "344314719/1352"
+        },
+        {
+          "powers": [
+            0,
+            2,
+            0,
+            1,
+            0
+          ],
+          "coefficient": "39123*sqrt(3)/200 + 34093143/5000"
+        },
+        {
+          "powers": [
+            0,
+            1,
+            3,
+            1,
+            0
+          ],
+          "coefficient": "-20412"
+        },
+        {
+          "powers": [
+            0,
+            1,
+            2,
+            1,
+            1
+          ],
+          "coefficient": "321489/13"
+        },
+        {
+          "powers": [
+            0,
+            1,
+            1,
+            3,
+            0
+          ],
+          "coefficient": "20253807/169"
+        },
+        {
+          "powers": [
+            0,
+            1,
+            1,
+            1,
+            2
+          ],
+          "coefficient": "20253807/169"
+        },
+        {
+          "powers": [
+            0,
+            1,
+            1,
+            1,
+            0
+          ],
+          "coefficient": "141183*sqrt(3)/25 + 10670373/625"
+        },
+        {
+          "powers": [
+            0,
+            1,
+            0,
+            3,
+            1
+          ],
+          "coefficient": "24243806979/8788"
+        },
+        {
+          "powers": [
+            0,
+            1,
+            0,
+            1,
+            3
+          ],
+          "coefficient": "-29347766343/8788"
+        },
+        {
+          "powers": [
+            0,
+            1,
+            0,
+            1,
+            1
+          ],
+          "coefficient": "-3353451759/32500 - 9966159*sqrt(3)/1300"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            2,
+            3,
+            0
+          ],
+          "coefficient": "6751269/26"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            2,
+            1,
+            2
+          ],
+          "coefficient": "-20253807/26"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            0,
+            5,
+            0
+          ],
+          "coefficient": "-187570506627/456976"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            0,
+            3,
+            2
+          ],
+          "coefficient": "187570506627/228488"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            0,
+            3,
+            0
+          ],
+          "coefficient": "-22339949121/169000 - 24754653*sqrt(3)/845"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            0,
+            1,
+            4
+          ],
+          "coefficient": "562711519881/456976"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            0,
+            1,
+            2
+          ],
+          "coefficient": "74263959*sqrt(3)/845 + 67019847363/169000"
+        }
+      ]
+    },
+    {
+      "inertia_derivative_order": 8,
+      "terms": [
+        {
+          "powers": [
+            6,
+            0,
+            0,
+            0,
+            0
+          ],
+          "coefficient": "12645*sqrt(3)/16 + 295893/160"
+        },
+        {
+          "powers": [
+            5,
+            0,
+            0,
+            1,
+            0
+          ],
+          "coefficient": "1393119/80"
+        },
+        {
+          "powers": [
+            4,
+            2,
+            0,
+            0,
+            0
+          ],
+          "coefficient": "-698139/32 - 149175*sqrt(3)/16"
+        },
+        {
+          "powers": [
+            4,
+            1,
+            1,
+            0,
+            0
+          ],
+          "coefficient": "-66339/8 + 14175*sqrt(3)/4"
+        },
+        {
+          "powers": [
+            4,
+            1,
+            0,
+            0,
+            1
+          ],
+          "coefficient": "107163/16"
+        },
+        {
+          "powers": [
+            4,
+            0,
+            2,
+            0,
+            0
+          ],
+          "coefficient": "-9477/8 - 2025*sqrt(3)/4"
+        },
+        {
+          "powers": [
+            4,
+            0,
+            1,
+            0,
+            1
+          ],
+          "coefficient": "-1546209/8"
+        },
+        {
+          "powers": [
+            4,
+            0,
+            0,
+            2,
+            0
+          ],
+          "coefficient": "116700507/416"
+        },
+        {
+          "powers": [
+            4,
+            0,
+            0,
+            0,
+            2
+          ],
+          "coefficient": "-58832487/416"
+        },
+        {
+          "powers": [
+            4,
+            0,
+            0,
+            0,
+            0
+          ],
+          "coefficient": "85293*sqrt(3)/200 + 35930979/5000"
+        },
+        {
+          "powers": [
+            3,
+            2,
+            0,
+            1,
+            0
+          ],
+          "coefficient": "-107163/8"
+        },
+        {
+          "powers": [
+            3,
+            1,
+            1,
+            1,
+            0
+          ],
+          "coefficient": "-1638063/2"
+        },
+        {
+          "powers": [
+            3,
+            1,
+            0,
+            1,
+            1
+          ],
+          "coefficient": "-33756345/52"
+        },
+        {
+          "powers": [
+            3,
+            0,
+            2,
+            1,
+            0
+          ],
+          "coefficient": "-137781/2"
+        },
+        {
+          "powers": [
+            3,
+            0,
+            1,
+            1,
+            1
+          ],
+          "coefficient": "-2893401/26"
+        },
+        {
+          "powers": [
+            3,
+            0,
+            0,
+            3,
+            0
+          ],
+          "coefficient": "465837561/104"
+        },
+        {
+          "powers": [
+            3,
+            0,
+            0,
+            1,
+            2
+          ],
+          "coefficient": "-13063705515/1352"
+        },
+        {
+          "powers": [
+            3,
+            0,
+            0,
+            1,
+            0
+          ],
+          "coefficient": "1804761*sqrt(3)/100 + 132239142/625"
+        },
+        {
+          "powers": [
+            2,
+            4,
+            0,
+            0,
+            0
+          ],
+          "coefficient": "162675*sqrt(3)/16 + 761319/32"
+        },
+        {
+          "powers": [
+            2,
+            3,
+            1,
+            0,
+            0
+          ],
+          "coefficient": "-22113/4 + 4725*sqrt(3)/2"
+        },
+        {
+          "powers": [
+            2,
+            3,
+            0,
+            0,
+            1
+          ],
+          "coefficient": "-535815/8"
+        },
+        {
+          "powers": [
+            2,
+            2,
+            2,
+            0,
+            0
+          ],
+          "coefficient": "-9477/4 - 2025*sqrt(3)/2"
+        },
+        {
+          "powers": [
+            2,
+            2,
+            1,
+            0,
+            1
+          ],
+          "coefficient": "4822335/4"
+        },
+        {
+          "powers": [
+            2,
+            2,
+            0,
+            2,
+            0
+          ],
+          "coefficient": "8680203/208"
+        },
+        {
+          "powers": [
+            2,
+            2,
+            0,
+            0,
+            2
+          ],
+          "coefficient": "49187817/208"
+        },
+        {
+          "powers": [
+            2,
+            2,
+            0,
+            0,
+            0
+          ],
+          "coefficient": "85293*sqrt(3)/100 + 35930979/2500"
+        },
+        {
+          "powers": [
+            2,
+            1,
+            3,
+            0,
+            0
+          ],
+          "coefficient": "72657 - 31050*sqrt(3)"
+        },
+        {
+          "powers": [
+            2,
+            1,
+            2,
+            0,
+            1
+          ],
+          "coefficient": "137781/2"
+        },
+        {
+          "powers": [
+            2,
+            1,
+            1,
+            2,
+            0
+          ],
+          "coefficient": "-2893401/4"
+        },
+        {
+          "powers": [
+            2,
+            1,
+            1,
+            0,
+            2
+          ],
+          "coefficient": "-43401015/52"
+        },
+        {
+          "powers": [
+            2,
+            1,
+            1,
+            0,
+            0
+          ],
+          "coefficient": "-75925107/2500"
+        },
+        {
+          "powers": [
+            2,
+            1,
+            0,
+            2,
+            1
+          ],
+          "coefficient": "-42472233279/1352"
+        },
+        {
+          "powers": [
+            2,
+            1,
+            0,
+            0,
+            3
+          ],
+          "coefficient": "12456091305/1352"
+        },
+        {
+          "powers": [
+            2,
+            1,
+            0,
+            0,
+            1
+          ],
+          "coefficient": "-132239142/625 - 1804761*sqrt(3)/100"
+        },
+        {
+          "powers": [
+            2,
+            0,
+            4,
+            0,
+            0
+          ],
+          "coefficient": "675*sqrt(3) + 3159/2"
+        },
+        {
+          "powers": [
+            2,
+            0,
+            3,
+            0,
+            1
+          ],
+          "coefficient": "-15309"
+        },
+        {
+          "powers": [
+            2,
+            0,
+            2,
+            2,
+            0
+          ],
+          "coefficient": "-147563451/52"
+        },
+        {
+          "powers": [
+            2,
+            0,
+            2,
+            0,
+            2
+          ],
+          "coefficient": "135989847/52"
+        },
+        {
+          "powers": [
+            2,
+            0,
+            2,
+            0,
+            0
+          ],
+          "coefficient": "-2085048/125 - 62127*sqrt(3)/25"
+        },
+        {
+          "powers": [
+            2,
+            0,
+            1,
+            2,
+            1
+          ],
+          "coefficient": "-182284263/52"
+        },
+        {
+          "powers": [
+            2,
+            0,
+            1,
+            0,
+            3
+          ],
+          "coefficient": "1032944157/676"
+        },
+        {
+          "powers": [
+            2,
+            0,
+            1,
+            0,
+            1
+          ],
+          "coefficient": "11907*sqrt(3)/20 + 17345097/500"
+        },
+        {
+          "powers": [
+            2,
+            0,
+            0,
+            4,
+            0
+          ],
+          "coefficient": "463184312283/70304"
+        },
+        {
+          "powers": [
+            2,
+            0,
+            0,
+            2,
+            2
+          ],
+          "coefficient": "34451725707/35152"
+        },
+        {
+          "powers": [
+            2,
+            0,
+            0,
+            2,
+            0
+          ],
+          "coefficient": "379249857*sqrt(3)/1300 + 23273553177/16250"
+        },
+        {
+          "powers": [
+            2,
+            0,
+            0,
+            0,
+            4
+          ],
+          "coefficient": "-179914567581/70304"
+        },
+        {
+          "powers": [
+            2,
+            0,
+            0,
+            0,
+            2
+          ],
+          "coefficient": "-8505634473/16250 - 261584883*sqrt(3)/1300"
+        },
+        {
+          "powers": [
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          "coefficient": "10261513*sqrt(3)/1875 + 160240743/12500"
+        },
+        {
+          "powers": [
+            1,
+            4,
+            0,
+            1,
+            0
+          ],
+          "coefficient": "535815/16"
+        },
+        {
+          "powers": [
+            1,
+            3,
+            1,
+            1,
+            0
+          ],
+          "coefficient": "1576827/2"
+        },
+        {
+          "powers": [
+            1,
+            3,
+            0,
+            1,
+            1
+          ],
+          "coefficient": "-47258883/52"
+        },
+        {
+          "powers": [
+            1,
+            2,
+            2,
+            1,
+            0
+          ],
+          "coefficient": "-137781/2"
+        },
+        {
+          "powers": [
+            1,
+            2,
+            1,
+            1,
+            1
+          ],
+          "coefficient": "-2893401/26"
+        },
+        {
+          "powers": [
+            1,
+            2,
+            0,
+            3,
+            0
+          ],
+          "coefficient": "-13063705515/1352"
+        },
+        {
+          "powers": [
+            1,
+            2,
+            0,
+            1,
+            2
+          ],
+          "coefficient": "44295075909/1352"
+        },
+        {
+          "powers": [
+            1,
+            2,
+            0,
+            1,
+            0
+          ],
+          "coefficient": "1804761*sqrt(3)/100 + 132239142/625"
+        },
+        {
+          "powers": [
+            1,
+            1,
+            3,
+            1,
+            0
+          ],
+          "coefficient": "30618"
+        },
+        {
+          "powers": [
+            1,
+            1,
+            2,
+            1,
+            1
+          ],
+          "coefficient": "141776649/13"
+        },
+        {
+          "powers": [
+            1,
+            1,
+            1,
+            3,
+            0
+          ],
+          "coefficient": "-182284263/338"
+        },
+        {
+          "powers": [
+            1,
+            1,
+            1,
+            1,
+            2
+          ],
+          "coefficient": "-182284263/338"
+        },
+        {
+          "powers": [
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "coefficient": "-17345097/250 - 11907*sqrt(3)/10"
+        },
+        {
+          "powers": [
+            1,
+            1,
+            0,
+            3,
+            1
+          ],
+          "coefficient": "-133978933305/8788"
+        },
+        {
+          "powers": [
+            1,
+            1,
+            0,
+            1,
+            3
+          ],
+          "coefficient": "-187570506627/8788"
+        },
+        {
+          "powers": [
+            1,
+            1,
+            0,
+            1,
+            1
+          ],
+          "coefficient": "-1271167506/325 - 4929498*sqrt(3)/5"
+        },
+        {
+          "powers": [
+            1,
+            0,
+            4,
+            1,
+            0
+          ],
+          "coefficient": "168399"
+        },
+        {
+          "powers": [
+            1,
+            0,
+            3,
+            1,
+            1
+          ],
+          "coefficient": "1928934/13"
+        },
+        {
+          "powers": [
+            1,
+            0,
+            2,
+            3,
+            0
+          ],
+          "coefficient": "-546852789/338"
+        },
+        {
+          "powers": [
+            1,
+            0,
+            2,
+            1,
+            2
+          ],
+          "coefficient": "-546852789/338"
+        },
+        {
+          "powers": [
+            1,
+            0,
+            2,
+            1,
+            0
+          ],
+          "coefficient": "-140107968/625 - 1859193*sqrt(3)/25"
+        },
+        {
+          "powers": [
+            1,
+            0,
+            1,
+            3,
+            1
+          ],
+          "coefficient": "-409592738961/4394"
+        },
+        {
+          "powers": [
+            1,
+            0,
+            1,
+            1,
+            3
+          ],
+          "coefficient": "394280860869/4394"
+        },
+        {
+          "powers": [
+            1,
+            0,
+            1,
+            1,
+            1
+          ],
+          "coefficient": "-2327258871/3250 - 32899041*sqrt(3)/650"
+        },
+        {
+          "powers": [
+            1,
+            0,
+            0,
+            5,
+            0
+          ],
+          "coefficient": "1688134559643/175760"
+        },
+        {
+          "powers": [
+            1,
+            0,
+            0,
+            3,
+            2
+          ],
+          "coefficient": "-1688134559643/228488"
+        },
+        {
+          "powers": [
+            1,
+            0,
+            0,
+            3,
+            0
+          ],
+          "coefficient": "2248172577*sqrt(3)/6760 + 290925683748/105625"
+        },
+        {
+          "powers": [
+            1,
+            0,
+            0,
+            1,
+            4
+          ],
+          "coefficient": "8440672798215/456976"
+        },
+        {
+          "powers": [
+            1,
+            0,
+            0,
+            1,
+            2
+          ],
+          "coefficient": "2248172577*sqrt(3)/6760 + 290925683748/105625"
+        },
+        {
+          "powers": [
+            1,
+            0,
+            0,
+            1,
+            0
+          ],
+          "coefficient": "54518751*sqrt(3)/1250 + 2995559091/31250"
+        },
+        {
+          "powers": [
+            0,
+            6,
+            0,
+            0,
+            0
+          ],
+          "coefficient": "-190593/160 - 8145*sqrt(3)/16"
+        },
+        {
+          "powers": [
+            0,
+            5,
+            1,
+            0,
+            0
+          ],
+          "coefficient": "22113/8 - 4725*sqrt(3)/4"
+        },
+        {
+          "powers": [
+            0,
+            5,
+            0,
+            0,
+            1
+          ],
+          "coefficient": "-750141/80"
+        },
+        {
+          "powers": [
+            0,
+            4,
+            2,
+            0,
+            0
+          ],
+          "coefficient": "-9477/8 - 2025*sqrt(3)/4"
+        },
+        {
+          "powers": [
+            0,
+            4,
+            1,
+            0,
+            1
+          ],
+          "coefficient": "-1668681/8"
+        },
+        {
+          "powers": [
+            0,
+            4,
+            0,
+            2,
+            0
+          ],
+          "coefficient": "-45329949/416"
+        },
+        {
+          "powers": [
+            0,
+            4,
+            0,
+            0,
+            2
+          ],
+          "coefficient": "103197969/416"
+        },
+        {
+          "powers": [
+            0,
+            4,
+            0,
+            0,
+            0
+          ],
+          "coefficient": "85293*sqrt(3)/200 + 35930979/5000"
+        },
+        {
+          "powers": [
+            0,
+            3,
+            3,
+            0,
+            0
+          ],
+          "coefficient": "-24219 + 10350*sqrt(3)"
+        },
+        {
+          "powers": [
+            0,
+            3,
+            2,
+            0,
+            1
+          ],
+          "coefficient": "137781/2"
+        },
+        {
+          "powers": [
+            0,
+            3,
+            1,
+            2,
+            0
+          ],
+          "coefficient": "16395939/52"
+        },
+        {
+          "powers": [
+            0,
+            3,
+            1,
+            0,
+            2
+          ],
+          "coefficient": "10609137/52"
+        },
+        {
+          "powers": [
+            0,
+            3,
+            1,
+            0,
+            0
+          ],
+          "coefficient": "25308369/2500"
+        },
+        {
+          "powers": [
+            0,
+            3,
+            0,
+            2,
+            1
+          ],
+          "coefficient": "12456091305/1352"
+        },
+        {
+          "powers": [
+            0,
+            3,
+            0,
+            0,
+            3
+          ],
+          "coefficient": "-5853350223/1352"
+        },
+        {
+          "powers": [
+            0,
+            3,
+            0,
+            0,
+            1
+          ],
+          "coefficient": "-132239142/625 - 1804761*sqrt(3)/100"
+        },
+        {
+          "powers": [
+            0,
+            2,
+            4,
+            0,
+            0
+          ],
+          "coefficient": "675*sqrt(3) + 3159/2"
+        },
+        {
+          "powers": [
+            0,
+            2,
+            3,
+            0,
+            1
+          ],
+          "coefficient": "15309"
+        },
+        {
+          "powers": [
+            0,
+            2,
+            2,
+            2,
+            0
+          ],
+          "coefficient": "135989847/52"
+        },
+        {
+          "powers": [
+            0,
+            2,
+            2,
+            0,
+            2
+          ],
+          "coefficient": "-147563451/52"
+        },
+        {
+          "powers": [
+            0,
+            2,
+            2,
+            0,
+            0
+          ],
+          "coefficient": "-2085048/125 - 62127*sqrt(3)/25"
+        },
+        {
+          "powers": [
+            0,
+            2,
+            1,
+            2,
+            1
+          ],
+          "coefficient": "-2734263945/676"
+        },
+        {
+          "powers": [
+            0,
+            2,
+            1,
+            0,
+            3
+          ],
+          "coefficient": "668375631/676"
+        },
+        {
+          "powers": [
+            0,
+            2,
+            1,
+            0,
+            1
+          ],
+          "coefficient": "-17345097/500 - 11907*sqrt(3)/20"
+        },
+        {
+          "powers": [
+            0,
+            2,
+            0,
+            4,
+            0
+          ],
+          "coefficient": "-233506140903/70304"
+        },
+        {
+          "powers": [
+            0,
+            2,
+            0,
+            2,
+            2
+          ],
+          "coefficient": "195226445673/35152"
+        },
+        {
+          "powers": [
+            0,
+            2,
+            0,
+            2,
+            0
+          ],
+          "coefficient": "-8505634473/16250 - 261584883*sqrt(3)/1300"
+        },
+        {
+          "powers": [
+            0,
+            2,
+            0,
+            0,
+            4
+          ],
+          "coefficient": "409592738961/70304"
+        },
+        {
+          "powers": [
+            0,
+            2,
+            0,
+            0,
+            2
+          ],
+          "coefficient": "379249857*sqrt(3)/1300 + 23273553177/16250"
+        },
+        {
+          "powers": [
+            0,
+            2,
+            0,
+            0,
+            0
+          ],
+          "coefficient": "10261513*sqrt(3)/1875 + 160240743/12500"
+        },
+        {
+          "powers": [
+            0,
+            1,
+            4,
+            0,
+            1
+          ],
+          "coefficient": "-168399"
+        },
+        {
+          "powers": [
+            0,
+            1,
+            3,
+            2,
+            0
+          ],
+          "coefficient": "-964467/13"
+        },
+        {
+          "powers": [
+            0,
+            1,
+            3,
+            0,
+            2
+          ],
+          "coefficient": "964467/13"
+        },
+        {
+          "powers": [
+            0,
+            1,
+            2,
+            2,
+            1
+          ],
+          "coefficient": "546852789/338"
+        },
+        {
+          "powers": [
+            0,
+            1,
+            2,
+            0,
+            3
+          ],
+          "coefficient": "546852789/338"
+        },
+        {
+          "powers": [
+            0,
+            1,
+            2,
+            0,
+            1
+          ],
+          "coefficient": "1859193*sqrt(3)/25 + 140107968/625"
+        },
+        {
+          "powers": [
+            0,
+            1,
+            1,
+            4,
+            0
+          ],
+          "coefficient": "-386624921823/17576"
+        },
+        {
+          "powers": [
+            0,
+            1,
+            1,
+            2,
+            2
+          ],
+          "coefficient": "1205810399745/8788"
+        },
+        {
+          "powers": [
+            0,
+            1,
+            1,
+            2,
+            0
+          ],
+          "coefficient": "32899041*sqrt(3)/1300 + 2327258871/6500"
+        },
+        {
+          "powers": [
+            0,
+            1,
+            1,
+            0,
+            4
+          ],
+          "coefficient": "-417248678007/17576"
+        },
+        {
+          "powers": [
+            0,
+            1,
+            1,
+            0,
+            2
+          ],
+          "coefficient": "-2327258871/6500 - 32899041*sqrt(3)/1300"
+        },
+        {
+          "powers": [
+            0,
+            1,
+            0,
+            4,
+            1
+          ],
+          "coefficient": "1688134559643/456976"
+        },
+        {
+          "powers": [
+            0,
+            1,
+            0,
+            2,
+            3
+          ],
+          "coefficient": "-8440672798215/228488"
+        },
+        {
+          "powers": [
+            0,
+            1,
+            0,
+            2,
+            1
+          ],
+          "coefficient": "-290925683748/105625 - 2248172577*sqrt(3)/6760"
+        },
+        {
+          "powers": [
+            0,
+            1,
+            0,
+            0,
+            5
+          ],
+          "coefficient": "-11816941917501/2284880"
+        },
+        {
+          "powers": [
+            0,
+            1,
+            0,
+            0,
+            3
+          ],
+          "coefficient": "-290925683748/105625 - 2248172577*sqrt(3)/6760"
+        },
+        {
+          "powers": [
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          "coefficient": "-2995559091/31250 - 54518751*sqrt(3)/1250"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            6,
+            0,
+            0
+          ],
+          "coefficient": "-1053 - 450*sqrt(3)"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            4,
+            2,
+            0
+          ],
+          "coefficient": "964467/26"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            4,
+            0,
+            2
+          ],
+          "coefficient": "964467/26"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            4,
+            0,
+            0
+          ],
+          "coefficient": "48438*sqrt(3)/25 + 4386123/1250"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            3,
+            2,
+            1
+          ],
+          "coefficient": "1397512683/169"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            3,
+            0,
+            3
+          ],
+          "coefficient": "-465837561/169"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            2,
+            4,
+            0
+          ],
+          "coefficient": "-11483908569/17576"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            2,
+            2,
+            2
+          ],
+          "coefficient": "-11483908569/8788"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            2,
+            2,
+            0
+          ],
+          "coefficient": "-18324873/125 - 8787366*sqrt(3)/325"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            2,
+            0,
+            4
+          ],
+          "coefficient": "-11483908569/17576"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            2,
+            0,
+            2
+          ],
+          "coefficient": "-18324873/125 - 8787366*sqrt(3)/325"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            2,
+            0,
+            0
+          ],
+          "coefficient": "-66804894/15625 - 4597676*sqrt(3)/1875"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            1,
+            4,
+            1
+          ],
+          "coefficient": "-5064403678929/228488"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            1,
+            2,
+            3
+          ],
+          "coefficient": "-1688134559643/114244"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            1,
+            2,
+            1
+          ],
+          "coefficient": "-229131318591/32500 - 2977309629*sqrt(3)/1690"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            1,
+            0,
+            5
+          ],
+          "coefficient": "1688134559643/228488"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            1,
+            0,
+            3
+          ],
+          "coefficient": "992436543*sqrt(3)/1690 + 76377106197/32500"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            0,
+            6,
+            0
+          ],
+          "coefficient": "1423097433779049/59406880"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            0,
+            4,
+            2
+          ],
+          "coefficient": "-258284587625379/913952"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            0,
+            4,
+            0
+          ],
+          "coefficient": "2551979682*sqrt(3)/10985 + 19534128475869/5492500"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            0,
+            2,
+            4
+          ],
+          "coefficient": "3661563859865667/11881376"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            0,
+            2,
+            2
+          ],
+          "coefficient": "5103959364*sqrt(3)/10985 + 19534128475869/2746250"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            0,
+            2,
+            0
+          ],
+          "coefficient": "387179919*sqrt(3)/8125 + 18565954029/162500"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            0,
+            0,
+            6
+          ],
+          "coefficient": "-916657065886149/59406880"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            0,
+            0,
+            4
+          ],
+          "coefficient": "2551979682*sqrt(3)/10985 + 19534128475869/5492500"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            0,
+            0,
+            2
+          ],
+          "coefficient": "387179919*sqrt(3)/8125 + 18565954029/162500"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "coefficient": "15792868*sqrt(3)/15625 + 4107186667/2343750"
+        }
+      ]
+    }
+  ]
+}

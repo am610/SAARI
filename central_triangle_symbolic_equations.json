@@ -1,0 +1,2930 @@
+{
+  "schema": 1,
+  "identity": {
+    "geometry": "Three unit outer masses at an equilateral triangle of radius one and a central mass mu>0",
+    "full_centered_velocity_dimension": 6,
+    "after_first_constraint_dimension": 5,
+    "velocity_definition": "v_outer=[[a,t-omega],[t+omega,-a]]*q+(p,q); v_center=-3*(p,q)/mu",
+    "central_acceleration_coefficient": "mu + sqrt(3)/3",
+    "generic_constraint_rank": 1,
+    "lies_in_general_Phi_zero": true,
+    "full_first_derivative": "3*a + 3*trace_half + sqrt(3)*(-sqrt(3)*a/2 - omega/2 + q - t/2 + sqrt(3)*trace_half/2) - sqrt(3)*(sqrt(3)*a/2 - omega/2 + q - t/2 - sqrt(3)*trace_half/2)",
+    "full_third_derivative": "-2*trace_half*(3*mu + sqrt(3))",
+    "second_derivative": "6*a**2 - 6*mu + 6*omega**2 + 6*t**2 + 6*(1 + 3/mu)*(p**2 + q**2) - 2*sqrt(3)",
+    "fourth_plus_lambda_second": "(a**2 + t**2)*(9*mu + 3*sqrt(3)) + (18*mu + 54)*(a*p - q*t) + (mu + 3)*(p**2 + q**2)*(9*mu + 2*sqrt(3) + 9)/mu",
+    "alpha": "9*mu + 3*sqrt(3)",
+    "beta": "(mu + 3)*(9*mu + 2*sqrt(3) + 9)/mu",
+    "gamma": "9*mu + 27",
+    "block_determinant": "(-162 + 45*sqrt(3))*(mu + 3)*(mu - 64*sqrt(3)/249 - 27/83)/mu",
+    "critical_mass": "27/83 + 64*sqrt(3)/249",
+    "strict_positive_mass_interval": "0<mu<(81+64*sqrt(3))/249",
+    "conclusion_below_transition": "The first four inertia conditions force a=t=p=q=0 and omega**2=mu+1/sqrt(3), hence rigid rotation",
+    "equal_mass_fourth_test_inconclusive": true,
+    "all_positive_central_masses_proved": false
+  },
+  "central_mass": "mu",
+  "critical_semidefinite_kernel": false,
+  "scope": "Exact derivative equations on a genuine family inside Phi=0; exclusion claims are recorded in separate structural and global certificates",
+  "equations_only_certificate": true,
+  "derivatives": [
+    {
+      "inertia_derivative_order": 1,
+      "terms": []
+    },
+    {
+      "inertia_derivative_order": 2,
+      "terms": [
+        {
+          "powers": [
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          "coefficient": "6"
+        },
+        {
+          "powers": [
+            0,
+            2,
+            0,
+            0,
+            0
+          ],
+          "coefficient": "6"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            2,
+            0,
+            0
+          ],
+          "coefficient": "6"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            0,
+            2,
+            0
+          ],
+          "coefficient": "(6*mu + 18)/mu"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            0,
+            0,
+            2
+          ],
+          "coefficient": "(6*mu + 18)/mu"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "coefficient": "-6*mu - 2*sqrt(3)"
+        }
+      ]
+    },
+    {
+      "inertia_derivative_order": 3,
+      "terms": []
+    },
+    {
+      "inertia_derivative_order": 4,
+      "terms": [
+        {
+          "powers": [
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          "coefficient": "3*mu + sqrt(3)"
+        },
+        {
+          "powers": [
+            1,
+            0,
+            0,
+            1,
+            0
+          ],
+          "coefficient": "18*mu + 54"
+        },
+        {
+          "powers": [
+            0,
+            2,
+            0,
+            0,
+            0
+          ],
+          "coefficient": "3*mu + sqrt(3)"
+        },
+        {
+          "powers": [
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          "coefficient": "-18*mu - 54"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            2,
+            0,
+            0
+          ],
+          "coefficient": "-6*mu - 2*sqrt(3)"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            0,
+            2,
+            0
+          ],
+          "coefficient": "(3*mu**2 + 18*mu + 27)/mu"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            0,
+            0,
+            2
+          ],
+          "coefficient": "(3*mu**2 + 18*mu + 27)/mu"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "coefficient": "6*mu**2 + 4*sqrt(3)*mu + 2"
+        }
+      ]
+    },
+    {
+      "inertia_derivative_order": 5,
+      "terms": [
+        {
+          "powers": [
+            3,
+            0,
+            0,
+            0,
+            0
+          ],
+          "coefficient": "-45*mu/2 + 15*sqrt(3)/2"
+        },
+        {
+          "powers": [
+            2,
+            0,
+            0,
+            1,
+            0
+          ],
+          "coefficient": "-27*mu/2 - 81/2"
+        },
+        {
+          "powers": [
+            1,
+            2,
+            0,
+            0,
+            0
+          ],
+          "coefficient": "135*mu/2 - 45*sqrt(3)/2"
+        },
+        {
+          "powers": [
+            1,
+            1,
+            0,
+            0,
+            1
+          ],
+          "coefficient": "-27*mu - 81"
+        },
+        {
+          "powers": [
+            1,
+            0,
+            1,
+            0,
+            1
+          ],
+          "coefficient": "108*mu + 324"
+        },
+        {
+          "powers": [
+            1,
+            0,
+            0,
+            2,
+            0
+          ],
+          "coefficient": "(-27*mu**2/2 - 81*mu - 243/2)/mu"
+        },
+        {
+          "powers": [
+            1,
+            0,
+            0,
+            0,
+            2
+          ],
+          "coefficient": "(27*mu**2/2 + 81*mu + 243/2)/mu"
+        },
+        {
+          "powers": [
+            0,
+            2,
+            0,
+            1,
+            0
+          ],
+          "coefficient": "27*mu/2 + 81/2"
+        },
+        {
+          "powers": [
+            0,
+            1,
+            1,
+            1,
+            0
+          ],
+          "coefficient": "108*mu + 324"
+        },
+        {
+          "powers": [
+            0,
+            1,
+            0,
+            1,
+            1
+          ],
+          "coefficient": "(-27*mu**2 - 162*mu - 243)/mu"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            0,
+            3,
+            0
+          ],
+          "coefficient": "(-45*mu**3/2 - 405*mu**2/2 - 1215*mu/2 - 1215/2)/mu**2"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            0,
+            1,
+            2
+          ],
+          "coefficient": "(135*mu**3/2 + 1215*mu**2/2 + 3645*mu/2 + 3645/2)/mu**2"
+        }
+      ]
+    },
+    {
+      "inertia_derivative_order": 6,
+      "terms": [
+        {
+          "powers": [
+            4,
+            0,
+            0,
+            0,
+            0
+          ],
+          "coefficient": "81*mu/4 + 27*sqrt(3)/4"
+        },
+        {
+          "powers": [
+            3,
+            0,
+            0,
+            1,
+            0
+          ],
+          "coefficient": "135*mu + 405"
+        },
+        {
+          "powers": [
+            2,
+            2,
+            0,
+            0,
+            0
+          ],
+          "coefficient": "81*mu/2 + 27*sqrt(3)/2"
+        },
+        {
+          "powers": [
+            2,
+            1,
+            1,
+            0,
+            0
+          ],
+          "coefficient": "-810*mu + 270*sqrt(3)"
+        },
+        {
+          "powers": [
+            2,
+            1,
+            0,
+            0,
+            1
+          ],
+          "coefficient": "-135*mu - 405"
+        },
+        {
+          "powers": [
+            2,
+            0,
+            2,
+            0,
+            0
+          ],
+          "coefficient": "-54*mu - 18*sqrt(3)"
+        },
+        {
+          "powers": [
+            2,
+            0,
+            1,
+            0,
+            1
+          ],
+          "coefficient": "54*mu + 162"
+        },
+        {
+          "powers": [
+            2,
+            0,
+            0,
+            2,
+            0
+          ],
+          "coefficient": "(1107*mu**2/2 + 3321*mu + 9963/2)/mu"
+        },
+        {
+          "powers": [
+            2,
+            0,
+            0,
+            0,
+            2
+          ],
+          "coefficient": "(-783*mu**2/2 - 2349*mu - 7047/2)/mu"
+        },
+        {
+          "powers": [
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          "coefficient": "123*mu**2 + mu*(46*sqrt(3) + 162) + 23"
+        },
+        {
+          "powers": [
+            1,
+            2,
+            0,
+            1,
+            0
+          ],
+          "coefficient": "135*mu + 405"
+        },
+        {
+          "powers": [
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "coefficient": "-108*mu - 324"
+        },
+        {
+          "powers": [
+            1,
+            1,
+            0,
+            1,
+            1
+          ],
+          "coefficient": "(-1890*mu**2 - 11340*mu - 17010)/mu"
+        },
+        {
+          "powers": [
+            1,
+            0,
+            2,
+            1,
+            0
+          ],
+          "coefficient": "-756*mu - 2268"
+        },
+        {
+          "powers": [
+            1,
+            0,
+            1,
+            1,
+            1
+          ],
+          "coefficient": "(-108*mu**2 - 648*mu - 972)/mu"
+        },
+        {
+          "powers": [
+            1,
+            0,
+            0,
+            3,
+            0
+          ],
+          "coefficient": "(135*mu**3 + 1215*mu**2 + 3645*mu + 3645)/mu**2"
+        },
+        {
+          "powers": [
+            1,
+            0,
+            0,
+            1,
+            2
+          ],
+          "coefficient": "(135*mu**3 + 1215*mu**2 + 3645*mu + 3645)/mu**2"
+        },
+        {
+          "powers": [
+            1,
+            0,
+            0,
+            1,
+            0
+          ],
+          "coefficient": "450*mu**2 + mu*(138*sqrt(3) + 1458) + 324 + 414*sqrt(3)"
+        },
+        {
+          "powers": [
+            0,
+            4,
+            0,
+            0,
+            0
+          ],
+          "coefficient": "81*mu/4 + 27*sqrt(3)/4"
+        },
+        {
+          "powers": [
+            0,
+            3,
+            1,
+            0,
+            0
+          ],
+          "coefficient": "270*mu - 90*sqrt(3)"
+        },
+        {
+          "powers": [
+            0,
+            3,
+            0,
+            0,
+            1
+          ],
+          "coefficient": "-135*mu - 405"
+        },
+        {
+          "powers": [
+            0,
+            2,
+            2,
+            0,
+            0
+          ],
+          "coefficient": "-54*mu - 18*sqrt(3)"
+        },
+        {
+          "powers": [
+            0,
+            2,
+            1,
+            0,
+            1
+          ],
+          "coefficient": "-54*mu - 162"
+        },
+        {
+          "powers": [
+            0,
+            2,
+            0,
+            2,
+            0
+          ],
+          "coefficient": "(-783*mu**2/2 - 2349*mu - 7047/2)/mu"
+        },
+        {
+          "powers": [
+            0,
+            2,
+            0,
+            0,
+            2
+          ],
+          "coefficient": "(1107*mu**2/2 + 3321*mu + 9963/2)/mu"
+        },
+        {
+          "powers": [
+            0,
+            2,
+            0,
+            0,
+            0
+          ],
+          "coefficient": "123*mu**2 + mu*(46*sqrt(3) + 162) + 23"
+        },
+        {
+          "powers": [
+            0,
+            1,
+            2,
+            0,
+            1
+          ],
+          "coefficient": "756*mu + 2268"
+        },
+        {
+          "powers": [
+            0,
+            1,
+            1,
+            2,
+            0
+          ],
+          "coefficient": "(54*mu**2 + 324*mu + 486)/mu"
+        },
+        {
+          "powers": [
+            0,
+            1,
+            1,
+            0,
+            2
+          ],
+          "coefficient": "(-54*mu**2 - 324*mu - 486)/mu"
+        },
+        {
+          "powers": [
+            0,
+            1,
+            0,
+            2,
+            1
+          ],
+          "coefficient": "(-135*mu**3 - 1215*mu**2 - 3645*mu - 3645)/mu**2"
+        },
+        {
+          "powers": [
+            0,
+            1,
+            0,
+            0,
+            3
+          ],
+          "coefficient": "(-135*mu**3 - 1215*mu**2 - 3645*mu - 3645)/mu**2"
+        },
+        {
+          "powers": [
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          "coefficient": "-450*mu**2 + mu*(-1458 - 138*sqrt(3)) - 414*sqrt(3) - 324"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            4,
+            0,
+            0
+          ],
+          "coefficient": "54*mu + 18*sqrt(3)"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            2,
+            2,
+            0
+          ],
+          "coefficient": "(-54*mu**2 - 324*mu - 486)/mu"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            2,
+            0,
+            2
+          ],
+          "coefficient": "(-54*mu**2 - 324*mu - 486)/mu"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            2,
+            0,
+            0
+          ],
+          "coefficient": "-102*mu**2 - 68*sqrt(3)*mu - 34"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            1,
+            2,
+            1
+          ],
+          "coefficient": "(-810*mu**3 - 7290*mu**2 - 21870*mu - 21870)/mu**2"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            1,
+            0,
+            3
+          ],
+          "coefficient": "(270*mu**3 + 2430*mu**2 + 7290*mu + 7290)/mu**2"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            0,
+            4,
+            0
+          ],
+          "coefficient": "(81*mu**4/4 + 243*mu**3 + 2187*mu**2/2 + 2187*mu + 6561/4)/mu**3"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            0,
+            2,
+            2
+          ],
+          "coefficient": "(81*mu**4/2 + 486*mu**3 + 2187*mu**2 + 4374*mu + 6561/2)/mu**3"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            0,
+            2,
+            0
+          ],
+          "coefficient": "(123*mu**3 + mu**2*(21*sqrt(3) + 756) + mu*(126*sqrt(3) + 1215) + 162 + 189*sqrt(3))/mu"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            0,
+            0,
+            4
+          ],
+          "coefficient": "(81*mu**4/4 + 243*mu**3 + 2187*mu**2/2 + 2187*mu + 6561/4)/mu**3"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            0,
+            0,
+            2
+          ],
+          "coefficient": "(123*mu**3 + mu**2*(21*sqrt(3) + 756) + mu*(126*sqrt(3) + 1215) + 162 + 189*sqrt(3))/mu"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "coefficient": "48*mu**3 + 48*sqrt(3)*mu**2 + 48*mu + 16*sqrt(3)/3"
+        }
+      ]
+    },
+    {
+      "inertia_derivative_order": 7,
+      "terms": [
+        {
+          "powers": [
+            5,
+            0,
+            0,
+            0,
+            0
+          ],
+          "coefficient": "-1575*mu/8 + 525*sqrt(3)/8"
+        },
+        {
+          "powers": [
+            4,
+            0,
+            0,
+            1,
+            0
+          ],
+          "coefficient": "-16875*mu/8 - 50625/8"
+        },
+        {
+          "powers": [
+            3,
+            2,
+            0,
+            0,
+            0
+          ],
+          "coefficient": "1575*mu/4 - 525*sqrt(3)/4"
+        },
+        {
+          "powers": [
+            3,
+            1,
+            0,
+            0,
+            1
+          ],
+          "coefficient": "12825*mu/2 + 38475/2"
+        },
+        {
+          "powers": [
+            3,
+            0,
+            2,
+            0,
+            0
+          ],
+          "coefficient": "2925*mu - 975*sqrt(3)"
+        },
+        {
+          "powers": [
+            3,
+            0,
+            1,
+            0,
+            1
+          ],
+          "coefficient": "1350*mu + 4050"
+        },
+        {
+          "powers": [
+            3,
+            0,
+            0,
+            2,
+            0
+          ],
+          "coefficient": "(-5175*mu**2/4 - 15525*mu/2 - 46575/4)/mu"
+        },
+        {
+          "powers": [
+            3,
+            0,
+            0,
+            0,
+            2
+          ],
+          "coefficient": "(-1125*mu**2/4 - 3375*mu/2 - 10125/4)/mu"
+        },
+        {
+          "powers": [
+            3,
+            0,
+            0,
+            0,
+            0
+          ],
+          "coefficient": "-1260*mu**2 - 1215*mu/4 + 1545/4"
+        },
+        {
+          "powers": [
+            2,
+            2,
+            0,
+            1,
+            0
+          ],
+          "coefficient": "42525*mu/4 + 127575/4"
+        },
+        {
+          "powers": [
+            2,
+            1,
+            1,
+            1,
+            0
+          ],
+          "coefficient": "1350*mu + 4050"
+        },
+        {
+          "powers": [
+            2,
+            1,
+            0,
+            1,
+            1
+          ],
+          "coefficient": "(-2025*mu**2/2 - 6075*mu - 18225/2)/mu"
+        },
+        {
+          "powers": [
+            2,
+            0,
+            2,
+            1,
+            0
+          ],
+          "coefficient": "675*mu + 2025"
+        },
+        {
+          "powers": [
+            2,
+            0,
+            1,
+            1,
+            1
+          ],
+          "coefficient": "(18900*mu**2 + 113400*mu + 170100)/mu"
+        },
+        {
+          "powers": [
+            2,
+            0,
+            0,
+            3,
+            0
+          ],
+          "coefficient": "(-5175*mu**3/4 - 46575*mu**2/4 - 139725*mu/4 - 139725/4)/mu**2"
+        },
+        {
+          "powers": [
+            2,
+            0,
+            0,
+            1,
+            2
+          ],
+          "coefficient": "(7425*mu**3/4 + 66825*mu**2/4 + 200475*mu/4 + 200475/4)/mu**2"
+        },
+        {
+          "powers": [
+            2,
+            0,
+            0,
+            1,
+            0
+          ],
+          "coefficient": "-1404*mu**2 + mu*(-19683/4 - 207*sqrt(3)/4) - 8505/4 - 621*sqrt(3)/4"
+        },
+        {
+          "powers": [
+            1,
+            4,
+            0,
+            0,
+            0
+          ],
+          "coefficient": "4725*mu/8 - 1575*sqrt(3)/8"
+        },
+        {
+          "powers": [
+            1,
+            3,
+            0,
+            0,
+            1
+          ],
+          "coefficient": "-15525*mu/2 - 46575/2"
+        },
+        {
+          "powers": [
+            1,
+            2,
+            2,
+            0,
+            0
+          ],
+          "coefficient": "-8775*mu + 2925*sqrt(3)"
+        },
+        {
+          "powers": [
+            1,
+            2,
+            1,
+            0,
+            1
+          ],
+          "coefficient": "1350*mu + 4050"
+        },
+        {
+          "powers": [
+            1,
+            2,
+            0,
+            2,
+            0
+          ],
+          "coefficient": "(7425*mu**2/4 + 22275*mu/2 + 66825/4)/mu"
+        },
+        {
+          "powers": [
+            1,
+            2,
+            0,
+            0,
+            2
+          ],
+          "coefficient": "(11475*mu**2/4 + 34425*mu/2 + 103275/4)/mu"
+        },
+        {
+          "powers": [
+            1,
+            2,
+            0,
+            0,
+            0
+          ],
+          "coefficient": "3780*mu**2 + 3645*mu/4 - 4635/4"
+        },
+        {
+          "powers": [
+            1,
+            1,
+            2,
+            0,
+            1
+          ],
+          "coefficient": "1350*mu + 4050"
+        },
+        {
+          "powers": [
+            1,
+            1,
+            1,
+            2,
+            0
+          ],
+          "coefficient": "(18900*mu**2 + 113400*mu + 170100)/mu"
+        },
+        {
+          "powers": [
+            1,
+            1,
+            1,
+            0,
+            2
+          ],
+          "coefficient": "(-18900*mu**2 - 113400*mu - 170100)/mu"
+        },
+        {
+          "powers": [
+            1,
+            1,
+            0,
+            2,
+            1
+          ],
+          "coefficient": "(-2025*mu**3/2 - 18225*mu**2/2 - 54675*mu/2 - 54675/2)/mu**2"
+        },
+        {
+          "powers": [
+            1,
+            1,
+            0,
+            0,
+            3
+          ],
+          "coefficient": "(-2025*mu**3/2 - 18225*mu**2/2 - 54675*mu/2 - 54675/2)/mu**2"
+        },
+        {
+          "powers": [
+            1,
+            1,
+            0,
+            0,
+            1
+          ],
+          "coefficient": "-2808*mu**2 + mu*(-19683/2 - 207*sqrt(3)/2) - 8505/2 - 621*sqrt(3)/2"
+        },
+        {
+          "powers": [
+            1,
+            0,
+            3,
+            0,
+            1
+          ],
+          "coefficient": "-5400*mu - 16200"
+        },
+        {
+          "powers": [
+            1,
+            0,
+            2,
+            2,
+            0
+          ],
+          "coefficient": "(675*mu**2 + 4050*mu + 6075)/mu"
+        },
+        {
+          "powers": [
+            1,
+            0,
+            2,
+            0,
+            2
+          ],
+          "coefficient": "(-675*mu**2 - 4050*mu - 6075)/mu"
+        },
+        {
+          "powers": [
+            1,
+            0,
+            1,
+            2,
+            1
+          ],
+          "coefficient": "(1350*mu**3 + 12150*mu**2 + 36450*mu + 36450)/mu**2"
+        },
+        {
+          "powers": [
+            1,
+            0,
+            1,
+            0,
+            3
+          ],
+          "coefficient": "(1350*mu**3 + 12150*mu**2 + 36450*mu + 36450)/mu**2"
+        },
+        {
+          "powers": [
+            1,
+            0,
+            1,
+            0,
+            1
+          ],
+          "coefficient": "4752*mu**2 + mu*(1494*sqrt(3) + 15066) + 2430 + 4482*sqrt(3)"
+        },
+        {
+          "powers": [
+            1,
+            0,
+            0,
+            4,
+            0
+          ],
+          "coefficient": "(-16875*mu**4/8 - 50625*mu**3/2 - 455625*mu**2/4 - 455625*mu/2 - 1366875/8)/mu**3"
+        },
+        {
+          "powers": [
+            1,
+            0,
+            0,
+            2,
+            2
+          ],
+          "coefficient": "(42525*mu**4/4 + 127575*mu**3 + 1148175*mu**2/2 + 1148175*mu + 3444525/4)/mu**3"
+        },
+        {
+          "powers": [
+            1,
+            0,
+            0,
+            2,
+            0
+          ],
+          "coefficient": "(-1404*mu**3 + mu**2*(-40581/4 - 837*sqrt(3)/4) + mu*(-45927/2 - 2511*sqrt(3)/2) - 61965/4 - 7533*sqrt(3)/4)/mu"
+        },
+        {
+          "powers": [
+            1,
+            0,
+            0,
+            0,
+            4
+          ],
+          "coefficient": "(-11475*mu**4/8 - 34425*mu**3/2 - 309825*mu**2/4 - 309825*mu/2 - 929475/8)/mu**3"
+        },
+        {
+          "powers": [
+            1,
+            0,
+            0,
+            0,
+            2
+          ],
+          "coefficient": "(1404*mu**3 + mu**2*(837*sqrt(3)/4 + 40581/4) + mu*(2511*sqrt(3)/2 + 45927/2) + 7533*sqrt(3)/4 + 61965/4)/mu"
+        },
+        {
+          "powers": [
+            0,
+            4,
+            0,
+            1,
+            0
+          ],
+          "coefficient": "-11475*mu/8 - 34425/8"
+        },
+        {
+          "powers": [
+            0,
+            3,
+            1,
+            1,
+            0
+          ],
+          "coefficient": "1350*mu + 4050"
+        },
+        {
+          "powers": [
+            0,
+            3,
+            0,
+            1,
+            1
+          ],
+          "coefficient": "(-2025*mu**2/2 - 6075*mu - 18225/2)/mu"
+        },
+        {
+          "powers": [
+            0,
+            2,
+            2,
+            1,
+            0
+          ],
+          "coefficient": "-675*mu - 2025"
+        },
+        {
+          "powers": [
+            0,
+            2,
+            1,
+            1,
+            1
+          ],
+          "coefficient": "(-18900*mu**2 - 113400*mu - 170100)/mu"
+        },
+        {
+          "powers": [
+            0,
+            2,
+            0,
+            3,
+            0
+          ],
+          "coefficient": "(-1125*mu**3/4 - 10125*mu**2/4 - 30375*mu/4 - 30375/4)/mu**2"
+        },
+        {
+          "powers": [
+            0,
+            2,
+            0,
+            1,
+            2
+          ],
+          "coefficient": "(11475*mu**3/4 + 103275*mu**2/4 + 309825*mu/4 + 309825/4)/mu**2"
+        },
+        {
+          "powers": [
+            0,
+            2,
+            0,
+            1,
+            0
+          ],
+          "coefficient": "1404*mu**2 + mu*(207*sqrt(3)/4 + 19683/4) + 621*sqrt(3)/4 + 8505/4"
+        },
+        {
+          "powers": [
+            0,
+            1,
+            3,
+            1,
+            0
+          ],
+          "coefficient": "-5400*mu - 16200"
+        },
+        {
+          "powers": [
+            0,
+            1,
+            2,
+            1,
+            1
+          ],
+          "coefficient": "(1350*mu**2 + 8100*mu + 12150)/mu"
+        },
+        {
+          "powers": [
+            0,
+            1,
+            1,
+            3,
+            0
+          ],
+          "coefficient": "(1350*mu**3 + 12150*mu**2 + 36450*mu + 36450)/mu**2"
+        },
+        {
+          "powers": [
+            0,
+            1,
+            1,
+            1,
+            2
+          ],
+          "coefficient": "(1350*mu**3 + 12150*mu**2 + 36450*mu + 36450)/mu**2"
+        },
+        {
+          "powers": [
+            0,
+            1,
+            1,
+            1,
+            0
+          ],
+          "coefficient": "4752*mu**2 + mu*(1494*sqrt(3) + 15066) + 2430 + 4482*sqrt(3)"
+        },
+        {
+          "powers": [
+            0,
+            1,
+            0,
+            3,
+            1
+          ],
+          "coefficient": "(12825*mu**4/2 + 76950*mu**3 + 346275*mu**2 + 692550*mu + 1038825/2)/mu**3"
+        },
+        {
+          "powers": [
+            0,
+            1,
+            0,
+            1,
+            3
+          ],
+          "coefficient": "(-15525*mu**4/2 - 93150*mu**3 - 419175*mu**2 - 838350*mu - 1257525/2)/mu**3"
+        },
+        {
+          "powers": [
+            0,
+            1,
+            0,
+            1,
+            1
+          ],
+          "coefficient": "(-2808*mu**3 + mu**2*(-40581/2 - 837*sqrt(3)/2) + mu*(-45927 - 2511*sqrt(3)) - 61965/2 - 7533*sqrt(3)/2)/mu"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            2,
+            3,
+            0
+          ],
+          "coefficient": "(2925*mu**3 + 26325*mu**2 + 78975*mu + 78975)/mu**2"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            2,
+            1,
+            2
+          ],
+          "coefficient": "(-8775*mu**3 - 78975*mu**2 - 236925*mu - 236925)/mu**2"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            0,
+            5,
+            0
+          ],
+          "coefficient": "(-1575*mu**5/8 - 23625*mu**4/8 - 70875*mu**3/4 - 212625*mu**2/4 - 637875*mu/8 - 382725/8)/mu**4"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            0,
+            3,
+            2
+          ],
+          "coefficient": "(1575*mu**5/4 + 23625*mu**4/4 + 70875*mu**3/2 + 212625*mu**2/2 + 637875*mu/4 + 382725/4)/mu**4"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            0,
+            3,
+            0
+          ],
+          "coefficient": "(-1260*mu**4 + mu**3*(-47385/4 - 330*sqrt(3)) + mu**2*(-154305/4 - 2970*sqrt(3)) + mu*(-190755/4 - 8910*sqrt(3)) - 8910*sqrt(3) - 54675/4)/mu**2"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            0,
+            1,
+            4
+          ],
+          "coefficient": "(4725*mu**5/8 + 70875*mu**4/8 + 212625*mu**3/4 + 637875*mu**2/4 + 1913625*mu/8 + 1148175/8)/mu**4"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            0,
+            1,
+            2
+          ],
+          "coefficient": "(3780*mu**4 + mu**3*(990*sqrt(3) + 142155/4) + mu**2*(8910*sqrt(3) + 462915/4) + mu*(26730*sqrt(3) + 572265/4) + 164025/4 + 26730*sqrt(3))/mu**2"
+        }
+      ]
+    },
+    {
+      "inertia_derivative_order": 8,
+      "terms": [
+        {
+          "powers": [
+            6,
+            0,
+            0,
+            0,
+            0
+          ],
+          "coefficient": "37935*mu/16 + 12645*sqrt(3)/16"
+        },
+        {
+          "powers": [
+            5,
+            0,
+            0,
+            1,
+            0
+          ],
+          "coefficient": "36855*mu/8 + 110565/8"
+        },
+        {
+          "powers": [
+            4,
+            2,
+            0,
+            0,
+            0
+          ],
+          "coefficient": "-447525*mu/16 - 149175*sqrt(3)/16"
+        },
+        {
+          "powers": [
+            4,
+            1,
+            1,
+            0,
+            0
+          ],
+          "coefficient": "-42525*mu/4 + 14175*sqrt(3)/4"
+        },
+        {
+          "powers": [
+            4,
+            1,
+            0,
+            0,
+            1
+          ],
+          "coefficient": "14175*mu/8 + 42525/8"
+        },
+        {
+          "powers": [
+            4,
+            0,
+            2,
+            0,
+            0
+          ],
+          "coefficient": "-6075*mu/4 - 2025*sqrt(3)/4"
+        },
+        {
+          "powers": [
+            4,
+            0,
+            1,
+            0,
+            1
+          ],
+          "coefficient": "-204525*mu/4 - 613575/4"
+        },
+        {
+          "powers": [
+            4,
+            0,
+            0,
+            2,
+            0
+          ],
+          "coefficient": "(245025*mu**2/16 + 735075*mu/8 + 2205225/16)/mu"
+        },
+        {
+          "powers": [
+            4,
+            0,
+            0,
+            0,
+            2
+          ],
+          "coefficient": "(-123525*mu**2/16 - 370575*mu/8 - 1111725/16)/mu"
+        },
+        {
+          "powers": [
+            4,
+            0,
+            0,
+            0,
+            0
+          ],
+          "coefficient": "18873*mu**2/4 + mu*(2187*sqrt(3)/4 + 32805/8) + 8937/8"
+        },
+        {
+          "powers": [
+            3,
+            2,
+            0,
+            1,
+            0
+          ],
+          "coefficient": "-14175*mu/4 - 42525/4"
+        },
+        {
+          "powers": [
+            3,
+            1,
+            1,
+            1,
+            0
+          ],
+          "coefficient": "-216675*mu - 650025"
+        },
+        {
+          "powers": [
+            3,
+            1,
+            0,
+            1,
+            1
+          ],
+          "coefficient": "(-70875*mu**2/2 - 212625*mu - 637875/2)/mu"
+        },
+        {
+          "powers": [
+            3,
+            0,
+            2,
+            1,
+            0
+          ],
+          "coefficient": "-18225*mu - 54675"
+        },
+        {
+          "powers": [
+            3,
+            0,
+            1,
+            1,
+            1
+          ],
+          "coefficient": "(-6075*mu**2 - 36450*mu - 54675)/mu"
+        },
+        {
+          "powers": [
+            3,
+            0,
+            0,
+            3,
+            0
+          ],
+          "coefficient": "(201825*mu**3/4 + 1816425*mu**2/4 + 5449275*mu/4 + 5449275/4)/mu**2"
+        },
+        {
+          "powers": [
+            3,
+            0,
+            0,
+            1,
+            2
+          ],
+          "coefficient": "(-435375*mu**3/4 - 3918375*mu**2/4 - 11755125*mu/4 - 11755125/4)/mu**2"
+        },
+        {
+          "powers": [
+            3,
+            0,
+            0,
+            1,
+            0
+          ],
+          "coefficient": "27783*mu**2 + mu*(9549*sqrt(3)/2 + 235305/2) + 28647*sqrt(3)/2 + 205821/2"
+        },
+        {
+          "powers": [
+            2,
+            4,
+            0,
+            0,
+            0
+          ],
+          "coefficient": "488025*mu/16 + 162675*sqrt(3)/16"
+        },
+        {
+          "powers": [
+            2,
+            3,
+            1,
+            0,
+            0
+          ],
+          "coefficient": "-14175*mu/2 + 4725*sqrt(3)/2"
+        },
+        {
+          "powers": [
+            2,
+            3,
+            0,
+            0,
+            1
+          ],
+          "coefficient": "-70875*mu/4 - 212625/4"
+        },
+        {
+          "powers": [
+            2,
+            2,
+            2,
+            0,
+            0
+          ],
+          "coefficient": "-6075*mu/2 - 2025*sqrt(3)/2"
+        },
+        {
+          "powers": [
+            2,
+            2,
+            1,
+            0,
+            1
+          ],
+          "coefficient": "637875*mu/2 + 1913625/2"
+        },
+        {
+          "powers": [
+            2,
+            2,
+            0,
+            2,
+            0
+          ],
+          "coefficient": "(18225*mu**2/8 + 54675*mu/4 + 164025/8)/mu"
+        },
+        {
+          "powers": [
+            2,
+            2,
+            0,
+            0,
+            2
+          ],
+          "coefficient": "(103275*mu**2/8 + 309825*mu/4 + 929475/8)/mu"
+        },
+        {
+          "powers": [
+            2,
+            2,
+            0,
+            0,
+            0
+          ],
+          "coefficient": "18873*mu**2/2 + mu*(2187*sqrt(3)/2 + 32805/4) + 8937/4"
+        },
+        {
+          "powers": [
+            2,
+            1,
+            3,
+            0,
+            0
+          ],
+          "coefficient": "93150*mu - 31050*sqrt(3)"
+        },
+        {
+          "powers": [
+            2,
+            1,
+            2,
+            0,
+            1
+          ],
+          "coefficient": "18225*mu + 54675"
+        },
+        {
+          "powers": [
+            2,
+            1,
+            1,
+            2,
+            0
+          ],
+          "coefficient": "(-78975*mu**2/2 - 236925*mu - 710775/2)/mu"
+        },
+        {
+          "powers": [
+            2,
+            1,
+            1,
+            0,
+            2
+          ],
+          "coefficient": "(-91125*mu**2/2 - 273375*mu - 820125/2)/mu"
+        },
+        {
+          "powers": [
+            2,
+            1,
+            1,
+            0,
+            0
+          ],
+          "coefficient": "-71442*mu**2 - 24057*mu/2 + 44955/2"
+        },
+        {
+          "powers": [
+            2,
+            1,
+            0,
+            2,
+            1
+          ],
+          "coefficient": "(-1415475*mu**3/4 - 12739275*mu**2/4 - 38217825*mu/4 - 38217825/4)/mu**2"
+        },
+        {
+          "powers": [
+            2,
+            1,
+            0,
+            0,
+            3
+          ],
+          "coefficient": "(415125*mu**3/4 + 3736125*mu**2/4 + 11208375*mu/4 + 11208375/4)/mu**2"
+        },
+        {
+          "powers": [
+            2,
+            1,
+            0,
+            0,
+            1
+          ],
+          "coefficient": "-27783*mu**2 + mu*(-235305/2 - 9549*sqrt(3)/2) - 205821/2 - 28647*sqrt(3)/2"
+        },
+        {
+          "powers": [
+            2,
+            0,
+            4,
+            0,
+            0
+          ],
+          "coefficient": "2025*mu + 675*sqrt(3)"
+        },
+        {
+          "powers": [
+            2,
+            0,
+            3,
+            0,
+            1
+          ],
+          "coefficient": "-4050*mu - 12150"
+        },
+        {
+          "powers": [
+            2,
+            0,
+            2,
+            2,
+            0
+          ],
+          "coefficient": "(-309825*mu**2/2 - 929475*mu - 2788425/2)/mu"
+        },
+        {
+          "powers": [
+            2,
+            0,
+            2,
+            0,
+            2
+          ],
+          "coefficient": "(285525*mu**2/2 + 856575*mu + 2569725/2)/mu"
+        },
+        {
+          "powers": [
+            2,
+            0,
+            2,
+            0,
+            0
+          ],
+          "coefficient": "-8910*mu**2 + mu*(-12393 - 3186*sqrt(3)) - 1593"
+        },
+        {
+          "powers": [
+            2,
+            0,
+            1,
+            2,
+            1
+          ],
+          "coefficient": "(-78975*mu**3/2 - 710775*mu**2/2 - 2132325*mu/2 - 2132325/2)/mu**2"
+        },
+        {
+          "powers": [
+            2,
+            0,
+            1,
+            0,
+            3
+          ],
+          "coefficient": "(34425*mu**3/2 + 309825*mu**2/2 + 929475*mu/2 + 929475/2)/mu**2"
+        },
+        {
+          "powers": [
+            2,
+            0,
+            1,
+            0,
+            1
+          ],
+          "coefficient": "8910*mu**2 + mu*(315*sqrt(3)/2 + 57915/2) + 945*sqrt(3)/2 + 13365/2"
+        },
+        {
+          "powers": [
+            2,
+            0,
+            0,
+            4,
+            0
+          ],
+          "coefficient": "(245025*mu**4/16 + 735075*mu**3/4 + 6615675*mu**2/8 + 6615675*mu/4 + 19847025/16)/mu**3"
+        },
+        {
+          "powers": [
+            2,
+            0,
+            0,
+            2,
+            2
+          ],
+          "coefficient": "(18225*mu**4/8 + 54675*mu**3/2 + 492075*mu**2/4 + 492075*mu/2 + 1476225/8)/mu**3"
+        },
+        {
+          "powers": [
+            2,
+            0,
+            0,
+            2,
+            0
+          ],
+          "coefficient": "(136971*mu**3/2 + mu**2*(31851*sqrt(3)/2 + 1742715/4) + mu*(95553*sqrt(3) + 764964) + 891567/4 + 286659*sqrt(3)/2)/mu"
+        },
+        {
+          "powers": [
+            2,
+            0,
+            0,
+            0,
+            4
+          ],
+          "coefficient": "(-95175*mu**4/16 - 285525*mu**3/4 - 2569725*mu**2/8 - 2569725*mu/4 - 7709175/16)/mu**3"
+        },
+        {
+          "powers": [
+            2,
+            0,
+            0,
+            0,
+            2
+          ],
+          "coefficient": "(-61479*mu**3/2 + mu**2*(-756135/4 - 21969*sqrt(3)/2) + mu*(-304236 - 65907*sqrt(3)) - 197721*sqrt(3)/2 - 165483/4)/mu"
+        },
+        {
+          "powers": [
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          "coefficient": "6420*mu**3 + mu**2*(3954*sqrt(3) + 11259) + mu*(3747 + 3537*sqrt(3)) + 925*sqrt(3)/3"
+        },
+        {
+          "powers": [
+            1,
+            4,
+            0,
+            1,
+            0
+          ],
+          "coefficient": "70875*mu/8 + 212625/8"
+        },
+        {
+          "powers": [
+            1,
+            3,
+            1,
+            1,
+            0
+          ],
+          "coefficient": "208575*mu + 625725"
+        },
+        {
+          "powers": [
+            1,
+            3,
+            0,
+            1,
+            1
+          ],
+          "coefficient": "(-99225*mu**2/2 - 297675*mu - 893025/2)/mu"
+        },
+        {
+          "powers": [
+            1,
+            2,
+            2,
+            1,
+            0
+          ],
+          "coefficient": "-18225*mu - 54675"
+        },
+        {
+          "powers": [
+            1,
+            2,
+            1,
+            1,
+            1
+          ],
+          "coefficient": "(-6075*mu**2 - 36450*mu - 54675)/mu"
+        },
+        {
+          "powers": [
+            1,
+            2,
+            0,
+            3,
+            0
+          ],
+          "coefficient": "(-435375*mu**3/4 - 3918375*mu**2/4 - 11755125*mu/4 - 11755125/4)/mu**2"
+        },
+        {
+          "powers": [
+            1,
+            2,
+            0,
+            1,
+            2
+          ],
+          "coefficient": "(1476225*mu**3/4 + 13286025*mu**2/4 + 39858075*mu/4 + 39858075/4)/mu**2"
+        },
+        {
+          "powers": [
+            1,
+            2,
+            0,
+            1,
+            0
+          ],
+          "coefficient": "27783*mu**2 + mu*(9549*sqrt(3)/2 + 235305/2) + 28647*sqrt(3)/2 + 205821/2"
+        },
+        {
+          "powers": [
+            1,
+            1,
+            3,
+            1,
+            0
+          ],
+          "coefficient": "8100*mu + 24300"
+        },
+        {
+          "powers": [
+            1,
+            1,
+            2,
+            1,
+            1
+          ],
+          "coefficient": "(595350*mu**2 + 3572100*mu + 5358150)/mu"
+        },
+        {
+          "powers": [
+            1,
+            1,
+            1,
+            3,
+            0
+          ],
+          "coefficient": "(-6075*mu**3 - 54675*mu**2 - 164025*mu - 164025)/mu**2"
+        },
+        {
+          "powers": [
+            1,
+            1,
+            1,
+            1,
+            2
+          ],
+          "coefficient": "(-6075*mu**3 - 54675*mu**2 - 164025*mu - 164025)/mu**2"
+        },
+        {
+          "powers": [
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "coefficient": "-17820*mu**2 + mu*(-57915 - 315*sqrt(3)) - 13365 - 945*sqrt(3)"
+        },
+        {
+          "powers": [
+            1,
+            1,
+            0,
+            3,
+            1
+          ],
+          "coefficient": "(-70875*mu**4/2 - 425250*mu**3 - 1913625*mu**2 - 3827250*mu - 5740875/2)/mu**3"
+        },
+        {
+          "powers": [
+            1,
+            1,
+            0,
+            1,
+            3
+          ],
+          "coefficient": "(-99225*mu**4/2 - 595350*mu**3 - 2679075*mu**2 - 5358150*mu - 8037225/2)/mu**3"
+        },
+        {
+          "powers": [
+            1,
+            1,
+            0,
+            1,
+            1
+          ],
+          "coefficient": "(-198450*mu**3 + mu**2*(-1249425 - 53820*sqrt(3)) + mu*(-2138400 - 322920*sqrt(3)) - 484380*sqrt(3) - 528525)/mu"
+        },
+        {
+          "powers": [
+            1,
+            0,
+            4,
+            1,
+            0
+          ],
+          "coefficient": "44550*mu + 133650"
+        },
+        {
+          "powers": [
+            1,
+            0,
+            3,
+            1,
+            1
+          ],
+          "coefficient": "(8100*mu**2 + 48600*mu + 72900)/mu"
+        },
+        {
+          "powers": [
+            1,
+            0,
+            2,
+            3,
+            0
+          ],
+          "coefficient": "(-18225*mu**3 - 164025*mu**2 - 492075*mu - 492075)/mu**2"
+        },
+        {
+          "powers": [
+            1,
+            0,
+            2,
+            1,
+            2
+          ],
+          "coefficient": "(-18225*mu**3 - 164025*mu**2 - 492075*mu - 492075)/mu**2"
+        },
+        {
+          "powers": [
+            1,
+            0,
+            2,
+            1,
+            0
+          ],
+          "coefficient": "-62532*mu**2 + mu*(-198126 - 19674*sqrt(3)) - 59022*sqrt(3) - 31590"
+        },
+        {
+          "powers": [
+            1,
+            0,
+            1,
+            3,
+            1
+          ],
+          "coefficient": "(-216675*mu**4 - 2600100*mu**3 - 11700450*mu**2 - 23400900*mu - 17550675)/mu**3"
+        },
+        {
+          "powers": [
+            1,
+            0,
+            1,
+            1,
+            3
+          ],
+          "coefficient": "(208575*mu**4 + 2502900*mu**3 + 11263050*mu**2 + 22526100*mu + 16894575)/mu**3"
+        },
+        {
+          "powers": [
+            1,
+            0,
+            1,
+            1,
+            1
+          ],
+          "coefficient": "(-17820*mu**3 + mu**2*(-132111 - 2763*sqrt(3)) + mu*(-311526 - 16578*sqrt(3)) - 226719 - 24867*sqrt(3))/mu"
+        },
+        {
+          "powers": [
+            1,
+            0,
+            0,
+            5,
+            0
+          ],
+          "coefficient": "(36855*mu**5/8 + 552825*mu**4/8 + 1658475*mu**3/4 + 4975425*mu**2/4 + 14926275*mu/8 + 8955765/8)/mu**4"
+        },
+        {
+          "powers": [
+            1,
+            0,
+            0,
+            3,
+            2
+          ],
+          "coefficient": "(-14175*mu**5/4 - 212625*mu**4/4 - 637875*mu**3/2 - 1913625*mu**2/2 - 5740875*mu/4 - 3444525/4)/mu**4"
+        },
+        {
+          "powers": [
+            1,
+            0,
+            0,
+            3,
+            0
+          ],
+          "coefficient": "(27783*mu**4 + mu**3*(14985*sqrt(3)/4 + 518805/2) + mu**2*(134865*sqrt(3)/4 + 1668681/2) + mu*(404595*sqrt(3)/4 + 2005479/2) + 404595*sqrt(3)/4 + 505197/2)/mu**2"
+        },
+        {
+          "powers": [
+            1,
+            0,
+            0,
+            1,
+            4
+          ],
+          "coefficient": "(70875*mu**5/8 + 1063125*mu**4/8 + 3189375*mu**3/4 + 9568125*mu**2/4 + 28704375*mu/8 + 17222625/8)/mu**4"
+        },
+        {
+          "powers": [
+            1,
+            0,
+            0,
+            1,
+            2
+          ],
+          "coefficient": "(27783*mu**4 + mu**3*(14985*sqrt(3)/4 + 518805/2) + mu**2*(134865*sqrt(3)/4 + 1668681/2) + mu*(404595*sqrt(3)/4 + 2005479/2) + 404595*sqrt(3)/4 + 505197/2)/mu**2"
+        },
+        {
+          "powers": [
+            1,
+            0,
+            0,
+            1,
+            0
+          ],
+          "coefficient": "19656*mu**3 + mu**2*(11862*sqrt(3) + 68202) + mu*(33900 + 37872*sqrt(3)) + 6858*sqrt(3) + 18594"
+        },
+        {
+          "powers": [
+            0,
+            6,
+            0,
+            0,
+            0
+          ],
+          "coefficient": "-24435*mu/16 - 8145*sqrt(3)/16"
+        },
+        {
+          "powers": [
+            0,
+            5,
+            1,
+            0,
+            0
+          ],
+          "coefficient": "14175*mu/4 - 4725*sqrt(3)/4"
+        },
+        {
+          "powers": [
+            0,
+            5,
+            0,
+            0,
+            1
+          ],
+          "coefficient": "-19845*mu/8 - 59535/8"
+        },
+        {
+          "powers": [
+            0,
+            4,
+            2,
+            0,
+            0
+          ],
+          "coefficient": "-6075*mu/4 - 2025*sqrt(3)/4"
+        },
+        {
+          "powers": [
+            0,
+            4,
+            1,
+            0,
+            1
+          ],
+          "coefficient": "-220725*mu/4 - 662175/4"
+        },
+        {
+          "powers": [
+            0,
+            4,
+            0,
+            2,
+            0
+          ],
+          "coefficient": "(-95175*mu**2/16 - 285525*mu/8 - 856575/16)/mu"
+        },
+        {
+          "powers": [
+            0,
+            4,
+            0,
+            0,
+            2
+          ],
+          "coefficient": "(216675*mu**2/16 + 650025*mu/8 + 1950075/16)/mu"
+        },
+        {
+          "powers": [
+            0,
+            4,
+            0,
+            0,
+            0
+          ],
+          "coefficient": "18873*mu**2/4 + mu*(2187*sqrt(3)/4 + 32805/8) + 8937/8"
+        },
+        {
+          "powers": [
+            0,
+            3,
+            3,
+            0,
+            0
+          ],
+          "coefficient": "-31050*mu + 10350*sqrt(3)"
+        },
+        {
+          "powers": [
+            0,
+            3,
+            2,
+            0,
+            1
+          ],
+          "coefficient": "18225*mu + 54675"
+        },
+        {
+          "powers": [
+            0,
+            3,
+            1,
+            2,
+            0
+          ],
+          "coefficient": "(34425*mu**2/2 + 103275*mu + 309825/2)/mu"
+        },
+        {
+          "powers": [
+            0,
+            3,
+            1,
+            0,
+            2
+          ],
+          "coefficient": "(22275*mu**2/2 + 66825*mu + 200475/2)/mu"
+        },
+        {
+          "powers": [
+            0,
+            3,
+            1,
+            0,
+            0
+          ],
+          "coefficient": "23814*mu**2 + 8019*mu/2 - 14985/2"
+        },
+        {
+          "powers": [
+            0,
+            3,
+            0,
+            2,
+            1
+          ],
+          "coefficient": "(415125*mu**3/4 + 3736125*mu**2/4 + 11208375*mu/4 + 11208375/4)/mu**2"
+        },
+        {
+          "powers": [
+            0,
+            3,
+            0,
+            0,
+            3
+          ],
+          "coefficient": "(-195075*mu**3/4 - 1755675*mu**2/4 - 5267025*mu/4 - 5267025/4)/mu**2"
+        },
+        {
+          "powers": [
+            0,
+            3,
+            0,
+            0,
+            1
+          ],
+          "coefficient": "-27783*mu**2 + mu*(-235305/2 - 9549*sqrt(3)/2) - 205821/2 - 28647*sqrt(3)/2"
+        },
+        {
+          "powers": [
+            0,
+            2,
+            4,
+            0,
+            0
+          ],
+          "coefficient": "2025*mu + 675*sqrt(3)"
+        },
+        {
+          "powers": [
+            0,
+            2,
+            3,
+            0,
+            1
+          ],
+          "coefficient": "4050*mu + 12150"
+        },
+        {
+          "powers": [
+            0,
+            2,
+            2,
+            2,
+            0
+          ],
+          "coefficient": "(285525*mu**2/2 + 856575*mu + 2569725/2)/mu"
+        },
+        {
+          "powers": [
+            0,
+            2,
+            2,
+            0,
+            2
+          ],
+          "coefficient": "(-309825*mu**2/2 - 929475*mu - 2788425/2)/mu"
+        },
+        {
+          "powers": [
+            0,
+            2,
+            2,
+            0,
+            0
+          ],
+          "coefficient": "-8910*mu**2 + mu*(-12393 - 3186*sqrt(3)) - 1593"
+        },
+        {
+          "powers": [
+            0,
+            2,
+            1,
+            2,
+            1
+          ],
+          "coefficient": "(-91125*mu**3/2 - 820125*mu**2/2 - 2460375*mu/2 - 2460375/2)/mu**2"
+        },
+        {
+          "powers": [
+            0,
+            2,
+            1,
+            0,
+            3
+          ],
+          "coefficient": "(22275*mu**3/2 + 200475*mu**2/2 + 601425*mu/2 + 601425/2)/mu**2"
+        },
+        {
+          "powers": [
+            0,
+            2,
+            1,
+            0,
+            1
+          ],
+          "coefficient": "-8910*mu**2 + mu*(-57915/2 - 315*sqrt(3)/2) - 13365/2 - 945*sqrt(3)/2"
+        },
+        {
+          "powers": [
+            0,
+            2,
+            0,
+            4,
+            0
+          ],
+          "coefficient": "(-123525*mu**4/16 - 370575*mu**3/4 - 3335175*mu**2/8 - 3335175*mu/4 - 10005525/16)/mu**3"
+        },
+        {
+          "powers": [
+            0,
+            2,
+            0,
+            2,
+            2
+          ],
+          "coefficient": "(103275*mu**4/8 + 309825*mu**3/2 + 2788425*mu**2/4 + 2788425*mu/2 + 8365275/8)/mu**3"
+        },
+        {
+          "powers": [
+            0,
+            2,
+            0,
+            2,
+            0
+          ],
+          "coefficient": "(-61479*mu**3/2 + mu**2*(-756135/4 - 21969*sqrt(3)/2) + mu*(-304236 - 65907*sqrt(3)) - 197721*sqrt(3)/2 - 165483/4)/mu"
+        },
+        {
+          "powers": [
+            0,
+            2,
+            0,
+            0,
+            4
+          ],
+          "coefficient": "(216675*mu**4/16 + 650025*mu**3/4 + 5850225*mu**2/8 + 5850225*mu/4 + 17550675/16)/mu**3"
+        },
+        {
+          "powers": [
+            0,
+            2,
+            0,
+            0,
+            2
+          ],
+          "coefficient": "(136971*mu**3/2 + mu**2*(31851*sqrt(3)/2 + 1742715/4) + mu*(95553*sqrt(3) + 764964) + 891567/4 + 286659*sqrt(3)/2)/mu"
+        },
+        {
+          "powers": [
+            0,
+            2,
+            0,
+            0,
+            0
+          ],
+          "coefficient": "6420*mu**3 + mu**2*(3954*sqrt(3) + 11259) + mu*(3747 + 3537*sqrt(3)) + 925*sqrt(3)/3"
+        },
+        {
+          "powers": [
+            0,
+            1,
+            4,
+            0,
+            1
+          ],
+          "coefficient": "-44550*mu - 133650"
+        },
+        {
+          "powers": [
+            0,
+            1,
+            3,
+            2,
+            0
+          ],
+          "coefficient": "(-4050*mu**2 - 24300*mu - 36450)/mu"
+        },
+        {
+          "powers": [
+            0,
+            1,
+            3,
+            0,
+            2
+          ],
+          "coefficient": "(4050*mu**2 + 24300*mu + 36450)/mu"
+        },
+        {
+          "powers": [
+            0,
+            1,
+            2,
+            2,
+            1
+          ],
+          "coefficient": "(18225*mu**3 + 164025*mu**2 + 492075*mu + 492075)/mu**2"
+        },
+        {
+          "powers": [
+            0,
+            1,
+            2,
+            0,
+            3
+          ],
+          "coefficient": "(18225*mu**3 + 164025*mu**2 + 492075*mu + 492075)/mu**2"
+        },
+        {
+          "powers": [
+            0,
+            1,
+            2,
+            0,
+            1
+          ],
+          "coefficient": "62532*mu**2 + mu*(19674*sqrt(3) + 198126) + 31590 + 59022*sqrt(3)"
+        },
+        {
+          "powers": [
+            0,
+            1,
+            1,
+            4,
+            0
+          ],
+          "coefficient": "(-204525*mu**4/4 - 613575*mu**3 - 5522175*mu**2/2 - 5522175*mu - 16566525/4)/mu**3"
+        },
+        {
+          "powers": [
+            0,
+            1,
+            1,
+            2,
+            2
+          ],
+          "coefficient": "(637875*mu**4/2 + 3827250*mu**3 + 17222625*mu**2 + 34445250*mu + 51667875/2)/mu**3"
+        },
+        {
+          "powers": [
+            0,
+            1,
+            1,
+            2,
+            0
+          ],
+          "coefficient": "(8910*mu**3 + mu**2*(2763*sqrt(3)/2 + 132111/2) + mu*(8289*sqrt(3) + 155763) + 24867*sqrt(3)/2 + 226719/2)/mu"
+        },
+        {
+          "powers": [
+            0,
+            1,
+            1,
+            0,
+            4
+          ],
+          "coefficient": "(-220725*mu**4/4 - 662175*mu**3 - 5959575*mu**2/2 - 5959575*mu - 17878725/4)/mu**3"
+        },
+        {
+          "powers": [
+            0,
+            1,
+            1,
+            0,
+            2
+          ],
+          "coefficient": "(-8910*mu**3 + mu**2*(-132111/2 - 2763*sqrt(3)/2) + mu*(-155763 - 8289*sqrt(3)) - 226719/2 - 24867*sqrt(3)/2)/mu"
+        },
+        {
+          "powers": [
+            0,
+            1,
+            0,
+            4,
+            1
+          ],
+          "coefficient": "(14175*mu**5/8 + 212625*mu**4/8 + 637875*mu**3/4 + 1913625*mu**2/4 + 5740875*mu/8 + 3444525/8)/mu**4"
+        },
+        {
+          "powers": [
+            0,
+            1,
+            0,
+            2,
+            3
+          ],
+          "coefficient": "(-70875*mu**5/4 - 1063125*mu**4/4 - 3189375*mu**3/2 - 9568125*mu**2/2 - 28704375*mu/4 - 17222625/4)/mu**4"
+        },
+        {
+          "powers": [
+            0,
+            1,
+            0,
+            2,
+            1
+          ],
+          "coefficient": "(-27783*mu**4 + mu**3*(-518805/2 - 14985*sqrt(3)/4) + mu**2*(-1668681/2 - 134865*sqrt(3)/4) + mu*(-2005479/2 - 404595*sqrt(3)/4) - 505197/2 - 404595*sqrt(3)/4)/mu**2"
+        },
+        {
+          "powers": [
+            0,
+            1,
+            0,
+            0,
+            5
+          ],
+          "coefficient": "(-19845*mu**5/8 - 297675*mu**4/8 - 893025*mu**3/4 - 2679075*mu**2/4 - 8037225*mu/8 - 4822335/8)/mu**4"
+        },
+        {
+          "powers": [
+            0,
+            1,
+            0,
+            0,
+            3
+          ],
+          "coefficient": "(-27783*mu**4 + mu**3*(-518805/2 - 14985*sqrt(3)/4) + mu**2*(-1668681/2 - 134865*sqrt(3)/4) + mu*(-2005479/2 - 404595*sqrt(3)/4) - 505197/2 - 404595*sqrt(3)/4)/mu**2"
+        },
+        {
+          "powers": [
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          "coefficient": "-19656*mu**3 + mu**2*(-68202 - 11862*sqrt(3)) + mu*(-37872*sqrt(3) - 33900) - 18594 - 6858*sqrt(3)"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            6,
+            0,
+            0
+          ],
+          "coefficient": "-1350*mu - 450*sqrt(3)"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            4,
+            2,
+            0
+          ],
+          "coefficient": "(2025*mu**2 + 12150*mu + 18225)/mu"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            4,
+            0,
+            2
+          ],
+          "coefficient": "(2025*mu**2 + 12150*mu + 18225)/mu"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            4,
+            0,
+            0
+          ],
+          "coefficient": "3726*mu**2 + 2484*sqrt(3)*mu + 1242"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            3,
+            2,
+            1
+          ],
+          "coefficient": "(93150*mu**3 + 838350*mu**2 + 2515050*mu + 2515050)/mu**2"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            3,
+            0,
+            3
+          ],
+          "coefficient": "(-31050*mu**3 - 279450*mu**2 - 838350*mu - 838350)/mu**2"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            2,
+            4,
+            0
+          ],
+          "coefficient": "(-6075*mu**4/4 - 18225*mu**3 - 164025*mu**2/2 - 164025*mu - 492075/4)/mu**3"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            2,
+            2,
+            2
+          ],
+          "coefficient": "(-6075*mu**4/2 - 36450*mu**3 - 164025*mu**2 - 328050*mu - 492075/2)/mu**3"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            2,
+            2,
+            0
+          ],
+          "coefficient": "(-8910*mu**3 + mu**2*(-54513 - 1476*sqrt(3)) + mu*(-86508 - 8856*sqrt(3)) - 13284*sqrt(3) - 9477)/mu"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            2,
+            0,
+            4
+          ],
+          "coefficient": "(-6075*mu**4/4 - 18225*mu**3 - 164025*mu**2/2 - 164025*mu - 492075/4)/mu**3"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            2,
+            0,
+            2
+          ],
+          "coefficient": "(-8910*mu**3 + mu**2*(-54513 - 1476*sqrt(3)) + mu*(-86508 - 8856*sqrt(3)) - 13284*sqrt(3) - 9477)/mu"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            2,
+            0,
+            0
+          ],
+          "coefficient": "-3408*mu**3 - 3408*sqrt(3)*mu**2 - 3408*mu - 1136*sqrt(3)/3"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            1,
+            4,
+            1
+          ],
+          "coefficient": "(-42525*mu**5/4 - 637875*mu**4/4 - 1913625*mu**3/2 - 5740875*mu**2/2 - 17222625*mu/4 - 10333575/4)/mu**4"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            1,
+            2,
+            3
+          ],
+          "coefficient": "(-14175*mu**5/2 - 212625*mu**4/2 - 637875*mu**3 - 1913625*mu**2 - 5740875*mu/2 - 3444525/2)/mu**4"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            1,
+            2,
+            1
+          ],
+          "coefficient": "(-71442*mu**4 + mu**3*(-1333341/2 - 19845*sqrt(3)) + mu**2*(-4284333/2 - 178605*sqrt(3)) + mu*(-5137263/2 - 535815*sqrt(3)) - 535815*sqrt(3) - 1279395/2)/mu**2"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            1,
+            0,
+            5
+          ],
+          "coefficient": "(14175*mu**5/4 + 212625*mu**4/4 + 637875*mu**3/2 + 1913625*mu**2/2 + 5740875*mu/4 + 3444525/4)/mu**4"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            1,
+            0,
+            3
+          ],
+          "coefficient": "(23814*mu**4 + mu**3*(6615*sqrt(3) + 444447/2) + mu**2*(59535*sqrt(3) + 1428111/2) + mu*(178605*sqrt(3) + 1712421/2) + 426465/2 + 178605*sqrt(3))/mu**2"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            0,
+            6,
+            0
+          ],
+          "coefficient": "(37935*mu**6/16 + 341415*mu**5/8 + 5121225*mu**4/16 + 5121225*mu**3/4 + 46091025*mu**2/16 + 27654615*mu/8 + 27654615/16)/mu**5"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            0,
+            4,
+            2
+          ],
+          "coefficient": "(-447525*mu**6/16 - 4027725*mu**5/8 - 60415875*mu**4/16 - 60415875*mu**3/4 - 543742875*mu**2/16 - 326245725*mu/8 - 326245725/16)/mu**5"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            0,
+            4,
+            0
+          ],
+          "coefficient": "(18873*mu**5/4 + mu**4*(540*sqrt(3) + 489645/8) + mu**3*(6480*sqrt(3) + 309825) + mu**2*(29160*sqrt(3) + 3028995/4) + mu*(58320*sqrt(3) + 3510135/4) + 43740*sqrt(3) + 2972133/8)/mu**3"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            0,
+            2,
+            4
+          ],
+          "coefficient": "(488025*mu**6/16 + 4392225*mu**5/8 + 65883375*mu**4/16 + 65883375*mu**3/4 + 592950375*mu**2/16 + 355770225*mu/8 + 355770225/16)/mu**5"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            0,
+            2,
+            2
+          ],
+          "coefficient": "(18873*mu**5/2 + mu**4*(1080*sqrt(3) + 489645/4) + mu**3*(12960*sqrt(3) + 619650) + mu**2*(58320*sqrt(3) + 3028995/2) + mu*(116640*sqrt(3) + 3510135/2) + 87480*sqrt(3) + 2972133/4)/mu**3"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            0,
+            2,
+            0
+          ],
+          "coefficient": "(6420*mu**4 + mu**3*(2862*sqrt(3) + 40347) + mu**2*(17541*sqrt(3) + 69648) + mu*(21879 + 27972*sqrt(3)) + 3321*sqrt(3) + 8154)/mu"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            0,
+            0,
+            6
+          ],
+          "coefficient": "(-24435*mu**6/16 - 219915*mu**5/8 - 3298725*mu**4/16 - 3298725*mu**3/4 - 29688525*mu**2/16 - 17813115*mu/8 - 17813115/16)/mu**5"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            0,
+            0,
+            4
+          ],
+          "coefficient": "(18873*mu**5/4 + mu**4*(540*sqrt(3) + 489645/8) + mu**3*(6480*sqrt(3) + 309825) + mu**2*(29160*sqrt(3) + 3028995/4) + mu*(58320*sqrt(3) + 3510135/4) + 43740*sqrt(3) + 2972133/8)/mu**3"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            0,
+            0,
+            2
+          ],
+          "coefficient": "(6420*mu**4 + mu**3*(2862*sqrt(3) + 40347) + mu**2*(17541*sqrt(3) + 69648) + mu*(21879 + 27972*sqrt(3)) + 3321*sqrt(3) + 8154)/mu"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "coefficient": "1032*mu**4 + 1376*sqrt(3)*mu**3 + 2064*mu**2 + 1376*sqrt(3)*mu/3 + 344/3"
+        }
+      ]
+    }
+  ],
+  "computed_through_order": 8
+}

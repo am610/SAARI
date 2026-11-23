@@ -1,0 +1,14 @@
+FRAME_START
+FRAME_BASIS
+G[1]=m^2+(-34*h+3)*m+(h)
+G[2]=w*m+3*w
+G[3]=c*m+3*c
+G[4]=b*m+3*b
+G[5]=X*m+3*X+(51*h-17)*m+(50*h-51)
+G[6]=w^2-m+(34*h)
+G[7]=Y^2+X^2+(-h)*m+(-3*h)
+G[8]=X^3*b+Y*X^2*c
+G[9]=Y*X^2*b-X^3*c
+MASS_ELIMINATION_RELATIONS
+m^2+(-34*h+3)*m+(h)
+FRAME_COMPLETED

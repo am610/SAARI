@@ -1,4 +1,4 @@
-"""Search the unrestricted equal mass family inside Phi=0 using Singular.
+"""Search the unrestricted central mass family inside Phi=0 using Singular.
 
 Finite characteristic output is diagnostic only. The default export uses
 exact Q(sqrt(3)) coefficients, including every centered velocity. A blown
@@ -9,6 +9,7 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+import re
 import shutil
 import subprocess
 
@@ -18,23 +19,35 @@ from central_triangle import H, VARIABLES, W, A, T, P, Q
 from rectangle_pilot import require
 
 
-def singular_coefficient(value):
+def quadratic_parts(value):
     value = sp.expand(value)
     radical = value.coeff(H)
     rational = sp.simplify(value-radical*H)
     require(rational.is_Rational and radical.is_Rational, "A search coefficient lies outside Q(sqrt(3))")
+    return rational, radical
+
+
+def singular_coefficient(value, prime=0):
+    rational, radical = quadratic_parts(value)
+    require(prime == 0 or rational.q % prime != 0 and radical.q % prime != 0,
+            "A coefficient denominator is not a unit at the selected modular prime")
     return (f"(number({rational.p})/number({rational.q})"
             f"+number({radical.p})/number({radical.q})*h)")
 
 
 def export_search(equations_path, order=8, prime=0, method="slimgb"):
     data = json.loads(equations_path.read_text())
-    require(sp.sympify(data["central_mass"]) == 1 and data["computed_through_order"] >= order,
-            "The search needs complete equal mass equations at the requested order")
+    mass = sp.sympify(data["central_mass"])
+    require(mass.is_positive and data["computed_through_order"] >= order,
+            "The search needs complete positive mass equations at the requested order")
     require(6 <= order <= 10, "Use search orders six through ten")
     require(prime == 0 or sp.isprime(prime) and prime not in (2, 3), "Choose characteristic zero or a prime above three")
     require(prime == 0 or pow(3, (prime-1)//2, prime) == prime-1,
             "This modular exporter needs h**2-3 irreducible over the selected prime field")
+    rational_mass, radical_mass = quadratic_parts(mass)
+    singular_coefficient(mass, prime)
+    require(prime == 0 or rational_mass.p % prime != 0 or radical_mass.p % prime != 0,
+            "The central mass vanishes at the selected modular prime")
     require(method in ("std", "slimgb"), "Use an exact Singular basis algorithm")
     derivatives = {}
     for record in data["derivatives"]:
@@ -56,13 +69,14 @@ def export_search(equations_path, order=8, prime=0, method="slimgb"):
             powers = (ia, it, iq, iw, mean_power)
             monomial = "*".join(variable+("^"+str(power) if power != 1 else "")
                                 for variable, power in zip(("u", "v", "r", "w", "p"), powers) if power)
-            terms.append(singular_coefficient(coefficient)+("*"+monomial if monomial else ""))
+            terms.append(singular_coefficient(coefficient, prime)+("*"+monomial if monomial else ""))
         generators.append("+".join(terms) or "0")
     script = (f"ring search_ring=({prime},h),(u,v,r,w,p),dp;\nminpoly=h^2-3;\nshort=0;\noption(redSB);\nideal I="
               +",\n".join(generators)+f";\nprint(\"START\");\nideal G={method}(I);\n"
-              +'print("BASIS");G;\nprint("POSITIVE_REMAINDER");reduce(r^2+1,G);\nquit;\n')
+              +'print("BASIS");G;\nprint("POSITIVE_REMAINDER");reduce(r^2+1,G);\nprint("SEARCH_COMPLETED");\nquit;\n')
     return script, {"source_equations": equations_path.name,
                     "source_sha256": hashlib.sha256(equations_path.read_bytes()).hexdigest(),
+                    "central_mass": str(mass),
                     "characteristic": prime, "derivative_order": order, "method": method,
                     "transformation": "a=u*p, t=v*p, q=r*p; reduce by the second derivative, then divide higher conditions by p**2",
                     "coverage": "Every real nonrigid candidate has nonzero mean velocity; one triangle rotation makes p nonzero",
@@ -92,8 +106,12 @@ def main():
         require(executable is not None, "Install Singular before running the exported search")
         try:
             completed = subprocess.run([executable, "-q", str(args.script)], capture_output=True, text=True, timeout=args.timeout)
-            result.update(status="modular_diagnostic_only" if args.prime else "exact_calculation_completed",
+            failed = completed.returncode != 0 or re.search(r"^\s*\?", completed.stdout, flags=re.M) is not None
+            complete = "SEARCH_COMPLETED" in completed.stdout
+            result.update(status=("cas_error" if failed else "incomplete_calculation" if not complete else "modular_diagnostic_only" if args.prime else "exact_calculation_completed"),
                           stdout=completed.stdout, stderr=completed.stderr, exit_code=completed.returncode)
+            result["positive_obstruction_remainder_zero"] = (complete and not failed and re.search(
+                r"POSITIVE_REMAINDER\s+0(?:\s|$)", completed.stdout) is not None)
             # No automatic scope upgrade: inspect the completed basis and
             # verify an exact membership witness before claiming exclusion.
         except subprocess.TimeoutExpired as exc:

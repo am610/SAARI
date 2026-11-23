@@ -117,7 +117,7 @@ python3 configuration_pilot.py --geometry circle --masses 1 2 3 4 --order 8 --ma
 python3 -m unittest -v test_dynamics test_rectangles test_parallelograms test_configurations test_exceptional_triangle test_slice
 ~~~
 
-The complete suite has 40 passing tests. It includes direct pair formulas, independent Cartesian Taylor series, exact conservation controls, complete velocity kernels, rejection of an invalid modular lift, retries after a bad prime, the exceptional mass transition, and the completed exact CAS basis. The full 39 test run before adding the final basis audit took 109 seconds in this workspace; the additional basis audit passes separately. Saved full row minors for the general shape examples were also reconstructed and verified separately.
+The complete suite has 52 passing tests. It includes direct pair formulas, independent Cartesian Taylor series, exact conservation controls, complete velocity kernels, rejection of an invalid modular lift, retries after a bad prime, the exceptional mass transition, the completed exact CAS basis, symbolic mass specialization, and complete real frame coverage. The full 49 test run took 179 seconds while CAS jobs were active; the two added frame continuation controls and the ninth and tenth derivative specialization control also pass. Saved full row minors for the general shape examples were reconstructed and verified separately.
 
 ## Search inside the exceptional set
 
@@ -149,7 +149,50 @@ python3 central_triangle_search.py --prime 101 --method std --run --script audit
 python3 central_triangle_global.py --recompute
 ~~~
 
-The CAS search and full replay commands require the Singular executable. Fast consistency verification of the saved completed runs uses the ordinary calculation dependencies. The generated script can be transferred to another machine without changing its mathematical input. A separate transformation witness suitable for a proof assistant has not been exported. The result is an exact CAS computation with saved reproducible inputs, and the independent algebraic audit remains an important next step.
+The CAS search and full replay commands require the Singular executable. Fast consistency verification of the saved completed runs uses the ordinary calculation dependencies. The generated script can be transferred to another machine without changing its mathematical input. An explicit multiplier witness for an equivalent real frame at `mu=1` has now been exported and verified independently, as described below. Lean formalization remains unfinished.
+
+## Symbolic central mass continuation
+
+The [mass diagnostic sweep](central_triangle_mass_sweep.json) checks `39/50, 4/5, 5/6, 9/10, 1, 101/100, 11/10, 3/2, 2, 3, 5, 10`. Every sampled mass has the modular `r**2+1` obstruction through order eight. Prime 101 is rejected at `101/100` because the mass becomes zero; that case succeeds at 103. These are finite field diagnostics. They do not prove a characteristic zero exclusion or establish any real surviving velocity.
+
+The exact symbolic equations are saved [through order eight](central_triangle_symbolic_equations.json) and [through order ten](central_triangle_symbolic_order_ten.json). Coefficients lie in `Q(sqrt(3))(mu)`. The exporter clears only powers of `mu` and nonzero constants, retaining every positive physical mass. Independent fixed mass calculations agree at `4/5`, `3/2` and `2`, and an independent Cartesian Taylor calculation agrees at `4/5`.
+
+~~~sh
+python3 central_triangle_mass_sweep.py
+python3 central_triangle.py --symbolic-mass --order 10 --output central_triangle_symbolic_order_ten.json
+python3 -m unittest -v test_central_mass_family test_central_triangle_frame
+~~~
+
+The [real frame](central_triangle_frame.py) removes the artificial complex isotropic orientation component of the original mean velocity chart. For a nonzero real mean, write `p=rho*cos(theta)`, `q=rho*sin(theta)`, with `rho>0`, and set
+
+~~~text
+a = rho*(X*cos(theta)+Y*sin(theta))
+t = rho*(Y*cos(theta)-X*sin(theta))
+b = rho*cos(3*theta), c = rho*sin(3*theta)
+~~~
+
+Then `b**2+c**2=rho**2`. Exact Fourier reduction leaves polynomial equations in `X,Y,b,c,omega,mu`. The fourth condition becomes `A*(X**2+Y**2)+2*C*X+B=0`, with the earlier coefficients `A,B,C`. This covers every real mean direction, including `p=0`; the zero mean case separately forces rigid rotation. Higher conditions are divided only by `rho**2>0`.
+
+At `mu=1`, the [completed exact frame calculation](central_triangle_frame_mu_one_exact.json) gives the unit ideal. The [compressed multiplier witness](audit/central_triangle_frame_mu_one_identity.json.gz) contains six explicit polynomials whose combination with the six frame generators equals one over `Q(sqrt(3))`. The [arithmetic audit](central_triangle_frame_audit.py) reconstructs the generators and verifies this identity using rational multivariate polynomial arithmetic, independently of Singular. Its [certificate](central_triangle_frame_audit_certificate.json) covers `mu=1` only. This is an exported arithmetic witness, not a Lean proof.
+
+~~~sh
+python3 -m pip install -r requirements-audit.txt
+python3 central_triangle_frame_audit.py
+Singular -q audit/central_triangle_frame_mu_one_lift.sing > /tmp/central_triangle_frame_mu_one_lift.log
+python3 central_triangle_frame_audit.py --pack-log /tmp/central_triangle_frame_mu_one_lift.log
+~~~
+
+Keeping `mu` as a polynomial variable, the completed order eight calculation modulo 101 produces a degree 185 mass elimination polynomial. The [order ten continuation](central_triangle_mass_elimination.json) reduces the ninth and tenth equations by that saved basis and uses incremental standard basis computation. The possible mass factor then reduces to `(mu+3)*(mu+h/3)`, where `h**2=3` in the finite coefficient field. Its coefficient `1/3` is 34 modulo 101. A direct order ten computation modulo 103 returns the same factor, with `1/3` represented by `-34`. No conclusion about characteristic zero mass roots follows from these modular factorizations.
+
+~~~sh
+python3 central_triangle_frame.py --polynomial-mass --prime 101 --method std --run --script audit/central_triangle_frame_mass_modular.sing --output central_triangle_frame_mass_modular.json
+python3 central_triangle_mass_elimination.py --run
+python3 central_triangle_frame.py --equations central_triangle_symbolic_order_ten.json --order 10 --polynomial-mass --run --timeout 900 --script audit/central_triangle_frame_mass_order_ten_exact.sing --output central_triangle_frame_mass_order_ten_exact.json
+~~~
+
+The exact polynomial mass elimination remains unresolved. The direct exact order ten run reached its 900 second limit without a basis. The generic real frame calculation and an attempt to construct an explicit identity using `nfmodSyz` each reached 300 seconds without a result. Earlier generic parameter and direct saturation attempts also reached their time limits or were superseded. Their JSON files record those final outcomes; no calculation is left marked as running at this checkpoint. They supply no additional exclusions.
+
+The portable input [audit/central_triangle_mass_syzygy.sing](audit/central_triangle_mass_syzygy.sing) targets the explicit identity `(mu+3)*(3*mu+sqrt(3)) = sum(U_j*F_j)`. Every returned multiplier must be checked in characteristic zero before this can establish exclusion. The next calculation is a longer identity construction or exact elimination using these saved inputs, retaining all positive masses and every real velocity branch.
 
 ## Symbolic slice checkpoint
 
@@ -167,7 +210,7 @@ To discover a new interval certificate, install `requirements-discovery.txt` and
 
 ## Continue the calculation
 
-Use the positive polynomial obstruction at the equal mass central triangle to investigate other mass ratios above the critical value and other families inside the exceptional set. The equal mass central triangle now has a sharp order eight exclusion, with exact nonrigid controls through order seven. The rectangle and rhombus families also have complete computational certificates. The general shape calculation proves an open dense exclusion but does not classify its complement. Independent algebraic audit and literature review accompany this continuing calculation.
+The next target is an exact order ten mass eliminator or multiplier identity for the real central triangle frame. The modular continuation suggests the factors `mu+3` and `3*mu+sqrt(3)`; verifying such an identity in characteristic zero would exclude every positive mass without sampling. Until then, only `0<mu<=mu_star` and `mu=1` are settled here. The equal mass central triangle has a sharp order eight exclusion and an independently checked multiplier witness, with exact nonrigid controls through order seven. The rectangle and rhombus families have complete computational certificates. The general shape calculation proves an open dense exclusion but does not classify its complement. Literature review accompanies this continuing calculation.
 
 The square remains a separate case where the initial linear constraints change rank. Keep all six centered velocity components free until derivative constraints are applied in any extension to another family.
 

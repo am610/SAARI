@@ -1,0 +1,6 @@
+COVER_START
+ 
+Begin cgsdr with options: can,2,comment,1,out,1,null,0,nonnull,(m)
+ 
+Option of cgsdr: do not homogenize
+Begin KSW with null = 0 nonnull = (m)

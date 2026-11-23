@@ -72,5 +72,7 @@
   "fast_verification_scope": "Provenance, completed exact transcripts, independent input to basis consistency, and rigid controls",
   "full_standard_basis_replay": "python3 central_triangle_global.py --recompute",
   "independent_transformation_witness_saved": false,
-  "formalization_status": "A separately exported transformation witness and proof assistant formalization remain future audit work"
+  "independent_transformation_witness_saved_scope": "The original u,v,r,omega,p chart",
+  "alternative_real_frame_witness_certificate": "central_triangle_frame_audit_certificate.json",
+  "formalization_status": "Original chart multipliers are not saved. The alternative real frame has a separate arithmetic witness verifier. Lean formalization remains unfinished"
 }

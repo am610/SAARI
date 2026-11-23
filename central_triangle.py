@@ -77,17 +77,36 @@ def initial_identity():
 def triangle_derivatives(mu=1, order=8, critical_kernel=False, progress=None):
     if not 4 <= order <= 10:
         raise ValueError("Supported derivative orders run from four through ten")
-    mu = sp.sympify(mu)
+    mu = sp.sympify(mu, locals={"mu": MU})
     if not mu.is_positive:
         raise ValueError("The central mass must be positive")
-    F = QQ.algebraic_field(H)
+    if mu.free_symbols:
+        require(mu == MU, "The symbolic family uses the positive parameter mu")
+        F = QQ.algebraic_field(H).frac_field(MU)
+    else:
+        F = QQ.algebraic_field(H)
     h, mass = F.from_sympy(H), F.from_sympy(mu)
     R, a, t, omega, p, q = ring(VARIABLES, F)
+
+    def normalize_coefficient(value):
+        if not mu.free_symbols:
+            return value
+        if not value.numer:
+            return F.zero
+        leading = value.denom.LC
+        return value.raw_new(value.numer.quo_ground(leading), value.denom.quo_ground(leading))
+
+    def normalize(polynomial):
+        if not mu.free_symbols:
+            return polynomial
+        return R.from_dict({powers: normalize_coefficient(value) for powers, value in polynomial.items()})
     if critical_kernel:
         require(sp.simplify(mu-CRITICAL_MASS) == 0, "The semidefinite kernel is valid only at the critical mass")
         ratio = F.from_sympy(sp.cancel(9*(mu+3)/(3*(3*mu+H))))
         a, t = -ratio*p, ratio*q
-    points = ((F.one, F.zero), (-F(1)/2, h/2), (-F(1)/2, -h/2), (F.zero, F.zero))
+    half = normalize_coefficient(F(1)/2)
+    half_h = normalize_coefficient(h/2)
+    points = ((F.one, F.zero), (-half, half_h), (-half, -half_h), (F.zero, F.zero))
     masses = (F.one, F.one, F.one, mass)
     jets = [[(R.ground_new(x), R.ground_new(y)),
              (a*x+(t-omega)*y+p, (t+omega)*x-a*y+q)] for x, y in points[:3]]
@@ -100,27 +119,27 @@ def triangle_derivatives(mu=1, order=8, critical_kernel=False, progress=None):
         potential = R.zero
         for (i, j), (squared, inverse, radius) in pairs.items():
             delta = [tuple(jets[i][aindex][axis]-jets[j][aindex][axis] for axis in range(2)) for aindex in range(n+1)]
-            squared.append(sum((sum((delta[aindex][axis]*delta[n-aindex][axis] for axis in range(2)), R.zero)
-                                for aindex in range(n+1)), R.zero))
+            squared.append(normalize(sum((sum((delta[aindex][axis]*delta[n-aindex][axis] for axis in range(2)), R.zero)
+                                          for aindex in range(n+1)), R.zero)))
             if n == 0:
-                require(squared[0] == R.ground_new(radius**2), "The central triangle pair radius is incorrect")
-                inverse.append(R.ground_new(F.one/radius**3))
+                require(squared[0]-R.ground_new(radius**2) == R.zero, "The central triangle pair radius is incorrect")
+                inverse.append(normalize(R.ground_new(F.one/radius**3)))
             else:
-                inverse.append(sum(((-QQ(1, 2)*aindex-n)*squared[aindex]*inverse[n-aindex]
-                                    for aindex in range(1, n+1)), R.zero)/(n*squared[0]))
+                inverse.append(normalize(sum(((-QQ(1, 2)*aindex-n)*squared[aindex]*inverse[n-aindex]
+                                              for aindex in range(1, n+1)), R.zero)/(n*squared[0])))
             potential += masses[i]*masses[j]*sum((squared[aindex]*inverse[n-aindex] for aindex in range(n+1)), R.zero)
             for axis in range(2):
                 force = sum((delta[aindex][axis]*inverse[n-aindex] for aindex in range(n+1)), R.zero)
                 acceleration[i][axis] -= masses[j]*force
                 acceleration[j][axis] += masses[i]*force
         for i in range(4):
-            jets[i].append(tuple(value/((n+1)*(n+2)) for value in acceleration[i]))
+            jets[i].append(tuple(normalize(value/((n+1)*(n+2))) for value in acceleration[i]))
         derivative = factorial(n+2)*sum((masses[i]*sum((sum((body[j][axis]*body[n+2-j][axis]
                                                             for axis in range(2)), R.zero) for j in range(n+3)), R.zero)
                                           for i, body in enumerate(jets)), R.zero)
         if n >= 1:
-            require(derivative == 2*factorial(n)*potential, "The central triangle potential identity failed")
-        derivatives.append(derivative)
+            require(derivative-2*factorial(n)*potential == R.zero, "The central triangle potential identity failed")
+        derivatives.append(normalize(derivative))
         if progress:
             progress(n+2, derivatives)
     return derivatives
@@ -138,10 +157,13 @@ def main():
     parser.add_argument("--mass", default="1")
     parser.add_argument("--order", type=int, default=8)
     parser.add_argument("--critical-kernel", action="store_true")
-    parser.add_argument("--output", type=Path, default=Path("central_triangle_certificate.json"))
+    parser.add_argument("--symbolic-mass", action="store_true")
+    parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     identity = initial_identity()
-    mu = CRITICAL_MASS if args.critical_kernel else sp.sympify(args.mass)
+    require(not (args.critical_kernel and args.symbolic_mass), "Choose the critical kernel or the symbolic mass family")
+    mu = MU if args.symbolic_mass else CRITICAL_MASS if args.critical_kernel else sp.sympify(args.mass)
+    output = args.output or Path("central_triangle_symbolic_equations.json" if args.symbolic_mass else "central_triangle_certificate.json")
     data = {"schema": 1, "identity": identity, "central_mass": str(mu),
             "critical_semidefinite_kernel": args.critical_kernel,
             "scope": "Exact derivative equations on a genuine family inside Phi=0; exclusion claims are recorded in separate structural and global certificates",
@@ -151,11 +173,11 @@ def main():
     def save(order, derivatives):
         data["computed_through_order"] = order
         data["derivatives"] = derivative_records(derivatives)
-        args.output.write_text(json.dumps(data, indent=2)+"\n")
+        output.write_text(json.dumps(data, indent=2)+"\n")
         print(f"Computed central triangle derivative {order}: {len(derivatives[-1])} terms, {perf_counter()-started:.2f} seconds", flush=True)
 
     triangle_derivatives(mu, args.order, args.critical_kernel, save)
-    print(f"Saved {args.output}")
+    print(f"Saved {output}")
 
 
 if __name__ == "__main__":

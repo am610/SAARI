@@ -1,0 +1,315 @@
+{
+  "schema": 1,
+  "scope": "Modular diagnostics for the listed positive central masses above the transition",
+  "critical_mass": "27/83 + 64*sqrt(3)/249",
+  "all_positive_masses_proved": false,
+  "modular_diagnostics_are_proofs": false,
+  "cases": [
+    {
+      "central_mass": "39/50",
+      "diagnostic_only": true,
+      "characteristic_zero_exclusion_proved": false,
+      "real_velocity_candidate_established": false,
+      "attempts": [
+        {
+          "order": 8,
+          "prime": 101,
+          "script": "audit/central_triangle_mass_sweep/mu_39_50_order_8_p101.sing",
+          "script_sha256": "bfdd49d6b426534ec7aa26478687a0b39a3a2b292a4381faf29dba1121be5f21",
+          "equations": "audit/central_triangle_mass_sweep/mu_39_50_order_8.json",
+          "equations_sha256": "a074d7a4d0f01e88be8bea092b012c2b12b00f76929e79d311ebcf233720db54",
+          "status": "modular_obstruction_found",
+          "stdout": "START\nBASIS\nG[1]=p\nG[2]=w^2+(-34*h-23)\nG[3]=r^2+1\nG[4]=v*r-u\nG[5]=u*r+v\nG[6]=u^2+v^2\nPOSITIVE_REMAINDER\n0\nSEARCH_COMPLETED\n",
+          "stderr": "",
+          "exit_code": 0,
+          "positive_obstruction_remainder_zero": true,
+          "elapsed_seconds": 2.641
+        }
+      ],
+      "status": "modular_obstruction_found",
+      "first_successful_order": 8,
+      "successful_prime": 101
+    },
+    {
+      "central_mass": "4/5",
+      "diagnostic_only": true,
+      "characteristic_zero_exclusion_proved": false,
+      "real_velocity_candidate_established": false,
+      "attempts": [
+        {
+          "order": 8,
+          "prime": 101,
+          "script": "audit/central_triangle_mass_sweep/mu_4_5_order_8_p101.sing",
+          "script_sha256": "2697bdf81f2a955f9a6dc40bde0076427feee6231ef7c0ff8f6183ee8efbe447",
+          "equations": "audit/central_triangle_mass_sweep/mu_4_5_order_8.json",
+          "equations_sha256": "5711d8a8318d545306c0b93fda2a232f81c591743a0bd247a1be75a95fa9f3c0",
+          "status": "modular_obstruction_found",
+          "stdout": "START\nBASIS\nG[1]=p\nG[2]=w^2+(-34*h-21)\nG[3]=r^2+1\nG[4]=v*r-u\nG[5]=u*r+v\nG[6]=u^2+v^2\nPOSITIVE_REMAINDER\n0\nSEARCH_COMPLETED\n",
+          "stderr": "",
+          "exit_code": 0,
+          "positive_obstruction_remainder_zero": true,
+          "elapsed_seconds": 2.618
+        }
+      ],
+      "status": "modular_obstruction_found",
+      "first_successful_order": 8,
+      "successful_prime": 101
+    },
+    {
+      "central_mass": "5/6",
+      "diagnostic_only": true,
+      "characteristic_zero_exclusion_proved": false,
+      "real_velocity_candidate_established": false,
+      "attempts": [
+        {
+          "order": 8,
+          "prime": 101,
+          "script": "audit/central_triangle_mass_sweep/mu_5_6_order_8_p101.sing",
+          "script_sha256": "a6652be7dd209415b42cbe30f5bb778b66ed90955dad2af4ee2511b16df2c6fb",
+          "equations": "audit/central_triangle_mass_sweep/mu_5_6_order_8.json",
+          "equations_sha256": "2ea2323eac7146cddbb47601adcbf58312458cdfa5da955db1ae0bd0a7807eea",
+          "status": "modular_obstruction_found",
+          "stdout": "START\nBASIS\nG[1]=p\nG[2]=w^2+(-34*h+16)\nG[3]=r^2+1\nG[4]=v*r-u\nG[5]=u*r+v\nG[6]=u^2+v^2\nPOSITIVE_REMAINDER\n0\nSEARCH_COMPLETED\n",
+          "stderr": "",
+          "exit_code": 0,
+          "positive_obstruction_remainder_zero": true,
+          "elapsed_seconds": 2.202
+        }
+      ],
+      "status": "modular_obstruction_found",
+      "first_successful_order": 8,
+      "successful_prime": 101
+    },
+    {
+      "central_mass": "9/10",
+      "diagnostic_only": true,
+      "characteristic_zero_exclusion_proved": false,
+      "real_velocity_candidate_established": false,
+      "attempts": [
+        {
+          "order": 8,
+          "prime": 101,
+          "script": "audit/central_triangle_mass_sweep/mu_9_10_order_8_p101.sing",
+          "script_sha256": "46c2fb5acc6fdcf26b3662cd6258d1d415fa94fb33d83e6b05fbf13a1ddfc82e",
+          "equations": "audit/central_triangle_mass_sweep/mu_9_10_order_8.json",
+          "equations_sha256": "40acf14a738501e741e991a00e138d86e6d54ef03941622664065d2c0c3f3356",
+          "status": "modular_obstruction_found",
+          "stdout": "START\nBASIS\nG[1]=p\nG[2]=w^2+(-34*h-11)\nG[3]=r^2+1\nG[4]=v*r-u\nG[5]=u*r+v\nG[6]=u^2+v^2\nPOSITIVE_REMAINDER\n0\nSEARCH_COMPLETED\n",
+          "stderr": "",
+          "exit_code": 0,
+          "positive_obstruction_remainder_zero": true,
+          "elapsed_seconds": 2.171
+        }
+      ],
+      "status": "modular_obstruction_found",
+      "first_successful_order": 8,
+      "successful_prime": 101
+    },
+    {
+      "central_mass": "1",
+      "diagnostic_only": true,
+      "characteristic_zero_exclusion_proved": false,
+      "real_velocity_candidate_established": false,
+      "attempts": [
+        {
+          "order": 8,
+          "prime": 101,
+          "script": "audit/central_triangle_mass_sweep/mu_1_order_8_p101.sing",
+          "script_sha256": "1fd2d9e8f5b3252e395968393c08187d1dd9e0062603ea4bf04b0ca0287f5260",
+          "equations": "audit/central_triangle_mass_sweep/mu_1_order_8.json",
+          "equations_sha256": "b2aba2f49d7a83f2ba920e5da64d1e0692eaeb7a9f95019b6d0565cfe2da0776",
+          "status": "modular_obstruction_found",
+          "stdout": "START\nBASIS\nG[1]=p\nG[2]=w^2+(-34*h-1)\nG[3]=r^2+1\nG[4]=v*r-u\nG[5]=u*r+v\nG[6]=u^2+v^2\nPOSITIVE_REMAINDER\n0\nSEARCH_COMPLETED\n",
+          "stderr": "",
+          "exit_code": 0,
+          "positive_obstruction_remainder_zero": true,
+          "elapsed_seconds": 2.57
+        }
+      ],
+      "status": "modular_obstruction_found",
+      "first_successful_order": 8,
+      "successful_prime": 101
+    },
+    {
+      "central_mass": "101/100",
+      "diagnostic_only": true,
+      "characteristic_zero_exclusion_proved": false,
+      "real_velocity_candidate_established": false,
+      "attempts": [
+        {
+          "order": 8,
+          "prime": 101,
+          "status": "rejected_bad_reduction",
+          "reason": "The central mass vanishes at the selected modular prime"
+        },
+        {
+          "order": 8,
+          "prime": 103,
+          "script": "audit/central_triangle_mass_sweep/mu_101_100_order_8_p103.sing",
+          "script_sha256": "40862a47d7fc2d37807d8a7e2bf8290e2e754dafb574842ff722b913acb526d5",
+          "equations": "audit/central_triangle_mass_sweep/mu_101_100_order_8.json",
+          "equations_sha256": "d1e235e843477c1c0491ad2d02afe26c855ecbbf5263587e331c94e7877270aa",
+          "status": "modular_obstruction_found",
+          "stdout": "START\nBASIS\nG[1]=p\nG[2]=w^2+(34*h-35)\nG[3]=r^2+1\nG[4]=v*r-u\nG[5]=u*r+v\nG[6]=u^2+v^2\nPOSITIVE_REMAINDER\n0\nSEARCH_COMPLETED\n",
+          "stderr": "",
+          "exit_code": 0,
+          "positive_obstruction_remainder_zero": true,
+          "elapsed_seconds": 2.271
+        }
+      ],
+      "status": "modular_obstruction_found",
+      "first_successful_order": 8,
+      "successful_prime": 103
+    },
+    {
+      "central_mass": "11/10",
+      "diagnostic_only": true,
+      "characteristic_zero_exclusion_proved": false,
+      "real_velocity_candidate_established": false,
+      "attempts": [
+        {
+          "order": 8,
+          "prime": 101,
+          "script": "audit/central_triangle_mass_sweep/mu_11_10_order_8_p101.sing",
+          "script_sha256": "bb481c4be6adfc72f54ae8e9786ffaf2fa52064c2e758791592911f2a1a970b1",
+          "equations": "audit/central_triangle_mass_sweep/mu_11_10_order_8.json",
+          "equations_sha256": "d0de1d248896413645665de9d9ea1d18db0aa00ee74da485288b9263bd8fb2e9",
+          "status": "modular_obstruction_found",
+          "stdout": "START\nBASIS\nG[1]=p\nG[2]=w^2+(-34*h+9)\nG[3]=r^2+1\nG[4]=v*r-u\nG[5]=u*r+v\nG[6]=u^2+v^2\nPOSITIVE_REMAINDER\n0\nSEARCH_COMPLETED\n",
+          "stderr": "",
+          "exit_code": 0,
+          "positive_obstruction_remainder_zero": true,
+          "elapsed_seconds": 2.272
+        }
+      ],
+      "status": "modular_obstruction_found",
+      "first_successful_order": 8,
+      "successful_prime": 101
+    },
+    {
+      "central_mass": "3/2",
+      "diagnostic_only": true,
+      "characteristic_zero_exclusion_proved": false,
+      "real_velocity_candidate_established": false,
+      "attempts": [
+        {
+          "order": 8,
+          "prime": 101,
+          "script": "audit/central_triangle_mass_sweep/mu_3_2_order_8_p101.sing",
+          "script_sha256": "d783430f53908733196edb0b1d1e3d4a7acf31624fef82b8e1bc9fa478d5a9ae",
+          "equations": "audit/central_triangle_mass_sweep/mu_3_2_order_8.json",
+          "equations_sha256": "4edbb3391f98c357cbb7ee489cd5db274b5156b00d7182d1088b49cdb9438bbe",
+          "status": "modular_obstruction_found",
+          "stdout": "START\nBASIS\nG[1]=p\nG[2]=w^2+(-34*h+49)\nG[3]=r^2+1\nG[4]=v*r-u\nG[5]=u*r+v\nG[6]=u^2+v^2\nPOSITIVE_REMAINDER\n0\nSEARCH_COMPLETED\n",
+          "stderr": "",
+          "exit_code": 0,
+          "positive_obstruction_remainder_zero": true,
+          "elapsed_seconds": 2.385
+        }
+      ],
+      "status": "modular_obstruction_found",
+      "first_successful_order": 8,
+      "successful_prime": 101
+    },
+    {
+      "central_mass": "2",
+      "diagnostic_only": true,
+      "characteristic_zero_exclusion_proved": false,
+      "real_velocity_candidate_established": false,
+      "attempts": [
+        {
+          "order": 8,
+          "prime": 101,
+          "script": "audit/central_triangle_mass_sweep/mu_2_order_8_p101.sing",
+          "script_sha256": "23688d9fb541730316166acbb8c70382e30afd0d4a6856bae673a9e512f8317c",
+          "equations": "audit/central_triangle_mass_sweep/mu_2_order_8.json",
+          "equations_sha256": "28a5d3e5fee43e4a2916dc0ce557c737535ef95c2b7a5c39ddadc2d4165ea0c9",
+          "status": "modular_obstruction_found",
+          "stdout": "START\nBASIS\nG[1]=p\nG[2]=w^2+(-34*h-2)\nG[3]=r^2+1\nG[4]=v*r-u\nG[5]=u*r+v\nG[6]=u^2+v^2\nPOSITIVE_REMAINDER\n0\nSEARCH_COMPLETED\n",
+          "stderr": "",
+          "exit_code": 0,
+          "positive_obstruction_remainder_zero": true,
+          "elapsed_seconds": 1.794
+        }
+      ],
+      "status": "modular_obstruction_found",
+      "first_successful_order": 8,
+      "successful_prime": 101
+    },
+    {
+      "central_mass": "3",
+      "diagnostic_only": true,
+      "characteristic_zero_exclusion_proved": false,
+      "real_velocity_candidate_established": false,
+      "attempts": [
+        {
+          "order": 8,
+          "prime": 101,
+          "script": "audit/central_triangle_mass_sweep/mu_3_order_8_p101.sing",
+          "script_sha256": "997967c1567d306859e07c80da373a2c41fc3c430c644eb47429f1f1a7fcce24",
+          "equations": "audit/central_triangle_mass_sweep/mu_3_order_8.json",
+          "equations_sha256": "2683318c6ca6a7a75662eb92b4ce7f1563030471b716b5e3d3795e1eeb1a1834",
+          "status": "modular_obstruction_found",
+          "stdout": "START\nBASIS\nG[1]=p\nG[2]=w^2+(-34*h-3)\nG[3]=r^2+1\nG[4]=v*r-u\nG[5]=u*r+v\nG[6]=u^2+v^2\nPOSITIVE_REMAINDER\n0\nSEARCH_COMPLETED\n",
+          "stderr": "",
+          "exit_code": 0,
+          "positive_obstruction_remainder_zero": true,
+          "elapsed_seconds": 2.23
+        }
+      ],
+      "status": "modular_obstruction_found",
+      "first_successful_order": 8,
+      "successful_prime": 101
+    },
+    {
+      "central_mass": "5",
+      "diagnostic_only": true,
+      "characteristic_zero_exclusion_proved": false,
+      "real_velocity_candidate_established": false,
+      "attempts": [
+        {
+          "order": 8,
+          "prime": 101,
+          "script": "audit/central_triangle_mass_sweep/mu_5_order_8_p101.sing",
+          "script_sha256": "cc7f3aab56fabfebc75651bad32581ddf73cb623e90287a1bd0aa0f44a4006e7",
+          "equations": "audit/central_triangle_mass_sweep/mu_5_order_8.json",
+          "equations_sha256": "02c610b65764c6b7f5cb892c087ff90cde2da7ad13c52d929100f09d57e7226c",
+          "status": "modular_obstruction_found",
+          "stdout": "START\nBASIS\nG[1]=p\nG[2]=w^2+(-34*h-5)\nG[3]=r^2+1\nG[4]=v*r-u\nG[5]=u*r+v\nG[6]=u^2+v^2\nPOSITIVE_REMAINDER\n0\nSEARCH_COMPLETED\n",
+          "stderr": "",
+          "exit_code": 0,
+          "positive_obstruction_remainder_zero": true,
+          "elapsed_seconds": 1.991
+        }
+      ],
+      "status": "modular_obstruction_found",
+      "first_successful_order": 8,
+      "successful_prime": 101
+    },
+    {
+      "central_mass": "10",
+      "diagnostic_only": true,
+      "characteristic_zero_exclusion_proved": false,
+      "real_velocity_candidate_established": false,
+      "attempts": [
+        {
+          "order": 8,
+          "prime": 101,
+          "script": "audit/central_triangle_mass_sweep/mu_10_order_8_p101.sing",
+          "script_sha256": "35926c72181ee44ff8dd09f71ab7f109b4b2040fbe9e0b3d99a539b833b40ef6",
+          "equations": "audit/central_triangle_mass_sweep/mu_10_order_8.json",
+          "equations_sha256": "6154414deb9324e8deed99d927547ab1dab68bcc01624859be6a6b0745728635",
+          "status": "modular_obstruction_found",
+          "stdout": "START\nBASIS\nG[1]=p\nG[2]=w^2+(-34*h-10)\nG[3]=r^2+1\nG[4]=v*r-u\nG[5]=u*r+v\nG[6]=u^2+v^2\nPOSITIVE_REMAINDER\n0\nSEARCH_COMPLETED\n",
+          "stderr": "",
+          "exit_code": 0,
+          "positive_obstruction_remainder_zero": true,
+          "elapsed_seconds": 1.866
+        }
+      ],
+      "status": "modular_obstruction_found",
+      "first_successful_order": 8,
+      "successful_prime": 101
+    }
+  ]
+}
