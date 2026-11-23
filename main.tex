@@ -27,7 +27,10 @@ also excludes an open dense set of general equal mass shapes through
 derivative seven, and an open dense set in the joint space of shapes and
 positive masses. The exceptional analytic zero set remains unclassified.
 These results do not decide the conjecture for every four body shape
-or for every fixed unequal mass vector.
+or for every fixed unequal mass vector. A separate exact computation
+settles the equal mass equilateral triangle with a fourth mass at its
+center. Eight derivative conditions force rigid rotation there, and
+explicit nonrigid controls show that seven are insufficient.
 
 \section{The derivative test}
 
@@ -582,7 +585,10 @@ parameter factor. Fourteen tests pass.
 The continuation controls additionally verify the full parallelogram and
 general mass velocity kernels, the rhombus series through order ten,
 the oblique metric at an irrational Cartesian height, and the modular
-rank lifting safeguards. The complete suite has 31 passing tests.
+rank lifting safeguards. The exceptional configuration controls also
+check the mass transition, critical endpoint, longer surviving
+velocities, and the completed exact CAS basis. The complete suite
+has 40 passing tests.
 
 \newpage
 \section{Continuation beyond rectangles}
@@ -787,6 +793,149 @@ using jet transversality~\cite{schmah}. Their genericity statements do
 not by themselves certify this fixed Newtonian rectangle calculation.
 The present computations make no claim of priority. A focused source
 search is not a complete literature review.
+
+\newpage
+\section{A structural search inside the exceptional set}
+
+A zero of the chosen analytic minor is not by itself a physical
+candidate. It can arise from a singular pivot, a particular selection
+of columns, or a genuine surviving derivative constraint. We now
+investigate a family for which the initial linear constraints genuinely
+lose rank, independently of the choice of pivot.
+
+Place three unit masses at the equilateral triangle
+\[
+ q_1=(1,0),\quad q_2=(-1/2,\sqrt3/2),\quad
+ q_3=(-1/2,-\sqrt3/2),
+\]
+and put a mass \(\mu>0\) at \(q_4=0\). This is a central
+configuration with \(\ddot q_i=-\lambda q_i\),
+\(\lambda=\mu+1/\sqrt3\). Before reducing velocities,
+\(I'''=-\lambda I'\), so the constraint matrix has rank one and
+every two column pivot vanishes. Thus this entire family lies in
+\(\Phi=0\).
+
+Every centered velocity consists of a linear map on the three outer
+positions plus a common mean. The condition \(I'=0\) removes its
+trace, leaving all five remaining components in
+\[
+ v_i=\begin{pmatrix}a&t-\omega\\t+\omega&-a\end{pmatrix}q_i+(p,q),
+ \quad i=1,2,3,\qquad
+ v_4=-\frac3\mu(p,q).
+\]
+The second derivative is
+\[
+ I''=6\left[a^2+t^2+\omega^2+
+             \left(1+\frac3\mu\right)(p^2+q^2)-\lambda\right].
+\]
+Exact pair differentiation gives
+\[
+ I^{(4)}+\lambda I''=
+ A(a^2+t^2)+B(p^2+q^2)+2C(ap-tq),
+\]
+where
+\[
+ A=3(3\mu+\sqrt3),\quad
+ B=\frac{(\mu+3)(9\mu+9+2\sqrt3)}\mu,\quad C=9(\mu+3).
+\]
+In particular,
+\[
+ AB-C^2=(162-45\sqrt3)\frac{\mu+3}{\mu}(\mu_* -\mu),
+ \qquad \mu_* =\frac{81+64\sqrt3}{249}.
+\]
+Completing two squares shows that for \(0<\mu<\mu_*\), the first
+four inertia conditions force \(a=t=p=q=0\) and
+\(\omega^2=\lambda\). These data determine circular rigid rotation.
+The assertion permits every centered initial planar velocity.
+
+At \(\mu=\mu_*\), the fourth derivative form is semidefinite.
+Its kernel is \(a=-Cp/A\), \(t=Cq/A\). Within this kernel the
+fifth derivative is a nonzero constant times
+\(p(p^2-3q^2)\). A triangle rotation sends each remaining nonzero
+mean velocity direction to \(p=0\), \(q\ne0\). Set
+\(r=\omega/q\) and use the second derivative to solve for \(q^2\).
+The sixth derivative then requires a real zero of a monic quadratic
+whose discriminant is
+\[
+ \frac{71827454494}{22667121}
+ -\frac{13857675767\sqrt3}{7555707}<0.
+\]
+The rational bounds \(433/250<\sqrt3<1733/1000\) certify this sign.
+Consequently the first six conditions force rigid rotation throughout
+the closed mass range \(0<\mu\le\mu_*\), approximately
+\(0<\mu\le0.7705\). The exact identities and all endpoint cases
+are recorded in \path{central_triangle_exception_certificate.json}.
+
+\paragraph{Equal masses and longer surviving velocities.}
+Four equal masses have \(\mu=1>\mu_*\); the fourth derivative form
+then has both signs. The unrestricted calculation retains five velocity
+variables through order ten. Rigid rotations remain exact controls at
+every computed order. The unrestricted exact exclusion below is
+complete through order eight.
+
+There is a useful reversing symmetry sector \(a=p=0\). All odd
+inertia derivatives through order nine vanish identically in this
+sector. If \(q=0\), the fourth condition forces \(t=0\), leaving rigid
+rotation. Otherwise put \(\kappa=t/q\), \(r=\omega/q\). The second
+and fourth conditions become
+\[
+ q^2=\frac{1+1/\sqrt3}{r^2+\kappa^2+4},\qquad
+ (9+3\sqrt3)\kappa^2-72\kappa+72+8\sqrt3=0.
+\]
+After substitution, the sixth, eighth and tenth numerator degrees in
+\(r\) are two, four and six. The sixth and eighth resultant has
+degree six in \(\kappa\) and is coprime to the fourth condition over
+\(\mathbb Q(\sqrt3)\). A saved exact polynomial Bezout identity
+therefore excludes every nonrigid velocity in this sector by order eight.
+
+This exclusion has exact lower order controls. At
+\(\kappa=10-14\sqrt3/3\), the sixth numerator has two real roots in
+\(r\). They define real nonrigid velocities satisfying every condition
+through order seven. Choosing the positive value of \(q\) gives
+\begin{center}
+\begin{tabular}{rrrr}
+\(t\)&\(\omega\)&\(q\)&\(I^{(8)}\)\\\hline
+0.538066&$-0.986276$&0.280667&11604.5\\
+0.805959&$-0.469909$&0.420406&22790.5
+\end{tabular}
+\end{center}
+These decimal values illustrate exact algebraic constructions in
+\path{central_triangle_reversing_certificate.json}. The eighth
+condition excludes both controls. They are finite derivative survivors,
+not constant inertia motions.
+
+\paragraph{Unrestricted exact exclusion.}
+The source \texttt{central\_triangle\_search.py} exports the exact
+unrestricted ideal to Singular. A nonrigid real velocity must have
+\((p,q)\ne0\), because the fourth identity is positive in \(a,t\)
+when \(p=q=0\). A triangle rotation can make \(p\ne0\). Substitute
+\(a=up\), \(t=vp\), \(q=rp\), reduce the higher derivatives by the
+second condition, and divide them by \(p^2\). The resulting system
+also retains the boundary \(p=0\). Two exact standard basis algorithms
+in Singular, applied through order eight over
+\(\mathbb Q(\sqrt3)\), returned the same basis
+\begin{gather*}
+ p,\qquad 3\omega^2-3-\sqrt3,\qquad r^2+1,\\
+ vr-u,\qquad ur+v,\qquad u^2+v^2.
+\end{gather*}
+The positive polynomial \(r^2+1\) excludes every real zero of the
+transformed ideal. Hence every centered real velocity satisfying the
+first eight inertia conditions at this equal mass geometry is a
+circular rigid rotation. A separate exact computation through order
+ten returned the same basis. The real controls through order seven
+show that the order eight cutoff is sharp for this geometry.
+
+The completed exact inputs and outputs are saved in \path{audit/}.
+The source \path{central_triangle_global.py} checks their provenance,
+independent polynomial consistency, and rigid controls. It supports
+full exact replay with \texttt{--recompute}. A separate transformation
+witness for a proof assistant has not been exported. The result uses
+exact characteristic zero basis computations with reproducible inputs.
+
+This settles the equal mass triangle and center configuration inside
+\(\Phi=0\), as well as the earlier stated interval of central mass ratios.
+Other central mass ratios above \(\mu_*\), and the global
+classification of \(\Phi=0\), remain open in this note.
 
 \newpage
 \section{Figures}

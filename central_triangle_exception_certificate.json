@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "scope": "Every centered real planar velocity at the equilateral triangle and central mass configuration",
+  "identity": {
+    "geometry": "Three unit outer masses at an equilateral triangle of radius one and a central mass mu>0",
+    "full_centered_velocity_dimension": 6,
+    "after_first_constraint_dimension": 5,
+    "velocity_definition": "v_outer=[[a,t-omega],[t+omega,-a]]*q+(p,q); v_center=-3*(p,q)/mu",
+    "central_acceleration_coefficient": "mu + sqrt(3)/3",
+    "generic_constraint_rank": 1,
+    "lies_in_general_Phi_zero": true,
+    "full_first_derivative": "3*a + 3*trace_half + sqrt(3)*(-sqrt(3)*a/2 - omega/2 + q - t/2 + sqrt(3)*trace_half/2) - sqrt(3)*(sqrt(3)*a/2 - omega/2 + q - t/2 - sqrt(3)*trace_half/2)",
+    "full_third_derivative": "-2*trace_half*(3*mu + sqrt(3))",
+    "second_derivative": "6*a**2 - 6*mu + 6*omega**2 + 6*t**2 + 6*(1 + 3/mu)*(p**2 + q**2) - 2*sqrt(3)",
+    "fourth_plus_lambda_second": "(a**2 + t**2)*(9*mu + 3*sqrt(3)) + (18*mu + 54)*(a*p - q*t) + (mu + 3)*(p**2 + q**2)*(9*mu + 2*sqrt(3) + 9)/mu",
+    "alpha": "9*mu + 3*sqrt(3)",
+    "beta": "(mu + 3)*(9*mu + 2*sqrt(3) + 9)/mu",
+    "gamma": "9*mu + 27",
+    "block_determinant": "(-162 + 45*sqrt(3))*(mu + 3)*(mu - 64*sqrt(3)/249 - 27/83)/mu",
+    "critical_mass": "27/83 + 64*sqrt(3)/249",
+    "strict_positive_mass_interval": "0<mu<(81+64*sqrt(3))/249",
+    "conclusion_below_transition": "The first four inertia conditions force a=t=p=q=0 and omega**2=mu+1/sqrt(3), hence rigid rotation",
+    "equal_mass_fourth_test_inconclusive": true,
+    "all_positive_central_masses_proved": false
+  },
+  "closed_mass_interval": "0<mu<=(81+64*sqrt(3))/249",
+  "conclusion": "The first six inertia conditions force circular rigid rotation throughout the stated mass interval",
+  "below_endpoint_derivative_order": 4,
+  "endpoint_derivative_order": 6,
+  "critical_fifth_scalar": "-9672672/529 + 45758176*sqrt(3)/4761",
+  "critical_fifth_scalar_bound": {
+    "lower": "-975110896/595125",
+    "upper": "-969391124/595125",
+    "sqrt_three_bracket": [
+      "433/250",
+      "1733/1000"
+    ]
+  },
+  "critical_energy_coefficient": "596/207 + 392*sqrt(3)/69",
+  "critical_sixth_ratio_quadratic": "r**2 + r*(-368849/9522 + 79487*sqrt(3)/3174) - 7745647*sqrt(3)/292008 + 23346271/438012",
+  "critical_quadratic_discriminant": "71827454494/22667121 - 13857675767*sqrt(3)/7555707",
+  "critical_discriminant_bound": {
+    "lower": "-218601818633/22667121000",
+    "upper": "-44257197833/5666780250",
+    "sqrt_three_bracket": [
+      "433/250",
+      "1733/1000"
+    ]
+  },
+  "critical_velocity_branches": [
+    "p=q=0 gives rigid rotation",
+    "A triangle rotation sends every remaining fifth derivative zero ray to p=0, q!=0"
+  ],
+  "lies_in_general_Phi_zero": true,
+  "stated_mass_interval_complete": true,
+  "equal_mass_case_proved": false,
+  "all_positive_central_masses_proved": false
+}

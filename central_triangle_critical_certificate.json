@@ -1,0 +1,630 @@
+{
+  "schema": 1,
+  "identity": {
+    "geometry": "Three unit outer masses at an equilateral triangle of radius one and a central mass mu>0",
+    "full_centered_velocity_dimension": 6,
+    "after_first_constraint_dimension": 5,
+    "velocity_definition": "v_outer=[[a,t-omega],[t+omega,-a]]*q+(p,q); v_center=-3*(p,q)/mu",
+    "central_acceleration_coefficient": "mu + sqrt(3)/3",
+    "generic_constraint_rank": 1,
+    "lies_in_general_Phi_zero": true,
+    "full_first_derivative": "3*a + 3*trace_half + sqrt(3)*(-sqrt(3)*a/2 - omega/2 + q - t/2 + sqrt(3)*trace_half/2) - sqrt(3)*(sqrt(3)*a/2 - omega/2 + q - t/2 - sqrt(3)*trace_half/2)",
+    "full_third_derivative": "-2*trace_half*(3*mu + sqrt(3))",
+    "second_derivative": "6*a**2 - 6*mu + 6*omega**2 + 6*t**2 + 6*(1 + 3/mu)*(p**2 + q**2) - 2*sqrt(3)",
+    "fourth_plus_lambda_second": "(a**2 + t**2)*(9*mu + 3*sqrt(3)) + (18*mu + 54)*(a*p - q*t) + (mu + 3)*(p**2 + q**2)*(9*mu + 2*sqrt(3) + 9)/mu",
+    "alpha": "9*mu + 3*sqrt(3)",
+    "beta": "(mu + 3)*(9*mu + 2*sqrt(3) + 9)/mu",
+    "gamma": "9*mu + 27",
+    "block_determinant": "(-162 + 45*sqrt(3))*(mu + 3)*(mu - 64*sqrt(3)/249 - 27/83)/mu",
+    "critical_mass": "27/83 + 64*sqrt(3)/249",
+    "strict_positive_mass_interval": "0<mu<(81+64*sqrt(3))/249",
+    "conclusion_below_transition": "The first four inertia conditions force a=t=p=q=0 and omega**2=mu+1/sqrt(3), hence rigid rotation",
+    "equal_mass_fourth_test_inconclusive": true,
+    "all_positive_central_masses_proved": false
+  },
+  "central_mass": "27/83 + 64*sqrt(3)/249",
+  "critical_semidefinite_kernel": true,
+  "scope": "Exact derivative equations on a genuine family inside Phi=0; exclusion claims are recorded in separate structural and global certificates",
+  "equations_only_certificate": true,
+  "derivatives": [
+    {
+      "inertia_derivative_order": 1,
+      "terms": []
+    },
+    {
+      "inertia_derivative_order": 2,
+      "terms": [
+        {
+          "powers": [
+            0,
+            0,
+            2,
+            0,
+            0
+          ],
+          "coefficient": "6"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            0,
+            2,
+            0
+          ],
+          "coefficient": "1192/69 + 784*sqrt(3)/23"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            0,
+            0,
+            2
+          ],
+          "coefficient": "1192/69 + 784*sqrt(3)/23"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "coefficient": "-294*sqrt(3)/83 - 162/83"
+        }
+      ]
+    },
+    {
+      "inertia_derivative_order": 3,
+      "terms": []
+    },
+    {
+      "inertia_derivative_order": 4,
+      "terms": [
+        {
+          "powers": [
+            0,
+            0,
+            2,
+            0,
+            0
+          ],
+          "coefficient": "-294*sqrt(3)/83 - 162/83"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            0,
+            2,
+            0
+          ],
+          "coefficient": "-125976/1909 - 121912*sqrt(3)/5727"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            0,
+            0,
+            2
+          ],
+          "coefficient": "-125976/1909 - 121912*sqrt(3)/5727"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "coefficient": "15876*sqrt(3)/6889 + 47592/6889"
+        }
+      ]
+    },
+    {
+      "inertia_derivative_order": 5,
+      "terms": [
+        {
+          "powers": [
+            0,
+            0,
+            0,
+            3,
+            0
+          ],
+          "coefficient": "-9672672/529 + 45758176*sqrt(3)/4761"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            0,
+            1,
+            2
+          ],
+          "coefficient": "29018016/529 - 45758176*sqrt(3)/1587"
+        }
+      ]
+    },
+    {
+      "inertia_derivative_order": 6,
+      "terms": [
+        {
+          "powers": [
+            0,
+            0,
+            4,
+            0,
+            0
+          ],
+          "coefficient": "1458/83 + 2646*sqrt(3)/83"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            2,
+            2,
+            0
+          ],
+          "coefficient": "1711152/1909 + 6074832*sqrt(3)/1909"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            2,
+            0,
+            2
+          ],
+          "coefficient": "1711152/1909 + 6074832*sqrt(3)/1909"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            2,
+            0,
+            0
+          ],
+          "coefficient": "-809064/6889 - 269892*sqrt(3)/6889"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            1,
+            2,
+            1
+          ],
+          "coefficient": "-29186828928/43907 + 15243308032*sqrt(3)/43907"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            1,
+            0,
+            3
+          ],
+          "coefficient": "9728942976/43907 - 15243308032*sqrt(3)/131721"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            0,
+            4,
+            0
+          ],
+          "coefficient": "-235597928208/1009861 + 487300009328*sqrt(3)/3029583"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            0,
+            2,
+            2
+          ],
+          "coefficient": "-471195856416/1009861 + 974600018656*sqrt(3)/3029583"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            0,
+            2,
+            0
+          ],
+          "coefficient": "-123590544*sqrt(3)/158447 - 159375680/158447"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            0,
+            0,
+            4
+          ],
+          "coefficient": "-235597928208/1009861 + 487300009328*sqrt(3)/3029583"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            0,
+            0,
+            2
+          ],
+          "coefficient": "-123590544*sqrt(3)/158447 - 159375680/158447"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "coefficient": "28950048/571787 + 22085280*sqrt(3)/571787"
+        }
+      ]
+    },
+    {
+      "inertia_derivative_order": 7,
+      "terms": [
+        {
+          "powers": [
+            0,
+            0,
+            2,
+            3,
+            0
+          ],
+          "coefficient": "1331371200/529 - 6267044800*sqrt(3)/4761"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            2,
+            1,
+            2
+          ],
+          "coefficient": "-3994113600/529 + 6267044800*sqrt(3)/1587"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            0,
+            5,
+            0
+          ],
+          "coefficient": "161352029151200/2518569 - 821271965317600*sqrt(3)/22667121"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            0,
+            3,
+            2
+          ],
+          "coefficient": "-322704058302400/2518569 + 1642543930635200*sqrt(3)/22667121"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            0,
+            3,
+            0
+          ],
+          "coefficient": "42301261568/131721 - 9763905600*sqrt(3)/43907"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            0,
+            1,
+            4
+          ],
+          "coefficient": "-161352029151200/839523 + 821271965317600*sqrt(3)/7555707"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            0,
+            1,
+            2
+          ],
+          "coefficient": "-42301261568/43907 + 29291716800*sqrt(3)/43907"
+        }
+      ]
+    },
+    {
+      "inertia_derivative_order": 8,
+      "terms": [
+        {
+          "powers": [
+            0,
+            0,
+            6,
+            0,
+            0
+          ],
+          "coefficient": "-66150*sqrt(3)/83 - 36450/83"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            4,
+            2,
+            0
+          ],
+          "coefficient": "-428182200*sqrt(3)/1909 - 43302600/1909"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            4,
+            0,
+            2
+          ],
+          "coefficient": "-428182200*sqrt(3)/1909 - 43302600/1909"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            4,
+            0,
+            0
+          ],
+          "coefficient": "9858996*sqrt(3)/6889 + 29554632/6889"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            3,
+            2,
+            1
+          ],
+          "coefficient": "148507689600/1909 - 77122995200*sqrt(3)/1909"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            3,
+            0,
+            3
+          ],
+          "coefficient": "-49502563200/1909 + 77122995200*sqrt(3)/5727"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            2,
+            4,
+            0
+          ],
+          "coefficient": "49461434535600/1009861 - 38501580994800*sqrt(3)/1009861"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            2,
+            2,
+            2
+          ],
+          "coefficient": "98922869071200/1009861 - 77003161989600*sqrt(3)/1009861"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            2,
+            2,
+            0
+          ],
+          "coefficient": "889893216*sqrt(3)/6889 + 2754338304/6889"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            2,
+            0,
+            4
+          ],
+          "coefficient": "49461434535600/1009861 - 38501580994800*sqrt(3)/1009861"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            2,
+            0,
+            2
+          ],
+          "coefficient": "889893216*sqrt(3)/6889 + 2754338304/6889"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            2,
+            0,
+            0
+          ],
+          "coefficient": "-1568054880*sqrt(3)/571787 - 2055453408/571787"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            1,
+            4,
+            1
+          ],
+          "coefficient": "189589947861892800/23226803 - 321041163038724800*sqrt(3)/69680409"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            1,
+            2,
+            3
+          ],
+          "coefficient": "126393298574595200/23226803 - 642082326077449600*sqrt(3)/209041227"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            1,
+            2,
+            1
+          ],
+          "coefficient": "57762282806592/3644281 - 47318777468352*sqrt(3)/3644281"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            1,
+            0,
+            5
+          ],
+          "coefficient": "-63196649287297600/23226803 + 321041163038724800*sqrt(3)/209041227"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            1,
+            0,
+            3
+          ],
+          "coefficient": "-19254094268864/3644281 + 15772925822784*sqrt(3)/3644281"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            0,
+            6,
+            0
+          ],
+          "coefficient": "-11017539666769235360/534216469 + 171465800691455905760*sqrt(3)/14423844663"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            0,
+            4,
+            2
+          ],
+          "coefficient": "165123465358580767200/534216469 - 859144883554027698400*sqrt(3)/4807948221"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            0,
+            4,
+            0
+          ],
+          "coefficient": "-13017128112331328/251455389 + 2747709975370800*sqrt(3)/83818463"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            0,
+            2,
+            4
+          ],
+          "coefficient": "-165170008572900021600/534216469 + 858539590188444975200*sqrt(3)/4807948221"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            0,
+            2,
+            2
+          ],
+          "coefficient": "-26034256224662656/251455389 + 5495419950741600*sqrt(3)/83818463"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            0,
+            2,
+            0
+          ],
+          "coefficient": "-750794205312/13151101 - 372419324032*sqrt(3)/13151101"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            0,
+            0,
+            6
+          ],
+          "coefficient": "11002025261996150560/534216469 - 172071094057038628960*sqrt(3)/14423844663"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            0,
+            0,
+            4
+          ],
+          "coefficient": "-13017128112331328/251455389 + 2747709975370800*sqrt(3)/83818463"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            0,
+            0,
+            2
+          ],
+          "coefficient": "-750794205312/13151101 - 372419324032*sqrt(3)/13151101"
+        },
+        {
+          "powers": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "coefficient": "43319380608*sqrt(3)/47458321 + 86606030304/47458321"
+        }
+      ]
+    }
+  ],
+  "computed_through_order": 8
+}

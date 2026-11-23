@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "scope": "Four identical positive masses at an equilateral triangle and its center, every centered real planar velocity",
+  "source_equations": "central_triangle_certificate.json",
+  "source_sha256": "26ffd597f4257ad7378cc89c336451c940e9891a601da5644fd40867cc371654",
+  "proof_type": "Completed exact characteristic zero standard basis computations, with saved inputs and outputs",
+  "all_centered_velocities_proved": true,
+  "conclusion": "The first eight inertia conditions force circular rigid rotation",
+  "derivative_order": 8,
+  "rigid_controls_verified_through": 10,
+  "lies_in_general_Phi_zero": true,
+  "all_shapes_and_masses_proved": false,
+  "seven_conditions_insufficient": true,
+  "seventh_order_controls": "central_triangle_reversing_certificate.json",
+  "exact_coefficient_field": "Q(sqrt(3))",
+  "exact_basis_in_u_v_r_omega_p": [
+    "p",
+    "3*w**2 - 3 - sqrt(3)",
+    "r**2 + 1",
+    "r*v - u",
+    "r*u + v",
+    "u**2 + v**2"
+  ],
+  "positive_obstruction": "r**2+1",
+  "saved_exact_runs": [
+    {
+      "derivative_order": 8,
+      "method": "std",
+      "characteristic": 0,
+      "script": "audit/central_triangle_exact_order_eight_std.sing",
+      "script_sha256": "027abc0d32545383b57dccbbcd76cedc6d09db2cc41135c96811f7ff01782505",
+      "output": "audit/central_triangle_exact_order_eight_std.log",
+      "output_sha256": "7da570434b1e070c5ac076132019ab5fca01af3cd3cf1a718b573abbeb01da81",
+      "reported_cpu_seconds": 616,
+      "completed_basis_matches": true,
+      "input_polynomial_consistency_checked_independently": true
+    },
+    {
+      "derivative_order": 8,
+      "method": "slimgb",
+      "characteristic": 0,
+      "script": "audit/central_triangle_exact_order_eight_slimgb.sing",
+      "script_sha256": "bcf89f7c5384a6f51a041149bbe6c7b36b47ca9871d463997dd837aa60d4aa76",
+      "output": "audit/central_triangle_exact_order_eight_slimgb.log",
+      "output_sha256": "dc8318e0e1d071ed65765683a93c14341b9db61133ced4b21989ab2218ab00f2",
+      "reported_cpu_seconds": 629,
+      "completed_basis_matches": true,
+      "input_polynomial_consistency_checked_independently": true
+    },
+    {
+      "derivative_order": 10,
+      "method": "slimgb",
+      "characteristic": 0,
+      "script": "audit/central_triangle_exact_order_ten.sing",
+      "script_sha256": "40e6590d8cfaa809a66643b6d286f99e880e10af7b9f41483b9a05c04570bc08",
+      "output": "audit/central_triangle_exact_order_ten.log",
+      "output_sha256": "8c6f2a95c8a5671c762ebc6aaed64d26d01290147eac37503ef6802655cac97d",
+      "reported_cpu_seconds": 634,
+      "completed_basis_matches": true,
+      "input_polynomial_consistency_checked_independently": true
+    }
+  ],
+  "coverage_argument": [
+    "Every centered velocity is retained before I_prime removes the trace",
+    "The third condition is dependent at this central configuration",
+    "When p=q=0, the fourth identity forces a=t=0, and the second fixes the rigid angular speed",
+    "Every remaining real mean velocity can be rotated by a triangle symmetry so that p is nonzero",
+    "Substitute a=u*p, t=v*p, q=r*p, retain the second equation, and divide its higher derivative remainders by p**2",
+    "Every nonrigid real candidate would give a real common zero of this exact transformed ideal",
+    "The completed characteristic zero basis contains r**2+1, which has no real zero"
+  ],
+  "fast_verification_scope": "Provenance, completed exact transcripts, independent input to basis consistency, and rigid controls",
+  "full_standard_basis_replay": "python3 central_triangle_global.py --recompute",
+  "independent_transformation_witness_saved": false,
+  "formalization_status": "A separately exported transformation witness and proof assistant formalization remain future audit work"
+}

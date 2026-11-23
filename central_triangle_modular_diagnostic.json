@@ -1,0 +1,18 @@
+{
+  "source_equations": "central_triangle_certificate.json",
+  "source_sha256": "26ffd597f4257ad7378cc89c336451c940e9891a601da5644fd40867cc371654",
+  "characteristic": 101,
+  "derivative_order": 8,
+  "method": "std",
+  "transformation": "a=u*p, t=v*p, q=r*p; reduce by the second derivative, then divide higher conditions by p**2",
+  "coverage": "Every real nonrigid candidate has nonzero mean velocity; one triangle rotation makes p nonzero",
+  "p_zero_boundary": "Retained in the blown up system, so excluding its real closure is sufficient",
+  "positive_obstruction_test": "Membership of r**2+1 in the exact characteristic zero derivative ideal excludes all real candidates",
+  "modular_output_is_proof": false,
+  "all_centered_velocities_proved": false,
+  "script_sha256": "0075a7bddee1881fa43ccebaf43b4977a97dd4bbfa68ed2aa77582dc689608cd",
+  "status": "modular_diagnostic_only",
+  "stdout": "START\nBASIS\nG[1]=p\nG[2]=w^2+(-34*h-1)\nG[3]=r^2+1\nG[4]=v*r-u\nG[5]=u*r+v\nG[6]=u^2+v^2\nPOSITIVE_REMAINDER\n0\n",
+  "stderr": "",
+  "exit_code": 0
+}

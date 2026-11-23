@@ -6,6 +6,8 @@ At every nonsquare shape in either family, no centered real planar velocity sati
 
 The square, the rectangle with sides 6 and 8, the 11 shape survey, the continuous interval, and the isolated algebraic cases remain as independently checkable stages and controls. Some lower order candidates survive through the seventh or eighth derivative. The global argument includes every velocity branch and every singular linear case.
 
+The search inside the exceptional set also settles four equal masses at an equilateral triangle and its center. Every centered real velocity satisfying the first eight conditions is a rigid rotation. Exact nonrigid controls satisfy the first seven conditions and fail the eighth, so the cutoff is sharp for that geometry. Completed exact Singular runs and their mathematical inputs are saved for replay.
+
 ## Run on a laptop
 
 The calculations use Python, SymPy and NumPy on the CPU. From this directory, with the dependencies in requirements.txt installed, run
@@ -112,14 +114,60 @@ python3 configuration_pilot.py
 python3 configuration_generic.py
 python3 configuration_pilot.py --geometry circle --order 8 --matrix-degree 9 --output configuration_circle_certificate.json
 python3 configuration_pilot.py --geometry circle --masses 1 2 3 4 --order 8 --matrix-degree 9 --output configuration_unequal_certificate.json
-python3 -m unittest -v test_dynamics test_rectangles test_parallelograms test_configurations
+python3 -m unittest -v test_dynamics test_rectangles test_parallelograms test_configurations test_exceptional_triangle test_slice
 ~~~
 
-The complete suite has 31 passing tests. It includes direct pair formulas, independent Cartesian Taylor series, exact conservation controls, complete velocity kernels, rejection of an invalid modular lift, and retries after a bad prime. The full run took 88 seconds in this workspace. Saved full row minors for the general shape examples were also reconstructed and verified separately.
+The complete suite has 40 passing tests. It includes direct pair formulas, independent Cartesian Taylor series, exact conservation controls, complete velocity kernels, rejection of an invalid modular lift, retries after a bad prime, the exceptional mass transition, and the completed exact CAS basis. The full 39 test run before adding the final basis audit took 109 seconds in this workspace; the additional basis audit passes separately. Saved full row minors for the general shape examples were also reconstructed and verified separately.
+
+## Search inside the exceptional set
+
+The active target is now the exceptional set `Phi=0`. A zero of one selected minor can reflect its matrix choice, a singular velocity pivot, a rigid rotation, or an unresolved shape. The search distinguishes these cases before treating a surviving velocity as a possible counterexample. The complete zero set remains unclassified.
+
+The first structural target is three unit outer masses at an equilateral triangle of radius one, with a positive central mass `mu`. Every such mass ratio is a central configuration, so the first and third inertia constraints are dependent before reducing velocities. This is a genuine family inside `Phi=0` for every choice of the generic pivot. All six centered velocity components are retained before the first constraint leaves five free variables.
+
+The [exact structural certificate](central_triangle_exception_certificate.json) proves that the first six inertia conditions force rigid rotation whenever `0 < mu <= (81+64*sqrt(3))/249`, approximately 0.7705. Below the endpoint, an exact fourth derivative identity is positive and only four conditions are needed. At the endpoint it becomes semidefinite. The fifth condition restricts the remaining directions to three symmetry lines, and a sixth derivative quadratic with negative discriminant excludes every nonrigid direction. This is a completed result for that stated mass range.
+
+Four equal masses correspond to `mu=1`, above this transition. Their fourth derivative identity has both signs. The [unrestricted equations](central_triangle_certificate.json) retain all five remaining velocity variables through derivative ten. The [completed exact CAS certificate](central_triangle_global_certificate.json) proves that the first eight inertia conditions force rigid rotation for **every centered real planar velocity** at this geometry. Two exact characteristic zero algorithms returned the same standard basis through order eight. The basis contains the positive polynomial `r**2+1` after the nonrigid mean velocity substitution. A third exact calculation through order ten returned the same basis.
+
+The [reversing symmetry certificate](central_triangle_reversing_certificate.json) completes one sector at `mu=1`. In this sector `a=p=0` and all odd conditions through order nine vanish automatically. The second and fourth conditions reduce the problem to two velocity ratios. Exact sixth and eighth derivative elimination excludes every nonrigid velocity in this sector. The certificate also constructs two real ratio branches that satisfy the first seven conditions exactly and fail the eighth. Their approximate eighth derivatives are 11604.5 and 22790.5. These are finite derivative controls, not constant inertia motions.
+
+~~~sh
+python3 central_triangle.py --order 10
+python3 central_triangle.py --critical-kernel --order 8 --output central_triangle_critical_certificate.json
+python3 central_triangle_exception.py
+python3 central_triangle_reversing.py
+python3 central_triangle_global.py
+python3 -m unittest -v test_exceptional_triangle
+~~~
+
+The [Singular exporter](central_triangle_search.py) separates the nonrigid mean velocity from rigid rotation and exports the unrestricted equations over `Q(sqrt(3))`. The exact script is [audit/central_triangle_search.sing](audit/central_triangle_search.sing). The [finite field diagnostic](central_triangle_modular_diagnostic.json) remains a discovery stage and is not used as a characteristic zero proof. The completed exact runs are separately saved as [order eight standard basis input](audit/central_triangle_exact_order_eight_std.sing), [order eight output](audit/central_triangle_exact_order_eight_std.log), and corresponding `slimgb` and order ten files in `audit`. Their reported CPU times are 616, 629 and 634 seconds. The global certificate checks the exact mathematical input and saved output provenance, verifies input polynomial consistency independently, and checks all rigid controls. The exporter enforces an irreducible coefficient field for modular diagnostics.
+
+~~~sh
+python3 central_triangle_search.py
+python3 central_triangle_search.py --run --timeout 1800
+python3 central_triangle_search.py --prime 101 --method std --run --script audit/central_triangle_search_modular.sing --output central_triangle_modular_diagnostic.json
+python3 central_triangle_global.py --recompute
+~~~
+
+The CAS search and full replay commands require the Singular executable. Fast consistency verification of the saved completed runs uses the ordinary calculation dependencies. The generated script can be transferred to another machine without changing its mathematical input. A separate transformation witness suitable for a proof assistant has not been exported. The result is an exact CAS computation with saved reproducible inputs, and the independent algebraic audit remains an important next step.
+
+## Symbolic slice checkpoint
+
+The `S=1/4` parallelogram slice is computed symbolically through order eight over `Q(k)`. A strictly positive velocity pivot covers every `k>5/4`, with no excluded physical parameter in that reduction. The [equations](parallelogram_slice_equations.json) retain every centered velocity and all denominator factors, which are proved nonzero throughout the physical domain. Specialization agrees with independent fixed shape calculations at two exact shapes.
+
+The [interval certificate](parallelogram_slice_interval_certificate.json) proves exclusion only on `2-1/10**9 <= k <= 2+1/10**9`. It uses a rational polynomial combination of derivative conditions and an exact bound containing every physical velocity. Numerical algebra discovers multipliers, and a separate rational verifier checks the result. This narrow interval is a checkpoint; the complete slice is not proved, and extending isolated slices is not the current main target.
+
+~~~sh
+python3 parallelogram_slice.py --order 8
+python3 parallelogram_slice_interval.py --verify parallelogram_slice_interval_certificate.json
+python3 -m unittest -v test_slice
+~~~
+
+To discover a new interval certificate, install `requirements-discovery.txt` and use `--multiplier-degree 6 --parameter-scale 1/100`. Verification uses the ordinary calculation dependencies and does not require SciPy. Exact equations, certificates and proof scopes are saved independently of any unfinished CAS run.
 
 ## Continue the calculation
 
-Continue classifying the exceptional zero sets of the explicit analytic minors. The rectangle and rhombus families now have complete computational certificates. The general shape calculation proves an open dense exclusion but does not classify its complement. Independent algebraic audit and literature review accompany this continuing calculation.
+Use the positive polynomial obstruction at the equal mass central triangle to investigate other mass ratios above the critical value and other families inside the exceptional set. The equal mass central triangle now has a sharp order eight exclusion, with exact nonrigid controls through order seven. The rectangle and rhombus families also have complete computational certificates. The general shape calculation proves an open dense exclusion but does not classify its complement. Independent algebraic audit and literature review accompany this continuing calculation.
 
 The square remains a separate case where the initial linear constraints change rank. Keep all six centered velocity components free until derivative constraints are applied in any extension to another family.
 

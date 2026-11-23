@@ -1,0 +1,12 @@
+START
+SECONDS
+629
+BASIS
+G[1]=p
+G[2]=3*w2+(-h-3)
+G[3]=r2+1
+G[4]=vr-u
+G[5]=ur+v
+G[6]=u2+v2
+POSITIVE_REMAINDER
+0
