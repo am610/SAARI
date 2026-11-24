@@ -42,6 +42,8 @@ For any positive masses, a constant-inertia orbit is rigid if it has a
 fixed affine dependence or if its squared distances span at most two
 affine dimensions. This includes three fixed pair distances and every
 invariant parallelogram with matching opposite masses.
+Any irreducible algebraic curve carrying a nonconstant squared-distance
+orbit has degree at least eight and divisible by four.
 The first six inertia derivatives also force rigid rotation throughout
 an open neighborhood of the square, including every shape sufficiently
 close to the minimum of the scale-invariant potential.
@@ -2333,6 +2335,44 @@ parallel groups of four distinct noncollinear model points
 and proves the stated reduction. The finite force and sign
 identities can be replayed with \path{affine_dependence.py}.
 
+\paragraph{Degree of an algebraic squared-distance curve.}
+Suppose the six squared distances of a constant-inertia trajectory
+trace a nonconstant arc on an irreducible complex algebraic curve $C$.
+Their positive roots are rational functions on $C$ by the square-class
+property. These roots give a real lift $C'$ in distance coordinates,
+whose projective closure maps birationally onto that of $C$ by squaring
+the homogeneous coordinates. Indeed the positive roots are rational
+functions of the squares on the orbit, while their squares recover
+the original coordinates. If a generic hyperplane meets $C$ in $e$
+points, its pullback is a quadric meeting $C'$ at the same $e$ points
+counted with multiplicity. The hyperplane can avoid the finitely many
+exceptional images and the images of the points at infinity. By
+B\'ezout's theorem $e=2\deg C'$~\cite{skorobogatov}.
+
+The lifted projective curve is preserved by complex conjugation,
+since the real distance arc is Zariski dense in it. It lies in the
+quadric
+\[
+ \sum_{i<j}m_i m_j r_{ij}^2=MI r_0^2,
+\]
+where $r_0$ is the homogenizing coordinate and $M$ is the total mass.
+At infinity, $r_0=0$, this quadric has no real projective point.
+The intersection of $C'$ with that hyperplane therefore consists
+of conjugate pairs with equal intersection multiplicities. Its
+degree is even, so $e$ is divisible by four.
+
+If $e=4$ then $C'$ is a conic in its real projective span. To see
+that the span has dimension at most two, a larger span would admit
+a hyperplane through three distinct independent curve points but
+missing another one, contradicting degree two. In its affine plane,
+the positive inertia quadric cuts out an ellipse, since the section
+contains a real one-dimensional arc. Every distance on the ellipse
+has the form $c+bZ+\overline b/Z$ with $Z=e^{i\theta}$. The potential
+identity is then a rational identity in $Z$. Taking $|Z|\to\infty$
+makes every nonconstant-distance term vanish. The constant terms
+cannot give the full potential, since at a physical real state
+the omitted terms have positive values. Hence $e\ge8$.
+
 \paragraph{Affine dimension of squared-distance motion.}
 For arbitrary positive masses, consider a constant-inertia orbit
 whose vector of six squared distances lies in an affine plane.
@@ -2348,22 +2388,11 @@ would be positive definite. The common kernel gives a
 fixed affine dependence along the orbit.
 
 Otherwise the arc lies on an irreducible complex plane curve
-of degree $e\le3$. Take two independent squared distances as
-affine coordinates $x,y$. By the square-class argument their
-positive roots $u,v$ are in the curve's function field and
-generate that field since $x=u^2,y=v^2$. The lifted curve $C'$ in $u,v$
-maps birationally to the original one by coordinate squaring.
-A generic line in $x,y$ pulls back to a conic in $u,v$,
-which avoids the finitely many exceptional points and
-all points of $C'$ at infinity. B\'ezout's theorem then
-gives $e=2\deg C'$~\cite{skorobogatov}. Thus $e=2$ and $C'$ is a line.
-Each $s_{ij}$ is then a polynomial in an affine line
-parameter, and its rational square root is a polynomial.
-Taking the parameter to infinity in the potential identity
-makes every nonconstant-distance term vanish. The constant
-terms alone cannot give the potential, because every omitted
-term is positive on the real arc. This excludes the plane-curve
-case.
+of degree at most three, contradicting the degree bound. The same
+bound applies in an affine three-dimensional subspace if the
+Gram determinant and a quadratic equation cut out a curve there.
+Their proper intersection has degree at most six by B\'ezout's
+theorem, so no component can support nonconstant motion.
 
 Consequently, for any positive masses, every nonrigid constant-inertia
 orbit varies its affine dependence and spans at least three affine
