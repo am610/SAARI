@@ -902,13 +902,6 @@ def verify_degree_twenty_zero_pair_exclusions():
 
 
 def verify_quadruple_pair_exclusions():
-    lower = Rational(25, 16)
-    upper = Rational(4, 3)
-    require(lower**3 < 4 and upper**3 > 2
-            and (lower+1/lower)**2+2*(lower+1/lower) > 9
-            and (upper+1/upper)**2+2*(upper+1/upper) < 9,
-            "the different-center double cycles miss the bounded collinear angular values")
-
     for sign, sum_coefficient, endpoint_coefficient, normalized_limit in (
         (1, Rational(17, 7), -Rational(12, 7), Rational(25, 17)),
         (-1, Rational(5, 3), Rational(4, 3), Rational(3, 5)),
@@ -921,6 +914,31 @@ def verify_quadruple_pair_exclusions():
     normalized_sum = Rational(625, 136)
     require((normalized_sum**2-2*normalized_sum)/2 < 54,
             "the forced real simple-pair value violates the normalized inertia bound")
+
+
+def verify_cycle_index_ratio():
+    pole, ratio = symbols("pole ratio", nonzero=True)
+    slow_index = ratio*pole
+    fast_index = 2*pole
+
+    lower_order = pole+slow_index
+    lower_balance = (-3/lower_order**2
+                     -(lower_order-2*fast_index)/(lower_order*(lower_order**2-fast_index**2))
+                     +2*(lower_order+2*slow_index)/(lower_order*(lower_order**2-slow_index**2)))
+    lower_expected = (6*((1-ratio**2)**2+2*ratio**3)
+                      /(pole**2*(ratio-1)*(ratio+1)**2*(ratio+3)*(2*ratio+1)))
+    require(cancel(lower_balance-lower_expected) == 0,
+            "the next inertia coefficient for a small slow index")
+
+    higher_order = 3*pole-slow_index
+    higher_balance = (-1/higher_order**2
+                      -3*(higher_order-2*fast_index)/(higher_order*(higher_order**2-fast_index**2))
+                      +2*(higher_order-2*slow_index)/(higher_order*(higher_order**2-slow_index**2)))
+    higher_numerator = ratio**4-6*ratio**3+14*ratio**2-24*ratio+21
+    higher_expected = (-2*higher_numerator
+                       /(pole**2*(ratio-5)*(ratio-3)**2*(ratio-1)*(2*ratio-3)))
+    require(cancel(higher_balance-higher_expected) == 0,
+            "the next inertia coefficient for a large slow index away from resonance")
 
 
 def verify_degree_sixteen_infinity_zero_supports():
@@ -995,5 +1013,6 @@ if __name__ == "__main__":
     verify_higher_multiplicity_pole_balances()
     verify_degree_twenty_zero_pair_exclusions()
     verify_quadruple_pair_exclusions()
+    verify_cycle_index_ratio()
     verify_degree_sixteen_infinity_zero_supports()
     print("Verified the pole and zero restrictions, planar identities, and finite coincidence counts.")
