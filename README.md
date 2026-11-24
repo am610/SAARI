@@ -90,6 +90,8 @@ The conserved quantity `UL²` takes different candidate values at infinity for d
 
 Among the remaining mass vectors, equal-index cycles with different scaled centers are excluded when the two bounded pairs have matching internal mass ratios. This applies to every partition of a vector of the form `(a,a,b,b)` for that cycle type.
 
+Coinciding scaled centers require equal masses within each pair, the same frequency magnitude for both binaries, and a nonzero center constant. The [cycle invariant verifier](cycle_invariants.py) excludes all other coinciding-center orders and gives a finite candidate list for `UL²` on the two-pair mass family.
+
 At an infinity point with no distance zero, at most four distances can have maximal pole order, for every positive mass vector. If exactly four diverge at that order, the other two edges must be complementary, even when one has a smaller pole order. For four equal masses at degree twelve with all zeros finite, the resulting count leaves four, six, or eight triangular points.
 
 For four unit masses, a simple four-pole point with two bounded nonzero distances gives either `UL² = 1 + β + 5β²/8` with `β = 4^(1/3)`, or opposite signed pole coefficients within both complementary cross groups, according to whether the scaled binary centers differ or agree. Together with the star theorem this excludes six triangular points on a rational degree-twelve normalization with all zeros finite and a reduced infinity divisor.

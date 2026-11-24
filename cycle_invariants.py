@@ -5,7 +5,7 @@ partition. Real Arb enclosures at one rational mass vector prove the
 sets from different partitions are distinct as algebraic functions.
 """
 
-from flint import arb, ctx
+from flint import acb, arb, ctx
 import sympy as sp
 
 from rectangle_pilot import require
@@ -116,6 +116,62 @@ def verify_complementary_projectors():
                 "The equal-frequency pair operator is the required orthogonal projection")
 
 
+def verify_coinciding_center_orders():
+    x = sp.Symbol("x")
+    y = 2-x
+    order = 1+x
+    first = 2-3*order*(order-2*x)/(order**2-x**2)-order*(order-2*y)/(order**2-y**2)
+    expected = 2*(2*x**3+2*x*x-2*x+1)/((2*x-1)*(2*x+1))
+    require(sp.cancel(first-expected) == 0, "First nonzero center-constant inertia response")
+
+    a, b = (3-x)**2, (3-y)**2
+    fourth = 2-(4-2*x)*(a+3*b)/(4*(16-x*x))-(4-2*y)*(b+3*a)/(4*(16-y*y))
+    shift = x-1
+    expected = 6*(shift**4+4*shift**2+35)/((16-x*x)*(16-y*y))
+    require(sp.cancel(fourth-expected) == 0, "Fourth-order inertia at coinciding centers")
+
+    p = sp.Symbol("p")
+    q = -p/3
+    common = -3*p*q/2+15*(p+q)**2/8
+    binary = sp.Matrix([[sp.Rational(3, 2), sp.Rational(3, 2)],
+                        [sp.Rational(3, 2), sp.Rational(19, 2)]])
+    right = sp.Matrix([common-3*p*(p+q)/2, common-3*q*(p+q)/2])
+    require(sp.expand(sum(binary.inv()*right)+p*q+p*p/9) == 0,
+            "The second epicycle inertia correction at equal indices")
+
+    w_plus, w_minus = sp.symbols("Wplus Wminus")
+    corners = ((1, 1, 1), (1, -1, sp.I), (-1, 1, -sp.I), (-1, -1, -1))
+    force_a = -sum(sign_plus*(w_minus-3*sign_minus*(sign_plus*w_plus+sign_minus*w_minus)/2)/root**3
+                   for sign_plus, sign_minus, root in corners)
+    force_b = sum(sign_minus*(w_plus-3*sign_plus*(sign_plus*w_plus+sign_minus*w_minus)/2)/root**3
+                  for sign_plus, sign_minus, root in corners)
+    require(sp.expand(force_a-(1+sp.I)*w_minus-3*(1-sp.I)*w_plus) == 0
+            and sp.expand(force_b+(1-sp.I)*w_plus+3*(1+sp.I)*w_minus) == 0,
+            "Both small binary forces from the first center displacement")
+
+
+def verify_fourth_order_reality():
+    ctx.prec = 128
+    shift = acb(-2, arb(31).sqrt()).sqrt()
+    a, b = (1+shift)**4, (1-shift)**4
+    root = (b/a).root(3)
+    omega = acb(-arb(1)/2, arb(3).sqrt()/2)
+    positive_count = 0
+    for phase in (acb(1), omega, omega.conjugate()):
+        coefficient = root*phase
+        denominator = (a*coefficient**2).imag
+        require(not denominator.contains(0), "The reality equation has a single possible radius ratio")
+        radius = -(a*coefficient).imag/denominator
+        if radius < 0:
+            continue
+        require(1 < radius < 2, "The sole positive radius factor is in (1, 2)")
+        positive_count += 1
+        u = coefficient*radius
+        ratio = ((1+shift)*u-(1-shift))**2/(4*u)
+        require(arb(1)/2 < ratio.imag < 1, "The positive radius factor gives nonreal angular momentum ratio")
+    require(positive_count == 1, "Exactly one fourth-order radius factor is positive")
+
+
 def verify_distinct_partition_invariants():
     ctx.prec = 100
     masses = (1, 2, 5, 13)
@@ -141,5 +197,7 @@ if __name__ == "__main__":
     verify_matching_pair_mass_ratios()
     verify_complementary_hierarchy()
     verify_complementary_projectors()
+    verify_coinciding_center_orders()
+    verify_fourth_order_reality()
     verify_distinct_partition_invariants()
     print("Verified the cycle compatibility and separation of the three bounded partitions.")
