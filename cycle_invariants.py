@@ -52,6 +52,38 @@ def verify_equal_smaller_binary_responses():
             "Inertia response above the matched ratio")
 
 
+def verify_equal_index_second_order():
+    p, frequency, inertia = sp.symbols("p omega_squared inertia", nonzero=True)
+    q = -p/2
+    common = -sp.Rational(3, 2)*p*q+sp.Rational(15, 8)*(p+q)**2
+    quadratic = -frequency*sp.Matrix([common-3*p*(p+q)/2, common-3*q*(p+q)/2])
+    left_kernel = sp.Matrix([[-3, 1]])
+    require(sp.expand((left_kernel*quadratic)[0]+3*frequency*p*p/16) == 0,
+            "Projection of the second-order Kepler force")
+    first_derivative = -frequency*inertia*p/16
+    projected_force = 3*frequency*p*p/16
+    require(sp.expand(inertia*projected_force/2+first_derivative*p-frequency*inertia*p*p/32) == 0,
+            "Mixed derivative compatibility at equal indices")
+
+
+def verify_matching_pair_mass_ratios():
+    x, t = sp.symbols("x t")
+    a, b, c, d, e, f = sp.symbols("a b c d e f")
+    formula = (a*f-c*d)**2-(a*e-b*d)*(b*f-c*e)
+    require(sp.expand(sp.resultant(a*t*t+b*t+c, d*t*t+e*t+f, t)-formula) == 0,
+            "Quadratic resultant formula")
+
+    total = -1-sp.I*x**5
+    first = {a: x*x-1, b: 2*x**6, c: -total**2*x**6}
+    second = {d: 5*total, e: -5*total**3, f: total**5-x**10-sp.I*x**15}
+    resultant = sp.Poly(formula.subs({**first, **second}), x, domain=sp.QQ_I)
+    coefficients = resultant.rep.to_dict()
+    real = sp.Poly.from_dict({degree: value.x for degree, value in coefficients.items()}, x, domain=sp.QQ)
+    imaginary = sp.Poly.from_dict({degree: value.y for degree, value in coefficients.items()}, x, domain=sp.QQ)
+    require(real.gcd(imaginary).as_expr() == x**4+2*x*x+1,
+            "No positive matched mass ratio satisfies the equal-index resultant")
+
+
 def verify_distinct_partition_invariants():
     ctx.prec = 100
     masses = (1, 2, 5, 13)
@@ -73,5 +105,7 @@ if __name__ == "__main__":
     verify_binary_compatibility()
     verify_complex_radius_phases()
     verify_equal_smaller_binary_responses()
+    verify_equal_index_second_order()
+    verify_matching_pair_mass_ratios()
     verify_distinct_partition_invariants()
     print("Verified the cycle compatibility and separation of the three bounded partitions.")

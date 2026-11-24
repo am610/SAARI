@@ -11291,6 +11291,241 @@ out the other ordering and proves
 $\nu=n$. The two rational identities
 are checked in \path{cycle_invariants.py}.
 
+\section{Second-order constraints at equal-index cycles}
+\label{sec:equal-index-cycle}
+
+Suppose that a cycle with different scaled centers
+has two large inertial indices $2n,2n$. Retain the
+frame with $W^-(0)=w\ne0$. Put $\epsilon=z^n$
+and write $a,b$ for the leading plus coefficients
+of the two binaries. The crossing potential
+coefficient, viewed as a function of these
+coefficients, is
+\[
+ S(a,b)=\sum_{i\in A,j\in B}
+ \frac{m_i m_j}{\sqrt{-w(\alpha_i a-\beta_j b)}} ,
+\]
+with the signed roots fixed at the pole.
+Every denominator is nonzero. This function
+is homogeneous of degree $-1/2$, and the
+first-order cycle argument gives $S=0$.
+Let $E_A=a\partial_a$, $E_B=b\partial_b$.
+
+The next force equations require either
+\begin{equation}
+ E_A S=E_B S=0
+ \quad\hbox{or}\quad
+ \sum_{i\in A,j\in B}\sigma_i\tau_j a_{ij}^{-5}=0,
+ \label{eq:equal-index-cycle-condition}
+\end{equation}
+where $\sigma_1=-\sigma_2=1$,
+$\tau_3=-\tau_4=1$, and $a_{ij}$ are the
+leading signed crossing coefficients.
+To derive this, let $p_i,q_i$ be the first
+relative corrections in the large and
+small components of binary $i=A,B$.
+The small-component force, relative to
+its leading coefficient, is $2E_i S/I_i$,
+where $I_i$ is its limiting inertia.
+Indeed the reduced-mass force before
+division is twice the corresponding
+partial derivative of $S$.
+The first binary matrix, with index two in
+the variable $\epsilon$, gives
+\[
+ q_i=-p_i/2,\qquad
+ p_i=-16 E_i S/(\Omega^2 I_i).
+\]
+The common squared frequency is
+$\Omega^2=-4(n\gamma)^2>0$.
+Euler homogeneity and $S=0$ give
+$I_Ap_A+I_Bp_B=0$.
+
+At second order both binaries resonate.
+There are no coefficients at intermediate
+integer orders of $z$ between $n$ and $2n$:
+the homogeneous frequencies first occur at
+$2n$, and the lower first-order terms and
+the explicit crossing powers do not force
+an intermediate order. The binary matrix
+at $\epsilon^2$ has left null vector $(-3,1)$.
+The quadratic internal force projected on
+this vector is $-3\Omega^2 p_i^2/16$.
+This follows by expanding the binary
+inverse cube with $q_i=-p_i/2$.
+The second small-component crossing force
+comes from the first variations of $a,b$:
+the minus differences have no order-$\epsilon$
+term and the bounded center plus contribution
+enters one order later. Thus the second force
+has relative coefficient
+\[
+ \frac{2}{I_i}
+   \left(\sum_{k=A,B}E_iE_kS\,p_k-E_iS\,p_i\right).
+\]
+Compatibility with the binary matrix gives
+$\sum_k E_iE_k S\,p_k=\Omega^2 I_i p_i^2/32$.
+If $p_A=p_B=0$, both first derivatives
+vanish. Otherwise $p_A\ne p_B$, since
+the two limiting inertias are positive and
+$I_Ap_A+I_Bp_B=0$. Applying $E_i$ to the
+Euler equation gives $\sum_k E_iE_kS=-E_iS/2$.
+The compatibility equation therefore implies
+$E_AE_BS=0$. Its derivative expression gives
+the second condition in
+\eqref{eq:equal-index-cycle-condition},
+since $m_i\alpha_i=\mu_A\sigma_i$ and
+$m_j\beta_j=\mu_B\tau_j$.
+The binary projection and the compatibility
+identity are checked in \path{cycle_invariants.py}.
+
+\paragraph{Two binaries with matching internal mass ratios.}
+If the two pairs have the same mass fractions,
+the equal-index cycle is impossible for any
+value of those fractions. Relabel the pairs
+so $\alpha_1=\beta_3=r\in(0,1)$. Since
+the two diagonal crossing squares are
+nonzero, $a-b\ne0$. Absorb $-w(a-b)$
+into a common scale for the crossing
+squares. In the normalized array the
+diagonal squares are $r,r-1$, and the
+two other squares sum to $2r-1$.
+Put $x=\sqrt{r/(1-r)}>0$ and divide
+all reciprocals by $\sqrt{1+x^2}$.
+By a common sign change and conjugation,
+the two diagonal reciprocals can be
+taken as $1/x,i$.
+
+Write $u,v$ for the other two reciprocal
+values after this normalization. Their
+weights in $S$ are equal, and the
+diagonal weights are in the ratio
+$(1-r)^2:r^2$, so $S=0$ gives
+\[
+ u+v=C=-x^{-3}-ix^2 .
+\]
+The sum of their normalized squares
+gives $u^{-2}+v^{-2}=D=x^2-1$.
+In the first alternative of
+\eqref{eq:equal-index-cycle-condition},
+vary the two plus coefficients together,
+keeping their difference fixed. The
+diagonal squares remain fixed, and the
+other two vary with opposite derivatives.
+Thus $u^3=v^3$. If $v=\zeta u$ with
+$\zeta^3=1$, we would have
+$D C^2=(1+\zeta)^2(1+\zeta^{-2})$,
+which is $8$ or $-1$. When $D\ne0$,
+the left side has nonzero imaginary
+part, and when $D=0$ it is zero.
+Both contradict the equation.
+
+In the second alternative, $u^5+v^5=x^{-5}+i$.
+With $T=x^6uv$ and $\widehat C=x^3C$,
+the symmetric sum identities give
+\[
+ \begin{aligned}
+  DT^2+2x^6T-x^6\widehat C^2&=0,\\
+  5\widehat C T^2-5\widehat C^3 T
+    +\widehat C^5-x^{10}-ix^{15}&=0 .
+ \end{aligned}
+\]
+Take their quadratic resultant in $T$.
+The exact check in \path{cycle_invariants.py}
+gives the monic common divisor of its
+real and imaginary parts as $(1+x^2)^2$.
+It has no positive real root. Hence the
+second alternative is also impossible.
+This excludes equal-index cycles, in
+particular, for every partition of a
+mass vector of the form $(a,a,b,b)$.
+
+\paragraph{Exclusion near equality within each pair.}
+There is an open neighborhood of
+$(1/2,1/2)$ in the pair mass fractions
+$(\alpha_1,\beta_3)$ throughout which
+the equal-index cycle cannot occur.
+This neighborhood is independent of the
+two total pair masses. To prove it, suppose
+there were a sequence of such cycles with
+the two fractions tending to $1/2$.
+Absorb $-w$ into the common scale and
+normalize $\max(|a|,|b|)=1$.
+Divide the two pair mass totals out of $S$.
+After a subsequence, the projective ratio
+and signed crossing roots converge, and
+one of the alternatives in
+\eqref{eq:equal-index-cycle-condition}
+holds along the sequence.
+
+If $a,b$ and the four crossing squares
+have nonzero limits, at equal fractions
+opposite corners in each diagonal have
+opposite squares. The reciprocal sum on
+each diagonal is then proportional to
+$1+i$ or $1-i$, times its first reciprocal.
+The equality $S=0$ makes the ratio of the
+two diagonal squares $1$ or $-1$, forcing
+$a=0$ or $b=0$ at the limit. This is
+incompatible with the nondegenerate case.
+
+If $b\to0$ and $a$ stays nonzero, each
+row has two equal limiting squares and
+the two row squares are opposite.
+Potential cancellation requires opposite
+limiting signs within each row. The sum
+in \eqref{eq:equal-index-cycle-condition}
+then has two nonzero row contributions
+on different real lines, so it cannot
+vanish. In the derivative alternative,
+$\partial_b S=0$ along the sequence
+because $b\ne0$ there. Its limiting
+inverse-cube sum has the same two
+noncanceling row phases. The case $a\to0$
+follows by exchanging the pairs.
+
+The remaining limit has two crossing
+squares tending to zero. Up to swapping
+the smaller-pair endpoints and complex
+scaling, take $a=1$ and $b=t\to1$, so
+the vanishing squares are those at
+corners $11,22$ of the array. Write
+$r,s$ for their signed roots and
+$w_{ij}$ for the normalized positive
+mass products. The other two squares
+tend to $1,-1$. Because
+$w_{11}/r+w_{22}/s$ is bounded and
+both products tend to $1/4$, we have
+$s/r\to-1$.
+In the first alternative the two singular
+contributions to $\partial_a S$ add at
+order $r^{-3}$: their circular offset
+signs are opposite and their inverse
+cubes also have opposite signs.
+Their sum has nonzero coefficient,
+contradicting $\partial_a S=0$.
+
+In the second alternative the two
+singular fifth inverse powers give
+$1+(r/s)^5=O(r^5)$. Therefore
+$s/r=-1+O(r^5)$ and $t-1=s^2-r^2=O(r^7)$.
+The first square is
+$r^2=\alpha_1-\beta_3 t$.
+Its imaginary part is $O(|r|^7)$,
+since both mass fractions are real.
+Along a subsequence the phase of $r$
+thus tends to the real or imaginary
+axis. The sum of the two singular
+reciprocal terms equals
+$(w_{11}-w_{22})/r+O(r^4)$.
+It is bounded and its limit lies on
+one of those axes. The other two
+reciprocal terms have a sum with
+both nonzero real and imaginary parts,
+as their squares tend to $1,-1$.
+This contradicts $S=0$ and proves
+the claimed exclusion.
+
 \section{Limits with four simple poles and two bounded binaries}
 \label{sec:degree-twelve-four-poles}
 
