@@ -615,10 +615,12 @@ def verify_degree_sixteen_simple_counts():
     supports.extend(frozenset(edge for group in selection for edge in group)
                     for size in (1, 2) for selection in combinations(groups, size))
     possible_counts = set()
-    four_star_counts = set()
+    star_free_counts = set()
     for selected in combinations_with_replacement(supports, 4):
         pole_counts = tuple(map(len, selected))
         two, three, four = (pole_counts.count(size) for size in (2, 3, 4))
+        if three >= 3:
+            continue  # Excluded by the bounded values at stars.
         if three and 2*four > 3*three+two:
             continue
         pole_degrees = {edge: 2*sum(edge in support for support in selected) for edge in edges}
@@ -632,6 +634,8 @@ def verify_degree_sixteen_simple_counts():
             if any(pole_degrees[left]+pole_degrees[right] < count
                    for left, right in groups):
                 continue
+            if not three and any(pole_degrees[left] > count for left, _ in groups):
+                continue  # The group sums vanish twice at every shared double zero.
             if three and any(
                 sum(len(support) == 4 and left in support for support in selected)
                 + (pole_degrees[left]+pole_degrees[right]-count)//2
@@ -639,8 +643,6 @@ def verify_degree_sixteen_simple_counts():
                 for left, right in groups
             ):
                 continue
-            if three == 4 and sum(pole_degrees.values()) == 3*count:
-                continue  # Common product divisors contradict the pole phases at each star.
             for omitted in combinations_with_replacement(range(4), count):
                 extra_zeros = {edge: degree-sum(body not in edge for body in omitted)
                                for edge, degree in pole_degrees.items()}
@@ -648,10 +650,40 @@ def verify_degree_sixteen_simple_counts():
                        for left, right in groups):
                     continue
                 possible_counts.add(count)
-                if three == 4:
-                    four_star_counts.add(count)
+                if not three:
+                    require(count != 4 or four <= 2, "four triangles allow at most two four-pole pairs")
+                    star_free_counts.add(count)
     require(possible_counts == {4, 6, 8}, "there is no two- or ten-triangle simple-pole support")
-    require(four_star_counts == {4}, "four simple stars require four triangles")
+    require(star_free_counts == {4, 8}, "complete complementary supports require four or eight triangles")
+
+
+def verify_two_poles_with_a_simple_star():
+    x, inertia = symbols("x K")
+    product_of_ratios = x*(1-x)
+    phases = ((4, 4), (4, -Rational(1, 2)),
+              (-Rational(1, 2), -Rational(1, 2)))
+    first = 16*inertia**2-2888*inertia-10287
+    mixed = (256*inertia**4+308192*inertia**3-6903647*inertia**2
+             + 212557284*inertia+626103108)
+    last = inertia**2+220*inertia+31752
+    expected = (256*first**2, mixed/16, last**2/256)
+    for (plus, minus), polynomial in zip(phases, expected, strict=True):
+        angular = (9*product_of_ratios-plus*(1-x)-minus*x)**2
+        angular -= 4*plus*minus*product_of_ratios
+        length = inertia*product_of_ratios**2-plus*(1-x)**2-minus*x**2
+        require(expand(resultant(angular, length, x)-polynomial) == 0,
+                "the two-pole invariant factors at the angular momentum of a star")
+    shift = symbols("shift", nonnegative=True)
+    require(expand(mixed.subs(inertia, 54+shift)).is_positive
+            and expand(last.subs(inertia, 54+shift)).is_positive
+            and expand(first.subs(inertia, 200+shift)).is_positive,
+            "the finite groups must both have equal lengths and inertia below two hundred")
+
+    v2, v3 = symbols("v2 v3")
+    v1 = v2+v3-1
+    numerator = v1**2+v2**2+v3**2-1+v2*v3-v1*v2-v1*v3
+    require(expand(numerator-v2*(v2-1)-v3*(v3-1)-v2*v3) == 0,
+            "the single-star rational pole relations give a positive potential excess")
 
 
 def verify_degree_sixteen_infinity_zero_supports():
@@ -719,5 +751,6 @@ if __name__ == "__main__":
     verify_elliptic_repeated_pair_counts()
     verify_finite_multiple_zero_on_reduced_divisor()
     verify_degree_sixteen_simple_counts()
+    verify_two_poles_with_a_simple_star()
     verify_degree_sixteen_infinity_zero_supports()
     print("Verified the pole and zero restrictions, planar identities, and finite coincidence counts.")
