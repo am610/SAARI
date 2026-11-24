@@ -128,6 +128,8 @@ At a pole cycle of common order `n` with different leading binary centers, the f
 
 **One-dimensional equal-mass counterexamples have a single pair of conserved levels.** With `β = 4^(1/3)`, these are `UL² = 1 + β + 5β²/8` and `U²I = 39 + 201β/8 + 63β²/4`. The exact values are available as two equality constraints in the real diameter chart. Below degree seventy-two, all coincident-center cycles must bound the same group.
 
+**The time differential bounds the genus of an orbit curve.** Its finite zeros and infinity poles give the exact genus of the phase cover. Any additional branching of time on the signed-distance curve is collinear. In the last degree-forty-four case the signed-distance genus is at most six and the label-symmetry quotient has genus at most three.
+
 At every real collision-free shape with positive masses, the homogenized inertia equations through order 59 exclude all nonzero complex velocity directions with zero kinetic quadratic form. This makes the complex velocity fiber finite, including at rank loss. The [affine-line verifier](affine_line_potential.py) checks the Wronskian degree bound used in the proof.
 
 For any positive masses, **any two fixed pair distances** force a constant-inertia trajectory to be rigid. For disjoint pairs the proof uses the fixed distance between the pair centers and the complex limits of the relative angles. For pairs that share a body it uses the radial equations of the two fixed rods to rule out angular poles and cancellation of the potential at complex infinity. The [disjoint-pair verifier](fixed_disjoint_pairs.py) and [adjacent-pair verifier](fixed_adjacent_pairs.py) check the respective coordinates and force identities.

@@ -1164,6 +1164,17 @@ def verify_equal_mass_curve_invariants():
                 "both local cycle types fix the same algebraic pair of conserved levels")
 
 
+def verify_time_differential_divisors():
+    first, second, third, triangles, branching = symbols("first second third triangles branching")
+    pair_count = (first+second+third)/2
+    finite_zeros = triangles+sum(2*order-triangles/2 for order in (first, second, third))
+    quadratic_degree = 2*finite_zeros-4*pair_count-branching
+    require(expand(quadratic_degree-(4*pair_count-triangles-branching)) == 0,
+            "the finite and infinite orders yield the quadratic time divisor degree")
+    require(1+11-Rational(24, 4) == 6,
+            "the surviving eleven-pair case has signed-distance genus at most six")
+
+
 def verify_cycle_index_ratio():
     pole, ratio = symbols("pole ratio", nonzero=True)
     slow_index = ratio*pole
@@ -1330,6 +1341,7 @@ if __name__ == "__main__":
     verify_ten_cycle_divisor_identities()
     verify_eleven_cycle_profiles()
     verify_equal_mass_curve_invariants()
+    verify_time_differential_divisors()
     verify_cycle_index_ratio()
     verify_normalization_pole_obstructions()
     verify_second_cycle_correction()

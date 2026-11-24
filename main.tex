@@ -16499,6 +16499,125 @@ seventy-two requires every coincident-center
 cycle to bound the same group, with this
 strict bound on their number.
 
+\section{The time differential and genus of an equal-mass orbit curve}
+\label{sec:equal-mass-orbit-time-genus}
+
+Let $C$ be the smooth signed-distance curve
+of a hypothetical nonrigid equal-mass orbit.
+As above, $d$ counts the simple infinity
+pairs and $N$ counts the finite triangles.
+The curve carries a meromorphic quadratic
+differential $\Xi$ that pulls back to $(dt)^2$
+on an algebraic phase cover. It satisfies
+\[
+ \operatorname{div}(\Xi)=2\mathcal Z-2D_\infty-\mathcal R,
+\]
+where $\mathcal Z$ is the reduced divisor of
+finite zero points and $\mathcal R$ consists
+of possible time-branch points at ordinary
+finite collinear shapes. In particular
+\[
+ g(C)=1+d-N/4-\deg\mathcal R/4 .
+\]
+
+To construct the cover, orient a nonzero
+reference pair in a Cartesian frame and
+recover the other positions from signed
+distances, up to reflection. The centered
+positions $Q$ in this frame are algebraic
+of degree at most two over the distance
+field. The quotient of the quadratic
+differential
+\[
+ \langle dQ,dQ\rangle_m
+ -\langle JQ,dQ\rangle_m^2/I
+\]
+by $U-L^2/I$ gives $(dt)^2$, as in the
+finite local reconstruction. Here $JQ$
+denotes the quarter-turn of the positions.
+The numerator is unchanged by reflection,
+so the quotient descends to $\Xi$ on $C$.
+The denominator is positive on the real
+orbit of a nonrigid configuration. Adjoining
+the time square root and the orientation
+gives the phase variables algebraically,
+using the angular reconstruction. The degree
+$a$ of the irreducible phase cover selected
+by the orbit is one, two or four.
+
+At a finite zero point, the circular
+positions are analytic in $\sqrt t$ by
+Section~\ref{sec:simple-finite-zeros}. The
+vanishing signed distances have simple
+zeros in that variable, so it is also a
+uniformizer on $C$. In an oriented frame
+with a nonzero reference distance the
+phase coordinates and velocities are
+meromorphic in this same parameter.
+Thus the phase cover is unramified there
+and $dt$ has a simple zero. At an infinity
+point the frame coordinates and their
+logarithmic derivatives are Laurent in
+the signed-distance uniformizer. Orienting
+a bounded nonzero binary only uses the
+ratio of its signed length to a circular
+component. The anchored phase is again
+Laurent in that parameter. The cover is
+unramified and $dt=T\,dz/z$ has a simple
+pole.
+
+At an ordinary finite point, all distances
+are nonzero and the local Newton equations
+are holomorphic. Positions are bounded by
+the finite frame reconstruction. The bounded
+force gives finite velocity limits, and
+the regular initial-value equations at those
+limits make the phase analytic in $t$. The
+reduced phase vector field is nonzero there:
+a reduced stationary state would give an
+identically stationary reduced trajectory
+by uniqueness. Hence $t$ is a local
+parameter on the normalized phase curve
+and $dt$ has neither a zero nor a pole.
+If $e$ is the local index of the phase
+projection to $C$, pullback of a quadratic
+differential gives
+\[
+ 0=e\operatorname{ord}_C\Xi+2(e-1).
+\]
+Consequently $e=1$ or two. In the latter
+case $\Xi$ has a simple pole and adjoining
+its time square root branches. Every signed
+distance has zero first time derivative
+there, since each is a holomorphic function
+of the local base parameter of order two
+in $t$. At a noncollinear shape this makes
+the velocity an infinitesimal rigid motion.
+Indeed it preserves all relative scalar
+products to first order, so on two independent
+relative vectors it is a skew linear map,
+and the other velocity differences obey that
+same map by their scalar products with the
+basis. After centering it is a pure rotation,
+incompatible with $U-L^2/I>0$. Thus the
+branch points are collinear.
+
+The finite zero count is
+$\deg\mathcal Z=N+\sum_i(2m_i-N/2)=4d-N/2$.
+Since $\deg D_\infty=2d$, the asserted
+divisor has degree $4d-N-\deg\mathcal R$,
+giving the genus formula. On the phase
+cover, $dt$ has no ordinary finite zeros
+or poles, so that cover has genus
+$1+a(d-N/4)$.
+
+For the last degree-forty-four case,
+$d=11$ and $N=24$ give $g(C)\le6$.
+Its label involution fixes the two points
+of the coincident-center cycle. By
+Riemann--Hurwitz the quotient has genus
+at most three.
+
 \section{Bounds on the orders of distance zeros at infinity}
 \label{sec:extremal-infinity-zero-orders}
 
