@@ -2583,6 +2583,190 @@ time shift. The reference frame advances by the same rotation over
 each such shift. Consequently the physical positions and velocities
 repeat up to that common rotation.
 
+\section{Finite complex limits of an algebraic orbit}
+\label{sec:finite-complex-limits}
+
+Consider a hypothetical nonrigid constant-inertia orbit whose
+squared-distance closure has dimension one. Use the smooth projective
+model of its algebraic phase curve, allowing finite covers for local
+coordinates and square roots. We classify several types of ends where
+all squared distances are finite. A \emph{true coincidence} means that
+both circular components of a limiting separation vanish. A squared
+distance can also vanish for a nonzero complex separation because
+the Euclidean square is extended bilinearly.
+
+\paragraph{Local physical time.}
+At a branch where all squared distances are finite, at least one
+has nonzero limit by the inertia identity. Use that pair to orient
+the centered Cartesian positions $Q(\tau)$, where $\tau$ is a local
+parameter. These positions are holomorphic after a finite cover.
+Indeed each remaining position relative to the pair has circular
+components whose sum and product are bounded, as follows from its
+squared distances to the endpoints and the nonzero reference length.
+Those components are algebraic and hence bounded meromorphic
+functions after passing to a smooth model.
+
+For a mass inner product extended bilinearly, write
+$\langle P,R\rangle_m=\sum_i m_i P_i\cdot R_i$. Restoring the common
+rotation angle $\theta$ gives
+\[
+ \begin{aligned}
+ H(\tau)&=\langle Q_\tau,Q_\tau\rangle_m
+                  -\langle JQ,Q_\tau\rangle_m^2/I,\\
+ (dt/d\tau)^2&=H(\tau)/(U-L^2/I),\qquad
+ d\theta=(L/I)\,dt-I^{-1}\langle JQ,Q_\tau\rangle_m\,d\tau .
+ \end{aligned}
+\]
+These equations follow from angular momentum and the kinetic constraint.
+The nonrigid orbit has $U-L^2/I>0$. Hence the time differential and the
+rotation differential are holomorphic after a finite cover, and time
+has a finite limit. The reconstructed positions and signed distances have
+convergent Puiseux expansions in $t-t_*$. The Newton equations and
+conservation laws hold in those expansions by continuation. Below
+shift the limiting time $t_*$ to zero.
+
+\paragraph{A pair with bounded external force.}
+Suppose a vanishing edge has relative vector $u$, pair mass sum $M_e$,
+and bounded relative force from the other bodies. Then
+$u''=-M_e u/r_e^3+O(1)$. Let $p,q\ge0$ be the orders of its circular
+components and put $r_e\sim\beta t^{(p+q)/2}$ with $\beta\ne0$.
+If the coincidence is true, take $0<p\le q$. The force on the first
+component is singular, with exponent $p-3(p+q)/2$. If $p=1$ then
+$q\ge1$, so the force exponent is at most $-2$, whereas the second
+derivative after a linear leading term has exponent greater than $-1$.
+For $p\ne1$ the first balance gives $p+q=4/3$. In the second component
+$q=1$ is again impossible, because its leading force would have order
+$-1$. The two nonzero leading second derivatives then give
+$p(p-1)=q(q-1)=-M_e/\beta^3$. As $p+q=4/3$, this yields
+\[
+ p=q=2/3,\qquad r_e\sim\beta t^{2/3},\qquad \beta^3=9M_e/2.
+\]
+If the coincidence is nontrue, take $p=0,q>0$. The nonzero component
+has a singular force of exponent $-3q/2$. A bounded Puiseux position
+has no second derivative term of exponent at most $-2$, so $q<4/3$.
+The vanishing component has force of exponent $-q/2$. For $q\ne1$ the
+second derivative balance would give $q=4/3$. Therefore $q=1$ and
+$r_e\sim\beta t^{1/2}$. No reality assumption on the limiting
+positions or root branches is needed for these balances.
+
+\paragraph{Exactly two vanishing distances.}
+The potential pole must cancel. In particular the two lengths have
+the same order and their leading coefficient ratio is minus the ratio
+of their positive mass products. Thus the ratio of their leading
+squared distances is positive real.
+
+If the edges are disjoint, both pairs have bounded external forces.
+One true and one nontrue coincidence have different distance orders,
+so they cannot cancel. If both are true, the cubes of their leading
+coefficients have positive real ratio by the pair balance above. This
+contradicts the negative real ratio required by the potential.
+Thus the disjoint case requires two nontrue coincidences, both with
+distance order $1/2$.
+
+If the edges meet, label them $12,13$. A true coincidence or two
+nontrue coincidences in the same circular component would make the
+third square $s_{23}$ vanish. The remaining case has opposite
+components vanishing. Write $u=q_2-q_1$, $v=q_3-q_1$ with
+$u^+\to A\ne0$, $v^-\to B\ne0$ and $u^-,v^+\to0$. Their vanishing
+components have a common order $p>0$. If $k$ is the leading inverse
+cube of $12$ including its power of $t$, the inverse cube of $13$
+is asymptotic to $-\Gamma k$, with $\Gamma=(m_2/m_3)^3>0$.
+The leading equations are
+$(u^-)''\sim m_3\Gamma Bk$ and $(v^+)''\sim-m_2 Ak$.
+If $p=1$ these would have force exponent $-3/2$, impossible after
+a linear leading term. Otherwise $p-2=-3p/2$ yields $p=4/5$.
+The ratio of leading squares would then be
+$(B/A)(v^+/u^-)_0=-m_2/(m_3\Gamma)<0$, contradicting potential
+cancellation. The same argument rules out two adjacent nontrue edges
+of opposite circular types as the only vanishing edges of maximal
+order, even if other edges vanish more slowly.
+
+\paragraph{A triangle with three vanishing distances.}
+Suppose exactly three edges vanish and at least one endpoint pair
+truly coincides. They must form a triangle, since a zero involving
+either member of a true pair also involves the other. If only one
+coincidence is true, label it $12$. Use $u=q_2-q_1$, $v=q_3-q_1$
+with $v^+\to B\ne0$. Put $p=\operatorname{ord}u^+$,
+$q=\operatorname{ord}u^-$ and $r=\operatorname{ord}v^-$, all positive.
+The squared orders of $12,13,23$ are $p+q,r,$ and
+$\operatorname{ord}(v^--u^-)$. If $r<q$, or $r=q$ with no cancellation
+in that difference, $12$ would give a lone leading pole. Otherwise
+the largest order is attained by $12$ and one nontrue edge. Exchange
+1 and 2 if necessary so this edge is $13$. Then $r=p+q>q$, and $23$
+has squared order $q$.
+
+The equations for $(u^-)''$ and $(v^-)''$ are both dominated by
+the force from $12$ applied to $u^-$. Their common exponent is
+$q-3r/2$. If $q\ne1$ the first equation yields $r=4/3$, and the
+second then requires $r=q$, impossible. Thus $q=1$. The second
+equation gives $r-2=1-3r/2$, so $r=6/5$ and $p=1/5$.
+Write $u^+\sim A t^p$, $u^-\sim C t$, $v^-\sim D t^r$, and write
+$k_0$ for the coefficient of the leading inverse cube of $12$.
+With $\Gamma=(m_2/m_3)^3$ as above, the plus equation of $u$
+and the minus equation of $v$ give
+\[
+ p(p-1)A=m_3\Gamma B k_0,\qquad
+ r(r-1)D=-m_2 C k_0.
+\]
+The squared-distance coefficient ratio is thus
+$BD/(AC)=(2/3)(m_3/m_2)^2$. The potential requires
+$(m_3/m_2)^2$, a contradiction. This excludes exactly one true
+coincidence in the vanishing triangle.
+
+If all three bodies truly coincide, all three lengths must have
+the same order. Otherwise the maximum squared order is attained
+by two edges, say $12,13$. With distinct orders in one circular
+component these two edges have opposite orderings in the two
+components. If the orders agreed in that component, the third
+edge could only have equal or higher squared order, which is
+inconsistent with exactly two maximal edges and cancellation.
+Thus, after choosing the components, $u^+$ has order $p$ strictly
+below that of $v^+$, and $v^-$ has order $s$ strictly below that of
+$u^-$. Then $(u^+)''$ and $(v^+)''$ are both dominated by nonzero
+multiples of the force $k_{12}u^+$, so must have the same order.
+This needs $p=1$, since the leading derivative of a smaller
+nonlinear power cannot have the same order as that of the larger
+power. Similarly $s=1$ from the two minus equations. But then
+the squared order of $12$ exceeds two, so its force $k_{12}u^+$
+has exponent below $-2$, impossible for the bounded position.
+This proves equality of the three squared orders. In each circular
+component the minimum of the three edge orders is attained at
+least twice by the triangle relation. Equality of the squared
+orders then forces all plus orders to be the same $p$, and all
+minus orders the same $q$.
+
+Assume the three colliding masses are equal to $m$. Let $x,y$ be
+the leading plus and minus coefficient vectors in the triple center,
+and write $r_e\sim\beta_e t^{(p+q)/2}$ on the three edges. Let $D$
+be the centered acceleration matrix with weights $\beta_e^{-3}$.
+If $p+q<4/3$, a component of order other than one has a leading
+second derivative strictly more singular than every force term,
+which is impossible. If $p+q>4/3$, the forces would be more
+singular and must vanish at leading order, so $Dx=Dy=0$. The
+matrix is nonzero on the two-dimensional centered label space,
+so $x,y$ would be proportional there. In this case write
+$\zeta=(x_3-x_1)/(x_2-x_1)$. Vanishing of the forces at bodies 1
+and 2 gives $\zeta^2=\pm1$ and $(\zeta-1)^2=\pm1$, since a
+leading distance is a common constant times the corresponding
+scalar difference, up to sign. There is no such $\zeta$ with all
+three differences nonzero. Hence $p+q=4/3$.
+
+The leading equations are $Dx=p(p-1)x$, $Dy=q(q-1)y$. The
+leading potential coefficient is zero, so the pair-force identity
+gives $\langle x,Dy\rangle_m=0$. By symmetry and the fact that
+at least one eigenvalue is nonzero, $\langle x,y\rangle_m=0$.
+The inertia identity on the triple then gives $\sum_e\beta_e^2=0$,
+while the potential gives $\sum_e\beta_e^{-1}=0$. These force
+$\sum_e\beta_e=\sum_{e<f}\beta_e\beta_f=0$, so the three $\beta_e$
+are a common factor times the three cube roots of unity. The
+inverse cubes are therefore equal and $D$ is scalar on the
+centered space. This gives $p=q=2/3$ and $\beta_e^3=27m/2$.
+The leading triangle is complex collinear, since its Gram
+determinant vanishes for these three squared distances. Thus the
+surviving true triple branch at equal masses has a null leading
+inertia and specific cube-root phases. The exact coefficient
+comparisons are checked in \path{finite_complex_limits.py}.
+
 \section{Two fixed distances between disjoint pairs}
 \label{sec:fixed-disjoint-pairs}
 
