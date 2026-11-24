@@ -338,6 +338,7 @@ def verify_four_triangular_points():
     nonstar_supports = tuple(frozenset(edge for group in selection for edge in group)
                              for count in (1, 2) for selection in combinations(groups, count))
     surviving_patterns = set()
+    nonstar_patterns = {}
     for omissions in combinations_with_replacement(range(4), 4):
         for supports in combinations_with_replacement(stars+nonstar_supports, 3):
             pole_degrees = {edge: 2*sum(edge in support for support in supports) for edge in edges}
@@ -363,7 +364,30 @@ def verify_four_triangular_points():
                 surviving_patterns.add(tuple(sorted(map(len, supports))))
             else:
                 require(omissions == tuple(range(4)), "each body is omitted once in the absence of stars")
+                counts = tuple(sorted(map(len, supports)))
+                group_counts = tuple(sorted(pole_degrees[left]//2 for left, _ in groups))
+                nonstar_patterns.setdefault(counts, set()).add(group_counts)
     require(surviving_patterns == {(2, 3, 3), (3, 3, 4)}, "the two pole patterns with stars")
+    require(nonstar_patterns == {
+        (2, 2, 2): {(1, 1, 1)},
+        (2, 2, 4): {(1, 1, 2)},
+        (2, 4, 4): {(1, 1, 3), (1, 2, 2)},
+        (4, 4, 4): {(1, 2, 3), (2, 2, 2)},
+    }, "the complementary group counts in the absence of stars")
+
+
+def verify_two_complementary_poles():
+    p, w, eta = symbols("p w eta", nonzero=True)
+    plus = Matrix([p, -p, p, -p])
+    minus = Matrix([w, -w, -w, w])
+    plus_square = (plus[0]-plus[1])*(minus[0]-minus[1])
+    minus_square = (plus[2]-plus[3])*(minus[2]-minus[3])
+    require(expand(plus_square+minus_square) == 0
+            and all((plus[i]-plus[j])*(minus[i]-minus[j]) == 0
+                    for i, j in product((0, 1), (2, 3))),
+            "the leading rectangle has only the two complementary pole squares")
+    require(rem((1+eta)**2-eta, eta**2+eta+1, eta) == 0,
+            "a bounded group with a nonreal cube-root ratio contributes 1/h")
 
 
 if __name__ == "__main__":
@@ -387,4 +411,5 @@ if __name__ == "__main__":
     verify_binary_infinity()
     verify_eight_triangular_points()
     verify_four_triangular_points()
+    verify_two_complementary_poles()
     print("Verified the degree-twelve pole and zero restrictions, planar identities, and triangle counts.")

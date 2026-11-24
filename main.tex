@@ -51,8 +51,8 @@ twelve. At degree twelve and for any positive masses, at least three
 distances must vanish together at a finite complex point of the
 normalized curve. For four equal masses at degree twelve, if all
 distance zeros are finite then there are at least four such triangular
-points. With a reduced infinity divisor and all zeros finite, the four
-triangular points must be real and rational normalization is excluded.
+points. The degree-twelve case is excluded whenever all zeros are finite
+and the infinity divisor is reduced.
 For four unit masses,
 a three-dimensional algebraic closure of the squared distances requires
 one of finitely many algebraic pairs of normalized potential and
@@ -6852,9 +6852,10 @@ triangular points.
 
 For four equal masses at degree twelve, assume all
 distance zeros are finite and the infinity divisor is
-reduced. Then the four triangular points are real,
-one for each omitted body. This excludes rational
-normalization.
+reduced. The four triangular points must be real,
+one for each omitted body, which excludes rational
+normalization. The remaining pole patterns then
+exclude positive genus as well.
 
 \paragraph{Two simple poles must be complementary.}
 Suppose only $r_{12}$ and $r_{13}$ have simple poles
@@ -6903,6 +6904,47 @@ is constant there. Their equations force the multiplier
 to vanish since $w\ne0$. At body $1$, the finite
 edge $14$ gives the nonzero coefficient $4w/r_{14}(0)^3$.
 This contradicts its equation.
+
+\paragraph{The bounded distances at two complementary poles.}
+Label the two poles $12,34$. In the leading scaled
+configuration, the positions of $1,2$ differ in
+both circular coordinates. Each of $3,4$ is null
+separated from both of them, and the two possibilities
+must be distinct since $34$ has nonzero leading
+square. The centered leading coordinate vectors are
+therefore
+\[
+ P=(p,-p,p,-p),\qquad M=(w,-w,-w,w),\qquad pw\ne0,
+\]
+up to exchanging $3,4$. With the same Laurent
+notation as above, finiteness of $14,23$ gives
+$(M_0)_1=(M_0)_4$ and $(M_0)_2=(M_0)_3$, so
+$P\cdot M_0=0$. Finiteness of $13,24$ similarly
+gives $P_0\cdot M=0$. Once again the time and
+rotation differentials have at most simple poles,
+with $dt/dz=T/z+O(1)$ and $T\ne0$.
+
+In the plus coordinate, the leading acceleration
+after removing the rotation factor multiplies each
+$P_i$ by $(-1+i\Theta)^2/T^2$. For body $1$ the only
+finite-edge force with nonzero leading plus
+coefficient is from $14$, giving the multiplier
+$-2/r_{14}(0)^3$. For body $2$ it is from $23$,
+giving $-2/r_{23}(0)^3$. Thus $r_{14}(0)^3=r_{23}(0)^3$.
+The minus equations give $r_{13}(0)^3=r_{24}(0)^3$.
+If a bounded group has constant sum $h>0$, with
+$\eta$ the ratio of its limiting signed distances,
+its limiting partial potential is
+\[
+ \frac{(1+\eta)^2}{\eta h}\in\{4/h,1/h\},\qquad
+ \eta^3=1 .
+\]
+In particular the two bounded groups cannot both
+have constant sums $h_1,h_2$. At the pole pair this
+would give $U\le4/h_1+4/h_2$. On the physical arc
+these groups contribute at least $4/h_1+4/h_2$ to $U$
+by positivity, and the polar group contributes
+strictly more than zero.
 
 \paragraph{The number of stars.}
 At a two- or four-pole pair, the poles occur in
@@ -6999,6 +7041,106 @@ make the potential diverge. Hence rational
 normalization is impossible. In positive genus the
 four triangle points must lie outside the real
 component of the physical arc.
+
+\paragraph{Two-pole pairs in the absence of stars.}
+Let $k_j$ count the polar pairs of group $j$. If
+$k_j=1$, both distances are in the real space of
+functions with poles bounded by their degree-two
+pole divisor. In positive genus this space has
+dimension two, including the constants, so the
+leading pole ratio is real. That pair cannot have
+two poles, where inertia would give a ratio of $i$
+or $-i$. Nor can it have four poles with different
+leading centers, where the same nonreal ratios occur.
+It must have four poles with identical leading centers.
+The group sum is then constant by pole cancellation.
+
+For pole counts $(2,2,2)$ all groups have $k_j=1$,
+which is impossible at two-pole pairs. For counts
+$(2,2,4)$ the $k_j$ are $1,1,2$ in some order.
+The two groups with $k_j=1$ have constant sums and
+are bounded at either two-pole pair, a contradiction
+to the bounded-distance calculation.
+
+For counts $(2,4,4)$ the $k_j$ are $1,1,3$ or $1,2,2$.
+In the first case the two groups with $k_j=1$ have
+constant sums and are bounded at the two-pole pair.
+In the second case the group with $k_j=1$ is polar
+at a four-pole pair with identical leading centers.
+If the other four-pole pair had different leading
+centers, the mixed invariant calculation would give
+$W=O(z)$ at the first pair. The difference of
+squares argument in Section~\ref{sec:degree-twelve-four-poles}
+would then make the constant sum of the degree-two
+group vanish there, contrary to physical positivity.
+Thus both four-pole pairs have identical leading
+centers. The two groups bounded at the two-pole
+pair are the degree-two group and the group polar
+at both four-pole pairs. In each case both bounded
+groups have constant sums, which is impossible.
+
+\paragraph{Three four-pole pairs.}
+The $k_j$ are now $1,2,3$ or $2,2,2$. If the
+leading centers agree at all pairs, each sum $h_j$
+is constant. Then $\sum_j h_j^2-4I$ is constant
+and vanishes at every triangle, although it is
+strictly positive on the physical arc. Thus at
+least one pair has different leading centers.
+In the $1,2,3$ case the group with $k_j=1$ has
+identical leading centers at its sole polar pair,
+as above. The center separation $W=O(z)$ again
+forces this group's constant sum to vanish.
+
+Thus each group has $k_j=2$ and is bounded at
+exactly one pair. If only one pair has different
+leading centers, the group bounded there has
+constant sum by cancellation at the other two
+pairs. The mixed invariant calculation makes that
+sum vanish at its polar pairs, a contradiction.
+If exactly two pairs have different leading
+centers, the fiber contradiction for $f_A$ in
+Section~\ref{sec:degree-twelve-four-poles} applies
+unchanged: it uses only the group pole divisors
+and the limits at the three pairs.
+
+Suppose all three pairs have different leading
+centers. For the group with bounded values
+$\alpha,\delta$ at pair $A$, put $X=r-\alpha$,
+$Y=b-\delta$ and $f_A=X/Y$. As above $f_A$ is a
+degree-two map whose fiber class is $B+C-A$.
+The four points of $B+C$ exhaust its two fibers
+over $i,-i$, so $B+C\sim2A$ and the fiber class
+is $A$. Similarly there is a map $f_B$ whose
+fiber class is $B$, with $3A\sim3B$ and $A\not\sim B$.
+The classes are distinct because the two points
+of $B$ take different values under $f_A$. In
+genus at least two both maps would have the same
+fibers, since otherwise they give a birational
+image of bidegree $(2,2)$ and arithmetic genus one.
+
+In genus one $X^2+Y^2$ belongs to $L(B+C-A)$:
+the double poles cancel at $B,C$, and $X,Y$
+vanish at $A$. Since $X,Y$ span this space,
+$X^2+Y^2=aX+bY$ for constants $a,b$. Substituting
+$X=f_A Y$ expresses both $Y$ and $X$ rationally in
+$f_A$. Hence the involution of $f_A$ preserves the
+triangular points. They are precisely the zeros
+of exactly one member of the group, since all
+other zeros are shared double zeros. The involution
+of $f_B$ likewise preserves them. On the elliptic
+curve with a chosen origin these involutions act
+by $P\mapsto a_0-P$ and $P\mapsto b_0-P$, where
+$a_0,b_0$ are the respective sums of the points
+in $A,B$. Their composition translates by the
+nonzero three-torsion point $a_0-b_0$. Its orbits
+have size three, so it cannot preserve the four
+triangular points.
+
+This exhausts positive genus. Thus for four equal
+masses any degree-twelve distance curve of a
+hypothetical nonrigid constant-inertia orbit must
+have a distance zero at infinity or a nonreduced
+infinity divisor.
 
 \section{Two fixed distances between disjoint pairs}
 \label{sec:fixed-disjoint-pairs}
