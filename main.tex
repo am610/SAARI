@@ -3188,6 +3188,488 @@ function field has value group $\mathbb Z$ at its normal divisor,
 so $e=1$. Thus both signed distance zeros are simple on every
 such divisor, in addition to their physical-time order $1/2$.
 
+\paragraph{An infinity divisor with one bounded edge.}
+\label{sec:no-single-bounded-infinity-surface}
+On a two-dimensional phase closure for any positive masses, a generic divisor
+over the circular line $q_1=q_2$ cannot have $P(p,q)=0$ with
+all other edge products nonzero and $p_1\ne p_2$. Here the
+projection of the divisor to the circular line is assumed
+nonconstant. The excluded profile would have one bounded signed
+distance and five poles of the same order. We prove it by using
+the closed canonical momentum one-form of the phase surface.
+
+By relabeling take the bounded edge to be $12$. Use a uniformizer
+$z$ on the normalized phase divisor, and write $n>0$ for the pole
+order of the other signed distances. A symmetric complex frame
+scales both circular representatives by $\sqrt{I/P}$, of order
+$-n$. In that frame the relative vector $u=q_2-q_1$ has $u^+$
+of order $-n$ and $u^-$ of order $n$. Indeed the potential
+requires $r_{12}\to R=w_{12}/U$, where $w_{12}=m_1m_2$,
+since all other signed reciprocals
+vanish. The three clusters are the center of the pair $12$ and
+the two other bodies. Multiply both of their centered circular
+coordinates by $z^n$. Also put $x=z^n u^+$ and $y=z^{-n}u^-$,
+which have finite nonzero limits. Choose time $t=z^a\tau$,
+where $a$ is the maximum of zero and the pole orders of the
+physical derivatives of these scaled initial coordinates.
+With $\gamma=m_1+m_2$, the internal equations then have
+\[
+ x''=-\gamma z^{2a}x/r_{12}^3+O(z^{2a+3n}),\qquad
+ y''=-\gamma z^{2a}y/r_{12}^3+O(z^{2a+n}).
+\]
+All crossing forces have order at least $2n$ in physical
+acceleration, since each other signed distance has order $-n$.
+The cluster centers have rescaled acceleration $O(z^{2a+3n})$
+because the internal forces cancel. These equations have regular
+right-hand sides in the scaled variables near the initial state
+and give local analytic expansions after a finite base change.
+
+The leading cluster motion is affine. Denote its initial
+circular positions and velocities by $p_0,q_0$ and $p_1,q_1$,
+in the two centered cluster planes with mass weights
+$\gamma,m_3,m_4$.
+At leading order the inertia, angular momentum and kinetic
+identities give
+\[
+ p_0\cdot q_0=p_0\cdot q_1=p_1\cdot q_0=p_1\cdot q_1=0
+\]
+for the cluster mass pairing. For the middle two pairings,
+use the sum from the inertia derivative and the difference
+from the angular momentum. The internal pair terms have an
+extra factor $z^{2n}$ in all these scaled identities. The
+last two bodies have nonzero limiting relative components on
+both sides, so $p_0,q_0\ne0$. By nondegeneracy in dimension
+two, $p_1=c p_0$, $q_1=d q_0$ for constants $c,d$. Thus the
+leading plus and minus cluster factors are $F=1+c\tau$ and
+$G=1+d\tau$.
+
+For $j=3,4$, let $P_j,Q_j$ be the leading plus and minus
+separations from the center of the pair to body $j$ at the
+initial state. The fixed inertia at leading order gives
+\[
+ m_3\bigl((M-m_3)Q_3-m_4Q_4\bigr)P_3
+ +m_4\bigl((M-m_4)Q_4-m_3Q_3\bigr)P_4=0 .
+\]
+The ratio $P_3/P_4$ is a nonconstant fractional linear
+function of $Q_3/Q_4$, since the determinant in the two
+parentheses is $M\gamma\ne0$. Thus at a generic projection
+point $P_3,P_4$ are nonzero, and the four constants
+$P_j/\alpha_i$, $i=1,2$, $j=3,4$, are distinct for
+$\alpha_1=-m_2/\gamma$, $\alpha_2=m_1/\gamma$. The four
+crossing squares after rescaling by $z^{2n}$ have limits
+\[
+ (P_j F-\alpha_i x_0)Q_jG,qquad i=1,2,\quad j=3,4,
+\]
+where $x_0$ is the leading function of $x$ in $\tau$.
+The last squared distance is $(P_4-P_3)(Q_4-Q_3)FG$.
+Let $H_0(\tau)$ be the sum of the five weighted reciprocal
+roots of these rescaled squares with their continued signs.
+The potential gives $r_{12}=R+z^n R^2 H_0/w_{12}+o(z^n)$.
+
+If $a=0$, then the constraint $x_0y_0=R^2$ and the internal
+equations force $x_0,y_0$ to be opposite exponentials with
+$\lambda^2=-\gamma/R^3$. This holds through orders below $n$
+with the actual initial amplitude and the same frequency,
+since the radius correction starts at order $n$. At order $n$
+the linearized radius equation of
+Section~\ref{sec:disjoint-finite-transverse} gives
+\[
+ (\partial_\tau^3-\lambda^2\partial_\tau)(2R H_0/w_{12})
+       =(\partial_\tau+2\lambda)f,
+\]
+where $f$ is the leading external force on the small circular
+component, divided by its leading exponential. There is a
+simple zero of a crossing factor $P_jF-\alpha_i x_0$ away from
+$F G=0$ and all the other crossing factors. For constant $F$
+the exponential equation has infinitely many simple roots.
+For nonconstant affine $F$, an exponential equal to a nonzero
+affine function also has infinitely many roots, with at most
+one multiple root. For example, solve for $\tau$ by taking
+a local logarithm of the affine function near $2\pi i k/\lambda$.
+At large $|k|$ the logarithm shifts that point by $O(\log|k|)$
+and has derivative $O(1/|k|)$ there, giving a solution by
+contraction. The derivative equation at a multiple root fixes
+the value of the affine function and hence the root uniquely.
+The distinct values $P_j/\alpha_i$ of $x_0/F$ separate the four
+crossing factors. At a selected simple zero, $H_0$ has order
+$-1/2$ and $f$ has order at worst $-3/2$. The third derivative
+on the left therefore has pole order $7/2$, while the right
+side has order at most $5/2$. This excludes $a=0$.
+
+If $a>0$, the leading binary components are affine and their
+product is $R^2$, so $x_0,y_0$ are constant. The third derivative
+of $xy$ from the two internal equations is
+$2\gamma z^{2a}(1/r_{12})'+O(z^{2a+n})$, which has order at
+least $2a+n$. The potential identity at order $n$ therefore
+requires $H_0'''=0$. If $c\ne0$, the four distinct values
+$F=\alpha_i x_0/P_j$ give four simple crossing zeros, of which
+at most one also has $G=0$. At another zero $H_0$ has an
+uncancelled pole, contradicting $H_0'''=0$. Thus $c=0$.
+Since $a>0$ is realized by a nonzero leading scaled velocity,
+and the binary components and plus cluster coordinates are
+constant at leading order, $d\ne0$.
+
+Now take a local coordinate $w$ along the phase divisor and
+write the full centered leading circular positions as $p(w),q(w)$,
+with the factors $z^{-n}$ removed. The conclusion just obtained
+is that the leading minus velocity is $z^{-n-a}d(w)q(w)$,
+whereas the plus velocity has higher order. Also $p\cdot q=0$
+at leading order. In the canonical one-form
+$\sum_i m_i(v_i^+dq_i^-+v_i^-dq_i^+)/2$, the coefficient of
+$dz$ at order $-2n-a-1$ vanishes by $p\cdot q=0$. The
+coefficient of $dw$ at order $-2n-a$ is
+$d(w)q(w)\cdot p_w(w)/2$. Closedness of the form therefore
+requires $q\cdot p_w=0$. Differentiating $p\cdot q=0$ gives
+$p\cdot q_w=0$ as well. Since the circular projection of the
+divisor is nonconstant, $q,q_w$ span the centered minus
+cluster plane at its generic point. This forces the plus
+cluster position to vanish, contrary to the nonzero leading
+square of $34$. The desired infinity exclusion follows.
+
+Together with the finite adjacent exclusion, this confines a
+two-dimensional candidate over a generic point of each circular
+edge line. If $P=0$, at least one plus edge difference must also
+vanish. If $P\ne0$ and exactly one plus edge difference vanishes,
+that edge must be disjoint from the vanishing minus edge. The
+remaining finite possibility has at least two plus edge differences
+vanishing, so its plus projection lies at an intersection of edge
+lines.
+
+\paragraph{Complementary bounded edges with distinct leading centers.}
+\label{sec:no-distinct-centers-infinity}
+For any positive masses, an algebraic phase end cannot have
+two finite nonzero complementary signed distances and four
+crossing poles of the same order in the following circular
+profile. Take $u=q_2-q_1$, $v=q_4-q_3$, and let $W$ be the
+difference between their pair centers. The large circular
+components are $u^+$, $v^-$ and $W^-$, each with pole order
+$n>0$. Suppose all four crossing squares have nonzero leading
+coefficients at that order. This includes the generic point
+above $q_1=q_2$ when $P=0$, $p_3=p_4$, and the two internal
+lengths remain finite and nonzero.
+
+Use an initial orientation as in the preceding argument.
+Put $A=z^n u^+$, $X=z^{-n}u^-$, $B=z^n v^-$, $Y=z^{-n}v^+$,
+and $Z=z^n W^-$, $T=z^{-n}W^+$. These positions are bounded.
+For $T$ this follows from the inertia identity in pair-center
+coordinates, since $W^+W^-$ is bounded. The two signed lengths
+$r,b$ have squares $AX,BY$ and nonzero limits. Write
+$\gamma_a=m_1+m_2$, $\gamma_b=m_3+m_4$ for the two force
+coefficients and $w_a=m_1m_2$, $w_b=m_3m_4$ for the potential
+weights. Choose time $t=z^a\tau$, with $a$ the maximum of
+zero and the pole orders of the physical derivatives of the
+six scaled initial coordinates. As in the preceding argument,
+the scaled Newton equations are regular near the initial state.
+The leading center positions are affine in $\tau$. In each
+binary the internal equations have forces $-z^{2a}\gamma_a/r^3$
+or $-z^{2a}\gamma_b/b^3$ times its respective scaled component.
+The external forces in the large and small components enter at
+orders at least $2a+3n$ and $2a+n$, respectively.
+
+If $a>0$, the four leading binary components are affine.
+The two leading squared lengths are polynomials and their
+weighted reciprocal sum is the nonzero constant $U$. Both
+lengths must be constant. A nonconstant polynomial square
+would give a vanishing reciprocal at infinity, and the
+remaining one or two terms cannot maintain the positive
+constant identity. Hence each of the four leading components
+is itself constant. The inertia identity makes the product
+of the two leading center components constant. They are affine,
+and the choice of $a$ requires a nonzero leading velocity.
+Since $Z_0(0)\ne0$, we must have $T_0=0$ and $Z_0$ nonconstant.
+
+Up to order $n$, the coefficients of each binary component
+are polynomials in $\tau$. Its external forces start above
+that order, and its internal acceleration at each order uses
+only lower coefficients because $2a>0$. Induct on the powers
+in the local series, integrating polynomial accelerations
+from the initial data. The same property holds for the
+coefficients of $w_a/r+w_b/b$. But the coefficient at order
+$n$ must cancel the leading crossing potential. The four
+rescaled crossing squares have limits
+\[
+ (-\alpha_i A_0)(Z_0+\beta_j B_0),\qquad
+ i=1,2,\quad j=3,4,
+\]
+where $\alpha_1=-m_2/\gamma_a$, $\alpha_2=m_1/\gamma_a$,
+$\beta_3=-m_4/\gamma_b$, and $\beta_4=m_3/\gamma_b$ are
+the signed pair-center offsets. At a zero of one of the
+two affine factors $Z_0+\beta_jB_0$, the two lengths in that
+column have leading squared ratio negative real. Their
+weighted reciprocals cannot cancel, for any signs. The
+crossing potential has a pole there, a contradiction.
+
+If $a=0$, the leading binary components follow two independent
+complex Kepler equations, and their weighted reciprocal sum
+is $U$. Again the leading lengths are constant. Otherwise take
+the first to be nonconstant, call it $R(\tau)$, and write the
+second as $B_*(\tau)=w_bR/(UR-w_a)$. The energy and angular
+momentum of each leading binary give the radial first integrals
+\[
+ R'^2=K_a+2\gamma_a/R-\ell_a^2/R^2,\qquad
+ B_*'^2=K_b+2\gamma_b/B_*-\ell_b^2/B_*^2 .
+\]
+Substituting the expression for $B_*$ gives a rational identity
+in $R$. The left side after substitution has a pole at
+$R=w_a/U$ from the fourth power of $UR-w_a$ in its denominator.
+The numerator of the first integral can cancel at most two
+orders there. The right side is regular at that value. Thus
+both leading radii are constant, with limits denoted $R,B_*$.
+
+The leading binary components are opposite exponentials in
+each pair, with frequencies $\lambda^2=-\gamma_a/R^3$ and
+$\xi^2=-\gamma_b/B_*^3$. Divide each component by its leading
+exponential. At each order below $n$, the coefficient equations
+have the constant linear part of the binary variational system
+in Section~\ref{sec:disjoint-finite-transverse}; their
+inhomogeneous terms depend polynomially on earlier coefficients.
+In particular all coefficients below order $n$ continue as
+entire functions of $\tau$, by induction in those linear
+equations. At order $n$, write $S_1,T_1$ for the sums of the
+relative corrections in each pair. The two radial equations are
+\[
+ \begin{aligned}
+ (\partial_\tau^3-\lambda^2\partial_\tau)S_1
+       &=(\partial_\tau+2\lambda)f+G_a,\\
+ (\partial_\tau^3-\xi^2\partial_\tau)T_1
+       &=(\partial_\tau+2\xi)g+G_b,
+ \end{aligned}
+\]
+where $G_a,G_b$ are entire and $f,g$ are the first external
+forces on the two small components divided by their leading
+exponentials. The order-$n$ potential equation states that
+$w_a S_1/(2R)+w_b T_1/(2B_*)$ equals the leading crossing
+potential up to an entire function coming from the lower
+coefficients. Apply the two commuting third-order operators.
+
+The crossing squares again have leading factors
+$(-\alpha_i A_0)(Z_0+\beta_j B_0)$, now with $A_0,B_0$
+exponential and $Z_0$ affine. An exponential and a nonzero
+affine function have infinitely many equal values at the
+same argument as above, with at most one multiple crossing.
+Thus choose a simple zero of $Z_0+\beta_jB_0$. The other
+column is nonzero and the two reciprocal terms in the vanishing
+column cannot cancel. The sixth derivative of the crossing
+potential has pole order $13/2$, while four derivatives of
+$f$ and $g$ have order at worst $11/2$. Entire terms cannot
+remove the discrepancy. This contradiction also excludes
+$a=0$, proving the claim.
+
+\paragraph{A weaker complementary pole above a circular edge.}
+In the same circular profile, suppose one internal length
+tends to a finite nonzero value while the other has a pole of
+order $m$ with $0<m<n$. The crossing pole order remains $n$.
+This is also impossible at a generic divisor dominating the
+line $q_1=q_2$, with $p_3=p_4$ and $P=0$.
+
+Scale each large relative component and $W^-$ by $z^n$.
+For the small component of the bounded pair keep the
+factor $z^{-n}$ above. For the small component of the
+other pair and for $W^+$ use $z^{2m-n}$. These scalings keep
+all positions bounded and preserve the squares of the bounded
+pair and the $z^{2m}$-scaled square of the other pair. They
+also keep the center product bounded by the inertia identity.
+Choose $a\ge0$ by the largest pole order of their time
+derivatives as before. The leading components of the pair
+with the weaker pole are affine in $\tau$, since its
+internal force starts at order $2a+3m$. The two leading
+center components are also affine. Let $R=w/U$ be the
+limiting bounded length, with $w$ its mass product. This
+pair has opposite leading exponentials if $a=0$, and
+constant leading components if $a>0$.
+
+At order $m$ the potential makes the correction to the
+bounded length proportional to the reciprocal of the
+leading scaled length of the other pair. The bounded pair's
+coefficient equations through that order have entire
+solutions. Its external forces start at order $2a+n>m$.
+For $a=0$ the linearized equations in the exponential frame
+have constant coefficients, and for $a>0$ the coefficients
+can be obtained by integrating polynomials as above. The
+leading scaled square of the other pair is a product of
+affine functions. If it were nonconstant it would have a
+zero at finite $\tau$, making its reciprocal root singular.
+Thus it is constant and nonzero, so both leading components
+of that pair are constant. The leading inertia identity after
+scaling by $z^{2m}$ makes the center product a nonzero constant
+as well. Their affine components are therefore constant.
+If $a>0$, all the leading scaled velocities would vanish,
+contrary to the choice of $a$. We have $a=0$.
+
+Through order $n$ in the potential, the coefficients of
+the reciprocal of the length with the weaker pole are
+polynomials in $\tau$. Indeed the relevant coefficients
+of its scaled components satisfy a recursion with a positive
+power $z^{3m}$ in the internal force; its external terms
+start at order $n+2m$. The order-$n$ potential equation for
+the bounded radius thus contains the leading crossing
+potential plus entire terms. If the bounded binary is $34$,
+the leading $B$ is exponential and $Z$ is a nonzero constant.
+The crossing factors $Z+\beta_jB$ give a simple pole in the
+crossing potential, away from its other column. The third-order
+bounded radius equation applied to this correction then has
+a pole of order $7/2$, while the derivative of the external
+force has pole order at most $5/2$. This excludes that ordering.
+
+If the bounded binary is $12$, the leading $A$ is exponential
+with $\lambda^2=-\gamma_a/R^3$, while $B,Z$ are constants in
+$\tau$. Write $H_0$ for the leading crossing potential. It is
+a constant times $e^{-\lambda\tau/2}$. The external force on
+the small circular component, divided by $X_0=R^2/A_0$,
+equals
+\[
+ f=-\gamma_a H_0/(w_a R^2)=\lambda^2 R H_0/w_a.
+\]
+In fact the minus component of the crossing vector cancels
+against its square in the inverse cube. The remaining factors
+are $-1/(\alpha_2 A_0)$ and $1/(\alpha_1 A_0)$ for the two
+terms of the relative force, giving the displayed weighted sum.
+
+Below order $n$ the relative coefficient equations of the
+bounded pair have the same constant linear system with
+frequencies $0,\lambda,-\lambda$. Its characteristic polynomial
+is $x^2(x^2-\lambda^2)$ from the two component equations.
+Polynomial combinations of prior coefficients and integration
+in the linear system preserve finite sums of polynomials in
+$\tau$ times $e^{j\lambda\tau}$ with integer $j$. The lower
+terms in the order-$n$ radius and potential equations
+therefore have only those integer frequencies. The potential
+sets the separate frequency $-\lambda/2$ in the relative radius
+sum to $2R H_0/w_a$. Its coefficient after the radial operator
+$\partial_\tau^3-\lambda^2\partial_\tau$ is
+$3R\lambda^3 H_0/(4w_a)$. But applying
+$\partial_\tau+2\lambda$ to $f$ gives
+$3R\lambda^3 H_0/(2w_a)$. Distinct exponential frequencies
+are independent over the polynomial functions of $\tau$,
+so $H_0$ must vanish.
+
+The two reciprocal terms in each crossing column have a
+nonzero sum of their constant phase coefficients, because
+their squared ratio is negative real. Thus $H_0=0$ would
+make $(Z+\beta_3 B)/(Z+\beta_4 B)$ constant along the
+divisor, determined by the two column coefficients and
+their continued signs. This ratio is nonconstant under
+dominant projection to the line $q_1=q_2$. Hence $H_0$ is
+nonzero at a generic point, giving the last contradiction.
+
+\paragraph{Vanishing complementary edges at infinity.}
+The last complementary case at a generic divisor over
+$q_1=q_2$, $p_3=p_4$, $P=0$ would have both internal lengths
+vanishing. It too is impossible for arbitrary positive masses.
+In this profile the large $u^+,v^-,W^-$ have the same pole order
+$n$ and the four crossing squares are nonzero at that scale.
+Indeed at a generic point of the $q$ line the limiting minus
+center separation is nonzero. The leading inertia then makes
+the plus center separation vanish, so the leading plus shape is
+the centered internal direction of the first binary.
+
+The potential makes $r,b$ vanish to the same order $e>0$.
+Set $\rho=w_b/w_a$ and use
+\[
+ A=z^n u^+,\quad X=z^{-n-2e}u^-,\qquad
+ B=z^n v^-,\quad Y=z^{-n-2e}v^+/\rho^2,\qquad
+ Z=z^n W^-,\quad T=z^{-n}W^+ .
+\]
+The center product tends to a nonzero constant by inertia.
+Let $\widehat r=r/z^e$, $\widehat b=b/z^e$, so
+$S=AX=\widehat r^2$ and $S_b=BY=\widehat b^2/\rho^2$.
+Take $a$ to be the maximum of $3e/2$ and the pole orders
+of these scaled initial velocities, and write $k=2a-3e$.
+The small external forces in the scaled binary equations
+start at order $k+e+n$. The internal forces have $z^k$
+as their common factor and are regular in the scaled variables
+at the initial state. The two leading center components are
+affine and have constant nonzero product, hence are constant.
+
+If $H$ denotes the physical crossing potential, the signed
+potential and the third derivatives of the two products give
+\[
+ \begin{aligned}
+ \frac{1}{\widehat r}+\frac{\rho}{\widehat b}
+     &=z^e(U-H)/w_a,\\
+ (S_b-S)'''&=2z^k\left(\frac{\gamma_b}{\rho^2}
+                 (1/\widehat b)'-\gamma_a(1/\widehat r)'\right)
+                 +O(z^{k+e+n}) .
+ \end{aligned}
+\]
+Here $H=z^n H_0+o(z^n)$. At $k=0$, $S_b-S=O(z^e)$ as in
+the finite disjoint calculation. The displayed identities
+force the leading scaled lengths to be constant, with limits
+$R$ and $-\rho R$. Their circular components are opposite
+exponentials, and the coefficients below order $e+n$ are
+entire in the exponential frames by the same linear recursion
+as for two finite nonzero internal lengths. At order $e+n$,
+the two linearized radius equations have first external
+forces of the indicated small-component order. The potential
+gives a linear combination of their relative radius sums
+equal to $H_0$ up to entire terms. Since $Z_0$ is constant
+and $B_0$ is exponential, a zero of $Z_0+\beta_jB_0$ gives
+an uncancelled square-root pole in $H_0$. Here the two
+operators of order three again give an order-$13/2$ pole
+against at most order $11/2$ on the force side. This excludes
+$k=0$.
+
+For $k>0$, the leading $A,X,B,Y$ are affine and their products
+are equal to $R^2$, a polynomial of degree at most two. It is
+nonconstant, because otherwise all four of those components
+and both centers would be constant, contrary to the choice of
+$a>3e/2$. The first nonzero comparison of the two identities
+uses $S_b-S=2(U/w_a)z^e R^3+o(z^e)$ and gives
+\[
+ 2(U/w_a)(R^3)'''=2(\gamma_a+\gamma_b/\rho^3)R'/R^2
+\]
+at $k=e$. For $k<e$, the nonzero radial derivative on the
+right has too low an order. For $k>e$, the left-hand derivative
+would have to vanish, which is impossible for the three-halves
+power of a nonconstant polynomial of degree at most two.
+Hence $k=e$, or $a=2e$. If $R^2$ is quadratic, the left-hand
+side has a nonzero limit at large $|\tau|$, whereas the
+right-hand side tends to zero. Thus $R^2$ is affine and its
+derivative is nonzero.
+
+Through order $e+n$ the binary coefficient recursion has only
+internal forces, since the external terms start at $k+e+n$.
+Its coefficients are analytic at any continued time where
+$R^2\ne0$: the positive factor $z^k$ means that each successive
+coefficient follows by integrating lower-order terms there.
+If the leading $B$ varies, there are two distinct zeros of
+$Z_0+\beta_j B_0$. At least one is away from the single zero
+of $R^2$ and has $A_0\ne0$. The crossing potential has an
+uncancelled reciprocal pole there. The binary terms in the
+potential are analytic there through order $e+n$, so they
+cannot cancel it. Therefore the leading $B$ is constant.
+
+Now choose the local transverse uniformizer with $r=z^e$
+and the divisor coordinate $w$ from the ratio $v^-/W^-$.
+This is a regular generic coordinate along the divisor, since
+the projection to the $q$ line is dominant and this ratio
+is nonconstant along that line. The previous calculations
+give $D z\sim c(w)z^{1-2e}$ with $c(w)\ne0$, where $D$
+is the physical-time derivation. Also $D w$ has order
+strictly greater than $-2e$, since the leading $B,Z$
+are constant in rescaled time. The rotation-invariant product
+$J=u^+W^-$ has order $-2n$. Thus normal differentiation
+dominates and $D^2 J$ has order exactly $-2n-4e$, with
+nonzero leading coefficient proportional to
+$(-2n)(-2n-2e)c(w)^2$.
+
+The Newton product rule gives a different order. The term
+$\ddot u^+W^-$ has order at least $-2n-3e$, and the center
+force term $u^+\ddot W^-$ has order at least $n$. The
+remaining velocity product has order strictly greater than
+$-2n-4e$: the velocity of $u^+$ has order at least $-n-2e$,
+and that of $W^-$ has higher order because its leading
+rescaled component is constant. This is incompatible with
+the normal derivative and excludes the profile.
+
+Consequently at a generic point over a circular edge line
+there is no infinity branch with a vanishing complementary
+plus edge. The preceding exclusions cover two finite nonzero
+internal lengths, one finite length with a weaker pole, and
+two vanishing lengths. The remaining combinations of limits
+already contradict the potential, since a sole zero cannot
+cancel and six poles would give $U=0$.
+
 \paragraph{A reducibility condition for dimension three.}
 At fixed $I\ne0$, use the complex oriented shape space with
 all six signed distances adjoined. Its circular shape coordinates
@@ -18975,13 +19457,13 @@ $r_4=r_*(P+Q)/2$, contradicting the
 positive value required by conservation.
 
 Thus the one-dimensional branch is
-empty for four equal masses. The general
-dimension bound already gives dimension
-at most three, and dimension zero gives
-fixed distances and rigidity. Any nonrigid
-equal-mass counterexample must have a
-squared-distance closure of dimension
-two or three.
+empty for four equal masses. Dimension zero
+gives fixed distances and rigidity, and
+Section~\ref{sec:no-dimension-three} excludes
+dimension three for every positive mass
+vector. Any nonrigid equal-mass counterexample
+must have a two-dimensional squared-distance
+closure.
 
 \section{Bounds on the orders of distance zeros at infinity}
 \label{sec:extremal-infinity-zero-orders}

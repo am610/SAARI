@@ -185,6 +185,38 @@ def verify_disjoint_transverse():
             "regularized disjoint-pair radial equation")
 
 
+def verify_single_bounded_infinity():
+    """Check the centered cluster pairing and the first radius correction."""
+    p3, p4, q3, q4, radius, exterior, parameter, weight = symbols("P3 P4 Q3 Q4 R H eps w", nonzero=True)
+    binary_mass, m3, m4 = symbols("M12 m3 m4", positive=True)
+    total_mass = binary_mass+m3+m4
+    pairing = m3*p3*q3+m4*p4*q4-(m3*p3+m4*p4)*(m3*q3+m4*q4)/total_mass
+    coefficient_3 = (total_mass-m3)*q3-m4*q4
+    coefficient_4 = (total_mass-m4)*q4-m3*q3
+    require(cancel(total_mass*pairing-m3*p3*coefficient_3-m4*p4*coefficient_4) == 0,
+            "three-cluster null inertia")
+    require(expand((total_mass-m3)*(total_mass-m4)-m3*m4-total_mass*binary_mass) == 0,
+            "three-cluster ratio determinant")
+    corrected = radius+parameter*radius**2*exterior/weight
+    require(cancel((weight/corrected+parameter*exterior-weight/radius)/parameter**2)
+            .subs(parameter, 0) == radius*exterior**2/weight, "first bounded length correction")
+
+
+def verify_complementary_infinity():
+    """Check the two-radius substitution and the half-frequency mismatch."""
+    radius, potential, first_weight, second_weight, frequency, parameter = symbols("R U wa wb omega x", nonzero=True)
+    second_radius = second_weight*radius/(potential*radius-first_weight)
+    require(cancel(diff(second_radius, radius)+first_weight*second_weight/(potential*radius-first_weight)**2) == 0,
+            "two-binary radius substitution")
+    diagonal = parameter**2+Rational(3, 2)*frequency**2
+    product = (diagonal+2*frequency*parameter)*(diagonal-2*frequency*parameter)-Rational(9, 4)*frequency**4
+    require(expand(product-parameter**2*(parameter**2-frequency**2)) == 0, "binary correction spectrum")
+    mode = -frequency/2
+    conservation = 2*radius*(mode**3-frequency**2*mode)/first_weight
+    force = (mode+2*frequency)*frequency**2*radius/first_weight
+    require(expand(force-2*conservation) == 0 and conservation != 0, "weaker-pole half-frequency mismatch")
+
+
 def verify_equal_mass_triple():
     for root in (1, -1, I, -I):
         require(root == 1 or expand((root-1)**2) not in (1, -1), "no signed collinear zero-force triple")
@@ -278,6 +310,8 @@ if __name__ == "__main__":
     verify_potential_level_connections()
     verify_fixed_distance_connections()
     verify_disjoint_transverse()
+    verify_single_bounded_infinity()
+    verify_complementary_infinity()
     verify_equal_mass_triple()
     verify_path_balances()
     verify_nontrue_zeros()
