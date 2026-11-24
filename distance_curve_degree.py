@@ -832,6 +832,14 @@ def verify_higher_multiplicity_pole_balances():
     require(rem(-omega-omega**2-1, phase, omega) == 0,
             "the exceptional cycle lengths have normalized sum one")
 
+    product_bound = Rational(5, 24)
+    require(54*product_bound**2+8*product_bound-4 > 0
+            and ((4/product_bound-Rational(3, 2))/8)**2 > 1/product_bound,
+            "complementary poles require an angular invariant above three halves")
+    sum_bound = Rational(89, 40)
+    require((sum_bound**2+2*sum_bound)/2 < 5,
+            "different leading centers at a double cycle require angular invariant below five")
+
 
 def verify_degree_sixteen_infinity_zero_supports():
     x = symbols("x")

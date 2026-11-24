@@ -10216,7 +10216,7 @@ The opposite orientation gives the same formula
 with $1-x\eta$ in place of $1+x\eta$. A nonreal
 $\eta$ would require $(x-1)(x+1)^3=0$, although
 $x>1$. The lengths are again positive real.
-At a double cycle $x=3^{1/3}<3/2$, giving $J<1/4$.
+At a double cycle $1<x=3^{1/3}<3/2$, giving $0<J<1/4$.
 If $W$ is holomorphic and has nonzero limit,
 $\Theta=0$ gives equal indices and $x=1$ in
 the opposite-orientation formula. This gives
@@ -11028,22 +11028,41 @@ Its two distances give a degree-two map, and
 the normalization has genus at most three.
 
 \paragraph{Derivatives at a cycle with different leading centers.}
-At such an infinity point write $u,v$ for the
-relative vectors of the fast and slow finite
-binaries and $W$ for their center separation.
-Use $dt=T\,dz/z$ and the circular signs in
-Section~\ref{sec:degree-twelve-four-poles}.
-The inertial plus components of $u,v$ have
-orders $-2,-1$ and the minus components have
-orders $2,1$. The limiting signed lengths are
-$\delta$ and $\alpha=\beta\delta$, respectively,
-where $\beta=4^{1/3}$ and $1/\alpha+1/\delta=U$.
+\label{par:cycle-bounded-coefficients}
+The coefficient calculation works for poles
+of any common order $n$. Use $dt=T\,dz/z$ and
+the circular signs of
+Section~\ref{sec:repeated-complementary-poles}.
+In inertial coordinates the two relative plus
+components have pole orders $2n$ and $\nu\le2n$,
+with opposite signed orders in minus. The center
+separation $W$ is bounded, and its minus limit
+is nonzero. The two internal expansions have no
+correction below order $n$ by the binary
+coefficient equations.
+
 Let $S$ be the sum of the reciprocals of the
-four leading pole coefficients. The exterior
-inertia derivative is $-T^2S$ by the center
-equation. The external relative force on the
-fast binary, divided by its small component,
-has first coefficient $-2S/\delta^2$.
+four leading pole coefficients. At order $n$ the
+exterior inertia coefficient is $-T^2S/n^2$,
+since the center's plus force is its leading
+reciprocal sum divided by the nonzero limiting
+minus difference, as in the simple cycle.
+If both internal indices were $2n$, the common
+multiplier $4n^2/T^2$ would make the order-$n$
+internal potential coefficient $2S$ by inertia.
+The exterior potential contributes $S$, so $S=0$.
+But when both leading plus relative coefficients
+are nonzero, this reciprocal cancellation is
+impossible by the argument for two equal indices
+at a simple cycle. That argument uses only the
+leading squares, which have the same form for
+all $n$. Thus $\nu<2n$.
+
+Write $\delta$ for the limiting length of the
+fast binary and $\alpha$ for that of the slow one.
+The external relative force on the fast binary,
+divided by its small component, has coefficient
+$-2S/\delta^2$ at order $n$.
 Indeed, if $p$ is the leading fast plus
 coefficient and $w$ the limiting exterior minus
 coordinate, the crossing squares have leading
@@ -11051,35 +11070,41 @@ coefficients $-\sigma_i p w/2$, where $\sigma_i$
 is the sign of the fast endpoint. In the fast
 minus equation the crossing coefficient is
 $w\sum_{ij}\sigma_i/a_{ij}^3=-2S/p$.
-The fast large-component ratio has no linear
-term from the crossing forces.
+The fast large-component force ratio has no term
+at this order. Neither does the slow binary in
+either circular component, since $\nu<2n$.
 
 The binary correction calculation of
 Section~\ref{sec:repeated-complementary-poles},
-with index two and order one, gives the fast
-inertia derivative $-T^2S$. Constancy of total
-inertia gives the slow derivative $2T^2S$.
-Since $T^2=-2\delta^3$ and $\alpha^3=4\delta^3$,
-the two signed length derivatives are
+with index $2n$ and correction order $n$, gives
+the fast inertia coefficient $-T^2S/n^2$.
+Constancy of total inertia gives the slow
+coefficient $2T^2S/n^2$. If $\nu\ne n$, the
+slow coefficient equations are homogeneous and
+nonsingular, so $S=0$ and both bounded lengths
+have no correction through order $n$.
+
+If $\nu=n$, then $\alpha=\beta\delta$ with
+$\beta=4^{1/3}$ and $1/\alpha+1/\delta=U$.
+Using $T^2=-2n^2\delta^3$, the order-$n$
+length coefficients are
 \[
- \delta'=2\delta^2 S,\qquad \alpha'=-\alpha^2 S.
+ \delta_n=2\delta^2 S,\qquad \alpha_n=-\alpha^2 S.
 \]
-Thus at every cycle where a group is bounded,
-its sum $h=r+b$ and square sum $G=r^2+b^2$
-have first derivatives
+Thus the bounded sum $h=r+b$ and square sum
+$G=r^2+b^2$ have order-$n$ coefficients
 \[
- h'=(2\delta^2-\alpha^2)S,\qquad
- G'=-4\delta^3 S.
+ h_n=(2\delta^2-\alpha^2)S,\qquad G_n=-4\delta^3 S.
 \]
 
-At a cycle where the group is polar, $h$ has
-a simple pole because the leading ratio is
-$i$ or $-i$. The leading double poles cancel
-in $G$, and it has exactly a simple pole.
-In fact for the two crossing groups the squared
-sums are $2W^+W^-+(u^+\pm v^+)(u^-\pm v^-)/2$.
-Their simple poles come from the nonzero
-product of the leading $u^+$ and $v^-$.
+For the polar groups at such a cycle, $h$ has
+pole order $n$ because the leading ratio is $i$
+or $-i$. When $\nu=n$, $G$ also has pole order
+$n$. In fact the two crossing squared sums are
+$2W^+W^-+(u^+\pm v^+)(u^-\pm v^-)/2$ for the
+fast and slow vectors $u,v$. Their poles come
+from the product of the leading $u^+$ and $v^-$.
+For the simple cycles used below, $n=\nu=1$.
 
 \paragraph{Excluding multiplicities $(4,2,2)$.}
 Write $h_1,h_2$ for the sums of the two groups
@@ -11420,6 +11445,216 @@ of degree four in the zero triangle at $A$.
 It has only two finite zeros because it
 vanishes at $A$. This contradiction excludes
 the last degree-twenty triple pair.
+
+\paragraph{Two double pairs and a simple pair.}
+At degree twenty suppose $D_\infty=2A+2B+C$.
+We first exclude the case in which neither double
+pair carries zeros. Each then has a double star
+or cycle. A pure complementary support would
+require $d\ge6$, a complementary support with
+lower poles would require $3m>4$, and the
+adjacent supports require $n\ge4$.
+
+For two double stars, coincident centers leave
+the same three bounded distances. Each differs
+from $3/U$ by $O(z^2)$ at both double pairs, and
+has pole degree at most two. Thus all are constant.
+If the two centers differ, the edge between the
+other two bodies is bounded at both double pairs
+and is constant at $3/U$ by the same estimate.
+The simple pair $C$ cannot carry zeros, since every
+edge would then pole or vanish. The fixed length
+$3/U$ and $J=9$ force $C$ to be a star by
+Section~\ref{sec:repeated-pole-stars}. Its center
+must equal one of the double star centers, as the
+constant edge is bounded there. An edge incident
+to the other double star center and bounded at
+these two stars then has pole degree four, but
+at least six zeros after subtracting $3/U$.
+
+For a double star and a double cycle, $J=9$ forces
+the cycle to have coincident leading centers with
+$W(0)=0$. Indeed, at different leading centers
+$1\le x\le4^{1/3}<8/5$ gives
+$J=(t^2+2t)/2<5$ for $t=x+1/x<89/40$.
+The cases with a pole or a nonzero limit of $W$
+give $J<1/4$, $0$ or $3/2$. An edge of the star's
+bounded triangle is also bounded in the cycle,
+so it can have poles only at $C$. Its double
+zeros after subtracting $3/U$ make it constant.
+At the cycle the fixed normalized reciprocal
+$1/3$ would give $K=45/8$, a contradiction.
+
+It remains to consider two double cycles. Their
+bounded groups differ. Otherwise the two bounded
+distances can only have poles at $C$. If their
+limiting values at a double pair are real, both
+distances are constant by the order-two estimate.
+If they are nonreal, their sum has the real limit
+$1/U$ and the same order-two estimate, forcing
+that constant sum. Its physical partial potential
+would be at least $4U$.
+
+The group polar at both double pairs is called
+the shared group. If $C$ is a star or a zero pair,
+then $J=9$ or $J\ge6$, respectively. The double
+cycle bounds force coincident leading centers
+and $W(0)=0$ at both double pairs. In a polar
+group at such a cycle the signed leading poles
+are opposite. Their square difference is a
+circular pairing of $W$ with a relative vector
+of pole order at most two, hence is $O(z^{-1})$.
+Dividing by their signed difference shows that
+their sum vanishes at the cycle. Consequently
+the shared group sum would have four zeros and
+pole degree at most two, at $C$ only.
+
+So $C$ is a simple complementary support or a
+cycle. At a complementary support one has
+$J>3/2$. In fact both phase coefficients are
+four. With $y=x(1-x)$ the invariant equations
+give $Ky^2=4-8y$ and $(Jy-4)^2=64y$.
+The first makes $y$ real and the second positive.
+Since $K\ge54$, evaluating the first polynomial
+at $5/24$ gives $y<5/24$. Thus
+$J\ge4/y-8/\sqrt y>3/2$.
+At a cycle with $W(0)=0$, the bound $K\ge54$
+gives $p>9$ in the two-binary equations, so
+$J\ge(p-2\sqrt p)/2>3/2$ as well. Hence a
+simple cycle either gives $J>3/2$ or has
+$J=0$ or $3/2$.
+
+If $J=0$ or $3/2$, all three cycles have
+coincident leading centers and a finite nonzero
+limit of $W$. Select the group bounded at $A$,
+which has a real limiting sum of $4/U$ or $1/U$,
+respectively. Its sum has at most simple poles
+at $B$ and none at $C$, by opposite leading
+coefficients at both cycles. The order-two
+estimate after subtracting the limit at $A$
+forces the sum to be constant. Its physical
+partial potential would already be at least $U$.
+
+We therefore have $J>3/2$. At each double or
+simple cycle with coincident leading centers,
+$W(0)=0$, the bounded limits are real, and the
+polar sums vanish there. The proof of vanishing
+above also works at a simple cycle, where the
+square difference is $O(1)$ and the signed
+difference has a simple pole. Now consider a
+group bounded at $A$. If it is also bounded at
+$C$, subtract the two real limits at $A$ from
+its respective distances. The resulting functions
+have divisor $2A-2B$, and their ratio is a real
+constant. At $B$ the leading ratio cannot be
+$i$ or $-i$, so the centers coincide, with
+leading ratio $-1$. This makes the sum constant
+and positive, although it vanishes at $B$.
+Thus this group is polar at $C$, and likewise
+the group bounded at $B$. The simple pair is
+therefore a cycle, bounded in the shared group.
+
+If both double cycles have coincident leading
+centers, the shared group sum has no poles and
+vanishes at them. If exactly one does, say $B$,
+the group bounded at $A$ has sum vanishing at
+$B$ and poles only at $C$. Subtracting its real
+limit at $A$ forces it to be constant by the
+order-two estimate, again a contradiction.
+Both double cycles have different leading centers.
+In the group bounded at $A$, if the slow index
+were different from two, the order-two
+coefficient would vanish by
+paragraph~\ref{par:cycle-bounded-coefficients}.
+Subtracting the two real limits would give the
+same divisor $3A-2B-C$ for both distances,
+since each has pole degree six. Their real ratio
+would contradict the leading ratios at $B$.
+The slow index is therefore two at both double
+cycles. Their respective bounded sums are then
+the same $s_0=\alpha+\delta$.
+
+If $C$ has coincident leading centers, the sums
+$h_A,h_B$ of the groups bounded at $A,B$
+vanish at $C$. The functions $h_A-s_0,h_B-s_0$
+have opposite divisors $2A-2B$ and $2B-2A$.
+Their product is therefore $s_0^2$, by evaluation
+at $C$. At $B$, let $a_0$ be the leading polar
+coefficient of $h_A$ and $b_0$ that of the shared
+sum. The same leading-square argument as in
+Section~\ref{sec:degree-sixteen-conic} gives
+$a_0/b_0\in\{1,-1,i,-i\}$ and
+$S=2(1/a_0+1/b_0)$. The order-two coefficient
+of $h_B-s_0$ at $B$ then gives
+\[
+ s_0^2=2(2\delta^2-\alpha^2)(1+a_0/b_0).
+\]
+The right side can only be real if the ratio
+is $1$ or $-1$, and is then nonpositive.
+
+Finally, let $C$ also have different leading
+centers. For the group bounded at $A$ with
+distances $r,b$, write $r_0,b_0$ for the two
+real limits there. The function
+$(r-r_0)^2+(b-b_0)^2$ vanishes to order at
+least four at both points of $A$. Its poles
+have order at most two at $B$ and one at $C$,
+since the polar squared sums have order $n$
+when the slow index equals $n$ and the subtracted
+linear terms have that same pole bound. Eight
+zeros and pole degree at most six force the
+function to vanish identically. The distances
+are real on the physical arc, so both are
+constant, contradicting their polar divisors.
+
+Thus with two double pairs at degree twenty,
+at least one must carry distance zeros. Both
+cannot do so, since their opposite zero triangles
+share an edge, and that edge would have at least
+four zeros with poles only at the simple pair.
+If $A$ has zeros and $B$ has none, then at least
+one zero triangle edge at $A$ is bounded at $B$.
+It can pole only at $C$, so its degree is two
+and the zero order at $A$ must be one. Thus
+$L^2/(IU)=1/25$, and $C$ has no zeros.
+
+Denote that degree-two distance by $r_0$.
+At most one zero distance at $A$ can be bounded
+at $B$, since two would have the same divisor
+$A-C$ and a real leading ratio. The other two
+zero distances therefore have double poles at
+$B$. At least one of them, say $r_1$, is bounded
+at $C$, since $r_0$ is polar at $C$ and the three
+edges form a triangle. Thus $r_1$ has pole divisor
+$2B$ and vanishes simply at $A$.
+
+Here $J=K/25\ge54/25>3/2$. Every bounded
+distance at $B,C$ has a real limit. This follows
+from the star and cycle formulas, since only the
+exceptional cycle with $J=3/2$ can have nonreal
+limits. At a complementary pair the two bounded
+groups have equal lengths, and the positive
+$y<5/24$ in its angular and inertia equations
+makes $x$ and $1-x$ real positive. Its bounded
+lengths are therefore real as well.
+
+The real meromorphic function $r_0$ gives a
+degree-two map with fibers $A,B,C$. Its zero
+and pole fibers are $A,C$, and the two points
+of $B$ have the same real value. Let $\tau$ be
+its deck involution. The difference $r_1-r_1\circ\tau$
+has pole divisor bounded by $2B$ and vanishes
+at $A$ and $C$, where the limiting values of
+$r_1$ at the conjugate points agree. It also
+vanishes at the ramification points. There are
+at least two such points, all outside $A,B,C$,
+since these fibers each consist of two distinct
+points. More than four zeros force the difference
+to be identically zero. Thus $r_1$ is a real
+rational function of $r_0$. Their simple zeros
+at $A$ have a real leading ratio, contrary to
+the zero triangle at the mixed star. This excludes
+$2A+2B+C$ at degree twenty.
 
 \section{Bounds on the orders of distance zeros at infinity}
 \label{sec:extremal-infinity-zero-orders}
