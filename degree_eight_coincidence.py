@@ -4,7 +4,7 @@ Enumerate the equality graphs of the two circular coordinates and check
 the Puiseux balances and degree-limited order ratios in the manuscript.
 """
 
-from itertools import combinations, product
+from itertools import combinations, combinations_with_replacement, product
 
 from sympy import Rational, cancel, expand, solve, symbols
 
@@ -77,8 +77,48 @@ def verify_force_balances():
     require(cancel((2-b)/(3*r/2)-(5-4*b/r)/3) == 0, "required five-edge order ratio")
 
 
+def verify_rational_quartic():
+    groups = (((0, 1), (2, 3)), ((0, 2), (1, 3)), ((0, 3), (1, 2)))
+    triangles = [set(combinations(vertices, 2)) for vertices in combinations(range(4), 3)]
+    for count in range(1, 5):
+        for selected in combinations_with_replacement(range(4), count):
+            for doubles in product(range(3), repeat=3):
+                numbers = [sorted(sum(edge in triangles[index] for index in selected)+double for edge in group)
+                           for group, double in zip(groups, doubles)]
+                if any(number[-1] > 2 for number in numbers):
+                    continue
+                if sum(number.count(0) for number in numbers) > 1:
+                    continue
+                if count == 1:
+                    require(all(number in ([0, 1], [1, 2]) for number in numbers),
+                            "one triangle leaves either a constant companion or a double zero")
+                elif count == 2:
+                    require(numbers.count([0, 2]) == 1 and all(number in ([0, 2], [1, 1], [2, 2])
+                                                              for number in numbers),
+                            "two triangles share one edge with a constant companion")
+                elif count == 3:
+                    require(len(set(selected)) == 3 and numbers == [[1, 2]]*3 and not any(doubles),
+                            "three distinct triangles give one and two zero pairs in each group")
+                else:
+                    require(numbers == [[2, 2]]*3 and not any(doubles), "four triangles exhaust all zero pairs")
+
+    P, R, a, b, c, d, eta = symbols("P R a b c d eta", nonnegative=True)
+    polynomial = expand((a*P+b*R)*(c*P+d*R)+eta*P*R)
+    discriminant = polynomial.coeff(P, 1).coeff(R, 1)**2-4*polynomial.coeff(P, 2)*polynomial.coeff(R, 2)
+    require(expand(discriminant-((a*d-b*c)**2+eta*(2*(a*d+b*c)+eta))) == 0,
+            "positive span-preserving factorization discriminant")
+
+    Q1, Q2, Q3, B, nu1, nu2, ell1, ell2, ell3, alpha = symbols("Q1 Q2 Q3 B nu1 nu2 L1 L2 L3 alpha")
+    left = ell1*B+nu2*Q3
+    right = ell2*B+nu1*Q3
+    require(expand((alpha*Q1-right)*(alpha*Q2-left)-left*right-alpha*ell3*B*Q3
+                   -alpha*(alpha*Q1*Q2-left*Q1-right*Q2-ell3*B*Q3)) == 0,
+            "product completion for three triangular pairs")
+
+
 if __name__ == "__main__":
     verify_zero_graphs()
     verify_degree_ratios()
     verify_force_balances()
-    print("Verified the finite degree-eight graph, order, and coefficient checks.")
+    verify_rational_quartic()
+    print("Verified the finite degree-eight checks and rational-quartic exclusions.")

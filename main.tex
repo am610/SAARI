@@ -3340,6 +3340,341 @@ This is also impossible, finishing the five-edge exclusion.
 The coefficient and order checks are reproduced by
 \path{degree_eight_coincidence.py}.
 
+\section{Simple zeros and the leading triangle at degree eight}
+\label{sec:simple-finite-zeros}
+
+\paragraph{Analyticity in the square root of time.}
+Consider an end consisting of two disjoint nontrue pairs as in
+Section~\ref{sec:finite-complex-limits}, or of a nontrue triangle
+with common physical-time distance order $1/2$. Set $\tau=\sqrt t$.
+In each group of vanishing edges, center the positions and write
+the two internal circular components as $X(\tau)$ and $\tau^2Y(\tau)$,
+choosing the order of the components separately for each group.
+Write $Z(\tau)$ for the group centers and any isolated body.
+These functions have finite limits and convergent Puiseux expansions.
+The leading edge differences of both $X$ and $Y$ are nonzero
+within each group. The scaled internal force is analytic in $X,Y$,
+using the chosen signs of the nonzero roots of their edge products.
+In the $X$ equation the original force has a factor $\tau^{-3}$,
+and in the $\tau^2Y$ equation it has a factor $\tau^{-1}$.
+The exterior forces are analytic in $\tau,X,Y,Z$ because their
+distances have nonzero limits. Only these exterior forces act
+on the centers.
+
+The second derivative in physical time sends $\tau^h$ to
+$h(h-2)\tau^{h-4}/4$. If any of $X,Y,Z$ had a noninteger power,
+let $h>0$ be the first such exponent among them. In an $X$ or
+$Z$ equation the derivative at $\tau^{h-4}$ cannot be balanced,
+since the first possible noninteger force exponent is at least
+$h-3$. In a $\tau^2Y$ equation the derivative at $\tau^{h-2}$
+cannot be balanced, since the first possible noninteger force
+exponent is at least $h-1$. The derivative coefficients are
+nonzero in both cases. Thus all positions and signed distances
+are analytic in $\tau$. Each vanishing distance has leading term
+$\beta_e\tau$, with $\beta_e\ne0$. On the signed-distance
+normalization this is a simple zero. Indeed all rational functions
+of the signed distances are meromorphic in $\tau$, so a local
+uniformizer of the normalization pulls back with positive integer
+order. That order times the vanishing order of $r_e$ is one.
+
+For a disjoint pair of edges with equal masses, leading cancellation
+gives $\beta_f=-\beta_e$. If $M_e$ is the mass sum of one pair,
+its relative force at leading order gives
+\[
+ r_e=\beta_e\tau+\frac{4M_e}{3\beta_e^2}\tau^2+O(\tau^3).
+\]
+The two contributions to the relative squared-length correction
+are $4M_e/\beta_e^3$ from $X$ and $-4M_e/(3\beta_e^3)$ from $Y$.
+Thus $r_e+r_f$ has a zero of exactly order two at the common end.
+In particular every finite zero of a signed-distance curve of
+degree four for four equal masses is simple, by the exclusions
+in Section~\ref{sec:degree-eight-coincidence}.
+
+\paragraph{Reciprocal coefficients at a nontrue triangle.}
+Let the masses of the three bodies be equal to $m$. Orient the
+triangle edges cyclically as $12,23,31$, and denote the limiting
+edge differences of $X,Y$ by $x_i,y_i$ for $i=1,2,3$. Define
+\[
+ \beta_i^2=x_i y_i,\qquad z_i=1/\beta_i,\qquad
+ k_i=z_i^3,\qquad q=\sum_{i<j}z_i z_j,\qquad s=z_1z_2z_3 .
+\]
+The constant potential requires $\sum_i z_i=0$, and the two
+edge difference vectors satisfy $\sum_i x_i=\sum_i y_i=0$.
+Let $D$ be the linear map on cyclic edge differences obtained by
+taking differences of the leading internal accelerations, so
+\[
+ (Dx)_i=m\bigl(-2k_i x_i+k_jx_j+k_\ell x_\ell\bigr),
+ \qquad (i,j,\ell)\ \text{cyclic}.
+\]
+The first $\tau$ coefficients of the two edge difference vectors
+are $-4Dx$ and $4Dy/3$. The next force coefficient in the $X$
+equation, at $\tau^{-2}$, must vanish. A $\tau^2$ term of $X$
+has zero second derivative in physical time. The exterior force
+is bounded and gives no contribution at this order.
+
+For edge $i$, the first correction to the term $k_i x_i$ is
+\[
+ 2 k_i\frac{y_i(Dx)_i-x_i(Dy)_i}{x_i y_i}\,x_i
+   =\frac{2m k_i(k_j-k_\ell)}{y_i}
+          (y_i x_j-x_i y_j).
+\]
+Here the wedge on the right is the same for all three cyclic
+choices. Vanishing of the coefficient of the acceleration of
+each body makes the three oriented edge terms equal. If $x$ and
+$y$ are independent, the wedge is nonzero. Either the cubes
+$k_i$ all agree, giving $q=0$, or all are distinct, because
+just one equality would make one edge term zero and another
+nonzero. In the distinct case, $y_i$ is proportional to
+$k_i(k_j-k_\ell)$. Hence $\sum_i x_i=0$ gives
+\[
+ \sum_{i=1}^3\frac{1}{z_i^5(k_j-k_\ell)}=0 .
+\]
+Clearing the nonzero denominators and using $\sum_i z_i=0$
+gives $q^2(q^6+8q^3s^2+9s^4)=0$.
+If $x,y$ are proportional, the three edge products $\beta_i^2$
+obey the degenerate triangle identity
+$2\sum_i\beta_i^4-(\sum_i\beta_i^2)^2=0$. Multiplying by $s^4$
+and using $\sum_i z_i=0$ gives $q(q^3+8s^2)=0$. Thus in all
+cases the leading coefficients are restricted by
+\[
+ \frac{q^3}{s^2}\ \in\ \{0,-8,-4+\sqrt7,-4-\sqrt7\}.
+\]
+If the three $\beta_i$ are real up to a common nonzero scale,
+the cubic with roots $z_i$ has nonnegative real discriminant
+after this scaling. Its discriminant is $-4q^3-27s^2$, so only
+$q^3/s^2=-8$ is possible. At a real point of the signed-distance
+normalization this condition applies, using a real uniformizer.
+
+\paragraph{Linear independence of the three distances.}
+For any of the three values $0,-4\pm\sqrt7$, scale the $z_i$
+so that their product and the coefficient $q$ are real.
+The discriminant is negative, so we can label the roots as
+one real root $z_1$ and a nonreal conjugate pair $z_2,z_3$.
+Up to an overall factor the only real linear relation of the
+three complex leading coefficients $\beta_i$ has coefficients
+\[
+ \left(\frac{z_1^2}{|z_2|^2},\,1,\,1\right).
+\]
+Indeed the imaginary parts require equal coefficients on the
+conjugate pair, and $z_2+z_3=-z_1$. This relation has positive
+coefficients, so the three signed distances, positive on the
+physical arc, have no real linear dependence.
+
+At $q^3/s^2=-8$, the roots of the cubic give, after rescaling
+and relabeling, $\beta=(1,-\varphi,-\varphi^2)$ with
+$\varphi=(1+\sqrt5)/2$. Here $x,y$ must be proportional, and their
+cyclic vectors are multiples of $(1,\varphi,-\varphi^2)$. The
+first correction to $\beta$ in $r/\tau$ is proportional to the
+vector with entries $\beta_i(Dx)_i/x_i$. The cross product of
+this vector with $\beta$, after normalizing $m$ and the common
+root scale to one, is a nonzero multiple of $(1,-1,1)$.
+A real linear relation of the three distances would therefore
+give $r_1-r_2+r_3=0$. On the positive physical arc this requires
+the three bodies to be collinear, so the two circular edge
+vectors would be proportional identically under continuation.
+Writing $y=cx$ at the end, the first correction to $Y-cX$ is
+$16c Dx/3$. The vector $Dx$ is independent of $x$ for this
+golden-ratio profile, so the two edge vectors become independent
+at the first correction. This contradicts the triangle equality.
+The algebraic coefficient checks in these paragraphs are
+reproduced by \path{finite_complex_limits.py}.
+
+\paragraph{Consequences for the projective quartic.}
+At signed-distance degree four, a nonreal triangular point $P$
+on the normalization cannot have the golden-ratio profile.
+Otherwise the leading coefficients at $P$ are all real up to
+scale, giving two independent real combinations of the three
+distances vanishing to order at least two there. The same two
+combinations vanish to order at least two at $\overline{P}$.
+Their poles are bounded by the infinity divisor of degree four.
+Any two nonzero functions with these zeros and pole bounds
+have identical divisors and are proportional, which contradicts
+the linear independence just proved. For each of the other
+profiles the positive linear combination above has exactly the
+double zero divisor $2P+2\overline{P}$ and the full pole divisor
+at infinity.
+
+The projective span of the signed-distance quartic is real.
+Its dimension is at least three, since the positive inertia
+quadric cuts any real plane containing the physical arc in a
+conic, and at most four by the degree bound in the linear
+span~\cite{minimal-degree}. If the span is four-dimensional,
+the curve is a rational normal quartic. This follows from
+the minimal-degree theorem, or by projecting from three
+generic points of the curve to obtain a degree-one map to
+the projective line. Its real locus is connected, and all
+distances stay positive there by the same first-zero argument
+as in Section~\ref{sec:small-degree-curves}. All triangular ends
+are therefore nonreal and have one of the three profiles with
+negative cubic discriminant.
+
+If the projective span is three-dimensional, the three
+independent triangle-distance hyperplanes meet at a single
+real point, so every triangular end maps to a real point of
+the projective image. The restricted inertia quadric is
+smooth, since its quadratic part is positive definite on the
+real affine span and the real intersection contains a curve.
+On this quadric the quartic has bidegree $(2,2)$: the two
+rulings are exchanged by conjugation because the real quadric
+has no real lines. Its arithmetic genus is one by adjunction.
+In the smooth case every triangular point is consequently real
+and has the golden-ratio profile. In the singular case its
+normalization is rational. Its real locus is again connected
+and positive. Any triangular end must lie over a real singular
+point with conjugate branches. The arithmetic genus allows
+at most one such point.
+
+\section{Excluding rational normalization at degree eight}
+\label{sec:rational-quartic-exclusion}
+
+For four equal masses, a hypothetical squared-distance curve of
+degree eight has signed-distance normalization of genus one.
+We exclude rational normalization by combining its finite zero
+divisors with the potential and inertia identities.
+
+\paragraph{Positive quadratics for the zero and pole pairs.}
+If the normalization is rational, its smooth real locus is connected
+and all signed distances are positive there. The zeros are therefore
+nonreal, occur in conjugate pairs, and are simple by
+Section~\ref{sec:simple-finite-zeros}. Represent each such pair by
+a positive real quadratic in a real parameter. Write $A,B$ for
+the two pole pairs. Every distance is positive constant or has
+pole divisor $A$, $B$ or $A+B$, with all poles simple. Its numerator
+is a positive constant times the product of the quadratics for
+its zero pairs. In formulas with quadratics we use multiplication
+$AB$ for the polynomial of the two pairs together. We put the common
+mass equal to one, so the potential is $\sum_e 1/r_e$.
+
+If all the zero quadratics lie in the real span of $A,B$, the
+inertia identity fails. At an $A$ root, every pole term in a
+distance is a real multiple of the pole term in $B/A$. This follows
+by replacing each zero factor by its real multiple of $B$ there,
+and canceling the remaining $B$ factor in any denominator $AB$.
+At least one of these pole terms is nonzero, so the positive
+weighted sum of their squares cannot vanish.
+
+We use one elementary factorization repeatedly. For distinct
+positive quadratics $P,R$, the expression
+\[
+ (\gamma_1P+\gamma_2R)(\delta_1P+\delta_2R)+\eta PR,
+ \qquad
+ \gamma_i,\delta_i\ge0,\quad\eta>0,
+\]
+is a product of two positive quadratics in the span of $P,R$.
+Indeed, in the form $aP^2+bPR+cR^2$ one has $b>2\sqrt{ac}$,
+and factoring this binary quadratic gives linear factors with
+nonnegative coefficients. The factors as polynomials in the
+real parameter are irreducible real quadratics because they are
+positive and have degree two. Hence any factorization of the
+expression into two real quadratics has both factors in this span.
+
+\paragraph{Counting triangular ends.}
+Use the three groups of complementary edges of $K_4$.
+Every double zero pair belongs to one group and contributes
+one zero pair to each of its two distances. Every triangle pair
+contributes one zero pair to exactly one distance in each group.
+Write $N$ for the total number of triangular conjugate pairs,
+counting separate pairs even if their triangles have the same
+labels. The forced coincidence theorem gives $N\ge1$.
+In every group the two distances have at most four zero pairs
+between them, so $N\le4$. For $N=4$ there are no double zero pairs
+and all six distances have both pole pairs. The potential would
+tend to zero at infinity, which excludes this count.
+
+\paragraph{One triangular pair.}
+Let $Q$ be the quadratic of the triangular pair. In any
+complementary group let $r_e$ be the distance vanishing there
+and $r_f$ its companion. If $r_f$ is constant, then
+$r_e=cQ/H$ with $H=A$ or $B$, and the nonconstant part of the
+group's inverse-distance sum is $H/(cQ)$. Otherwise the group
+has one double zero pair $D$, since $r_e$ already has $Q$.
+With $H,J$ the two distinct pole quadratics, write
+\[
+ r_e=cQD/(HJ),\qquad r_f=dD/H,\qquad c,d>0.
+\]
+The numerator $J/c+Q/d$ of the inverse-distance sum after taking
+out $H/(QD)$ must be proportional to $D$ to cancel its pole.
+The constant of proportionality is positive. Thus the group
+contributes a positive multiple of $H/Q$, and $D$ belongs to
+the span of $J,Q$. Summing the three groups shows that $Q$ is
+in the span of $A,B$, since the potential minus any fixed-distance
+terms is positive. All the other zero quadratics are then in
+this span too, contradicting inertia.
+
+\paragraph{Two triangular pairs.}
+Write $Q,R$ for the two triangular pairs. They have distinct
+triangles. Otherwise all three companions of the repeated
+triangle are constant, because the triangle edges have exhausted
+their zero counts. Two fixed distances already force rigidity.
+The distinct triangles share one edge, whose distance is
+$cQR/(AB)$, and its companion is constant. In each of the two
+other groups, one edge vanishes at $Q$ and the other at $R$.
+If the group has no double zero pair, its inverse-distance sum
+is a sum of positive multiples of $H_i/Q$ and $J_i/R$ with
+$H_i,J_i$ each one of $A,B$. If it has a double zero pair $D$,
+both distances have poles at $A$ and $B$, and are of the form
+$aQD/(AB)$ and $bRD/(AB)$. Cancellation at $D$ makes
+$R/a+Q/b$ proportional to $D$, and the group contributes a positive
+multiple of $AB/(QR)$.
+
+Let $U_*$ be the positive potential after the fixed-distance term
+is removed. The total inverse-distance identity has the form
+\[
+ U_* Q R=c_0 AB+R H+Q J,\qquad c_0>0,
+\]
+where $H,J$ are nonnegative real combinations of $A,B$.
+Consequently
+\[
+ (U_*Q-H)(U_*R-J)=HJ+c_0U_*AB .
+\]
+The factorization above puts both factors in the span of $A,B$.
+Thus $Q,R$ and any double zero quadratic $D$ are in that span,
+contradicting inertia.
+
+\paragraph{Three triangular pairs.}
+There can be no double zero pair when $N=3$. The three triangles
+have distinct labels. If two repeated a triangle, the third would
+have to use the companion of each of its edges to avoid three
+zero pairs on one edge. Those companions form a star.
+Write $Q_1,Q_2,Q_3$ for the pairs. In each complementary group
+the distance with one zero pair is of the form $d_i Q_i/H_i$
+with $H_i$ either $A$ or $B$. Its companion has the other two
+zero pairs and both pole pairs. With positive $\ell_i,\nu_i$,
+the potential identity is therefore
+\[
+ U Q_1Q_2Q_3
+  = AB\sum_i\ell_i Q_i+\sum_i\nu_i H_i\!\!\prod_{j\ne i}Q_j .
+\]
+At least one $H_i$ must be $A$ and one must be $B$, or the
+potential would tend to zero at a root of the common $H_i$.
+Relabel so $H_1=H_2=A$ and $H_3=B$. Evaluating at the two $A$
+roots gives $UQ_3-\nu_3 B=\alpha A$ for a real constant $\alpha$.
+Substitution and division by $A$ yield
+\[
+ \alpha Q_1Q_2
+   =(\ell_1 B+\nu_2 Q_3)Q_1
+    +(\ell_2 B+\nu_1 Q_3)Q_2+\ell_3 BQ_3 .
+\]
+In particular $\alpha>0$ by positivity at real parameters. Now
+\[
+ \begin{aligned}
+ &(\alpha Q_1-\ell_2 B-\nu_1 Q_3)
+  (\alpha Q_2-\ell_1 B-\nu_2 Q_3)\\
+ &\qquad=(\ell_2 B+\nu_1 Q_3)(\ell_1 B+\nu_2 Q_3)
+          +\alpha\ell_3 BQ_3 .
+ \end{aligned}
+\]
+The factorization puts $Q_1,Q_2$ in the span of $B,Q_3$ and
+hence in the span of $A,B$. Again inertia makes this impossible.
+
+This exhausts rational normalization. The signed-distance quartic
+must therefore be a smooth curve of bidegree $(2,2)$ on the
+inertia quadric in a three-dimensional span. Every triangular
+end is real and has the golden-ratio leading profile. These
+real points lie on a different component of the real locus
+from the strictly positive physical arc. The count and product
+identities are checked in \path{degree_eight_coincidence.py}.
+
 \section{Two fixed distances between disjoint pairs}
 \label{sec:fixed-disjoint-pairs}
 

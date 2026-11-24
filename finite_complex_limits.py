@@ -4,7 +4,7 @@ The checks use rational Puiseux exponents, symbolic masses and edge-force
 coefficients, and the cubic relation at an equal-mass true triple coincidence.
 """
 
-from sympy import I, Matrix, Rational, cancel, expand, prod, rem, solve, symbols
+from sympy import I, Matrix, Rational, cancel, expand, factor, prod, rem, solve, sqrt, symbols, symmetrize
 
 from rectangle_pilot import require
 
@@ -93,9 +93,44 @@ def verify_path_balances():
     require(expand(diagonals) == 0, "equal-mass cycle has zero inertia")
 
 
+def verify_nontrue_zeros():
+    h, mass, root = symbols("h m beta", nonzero=True)
+    require(factor(h*(h-2)/4).subs(h, 2) == 0, "linear physical-time resonance")
+    binary_correction = root*(4*mass/root**3-4*mass/(3*root**3))/2
+    require(cancel(binary_correction+binary_correction.subs(root, -root)-8*mass/(3*root**2)) == 0,
+            "quadratic zero for the sum of two opposite binary roots")
+
+    z = symbols("z1:4", nonzero=True)
+    cubes = tuple(value**3 for value in z)
+    denominators = tuple(z[i]**5*(cubes[(i+1)%3]-cubes[(i+2)%3]) for i in range(3))
+    numerator = sum(denominators[i]*denominators[(i+1)%3] for i in range(3))
+    symmetric, remainder, basis = symmetrize(numerator, z, formal=True)
+    s1, q, s = (term[0] for term in basis)
+    require(remainder == 0 and expand(symmetric.subs(s1, 0)+q**2*(q**6+8*q**3*s**2+9*s**4)) == 0,
+            "allowed reciprocal-root ratios for independent circular components")
+    products = tuple(prod(z[j]**2 for j in range(3) if j != i) for i in range(3))
+    discriminant = 2*sum(value**2 for value in products)-sum(products)**2
+    symmetric, remainder, basis = symmetrize(discriminant, z, formal=True)
+    s1, q, s = (term[0] for term in basis)
+    require(remainder == 0 and expand(symmetric.subs(s1, 0)-q*(q**3+8*s**2)) == 0,
+            "allowed reciprocal-root ratios for proportional circular components")
+    require(11**2 > 16*7, "the independent values exceed the real cubic discriminant threshold")
+
+    phi = (1+sqrt(5))/2
+    beta = Matrix([1, -phi, -phi**2])
+    x = Matrix([1, phi, -phi**2])
+    cubes = tuple(value**-3 for value in beta)
+    force = Matrix([-2*cubes[i]*x[i]+sum(cubes[j]*x[j] for j in range(3) if j != i) for i in range(3)])
+    correction = Matrix([beta[i]*force[i]/x[i] for i in range(3)])
+    cross = beta.cross(correction).applyfunc(lambda value: expand(value, power_base=True).simplify())
+    require(cross == (-10+2*sqrt(5))*Matrix([1, -1, 1]), "the real linear relation requires a degenerate triangle")
+    require(any(value.simplify() != 0 for value in x.cross(force)), "the first correction breaks collinearity")
+
+
 if __name__ == "__main__":
     verify_local_exponents()
     verify_triangle_forces()
     verify_equal_mass_triple()
     verify_path_balances()
-    print("Verified the finite complex pair, triangle, and path balances.")
+    verify_nontrue_zeros()
+    print("Verified the finite complex pair, triangle, and path balances and the nontrue-zero coefficients.")
