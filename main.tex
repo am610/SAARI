@@ -3345,7 +3345,8 @@ directions form a smooth conic, and the nonzero right side of
 the reciprocal equation determines the scale uniquely wherever
 the sum in that direction is nonzero. The scale derivative of
 that equation is nonzero, so the same charts deform smoothly
-for $\epsilon\ne0$.
+for $\epsilon\ne0$. Figure~7 shows a real slice of the scaled
+connecting curve.
 
 To meet the outer $f$ branch, use $r_g=w$, $\epsilon=w\eta$,
 $r_f=\epsilon F$, $r_h=w K$. The chart equations are
@@ -22445,6 +22446,20 @@ over the local range $3/4<\theta<1$. The marked value $\theta_*$
 is the one shared by both pole types in the equal-mass curve case.
 The conservation correction is positive and the Newton correction
 is negative throughout the range.\normalsize
+
+\newpage
+\begin{center}
+\includegraphics[width=\linewidth]{figures/potential_connector.pdf}
+\end{center}
+\noindent\small Figure 7. Real slice of the scaled conic used to connect
+the disjoint and adjacent limiting branches in
+Section~\ref{sec:no-dimension-three}. With unit masses and
+$\lambda_f=\lambda_g=2$, normalize the reciprocal sum to
+$1/F+1/G+1/H_1=1$. Both displayed arcs satisfy
+$H_1^2=2F^2+2G^2$ and approach the same two limits. The dashed line
+marks $1/F+1/G=1$. The complex conic argument covers all signed
+branches. The script \path{plot_potential_connector.py} evaluates
+the exact parametrization.\normalsize
 
 \section{Applications and outlook}\label{sec:applications}
 

@@ -494,6 +494,10 @@ The pole figure compares the analytic fourth-order length corrections from conse
 
 ![Opposite fourth-order corrections at the required complex pole](figures/curve_force_signs.png)
 
+The connecting conic figure shows two real arcs of the scaled signed-potential curve used in the dimension-three proof. Both arcs reach the disjoint and adjacent limits.
+
+![Scaled potential conic between the disjoint and adjacent limits](figures/potential_connector.png)
+
 The figures are also saved as vector PDFs in `figures`. Regenerate them from the exact JSON certificates and analytic formulas with
 
 ~~~sh
@@ -503,6 +507,7 @@ python3 plot_continuation.py
 python3 plot_central_equal_mass.py
 python3 plot_parallelogram_levels.py
 python3 plot_curve_force_signs.py
+python3 plot_potential_connector.py
 ~~~
 
 ## Literature and scope
@@ -513,4 +518,4 @@ The arXiv entry titled [A proof of Saari's conjecture](https://arxiv.org/abs/221
 
 ## Edit in Overleaf
 
-The main document is [main.tex](main.tex). It compiles with pdfLaTeX and includes its references. In Overleaf, link your GitHub account, select **New project → GitHub repo**, choose **am610/SAARI**, and import. GitHub synchronization requires premium access, which can include an institutional subscription. For a one time import, upload main.tex and the figures folder containing both PDF figures. [Overleaf instructions](https://docs.overleaf.com/integrations-and-add-ons/git-integration-and-github-synchronization/github-synchronization)
+The main document is [main.tex](main.tex). It compiles with pdfLaTeX and includes its references. In Overleaf, link your GitHub account, select **New project → GitHub repo**, choose **am610/SAARI**, and import. GitHub synchronization requires premium access, which can include an institutional subscription. For a one time import, upload `main.tex` and the seven PDF figures in `figures`. [Overleaf instructions](https://docs.overleaf.com/integrations-and-add-ons/git-integration-and-github-synchronization/github-synchronization)
