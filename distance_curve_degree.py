@@ -654,6 +654,40 @@ def verify_degree_sixteen_simple_counts():
     require(four_star_counts == {4}, "four simple stars require four triangles")
 
 
+def verify_degree_sixteen_infinity_zero_supports():
+    x = symbols("x")
+    product_of_ratios = x*(1-x)
+    phases = ((4, 4), (4, -Rational(1, 2)),
+              (-Rational(1, 2), -Rational(1, 2)))
+    expected = (4963199774976, Rational(147354240393, 16),
+                Rational(3150913689, 256))
+    for (plus, minus), value in zip(phases, expected, strict=True):
+        angular = (9*product_of_ratios-plus*(1-x)-minus*x)**2
+        angular -= 4*plus*minus*product_of_ratios
+        inertia = 81*product_of_ratios**2-plus*(1-x)**2-minus*x**2
+        require(resultant(angular, inertia, x) == value and value != 0,
+                "a simple star and a zero at infinity preclude a two-pole pair")
+
+    edges = tuple(combinations(range(4), 2))
+    groups = ((0, 5), (1, 4), (2, 3))
+    # Triple star centered at 3, simple zero star centered at 4, and 24 bounded.
+    pole_orders_at_b = (0, 0, 1, 0, 1, 1)
+    zero_orders_at_b = (1, 1, 0, 1, 0, 0)
+    survivors = set()
+    for order_12, order_14 in product((1, 2), range(3)):
+        pole_orders_at_a = (order_12, 3, order_14, 3, 0, 3)
+        finite_degrees = [2*(a+b-z) for a, b, z
+                          in zip(pole_orders_at_a, pole_orders_at_b, zero_orders_at_b)]
+        for count in range(0, sum(finite_degrees)//3+1, 2):
+            for omissions in combinations_with_replacement(range(4), count):
+                double_zeros = [degree-sum(body not in edge for body in omissions)
+                                for degree, edge in zip(finite_degrees, edges)]
+                if all(double_zeros[left] >= 0 and double_zeros[left] == double_zeros[right]
+                       for left, right in groups):
+                    survivors.add((order_12, order_14, count))
+    require(survivors == {(2, 2, 6)}, "the triple star has only the two weak-body pole pattern")
+
+
 if __name__ == "__main__":
     verify_quadratic_pairing()
     verify_partner_count()
@@ -685,4 +719,5 @@ if __name__ == "__main__":
     verify_elliptic_repeated_pair_counts()
     verify_finite_multiple_zero_on_reduced_divisor()
     verify_degree_sixteen_simple_counts()
+    verify_degree_sixteen_infinity_zero_supports()
     print("Verified the pole and zero restrictions, planar identities, and finite coincidence counts.")

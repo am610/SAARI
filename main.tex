@@ -52,7 +52,8 @@ least three distances must vanish together at a finite complex point
 of the normalized curve. For four equal masses the same finite
 coincidence is necessary in any degree if there is a simple infinity
 point and no distance vanishes at infinity. Below degree thirty-two
-the coincidence is necessary whenever all zeros are finite.
+the coincidence is necessary whenever all zeros are finite. For four
+equal masses at degree sixteen every distance zero is finite.
 For four unit masses,
 a three-dimensional algebraic closure of the squared distances requires
 one of finitely many algebraic pairs of normalized potential and
@@ -9078,12 +9079,415 @@ contradiction. Hence every degree-sixteen
 distance zero at infinity occurs at a simple
 pair and has order one.
 
+\section{Excluding all infinity zeros at degree sixteen}
+\label{sec:degree-sixteen-infinity-zero-global}
+
+For four equal masses at squared-distance degree
+sixteen, every distance zero is finite. The
+remaining possibilities have simple zeros at
+simple infinity pairs, as established above.
+We exclude these first for reduced and then for
+nonreduced infinity divisors.
+
+\paragraph{Two zero pairs on the reduced divisor.}
+There are at most two zero pairs by
+Section~\ref{sec:equal-mass-infinity-zeros}.
+If two occur, their star centers are distinct,
+say $1,2$ at $A,B$. Write $C,D$ for the remaining
+pairs. Edge $34$ has zeros at $A,B$, hence its
+poles are $C,D$ and it has no finite zeros.
+Its companion $12$ has poles at $A,B$ and all
+its zeros are finite and triangular. At each
+zero pair the three poles and three zeros cancel in
+the total count, so the number $N$ of finite
+triangles is at most four: the other two pairs
+supply at most sixteen finite distance zeros,
+and $N$ is even. Thus $12$ has pole degree at
+most four and is bounded at both $C,D$. At a
+two- or four-pole pair the poles occur in complete
+complementary groups, so $34$ would be polar
+together with $12$. Consequently both $C,D$ must
+be stars with centers in $\{3,4\}$.
+
+Their centers cannot coincide. If both are at
+$3$, for example, $14$ has poles just at $A$;
+the value $3/U$ at all four points of $C+D$ is
+impossible for a degree-two function. Thus the
+four stars have distinct centers, say $3,4$ at
+$C,D$. They give twelve finite zero incidences,
+so there are exactly four triangles, all through
+$12$, with no shared double zeros. The edges
+$13,23$ each have two finite zeros, all on triangles
+$123$, and $14,24$ each have two, all on triangles
+$124$. If $T$ denotes the total triangular divisor,
+the three complementary products all have divisor
+$T-C-D$: at $A,B$ the zero and pole orders cancel,
+and $C,D$ each supply one pole in each group.
+Their ratios are positive real constants, which
+contradicts the local product obstruction at $A$.
+
+\paragraph{One zero pair on the reduced divisor.}
+Let the zero pair be $A$, with center $4$. At
+each other pair there are two, three or four
+poles and no distance zero. Write $J=UL^2$ and
+$K=U^2I$. The zero pair forces $K=9J$, so $J\ge6$
+by $K\ge54$. If any other pair is a star, then
+$J=9$ and $K=81$. These values exclude both even
+pole counts. For four poles, different leading
+centers give $J<21/5$, and identical leading
+centers with $\Theta=0$ give $J=0$ or $3/2$.
+For identical leading centers with $\Theta\ne0$,
+the required equations are $p^2-2p=162$ and
+$(18-p)^2=4p$, where $p$ is the normalized sum
+of the two bounded lengths. Subtraction gives
+$p=243/19$, which fails the first equation.
+For two poles, the two invariant equations of
+Section~\ref{sec:rational-repeated-exclusion}
+have nonzero resultants at $(J,K)=(9,81)$:
+\[
+ 4963199774976,\qquad 147354240393/16,\qquad
+ 3150913689/256
+\]
+for the three choices of phase coefficients there.
+The exact calculation is checked in
+\path{distance_curve_degree.py}.
+
+If all of the other three pairs have even pole
+counts, their supports consist of complete
+complementary groups. In each group the polar
+member at $A$ has two extra poles, and its partner
+has two zeros at $A$. Their finite zero counts
+therefore differ by four. The shared double zeros
+contribute equally, so the triangular zero counts
+also differ by four. The three edges of the star
+at $A$ would then occur $3(N+4)/2$ times in the
+finite triangles. This requires $N\ge12$, since
+each triangle contains at most two star edges.
+But the three nonzero pairs give at most twenty-four
+finite zero incidences, so $N\le8$.
+
+The only remaining possibility is that all three
+other pairs are stars. In every group the partial
+potential has poles just at $A$ and the finite
+triangles, all simple. Subtracting $U/3$ gives a
+function with zeros at the six points of the
+other stars and pole degree $N+2$, so $N\ge4$.
+There are eighteen finite zero incidences, so
+$N=4$ or $6$. Let $c_i$ count all stars centered
+at $i$, $n_i$ count finite triangles omitting
+$i$, and set $\delta_i=1$ for $i=4$, zero otherwise.
+Subtracting the pole degrees and zero degrees of
+the two members of a complementary group gives,
+for every edge $ij$,
+\[
+ n_i+n_j+2(c_i+c_j)+2(\delta_i+\delta_j)
+   =(N+10)/2 .
+\]
+Thus each $n_i+2c_i+2\delta_i=(N+10)/4$,
+forcing $N=6$. These six triangles exhaust the
+finite zero incidences. The complementary products
+have the same divisor, the triangular divisor
+minus the other three infinity pairs. Their
+positive real ratios contradict the obstruction
+at $A$. This completes the reduced case.
+
+\paragraph{Two zero pairs on a nonreduced divisor.}
+The only nonreduced divisor with two simple pairs
+is $2A+B+C$. If both $B,C$ support zeros, their
+star centers cannot coincide: all three opposite
+distances would have divisor $B+C-2A$, making
+their leading reciprocals unable to cancel.
+Name the centers $1,2$. Again $34$ has zeros
+just at $B,C$, hence a double pole at $A$.
+Its companion $12$ has poles at both simple
+pairs and all its zeros are finite triangles.
+
+If there are four double poles at $A$, the
+cycle containing $34$ also contains $12$.
+Thus $12$ would have degree eight and require
+eight finite triangles. Yet $A$ supplies at
+most eighteen finite zero incidences, since
+at least one edge is bounded there, and $B,C$
+net zero in the count. With just two double
+poles at $A$ there are at most fourteen finite
+zero incidences, hence at most four triangles,
+forcing $12$ to be bounded at $A$. The two
+double poles cannot then be complementary.
+With adjacent double poles the only possible
+bounded edge joins the two endpoints away from
+their common vertex, by the local adjacent
+double-pole calculation. Since one maximal
+edge is $34$, this bounded edge cannot be $12$.
+
+The three-double-pole case is a star. Its
+center is $3$ or $4$, say $3$. At most one
+lower-order distance has a simple pole there
+by the weak-force bound, so there are at most
+four finite triangles and $12$ must again be
+bounded at $A$. If there is one lower-order
+pole, name it $14$ by exchanging $1,2$.
+The four finite zeros of $13$ must all be
+triangular, since its companion $24$ has no
+finite zeros. So all four triangles contain
+$12,13$ and are labeled $123$. But $14$ has
+two finite zeros and $23$ has four. Their
+shared double zero count must be one, since
+together they supply four triangular zeros.
+This leaves only three triangular zeros for
+$23$, a contradiction.
+
+If no lower-order edge is polar at $A$, the
+four triangles exhaust the twelve finite
+zero incidences. The complementary products
+have divisor $T-2A$, with $T$ the four finite
+triangles. Indeed $12,13,23$ have four finite
+zeros each, and their companions have none.
+At $B,C$ the product orders cancel, and each
+group has one double pole at $A$. The positive
+real ratios again contradict the local product
+obstruction. Thus there is at most one zero pair
+in the nonreduced case.
+
+\paragraph{Supports at a repeated pair without zeros.}
+We use three local consequences of the no-zero
+force equations at a pole of maximal order $n$.
+In the cases below the leading shape has rank two
+as in the corresponding simple-pole shape, and the
+frame is Laurent. The time pole order satisfies
+$k\ge1$ by bounded inverse-cube continuation.
+Every component with a nonzero leading position
+at order $-n$ has bounded force ratio. Thus
+the angular speed is bounded, since a pole in it
+would make its square dominate the acceleration
+ratio. At $k=1$ the leading accelerations are
+common multiples of the leading positions for
+each circular direction, by the two rotational
+exponents. For $k>1$ the same statement holds
+with the limiting squared angular speed: all
+terms involving time derivatives of the frame
+coordinates or angular speed are smaller.
+
+With two complementary maximal poles, the
+leading shape is the rectangle. Every side
+with finite length has a nonzero force at
+order $-n$ in one circular direction. The
+other side in its complementary group is the
+only edge with such a leading difference in
+that direction at each of its own endpoints.
+Thus if just one member of that group were
+finite, the leading force would have zero and
+nonzero ratios in the same direction. The two
+lower-order groups therefore each consist of
+two finite edges or two polar edges.
+
+With two adjacent maximal poles $12,13$, the
+leading vectors are $(0,p,-p,0)$ and
+$(-3w,w,w,w)$. The minus equation of body $2$
+has no force at order $-n$, so its common
+multiplier vanishes and $14$ must be polar.
+The plus equation of body $4$ at that order
+requires either both or neither of $24,34$
+to be finite. If both are finite, their small
+minus differences are $O(z^n)$, hence $23$ is
+finite as well. The only possible finite
+supports are the single edge $23$ and the
+full triangle $234$.
+
+With four maximal poles, the nonmaximal edges
+are complementary. They must both be bounded.
+Otherwise take the finite edge to be $12$ and
+its polar partner $34$ to have order $m<n$.
+Bodies $3,4$ have only polar distances, so
+their leading force ratios tend to zero. They
+cannot both have zero leading position, since
+then all four crossing squares would be equal
+by centering. If $k>1$, the weak force would
+make the angular speed tend to zero. But in
+the relative equation of the finite pair there
+is a circular coordinate of frame order at
+most zero, since the two orders sum to zero.
+The crossing force on it is $O(z^{2n})$ and
+its internal force ratio has a nonzero limit.
+This is impossible if $k>1$, so $k=1$.
+The weak equations now allow nonzero leading
+coordinates on $3,4$ in only one circular
+direction, chosen to be minus, and the plus
+rotation factor has exponent $-n$. In the
+relative vector of $34$ the frame minus
+order is at least $-n$ and the sum of the
+two orders is $-2m$. Thus its frame plus
+order is at most $n-2m$ and its inertial
+plus coordinate has a pole. Its crossing
+force ratio is $O(z^{n+2m})$ and its internal
+force ratio is $O(z^{3m})$, contrary to the
+nonzero acceleration ratio for a pole in
+logarithmic time.
+
+\paragraph{One zero pair when $D_\infty=2A+B+C$.}
+Let the zero pair be $B$ and its star center
+be $4$. At $A$, two adjacent double poles
+would force a finite triangle or a single
+finite edge by the preceding support analysis.
+The adjacent double-pole calculation in
+Section~\ref{sec:rational-repeated-exclusion}
+locally excludes that finite triangle and
+gives $J=1/2$ from the single finite edge.
+The latter conflicts with $K=9J\ge54$ from
+the zero pair.
+
+With two complementary double poles or
+four double poles, the support restrictions
+give equal pole orders within every
+complementary group at $A$. At $B$, each
+star edge has two poles and its companion
+has two zeros. This gives the star edge a
+surplus of four finite zeros in its group.
+At $C$, if the supports are complete groups
+there is no change in the surplus. If $C$
+is a star, it shares at least one edge with
+the star at $B$, so the total surplus drops
+by at most two. Hence the three star edges
+at $B$ occur at least $(3N+10)/2$ times
+among the finite triangles. This forces
+$N\ge10$, although $A,C$ supply at most
+twenty-six finite zero incidences.
+
+If $A$ has three double poles, they form
+a star and none of the lower-order edges
+can have a pole. The weak-force argument
+of Section~\ref{sec:elliptic-degree-twelve-exclusion}
+permits at most one simple pole among the
+three internal edges. If one were simple,
+the two bounded edges would connect the
+triple. They cannot both have nonzero leading
+plus differences, since the resulting small
+minus differences would make the third
+length bounded. Nor can both leading plus
+differences vanish, since the leading plus
+coordinates of the triple are centered
+and nonzero. Thus only one bounded edge can
+supply the leading plus force. It gives
+nonzero force ratios on two bodies and zero
+on the third, whose leading plus position
+is nonzero. The common acceleration
+multiplier makes this impossible.
+
+The star at $A$ must have a different center
+from the one at $B$, otherwise the three
+opposite edges would all need poles at $C$,
+which no support there can contain. Name
+the center at $A$ by $3$. Edge $12$ vanishes
+at $B$ and is bounded at $A$, so it must
+pole at $C$. Its degree is two and it has
+no finite zeros. Its companion $34$ already
+has degree at least six from $A,B$, all
+of its zeros being finite triangles. If $C$
+has even pole count, $34$ also poles there,
+requiring eight triangles, although there
+are at most twenty finite zero incidences.
+Thus $C$ is a star, with eighteen finite
+zero incidences in total. There are exactly
+six triangles and no shared double zeros.
+The three complementary products have
+the same divisor $T-2A-C$, as they have
+balanced order at $B$ and one pole per
+group at each of the two nonzero stars.
+Their positive real ratios contradict the
+local obstruction at $B$. This excludes
+zeros for $2A+B+C$.
+
+\paragraph{The triple infinity pair.}
+Let $D_\infty=3A+B$, with zeros at $B$. Every
+edge bounded at $A$ must pole at $B$: if it
+were zero there it would have no poles at
+all. Thus the bounded edges at $A$ cannot
+include both members of a complementary
+group or all edges of a triangle, because
+the polar support at $B$ is a star.
+
+Two complementary maximal poles at $A$
+would give a whole bounded group, since
+at least one edge at $A$ is bounded. Four
+maximal poles also have a bounded group
+by the preceding support result. With
+two adjacent maximal poles $12,13$, only
+$23$ can be finite: the alternative
+contains a full triangle. Then the star
+at $B$ is centered at $2$ or $3$, say
+$2$. The distance $12$ has eight finite
+zeros and its partner $34$ at most two
+finite zeros, from a pole of order at
+most two at $A$ and a zero at $B$. Thus
+at least six finite triangles contain
+$12$. But the group $23,14$ has at most
+four finite zeros: $23$ is polar only
+at $B$, and $14$ has a pole of order
+at most two at $A$ and a zero at $B$.
+This group must contain one zero at
+every triangle, a contradiction.
+
+It remains that $A$ has a triple star.
+It cannot have the same center as $B$,
+since the three opposite edges would
+all need poles at $A$, leaving no
+bounded distance. Label the centers
+$3$ at $A$ and $4$ at $B$. Write $m$ for
+the pole order of $12$ at $A$, and $k,l$
+for the orders of $14,24$ there. Then
+$1\le m\le2$, $0\le k,l\le2$, and at
+least one of $k,l$ is zero. Exchange
+$1,2$ to make $l=0$. In group $34,12$,
+the former has eight finite zeros and
+the latter $2m-2$, so at least $10-2m$
+triangles are needed. On the other
+hand, group $13,24$ has only six
+finite zeros in total. Thus $N=6$
+and $m=2$. In group $34,12$ all six
+triangles then use $34$. Group $13,24$
+has no shared double zeros; $13$
+has four finite zeros at triangles
+$134$, leaving two triangles $234$.
+The distance $23$ has four finite
+zeros but just two triangular zeros,
+so it has two shared double zeros with
+$14$. Its companion $14$ therefore has
+four triangular zeros and two shared
+zeros, giving $2+2k=6$, hence $k=2$.
+
+The only pattern left has the three
+triple poles, two double poles $12,14$,
+and just $24$ bounded. Bodies $1,3$
+have only polar incident distances,
+all of order at least two. Their mutual
+edge has a nonzero leading square, so
+their leading coordinates include both
+circular signs. The squared frame
+derivative is $O(z^{-6})$ by the first
+two inertia coefficients. An angular
+form of order greater than three would
+give nonzero limiting angular speed,
+contrary to their force ratios
+$O(z^6)$. Hence the time pole order
+is at most three. An angular differential
+of pole order at least two would make
+the squared angular speed dominate
+the acceleration ratios, at order at
+most two, again contrary to $O(z^6)$.
+With at most a simple angular differential,
+each leading weak component needs its
+inertial exponent $-3\pm i\Theta$ to
+belong to $\{0,1-k_{\rm time}\}$.
+Both signs occur, but their sum is
+$-6$ and $k_{\rm time}\le3$. This
+contradiction excludes the triple infinity
+pair and completes the exclusion of all
+infinity zeros at degree sixteen.
+
 \section{Counting triangles at degree sixteen with a reduced infinity divisor}
 \label{sec:degree-sixteen-simple-counts}
 
 For four equal masses at squared-distance degree
-sixteen, suppose all distance zeros are finite and
-the infinity divisor is reduced. Then there must be
+sixteen with a reduced infinity divisor, there must be
 four, six, or eight finite triangular points.
 Eight triangular points require every infinity
 pair to have two or four poles. Four stars of
