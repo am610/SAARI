@@ -74,6 +74,45 @@ def position_taylor_coefficients(masses, positions, velocities, order=8):
     return coefficients
 
 
+def collinear_potential_forms(polynomial_ring, positions, velocities, gravity, order):
+    """Return homogeneous potential jets for ordered unit-mass collinear positions.
+
+    The positive initial distance for i < j is positions[j] - positions[i].
+    Coefficients can therefore lie in a rational function field in shape parameters.
+    """
+    pairs = tuple(combinations(range(len(positions)), 2))
+    series = [[(polynomial_ring(point), polynomial_ring.zero), velocity]
+              for point, velocity in zip(positions, velocities, strict=True)]
+    squared = {pair: [] for pair in pairs}
+    inverse_cubes = {pair: [] for pair in pairs}
+    forms = {}
+    for n in range(order+1):
+        forces = [[polynomial_ring.zero, polynomial_ring.zero] for _ in positions]
+        potential = polynomial_ring.zero
+        for i, j in pairs:
+            distance = positions[j]-positions[i]
+            difference = [tuple(a-b for a, b in zip(left, right, strict=True))
+                          for left, right in zip(series[i], series[j], strict=True)]
+            squares, inverses = squared[i, j], inverse_cubes[i, j]
+            squares.append(sum(difference[k][axis]*difference[n-k][axis]
+                               for k in range(n+1) for axis in (0, 1)))
+            inverses.append(polynomial_ring(distance**-3) if n == 0 else
+                            -sum((2*n+k)*squares[k]*inverses[n-k]
+                                 for k in range(1, n+1))/(2*n*distance**2))
+            potential += sum(squares[k]*inverses[n-k] for k in range(n+1))
+            if n+2 <= order:
+                for axis in (0, 1):
+                    force = sum(difference[k][axis]*inverses[n-k] for k in range(n+1))
+                    forces[i][axis] -= force
+                    forces[j][axis] += force
+        if n >= 2:
+            forms[n] = potential
+        if n+2 <= order:
+            for body, force in zip(series, forces, strict=True):
+                body.append(tuple(value*gravity/((n+1)*(n+2)) for value in force))
+    return forms
+
+
 def inertia_derivatives_from_taylor(masses, coefficients):
     """Return I'(0) through I^(order)(0), by multiplying position series."""
     order = len(coefficients[0]) - 1

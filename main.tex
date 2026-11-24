@@ -65,8 +65,8 @@ first ten inertia tests at an asymmetric equal-mass configuration and
 the first thirteen at an asymmetric unequal-mass configuration. We give
 necessary conditions at the largest pair separation and at the fastest
 change in squared separation. The latter selects a rank-two velocity
-chart on any nonrigid equal-mass orbit and excludes all symmetric
-collinear shapes at that selection.
+chart on any nonrigid equal-mass orbit and excludes two continuous
+collinear families at that selection.
 
 \section{The derivative test}
 
@@ -3921,6 +3921,54 @@ The same determinant exclusions on an open dense collinear set
 hold for mass vectors sufficiently close to equality, by
 nonvanishing at the fixed base for all six pairs.
 
+\paragraph{Exclusion when two consecutive collinear gaps agree.}
+For equal masses, every ordered collinear shape with two
+consecutive equal gaps can be written as $(0,1,2,2+s)$ with $s>0$,
+up to a similarity and reversal of the order. The script
+\path{equispaced_collinear_rate.py} excludes every velocity
+through inertia order seven at the rate extremum on this family.
+It uses all six possible reference pairs, so the conclusion
+also covers changes of the maximizing pair along the family.
+
+The axial velocity direction is the cofactor vector of the
+three rows of total axial momentum, axial position and
+axial force. After clearing distance denominators its entries
+have constant polynomial greatest common divisor, so this
+direction is nonzero for every $s>0$. Use one axial parameter
+$c$ and three centered transverse parameters. As above, the
+positive reference rate requires $c\ne0$, and the coefficient
+of $c^2$ in the fourth inertia form is positive. Use the form
+to eliminate $c^2$ and divide the two odd forms by $c$. The
+reference acceleration and inertia orders five, six and seven
+then give transverse forms of degrees $2,2,4,4$. Denominators
+are supported on the distance factors $s,s+1,s+2$, the potential
+numerator and the positive axial coefficient numerator.
+They are nonzero on the whole positive interval.
+
+For each reference pair, form the degree-five multiplication
+matrix of size 21 by 26. A common nonzero transverse solution
+forces every 21-row minor to vanish. One selected integer
+minor for each pair is reconstructed by exact interpolation,
+using the sum of the column degrees as a determinant degree
+bound. The six degrees of the reconstructed determinants
+are $797,797,810,797,797,810$ in pair order $12,13,14,23,24,34$.
+After removing factors supported on the known nonzero
+denominators, two irreducible factors remain for each pair.
+
+For each remaining factor $f(s)$ the verifier takes a prime
+and a residue root of $f$ and checks full row rank of the
+degree-six multiplication matrix of size 28 by 42 there.
+The rank check proves that the selected degree-six minor
+is not divisible by $f$ over the rationals. Indeed, after
+clearing rational scalars that are units at the chosen prime,
+Gauss's lemma would transport any divisibility by the primitive
+$f$ to the residue field. Since $f$ is irreducible, this
+minor is nonzero at every characteristic-zero root of $f$.
+This excludes every remaining determinant root for positive
+$s$ and completes the family. Together with the symmetric
+collinear result, this excludes every collinear shape with a repeated
+gap length between consecutive bodies at the rate extremum.
+
 \paragraph{Uniform regularity for the equal-mass selection.}
 Normalize to unit inertia and consider the set of states on all
 hypothetical nonrigid constant-inertia trajectories. It is bounded
@@ -4032,6 +4080,17 @@ are uniformly bounded above, so $W$ at the selection is bounded
 below. Consequently every $a_j$ there is bounded away from
 zero at unit inertia. This gives uniform separation from the
 collinear and symmetric sets for the weighted selection.
+There is also a uniformly regular two-rate chart. The six
+columns $c_{ij}$ span three dimensions since $I'$ and $U'$
+are independent on the noncollinear velocity space modulo the
+affine rate identity. The reference column lies in the span of
+the other five by the rate equations and $\sigma>0$. Thus some
+retained three-column minor is nonzero at every selected state.
+The weighted selected states form a compact set by the same
+all-time comparison argument as for the unweighted selection.
+The sum of the squared retained minors has a positive lower
+bound there. This gives finitely many interval charts with
+two rates in $[-1,1]$ and the spin quadratic.
 
 \section{Certified states passing high-order inertia tests}
 \label{sec:high-order-witnesses}

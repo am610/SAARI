@@ -13,7 +13,7 @@ from sympy.polys.domains import QQ
 from sympy.polys.rings import ring
 
 from rectangle_pilot import require
-from taylor_dynamics import position_taylor_coefficients, potential_coefficients
+from taylor_dynamics import collinear_potential_forms, position_taylor_coefficients, potential_coefficients
 
 
 FIELD = QQ.frac_field("s")
@@ -39,35 +39,7 @@ def potential_forms(odd_transverse, last_order):
     velocities = tuple(zip(axial, vertical, strict=True))
     kinetic = sum(u*u+v*v for u, v in velocities)
     gravity = kinetic/POTENTIAL
-    series = [[(RING(point), RING.zero), velocity]
-              for point, velocity in zip(POSITIONS, velocities, strict=True)]
-    squared = {pair: [] for pair in PAIRS}
-    inverse_cubes = {pair: [] for pair in PAIRS}
-    forms = {}
-    for n in range(last_order+1):
-        forces = [[RING.zero, RING.zero] for _ in POSITIONS]
-        potential = RING.zero
-        for i, j in PAIRS:
-            distance = POSITIONS[j]-POSITIONS[i]
-            difference = [tuple(a-b for a, b in zip(left, right, strict=True))
-                          for left, right in zip(series[i], series[j], strict=True)]
-            squares, inverses = squared[i, j], inverse_cubes[i, j]
-            squares.append(sum(difference[k][axis]*difference[n-k][axis]
-                               for k in range(n+1) for axis in (0, 1)))
-            inverses.append(RING(distance**-3) if n == 0 else
-                            -sum((2*n+k)*squares[k]*inverses[n-k]
-                                 for k in range(1, n+1))/(2*n*distance**2))
-            potential += sum(squares[k]*inverses[n-k] for k in range(n+1))
-            if n+2 <= last_order:
-                for axis in (0, 1):
-                    force = sum(difference[k][axis]*inverses[n-k] for k in range(n+1))
-                    forces[i][axis] -= force
-                    forces[j][axis] += force
-        if n >= 2:
-            forms[n] = potential
-        if n+2 <= last_order:
-            for body, force in zip(series, forces, strict=True):
-                body.append(tuple(value*gravity/((n+1)*(n+2)) for value in force))
+    forms = collinear_potential_forms(RING, POSITIONS, velocities, gravity, last_order)
     cross_check(forms, velocities, gravity)
     return forms
 
