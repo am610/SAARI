@@ -4,7 +4,7 @@ The checks use rational Puiseux exponents, symbolic masses and edge-force
 coefficients, and the cubic relation at an equal-mass true triple coincidence.
 """
 
-from sympy import I, Matrix, Rational, cancel, expand, factor, prod, rem, solve, sqrt, symbols, symmetrize
+from sympy import I, Matrix, Rational, cancel, diff, expand, factor, prod, rem, solve, sqrt, symbols, symmetrize
 
 from rectangle_pilot import require
 
@@ -39,6 +39,48 @@ def verify_triangle_forces():
     p, r = Rational(1, 5), Rational(6, 5)
     one_true = -m2*p*(p-1)/(m3*gamma*r*(r-1))
     require(cancel(one_true-Rational(2, 3)*ratio**2) == 0, "mixed true and isotropic squared-length ratio")
+
+
+def verify_adjacent_boundary():
+    """Check the rescaled balances with a possibly nonzero tangential velocity."""
+    a, b, c, d, inertia = symbols("A B C D I0", nonzero=True)
+    m1, m2, m3, m4 = masses = symbols("m1:5", positive=True)
+    total_mass = sum(masses)
+    plus, minus = (0, 0, b, c), (0, a, 0, d)
+    plus_moment = sum(m*p for m, p in zip(masses, plus, strict=True))
+    minus_moment = sum(m*q for m, q in zip(masses, minus, strict=True))
+    centered = sum(m*p*q for m, p, q in zip(masses, plus, minus, strict=True))-plus_moment*minus_moment/total_mass
+    require(cancel(total_mass*centered-total_mass*m4*c*d+(m3*b+m4*c)*(m2*a+m4*d)) == 0,
+            "adjacent boundary inertia")
+    at_spectator = solve(centered.subs(c, 0)-inertia, b)
+    require(len(at_spectator) == 1 and cancel(at_spectator[0]+total_mass*inertia/(m3*(m2*a+m4*d))) == 0,
+            "spectator pole position")
+    exterior = tuple((plus[j]-plus[i])*(minus[j]-minus[i]) for i, j in ((1, 2), (0, 3), (1, 3), (2, 3)))
+    require(exterior == (-a*b, c*d, c*(-a+d), d*(-b+c)), "spectator squared distances")
+
+    rho = m3/m2
+    require(cancel(m3/rho**3-m2/rho**2) == 0, "matched adjacent acceleration coefficients")
+    radius, parameter = symbols("r c")
+    reciprocal_sum = m1*m2/radius+m1*m3/(-rho*radius+parameter*radius**2)
+    require(cancel(reciprocal_sum).subs(radius, 0) == -m1*m2*parameter/rho, "potential residue")
+
+    y, log_b, log_y, rate = symbols("Y beta eta rate", nonzero=True)
+    differentiated = -log_b/2-3*log_y/2
+    require(solve(differentiated+log_b, log_y) == [log_b/3], "threshold logarithmic velocity")
+    require(cancel((log_b/3+log_y-log_b).subs(log_y, log_b/3)) == -log_b/3,
+            "threshold acceleration contradiction")
+
+    time = symbols("tau")
+    moving_b = b+rate*time
+    cube_inverse = (moving_b*y)**Rational(-3, 2)
+    total = moving_b*diff(-a*cube_inverse, time)-3*rate*a*cube_inverse-a*diff(moving_b*cube_inverse, time)
+    require(expand(total+a*rate*cube_inverse) == 0, "moving boundary third derivative")
+    require(expand(diff(moving_b**Rational(3, 2), time, 3)
+                   +3*rate**3*moving_b**Rational(-3, 2)/8) == 0, "third primitive of the moving force")
+    squared_radius = b+rate*time
+    require(expand(-2*a*b*diff(squared_radius**Rational(-3, 2), time)
+                   -3*a*b*rate*squared_radius**Rational(-5, 2)) == 0,
+            "stationary boundary third derivative")
 
 
 def verify_equal_mass_triple():
@@ -130,7 +172,8 @@ def verify_nontrue_zeros():
 if __name__ == "__main__":
     verify_local_exponents()
     verify_triangle_forces()
+    verify_adjacent_boundary()
     verify_equal_mass_triple()
     verify_path_balances()
     verify_nontrue_zeros()
-    print("Verified the finite complex pair, triangle, and path balances and the nontrue-zero coefficients.")
+    print("Verified the finite complex pair, triangle, and path balances and the rescaled adjacent boundary.")

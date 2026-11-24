@@ -2736,6 +2736,187 @@ these identities give constraints on
 the higher-dimensional branches that
 are separate from the curve proof.
 
+\paragraph{A finite collision boundary in arbitrary algebraic dimension.}
+\label{sec:higher-dimensional-adjacent-boundary}
+For four positive masses, consider a finite complex configuration
+where just two adjacent signed distances vanish. With a relabeling
+and a choice of circular components, their respective small
+components are $x=q_2^+-q_1^+$ and $y=q_3^--q_1^-$. Write
+\[
+ A=q_2^--q_1^-,\quad B=q_3^+-q_1^+,\quad
+ C=q_4^+-q_1^+,\quad D=q_4^--q_1^- .
+\]
+At the boundary, $A,B$ and the other four squared distances are
+nonzero. A constant-inertia phase closure of any dimension
+cannot approach a generic point of this boundary. The argument
+allows poles of the velocity in directions tangent to the boundary.
+
+Take an algebraic phase arc parametrized by $z\to0$ at such a
+point. An arc in the shape projection can be lifted after a finite
+base change whenever its generic point lies in the image. Fix an
+initial oriented frame by using a pair with nonzero limiting
+length. The centered Cartesian initial positions are then
+holomorphic and the velocities are meromorphic after a finite
+base change. Write $r=r_{12}$, $b=r_{13}$, and $H$ for the sum
+of the remaining four weighted signed reciprocals. Let $e>0$
+be the order of $r$ at $z=0$, set $\rho=m_3/m_2$, and put
+$W=(U-H)/(m_1m_2)$. With $S=Ax=r^2$ and $T=By/\rho^2$,
+the potential identity gives exactly
+\[
+ b=\frac{-\rho r}{1-Wr},\qquad
+ T-S=2Wr^3+O(r^4).
+\]
+Use rescaled physical time $t=z^a\tau$, where $a$ is the
+maximum of $5e/2$, the pole orders of all initial velocity
+components, and $2e-\operatorname{ord}_z\dot S$ at the initial
+state. A dot here denotes physical time. The initial velocities
+in $\tau$ are bounded, and those of $x,y$ are $O(z^{2e})$ by
+the differentiated potential identity. Put $k=2a-3e\ge2e$.
+In the rescaled Newton equations, all accelerations are $O(z^k)$.
+The equations for $x/z^{2e}$ and $y/z^{2e}$ have regular right-hand
+sides near the initial state, since the two vanishing signed lengths
+divided by $z^e$ are nonzero and the other lengths stay nonzero.
+These rescaled equations give convergent local expansions in $z$
+and $\tau$ after the finite base change, including at $z=0$.
+The conserved identities hold along the rescaled flow. Indeed every
+Newton derivative of each identity vanishes on the algebraic phase
+closure by polynomial or rational continuation from the original
+orbit.
+
+Denote the limiting values in $\tau$ of $x/z^{2e}$, $y/(\rho^2 z^{2e})$,
+and $r/z^e$ by $X,Y,R$, and keep $A,B,C,D$ for their limiting
+functions. Thus $AX=BY=R^2$. The leading centered position follows
+an affine line $Q+\tau V$, and $V$ is tangent to the linear subspace
+$x=y=0$. The constraints of inertia, angular momentum and
+kinetic energy give $\langle Q,V\rangle_m=\langle JQ,V\rangle_m
+=\langle V,V\rangle_m=0$. The linear subspace $x=y=0$ in the
+centered space is nondegenerate for the bilinear metric. Its two
+circular spaces have dimension two each and pair nondegenerately,
+since the normal vectors for $x$ and $y$ have nonzero pairing.
+Removing the nondegenerate circular pair of $Q$ leaves one
+dimension of each type. The null condition therefore implies
+$V=0$ or $V$ has just one circular component.
+
+By exchanging $2,3$ and the circular components if required, take
+the nonzero case to be purely plus. Then $A,D$ are constant,
+and, with $M=\sum_i m_i$, the boundary inertia equation is
+\[
+ MI=Mm_4 CD-(m_3 B+m_4 C)(m_2 A+m_4 D).
+\]
+The coefficients of $B,C$ are generically nonzero, and the
+analogous conditions hold under the exchange. The derivatives
+$B'$ and $C'$ in $\tau$ are therefore both nonzero constants if
+$V\ne0$. The four
+remaining squared distances on the leading line are
+\[
+ -AB,\qquad CD,\qquad C(D-A),\qquad (C-B)D .
+\]
+Along that line the limiting exterior potential $H_0$ has a
+square-root pole at $C=0$. There $B=-MI/[m_3(m_2 A+m_4 D)]$ is
+nonzero. The two weighted singular reciprocal coefficients from
+$CD$ and $C(D-A)$ cannot cancel unless $m_1^2(D-A)=m_2^2D$,
+which is excluded at a generic point. In particular
+$H_0$ is nonconstant on the boundary, so we may impose
+$H_0(0)\ne U$ at its generic point.
+
+The relative Newton forces give the leading rescaled accelerations,
+with $\kappa=m_2/\rho^2$,
+\[
+ [z^k]x''=\kappa B/R^3,\qquad [z^k](y/\rho^2)''=-\kappa A/R^3.
+\]
+Indeed the dominant forces on the small components come from the
+other vanishing edge, with $b/r\to-\rho$ and $m_3/\rho^3=\kappa$.
+If $k=2e$, this gives $X''=\kappa B/R^3$, $Y''=-\kappa A/R^3$. For $V=0$,
+the equality $AX''=BY''$ is impossible. For $V\ne0$, twice
+differentiating $AX=BY$ gives $B'Y'=\kappa AB/R^3$. Consequently
+$Y''/Y'=-B'/B$. Taking the logarithmic derivative of the first
+identity using $R^2=BY$ gives $Y'/Y=B'/(3B)$, which instead
+implies $Y''/Y'=-2B'/(3B)$.
+
+If $k>2e$, then $X,Y$ are affine in $\tau$. When $V\ne0$,
+$AX=BY$ and $B'\ne0$ force $Y$ constant and nonzero. When
+$V=0$, the definition of $a$ forces $a=2e-\operatorname{ord}_z
+\dot S$, so $R^2$ is nonconstant affine. Three derivatives of
+$T-S$ involve at least one acceleration in each product. Their
+coefficient at order $k$ is therefore
+\[
+ [z^k](T-S)'''=
+ \begin{cases}
+ -2\kappa AB(R^{-3})',& V=0,\\
+ -\kappa AB'R^{-3},& V\ne0.
+ \end{cases}
+\]
+Both coefficients are nonzero. If $2e<k<3e$, this contradicts
+the potential identity $T-S=O(z^{3e})$. If $k=3e$ and $V=0$,
+the coefficient from that identity is the third derivative of
+$2(U-H_0)R^3/(m_1m_2)$. It is proportional to $(R^2)^{-3/2}$, whereas
+the required coefficient is a nonzero multiple of $(R^2)^{-5/2}$.
+If $k>3e$ and $V=0$, the coefficient at order $3e$ must vanish,
+which is impossible since $U-H_0\ne0$ and $R^2$ is nonconstant
+affine.
+
+If $V\ne0$, then $R^2=BY$ with constant $Y\ne0$. For
+$k=3e$, the required third derivative is proportional to
+$B^{-3/2}$, so its third primitive is a multiple of $B^{3/2}$
+plus a quadratic polynomial in $\tau$. For $k>3e$, the third
+derivative is zero. Either way the potential identity would make
+$2(U-H_0)R^3/(m_1m_2)$ such a sum. It has a square-root pole at $C=0$,
+where $B$ is nonzero. This contradicts both possibilities and
+completes the exclusion. The force and derivative identities are
+checked by \path{finite_complex_limits.py}.
+
+\paragraph{A reducibility condition for dimension three.}
+At fixed $I\ne0$, use the complex oriented shape space with
+all six signed distances adjoined. Its circular shape coordinates
+are a pair of projective points in the two centered circular
+spaces, each a $\mathbb P^2$. If their representatives are $p,q$,
+the squared distances are the edge products
+$(p_j-p_i)(q_j-q_i)$ scaled by $I/\sum_i m_i p_iq_i$.
+For each edge, a generic zero hyperplane in the plus coordinates
+has an odd order of that edge product and even order of all
+others. This proves that the six square classes are independent
+and the signed cover is irreducible.
+
+At a generic finite boundary point with $p_1=p_2$ and
+$q_1=q_3$, the two vanishing squared distances have independent
+local differentials. On the signed cover they are replaced by
+their square roots $r,b$ as local coordinates. The remaining
+signed roots are regular on this cover since they are nonzero.
+For every specified finite potential $U_*$, the equation of
+its level near the boundary is
+\[
+ m_1m_2 b+m_1m_3 r=(U_*-H)rb.
+\]
+It is smooth there, and its nearby points with $rb\ne0$ belong
+to the collision-free level. In particular each level has an
+irreducible component whose closure contains a generic adjacent
+boundary divisor. The previous exclusion prevents a dimension-three
+phase closure from dominating this component. If a dimension-three
+orbit exists, its projected closure must fill a different component
+of the signed fixed-potential level. The level must therefore be
+reducible over the complex numbers.
+
+The generic level is geometrically irreducible. One can see this
+from the same boundary. Blow up $r=b=0$, then blow up the
+direction $b/r=-\rho$ on its exceptional divisor. In the resulting
+chart write $b=-\rho r+c r^2$. The exceptional divisor $r=0$
+has residue field $\mathbb C(D_0)(c)$, where $D_0$ is an
+irreducible signed adjacent boundary component and $c$ is independent
+of its coordinates. The residue of $U$ is $H_0-(m_1m_2/\rho)c$. The divisor
+valuation is trivial on $\mathbb C(U)$, since this residue is
+transcendental. It is trivial on every element of the shape function
+field algebraic over $\mathbb C(U)$: otherwise a monic minimal
+polynomial, with nonzero constant term, would have a unique term
+of least valuation. Consequently this algebraic subfield embeds
+by reduction into $\mathbb C(D_0)(\overline U)$. In that field
+$\mathbb C(\overline U)$ is relatively algebraically closed since
+$D_0$ is geometrically integral over $\mathbb C$. It follows
+that $\mathbb C(U)$ is relatively algebraically closed in the
+shape function field. In characteristic zero this is the
+geometric irreducibility criterion for the generic fiber.
+The possible dimension-three levels are thus among the special
+reducible fibers of an explicit potential map.
+
 \paragraph{Relative periodicity in algebraic dimension one.}
 For any positive masses, a nonrigid constant-inertia orbit with a
 one-dimensional squared-distance closure is periodic up to common
