@@ -9143,6 +9143,163 @@ $-2m_2 R<0$, so $k<-1$. This rules out
 \eqref{eq:collinear-star-resonance} for all real
 position ratios and signed length branches.
 
+\paragraph{Exclusion of the complex collinear resonances.}
+\label{sec:complex-collinear-star-resonance}
+In fact neither root of \eqref{eq:collinear-star-resonance}
+can occur at a collinear star with nonreal position ratios.
+To see this, relabel the line so the position ratios are
+$(0,1,1+t)$ and the three signed lengths relative to
+$r_{12}$ are $1,t,\tau(1+t)$, $\tau=\pm1$.
+For each pair, the ratio of the signed length to the
+directed line difference gives an orientation of the
+pair. If these orientations are transitive, order the
+three vertices accordingly and get $\tau=1$.
+If they form a directed cycle, take two consecutive
+arrows and get $\tau=-1$.
+
+In the gap matrix set $P=1$, $Q=t^{-3}$,
+$R=\tau(1+t)^{-3}$. Denote by $l_1,l_2$ the two
+linear mass coefficient rows for the radial
+eigenvalue from the first and second gaps.
+They are
+\[
+ l_1=(P,P,(1+t)R-tQ),\qquad
+ l_2=((1+1/t)R-P/t,Q,Q).
+\]
+Let $l_{\rm tr}=(P+R,P+Q,Q+R)$ be the trace row.
+The projective mass vector is determined by
+$(l_1-l_2)\times(l_{\rm tr}-(1+k)l_1)$.
+Multiplying by $t^5(1+t)^4$ gives three
+polynomials $M_1,M_2,M_3$. At either value
+of $k$ their monic common factor is $1$
+for $\tau=1$ and $(t^2+t+1)^2$ for
+$\tau=-1$. This calculation is over the real
+quadratic field of $k$. In the second case a
+root of $t^2+t+1$ gives equal $P,Q,R$ and
+therefore $k=1$, which was excluded. The
+normalized masses are consequently the three
+polynomial ratios $M_i/\sum M_i$ at every
+remaining candidate. We may divide out the
+common factor.
+
+At $t$ and $\overline t$, the two ratios $M_i/M_3$,
+$i=1,2$, agree because the three masses are real.
+The invariant $J=U^2I_0$ has the same positive
+real value at both points. To compute $J(t)$
+with mass sum one, let
+\[
+ \begin{aligned}
+ N_U&=M_1M_2t(1+t)+M_2M_3(1+t)+\tau M_1M_3t,\\
+ N_I&=M_1M_2+M_2M_3t^2+M_1M_3(1+t)^2 .
+ \end{aligned}
+\]
+Then $J(t)=N_U^2N_I/[t^2(1+t)^2(\sum M_i)^6]$.
+Clear denominators in the three ratio differences
+between $t$ and $\overline t$ and divide by
+$t-\overline t$. The resulting polynomials are
+in $A=t+\overline t$ and $B=t\overline t$.
+The exact ideal computation in
+\path{collinear_star_resonance.py} gives the
+following necessary equations. For $\tau=1$,
+$B^2(B-1)=0$. For $\tau=-1$, put $d=-2/k$.
+Then
+\[
+ (A+1)(B-1)(B-d)=0,\qquad
+ (B-d)(A-d B^2+B+1)=0,\qquad
+ (A+1)(A+2B-d)=0.
+\]
+Checking the ideal membership at one root of
+\eqref{eq:collinear-star-resonance} also gives
+it at the other root by quadratic conjugation.
+
+Here $B>0$ and $A^2<4B$. For $\tau=1$ we
+therefore have $B=1$. For $\tau=-1$, if
+$B\ne1$ and $A\ne-1$, the equations give
+$B=d$ and $A=-d$. They violate $B>0$ or
+$A^2<4B$, since $d<0$ or $d>4$ for the two
+roots. If $B\ne1$ and $A=-1$, then the middle
+equation gives $B=d$ or $B=1/d$. A negative
+$d$ is impossible, and $d>4$ excludes $1/d$
+by $A^2<4B$. Thus the cyclic case has
+$B=1$ or $A=-1,B=d>4$.
+
+If $B=1$, complex conjugation sends $t$ to
+$1/t$, which is the reversal of the labels.
+Reversal preserves $\tau$ when the signed
+lengths are given relative to the first gap.
+Uniqueness of the normalized masses at a
+given ratio therefore implies $m_1=m_3$.
+If $A=-1$, then $\overline t=-1-t$,
+which exchanges labels $1,2$ in the cyclic
+case. This gives $m_1=m_2$. A cyclic relabeling
+puts these two masses at the endpoints and
+replaces $t$ by $-(1+t)/t$ of modulus one.
+In either case the endpoints have equal mass
+$a$, the middle vertex has mass $b$, and we
+can scale the line positions to $(-1,w,1)$
+with $w=iy$, $y$ real and nonzero.
+
+In this normalization let
+$V=\tau a^2/2+2ab/(1-w^2)$ be the potential
+and $\mathcal I=4a^2+2ab(1+w^2)$ be the
+inertia times the mass sum. Centrality gives
+$2\mathcal I+V(1-w^2)^2=0$ by differentiating
+$V^2\mathcal I$ with respect to $w$.
+For $\tau=1$, $V>0$ implies $\mathcal I<0$,
+contrary to $J>0$. For $\tau=-1$, the
+equation at $w=iy$ reads
+\[
+ (3-y^2)\bigl(a^2(5+y^2)/2+2ab\bigr)=0 .
+\]
+It forces $y^2=3$. The three signed inverse
+cubes then agree, giving $k=1$, again a
+contradiction. This proves $S=0$ at any
+collinear star of common pole order.
+
+\paragraph{A scalar force matrix is impossible at a collinear star.}
+If $k=1$, the two orthogonal centered
+eigenlines give a scalar internal Laplacian.
+Its three signed inverse cubes all agree.
+Write the three reciprocals as $b_0\eta_{ij}$
+with $\eta_{ij}^3=1$. As at the noncollinear
+boundary, the positivity of $U^2I_0$ allows
+a common rephasing so $\sum m_i m_j\eta_{ij}>0$.
+In the collinear case the three phases cannot
+all be equal. They must all differ, and the
+weights of the two nonreal phases are equal.
+Thus the endpoints of the phase-one edge have
+equal mass $a$ and the remaining mass $b$ is
+smaller, since $a^2-ab>0$.
+
+The squared lengths are proportional to
+$1,\omega,\overline\omega$. With a common
+scale and translation the positions are
+$(-1,i\sqrt3,1)$, up to conjugation. Put
+$u=b/(2a+b)<1/3$. Center the three positions
+and multiply them by $-i$. The resulting
+real middle coordinate is $p_0=\sqrt3(1-u)$
+and the other two coordinates are
+$-\sqrt3 u\pm i$, of common modulus
+$d_0=\sqrt{1+3u^2}$. The exterior reciprocal
+cancellation $S=0$ would require a real sum
+from the two conjugate square roots, with
+absolute value $2a|\operatorname{Re}
+(-\sqrt3 u+i)^{-1/2}|$. Matching the middle
+term gives the necessary identity
+\[
+ \left(\frac{b}{a}\right)^2
+ =\frac{2p_0(d_0-\sqrt3 u)}{d_0^2}.
+\]
+The left side is less than one. The right
+side exceeds one, since $p_0>d_0$ and
+$\sqrt3 u/d_0<1/2$ for $u<1/3$.
+This contradiction excludes the scalar
+force matrix. Thus any collinear star
+remaining at a common pole order has
+genuinely complex position ratios,
+$S=0$, and two distinct centered
+force eigenvalues.
+
 \section{Applying the star calculation to degree twelve}
 \label{sec:degree-twelve-star}
 
