@@ -5622,9 +5622,9 @@ Also the three bodies whose mutual distances have finite
 limits have a limiting complex central configuration
 after a common circular rescaling of their relative
 coordinates. In the equal-mass case the $a_i$ are
-proportional to the three distinct cube-root phases,
-and the three finite limiting signed distances have
-equal cubes.
+proportional to the three distinct cube-root phases.
+For unit masses, the three bounded signed distances
+all tend to $3/U$ and $UL^2=9$.
 
 \paragraph{The Laurent frame and the time differential.}
 The leading squared-distance vector, obtained by
@@ -5789,8 +5789,28 @@ the limit $U>0$. Thus the two centered circular vectors
 are independent. The equal-mass internal acceleration
 matrix is scalar on their two-dimensional centered
 space and kills constants. Its three off-diagonal
-inverse cubes must be equal. This gives the last
-claim of the theorem.
+inverse cubes must be equal.
+
+The angular momentum gives a further restriction on
+these cubes. In unit masses the triple's limiting
+angular momentum equals $(2i/T)I_{\rm tri}(0)$:
+the two circular exponents are $-2,2$ and the
+exterior relative motion contributes zero in the limit.
+Euler homogeneity gives $U=-(4/T^2)I_{\rm tri}(0)$,
+so $L^2=U I_{\rm tri}(0)$. In particular
+$U^2 I_{\rm tri}(0)=UL^2$ is real. The three bounded
+reciprocals have equal cubes and sum to $U>0$.
+If they are distinct their sum is zero. If two are
+equal and the third differs by a nonreal cube root
+$\omega$, the repeated reciprocal is $U/(2+\omega)$.
+Then
+\[
+ U^2 I_{\rm tri}(0)
+    =\frac{(2+\omega)^3}{3}=\pm i\sqrt3 ,
+\]
+using $I_{\rm tri}(0)=\sum_{\rm tri} r_{ij}(0)^2/3$.
+This is impossible. Thus the reciprocals all equal
+$U/3$, and $UL^2=9$ follows.
 
 \section{Applying the star calculation to degree twelve}
 \label{sec:degree-twelve-star}
@@ -5814,45 +5834,12 @@ If all groups have disjoint polar supports, each group
 has degrees $(4,2)$ and contributes one pole at each
 infinity pair. Each pair therefore has three poles
 forming a star. At any such pair the limiting partial
-potentials are the inverses of the three finite limiting
-distances. They have equal cubes by the star calculation
-and have sum $U>0$. Thus they are all equal or exactly
-two are equal. Three distinct cube-root phases would
-have sum zero.
-
-If they were all equal at one infinity pair $P$, all
-three quadratics $K_i-UQ/3$ would be multiples of $P$.
-In particular the $K_i$ would lie in the span of $Q,P$.
-At each other infinity pair some two $K_i/Q$ are
-equal. Their difference is nonzero as a function, so
-its vanishing makes $P/Q$ real there. All partial
-potential values there would then be real. Equal
-cubes force them to be equal again. But all-equality
-at two distinct pairs would make each $K_i-UQ/3$
-identically zero, contrary to the finite triangle poles.
-
-Hence at each infinity pair exactly two potential values
-are equal. The equality must involve different pairs of
-indices at the three ends, because each nonzero quadratic
-$K_i-K_j$ can vanish at just one conjugate pair. Thus the
-three pole quadratics are proportional to the three
-differences $K_i-K_j$, and their span has dimension two.
-Choose real coordinates making all three even. At any
-of their roots, where the repeated potential value is
-$K_i/Q$ and the other is $\omega K_i/Q$ with
-$\omega^3=1$ and $\omega\ne1$, one has
-\[
- (K_j-K_i)/Q=U(\omega-1)/(2+\omega)=U\omega .
-\]
-The numerator is real at the purely imaginary root
-$z=iy$, $y>0$, since it is even. Therefore $Q(iy)$
-has real-to-imaginary-part ratio in
-$\{1/\sqrt3,-1/\sqrt3\}$. If $Q$ is even this is
-impossible. Otherwise, writing $Q=q_2 z^2+q_1 z+q_0$,
-the ratio is $(q_0/y-q_2 y)/q_1$, strictly monotone
-for $y>0$ because $q_0,q_2>0$. It cannot take just
-these two values at three distinct positive $y$.
-This excludes three disjoint groups.
+potentials are the reciprocals of the three finite
+distances, so they all equal $U/3$ by the star theorem.
+The quadratics $K_i-UQ/3$ would then vanish at three
+distinct conjugate pairs, making each $K_i/Q$
+constant. This contradicts their poles at the finite
+triangular points.
 
 \paragraph{A constant companion is impossible.}
 If one companion is constant, the other two groups
@@ -5875,13 +5862,11 @@ where all scalar coefficients and the real quadratics
 $W_1,W_2$ are positive, and
 $K_3=Q/k_0+\alpha A$.
 
-At $A$ the finite distances are $b_1,r_2,b_3$. Their
-inverses have equal cubes, one is the positive real
-$1/k_0$, and their sum is real and positive. The only
-possibility is that all three equal $1/k_0$: any unequal
-phases would give zero or a nonreal sum. Thus
-$K_i(A)/Q(A)=1/k_0$ for all three, so $U=3/k_0$ and
-the $K_i$ lie in the span of $Q,A$. At $Q$ the leading
+At $A$ the finite distances are $b_1,r_2,b_3$ and
+they all tend to $3/U$ by the star theorem. Thus
+$U=3/k_0$, the ratios $K_i/Q$ all have value $1/k_0$
+at $A$, and the $K_i$ lie in the span of $Q,A$.
+At $Q$ the leading
 inverse coefficients consequently have real ratios.
 The golden-ratio relation gives
 \[
@@ -5949,25 +5934,12 @@ ratio $b_2/r_3$ a positive multiple of $B^2 C/(Q^2 K_2)$,
 by the two product identities at $A$. These ratios must
 be the two opposite cube-root phases by the star theorem.
 
-The three $h_i$ at $A$ also have equal cubes and sum
-to $U>0$. If they are not all equal, exactly two are
-equal, with the repeated value $U/(2+\omega)$ for
-$\omega^3=1$, $\omega\ne1$. Since $(2+\omega)^6=-27$,
-all $h_i$ then have the same negative real sixth power.
-If $(P,R)=(B,C)$, the product of the two leading pole
-ratios is a positive multiple of $h_3^4/(h_1 h_2)$.
-Its cube is strictly negative, while the product of
-opposite cube-root phases is one. If $(P,R)=(C,B)$,
-the quotient of the second ratio by the first is a
-positive multiple of $h_3^2 h_1/h_2$, whose cube is
-again strictly negative, whereas the cube of the
-quotient of the prescribed phases is one. Both are
-impossible.
-
-Thus the three $h_i$ at $A$ equal $U/3$. The pair
-$(P,R)=(C,B)$ is still impossible: the quotient just
-used would be positive real, while two distinct cube-root
-phases have nonreal quotient. In the case $(P,R)=(B,C)$,
+The star theorem gives $h_i=U/3$ for all three.
+The pair $(P,R)=(C,B)$ is impossible: the quotient
+of the second pole ratio by the first is then a
+positive multiple of $h_3^2 h_1/h_2$, whereas two
+distinct cube-root phases have nonreal quotient.
+In the case $(P,R)=(B,C)$,
 all $K_i-UQ/3$ are multiples of $A$ and $K_3=kB$,
 so $A,B,Q,K_i$ can all be made even by real simultaneous
 diagonalization of $A,Q$. At the roots of $Q$ the three
@@ -6212,6 +6184,273 @@ companion. Their triangular counts are two and one,
 so the triangle labels are distinct. The three edges
 with two triangular zero pairs form a star, namely
 the three poles at the unique three-pole infinity point.
+
+\section{Limits with four simple poles and two bounded binaries}
+\label{sec:degree-twelve-four-poles}
+
+Let the four masses be one. Suppose exactly four signed
+distances have simple poles at an infinity point, and
+the other two have finite nonzero limits. Their edges
+are complementary by Section~\ref{sec:count-poles-infinity}.
+In a frame oriented by a diverging distance, scale the
+positions by a local parameter $z$. If the two pair
+centers have different leading positions in this scaled
+frame, then $UL^2<21/5$. If their leading positions agree,
+the signed pole coefficients within each complementary
+group of cross distances are opposites.
+
+\paragraph{Time and the two relative pairs.}
+Write $u=q_2-q_1$, $v=q_4-q_3$, and $W$ for the center
+of $34$ relative to that of $12$. In these Jacobi variables
+the inertia is $(u^+u^-+v^+v^-)/2+W^+W^-$. In the
+leading scaled configuration the two finite-edge squares
+are zero and the four other squares nonzero. Its Gram
+matrix has rank two: a rank-one configuration would
+identify the endpoints of each bounded pair, so the four
+leading squares would coincide and could not sum to zero.
+The moving-frame coordinates are therefore Laurent series
+with integer powers and at most simple poles, by the same
+Gram reconstruction as in Section~\ref{sec:simple-star-poles}.
+The squared frame derivative has pole order at most two
+by leading inertia, and $\mathcal A=\langle JQ,Q_z\rangle_m$
+has at most a double pole.
+
+If the leading Laurent vector of $W$ is nonzero, its
+force comes only from the four diverging distances.
+A double pole of $\mathcal A$ would give a nonzero
+limiting angular speed with $dz/dt=O(z^2)$, as in the
+star proof. In the moving-frame equation for $W$ the
+term $-\dot\theta^2 W$ would then have an uncanceled
+simple pole, contrary to the $O(z^2)$ force. If the
+leading vector of $W$ is zero, its frame position is
+holomorphic and also contributes no double pole to
+$\mathcal A$. The other contributions to $\mathcal A$
+are angular forms of $u,v$, each a constant multiple
+of the finite squared length times a difference of
+circular logarithmic derivatives. They have at most
+simple poles. So in either case $dt/dz$ has at most
+a simple pole, and it must have one by the finite-time
+integral estimate, because none of the distances vanishes.
+Write
+\[
+ dt/dz=T/z+O(1),\qquad d\theta/dz=\Theta/z+O(1),\quad T\ne0.
+\]
+
+\paragraph{Different leading centers.}
+Suppose the scaled leading $W$ is nonzero. Its leading
+square is zero by inertia, so choose the circular signs
+with nonzero leading minus component. Its weak external
+force requires its leading inertial exponent
+$-1-i\Theta$ to be zero, as for the exterior body in
+the star proof. Thus the boost makes $W^-$ bounded
+with nonzero value $w_0$ and $W^+$ at most a simple
+pole. The inertial centroid force is $O(z)$ in plus
+and $O(z^3)$ in minus. The simple pole of $W^+$ is
+therefore excluded and $W^-=w_0+O(z^3)$.
+
+Neither pair can have a nonzero leading minus component
+in the scaled frame. Such a component would remain
+finite nonzero in the inertial frame, so its other
+component would also have a finite nonzero limit by
+the bounded length. The inertial acceleration would
+tend to zero in both components, whereas the internal
+binary force has nonzero limit and the crossing forces
+are $O(z)$ and $O(z^3)$.
+Thus each pair's inertial circular components have
+powers $z^{-n_j},z^{n_j}$ times holomorphic units,
+where $n_j=2$ if the scaled plus component is nonzero
+and $n_j=1$ otherwise. In the latter case both moving
+frame components are units because their product is a
+nonzero limiting square. At least one pair has $n_j=2$:
+if neither did, the leading plus differences of all
+four cross edges would vanish. The leading binary
+equations give $n_j^2/T^2=-2/r_j(0)^3$ for the two
+bounded signed distances.
+
+Both indices cannot be two. To see this, put
+$S=\sum_{\rm cross}1/a_{ij}$ with
+$a_{ij}=\lim z r_{ij}$ for the four poles. The
+first coefficient of the exterior inertia $W^+W^-$
+is $-T^2S$, by the center equation
+\(\ddot W=\sum_{\rm cross}(q_i-q_j)/r_{ij}^3\)
+with $i\in\{1,2\}$, $j\in\{3,4\}$. In fact the
+leading plus difference in each summand, times
+$-w_0$, is $a_{ij}^2$. The coefficient of $z$ of
+the exterior plus acceleration is therefore $-S/w_0$.
+Thus the sum of the internal inertia derivatives is
+$T^2S$. If both indices are two the binary potential
+derivatives sum to $2S$, using their common central
+configuration multiplier $4/T^2$. Constancy of the
+total potential then gives $3S=0$.
+
+With two nonzero scaled plus differences, say $p,q$,
+the four leading cross squares are proportional to
+$-p+q,-p-q,p+q,p-q$. In particular
+$a_{24}=\epsilon i a_{13}$ and
+$a_{23}=\eta i a_{14}$ for $\epsilon,\eta\in\{1,-1\}$.
+The equation $S=0$ would give
+$a_{14}/a_{13}=-(1-\eta i)/(1-\epsilon i)$, whose
+square is $1$ or $-1$. Thus the first two cross
+squares agree or are opposite, forcing $p=0$ or $q=0$,
+a contradiction. Hence one index is one and the
+other is two.
+
+Let $r_s,r_\ell$ denote the respective finite signed
+limits, and put $\beta=r_s/r_\ell$, so $\beta^3=4$.
+The exterior contribution to $L$ tends to zero and
+the two binary contributions are their inertias times
+$i/T$ and $2i/T$. Using $T^2=-2 r_\ell^3$ and
+$U=1/r_s+1/r_\ell$ gives
+\[
+ UL^2=\frac{(\beta+1)(\beta^2+2)^2}{8\beta}
+     =1+\beta+\frac58\beta^2 ,
+\]
+where the last identity uses $\beta^3=4$.
+The nonreal two choices for $\beta$ give nonreal
+values because $4^{1/3}<8/5$. Reality of $U,L$
+therefore gives $\beta=4^{1/3}$ and $UL^2<21/5$.
+
+\paragraph{Identical leading centers.}
+Now suppose the leading Laurent vector of $W$ is zero.
+The leading internal differences of the two pairs
+must be nonzero null vectors of opposite circular
+types. Otherwise every leading cross square would
+be zero. Choose signs so in the moving frame $u^+$
+and $v^-$ have simple poles, with leading coefficients
+$p,q$ respectively. Then $u^-$ and $v^+$ have simple
+zeros by the finite nonzero squares.
+The four leading cross squares have the form
+$a_{ij}^2=-\sigma_i\delta_j p q/4$, where $\sigma_i$
+and $\delta_j$ run through $(-1,1)$ on the two pairs.
+
+In the inertial frame the large components have powers
+$z^{-n_1}$ and $z^{-n_2}$ where
+$n_1=1-i\Theta$, $n_2=1+i\Theta$. The other powers
+are their opposites. Dividing by the corresponding
+components, the external relative accelerations at
+order $z$ vanish in both large components. In each
+small component their coefficient is $-2S/r_j^2$.
+For example the leading moving-frame force in the
+small component of $u$ is
+\[
+ \frac q2 z^2\sum_{i,j}\frac{\sigma_i\delta_j}{a_{ij}^3}
+   =-\frac{2S}{p} z^2 ,
+\]
+and division by the leading small component
+$r_1^2 z/p$ gives the claim. The other follows by
+exchanging the two pairs. The powers and the nonzero
+binary force limits give $n_j^2/T^2=-2/r_j^3$.
+
+We first note that the order $z$ coefficient of
+$W^+W^-$ is zero. The moving-frame center separation
+is holomorphic. If both its components vanish at
+zero this is immediate. If one does not vanish, its
+leading inertial exponent $\pm i\Theta$ must be zero
+from the crossing force, which is $O(z^2)$ in the
+moving frame. With $\Theta=0$ the inertial $W$ is
+holomorphic and the same force requires both order
+$z$ coefficients to vanish. Thus the two internal
+inertia derivatives satisfy $I_1'+I_2'=0$ at the end.
+
+For either binary let $n=n_j$ and $\xi$ be the relative
+order $z$ coefficient of its squared length. Let $P_1$
+and $Q_1$ be the relative order $z$ coefficients
+in its large and small components after the factors
+$z^{-n}$ and $z^n$, so $\xi=P_1+Q_1$.
+Write $d/dt=(z/T)(1+\gamma z+O(z^2))d/dz$.
+The order $z$ equations, after the leading binary
+force is subtracted and the equations are multiplied
+by $T^2$, are
+\[
+ \begin{aligned}
+ (1-2n)P_1+\gamma n(2n-1)+\tfrac32 n^2\xi&=0,\\
+ (1+2n)Q_1+\gamma n(2n+1)+\tfrac32 n^2\xi
+     &=-2T^2 S/r_j^2.
+ \end{aligned}
+\]
+The factor $3/2$ comes from the variation of
+$(r_j^2)^{-3/2}$. Eliminating $P_1,Q_1$ and using
+$I_j'=r_j^2\xi/2$ gives
+\[
+ (n_j^2-1) I_j'=-(2n_j-1)T^2 S.
+\]
+Since $I_1'+I_2'=0$ and $n_1+n_2=2$, the two
+equations imply
+\[
+ \bigl((2n_1-1)(n_2^2-1)+(2n_2-1)(n_1^2-1)\bigr)S
+   =-6(n_1-1)^2S=0 .
+\]
+If $n_1=1$, its own equation already gives $S=0$.
+Therefore $S=0$ in every case. For the four leading
+cross squares, the two members of each complementary
+group have equal squares, and the two groups have
+opposite squares. The two sums of signed reciprocals
+within the groups are real multiples of phases that
+differ by $i$. Their sum can vanish only if both do.
+This proves opposite signed pole coefficients within
+each group.
+
+\paragraph{Excluding six triangular points on the rational simple-pole branch.}
+Consider the two remaining pole patterns from
+Section~\ref{sec:count-poles-infinity} for a rational
+normalization with six finite triangular points and
+no distance zeros at infinity. In both, call the star
+pair $B$ and let $Q_i$ be the single triangular zero
+pair of the smaller-degree member $b_i$ of group $i$,
+for $i=1,2,3$. Its companion $r_i$ vanishes on the
+other two triangle pairs. At $B$ all $r_i$ have poles
+and $b_i$ have value $3/U$, with $UL^2=9$ by the
+star theorem.
+
+With pole counts $(2,3,4)$ the shared pairs of the
+three groups away from $B$ are $A,C,C$ up to labels.
+There are no finite double zeros. Thus $b_i$ is a
+positive multiple of $Q_i/P_i$, with $(P_1,P_2,P_3)=(A,C,C)$,
+and $r_i$ a positive multiple of $Q_jQ_k/(BP_i)$ with
+$j,k\ne i$. At $B$ the $Q_i$ values are positive
+multiples of the corresponding $P_i$ values, since
+all $b_i(B)=3/U$. The leading coefficients of $r_2$
+and $r_3$ at $B$ are then real positive multiples of
+the same coefficient of $A/B$. This contradicts the
+distinct cube-root phases at a star.
+
+For $(3,4,4)$, one group has a common double-zero
+pair $D$. Label it $1$ and use $A,C$ for the two
+four-pole points. Group $1$ has its shared polar
+supports at both $A,C$, and groups $2,3$ have
+shared poles at $A$ and $C$, respectively. Thus,
+up to positive constants, the distances are
+\[
+ \begin{array}{lll}
+ r_1=DQ_2Q_3/(ABC),& r_2=Q_1Q_3/(AB),&
+ r_3=Q_1Q_2/(BC),\\
+ b_1=DQ_1/(AC),& b_2=Q_2/A,& b_3=Q_3/C .
+ \end{array}
+\]
+The equality of the bounded values at $B$ implies
+$Q_2\in\operatorname{span}_{\mathbb R}(A,B)$ and
+$Q_3\in\operatorname{span}_{\mathbb R}(C,B)$, with
+nonzero coefficients on $A$ and $C$ respectively.
+At the four-pole point $A$ the centers must have
+identical scaled leading positions, because the
+other case gives $UL^2<21/5$ instead of $9$.
+Thus the leading signed ratios $r_1/b_1$ and
+$r_2/b_2$ there are both $-1$. Their product is
+a positive multiple of $(Q_3/B)^2$ at $A$, so
+$Q_3/B$ and hence $C/B$ are real there. This puts
+$C$ in the real span of $A,B$. In a coordinate
+where those two are even, so are $C,Q_2,Q_3$.
+The leading ratio $r_1/b_1$ at the purely imaginary
+root of $A$ is a real multiple of $Q_2Q_3/(BQ_1)$.
+Since its value is $-1$, $Q_1$ is real at that
+root and therefore even too. Finally the partial
+potentials of groups $2,3$ are even, so the one
+for group $1$ is even by constancy of $U$. Its
+numerator after taking out $1/D$ is even and
+nonzero, forcing $D$ even. Hence all distances
+are even, contrary to generation of the rational
+normalization's function field. This excludes
+six triangular points on the stated branch.
 
 \section{Two fixed distances between disjoint pairs}
 \label{sec:fixed-disjoint-pairs}

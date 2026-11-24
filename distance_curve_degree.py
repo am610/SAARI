@@ -262,6 +262,25 @@ def verify_pole_counts():
             "simple pole patterns for six triangular points on the rational normalization")
 
 
+def verify_binary_infinity():
+    beta = symbols("beta")
+    numerator = (beta+1)*(beta**2+2)**2-8*beta*(1+beta+5*beta**2/8)
+    require(rem(numerator, beta**3-4, beta) == 0,
+            "angular momentum value at different leading binary centers")
+
+    n, gamma, p, q, forcing = symbols("n gamma p q F")
+    change = p+q
+    large = (1-2*n)*p+gamma*n*(2*n-1)+Rational(3, 2)*n**2*change
+    small = (1+2*n)*q+gamma*n*(2*n+1)+Rational(3, 2)*n**2*change-forcing
+    eliminated = (2*n-1)*small-(2*n+1)*large
+    require(expand(eliminated-((n**2-1)*change-(2*n-1)*forcing)) == 0,
+            "the first-order binary equations eliminate the separate circular coefficients")
+    other = 2-n
+    sum_condition = (2*n-1)*(other**2-1)+(2*other-1)*(n**2-1)
+    require(expand(sum_condition+6*(n-1)**2) == 0,
+            "the two binary recurrences force zero reciprocal sum at coincident leading centers")
+
+
 if __name__ == "__main__":
     verify_quadratic_pairing()
     verify_partner_count()
@@ -279,4 +298,5 @@ if __name__ == "__main__":
     verify_single_disjoint_pole_arrangement()
     verify_star_applications()
     verify_pole_counts()
+    verify_binary_infinity()
     print("Verified the degree-twelve pole and zero restrictions, planar identities, and triangle counts.")

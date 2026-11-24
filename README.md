@@ -40,9 +40,11 @@ For four equal masses at degree twelve, the normalization must have genus zero, 
 
 For four equal masses at degree twelve, **if all distance zeros are finite, at least four triangular points are necessary**. Degree-two partial potentials and the first force coefficients exclude positive genus in the two-point case. In genus zero the pole classification and Newton's equations at a simple star of poles exclude every remaining arrangement.
 
-At a simple star of poles with nonzero finite limits for the other three distances, the leading weighted reciprocal sum of the three diverging distances vanishes for arbitrary positive masses. The finite triple tends to a complex central configuration after circular rescaling. For four equal masses the three leading pole coefficients have distinct cube-root phases, and the three bounded signed distances have equal limiting cubes.
+At a simple star of poles with nonzero finite limits for the other three distances, the leading weighted reciprocal sum of the three diverging distances vanishes for arbitrary positive masses. The finite triple tends to a complex central configuration after circular rescaling. For four unit masses the three leading pole coefficients have distinct cube-root phases, the bounded signed distances all tend to `3/U`, and `UL²=9`.
 
 At an infinity point with no distance zero, at most four distances can have maximal pole order, for every positive mass vector. If exactly four diverge at that order and the other two are finite, those two edges must be complementary. For four equal masses at degree twelve with all zeros finite, the resulting count leaves four, six, or eight triangular points.
+
+For four equal masses, a four-pole point with simple poles and two bounded nonzero distances gives either `UL²<21/5` for unit masses or opposite signed pole coefficients within the complementary cross groups. Together with the star theorem this excludes six triangular points on a rational degree-twelve normalization with all zeros finite and a reduced infinity divisor.
 
 At every real collision-free shape with positive masses, the homogenized inertia equations through order 59 exclude all nonzero complex velocity directions with zero kinetic quadratic form. This makes the complex velocity fiber finite, including at rank loss. The [affine-line verifier](affine_line_potential.py) checks the Wronskian degree bound used in the proof.
 
