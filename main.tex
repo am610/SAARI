@@ -2541,6 +2541,54 @@ orbit. This restricts the highest-dimensional branch to finitely many
 conserved levels and leaves the lower-dimensional branches to be
 analyzed separately.
 
+\paragraph{A component test at rational potential levels.}
+\label{sec:d3-level-component}
+Put $r_{34}=1$ and write $x$ for the five remaining signed
+distances. Let $G(x)$ be the planar Gram determinant formed from
+their squares, with body $4$ as reference. For unit masses define
+\[
+ K(x)=\frac{1+\sum_e x_e^2}{4}
+       \left(1+\sum_e x_e^{-1}\right)^2 .
+\]
+This is $IU^2$ in the unit-distance chart. A dimension-three
+orbit at a fixed value $k$ has its signed-distance closure in
+the locus $G=0$, $K=k$ where none of the distances is zero.
+
+On the open set where the relative vectors of bodies $2,3$
+from body $4$ span the plane, the normalized Cartesian chart
+is a finite double cover, with the two choices related by
+reflection. Over this cover, the homogenized velocity tests
+through any fixed order define a closed incidence set with projective
+velocity coordinates. Their projection to the signed-distance
+open set is closed, by properness of projective projection
+and of the finite cover. Therefore a dimension-three component
+of the level cannot be the closure of such an orbit if it
+contains even one point with no complex projective velocity
+passing these tests. The order-seven rank certificate excludes
+both choices of Cartesian realization at its skew base, since
+reflection preserves the equations.
+
+The file \path{dimension_three_level.py} replays the skew
+certificate and the order-eight cocircular certificate, and
+checks regularity on their potential levels.
+At the skew base with five distances
+$(1,17/28,39/28,25/28,17/28)$ it gives
+\[
+ k=\frac{3748672982777}{53847202500},\qquad
+ \det\frac{\partial(G,K)}{\partial(r_{12},r_{13})}
+ =-\frac{3241932712887}{137401124224}.
+\]
+At the cocircular base, after setting $r_{34}=1$, it gives
+\[
+ k=\frac{5663172303238057}{15847927680000},\qquad
+ \det\frac{\partial(G,K)}{\partial(r_{12},r_{13})}
+ =-\frac{134058509655771088}{346304821078125}.
+\]
+In particular each point lies on a unique smooth
+dimension-three level component, and its component is excluded.
+The decomposition of the levels away from these points,
+and the classification of other candidate levels, remain open.
+
 \paragraph{Relative periodicity in algebraic dimension one.}
 For any positive masses, a nonrigid constant-inertia orbit with a
 one-dimensional squared-distance closure is periodic up to common
