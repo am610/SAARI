@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "scope": "Four identical positive masses, every nonsquare rectangle, all centered real planar velocities",
+  "scope": "Four identical positive masses, every real nonsquare rectangle, all centered complex planar velocities",
   "parameter_domain": "0 < u < 1, with u**2 + 2*u - 1 != 0",
-  "conclusion": "No centered real velocity makes all ten inertia derivatives vanish",
+  "conclusion": "No centered complex velocity makes all ten bilinear inertia derivatives vanish",
   "rectangle_family_exclusion_complete": true,
   "general_four_body_conjecture_proved": false,
   "base_certificate": {

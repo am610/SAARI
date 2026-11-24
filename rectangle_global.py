@@ -1,4 +1,4 @@
-"""Exact branch certificate for every nonsquare equal mass rectangle.
+"""Exclude complex centered velocities at every nonsquare equal mass rectangle.
 
 The square is handled by square_pilot.py. This program retains all parameter
 factors, treats singular linear systems before division, and uses a fixed
@@ -286,9 +286,9 @@ def main():
                 for name, mode in (("p_zero", P), ("q_zero", Q))}
     certificate = {
         "schema": 1,
-        "scope": "Four identical positive masses, every nonsquare rectangle, all centered real planar velocities",
+        "scope": "Four identical positive masses, every real nonsquare rectangle, all centered complex planar velocities",
         "parameter_domain": "0 < u < 1, with u**2 + 2*u - 1 != 0",
-        "conclusion": "No centered real velocity makes all ten inertia derivatives vanish",
+        "conclusion": "No centered complex velocity makes all ten bilinear inertia derivatives vanish",
         "rectangle_family_exclusion_complete": True,
         "general_four_body_conjecture_proved": False,
         "base_certificate": {"path": input_path.name,

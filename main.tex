@@ -54,10 +54,10 @@ coincidence is necessary in any degree if there is a simple infinity
 point and no distance vanishes at infinity. Below degree thirty-two
 the coincidence is necessary whenever all zeros are finite. For four
 equal masses at degree sixteen every distance zero is finite.
-For four unit masses,
-a three-dimensional algebraic closure of the squared distances requires
-one of finitely many algebraic pairs of normalized potential and
-angular momentum.
+For four equal masses, the algebraic closure of the squared distances
+of a nonrigid constant-inertia orbit has dimension at most two.
+At any fixed upper bound on normalized potential this dimension bound
+persists for masses sufficiently close to equality.
 The first six inertia derivatives also force rigid rotation throughout
 an open neighborhood of the square, including every shape sufficiently
 close to the minimum of the scale-invariant potential.
@@ -683,6 +683,23 @@ against the positive pair distances and the explicitly treated
 determinants. The physical domain excludes \(u=0,1\), which would
 give a zero rectangle side. The computation covers every real
 parameter in the open domain, not only rational samples.
+
+\paragraph{Complex velocities at a real rectangle.}
+\label{sec:rectangle-complex}
+The same exclusion holds for all centered complex velocities, using the
+bilinear extension of the Newtonian inertia derivatives at a real
+nonsquare rectangle. The linear reduction and the factorization of the
+fifth derivative in Section~\ref{sec:family} hold over \(\mathbb C\).
+The mixed branch uses linear equations in squared velocity variables and
+coprimality of specialized remainders. The zero mode branches use
+resultants in the velocity ratio, with the singular cases treated before
+division. Those arguments exclude complex solutions to the equations in
+the squared variables and the ratio. The sign tests in the global
+calculation are only used to exclude roots in the real geometry
+parameter \(u\). The mixed branch uses the common remainder calculation
+above at every \(u\), including roots of the degree 347 factors. Thus
+the first ten bilinear inertia derivatives have no common complex
+velocity zero at any real nonsquare rectangle.
 
 \paragraph{Certificate dependencies.}
 The global script reconstructs the raw derivative polynomials and
@@ -2489,7 +2506,7 @@ affine three-dimensional span, an additional quadratic equation
 that cuts the Gram surface properly gives degree at most six,
 again too low to support a nonconstant squared-distance curve.
 
-\paragraph{Possible dimension three at equal masses.}
+\paragraph{A finite-level reduction at equal masses.}
 Take the common mass as the unit of mass. The third algebraic dimension is possible only at
 finitely many algebraic values of the scale-invariant potential
 $\sqrt I U$.
@@ -2517,8 +2534,7 @@ $d=3$, it is a component of the zero set above. The rational function
 $I(z)U(z)^2$ on that component takes the constant value $IU^2$ of
 the orbit, since the orbit is dense in its closure. There are only
 finitely many three-dimensional components, so this gives only
-finitely many eligible values, all algebraic. Their classification
-requires identifying the components on which the function is constant.
+finitely many eligible values, all algebraic.
 
 The finite velocity fibers through order 59 of
 Section~\ref{sec:generic-shape-exclusion} also bound the dimension
@@ -2537,9 +2553,7 @@ scaling give the two rational invariants on the phase locus
 on the orbit. These rational functions must both be constant on its
 component. Consequently only finitely many algebraic pairs of
 $\sqrt I U$ and $L/I^{1/4}$ can occur for a dimension-three equal-mass
-orbit. This restricts the highest-dimensional branch to finitely many
-conserved levels and leaves the lower-dimensional branches to be
-analyzed separately.
+orbit.
 
 \paragraph{A component test at rational potential levels.}
 \label{sec:d3-level-component}
@@ -2586,8 +2600,6 @@ At the cocircular base, after setting $r_{34}=1$, it gives
 \]
 In particular each point lies on a unique smooth
 dimension-three level component, and its component is excluded.
-The decomposition of the levels away from these points,
-and the classification of other candidate levels, remain open.
 
 The component test can also be applied in the real shape level.
 At a real noncollinear point in the chart, a critical point
@@ -2606,9 +2618,220 @@ the complex equations define a smooth germ, so the complex
 component containing the point is locally constant there.
 Consequently a certificate at one shape excludes a
 dimension-three orbit on the entire connected regular real
-component containing that shape. Covering the real regular
-components with such test points would suffice for this
-screening step.
+component containing that shape. This argument also applies
+across the noncollinear chart choices. The Gram determinant
+defines a smooth hypersurface at rank two. Squaring the nonzero
+signed distances is locally invertible, and fixing \(r_{34}=1\)
+is a smooth scale section. The differential of \(K\) on this chart
+is nonzero at every real regular shape. The closed projective
+velocity incidence can be defined in each finite Cartesian cover by
+choosing a spanning triple. The projections agree on overlaps by
+invariance under orthogonal changes of frame.
+
+\paragraph{Regular real potential levels for equal masses.}
+\label{sec:equal-potential-levels}
+Normalize to four unit masses and \(I=1\). The centered planar
+unit sphere modulo rotations is \(\mathbb{CP}^{2}\). Removing the
+six collision lines gives a smooth real four-dimensional manifold.
+The positive potential \(U\) is proper there because it tends to
+infinity at a collision. It is invariant under the label permutations
+in \(S_4\). Its critical points are the central configurations.
+
+The Morse indices of the four central types are zero for the square,
+one for the concave kite, and two for the centered equilateral triangle
+and the collinear configuration. These are the Newtonian indices of
+Huangfu and Shen~\cite[Theorem 1.3]{huangfu-shen}. One can also verify
+them directly using the shape Hessians above. The square Hessian
+is positive definite. At the centered triangle the block \(H_0\)
+in Section~\ref{sec:central-neighborhoods} has determinant
+\(72(\sqrt3-2)<0\). Its positive and negative complex lines
+each have real dimension two in the underlying real shape space.
+For the collinear and kite configurations, the
+\path{central_neighborhoods.py} verifier uses the isolated geometry
+intervals of Section~\ref{sec:equal-central}. On the bases of two
+shape directions and their quarter turns, the signs of the
+diagonal pivots in the symmetric Hessian factorization are
+\((+,+,-,-)\) for the collinear shape and \((+,+,+,-)\) for the kite.
+The enclosed leading principal minors are all nonzero, which certifies
+the stated indices and nondegeneracy. Thus all minima are among the
+six labeled squares modulo rotation, on which \(S_4\) acts
+transitively. Their common value \(U_\square=4\sqrt 2+2\) is
+the global minimum.
+
+For \(u>U_\square\), let the regular part of the \(U=u\) level
+mean the level with its critical points removed. Its connected
+components are permuted transitively by \(S_4\). To see this, start
+just above the minimum, where the level consists of six spheres
+permuted transitively. Between critical values, the levels are
+equivariantly diffeomorphic by the gradient flow for an invariant
+metric. At a critical value, crossing an index-\(\lambda\) point
+removes a tubular neighborhood \(S^{\lambda-1}\times D^{4-\lambda}\)
+from the incoming three-manifold and attaches
+\(D^{\lambda}\times S^{3-\lambda}\) along its boundary at the cut.
+For \(\lambda=1,2\), the attaching spheres have codimension at
+least two. Removing those spheres or open tubular neighborhoods
+does not disconnect an incoming component. Each new piece meets
+the remainder of the incoming level, so the crossing gives an
+equivariant surjection on connected components. For the regular
+part of the critical level itself, gradient flow identifies it with
+the incoming level minus the attaching spheres. These descriptions
+hold with disjoint neighborhoods for all critical points sharing the
+value. Transitivity follows at both regular and critical values.
+
+Collinear shapes are the part of the fixed locus \(\mathbb{RP}^2\)
+of conjugation in \(\mathbb{CP}^2\) outside the collision lines.
+At a collinear regular point the invariant gradient is nonzero and
+tangent to the fixed locus, using a conjugation-invariant metric.
+Thus the collinear portion of the regular level is a closed embedded
+one-dimensional submanifold there. Deleting a closed submanifold
+of codimension two from a connected three-manifold leaves it
+connected, since paths can be perturbed to miss it. The group
+therefore still acts transitively on the components of the
+regular noncollinear level.
+
+\paragraph{Exclusion of algebraic dimension three.}
+\label{sec:d3-exclusion}
+Every \(u>U_\square\) is realized by a nonsquare rectangle at
+unit inertia. For half sides in ratio \(t\in(0,1]\), its
+normalized potential is
+\[
+  2\bigl(\sqrt{1+t^2}\,(1+t^{-1})+1\bigr).
+\]
+This tends to infinity as \(t\to0\) and equals \(U_\square\) at
+\(t=1\). Nonsquare rectangles are regular noncollinear shapes by
+the central-configuration classification~\cite{albouy}.
+Relabeling puts such a rectangle into each connected component of
+the regular noncollinear level.
+
+At each such rectangle there is no projective velocity passing
+the homogeneous tests through order 59. A direction with nonzero
+kinetic form would rescale over \(\mathbb C\) to \(B=1\), which is
+excluded through order ten by Section~\ref{sec:rectangle-complex}.
+A direction with zero kinetic form is excluded at every real
+collision-free geometry by the order-59 argument of
+Section~\ref{sec:generic-shape-exclusion}.
+
+Now suppose a nonrigid equal-mass constant-inertia orbit has a
+three-dimensional squared-distance closure. It has \(u>U_\square\)
+and a noncollinear shape at some time, and no shape on the orbit
+is central. Its signed-distance closure also has dimension three,
+since squaring the distances is finite. The same dimension holds
+after fixing \(r_{34}=1\), because \(I\) is fixed and the lost
+scale is algebraic over the ratios. At the chosen orbit point
+the normalized closure is locally the unique complex
+three-dimensional component of \(K=u^2\). By connectedness
+the corresponding regular noncollinear real component lies
+in this complex component. The closed projective velocity
+projection contains the orbit closure on the noncollinear charts,
+and hence contains that real component. Its rectangle, where
+the projective velocity fiber is empty, gives a contradiction.
+Thus every nonrigid equal-mass trajectory with constant inertia
+has algebraic dimension one or two.
+
+\paragraph{Stability for nearby masses at bounded normalized potential.}
+\label{sec:d3-near-equal}
+For each finite \(M>0\), there is a neighborhood of the unit mass
+vector in which every nonrigid constant-inertia orbit with
+\(\sqrt I U\le M\) has algebraic dimension at most two.
+
+Suppose instead that positive mass vectors \(m^{(n)}\) tend to
+\((1,1,1,1)\) and admit dimension-three orbits with normalized
+potentials \(u_n\le M\). Normalize each orbit to unit inertia.
+Every mutual distance is at least \(m_i^{(n)}m_j^{(n)}/M\) and
+the positions are bounded. Choose a noncollinear shape on each orbit;
+the space of collinear shapes has algebraic dimension two, so it
+cannot contain the orbit. By compactness choose a subsequence of their
+shapes \(P_n\) tending to \(P\), with \(u_n\to u=U(P)\) at equal
+masses. The near-equal central-neighborhood results in
+Section~\ref{sec:near-equal-centrals} exclude a central limit \(P\)
+for a sequence of such nonrigid orbits. In particular
+\(u>U_\square\).
+
+Use the same projective shape coordinates for all masses by
+representing the translation class of the positions, then centering
+and normalizing the inertia for each mass vector. The potential
+\(U_n\) on that shape manifold is smooth in the masses and the
+collision-free shape. By the transitivity result for the regular
+real level, there is a smooth path from \(P\) to a labeled
+nonsquare rectangle \(R\) in the regular part of \(U=u\), even
+if \(P\) is collinear. On a neighborhood of this compact path the
+gradients of \(U_n\) stay nonzero for large \(n\). Flow each point
+\(x\) of the path for time \(u_n-U_n(x)\) along
+\(\nabla U_n/|\nabla U_n|^2\). This gives a nearby path at level
+\(u_n\) with its endpoints converging to \(P,R\). The initial
+endpoint and \(P_n\) can be joined in that regular level by the
+local implicit function theorem at \(P\). Its final endpoint
+\(R_n\) is noncollinear for large \(n\). As at equal masses,
+deleting the collinear locus from a regular level preserves
+connectivity, since the potential is reflection-invariant and
+the collinear locus in that level has codimension two.
+Consequently \(P_n,R_n\) are in the same regular noncollinear
+component.
+
+The signed-distance component test works for each fixed \(m^{(n)}\),
+using the corresponding mass weights in the inertia and potential.
+Dimension three at \(P_n\) therefore requires a projective velocity
+through order 59 at \(R_n\). Choose a fixed noncollinear chart at
+\(R\), and use the full centered velocity space, parametrized by
+the velocities of three bodies. The fourth is determined by
+centering, smoothly in the masses. The homogeneous equations depend
+continuously on masses and shapes in this chart. Compactness of
+complex projective velocity space gives a limiting direction at
+\(R\) through order 59, which was just excluded. This proves the
+bounded-potential assertion without requiring any uniform
+collision separation for nearby unequal masses.
+
+\paragraph{Conserved levels for the dimension-two branch.}
+\label{sec:d2-levels}
+For equal masses, a dimension-two orbit can use only a pair
+\((K,J)=(IU^2,UL^2)\) on a finite union of algebraic curves and
+points defined over \(\overline{\mathbb Q}\). There is a finite
+set of qualifying pairs unless the two invariants are algebraically
+dependent on a three-dimensional component of the order-59
+velocity incidence that meets the regular real shape chart.
+
+For this reduction take the projective incidence from the
+finite-level argument above on the noncollinear charts and restrict
+to the open set of shapes with no order-59 direction of \(B=0\).
+This is a Zariski open set by projective projection. It contains
+every collision-free real shape in the chart by the order-59 test.
+On this open set the projection has finite fibers and the phase
+components \(W\) have dimension at most three. Restrict also to
+nonzero \(U\) and \(I\). The invariant map on the incidence is
+\[
+ F=(K,J)=\left(I(z)U(z)^2,\;
+                  \frac{U(z)L_z(v)^2}{B(v)}\right).
+\]
+Indeed imposing \(B=1\) restores the normalized physical velocity.
+Under Newtonian scaling by length \(\rho\), the potential
+scales by \(\rho^{-1}\) and the squared angular momentum scales
+by \(\rho\), leaving \(J\) unchanged.
+
+The phase closure of a dimension-two orbit in a chart has
+dimension two by the finite fibers. Let \(W\) be a component
+of the incidence containing it. If \(\dim W=2\), the closure is
+dense in \(W\), so \(F\) is constant there. If \(\dim W=3\)
+and \(F\) has generic rank two, put together the singular
+locus of \(W\) and the closure of the locus where \(dF\) on
+the smooth part has rank at most one. This is an algebraic
+subset of dimension at most two. A two-dimensional orbit
+closure in a fixed \(F\) fiber must belong to this subset,
+since at a smooth point of rank two the fiber is locally
+one-dimensional. Thus it is dense in a two-dimensional
+component of this subset on which \(F\) is constant. Both cases
+give finitely many algebraic pairs.
+
+In the remaining case \(F\) has rank at most one on a
+three-dimensional \(W\). The closure of its image has dimension
+at most one by the generic rank theorem in characteristic zero.
+For a component \(W\) containing a physical orbit point,
+\(K\) cannot be constant. Its projected shape closure at that
+point would then fill the regular potential-level component,
+contradicting the rectangle exclusion above. Therefore each of
+these images is a curve with nonconstant \(K\). This reduces
+the dimension-two conserved-level search to the rank-drop
+components and to the three-dimensional phase components on
+which \(J\) is algebraic over \(K\).
 
 \paragraph{Relative periodicity in algebraic dimension one.}
 For any positive masses, a nonrigid constant-inertia orbit with a
@@ -13250,6 +13473,10 @@ vector fields}, Transactions of the American Mathematical Society
 A. Albouy, \emph{The symmetric central configurations of four equal
 masses}, Contemporary Mathematics 198 (1996), pages 131 to 135.
 \href{https://perso.imcce.fr/alain-albouy/Albouy_Zygeng_ams4.pdf}{Author copy}.
+\bibitem{huangfu-shen}
+X. Huangfu and H. Shen, \emph{Planar central configurations of four equal
+masses: Classification and Morse indices}, arXiv:2611.06465 (2026).
+\href{https://arxiv.org/abs/2611.06465v1}{Preprint}.
 \bibitem{jackman-melendez}
 C. Jackman and J. Mel\'endez, \emph{Hyperbolic shirts fit a \(4\)-body
 problem}, Journal of Geometry and Physics 123 (2018), pages 173 to 183.

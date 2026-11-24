@@ -5,12 +5,13 @@ configuration. At the equilateral triangle with a central body, verify the
 nonresonance and the cubic coefficients for the remaining linear modes.
 Check the third harmonics against the full quadratic spectrum needed
 when the equal masses are perturbed.
+Also certify the Morse indices of the three nonsquare shape Hessians.
 Run with requirements.txt and requirements-audit.txt.
 """
 
 from itertools import combinations, combinations_with_replacement
 
-from flint import nmod_mat
+from flint import arb, arb_mat, nmod_mat
 import sympy as sp
 
 from central_equal_mass import (
@@ -19,6 +20,61 @@ from central_equal_mass import (
 )
 from macaulay_certificate import macaulay_matrix
 from rectangle_pilot import require
+
+
+def shape_hessian_pivots(positions, modes):
+    """Enclose the leading principal minors on the given shape basis."""
+    basis = (*modes, *(tuple((-y, x) for x, y in mode) for mode in modes))
+    directions = arb_mat(list(zip(*(tuple(value for point in mode for value in point)
+                                   for mode in basis), strict=True)))
+    metric = directions.transpose() * directions
+    require(metric.det() > 0, "The four shape modes must be independent")
+    inertia = sum(x*x+y*y for x, y in positions)
+    potential = arb(0)
+    pair_sum = arb_mat(4, 4)
+    for i, j in combinations(range(4), 2):
+        x = positions[i][0]-positions[j][0]
+        y = positions[i][1]-positions[j][1]
+        square = arb(x*x+y*y)
+        radius = square.sqrt()
+        require(radius > 0, "The geometry box must be collision-free")
+        potential += 1/radius
+        pair_hessian = arb_mat([[3*x*x/square-1, 3*x*y/square],
+                                [3*x*y/square, 3*y*y/square-1]]) / radius**3
+        relative_basis = arb_mat([[mode[i][k]-mode[j][k] for mode in basis] for k in range(2)])
+        pair_sum += relative_basis.transpose() * pair_hessian * relative_basis
+    hessian = pair_sum + metric * (potential/inertia)
+    signs = [1]
+    for size in range(1, 5):
+        minor = arb_mat([[hessian[i, j] for j in range(size)] for i in range(size)]).det()
+        require(not minor.contains(0), "A leading principal minor has unresolved sign")
+        signs.append(1 if minor > 0 else -1)
+    return tuple(left*right for left, right in zip(signs[:-1], signs[1:], strict=True))
+
+
+def verify_morse_indices(collinear, kite):
+    """Use the isolated physical parameter boxes for real Hessian signs."""
+    def interval(bounds):
+        lower, upper = map(arb, bounds)
+        return lower.union(upper)
+
+    s = interval(collinear["inner_radius_interval"])
+    collinear_positions = tuple((x, 0) for x in (-1, -s, s, 1))
+    collinear_modes = tuple(tuple((x, 0) for x in values)
+                            for values in ((s, -1, 1, -s), (1, -1, -1, 1)))
+    collinear_pivots = shape_hessian_pivots(collinear_positions, collinear_modes)
+    require(collinear_pivots == (1, 1, -1, -1), "Incorrect collinear Morse index")
+
+    z = interval(kite["base_root_interval"])
+    t = interval(kite["positive_axis_parameter_interval"])
+    half = arb(1)/2
+    kite_positions = (((t-2)/4, 0), ((t+2)/4, 0), (-t/4, z/2), (-t/4, -z/2))
+    g, h = (t-1)/(2*z), (t+1)/(2*z)
+    kite_modes = (((1, 0), (0, 0), (-half, -g), (-half, g)),
+                  ((0, 0), (1, 0), (-half, -h), (-half, h)))
+    kite_pivots = shape_hessian_pivots(kite_positions, kite_modes)
+    require(kite_pivots.count(-1) == 1, "Incorrect concave kite Morse index")
+    return collinear_pivots, kite_pivots
 
 
 def quadratic_generators(prime, geometry, count):
@@ -91,6 +147,7 @@ def verify_triangle():
     e, a, p = sp.symbols("e a p")
     lam = 1+1/h
     hessian = sp.Matrix([[(9+3*h)/2, 18], [18, 36+4*h]])
+    require(sp.simplify(hessian.det()).is_negative, "The triangle block must have one negative mode")
     metric = sp.diag(3, 12)
     acceleration = (metric.inv()*hessian/lam).applyfunc(sp.simplify)
 
@@ -163,8 +220,10 @@ def verify_triangle():
 
 
 def main():
-    collinear_geometry_certificate()
-    isosceles_geometry_certificate()
+    collinear = collinear_geometry_certificate()
+    kite = isosceles_geometry_certificate()
+    collinear_pivots, kite_pivots = verify_morse_indices(collinear, kite)
+    print(f"Shape Hessian pivot signs, collinear {collinear_pivots}, kite {kite_pivots}")
     for name, prime, geometry, count in (
             ("collinear", COLLINEAR_PRIME, collinear_residue(COLLINEAR_PRIME, COLLINEAR_RESIDUE), 9),
             ("concave kite", ISOSCELES_PRIME, isosceles_residue(ISOSCELES_PRIME, *ISOSCELES_RESIDUE), 10)):
