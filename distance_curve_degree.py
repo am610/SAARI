@@ -1052,6 +1052,53 @@ def verify_coincident_cycle_product_sum():
                 "the higher triple-cycle signed-root terms cancel at constant order")
 
 
+def verify_adjacent_maximal_force_orders():
+    index = 5
+    order = 1
+    binary_multiplier = Rational((2*index-order)*index**2, 2*order*(index**2-order**2))
+    require(binary_multiplier == Rational(75, 16) and binary_multiplier-1 != Rational(9, 4),
+            "the two matched exterior pole orders give incompatible binary coefficients")
+
+    frequency, scale = symbols("frequency scale")
+    even_matrix = Matrix([[(1-frequency)**2+scale, 3*scale],
+                          [3*scale, (1+frequency)**2+scale]])
+    require(expand(even_matrix.det()-frequency**4-2*(scale-1)*frequency**2
+                   -1-2*scale+8*scale**2) == 0,
+            "the even triangle determinant is nonzero before either exterior order")
+    require(Rational(1, 81)+Rational(2, 9)+5-8*Rational(6, 5)**2 < 0,
+            "the even determinant has a uniform negative bound")
+    for odd_scale in (Rational(3, 4), Rational(5, 4)):
+        ratio = -(75+32*odd_scale)/225
+        exterior = -Rational(36, 25)*odd_scale*ratio-Rational(3, 2)*(3+ratio)
+        quadratic = (-Rational(9, 4)+3*odd_scale/4)*ratio+Rational(27, 16)*(1+ratio)**2
+        require(Rational(99, 16)*exterior < 0 < quadratic,
+                "the center force and the stationary triangle functional have opposite coefficients")
+
+
+def verify_simple_coincident_center_phase():
+    phase, time_squared, first, second, residue = symbols("phase time_squared first second residue")
+    center_plus = -2*time_squared*(1+phase)*second
+    center_minus = -2*time_squared*(1-phase)*first
+    first_sum = center_minus+center_plus
+    second_sum = -phase*(center_minus-center_plus)
+    real_part = first+second
+    imaginary_part = second-first
+    for balance in (
+        first_sum+2*time_squared*(real_part+phase*imaginary_part),
+        second_sum+2*time_squared*(-real_part+phase*imaginary_part),
+        second_sum-first_sum-4*time_squared*real_part,
+        -2*center_plus*center_minus+16*time_squared**2*first*second,
+    ):
+        require(rem(expand(balance), phase**2+1, phase) == 0,
+                "the simple coincident-center force fixes the two polar sum phases")
+    first_inverse = (2-residue)**-2
+    second_inverse = (2+residue)**-2
+    require(cancel((second_inverse-first_inverse)/(first_inverse+second_inverse)
+                   +4*residue/(4+residue**2)) == 0
+            and Rational(48, 73)**2 > Rational(1, 3),
+            "the cube of the polar sum ratio is nonreal at the required angles")
+
+
 def verify_cycle_index_ratio():
     pole, ratio = symbols("pole ratio", nonzero=True)
     slow_index = ratio*pole
@@ -1213,6 +1260,8 @@ if __name__ == "__main__":
     verify_eight_simple_cycle_counts()
     verify_nine_simple_cycle_coincidence()
     verify_coincident_cycle_product_sum()
+    verify_adjacent_maximal_force_orders()
+    verify_simple_coincident_center_phase()
     verify_cycle_index_ratio()
     verify_normalization_pole_obstructions()
     verify_second_cycle_correction()

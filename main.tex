@@ -52,9 +52,9 @@ At degree twelve every positive mass
 vector requires at least three distances to vanish together at a finite complex point
 of the normalized curve. For four equal masses, no distance can vanish
 at a point of the normalized curve where another distance has a pole.
-If all infinity pairs are simple, their supports must all be cycles.
-With a simple infinity point, an equal-mass orbit curve must have a
-finite point at which at least three distances vanish. The final
+Every infinity pair of an equal-mass orbit curve is simple and has
+cycle support. Such a curve must have a finite point at which at
+least three distances vanish. The final
 degree-sixteen exclusion uses a conic involution, and the degree-twenty
 exclusion uses conic identities and the signs of real divisor ratios.
 For four unit masses,
@@ -15457,6 +15457,408 @@ positive real bounded lengths. Therefore
 the squared-distance degree of any
 nonrigid equal-mass orbit with a
 one-dimensional closure is at least forty.
+
+\section{No support with exactly two adjacent maximal poles}
+\label{sec:no-adjacent-maximal-poles}
+
+We take unit masses and exclude the two
+no-zero supports with adjacent maximal
+poles at every order $n$. The support and
+leading circular exponents are those of
+Section~\ref{sec:degree-sixteen-triple-pair}.
+Use logarithmic time $dt=T\,dz/z$ and
+inertial coordinates.
+
+\paragraph{Only the binary $23$ is finite.}
+The orders of $24,34$ are $m$, and the
+order of $14$ is $j$, with $2n-2m=3j$.
+Let $r_0$ be the limit of $r_{23}$ and
+$p$ the leading coefficient of its large
+circular component. The binary index is
+$\nu=2n$ and $T^2=-\nu^2r_0^3/2$.
+Write $Y$ for body $4$ relative to the
+binary center, with leading minus term
+$v z^{2n-2m}$. For the leading coefficients
+$a,b$ of $r_{24},r_{34}$ we have
+$a^2=-pv/2$, $b^2=pv/2$, and
+$S=1/a+1/b$ is nonzero.
+
+The external relative force ratios on the
+finite binary have orders at least $3m$
+in plus and $m$ in minus. In minus the
+order-$m$ coefficient is $-2S/r_0^2$,
+as in the quadruple calculation of
+Section~\ref{sec:degree-thirty-two-reduced}.
+The binary matrix is nonsingular below
+order $m$, since its determinant at
+relative order $k$ is $k^2(k^2-\nu^2)$.
+Thus $r_{23}-r_0=O(z^m)$. If $j<m$,
+constancy of potential fails already at
+order $j$ from the term on $14$.
+At order $m$ the distance correction
+$r_m$ follows from the same binary matrix:
+\[
+ \frac{r_m}{r_0^2}
+ =\frac{(2\nu-m)\nu^2}{2m(\nu^2-m^2)}S .
+\]
+The multiplier exceeds $(2\nu-m)/(2m)>1$.
+If $j>m$ this contradicts the potential
+equation $r_m/r_0^2=S$.
+
+If $j=m$, then $2n=5m$ and the multiplier
+is $75/16$. For the leading length $c$
+on $14$, the potential then requires
+$1/c=(59/16)S$. Write $W$ for the
+separation of body $1$ from the center of
+$234$, with nonzero minus limit $w$.
+The order-$3m$ minus equation for $Y$
+gives $9m^2 v/T^2=w/c^3$. In plus,
+the forces on body $4$ from $2,3$
+at order $-2m$ give
+$p(a^{-3}-b^{-3})/2=-S/v$. Subtracting
+the binary center force multiplies this
+by $3/2$. Thus the leading plus
+coefficient of $Y$ is
+$y=-3T^2 S/(8m^2 v)$. Since the vector
+on $14$ is $W-2Y/3$, its squared
+coefficient is $c^2=-2yw/3$. Substitution
+gives $1/c=(9/4)S$, a contradiction.
+
+\paragraph{The triangle $234$ is finite.}
+Let $m$ be the order of $14$, with
+$3m>2n$ and $m<n$. Keep $\nu=2n$.
+The limiting lengths of $24,34$ are both
+$d_0>0$, and that of $23$ is $2\sigma d_0$,
+where $\sigma=\pm1$. Scale the circular
+coordinates so that the leading centered
+vectors at exponents $-\nu,\nu$ are both
+$X=d_0(1,-1,0)$. The weighted triangle
+Laplacian has eigenvalue $a_0/d_0^3$ on
+$X$, where $a_0=1+\sigma/4$, and
+eigenvalue $3/d_0^3$ on the centered
+line spanned by $(1,1,-2)$. Call these
+the odd and even lines, respectively,
+under exchange of bodies $2,3$.
+We have $\nu^2/T^2=-a_0/d_0^3$.
+
+Because $W$ is bounded and the minus
+difference on $14$ has a nonzero limit,
+the plus coefficient of body $4$ first
+appears at relative order $k_1=2(n-m)$.
+The first exterior force on the scaled
+triangle has relative order $k_0=3m-2n$
+in minus, on the even line from $14$.
+The exterior plus force has higher order
+than $k_1$. At a relative order $k$
+with earlier corrections zero, the two
+internal force corrections are
+$D(X_k+3Y_k)/2$ and $D(3X_k+Y_k)/2$,
+where $D$ is the weighted Laplacian.
+On the odd line the determinant is the
+binary determinant $k^2(k^2-\nu^2)$.
+On the even line, put $t=k/\nu$ and
+$C=3/(2a_0)$. The determinant divided
+by $\nu^4$ is
+\[
+ t^4+2(C-1)t^2+1+2C-8C^2 .
+\]
+This is negative for $0<t\le k_1/\nu<1/3$
+and $C\in\{6/5,2\}$. Thus all corrections
+below $\min(k_0,k_1)$ vanish. If $k_1<k_0$,
+the homogeneous equation would also make
+the coefficient of body $4$ zero at $k_1$.
+If $k_0<k_1$, its plus equation forces the
+even minus correction to vanish, leaving
+the nonzero exterior force unmatched.
+Therefore $k=k_0=k_1$, so $m=4n/5$ and
+$k=m/2=\nu/5$.
+
+At this order the corrections lie on
+the even line. Denote their body-$4$
+entries by $x,y$, with $x\ne0$, and
+put $\gamma=y/x$. Let $w$ be the
+nonzero minus limit of the exterior
+separation and $c$ the leading signed
+length on $14$. The squared length gives
+$c^2=-xw$. The plus and minus equations
+at body $4$ give, respectively,
+\[
+ \gamma=-\frac{75+32a_0}{225},\qquad
+ \frac{x}{d_0^3}M=\frac{2w}{3c^3},\qquad
+ M=-\frac{36a_0}{25}\gamma-\frac32(3+\gamma).
+\]
+In particular $1/c=-3M x^2/(2d_0^3)$.
+Both possible values of $M$ are negative.
+
+Let $I_{\rm tri},U_{\rm tri}$ be the
+centered triangle inertia and its
+partial potential. At order $m$, the
+potential equation gives $U_{{\rm tri},m}=-1/c$.
+The order-$m$ exterior plus force is
+$4x/(3c^3)$ in the center equation, and
+the exterior minus coordinate has no
+correction at that order. Multiplying
+its plus acceleration coefficient by
+$T^2/m^2$ and using the center mass
+factor $3/4$ gives
+$I_{{\rm tri},m}=T^2/(m^2 c)$.
+Thus the order-$m$ coefficient of
+$U_{\rm tri}+a_0 I_{\rm tri}/(2d_0^3)$
+is $-33/(8c)$.
+
+The differential of this combination
+at the leading shape is zero, because
+its centered force is $-a_0 X/d_0^3$
+in both circular directions. Hence the
+same coefficient comes from the quadratic
+terms in the order-$k$ even corrections.
+The inertia term there is $3xy/2$.
+For the potential, only the equal edges
+change to this order quadratically; their
+squared lengths have first changes
+$\pm3d_0(x+y)/2$ and second quadratic
+change $9xy/4$. Expanding their inverse
+lengths gives the combination coefficient
+\[
+ \frac{x^2}{d_0^3}
+ \left[\left(-\frac94+\frac{3a_0}4\right)\gamma
+       +\frac{27}{16}(1+\gamma)^2\right].
+\]
+The bracket is positive because $\gamma<0$
+and $a_0<3$. On substituting $1/c$,
+the other coefficient $-33/(8c)$ equals
+$99 M x^2/(16d_0^3)$, whose normalized
+real factor is negative. This contradiction
+excludes the finite triangle support.
+
+\section{Every equal-mass pole cycle is simple}
+\label{sec:no-repeated-pole-cycles}
+
+A repeated cycle must have coincident
+leading centers by the normalization
+argument. We show that it cannot coexist
+with a different type of infinity support.
+When its center separation has a lower
+pole of order $0<\ell<n$, its invariant is
+\[
+ J_-(x)=\tfrac12(1+x^{-2})(1-x)^2,
+ \qquad x=\bigl((n+\ell)/(n-\ell)\bigr)^{1/3}>1.
+\]
+For a holomorphic center separation,
+Section~\ref{sec:pole-normalization} requires
+$W(0)=0$ and integral $\theta=i\Theta$,
+since the other cases make the pair simple.
+The bounded lengths are positive real and
+their normalized sum is $p>9$. The two
+indices $n\pm\theta$ are nonzero integers.
+Then $x>1$ is the cube root of the ratio
+of their larger and smaller absolute values.
+The two orientations give $J_-(x)$ if
+the indices have the same sign, and
+$J_+(x)=\tfrac12(1+x^{-2})(1+x)^2$ if
+they have opposite signs. This follows by
+adding the binary angular momenta, whose
+squares are the bounded lengths divided
+by two. In the latter case $J=p/2+\sqrt p$
+is greater than $9/2$.
+
+Write $s=x^3>1$, a rational number.
+The two values have expansions
+\[
+ J_\pm(x)=1+\left(\pm1+\frac1{2s}\right)x
+              +\left(\frac12\pm\frac1s\right)x^2.
+\]
+A rational value would require $x$ rational,
+since otherwise $1,x,x^2$ are independent
+over the rationals and the coefficient of
+$x$ is nonzero. For $J=4$ or $9$, the
+equation for rational $x$ is monic integral,
+with constant coefficient one after
+multiplying by $2x^2$. Its only possible
+rational roots are $1,-1$, impossible.
+
+The different-center value
+$J_d=1+\beta+5\beta^2/8$ is less than
+$9/2$ and so could only equal $J_-(x)$.
+Such an equality would give
+$\mathbb Q(x)=\mathbb Q(\beta)$, both of
+degree three. Over the cube roots of
+unity, the automorphism sending $\beta$
+to $\omega\beta$ must send $x$ to one of
+$x,\omega x,\omega^2x$, since $x^3$ is
+rational. The vectors $1,\beta,\beta^2$
+are independent over $\mathbb Q(\omega)$,
+so $x$ is a positive rational multiple
+of $\beta$ or $\beta^2$. In either case
+its linear term in $J_-(x)$ gives a
+negative coefficient on that basis
+element, whereas both coefficients in
+$J_d$ are positive. This is impossible.
+
+An ordinary star gives $J=9$, a pair
+with complementary maxima and a lower
+group gives $J=4$, and a different-center
+cycle gives $J_d$. Adjacent maxima, pure
+complementary poles and mixed pole-zero
+supports are already excluded. Hence a
+repeated cycle would force all infinity
+pairs to be coincident-center cycles.
+The repeated cycle has real bounded
+lengths, so Section~\ref{sec:coincident-cycle-products}
+contradicts positivity of the complementary
+products. This excludes every repeated cycle.
+
+\section{No repeated infinity pair for four equal masses}
+\label{sec:no-repeated-equal-mass-infinity}
+
+We calculate two phase coefficients for
+a simple coincident-center cycle with
+$W(0)=0$ and $J<9/2$, then use them to
+exclude complementary maxima with a
+lower polar group. That is the only
+remaining repeated support.
+
+\paragraph{The leading canceled sums at a simple cycle.}
+The two indices are $1\pm\theta$, with
+$\theta=i\Theta$ real because their squared
+ratio is positive and their sum is two.
+Their normalized positive lengths have
+sum $p>9$ and product $p$. The angular
+momentum must use the opposite-orientation
+value $p/2-\sqrt p$, since the other
+exceeds $9/2$. Hence $|\theta|<1$.
+The length ratio $t\ge1$ satisfies
+$2+t+t^{-1}=p>9$, giving $t>6$ and
+$|\theta|=(t^{3/2}-1)/(t^{3/2}+1)>3/4$.
+
+Choose the rotation gauge with circular
+factors $z^{\pm\theta}$ and logarithmic
+time $dt=T\,dz/z$. Write $P,Q$ for the
+leading $u^+,v^-$ coefficients in the
+moving frame. The crossing vectors are
+$W+(\sigma u-\varepsilon v)/2$ for endpoint
+signs $\sigma,\varepsilon$. The signed
+coefficients for the two choices with
+$\sigma=1$ are $a,b$ with $a^2=-PQ/4$
+and $\rho=b/a=\pm i$. Those at the
+opposite corners are $-a,-b$.
+The center force is the negative sum
+of the four corresponding vector terms
+divided by signed cubes. At order two
+it gives
+\[
+ W_2^+=-T^2 P a^{-3}(1+\rho)B,
+ \qquad W_2^-=T^2 Q a^{-3}(1-\rho)A,
+ \quad A=(2-\theta)^{-2},\quad B=(2+\theta)^{-2}.
+\]
+Put $C=A+B$ and $D=B-A$. In the two
+polar groups the leading coefficients
+of their sums at order two are
+\[
+ H_a=-2T^2a^{-2}(C+\rho D),\qquad
+ H_b=-2T^2a^{-2}(-C+\rho D).
+\]
+Indeed the squared differences pair $W$
+with $u-v$ and $u+v$, and the signed
+length differences have leading coefficients
+$2a$ and $2b$. In particular their ratio
+is nonreal, and its cube is nonreal as
+well. To see the latter, note that
+$|D/C|=4|\theta|/(4+\theta^2)$ lies
+strictly between $48/73$ and $4/5$.
+The imaginary part of the cube of
+$(1+i\eta)/(1-i\eta)$ is proportional
+to $\eta(3-\eta^2)(1-3\eta^2)$, which
+does not vanish for $|\eta|$ in this range.
+
+We also record the bounded distance
+corrections at order four. The exterior
+partial potential coefficient is
+$(H_b-H_a)/a^2=4T^2 a^{-4}C$, while
+the bounded square sum coefficient is
+$-2W_2^+W_2^-=-16T^4 a^{-4}AB$ by
+inertia. Since $T^2$ is real by the binary
+equations, the order-four coefficients of
+the two bounded distances are real multiples
+of $a^{-4}$. The linear system from their
+squared and reciprocal sums is nonsingular
+at positive distinct lengths, and at least
+one correction is nonzero by the exterior
+partial potential coefficient.
+
+\paragraph{Complementary maxima with a lower group.}
+Suppose there is a pair of this type.
+Its invariant is $J=4$. All other pairs
+are either of the same type or are simple
+coincident-center cycles with $W(0)=0$.
+Write $c$ for the number of pairs of the
+first type and $f$ for the number of
+simple cycles. At a pair of the first
+type all complementary square sums $G_i$
+are holomorphic. Write $n,m$ for the
+maximal and lower orders. In its bounded
+group $G_i=G_0+O(z^m)$ with $G_0=8/U^2$.
+In the lower polar group the limit is
+$2I-G_0$, since its square sum is
+$2\|W\|^2+\|u-v\|^2/2$ with the latter
+term vanishing. The maximal group's
+square sum has limit $2I$ by inertia.
+These three values are distinct since
+$K\ge54$.
+
+If $f=0$ all three square sums would be
+constant. A group bounded at any pair
+would have constant square sum $G_0$,
+which already makes its physical potential
+contribution at least $U$. Thus $f>0$.
+
+At a simple cycle the bounded group's
+square sum differs from $2I$ by $O(z^4)$
+and the other two square sums have double
+poles. If no $G_i$ were identically $2I$,
+the total pole degree of the three
+functions $G_i-2I$ would be $8f$, but
+their zeros at the simple cycles alone
+already account for $8f$. Each of the
+$c$ complementary pairs supplies extra
+zeros on its maximal group. Thus one
+group has $G_i=2I$ identically. It must
+be bounded at every simple cycle and
+maximal at each complementary pair.
+
+In the other two groups let $\mathcal B_j$
+count the complementary pairs where group
+$j$ is bounded, with weight $m$ for each
+pair. Let $\mathcal C$ be the sum of the
+simple cycle pairs. Each $h_j$ has poles
+of order $m$ when its group is lower polar,
+and double zeros at least at the simple
+cycles. With both groups counted, this
+requires $\sum m\ge4f$. Each $G_j-G_0$
+has double poles only at the simple
+cycles and zeros of order at least $m$
+when bounded at the complementary pairs.
+This gives $\sum m\le4f$. Equality gives
+the exact divisors, for the two labels
+$j,k$,
+\[
+ \operatorname{div}(h_j)=2\mathcal C-\mathcal B_k,
+ \qquad
+ \operatorname{div}(G_j-G_0)=\mathcal B_j-2\mathcal C.
+\]
+The functions $h_k(G_j-G_0)$ and
+$h_j(G_k-G_0)$ are therefore nonzero
+real constants. Yet at a simple cycle
+their ratio tends to $-H_k/H_j$, because
+the leading square sums are opposite.
+The phase calculation makes this ratio
+nonreal. This excludes complementary
+maxima with a lower group.
+
+Every infinity pair is now simple, so
+Section~\ref{sec:reduced-equal-mass-cycles}
+leaves only cycles with at least one
+different-center pair, in every degree.
 
 \section{Bounds on the orders of distance zeros at infinity}
 \label{sec:extremal-infinity-zero-orders}
