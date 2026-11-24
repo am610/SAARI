@@ -330,6 +330,42 @@ def verify_eight_triangular_points():
             "the potential and inertia odd parts leave a nonzero term at C")
 
 
+def verify_four_triangular_points():
+    edges = tuple(combinations(range(4), 2))
+    groups = tuple((edge, tuple(i for i in range(4) if i not in edge))
+                   for edge in edges if 0 in edge)
+    stars = tuple(frozenset(edge for edge in edges if i in edge) for i in range(4))
+    nonstar_supports = tuple(frozenset(edge for group in selection for edge in group)
+                             for count in (1, 2) for selection in combinations(groups, count))
+    surviving_patterns = set()
+    for omissions in combinations_with_replacement(range(4), 4):
+        for supports in combinations_with_replacement(stars+nonstar_supports, 3):
+            pole_degrees = {edge: 2*sum(edge in support for support in supports) for edge in edges}
+            shared_zeros = {
+                edge: degree-sum(omitted not in edge for omitted in omissions)
+                for edge, degree in pole_degrees.items()
+            }
+            if any(shared_zeros[left] != shared_zeros[right] or shared_zeros[left] < 0
+                   for left, right in groups):
+                continue
+            star_supports = [support for support in supports if support in stars]
+            if sum(degree == 0 for degree in pole_degrees.values()) > 1:
+                continue
+            if any(degree == 2 and sum(edge not in star for star in star_supports) >= 2
+                   for edge, degree in pole_degrees.items()):
+                continue
+            if star_supports:
+                require(len(star_supports) == 2, "only two stars can occur")
+                shared_poles = star_supports[0] & star_supports[1]
+                common_triangle_edges = frozenset(edge for edge in edges if not set(edge) & set(omissions))
+                require(len(shared_poles) == 1 and shared_poles == common_triangle_edges,
+                        "both stars contain the common triangle edge")
+                surviving_patterns.add(tuple(sorted(map(len, supports))))
+            else:
+                require(omissions == tuple(range(4)), "each body is omitted once in the absence of stars")
+    require(surviving_patterns == {(2, 3, 3), (3, 3, 4)}, "the two pole patterns with stars")
+
+
 if __name__ == "__main__":
     verify_quadratic_pairing()
     verify_partner_count()
@@ -350,4 +386,5 @@ if __name__ == "__main__":
     verify_six_triangular_points()
     verify_binary_infinity()
     verify_eight_triangular_points()
+    verify_four_triangular_points()
     print("Verified the degree-twelve pole and zero restrictions, planar identities, and triangle counts.")

@@ -51,9 +51,9 @@ twelve. At degree twelve and for any positive masses, at least three
 distances must vanish together at a finite complex point of the
 normalized curve. For four equal masses at degree twelve, if all
 distance zeros are finite then there are at least four such triangular
-points. With simple poles and eight triangles, the only surviving
-positive-genus case is elliptic at one algebraic pair of normalized
-invariants. For four unit masses,
+points. With a reduced infinity divisor and all zeros finite, the four
+triangular points must be real and rational normalization is excluded.
+For four unit masses,
 a three-dimensional algebraic closure of the squared distances requires
 one of finitely many algebraic pairs of normalized potential and
 angular momentum.
@@ -6846,6 +6846,159 @@ above exclude six points as well. Thus for four equal
 masses, all distance zeros finite, and reduced infinity
 divisor, the degree-twelve case requires exactly four
 triangular points.
+
+\section{Four triangles with finite zeros and simple poles}
+\label{sec:four-triangle-poles}
+
+For four equal masses at degree twelve, assume all
+distance zeros are finite and the infinity divisor is
+reduced. Then the four triangular points are real,
+one for each omitted body. This excludes rational
+normalization.
+
+\paragraph{Two simple poles must be complementary.}
+Suppose only $r_{12}$ and $r_{13}$ have simple poles
+at an infinity point, with all other distances finite
+and nonzero. Multiply the squared distances by $z^2$
+for a local parameter $z$. The limiting squares on
+$12,13$ are nonzero and opposite by inertia. All
+other limiting squares vanish. A planar complex
+configuration realizing these leading squares has
+bodies $2,3,4$ sharing one circular coordinate.
+Indeed their mutual squares are zero, and bodies $2$
+and $3$ are distinct because their squared distances
+from body $1$ differ. Choose their shared coordinate
+to be the minus coordinate. Body $1$ has different
+minus coordinate and shares its plus coordinate with
+body $4$. The opposite nonzero squares place the plus
+coordinates of $2,3$ symmetrically about that of $1$.
+Centering gives leading plus and minus vectors
+\[
+ P=(0,p,-p,0),\qquad M=(-3w,w,w,w),\qquad pw\ne0.
+\]
+The limiting configuration has rank two, so the
+moving-frame reconstruction of
+Section~\ref{sec:simple-star-poles} is Laurent in $z$.
+Write $Q^+=P/z+P_0+O(z)$ and $Q^-=M/z+M_0+O(z)$.
+The finite edges of the triangle $234$ imply that
+$(M_0)_2=(M_0)_3=(M_0)_4$, hence $P\cdot M_0=0$.
+The coefficient of $z^{-1}$ in the inertia gives
+$P_0\cdot M=0$ as well. Therefore the angular form
+$\langle JQ,Q_z\rangle_m$ has no double pole.
+The squared frame derivative has pole order at most
+two as in Section~\ref{sec:simple-star-poles}. The
+time differential has at most a simple pole, and the
+bounded inverse-cube continuation argument from that
+section excludes finite time. Thus $dt/dz=T/z+O(1)$
+and $d\theta/dz=\Theta/z+O(1)$, with $T\ne0$.
+
+In the minus component each leading inertial
+coordinate has exponent $-1-i\Theta$. Its acceleration
+has leading coefficient obtained by multiplying
+$M_i$ by $(-1-i\Theta)^2/T^2$, after removing the
+common rotation factor. At bodies $2,3$ the only
+finite-edge forces come from $234$ and have zero
+minus coefficient at order $z^{-1}$, because $M$
+is constant there. Their equations force the multiplier
+to vanish since $w\ne0$. At body $1$, the finite
+edge $14$ gives the nonzero coefficient $4w/r_{14}(0)^3$.
+This contradicts its equation.
+
+\paragraph{The number of stars.}
+At a two- or four-pole pair, the poles occur in
+complete complementary groups by the preceding
+calculation and Section~\ref{sec:count-poles-infinity}.
+At a three-pole pair they form a star. Within each
+group, the difference of the two pole degrees equals
+the difference of their triangular zero counts,
+because the other zeros are shared.
+
+If there is exactly one star pair, the three star
+edges each have three triangular zeros and their
+companions have one each. Label the star center $4$
+and let $n_i$ count triangles omitting body $i$.
+For each edge $ij$ outside the star, $4-n_i-n_j=1$.
+The three such equations give $n_1=n_2=n_3=3/2$,
+a contradiction. If there are three stars, the two
+pole degrees in each group sum to six. If both are
+positive, one distance has degree two and equals
+$3/U$ at the two other star pairs. A degree-two
+function cannot take this value at four distinct
+points, so each group contains a constant distance.
+Two constant distances already force rigidity.
+
+\paragraph{Two stars and a third pair with two poles.}
+Let the stars be $A,B$ and the third pair $C$.
+Any group whose same member has a pole at both
+stars is finite at $C$. Otherwise the companion would
+have pole divisor $C$, of degree two, and would equal
+$3/U$ at both star pairs. Thus the two stars have
+distinct centers, since otherwise $C$ would have no
+poles. Name the centers $3$ at $A$ and $4$ at $B$.
+The common star edge is $34$, and $r_{12}=3/U$.
+Each of the other groups has equal pole degrees for
+its two members. The four triangles all contain $34$
+and omit bodies $1,2$ twice each. Let $S,T$ be the
+degree-two divisors of triangles omitting bodies $1,2$,
+respectively, whether or not the points are conjugate.
+
+Label the group absent at $C$ by $13,24$. Put $d=3/U$
+and $f=r_{13}-d$. It has divisor $B-A$, since $r_{13}$
+is bounded with value $d$ at $B$ and has exactly the
+two simple poles at $A$. Likewise $r_{24}-d$ is a
+nonzero real multiple of $1/f$. The product $r_{13}r_{24}$
+has divisor $S+T-A-B$, equal to that of $r_{34}$,
+so $r_{34}$ is a constant multiple of the product.
+These four distances thus belong to $\mathbb C(f)$.
+
+Let $r=r_{23}$, $b=r_{14}$, and $g=rb$. Their partial
+potential $H=1/r+1/b$ and sum of squares $K=r^2+b^2$
+belong to $\mathbb C(f)$ by constancy of potential and
+inertia. Then $(Hg)^2-2g=K$. The map $f$ has degree
+two, with involution $\iota$. If $g$ is not invariant,
+the quadratic gives $g+g\circ\iota=2/H^2$.
+At the two conjugate points of $A$ the leading ratios
+$r/f$ are the two nonreal cube-root phases by the star
+calculation. The bounded member $b$ has value $d$
+there. Because $\iota$ exchanges the two simple
+poles of $f$, $(g+g\circ\iota)/f$ tends to $-d$ at $A$.
+But $H$ tends to $1/d$ there, so $2/(fH^2)$ tends to
+zero. Hence $g$ is invariant and so is $r+b=Hg$.
+The involution must fix the two distances individually,
+since only $r$ has a pole at $A$. All distances are
+then invariant, contrary to generation of the function
+field of the normalization.
+
+\paragraph{Two stars and a third pair with four poles.}
+Both split groups have poles at $C$. Each distance
+in these groups has degree four and two triangular
+zeros, so each group has two shared double-zero
+points. At a star $UL^2=9$, so the four-pole pair
+has identical leading centers. Also $\Theta\ne0$
+there since $\Theta=0$ would give $UL^2=0$ or $3/2$.
+As in the mixed eight-triangle calculation, the
+center separation is $O(z)$ in the moving frame
+and the two polar group sums vanish at $C$.
+Each group sum also vanishes to order at least two
+at both shared double zeros, since
+$r+b=rb(1/r+1/b)$ and the partial potential is
+holomorphic at such a point. This gives at least
+six zeros, but the pole divisor of either sum is
+$A+B$, of degree four. This excludes two stars.
+
+\paragraph{Four real triangle points.}
+With no stars the members of every group have equal
+pole degrees. Each edge therefore has two triangular
+zeros, so $4-n_i-n_j=2$ for every edge $ij$. This
+gives $n_i=1$ for every body. Conjugation preserves
+the triangle label, so all four points are real.
+The rational normalization has connected real locus
+and no real poles. From the positive physical arc,
+a first zero anywhere along the real locus would
+make the potential diverge. Hence rational
+normalization is impossible. In positive genus the
+four triangle points must lie outside the real
+component of the physical arc.
 
 \section{Two fixed distances between disjoint pairs}
 \label{sec:fixed-disjoint-pairs}
