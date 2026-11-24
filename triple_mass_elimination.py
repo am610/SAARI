@@ -133,11 +133,27 @@ def elimination_input(series, substitutions, fast_equal, signs):
         polynomials[name] = equation
     if not uniform:
         polynomials["R2"] = clear_polynomial(equations["resonance 2"], substitutions)
+    if alternating:
+        fourth = coefficients_in_center(polynomials["f"])
+        require(set(fourth) == {0, 1}, "Inertia at order four is affine in the real center")
+        polynomials["centerfourth"] = fourth[1]
+        checks.append("gcd(mass_norm(resultant(R2,centerfourth,q)),"
+                      "mass_norm(resultant(R2b,centerfourthb,q)))")
+    if uniform and not fast_equal:
+        fifth = polynomials["g"]
+        powers = {amp for amp, _, _, _ in fifth}
+        require(min(powers) == 0 and max(powers) == 4,
+                "Fifth-order inertia has full Laurent span in the squared amplitude")
+        for name, power in (("lowg", 0), ("highg", 4)):
+            polynomials[name] = POLYNOMIALS({(0, center, radius, mass): coefficient
+                                            for (amp, center, radius, mass), coefficient in fifth.items()
+                                            if amp == power})
+            checks.append(f"gcd(mass_norm({name}),mass_norm({name}b))")
 
     source = ["ring rr=(0,I),(q,C,u,l),lp;", "minpoly=I^2+1;"]
     for name, value in polynomials.items():
         source.append(f"poly {name}={singular_polynomial(value)};")
-        if name == "centerterm" or (alternating and name in ("R2", "f")):
+        if name in ("centerterm", "centerfourth", "lowg", "highg") or (alternating and name in ("R2", "f")):
             source.append(f"poly {name}b={singular_polynomial(value, conjugated=True)};")
     source.extend((
         "proc strip(poly p, poly allowed)",

@@ -29,7 +29,7 @@ The conjecture also holds for every mass vector in the doubly
 repeated family $(a,a,b,b)$ with $a,b>0$.
 It also holds for every triply repeated mass vector $(a,a,a,b)$
 with $a,b>0$.
-There is an open neighborhood of the doubly repeated family
+There is an open neighborhood of both repeated mass families
 on which the conjecture holds. For masses $(a,a,b,c)$ it holds
 outside a proper algebraic subset of that mass family.
 
@@ -12232,6 +12232,81 @@ are rational functions of
 $\lambda,\beta$ and the slow pair
 mass fraction, with the constant $i$.
 
+\paragraph{Explicit coefficients for arbitrary masses.}
+Let $\eta=m_4/M_B$, let $e_j$ be one
+on an opposite-sign row and zero
+on a uniform row, and write $\mu_A,\mu_B$
+for the two reduced masses.
+The full second-order residual, with
+the sign given by the second matrix row
+minus its forcing, is
+\[
+ -\frac{G\mu_B}{\mu_A}
+ \left(3q(e_1+i\lambda^5e_2)
+     +\frac{\beta^2}{q}(e_1-i\lambda^3e_2)\right).
+\]
+At order one the fast relative
+corrections satisfy $q_1=-p_1/2$.
+The resonant projection of the quadratic
+internal force is $-3p_1^2/4$.
+The cross term from $p_1$ changes the
+small-component crossing force by
+$-3p_1/2$ times its order-one value
+$q_1$, canceling the internal term.
+The first variations of the two slow
+components contribute the remaining
+terms, with a relative inverse-cube
+weight of three on the plus variation
+and one on the minus variation.
+The mass-weighted slow offset sum
+in each row is $2\mu_B e_j$.
+
+The coefficient of $C$ in third-order
+inertia is
+\[
+ \frac{7G M_B}{45}
+ \left(1-2e_1\eta+
+        i\lambda^5(1-2e_2\eta)\right).
+\]
+To compute it, write $R_3$ for the
+leading mass-weighted signed inverse
+cube sum. The center contributes
+$G R_3/18$. The fast order-three
+matrix takes a small-component
+relative force $g$ to a sum of
+relative corrections $g/15$,
+giving a contribution $G R_3/10$.
+The slow force has no dependence
+on $C$ at this order. Thus
+the center equation stays nonsingular
+for all positive masses except when
+the slow pair is equal and both rows
+have opposite signs.
+
+If both rows are uniform, the
+coefficient of $C$ in fourth-order
+inertia is independent of $q$.
+The two extreme Laurent coefficients
+after eliminating $C$ are
+\[
+ [q^3]\,I_4=\frac{11G\mu_B}{256}(2\eta-1)(1+i\lambda^9),
+ \qquad
+ [q^{-3}]\,I_4=\frac{13G\mu_B}{256}
+       \beta^6(2\eta-1)(1-i\lambda^3).
+\]
+In fact the first slow moment
+vanishes in each row, so the extremes
+come from the third slow moment.
+The order-four fast matrix gives
+zero inertia response to the
+small-component force. The slow
+matrix and the center term give
+the indicated two coefficients.
+The exact checks for all these
+identities with the mass parameters
+symbolic are in
+\path{general_cycle_coefficients.py}.
+
 \paragraph{An exact exclusion and its persistence.}
 At masses $(1,1,4,4)$ the mixed pairing
 has $\lambda=2$ and $\beta=4^{1/3}$.
@@ -12998,7 +13073,7 @@ cycle poles were excluded. The
 distances therefore remain constant
 and give a relative equilibrium.
 
-\section{Stability near two repeated pairs and generic rigidity with one}
+\section{Stability near repeated mass families}
 \label{sec:single-repetition}
 
 \paragraph{One repeated pair.}
@@ -13160,6 +13235,146 @@ Section~\ref{sec:near-equal-saari}.
 Taking these neighborhoods
 over all $a,b>0$ proves the
 open-neighborhood assertion.
+
+\paragraph{An open neighborhood of the triply repeated family.}
+Fix $(a,a,a,b)$ with $a\ne b$.
+In every bounded partition one
+pair has masses tending to equality
+and the other has two distinct
+limiting masses. Coinciding scaled
+centers are impossible nearby
+because of the distinct masses
+in the latter pair.
+
+For equal indices, normalize
+the leading plus coefficients
+to have maximum absolute value one.
+If the coefficient of the unequal
+pair tends to zero, potential
+cancellation requires the unequal
+pair to have equal masses in the
+limit, as in the row argument
+above. If the coefficient of the
+equal pair tends to zero, potential
+cancellation requires opposite
+signs within each collapsed column
+of the square array. The two columns'
+nonzero limiting squares are on
+opposite real rays after rescaling.
+The differences of the two
+reciprocal cubes in each column
+are nonzero on distinct real lines.
+This contradicts the critical
+condition on the derivative with
+respect to the equal pair's
+leading coefficient. The two
+reciprocal fifth-power differences
+likewise contradict the fifth-power
+condition. If both leading
+coefficients remain nonzero, at
+most one square can tend to zero
+at the limiting mass fractions
+$(1/2,r)$ with $r\ne 1/2$.
+Its reciprocal would dominate $S$.
+
+Every remaining limit therefore
+has nonzero leading coefficients
+and squares and must be one of
+the two equal-index candidates
+in Section~\ref{sec:triple-mass-saari}.
+At each candidate the third-order
+inertia coefficient of the fast
+resonant sum is nonzero.
+After eliminating that sum the real
+fourth- and fifth-order inertia
+polynomials have a nonzero quadratic
+resultant. The same coefficient
+construction applies to the
+nearby mass profiles and all its
+coefficients are continuous at each
+candidate. The resultant stays
+nonzero there. This excludes
+the equal-index limits without
+a separate bound on the center.
+
+For unequal indices the
+nonuniform resonance bounds $q$
+away from zero and infinity in
+any converging mass sequence.
+The third-order center equation
+then keeps $C$ bounded, except
+possibly when the slower pair
+tends to equality and both rows
+have opposite signs. At that
+limit the coefficient of $C$
+in the fourth-order inertia is
+nonzero at both roots of the
+second-order resonance. The
+conjugate common divisor of
+the resultant of that coefficient
+with the resonance, after taking
+the mass norm, is checked in
+\path{triple_mass_elimination.py}.
+The coefficient is therefore
+nonzero along any such convergent
+sequence of amplitudes. The
+fourth-order inertia stays affine
+in $C$ for nearby masses, since
+$C$ enters the crossing terms first
+at relative order two, and the
+minus center component does
+not depend on it through order four.
+Thus $C$ also stays bounded
+in this case.
+
+For uniform signs, if the slower
+pair tends to unequal masses
+the two extreme fourth-order
+Laurent coefficients above
+bound $q$. If the slower pair
+tends to equality use the
+fifth-order equation after
+solving for $C$. Its Laurent
+support is in $[-4,4]$ for
+all nearby masses.
+Indeed the normalized binary
+coefficients through order two
+are independent of $q$, and
+the solved $C$ has Laurent
+degree at most two in either
+direction. Each normalized
+crossing coefficient through
+relative order four has
+Laurent degrees bounded by
+its order. The center shifts
+$1,3$ and the binary shifts
+then bound the fifth inertia
+degrees by four, including
+the product of $C$ with the
+minus center correction.
+Both extreme coefficients
+are nonzero at every
+triply repeated limit with
+unequal ratio, by the
+mass norm and conjugate divisor
+checks in the same verifier.
+Consequently $q$ stays in a
+compact annulus and $C$
+stays bounded.
+
+All these hypothetical limits
+would satisfy the exact
+obstructions at the fixed
+triply repeated mass vector.
+The limiting center is real
+because the centers along the
+sequence are real.
+Hence none of the three bounded
+partitions can occur at nearby
+masses. The signed-distance curve
+would have no poles, giving
+rigidity in an open neighborhood
+of $(a,a,a,b)$.
 
 \section{The indices at coinciding-center cycles}
 \label{sec:coinciding-center-indices}

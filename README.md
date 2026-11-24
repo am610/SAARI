@@ -6,7 +6,7 @@ The conjecture also holds for the doubly repeated family `(a,a,b,b)` at every po
 
 The conjecture holds for triply repeated masses `(a,a,a,b)` at every positive ratio. The [equal-index](triple_equal_index_elimination.py) and [unequal-index](triple_mass_elimination.py) verifiers exclude all complex cycles in this family.
 
-Rigidity persists on an open neighborhood of every doubly repeated vector. Within the single-repetition family `(a,a,b,c)`, it holds outside a proper algebraic subset of the two mass ratios.
+Rigidity persists on an open neighborhood of every doubly or triply repeated vector. Within the single-repetition family `(a,a,b,c)`, it holds outside a proper algebraic subset of the two mass ratios.
 
 The [working manuscript](main.tex) gives the proof through algebraic dimension, complex boundary geometry, and the binary Newton equations. The exact calculations below also record the finite-order results. At every nonsquare rectangle or rhombus of equal masses, no centered real planar velocity satisfies the first ten inertia conditions. At the square, the first four conditions force circular rigid rotation. The order-seven analytic determinant excludes an open dense subset of the joint shape and mass space.
 
