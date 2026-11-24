@@ -3712,6 +3712,49 @@ The verifier checks that the five retained columns span three
 dimensions and all ten inequalities hold strictly in the explicit
 box where the projected speed bound fails.
 
+\paragraph{Restrictions when several rates attain the maximum.}
+Write $r_{ij}=|z_i-z_j|$, $B_{ij}=\mathcal D P_{ij}+\sigma P_{ij}/2$
+and $C_{ij}=\mathcal D B_{ij}-\sigma B_{ij}$. The physical acceleration
+and jerk of the squared distance are $2\rho^{-1}B_{ij}$ and
+$2\rho^{-5/2}C_{ij}$. At the selected orbit extremum every pair
+with $|P_{ij}|=\sigma$ also attains its extremum. Each such pair
+satisfies $B_{ij}=0$ and $P_{ij}C_{ij}\le0$. The exporter
+\path{normalized_flow.py} gives all these derivatives and checks
+them against independent Cartesian Taylor data for all six pairs.
+
+The second and fourth inertia constraints give
+\[
+ \sum_{i<j}m_i m_j B_{ij}=0,\qquad
+ \sum_{i<j}m_i m_j r_{ij}^{-3}B_{ij}
+      =3\sum_{i<j}m_i m_j r_{ij}^{-5}P_{ij}^2>0.
+\]
+The first relation follows from the pair formula for $I$ and the
+second from differentiating the positive potential twice. At least
+two accelerations $B_{ij}$ must therefore be nonzero, so at most
+four pairs can tie. With four ties the remaining two distances
+must differ. The shorter one has positive $B_{ij}$, and the
+longer one has negative $B_{ij}$, by the two displayed relations.
+
+If the rate comparison bound for $\varepsilon_{ij}$ above is
+saturated, every retained edge with $\varepsilon_{ij}\ne0$ must
+tie, by equality in the triangle bound. Thus
+$\sum_{i<j}\varepsilon_{ij}B_{ij}=0$. The affine identity for
+accelerations is
+\[
+ \sum_{i<j}\Delta_i\Delta_j B_{ij}
+       =-\left|\sum_i\Delta_i w_i\right|^2 .
+\]
+Indeed $B_{ij}=|w_i-w_j|^2+(z_i-z_j)\cdot(F_i-F_j)$, and
+the force term cancels by $\sum_i\Delta_i z_i=0$ and
+$\sum_i\Delta_i=0$. The two inertia identities therefore give
+\[
+ -\nu\left|\sum_i\Delta_i w_i\right|^2
+       =3\sum_{i<j}m_i m_j r_{ij}^{-5}P_{ij}^2>0 .
+\]
+Hence saturation needs a negative $\nu$ and nonzero affine velocity
+$\sum_i\Delta_i w_i$. In particular the rate comparison inequality
+is strict whenever the multiplier $\nu$ is nonnegative.
+
 \paragraph{Uniform regularity for the equal-mass selection.}
 Normalize to unit inertia and consider the set of states on all
 hypothetical nonrigid constant-inertia trajectories. It is bounded

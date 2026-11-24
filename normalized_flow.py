@@ -51,6 +51,13 @@ class NormalizedFlow:
         acceleration = self.pair_rate_acceleration
         return self.derivative(acceleration) - self.radial_speed*acceleration
 
+    def pair_rate_derivatives(self):
+        """Return the normalized square accelerations and jerks for all pairs."""
+        accelerations = tuple(self.derivative(rate) + self.radial_speed*rate/2
+                              for rate in self.pair_radial_products)
+        jerks = tuple(self.derivative(value) - self.radial_speed*value for value in accelerations)
+        return accelerations, jerks
+
     def verify(self):
         radial = self.radial_speed
         require(self.derivative(self.inertia) + 2*radial*self.inertia == self.first,
@@ -67,6 +74,18 @@ class NormalizedFlow:
         for square, product in zip(self.pair_squares, self.pair_radial_products, strict=True):
             require(self.derivative(square) + 2*radial*square == 2*product,
                     "A normalized squared-distance rate is incorrect")
+        accelerations, _ = self.pair_rate_derivatives()
+        weights = tuple(self.masses[i]*self.masses[j] for i, j in PAIRS)
+        require(self.derivative(self.first) + radial*self.first/2
+                == 2*sum(weight*acceleration for weight, acceleration in zip(weights, accelerations, strict=True)),
+                "The acceleration sum for the tied-pair inertia test is incorrect")
+        reciprocals = (*self.ring.gens[10:15], self.ring.one)
+        potential_rate = self.derivative(self.potential) - radial*self.potential
+        potential_acceleration = self.derivative(potential_rate) - 5*radial*potential_rate/2
+        require(potential_acceleration == sum(
+            weight*(3*r**5*rate**2-r**3*acceleration) for weight, r, rate, acceleration
+            in zip(weights, reciprocals, self.pair_radial_products, accelerations, strict=True)),
+            "The acceleration sum for the tied-pair potential test is incorrect")
 
     def singular_input(self, order):
         def expr(value):
@@ -79,6 +98,7 @@ class NormalizedFlow:
         reciprocals = self.ring.gens[10:15]
         rate_slack = (self.radial_speed + sign*rate
                       for rate in self.pair_radial_products[:-1] for sign in (-1, 1))
+        pair_accelerations, pair_jerks = self.pair_rate_derivatives()
         return (f"ring phase = 0,({names}),dp;\n"
                 f"ideal distanceEquations = {expressions(self.reciprocal_constraints)};\n"
                 f"list positiveValues = {expressions(reciprocals)};\n"
@@ -95,9 +115,14 @@ class NormalizedFlow:
                 f"poly pairRateAcceleration = {expr(self.pair_rate_acceleration)};\n"
                 f"poly pairRateJerk = {expr(self.pair_rate_jerk)};\n"
                 f"list pairRateSlack = {expressions(rate_slack)};\n"
+                f"list pairRates = {expressions(self.pair_radial_products)};\n"
+                f"list pairSquareAccelerations = {expressions(pair_accelerations)};\n"
+                f"list pairSquareJerks = {expressions(pair_jerks)};\n"
                 "// At the largest absolute squared-distance rate, choose its positive sign.\n"
                 "// Impose radialSpeed > 0, pairRateAcceleration = 0,\n"
                 "// pairRateSlack >= 0 entrywise, and pairRateJerk <= 0.\n"
+                "// For each tied pair P = +/- radialSpeed, impose zero square acceleration\n"
+                "// and P times its square jerk <= 0. At most four pairs can tie.\n"
                 "proc alongFlow(poly value) {\n"
                 "    poly rate=0;\n"
                 "    for (int i=1; i<=nvars(basering); i++) { rate=rate+diff(value,var(i))*flowRates[i]; }\n"
@@ -174,17 +199,18 @@ def verify_pair_rates_with_taylor(flow):
     physical_positions = [length*quarter_turn*q for q in positions]
     physical_velocities = [quarter_turn*v/root_length for v in velocities]
     series = position_taylor_coefficients(masses, physical_positions, physical_velocities, 3)
-    for (i, j), product in zip(PAIRS, flow.pair_radial_products, strict=True):
-        difference = series[i][0]-series[j][0]
-        relative_velocity = series[i][1]-series[j][1]
-        require(product(*values) == difference.dot(relative_velocity)/root_length,
+    accelerations, jerks = flow.pair_rate_derivatives()
+    require((accelerations[-1], jerks[-1]) == (flow.pair_rate_acceleration, flow.pair_rate_jerk),
+            "The reference and all-pair derivative recurrences disagree")
+    for (i, j), product, acceleration, jerk in zip(
+            PAIRS, flow.pair_radial_products, accelerations, jerks, strict=True):
+        offset, speed, quadratic, cubic = (series[i][n]-series[j][n] for n in range(4))
+        require(product(*values) == offset.dot(speed)/root_length,
                 "A pair rate does not match the independent Cartesian Taylor series")
-    i, j = PAIRS[-1]
-    offset, speed, quadratic, cubic = (series[i][n]-series[j][n] for n in range(4))
-    require(flow.pair_rate_acceleration(*values) == length*(speed.dot(speed)+2*offset.dot(quadratic)),
-            "The reference square acceleration does not match the Cartesian Taylor series")
-    require(flow.pair_rate_jerk(*values) == 6*root_length**5*(offset.dot(cubic)+speed.dot(quadratic)),
-            "The reference square jerk does not match the Cartesian Taylor series")
+        require(acceleration(*values) == length*(speed.dot(speed)+2*offset.dot(quadratic)),
+                "A squared-distance acceleration does not match the Cartesian Taylor series")
+        require(jerk(*values) == 6*root_length**5*(offset.dot(cubic)+speed.dot(quadratic)),
+                "A squared-distance jerk does not match the Cartesian Taylor series")
 
 
 def main():
