@@ -3614,6 +3614,37 @@ point. The selected reference pair need not be a longest pair,
 so the unit upper bounds on the other distances used in the diameter
 test do not apply here.
 
+\paragraph{An order-six determinant at the rate extremum.}
+The single equality $B=0$ gives a smaller generic exclusion test.
+After the first and third inertia constraints, use the four homogeneous
+velocity variables of the cleared linear kernel. Take the homogenized
+reference acceleration and inertia orders four, five and six. The four
+forms have degrees $2,2,3,4$. At the rational skew geometry of
+Section~\ref{sec:gram-flow}, the degree-eight multiplication matrix
+has 165 rows and 259 columns. With equal masses and with masses
+$(1,2,3,4)$ its selected integer minors are $94$ and $45$ modulo 101.
+The verifier \path{pair_rate_generic.py} constructs both matrices from
+the Cartesian Taylor recurrence and checks their full row rank.
+
+For the continuation use the same fixed kernel pivot, column scalings
+and selected matrix columns as at the equal-mass base. Keep the
+coefficient multipliers fixed at their values for that base. The
+cleared velocity kernel and all coefficients of the four forms are
+real analytic on the positive-mass, collision-free unit-distance chart.
+The positive potential in $K/U$ is the only additional denominator
+in homogenizing the derivative equations. The fixed pivot times the
+fixed minor is nonzero at the base and hence on an open dense set of
+the connected chart. There the four forms have no common projective
+zero, so the inertia conditions through order six and $B=0$ exclude
+every real velocity with positive reference rate. This also gives
+an open dense exclusion in the shapes for each mass vector at which
+the same pivot and minor are nonzero at the fixed skew shape.
+Those values at the fixed shape are rational functions of the masses
+with no pole for positive masses. Thus this latter conclusion holds
+outside a proper algebraic mass set and for every sufficiently
+near-equal mass vector. A trajectory could still attain its rate
+maximum on the exceptional shape set.
+
 \paragraph{A position-only bound for the rate extremum.}
 Use centered normalized positions $x_i=z_i-\bar z$ and the mass inner
 product $\langle u,v\rangle_m=\sum_i m_i u_i\cdot v_i$. Let $I,U$ be
@@ -3711,6 +3742,37 @@ Together they are sufficient since they include all facets.
 The verifier checks that the five retained columns span three
 dimensions and all ten inequalities hold strictly in the explicit
 box where the projected speed bound fails.
+
+\paragraph{Full velocity exclusions around two high-order witnesses.}
+Use two of the five retained pair rates as the two affine velocity
+coordinates. The comparison inequalities restrict them to $[-1,1]^2$
+after setting $P_{34}=1$. At a nonzero three-column pivot of the
+linear comparison equations, the other three rates are affine
+functions of those coordinates. When both off-reference bodies
+are off the reference line, these rates determine the shape velocity
+by solving the two reference-edge equations at each body. For example,
+with $w=v+\gamma Jz$, $v_3=e_x$ and $v_4=0$, the axial velocity is
+$v_{i,x}=P_{i4}-P_{i3}-z_{i,x}+1$ and the transverse velocity
+follows from $P_{i4}=z_i\cdot v_i$.
+
+The file \path{pair_rate_velocity.py} implements this chart with
+interval arithmetic. It excludes every velocity for either equal-mass
+witness shape of Section~\ref{sec:high-order-witnesses} and all shapes
+obtained by varying the four free position coordinates by at most
+$10^{-8}$ about its rational box center. The calculation tries all
+six choices of reference pair, using order six in each chart. It
+bisects the free-rate square, encloses both roots of the fourth
+derivative spin quadratic, and checks the reference acceleration,
+jerk and remaining inertia conditions. For a homogeneous velocity
+$w$, the reference half-jerk is $K/U$ times
+\[
+ 3(w_3-w_4)\cdot A+e_x\cdot D(F_3-F_4)[w],
+\]
+so its sign is tested by a linear form in the chart. The verifier
+checks the rate lift and all derivative formulas against the
+independent Cartesian recurrence in each of the twelve charts.
+The exclusions cover all velocities at the selected extremum,
+including velocities other than the two recorded witnesses.
 
 \paragraph{Restrictions when several rates attain the maximum.}
 Write $r_{ij}=|z_i-z_j|$, $B_{ij}=\mathcal D P_{ij}+\sigma P_{ij}/2$
