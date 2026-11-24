@@ -51,7 +51,8 @@ At a limit with two colliding pairs, the two scales must be comparable
 and the limiting Kepler frequencies must coincide.
 At a triple collision limit the three internal distances must be
 comparable, with a three-body relative equilibrium on the fast scale.
-For an equal-mass triple only a collinear fast limit remains possible.
+Both fast shapes can be excluded when the three internal masses are
+equal, leaving only a synchronized two-pair limit for four equal masses.
 In the unrestricted problem, certified changing-shape states pass the
 first ten inertia tests at an asymmetric equal-mass configuration and
 the first thirteen at an asymmetric unequal-mass configuration. We give
@@ -2357,6 +2358,148 @@ Section~\ref{sec:isolated-binary}. The center inertia equation is
 divide by \(d^3\) and work modulo polynomials of degree two in fast time.
 The limiting nonpolynomial part is \(-8Y+(2/\kappa)Y''=-26Y\).
 It cannot vanish, proving the exclusion.
+
+\section{Exclusion of a collinear equal-mass triple limit}
+\label{sec:collinear-triple-limit}
+
+The other fast limit of an equal-mass triple is the rotating collinear
+configuration. Its quadratic exterior tide has a nonzero second
+harmonic. The squared shape perturbation is initially unknown in size,
+but the conserved quantities control it and the linearized shape
+frequencies cannot supply that harmonic.
+
+Use three unit inner masses and the unit-inertia collinear positions
+\((-1/\sqrt2,0),(0,0),(1/\sqrt2,0)\). Put
+\(\kappa=\sqrt I U=5/\sqrt2\), and as before let \(r=\sqrt{I_{\rm in}}\),
+\(d=r(0)\), and \(\tau=t/d^{3/2}\). The inner normalized phase approaches
+the collinear circle on every bounded fast interval. In the two shape
+directions, horizontal and vertical with body coefficients
+\((1,-2,1)/\sqrt6\), the shape Hessian is
+\(H=\kappa\operatorname{diag}(29/5,-7/5)\). This follows by evaluating
+the pair Hessian on the symmetric body coefficients and adding the
+inertia multiplier \(\kappa\). Use the positive circular rotation
+by time reversal. In time \(\sqrt\kappa\,\tau\) the exponents \(s\) of
+the shape linearization satisfy
+\[
+ s^4-\tfrac25 s^2-\tfrac{203}{25}=0.
+\]
+Their squares are \((1\pm2\sqrt{51})/5\), one positive and one negative.
+A mode has position vector proportional to \((2s,s^2-29/5)\). Its
+quadratic self-pairing under \(H/\kappa\) equals
+\[
+ \tfrac{116}{5}s^2-\tfrac75(s^2-29/5)^2.
+\]
+It is nonzero at all four exponents. Its remainder modulo the quadratic
+for \(u=s^2\) is \(972u/25-7308/125\), which has no common root with
+that quadratic. The script \path{cluster_harmonics.py} checks these
+identities.
+
+For any nonzero shape phase direction, the quadratic potential on
+its linearized trajectory is not a polynomial in \(\tau\). Indeed
+for each of the four simple exponents, twice that exponent is a
+unique pair sum, with coefficient given by the self-pairing times
+the squared mode amplitude. If the potential were polynomial,
+all four amplitudes would vanish. Moreover the only nonzero purely
+imaginary pair sums are twice the two purely imaginary exponents.
+They differ from \(\pm 2i\sqrt\kappa\) in time \(\tau\), since the
+negative root for \(s^2\) differs from \(-1\).
+
+\paragraph{An expansion of the normalized inner potential.}
+Write \(Q\) for the two cluster centers, \(W\) for the exterior
+potential, \(W_0(Q)\) for its monopole term and \(W_2\) for its quadratic
+term. On a fixed fast interval, \(W_2/d^2\) tends to a function \(Y\)
+given by the rotating line in the exterior Hessian. This has a
+nonzero harmonic at \(2\sqrt\kappa\) because the Hessian has distinct
+transverse and radial eigenvalues. Define
+\[
+ J_d=r^2/d^2,\qquad V_d=d(U-W),\qquad
+ \mathcal U_{\rm in}=r U_{\rm in}=\sqrt{J_d}\,V_d.
+\]
+The outer inertia equation and the affine approximation to the slow
+center motion, as in Section~\ref{sec:two-binary-limits}, give
+\[
+ J_d=P_d+d^3 J_1+o(d^3),\qquad
+ V_d=R_d-d^3Y+o(d^3),\qquad J_1''=6Y
+\]
+on the fixed fast interval. Here \(P_d,R_d\) are polynomials of degrees
+at most three and one respectively, \(P_d(0)=1\), \(R_d(0)\to\kappa\),
+and their variations there are \(O(d^{1/2})\). Explicitly,
+\(J_d''=-d I_{\rm out}''\) in fast time, and
+\(I_{\rm out}''=2S-6W_2+O(d^3)\) in physical time, where
+\(S=\|\dot Q\|_M^2-W_0\) is affine up to \(O(d^3)\) on the fast
+interval. The bound \(I_{\rm out}'(0)=O(d)\) in physical time follows
+from \(I_{\rm out}(0)=1-d^2\), bounded \(I_{\rm out}''\), and the upper
+bound \(I_{\rm out}\le1\) at times \(\pm d\). This gives the stated
+order \(O(d^{1/2})\) for the linear term of \(P_d\) in fast time.
+
+Expanding \(\sqrt{P_d}\,R_d\) to degree six in the variations of
+\(P_d,R_d\) leaves \(o(d^3)\) error and gives a polynomial of bounded
+degree in \(\tau\). Thus, modulo polynomials of bounded degree,
+\(\mathcal U_{\rm in}\) has leading size \(d^3\), with correction
+\((\kappa/2)J_1-Y\). Its coefficient at \(\alpha=2\sqrt\kappa\) is
+\[
+ -\left(1+\frac{3\kappa}{\alpha^2}\right)Y_\alpha
+ =-\tfrac74 Y_\alpha\ne0.
+\]
+
+\paragraph{Comparison with the inner shape dynamics.}
+Let \(Z\) be the shape displacement and velocity in the rotation
+quotient. On any fixed fast interval its equation is
+\(Z'=(A+E_d)Z+O(d^3)\) with \(E_d\to0\) uniformly. As in the
+equilateral argument, the shape subsystem vanishes at the collinear
+shape and zero shape velocity for all radial and angular data of the
+unforced triple. The forcing is the exterior tide. Put
+\(a_d=\|Z(0)\|\). If \(a_d/d^{3/2}\) were unbounded on a subsequence,
+\(Z/a_d\) would approach a nonzero linearized shape trajectory. Since
+\(\mathcal U_{\rm in}\) is critical in shape at the collinear configuration,
+\((\mathcal U_{\rm in}-\kappa)/a_d^2\) would converge to the quadratic
+potential along that trajectory. The previous expansion makes that
+limit a polynomial, since \(d^3/a_d^2\to0\). This contradicts the
+nonzero self-pairings. Therefore \(a_d=O(d^{3/2})\).
+
+Now rescale by \(d^{3/2}\) and pass to a subsequence. The limit of
+\(Z/d^{3/2}\) is a linear shape trajectory, allowing the zero trajectory.
+The limit of \((\mathcal U_{\rm in}-\kappa)/d^3\) is its quadratic
+potential \(z^{\mathsf T}Hz/2\). The earlier
+expansion requires its coefficient at \(2\sqrt\kappa\) to equal
+\(-7Y_\alpha/4\) modulo polynomials. The quadratic potential has no such
+frequency, which is a contradiction. In both comparisons the space
+of polynomials of the fixed degree bound is closed in the uniform norm,
+so passing to the limit after subtracting the polynomial part is valid.
+
+For four equal masses this eliminates the triple collision limit
+altogether. At unit inertia, every sequence of constant-inertia
+solutions approaching collision must have a two-pair limit with equal
+limiting binary lengths, and its angular momentum must satisfy
+\(|L|\to 2\).
+
+\paragraph{The first angular momentum correction.}
+For four unit masses, write \(\epsilon_o=\pm1\) for the limiting outer
+spin and \(\epsilon_1,\epsilon_2=\pm1\) for the spins of the two fast
+binary limits. Along a subsequence with these signs,
+\[
+ \sqrt U\,(L-2\epsilon_o)\ \longrightarrow\ \epsilon_1+\epsilon_2.
+\]
+Indeed let \(d\) be the first binary's initial length. Both binary
+lengths are uniformly \(O(d)\) on the fixed physical interval of the
+cluster estimate. At every instant at least one length is \(O(d)\)
+because \(U\) is of order \(1/d\). The isolated and separated-scale
+exclusions then bound the other one as well, by considering a
+subsequence of any instant where the bound fails. The outer relative
+radius \(R\) satisfies \(|R|=1+O(d^2)\) by constant inertia. Its torque
+is \(O(d^2)\) since the first mass moments of each pair cancel. Hence
+the outer angular momentum differs from its initial value by
+\(O(d^2)\). The radial acceleration on the fixed interval is
+\(L_{\rm out}(0)^2-4+O(d^2)\), by the outer two-body force with its
+\(O(d^2)\) correction. A symmetric second difference of \(|R|\) at
+fixed physical times gives \(L_{\rm out}(0)^2=4+O(d^2)\), so
+\(L_{\rm out}(0)=2\epsilon_o+O(d^2)\).
+The two internal angular momenta divided by \(\sqrt d\) tend to
+\(\epsilon_1/\sqrt2\) and \(\epsilon_2/\sqrt2\), since the limiting
+binary radii are one and the limiting speeds are \(\sqrt2\).
+Using \(dU\to2\) gives the displayed correction. In particular a
+collision sequence at fixed \(|L|=2\) must have opposite internal
+spins.
 
 \section{Polynomial flow for the remaining configurations}
 \label{sec:gram-flow}

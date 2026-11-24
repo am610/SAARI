@@ -46,7 +46,31 @@ def verify_radial_coefficients():
         require(sp.expand(coefficient-expected*harmonic) == 0, "The radial harmonic coefficient changed")
 
 
+def verify_collinear():
+    points = tuple(sp.Matrix([x/sp.sqrt(2), 0]) for x in (-1, 0, 1))
+    mode = tuple(x/sp.sqrt(6) for x in (1, -2, 1))
+    kappa = 5/sp.sqrt(2)
+    hessian = kappa*sp.eye(2)
+    for i, j in combinations(range(3), 2):
+        delta = points[i]-points[j]
+        distance = delta.norm()
+        hessian += (mode[i]-mode[j])**2*(3*delta*delta.T/distance**5-sp.eye(2)/distance**3)
+    first, second = sp.Rational(29, 5), -sp.Rational(7, 5)
+    require((hessian/kappa).applyfunc(sp.simplify) == sp.diag(first, second), "Invalid collinear shape Hessian")
+
+    s, u = sp.symbols("s u")
+    gyroscopic = sp.Matrix([[s*s-first, -2*s], [2*s, s*s-second]])
+    characteristic = u*u-2*u/5-sp.Rational(203, 25)
+    require(sp.expand(gyroscopic.det()-characteristic.subs(u, s*s)) == 0,
+            "Unexpected collinear characteristic polynomial")
+    pairing = 4*first*u+second*(u-first)**2
+    require(sp.rem(pairing, characteristic, u) == 972*u/25-sp.Rational(7308, 125)
+            and sp.resultant(pairing, characteristic, u) != 0 and characteristic.subs(u, -1) != 0,
+            "The collinear shape frequencies or pairings do not verify")
+
+
 if __name__ == "__main__":
     verify_equilateral()
+    verify_collinear()
     verify_radial_coefficients()
-    print("Verified the equilateral shape Hessian, cubic harmonic, and radial mismatches")
+    print("Verified the inner triple Hessians, tidal harmonics, and collinear spectral exclusions")
