@@ -933,6 +933,8 @@ def verify_repeated_mixed_pole_constraints():
     ):
         require(ratio < upper**3 and angular_invariant.subs(index_ratio, upper) < angular_bound,
                 "the repeated no-zero cycle has a small angular invariant")
+    require(17**2 < Rational(20, 3)**3 and 2+Rational(20, 3)+Rational(3, 20) < 9,
+            "an integral holomorphic-center resonance through order eight violates inertia")
 
 
 def verify_degree_twenty_eight_quadruple_pair():
@@ -968,6 +970,25 @@ def verify_both_mixed_star_force_components():
         ratio = Rational(shifted_square-squared_ratio-1, 2)
         require(ratio**2 != squared_ratio,
                 "no signed collinear triangle cancels both equal-mass forces")
+
+
+def verify_adjacent_quadruple_poles():
+    index = 8
+    binary = Matrix([[1-2*index, 0], [0, 1+2*index]])+Rational(3, 2)*index**2*Matrix.ones(2)
+    # Normalize the bounded length and the first exterior reciprocal sum to one.
+    corrections = binary.inv()*Matrix([0, index**2])
+    require(sum(corrections)/2 == Rational(160, 21),
+            "the order-one correction of the sole finite binary violates constant potential")
+
+    weight, cross_weight = symbols("weight cross_weight", nonzero=True)
+    laplacian = Matrix([[weight+cross_weight, -weight, -cross_weight],
+                        [-weight, weight+cross_weight, -cross_weight],
+                        [-cross_weight, -cross_weight, 2*cross_weight]])
+    odd = Matrix([1, -1, 0])
+    even = Matrix([1, 1, -2])
+    require(laplacian*odd == (2*weight+cross_weight)*odd
+            and laplacian*even == 3*cross_weight*even,
+            "the order-one even triangle force survives in the body-four equation")
 
 
 def verify_cycle_index_ratio():
@@ -1127,6 +1148,7 @@ if __name__ == "__main__":
     verify_repeated_mixed_pole_constraints()
     verify_degree_twenty_eight_quadruple_pair()
     verify_both_mixed_star_force_components()
+    verify_adjacent_quadruple_poles()
     verify_cycle_index_ratio()
     verify_normalization_pole_obstructions()
     verify_second_cycle_correction()

@@ -13102,8 +13102,8 @@ For four equal masses with no distance zero at
 the specified infinity point, a pure
 complementary two-pole support is impossible.
 A pole star or a cycle with different leading
-centers cannot be repeated. At a double or triple
-cycle with coincident leading centers, the center
+centers cannot be repeated. At a cycle of order
+two through eight with coincident leading centers, the center
 separation must have a lower pole. We use unit
 masses and the local parameter of the
 signed-distance normalization throughout.
@@ -13237,7 +13237,7 @@ divisible by $n$. The normalization
 has a uniformizer of order one in
 that field. Thus $n=1$.
 
-\paragraph{A double or triple cycle with coincident leading centers.}
+\paragraph{Coincident leading centers at orders two through eight.}
 Choose the holomorphic rotation gauge so
 that the inertial circular factors are
 $z^{\pm i\Theta}$. This is possible after
@@ -13268,21 +13268,22 @@ distances are unchanged by the circular
 rotation factors, so in either case
 $n>1$ contradicts the order-one uniformizer.
 
-For $n=2,3$, integrality of $i\Theta$ when
+For $2\le n\le8$, integrality of $i\Theta$ when
 $W(0)=0$ is excluded by the physical inertia
 bound. The indices $n-i\Theta,n+i\Theta$
 are nonzero. For integral $i\Theta$ the
 ratio between the larger and smaller of
-their absolute values is at most $2n+1\le7$.
+their absolute values is at most $2n+1\le17$.
 The leading binary equations give positive
 real bounded lengths, with ratio at most
-$7^{2/3}<4$ after ordering. Thus the
-normalized total length $p=2+t+t^{-1}$,
-where $t$ is the length ratio, is less than seven. But
+$17^{2/3}<20/3$ after ordering. Thus the
+normalized total length $p=2+t+t^{-1}$ is
+less than $2+20/3+3/20<9$, since $t+t^{-1}$
+is increasing for $t\ge1$. But
 $K=(p^2-2p)/2\ge54$ requires $p>9$.
 This completes the exclusion of a
 holomorphic center separation at a
-coincident double or triple cycle.
+coincident cycle of the specified orders.
 
 The only no-zero supports at $n=2,3$ are now
 cycles with a lower pole of $W$ of order
@@ -14724,6 +14725,204 @@ This excludes degree twenty-eight. A nonrigid
 orbit of four equal masses with one-dimensional
 squared-distance closure must have degree at
 least thirty-two.
+
+\section{The degree-thirty-two infinity divisor is reduced}
+\label{sec:degree-thirty-two-reduced}
+
+Take the four masses to be one. All distance
+zeros are finite by Section~\ref{sec:no-equal-mass-infinity-zeros}.
+We eliminate the repeated pairs at $d=8$ and
+give two additional local restrictions on
+larger poles.
+
+\paragraph{No adjacent maximal poles at a quadruple pair.}
+Suppose $12,13$ are the only maximal poles,
+of order four. If $23$ is the only bounded
+edge, the orders of $24,34$ and $14$ are
+$m,m,j$, with $8-2m=3j$. Thus $m=1,j=2$.
+Use $dt=T\,dz/z$ and the inertial circular
+coordinates of Section~\ref{sec:degree-sixteen-triple-pair}.
+The finite binary $23$ has index $\nu=8$,
+relative plus coefficient $p\ne0$, limit
+$r_0$ for its distance, and $T^2=-\nu^2r_0^3/2$.
+Let $v$ be the nonzero leading minus coefficient
+of body $4$ relative to the binary center, at
+order six. The leading squared length
+coefficients on $24,34$ are $-pv/2,pv/2$.
+If their signed length coefficients are $a,b$,
+then $S=1/a+1/b\ne0$.
+
+At relative order one the extra force ratio
+in the plus component of the binary is zero.
+In minus it is $-2S/r_0^2$: the force on the
+relative vector has coefficient
+$v(a^{-3}-b^{-3})=-2S/p$, and its leading
+minus coefficient is $r_0^2/p$. The other
+crossing edges have higher order. If $P,Q$
+are the relative binary corrections at
+order one, the matrix in
+Section~\ref{sec:repeated-complementary-poles}
+therefore gives
+\[
+ \frac{r_1}{r_0^2}=\frac{P+Q}{2r_0}
+ =-\frac{(2\nu-1)T^2}{(\nu^2-1)r_0^3}S
+ =\frac{160}{21}S,
+\]
+where $r_1$ is the distance correction.
+Constancy of potential instead requires
+$r_1/r_0^2=S$ because $24,34$ are the only
+simple poles of the distances. This is impossible.
+
+Now suppose $234$ is a finite triangle.
+The smaller pole $14$ has order three.
+The limiting lengths of $24,34$ agree, and
+the centered leading plus and minus vectors
+of the triangle are proportional to $(1,-1,0)$
+in the order $2,3,4$. Rescale the circular
+components so that their respective factors
+at orders $-8,8$ are the same vector $X$.
+Let the next factors at relative order one
+be $X_1,Y_1$. The minus difference on $14$
+has nonzero limit, so the plus difference
+has order $-6$. The inertial exterior plus
+coordinate is bounded. Thus the centered
+plus coordinate of body $4$ in the triangle
+has order at least $-6$, and $(X_1)_4=0$.
+Centering gives $X_1$ proportional to $X$.
+
+Let $D$ be the triangle Laplacian weighted
+by the limiting inverse cubes. The first
+internal force corrections in plus and
+minus are $D(X_1+3Y_1)/2$ and
+$D(3X_1+Y_1)/2$: expanding a squared length
+uses the sum of the two circular corrections
+relative to the same leading difference.
+The exterior plus force has no term at order
+$-7$. Because the weights on $24,34$ agree,
+$(DX_1)_4=0$ and $(DY_1)_4$ is a nonzero
+multiple of $(Y_1)_4$. The plus equation
+at body $4$ forces $(Y_1)_4=0$.
+In the minus equation at order nine the
+acceleration and internal force at body $4$
+then vanish. The edge $14$ contributes a
+nonzero term since its order is three and
+its minus difference has a nonzero limit.
+After subtracting the triangle center force,
+two thirds of this term remain. The other
+crossing edges have order at least twelve
+in minus. This is a contradiction.
+
+\paragraph{Square sums at complementary maximal poles.}
+At two complementary maximal poles of order
+$n$ with a lower polar group of order $m<n$,
+all three complementary square sums are
+holomorphic. Use the finite binaries $14,23$
+and the lower poles $13,24$. Write the inertial
+relative vectors as $u=q_1-q_4$, $v=q_3-q_2$,
+and the center separation as $W$. The two
+relative minus components are $O(z^{2n})$,
+and $W$ is bounded in both components, by
+Section~\ref{sec:high-multiplicity-pole-bounds}.
+The plus components of $q_1-q_3$ and $q_2-q_4$
+are $O(z^{-2m})$ since their minus differences
+are units. Thus $(u-v)^+=O(z^{-2m})$, and
+$\|u-v\|^2=O(z^{2n-2m})$. The lower square
+sum is $2\|W\|^2+\|u-v\|^2/2$, hence bounded.
+The bounded group and inertia then imply that
+the maximal square sum is bounded as well.
+
+In particular, an infinity divisor made solely
+of these supports is impossible. Each square
+sum would be constant. A group bounded at one
+of the pairs would have constant square sum
+$2r_0^2$, with $r_0=2/U$. On the physical arc
+its length sum would be at most $2r_0$, so its
+potential contribution would already be at
+least $U$.
+
+\paragraph{Multiplicity at least four.}
+Multiplicities seven and six would give the
+concentrated divisors already excluded in
+Sections~\ref{sec:high-multiplicity-pole-bounds}
+and~\ref{sec:degree-twenty-four-high-multiplicity}.
+For a quintuple pair, the degree bound excludes
+a cycle since $d=8<10$, and a star cannot
+repeat. With complementary maxima and a
+lower group, $J=4$. With adjacent maxima it
+is $1/2$, $9/2$ or $25/2$. All these values
+exclude a no-zero double or triple pair.
+Hence the only possible divisor with a quintuple
+pair is $5A+B+C+D$. Its simple pairs exclude
+$J=1/2$. At $J=4$, its two bounded lengths
+have sum $4/U$ at $A$ and their group sum has
+no poles at the other three pairs, which are
+coincident-center cycles. This is impossible
+by the physical potential. At $J=9/2$ or
+$25/2$ there is a finite triangle at $A$.
+The simple pairs again are coincident-center
+cycles with $W(0)=0$. Each bounds one of those
+triangle edges, whose distance differs from its
+real limit by $O(z^4)$ at both points. Its pole
+degree is at most six, so it is constant. Its
+normalized reciprocal at $A$ is in
+$\{1/5,2/5,2/3\}$, incompatible with $K\ge54$
+at the cycle.
+
+Now let $A$ be quadruple. The local exclusion
+of adjacent maxima just proved, and the
+normalization restrictions, leave only a
+complementary support with a lower group or a
+coincident-center cycle with a lower pole of
+$W$. The former again gives $J=4$, excluding
+double and triple pairs. If all other pairs
+are simple, the bounded group sum is constant
+$4/U$ as for the quintuple pair. If there is
+a second quadruple pair, its support must
+also be complementary with a lower group.
+The constant square sum contradiction applies.
+
+In the cycle case the lower pole of $W$ has
+order $1\le\ell\le3$ and the index ratio is
+at most seven. The opposite-orientation formula
+gives $0<J<5/8$ since $7^{1/3}<2$. This
+excludes a simple pair. The remaining divisor
+is $4A+4B$ or $4A+2B+2C$, and every pair is
+a cycle with a lower pole of $W$.
+For any such cycle, the polar group sums have
+pole order precisely $\ell$: the difference
+of the two squared distances pairs $W$ with
+$u\pm v$, of pole order $n$ in the opposite
+circular component, while the signed length
+difference has pole order $n$. For the group
+bounded at $A$, its sum differs from its common
+real limit by $O(z^5)$ at each of the two
+points. Its pole degree is at most six across
+the remaining pairs. So it is constant and
+cannot be polar at any other pair, forcing
+both distances to be fixed. This eliminates
+the quadruple pair.
+
+\paragraph{Double and triple pairs.}
+A triple pair cannot coexist with a simple
+or a double pair by its nonzero low angular
+invariant, so all pairs would be triple, whose
+multiplicities cannot sum to eight. Also a
+double pair cannot coexist with a simple
+pair. In fact a divisor made solely of double
+pairs is impossible in any degree. All are
+coincident-center cycles with lower pole order
+one and the same real bounded length sum.
+In a group bounded at $b$ pairs and polar
+at $p$ pairs, its sum minus that limit has
+zeros of order at least three at each bounded
+point and simple poles at polar points. Thus
+$3b\le p$. Each group is polar somewhere
+because two fixed lengths force rigidity.
+Summing over groups is impossible, since
+each cycle is bounded in one group and polar
+in two. This proves the degree-thirty-two
+divisor is reduced, with eight simple cycles
+by Section~\ref{sec:reduced-equal-mass-cycles}.
 
 \section{Bounds on the orders of distance zeros at infinity}
 \label{sec:extremal-infinity-zero-orders}
