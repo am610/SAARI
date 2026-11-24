@@ -258,7 +258,7 @@ A surviving velocity is a candidate for the next derivative test. A counterexamp
 
 The [unit-distance flow](normalized_flow.py) uses ten phase coordinates and five reciprocal distances. Its diameter conditions apply at a state that maximizes pair distance on the compact closure of a hypothetical nonrigid constant-inertia orbit. At this state, a longest pair has zero radial speed and nonpositive radial acceleration. The other normalized distances are at most one. Imposing zero radial speed leaves nine phase coordinates. Equal masses require one reference pair by relabeling. A fixed unequal mass vector requires all choices of reference pair.
 
-The [interval verifier](inertia_jet_witness.py) certifies real changing-shape states that pass through order ten for an asymmetric equal-mass geometry, order eleven for an equal-mass reflection with time reversal, and order thirteen for an asymmetric unequal-mass geometry. In each case the next derivative is strictly nonzero. Every longest pair in each example has nonzero radial speed, so all three examples are excluded by the diameter condition.
+The [interval verifier](inertia_jet_witness.py) certifies real changing-shape states that pass through order ten for an asymmetric equal-mass geometry, order eleven for an equal-mass reflection with time reversal, and order thirteen for an asymmetric unequal-mass geometry. In each case the next derivative is strictly nonzero. The two asymmetric examples have nonzero radial speed for every longest pair. The reversing example satisfies the local diameter constraints through order eleven, with a strict local maximum of its longest separation.
 
 ~~~sh
 python3 -m pip install -r requirements-audit.txt

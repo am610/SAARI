@@ -17,8 +17,8 @@ ASYMMETRIC = ("-0.8262331941729311", "2.0348143355832287", "0.046545439750504514
               "1.3975062899718633", "0.36119961316966", "-0.9938830888876452",
               "1.0968602871138335", "0.7794143426420489", "-0.20512157431428613",
               "-1.4807614185185642")
-REVERSING = ("-0.28853647990067527", "0.40748323924505014", "1.415859467265367",
-             "1.8218566104126788", "-0.19516188090261924")
+REVERSING = ("0.3051517124411808", "0.3165346714846013", "1.5318716691349616",
+             "-1.9187058430015975", "-3.1411227388349374")
 UNEQUAL = ("0.9613541799429167", "-0.47043789115677725", "-0.20916696885225658",
            "0.36960252951703015", "-1.7470844539423704", "1.2931862214405845",
            "-1.8957786742292964", "-0.8384695328943378", "0.7030785486617676",
@@ -151,9 +151,15 @@ def certify(center, reversing=False):
     failing_derivative = box_jet[failing_order].value * factorial(failing_order) / sum(mass.value for mass in masses)
     if failing_derivative.contains(0):
         raise ArithmeticError(f"Derivative {failing_order} could vanish")
-    # A tied maximum is allowed. Every potentially longest pair must move.
-    if any(not any(other > length for other in lengths) and jet[1].value.contains(0)
-           for length, jet in zip(lengths, distance_jets, strict=True)):
+    if reversing:
+        # The reference pair lies on the reflection axis. Its initial
+        # squared-distance derivative vanishes identically in this chart.
+        reference = distance_jets[-1]
+        if not (all(length < 1 for length in lengths[:-1]) and reference[1].value.is_zero()
+                and reference[2].value < 0):
+            raise ArithmeticError("The reference pair must have a strict local maximum of distance")
+    elif any(not any(other > length for other in lengths) and jet[1].value.contains(0)
+             for length, jet in zip(lengths, distance_jets, strict=True)):
         raise ArithmeticError("A longest pair could be stationary")
     return contraction, shift, failing_derivative
 
