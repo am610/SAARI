@@ -60,13 +60,23 @@ def rate_coordinates(points, geometry):
 def relative_velocities(points, rates):
     """Lift rates to the velocity chart with reference axial rate one and free spin."""
     spin = arb_poly([0]*STRIDE**2+[1])
-    velocities = []
+    axials = [rates[i, 3]-rates[i, 2]+arb_poly(1-x) for i, (x, _) in enumerate(points[:2])]
+    transverse = [None, None]
     for i, (x, y) in enumerate(points[:2]):
-        if y.contains(0):
-            raise ArithmeticError("A body could lie on the reference line")
-        axial = rates[i, 3]-rates[i, 2]+arb_poly(1-x)
-        transverse = (rates[i, 3]-axial*x)*(1/y)
-        velocities.append((axial-spin*y, transverse+spin*x))
+        if not y.contains(0):
+            transverse[i] = (rates[i, 3]-axials[i]*x)*(1/y)
+    if any(value is None for value in transverse):
+        (x1, y1), (x2, y2) = points[:2]
+        height_difference = y1-y2
+        if all(value is None for value in transverse) or height_difference.contains(0):
+            raise ArithmeticError("The box has no certified noncollinear velocity lift")
+        relative = (rates[0, 1]-(axials[0]-axials[1])*(x1-x2))*(1/height_difference)
+        if transverse[0] is None:
+            transverse[0] = transverse[1]+relative
+        else:
+            transverse[1] = transverse[0]-relative
+    velocities = [(axial-spin*y, vertical+spin*x)
+                  for (x, y), axial, vertical in zip(points[:2], axials, transverse, strict=True)]
     return (*velocities, (arb_poly(1), spin), (arb_poly(0), arb_poly(0)))
 
 
@@ -189,6 +199,8 @@ def exclude_velocities(points):
 
 def main():
     with ctx.workprec(256):
+        triple = ((arb(0), arb(4)/3), (arb(16)/9, arb(0)), (arb(1), arb(0)), (arb(0), arb(0)))
+        check_taylor(triple)
         a, b = map(arb, REVERSING[:2])
         centers = (("asymmetric", tuple(map(arb, ASYMMETRIC[:4]))),
                    ("reversing", (a, b, a, -b)))

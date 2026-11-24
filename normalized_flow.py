@@ -2,21 +2,25 @@
 
 The optional Singular file builds inertia conditions at a requested order.
 It includes conditions for largest separation and largest absolute
-squared-distance rate on a compact invariant orbit closure.
+squared-distance rate on a compact invariant orbit closure. The
+weighted option selects a noncollinear, asymmetric state.
 """
 
 import argparse
 from dataclasses import dataclass
 from pathlib import Path
 
-from sympy import Matrix
+from sympy import Matrix, Rational
 from sympy.polys.domains import QQ
 from sympy.polys.rings import ring
 
 from configuration_pilot import BASE_POINTS
-from gram_flow import PAIRS, asymmetric_shape_conditions
+from gram_flow import PAIRS, asymmetric_shape_conditions, asymmetric_weight_factors
 from rectangle_pilot import require
 from taylor_dynamics import position_taylor_coefficients
+
+
+RATE_WEIGHT_PARAMETER = Rational(103, 2**20)
 
 
 @dataclass(frozen=True)
@@ -87,7 +91,7 @@ class NormalizedFlow:
             in zip(weights, reciprocals, self.pair_radial_products, accelerations, strict=True)),
             "The acceleration sum for the tied-pair potential test is incorrect")
 
-    def singular_input(self, order):
+    def singular_input(self, order, weighted=False):
         def expr(value):
             return str(value).replace("**", "^")
 
@@ -95,11 +99,19 @@ class NormalizedFlow:
             return ",\n".join(map(expr, values))
 
         names = ",".join(map(str, self.ring.gens))
+        if weighted:
+            x, y, a, b = self.ring.gens[:4]
+            gram = ((x*x+y*y, x*a+y*b, x),
+                    (x*a+y*b, a*a+b*b, a),
+                    (x, a, self.ring.one))
+            factors = asymmetric_weight_factors(gram)
+            inverse_factors = ",".join(f"iw{i+1}" for i in range(len(factors)))
+            names += ","+inverse_factors
         reciprocals = self.ring.gens[10:15]
         rate_slack = (self.radial_speed + sign*rate
                       for rate in self.pair_radial_products[:-1] for sign in (-1, 1))
         pair_accelerations, pair_jerks = self.pair_rate_derivatives()
-        return (f"ring phase = 0,({names}),dp;\n"
+        script = (f"ring phase = 0,({names}),dp;\n"
                 f"ideal distanceEquations = {expressions(self.reciprocal_constraints)};\n"
                 f"list positiveValues = {expressions(reciprocals)};\n"
                 f"poly noncollinearValue = {expr(self.noncollinear_value)};\n"
@@ -125,7 +137,7 @@ class NormalizedFlow:
                 "// and P times its square jerk <= 0. At most four pairs can tie.\n"
                 "proc alongFlow(poly value) {\n"
                 "    poly rate=0;\n"
-                "    for (int i=1; i<=nvars(basering); i++) { rate=rate+diff(value,var(i))*flowRates[i]; }\n"
+                "    for (int i=1; i<=size(flowRates); i++) { rate=rate+diff(value,var(i))*flowRates[i]; }\n"
                 "    return(rate);\n"
                 "}\n"
                 f"ideal inertiaConditions = {expr(self.first)},\n{expr(self.second)};\n"
@@ -134,6 +146,32 @@ class NormalizedFlow:
                 "    potentialJet=alongFlow(potentialJet)-(number(3*n-7)/2)*radialSpeed*potentialJet;\n"
                 f"    inertiaConditions[n]={expr(2*sum(self.masses))}*potentialJet;\n"
                 "}\n")
+        if weighted:
+            epsilon = f"number({RATE_WEIGHT_PARAMETER.p})/{RATE_WEIGHT_PARAMETER.q}"
+            script += (
+                f"list weightFactors = {expressions(factors)};\n"
+                f"list inverseWeightFactors = {inverse_factors};\n"
+                "ideal weightEquations;\n"
+                "poly inverseSum=0;\n"
+                "int k;\n"
+                "for (k=1; k<=size(weightFactors); k++) {\n"
+                "    weightEquations[k]=inverseWeightFactors[k]*weightFactors[k]-1;\n"
+                "    flowRates[size(flowRates)+1]=-inverseWeightFactors[k]^2*alongFlow(weightFactors[k]);\n"
+                "    inverseSum=inverseSum+inverseWeightFactors[k];\n"
+                "}\n"
+                f"poly weightDenominator=1+({epsilon})*scaledInertia^2*inverseSum;\n"
+                "poly weightDenominatorRate=alongFlow(weightDenominator);\n"
+                "list weightedRateStationarity;\n"
+                "for (k=1; k<=size(pairRates); k++) {\n"
+                "    weightedRateStationarity[k]=weightDenominator*pairSquareAccelerations[k]"
+                "-pairRates[k]*weightDenominatorRate;\n"
+                "}\n"
+                "// Impose weightEquations=0, radialSpeed>0 and pairRateSlack>=0 entrywise.\n"
+                "// For every pair tied in absolute rate, including the reference pair,\n"
+                "// impose weightedRateStationarity[k]=0 and\n"
+                "// pairRates[k]*alongFlow(weightedRateStationarity[k])<=0.\n"
+            )
+        return script
 
 
 def build_flow(symbolic_masses=False):
@@ -217,16 +255,19 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--singular", type=Path, help="Write equal-mass equations in the unit-distance chart")
     parser.add_argument("--order", type=int, default=7, help="Last inertia derivative in the export")
+    parser.add_argument("--weighted-rate", action="store_true", help="Include the asymmetric weighted-rate selection")
     args = parser.parse_args()
     if args.order < 2:
         parser.error("The inertia derivative order must be at least two")
+    if args.weighted_rate and not args.singular:
+        parser.error("--weighted-rate requires --singular")
     symbolic_flow = build_flow(symbolic_masses=True)
     symbolic_flow.verify()
     verify_pair_rates_with_taylor(symbolic_flow)
     print("Verified the normalized flow identities with symbolic masses")
     print("Verified the squared-distance rate conditions against exact Cartesian Taylor data")
     if args.singular:
-        args.singular.write_text(build_flow().singular_input(args.order))
+        args.singular.write_text(build_flow().singular_input(args.order, weighted=args.weighted_rate))
         print(f"Saved {args.singular}")
 
 

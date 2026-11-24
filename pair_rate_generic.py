@@ -12,11 +12,23 @@ from itertools import combinations
 
 import sympy as sp
 
-from configuration_pilot import BASE_POINTS, VARIABLES, geometry, velocity_reduction
+from configuration_pilot import BASE_POINTS, CIRCLE_POINTS, VARIABLES, geometry, velocity_reduction
+from gram_flow import asymmetric_weight_factors
 from macaulay_certificate import certify
+from normalized_flow import RATE_WEIGHT_PARAMETER
 from rectangle_pilot import require
 from square_pilot import check_zero, inertia_derivatives
 from taylor_dynamics import inertia_derivatives_from_taylor, position_taylor_coefficients
+
+
+def unit_reference(points):
+    """Normalize the last pair by a rational similarity."""
+    points = tuple(map(sp.Matrix, points))
+    base = points[3]
+    edge = points[2]-base
+    square = edge.dot(edge)
+    return tuple((offset.dot(edge)/square, sp.det(sp.Matrix.hstack(edge, offset))/square)
+                 for offset in (point-base for point in points))
 
 
 def homogeneous_chart(form, variables, degree, order):
@@ -27,7 +39,29 @@ def homogeneous_chart(form, variables, degree, order):
     return affine.clear_denoms()[1].primitive()[1], degree, order
 
 
-def homogeneous_generators(masses, points=BASE_POINTS):
+def weighted_stationarity(masses, positions, velocities, pair_acceleration):
+    """Clear the denominator in the derivative of the weighted pair rate."""
+    jet = sp.Symbol("t")
+    points = [point-positions[3]+jet*(velocity-velocities[3])
+              for point, velocity in zip(positions[:3], velocities[:3], strict=True)]
+    gram = tuple(tuple(left.dot(right) for right in points) for left in points)
+    factors = asymmetric_weight_factors(gram)
+    values = tuple(value.subs(jet, 0) for value in factors)
+    slope = tuple(value.diff(jet).subs(jet, 0) for value in factors)
+    require(all(value > 0 for value in values), "The weighted base must be asymmetric and noncollinear")
+    total_mass = sum(masses)
+    scaled_inertia = total_mass*sum(mass*q.dot(q) for mass, q in zip(masses, positions, strict=True))
+    inertia_rate = 2*total_mass*sum(mass*q.dot(v) for mass, q, v in
+                                   zip(masses, positions, velocities, strict=True))
+    inverse_sum = sum(1/value for value in values)
+    denominator = 1+RATE_WEIGHT_PARAMETER*scaled_inertia**2*inverse_sum
+    denominator_rate = RATE_WEIGHT_PARAMETER*(2*scaled_inertia*inertia_rate*inverse_sum
+                       -scaled_inertia**2*sum(rate/value**2 for rate, value in zip(slope, values, strict=True)))
+    pair_rate = (positions[2]-positions[3]).dot(velocities[2]-velocities[3])
+    return denominator*pair_acceleration-pair_rate*denominator_rate
+
+
+def homogeneous_generators(masses, points=BASE_POINTS, weighted=False):
     masses, _, positions, _ = geometry(masses, points)
     velocities, direct, reduction = velocity_reduction(masses, positions)
     series = position_taylor_coefficients(masses, positions, velocities, 6)
@@ -44,6 +78,8 @@ def homogeneous_generators(masses, points=BASE_POINTS):
     check_zero(2*separation.dot(series[2][2]-series[3][2])-radial_force,
                "Independent reference-pair Taylor acceleration")
     pair_acceleration = relative_velocity.dot(relative_velocity)+gravity*radial_force
+    if weighted:
+        pair_acceleration = weighted_stationarity(masses, positions, velocities, pair_acceleration)
 
     generators = [homogeneous_chart(pair_acceleration, VARIABLES, 2, 0)]
     for order in (4, 5, 6):
@@ -101,6 +137,13 @@ def main():
                 "The rate-extremum determinant did not verify")
         print(f"Masses {masses}, velocity pivot {reduction['pivot_columns']}, "
               f"rank 165 of 165 by 259, minor {expected} modulo 101")
+    for masses, expected in (((1, 1, 1, 1), 75), ((1, 2, 3, 4), 29)):
+        generators, _ = homogeneous_generators(masses, unit_reference(CIRCLE_POINTS), weighted=True)
+        witness = certify(generators, VARIABLES[:-1], degree=8, prime=103)
+        require(witness["matrix_shape"] == [165, 259] and witness["rank_mod_prime"] == 165
+                and witness["minor_determinant_mod_prime"] == expected,
+                "The weighted rate determinant did not verify")
+        print(f"Weighted rate, masses {masses}: rank 165 of 165 by 259, minor {expected} modulo 103")
     line = (0, 1, 3, 7)
     for (i, j), expected in zip(combinations(range(4), 2), (27, 45, 11, 46, 19, 35), strict=True):
         permutation = tuple(k for k in range(4) if k not in (i, j))+(i, j)

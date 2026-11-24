@@ -68,6 +68,16 @@ def asymmetric_shape_conditions(gram):
     return noncollinear, tuple(conditions)
 
 
+def asymmetric_weight_factors(gram):
+    """Return permutation-invariant area and the distance-symmetry factors."""
+    area, asymmetries = asymmetric_shape_conditions(gram)
+    # Add the triangle opposite body 4 to the three triangles through body 4.
+    u = gram[0][0]+gram[2][2]-2*gram[0][2]
+    v = gram[1][1]+gram[2][2]-2*gram[1][2]
+    uv = gram[0][1]+gram[2][2]-gram[0][2]-gram[1][2]
+    return (area+u*v-uv**2, *asymmetries)
+
+
 @dataclass(frozen=True)
 class GramFlow:
     ring: object

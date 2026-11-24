@@ -3749,12 +3749,15 @@ Use two of the five retained pair rates as the two affine velocity
 coordinates. The comparison inequalities restrict them to $[-1,1]^2$
 after setting $P_{34}=1$. At a nonzero three-column pivot of the
 linear comparison equations, the other three rates are affine
-functions of those coordinates. When both off-reference bodies
-are off the reference line, these rates determine the shape velocity
-by solving the two reference-edge equations at each body. For example,
-with $w=v+\gamma Jz$, $v_3=e_x$ and $v_4=0$, the axial velocity is
-$v_{i,x}=P_{i4}-P_{i3}-z_{i,x}+1$ and the transverse velocity
-follows from $P_{i4}=z_i\cdot v_i$.
+functions of those coordinates. With $w=v+\gamma Jz$,
+$v_3=e_x$ and $v_4=0$, the axial velocity is
+$v_{i,x}=P_{i4}-P_{i3}-z_{i,x}+1$. If both off-reference bodies
+are off the reference line, the transverse velocities follow
+from $P_{i4}=z_i\cdot v_i$. If one is on the line, the other
+body's transverse velocity follows from the same equation,
+and $P_{12}$ gives their transverse difference since
+$z_{1,y}-z_{2,y}\ne0$. This covers every noncollinear shape
+of the regular rate chart.
 
 The file \path{pair_rate_velocity.py} implements this chart with
 interval arithmetic. It excludes every velocity for either equal-mass
@@ -3955,6 +3958,80 @@ one for each time and pair, by continuous dependence of the complete
 flow. The symmetric collinear exclusion therefore separates the
 selected shapes uniformly from that closed geometric stratum at
 unit inertia.
+
+\paragraph{A weighted selection away from all spatial symmetries.}
+One can retain the fastest-pair comparisons and require a
+noncollinear, asymmetric shape at the selection. Let $J=MI$ in
+physical coordinates. Let $a_0$ be the sum of the four squared
+triangle determinants and let $a_1,\ldots,a_{13}$ be the
+sums of squared distance differences for the prime-order
+permutations of Section~\ref{sec:gram-flow}. Each $a_j$ is
+homogeneous of degree four in positions. At a shape with all
+$a_j>0$, set
+\[
+ d=1+\epsilon J^2\sum_{j=0}^{13}a_j^{-1},
+ \qquad W=d^{-1},\qquad \epsilon=103/2^{20}.
+\]
+Extend $W$ by zero where any $a_j=0$. This is a continuous,
+scale-invariant weight. Indeed $W\le a_j/(\epsilon J^2)$ in
+the positive domain for every $j$. The collection of factors
+is preserved by relabeling, so the same weight applies to every
+reference pair.
+
+For a hypothetical nonrigid equal-mass orbit, maximize the absolute
+value of $W(q)(|q_i-q_j|^2)'/2$ over its compact closure and the six
+pairs. This maximum is positive. By
+Section~\ref{sec:persistent-symmetry} there is an interval with
+asymmetric, noncollinear shape, and constancy of every distance
+on that interval would force a relative equilibrium.
+At the selected point $W>0$, so the shape is asymmetric and
+noncollinear. Choose the positive sign and label the reference
+pair $3,4$. The same-time pair comparisons are still
+$|P_{ij}|\le\sigma$. The instantaneous rank-two argument still
+applies since $\sigma>0$.
+
+In the unit-distance chart evaluate $d$ using the normalized
+shape, so that $J$ in its formula is the scaled inertia. With
+$B_{ij}$ as above, define
+\[
+ L_{ij}=d B_{ij}-P_{ij}\mathcal D d .
+\]
+The physical derivative of the signed weighted rate is
+$\rho^{-1}L_{ij}/d^2$. At the selected point $L_{34}=0$,
+and for every tied pair $L_{ij}=0$ and
+$P_{ij}\mathcal D L_{ij}\le0$. The latter follows by
+differentiating at the zero of $L_{ij}$, where the derivative
+of the scaling factor drops out. At fixed geometry the weighted
+stationarity condition is still a homogeneous quadratic in the
+velocity after the kinetic substitution, since $\mathcal D d$
+is linear in velocity.
+
+The order-six determinant also works for this selection.
+At the rational asymmetric cocircular base of
+Section~\ref{sec:gram-flow}, the same 165 by 259 matrix with
+$L_{34}$ in place of $B_{34}$ has selected minors $75$ and $29$
+modulo 103, for equal masses and masses $(1,2,3,4)$ respectively.
+The file \path{pair_rate_generic.py} verifies these ranks using
+the exact shape factors and Cartesian jets. To continue the
+minor on the shape chart, multiply the weighted form by a
+fixed power of the product of the fourteen factors to clear its
+denominators. The resulting analytic minor has a nonzero
+base value. Thus the weighted selection retains the open dense
+order-six exclusion on the positive domain, with an exceptional
+analytic locus still to be analyzed. For the exact polynomial
+search, the option \texttt{--weighted-rate} of
+\path{normalized_flow.py} uses fourteen reciprocals of the
+shape factors as auxiliary variables. Their defining equations
+are invariant under $\mathcal D(a_j^{-1})=-a_j^{-2}\mathcal D a_j$.
+
+On the compact equal-mass candidate set, the maximum absolute
+weighted pair rate over $[-1,1]$ is positive for
+the same analyticity reason, and continuous in its initial state.
+It therefore has a positive uniform lower bound. Ordinary rates
+are uniformly bounded above, so $W$ at the selection is bounded
+below. Consequently every $a_j$ there is bounded away from
+zero at unit inertia. This gives uniform separation from the
+collinear and symmetric sets for the weighted selection.
 
 \section{Certified states passing high-order inertia tests}
 \label{sec:high-order-witnesses}
