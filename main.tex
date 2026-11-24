@@ -39,6 +39,11 @@ symmetry at every time in an interval is a relative equilibrium.
 The first six inertia derivatives also force rigid rotation throughout
 an open neighborhood of the square, including every shape sufficiently
 close to the minimum of the scale-invariant potential.
+The other three equal-mass central configurations have corresponding
+open-neighborhood exclusions through order sixteen or lower. Together
+with a force bound near collisions, they give a uniform gap from the
+maximum normalized angular momentum for every nonrigid state passing
+the first sixteen conditions.
 In the unrestricted problem, certified changing-shape states pass the
 first ten inertia tests at an asymmetric equal-mass configuration and
 the first thirteen at an asymmetric unequal-mass configuration. We give
@@ -1382,6 +1387,226 @@ the noncentral part of the exceptional set. The two initial velocity
 constraints pair the centered velocity with position and acceleration in
 the mass inner product. They are independent precisely at the noncentral
 configurations.
+
+\section{Neighborhoods of the remaining central configurations}
+\label{sec:central-neighborhoods}
+
+For four equal masses the following derivative orders suffice in open
+shape neighborhoods, allowing all centered planar velocities.
+\[
+\begin{array}{lc}
+\hline
+\text{Central configuration} & \text{Sufficient derivative order nearby}\\
+\hline
+\text{Square} & 6\\
+\text{Collinear} & 11\\
+\text{Concave isosceles kite} & 12\\
+\text{Equilateral triangle with center} & 16\\
+\hline
+\end{array}
+\]
+We use the normalization and linearization in
+Section~\ref{sec:square-neighborhood} with \(4\) replaced by the inertia
+\(I_*\) of the chosen central configuration. Write \(\mathcal U=U\sqrt{I/I_*}\)
+and use \(\tau=\sqrt\lambda t\) at the positively rotating equilibrium.
+If nearby shapes pass the inertia conditions through order \(N\ge9\),
+the kinetic constraint bounds their velocities, and any limiting
+velocity at the central shape is circular by Section~\ref{sec:equal-central}.
+After time reversal if needed, the normalized states therefore approach
+the positively rotating equilibrium. On \(I'=I''=0\), the scale and
+radial velocity are fixed, and the angular momentum deviation is
+quadratic in the shape displacement and its velocity. The first
+\(N-2\) derivatives of \(\mathcal U\) vanish at such states. Their
+quadratic parts are obtained from the linearized shape flow. If these
+forms have no common nonzero real zero, the same holds locally for the
+nonlinear derivatives. Indeed, dividing by the squared perturbation
+norm along any contrary sequence gives a nonzero direction on the
+unit sphere that solves the quadratic equations.
+
+\paragraph{Collinear and concave isosceles shapes.}
+Use the two shape directions and their common right-angle rotations
+from Section~\ref{sec:equal-central}. Let \(G\) be their Gram matrix and
+\(H\) the bilinear shape Hessian in that basis. The lower left block of
+the dimensionless shape linearization is \(G^{-1}H/\lambda\) and the
+lower right block is \(-2J_E\). Generate the quadratic forms by the
+recurrence \(B_{j+1}=A^{\mathsf T}B_j+B_j A\) with
+\(B_0=\operatorname{diag}(H,0_4)\). We use the first nine forms for the
+collinear configuration and the first ten for the concave kite. The
+columns obtained by multiplying these forms by all homogeneous monomials
+of degree three have full row rank on the 792 monomials of degree five
+in eight variables. The certificates are
+\[
+\begin{array}{lrrrr}
+\text{Configuration} & \text{Prime} & \text{Rows} & \text{Columns} &
+     \text{Selected minor}\\
+\text{Collinear} & 101 & 792 & 1080 & 46\\
+\text{Concave isosceles kite} & 107 & 792 & 1200 & 3
+\end{array}
+\]
+where the selected minors are given in the residue fields. The
+same residue maps as in Section~\ref{sec:equal-central} apply to the
+Hessian entries and the inverses of the metric and \(\lambda\).
+A nonzero minor lifts to characteristic zero, so the equations force
+every fifth power of a coordinate to vanish. This proves the two
+claimed neighborhood exclusions. The verifier
+\path{central_neighborhoods.py} reconstructs the Hessians, matrices
+and minors from the geometries.
+
+\paragraph{The centered equilateral triangle.}
+Here the circular modes of the linearized flow can have constant
+quadratic potential. We use a cubic calculation to exclude their
+continuation with constant inertia.
+Put \(h=\sqrt3\) and \(\lambda=1+1/h\). The action of rotating by a
+third of a turn and cyclically permuting the outer labels fixes the
+configuration and splits the complex shape space into two conjugate
+eigenspaces \(E_+\) and \(E_-\). The coordinates on \(E_+\) are \((a,p)\).
+On an outer position \(q_i\) their displacement is
+\[
+ a\begin{pmatrix}1&i\\i&-1\end{pmatrix}q_i+p(1,-i)^{\mathsf T},
+\]
+and the central displacement is \(-3p(1,-i)^{\mathsf T}\).
+The two coordinates have common rotation operators \(-i\) and \(+i\),
+respectively. Both have the same cyclic character \(e^{2\pi i/3}\).
+The pairing of \(E_+\) with \(E_-\) is twice the real coordinate metric
+\(G_0=\operatorname{diag}(3,12)\) for the inner product and twice
+\[
+ H_0=\begin{pmatrix}(9+3h)/2&18\\18&36+4h\end{pmatrix}
+\]
+for the Hessian of \(\mathcal U\). The entries follow from the fourth
+derivative formula for the centered triangle.
+
+Let \(K=G_0^{-1}H_0/\lambda\). A mode with exponent \(ie\) in \(E_+\)
+has position vector \(u(e)=(K_{12},-e^2+2e-K_{11})^{\mathsf T}\), with
+\[
+ M(e)=\operatorname{diag}(-e^2+2e,-e^2-2e)-K,\qquad
+ R(e)=\det M(e)=e^4+(3/2-h)e^2+(-5+2h)e-21+12h.
+\]
+The four roots \(e_i\) are simple. The twelve ordered nonzero differences
+\(e_i-e_j\) are distinct and \(u(e_i)^{\mathsf T}H_0u(e_j)\ne0\) for
+\(i\ne j\), as verified below. Since \(\mathcal U\) is cyclically
+invariant, its quadratic term pairs only opposite cyclic characters.
+For a real linearized solution, expand the \(E_+\) component in the four
+modes with coefficients \(b_i\), and take the conjugate in \(E_-\).
+The coefficient at frequency \(i(e_i-\overline{e_j})\) is a nonzero
+multiple of \(b_i\overline{b_j}\) whenever \(e_i\ne\overline{e_j}\).
+Distinct frequencies can be separated by the first twelve derivatives
+of the quadratic potential, by the Vandermonde determinant. If those
+derivatives vanish, taking \(i=j\) first removes every nonreal root's
+coefficient. Then the mixed terms permit at most one real root's
+coefficient to be nonzero. A surviving direction is therefore a
+single real oscillation with exponent \(ie\), for \(e\) real and nonzero.
+
+To test the cubic term, let \(X\) be differentiation along Newtonian
+motion in the uniformly rotating frame with time \(\tau\). Set
+\[
+ P(s)=s\prod_{i\ne j}\bigl(s-i(e_i-e_j)\bigr).
+\]
+This is a real polynomial of degree thirteen. The observable
+\(P(X)\mathcal U\) has zero constant, linear and quadratic terms at the
+circular equilibrium. Its quadratic term vanishes by the frequency
+calculation, since the linear shape equations decouple from scale and
+rotation. On a surviving real oscillation with amplitude \(b\), its
+cubic term is
+\[
+ 2\operatorname{Re}\bigl(P(3ie)C(e)b^3\bigr).
+\]
+Only the pure cubes and their conjugates can occur by cyclic invariance.
+The coefficient \(C(e)\) includes the second-order response of the
+motion. On \(E_+\) the cubic of the normalized potential is
+\[
+ F_3(a,p)=\tfrac{-15+5h}{2}a^3-18a^2p-72ap^2-480p^3.
+\]
+This follows by expanding the six pair potentials. Starting with the
+one-sided complex mode \(u(e)e^{ie\tau}\), the second-order force has
+the opposite cyclic character and exponent \(2ie\). Its position
+response \(w\) is therefore given by
+\[
+ M(-2e)w=(2\lambda G_0)^{-1}\nabla F_3(u(e)),
+ \qquad C(e)=F_3(u(e))+2u(e)^{\mathsf T}H_0 w.
+\]
+The pairing \(2G_0\) gives the force on the opposite cyclic eigenspace.
+The second term in \(C(e)\) is the cross term of the quadratic potential
+between the first and second harmonics. This computation can use the
+formal trajectory through order two in the amplitude, since the
+potential has zero linear part and third-order corrections to the
+trajectory contribute only at fourth order or higher. Since
+\(P(X)\mathcal U\) also has zero quadratic part, its cubic term is
+independent of the choice of second-order correction to the initial
+state.
+
+All required nonvanishing tests are certified modulo 337 with
+\(h\mapsto292\). The quartic splits at the distinct roots
+\((19,132,257,266)\). Their ordered differences are distinct and nonzero.
+For each residue root, \(-2e\) misses the roots and \(3e\) misses zero and
+the ordered differences. Thus \(M(-2e)\) is invertible and \(P(3ie)\ne0\)
+in characteristic zero. The six off-diagonal Hessian pairings for
+lexicographically ordered distinct root pairs reduce to
+\((205,61,113,209,230,259)\). In the displayed root order the numerators
+\(\det M(-2e)C(e)\) reduce to \((85,132,321,182)\). Each condition lifts
+because the simple residue roots of \(h^2-3\) and of the quartic lift
+in the 337-adic field. All four characteristic-zero quartic roots
+therefore have distinct reductions in one embedding.
+
+The first sixteen inertia derivatives force both \(P(X)\mathcal U\)
+and \(XP(X)\mathcal U\) to vanish. Divide these two equations by the
+cubed perturbation norm along a hypothetical sequence of nearby
+nonrigid states. The limiting direction must be one of the single
+oscillations identified by the quadratic equations. The two cubic
+equations give the real parts of \(P(3ie)C(e)b^3\) and of the same
+quantity multiplied by \(3ie\). Since \(e\) is real and nonzero, they
+force \(b=0\), contradicting the nonzero limiting direction. This
+completes the local result at the centered equilateral triangle.
+
+\section{A uniform normalized angular momentum gap}
+\label{sec:angular-gap}
+
+For four unit masses normalized to \(I=1\), let \(d\) be the shortest
+pair distance and define \(\delta=1-L^2/(IU)\) on \(I''=0\). Write the
+centered velocity as \(v=\omega Jq+\eta\), with
+\(\omega=L/I\), \(\|\eta\|^2=U\delta\). The fourth inertia condition
+implies the global inequality
+\[
+ 1\le 6d+\sqrt{24\delta}.
+\]
+To prove it, project every position, measured from the midpoint of a
+closest pair, onto the closed ball of radius \(d/2\). Write the projected
+vectors as \(\phi_i\). Metric projection onto a ball is monotone, so
+\((q_i-q_j)\cdot(\phi_i-\phi_j)\ge0\) for all pairs. The two points
+of the closest pair are unchanged by this projection. Consequently
+\(-\sum_i\phi_i\cdot f_i\ge1/d\) for the accelerations \(f_i\).
+Since \(\sum_i|\phi_i|^2\le d^2\), it follows that \(\|f\|\ge d^{-2}\).
+
+On \(I^{(4)}=0\), the pair Hessian of the potential gives
+\(\|f\|^2=-D^2 U[v,v]\le\sum_{i<j}|v_i-v_j|^2/r_{ij}^3\), with
+\(r_{ij}=|q_i-q_j|\) in this estimate. By the triangle inequality in
+the pair norm and \(\sum_{i<j}|\eta_i-\eta_j|^2=4\|\eta\|^2\),
+\[
+ d^{-2}\le |\omega|\sqrt U+2d^{-3/2}\|\eta\|
+ \le 6/d+\sqrt{24\delta}/d^2.
+\]
+Here \(U\le6/d\) and \(\omega^2\le U\) at \(I=1\). In particular
+\(d\le1/12\) forces \(\delta\ge1/96\).
+
+There is a single \(\delta_*>0\) such that every nonrigid equal-mass
+state passing through order sixteen has \(\delta\ge\delta_*\).
+Otherwise take a normalized sequence with \(\delta\to0\).
+The distance estimate keeps it away from collision, and the virial
+constraint bounds the velocities. A limit then has \(\eta=0\) and
+passes the derivative tests. At that state \(I^{(4)}=0\) forces a
+central configuration by the strictly positive pure spin coefficient
+at every noncentral shape. The sequence eventually lies in one of the
+proved central neighborhoods, where the same tests force circular
+rotation. This is a contradiction. The gap statement applies in
+particular to any hypothetical nonrigid constant-inertia orbit and
+is invariant under common mass and length scaling.
+
+The same force estimate bounds the denominator in the spin projection
+of Section~\ref{sec:gram-flow} uniformly away from zero on the remaining
+unit-inertia states. In fact \(\|f+Uq\|^2=\|f\|^2-U^2\) is at least
+\(d^{-4}-36d^{-2}\). For \(d\le1/12\), this gives
+\(\|f+Uq\|/U^2\ge\sqrt3/72\). For \(d\ge1/12\), shapes outside the
+proved central neighborhoods form a compact set on which the same
+ratio is positive.
 
 \section{Trajectories with persistent spatial symmetry}
 \label{sec:persistent-symmetry}
