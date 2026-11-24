@@ -60,8 +60,19 @@ def verify_infinity_cancellation():
             "a real reciprocal sum at a nonreal argument cannot exceed its baseline")
 
 
+def verify_unit_circle_factorization():
+    sine, cosine, tb, tc, db, dc, b1, c1 = symbols("sine cosine tB tC dB dC b1 c1", real=True)
+    b = tb*cosine+b1-I*db*sine
+    c = tc*cosine+c1-I*dc*sine
+    expected = -sine*(cosine*(db*tc+dc*tb)+db*c1+dc*b1)
+    require(expand(im(b*c)-expected) == 0, "the imaginary part on the unit circle")
+    require(expand(im((db+I*b1)*(dc+I*c1))-(db*c1+dc*b1)) == 0,
+            "the common phase cancels the constant term")
+
+
 if __name__ == "__main__":
     verify_quadratic_pairing()
     verify_partner_count()
     verify_infinity_cancellation()
+    verify_unit_circle_factorization()
     print("Verified the positive-quadratic, complementary-pole, and infinity identities.")

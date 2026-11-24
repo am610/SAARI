@@ -3961,7 +3961,8 @@ pair supporting such a zero is a fiber of a real degree-two map,
 and $D_\infty$ is linearly equivalent to three times that fiber.
 The same genus bound holds whenever the infinity divisor has
 a repeated pair. If no finite point has three or more vanishing
-distances, the normalization is rational.
+distances, the normalization is rational and at least two
+different conjugate pairs at infinity support distance zeros.
 
 \paragraph{Simplicity of the zeros.}
 Let $A=P+\overline P$ be a conjugate pair at infinity. If $A$
@@ -4107,6 +4108,95 @@ nonreal, each real fiber consists of a conjugate pair.
 Both pairs are then equivalent to $A$, a contradiction.
 Thus the degree-twelve branch with no finite coincidence of
 three or more distances has rational normalization.
+
+\paragraph{A rational curve needs at least two zero pairs at infinity.}
+Suppose the normalization is rational, the finite zeros are
+all complementary double zeros, and only one infinity pair
+$A$ supports a distance zero. As before, use the same letter
+for a pair and its positive quadratic in a real parameter
+$z$. Then the infinity divisor has polynomial $ABC$, with
+$B=C$ allowed for a repeated pair. All distances are positive
+on the entire real locus. It is connected, there are no real
+poles, and a first zero reached from the positive arc would
+make the potential diverge. Thus the finite zero pairs are
+nonreal and are represented by positive quadratics too.
+
+Each complementary pair of distances contributes a partial
+potential whose poles are bounded by $A$. For a group with
+only degree-two distances and constants, the contribution
+is constant if its zeros are finite, by cancellation. In
+the other case the nonconstant distances have zeros $A$ and
+poles at one of $B,C$. Its partial potential is a constant
+plus nonnegative multiples of $B/A,C/A$. If a group has a
+degree-four distance, write it as $aAD/(BC)$ with $D$ the
+common finite zero quadratic. The companion cannot have
+degree four, as then it would have the same divisors and
+the two distances would be positive multiples. Thus the
+companion is $bD/H$ for $H$ one of $A,B,C$. The contribution
+is $K/A$, where
+\[
+ D K=\frac{\mu}{a} B C+\frac{\nu}{b}A H,
+ \qquad a,b,\mu,\nu>0 .
+\]
+Here $\mu,\nu$ are the two mass products. The factor $D$
+divides the right side by cancellation at the common finite
+zero pair, and $K$ is a positive real quadratic. If $H=B$
+or $C$, the other factor on the right is a positive linear
+combination of $A$ and the remaining pole quadratic. Since
+$D$ has no infinity point, $K$ is a positive multiple of $H$.
+
+Normalize $A=z^2+1$. Real orthogonal changes of the two
+homogeneous variables preserve $A$ and rotate both complex
+values $B(i),C(i)$ by the same phase. Suppose first that
+these two nonzero values are not on opposite rays. Choose
+the phase so both real parts are positive and their product
+is positive real. In the case $H=A$, we claim every quadratic
+factor $K$ of $BC+\ell A^2$ for $\ell>0$ then has
+$\operatorname{Re}K(i)>0$ when it is positive on the real line.
+To see this, for $P=B,C$ write $P(z)=p_2 z^2+p_1 z+p_0$,
+$t_P=p_0+p_2>0$, and $\delta_P=p_0-p_2>0$. On the unit
+circle, with $z=e^{i\theta}$,
+\[
+ P(z)/z=t_P\cos\theta+p_1-i\delta_P\sin\theta .
+\]
+The condition that $B(i)C(i)$ is real cancels the constant term
+in the imaginary part of $BC/z^2$, giving
+\[
+ \operatorname{Im}(BC/z^2)
+   =-(\delta_B t_C+\delta_C t_B)\sin\theta\cos\theta .
+\]
+Since $A(z)^2/z^2=4\cos^2\theta$ is real there, the polynomial
+$BC+\ell A^2$ can have a unit-circle root only at $\pm1$ or
+$\pm i$. It is positive at $\pm1$, and $BC$ is nonzero at
+$\pm i$, where $A=0$. At $\ell=0$ all roots have modulus
+greater than one, since for both quadratics the ratio of
+constant to leading coefficient is greater than one.
+The roots cannot cross the unit circle as $\ell$ increases,
+so both roots of $K$ have modulus greater than one. Thus its
+constant coefficient exceeds its leading coefficient,
+proving the claim. It also covers $B=C$.
+
+Consequently all terms with potential poles at $A$ have
+strictly positive real part in their numerator at $i$.
+Constant terms give no numerator there. At least one group
+contains a distance vanishing at $A$ and contributes such
+a term. Thus the total potential cannot be constant.
+
+Finally, if $B(i),C(i)$ are on opposite rays, choose the
+common phase so they are real with opposite signs. The
+quadratics $B,C$ and $A$ are all even in $z$. For $H=A$ the
+even quartic $BC+\ell A^2$ is negative at $i$, positive at
+$0$, and positive at $iy$ for sufficiently large real $y$.
+It therefore has two pairs of distinct purely imaginary
+roots, and its real quadratic factors $D,K$ are even. When
+$H=B$ or $C$, $D$ was already a linear combination of even
+quadratics. For a complementary pair of degree-two distances
+with finite zeros, its common quadratic is a positive
+combination of the two pole quadratics, because its partial
+potential is constant. It is even as well. We conclude that
+all signed distances are even, and hence cannot generate the
+rational curve's function field. This excludes the last
+case with just one infinity zero pair.
 
 \section{Two fixed distances between disjoint pairs}
 \label{sec:fixed-disjoint-pairs}
