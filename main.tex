@@ -51,8 +51,8 @@ bound is sixteen. At degree twelve and for any positive masses, at
 least three distances must vanish together at a finite complex point
 of the normalized curve. For four equal masses the same finite
 coincidence is necessary in any degree if there is a simple infinity
-point, every infinity multiplicity is at most two, and no distance
-vanishes at infinity.
+point and no distance vanishes at infinity. Below degree thirty-two
+the coincidence is necessary whenever all zeros are finite.
 For four unit masses,
 a three-dimensional algebraic closure of the squared distances requires
 one of finitely many algebraic pairs of normalized potential and
@@ -3160,22 +3160,23 @@ Thus $b$ is real at $A$, and since $b$ is a degree-two function
 the two conjugate points are exactly its fiber. Consequently
 $A\sim B$.
 
-\section{Finite coincidences at degrees eight and twelve}
+\section{Finite coincidences at degrees eight, twelve and sixteen}
 \label{sec:degree-eight-coincidence}
 
 For four equal masses, a hypothetical squared-distance curve of degree
 eight must have a finite point at which exactly three distances vanish,
 forming a triangle with no true coincidence. Their physical-time
 distance order is $1/2$. The same description applies to any finite
-point of a degree-twelve curve with at least three vanishing distances.
+point of a degree-twelve or degree-sixteen curve with at least three
+vanishing distances.
 We prove both statements by excluding four- and five-edge zero graphs.
 Six zeros would give zero inertia. The three-edge possibilities then follow
 from Section~\ref{sec:finite-complex-limits}, including its higher-order
 exclusion of the true triple.
 
-The signed-distance curve has degree at most six, so the pole divisor of
-each distance has degree at most six. Its zero order at any point
-is at most six, and at a nonreal point at most three by conjugation.
+The signed-distance curve has degree at most eight, so the pole divisor
+of each distance has degree at most eight. Its zero order at any point
+is at most eight, and at a nonreal point at most four by conjugation.
 Ratios of squared orders in local physical time are ratios of these
 integer vanishing orders, because both passage to a phase cover and
 change of local time multiply orders by a common factor. We use this
@@ -3292,35 +3293,90 @@ For $q<p/3$ the same argument as for an isolated nontrue triangle
 with $p\ge4/3$ applies: at equality $p=4/3$ symmetry and the potential
 make the inverse cubes equal, and above it both leading chiral vectors
 must be force-free. Both are impossible at equal masses. Thus
-$q/p=1/3$. At a nonreal point the degree bound forces each triangle
-distance to have a zero of order three there and at its conjugate.
-These three distances would have the same full zero and pole
-divisors of degree six. They would be positive real multiples
-of one another, so their leading inverse-distance terms could
-not cancel. Thus the point is real.
-
-At such a real point, the nonzero squared distances $14,24$ are
-positive because they are squares of real values of signed distances.
-They equal $BD,(B-A)D$. Multiply the nonvanishing circular
-coordinates by $D$ and the other coordinates by $D^{-1}$, so that
-all the first differences are real. Choose a real
-local parameter of the signed-distance curve. In a parameter on the
-phase cover whose power is this local parameter, all leading signed
-distances also have real coefficients. Thus the leading differences
-in the other circular coordinate have the same ordering as those
-of the first one, since their products are positive squares. This
-description of ${\cal D}x=0$ is unchanged by the common phase from
-physical time. To see the contradiction, order the three real
-coordinates and denote the shorter successive differences in the
-two components by $(a_1,a_2)$ and $(b_1,b_2)$, all positive. At an
-extreme body the magnitudes of the two terms in ${\cal D}x$ are
-proportional to
+$q/p=1/3$. Write $z_i$ for the leading inverse-distance
+coefficients of the triangle. They sum to zero by the
+potential. Let $\sigma_2,\sigma_3$ be their second
+and third elementary symmetric functions. The
+determinant of \(\mathcal D\) on the centered plane is
+$3\sum_{i<j}z_i^3z_j^3=3(\sigma_2^3+3\sigma_3^2)$,
+since the pairwise products of $z_i$ have zero
+second elementary symmetric function. Thus
+\(\mathcal D x=0\) requires
 \[
- \frac{1}{\sqrt{a_1}\, b_1^{3/2}},\qquad
- \frac{1}{\sqrt{a_1+a_2}\,(b_1+b_2)^{3/2}}.
+ \sigma_2^3=-3\sigma_3^2.
 \]
-They are strictly different, so no signs can make ${\cal D}x=0$.
-This excludes the four-edge graph with all separations nontrue.
+The $z_i$ cannot all be real up to common scaling.
+Indeed, if two real scaled values are $u,v>0$,
+the third is $-(u+v)$, and the sum of pairwise
+products of the cubes is
+$(uv)^3-(u+v)^3(u^3+v^3)<0$. This excludes a real
+point of the normalization, using a real parameter.
+
+At a nonreal point the bound of four on zero orders
+makes every triangle distance vanish to order three
+and the attached distance to order one. This also
+holds at the conjugate point. Let $E$ be their
+conjugate pair. The triangle distances belong to
+$L(D_\infty-3E)$, with a bound of degree at most two.
+A one-dimensional space would make them positive
+multiples, precluding cancellation of potential.
+In positive genus its dimension is at most two.
+Then the ratios to one triangle distance are real
+affine functions of one quotient. The reciprocal
+cancellation and physical positivity force this
+quotient to be real at $E$, by
+Section~\ref{sec:degree-twelve-infinity}, again
+giving forbidden real ratios.
+
+In genus zero the degree can now only be eight.
+Use $A=z^2+1$ to represent $E$ in a real affine
+parameter and write the three distances as
+$A^3 R_i/D$ for real quadratics $R_i$, where
+$D$ represents the infinity divisor. The $R_i$
+and $D$ are positive on the real locus, because
+the distances stay positive on the connected
+real normalization. The potential of the
+triangle has at most simple poles at $E$,
+because the attached distance has a simple
+zero there and the other two distances are
+nonzero. Since its denominator contains $A^3$
+and $R_i$ are nonzero at $E$, its numerator
+after removing the factor $D$,
+$R_1R_2+R_1R_3+R_2R_3$, is a constant multiple
+of $A^2$.
+
+Write $R_i/A=c_i+\alpha_i u+\beta_i v$ with
+$u=(1-z^2)/(1+z^2)$ and $v=2z/(1+z^2)$.
+The constant terms $c_i$ are positive. In
+the expression $\sum_{i<j}(R_i/A)(R_j/A)$,
+the terms linear in $u,v$ vanish because the
+sum is constant, and products of $u,v$ have
+only constant and second harmonics on
+$u^2+v^2=1$. Thus the bilinear form
+\[
+ {\cal B}(c,t)=\sum_{i<j}(c_i t_j+c_j t_i)
+\]
+satisfies \(\mathcal B(c,R(i))=0\) because
+$R_i(i)=2(\alpha_i+i\beta_i)$.
+
+The $z_i$ are proportional to $1/R_i(i)$,
+so $\mathcal B(c,(1/z_i)_i)=0$ as well.
+Scale them so that $\sigma_3$ is real and
+$\sigma_2$ is real negative, which is
+possible from $\sigma_2^3=-3\sigma_3^2$.
+Their cubic has discriminant $-15\sigma_3^2<0$.
+Denote its real root by $a$ and the other
+two by $b,\bar b$. Relabel the $c_i$ in
+that order. The imaginary part of
+$\mathcal B(c,(1/a,1/b,1/\bar b))=0$
+gives $c_2=c_3$. The real part, using
+$b+\bar b=-a$, gives
+$2|b|^2/a^2=1+c_1/c_2>1$. But with
+$\nu=|b|^2/a^2$, the force condition becomes
+$(1-\nu)^3=3\nu^2$, which implies
+$0<\nu<1/2$. This excludes the rational
+case and completes the four-edge exclusion
+when all separations are nontrue.
 
 \paragraph{Four zeros with a true pair.}
 In the same triangle and attached-edge graph a true coincidence
@@ -3490,7 +3546,7 @@ The two contributions to the relative squared-length correction
 are $4M_e/\beta_e^3$ from $X$ and $-4M_e/(3\beta_e^3)$ from $Y$.
 Thus $r_e+r_f$ has a zero of exactly order two at the common end.
 In particular every finite zero of a signed-distance curve of
-degree at most six for four equal masses is simple, by the exclusions
+degree at most eight for four equal masses is simple, by the exclusions
 in Section~\ref{sec:degree-eight-coincidence}.
 
 \paragraph{Reciprocal coefficients at a nontrue triangle.}
@@ -8321,21 +8377,22 @@ $6$ and $s\le1$, this exceeds $2N$. A triangle
 can contain at most two edges of a star.
 This completes the genus-one exclusion.
 
-\section{A finite multiple zero with infinity multiplicities at most two}
+\section{Finite multiple zeros and the infinity divisor}
 \label{sec:finite-multiple-zero-reduced-infinity}
 
 Assume four equal masses and a nonrigid constant-inertia
 orbit whose squared distances have a one-dimensional
 algebraic closure. Suppose no distance vanishes at
-infinity, at least one point of the signed-distance
-infinity divisor is simple, and each multiplicity
-is at most two. Then at least three distances must
-vanish together at some finite point. The argument
-does not use a bound on the degree. Set the masses
-to one.
+infinity and no finite point has three or more
+vanishing distances. Then the signed-distance infinity
+divisor has at least four conjugate pairs, each of
+multiplicity at least two. In particular below
+squared-distance degree thirty-two, if all zeros
+are finite then some point has at least three
+vanishing distances. Set the masses to one.
 
 \paragraph{The three complementary distance sums.}
-Suppose instead that every finite zero is paired
+By assumption every finite zero is paired
 with just its complementary distance. These are
 the only possible finite zeros if fewer than three
 distances vanish together, by
@@ -8350,117 +8407,148 @@ are nonconstant. Two distances in the same group
 cannot have a common pole, since $C_j$ could not
 then be positive.
 
+\paragraph{The polar supports at infinity.}
 At each infinity point there are at least two
-maximal poles, by the inertia identity, and at
-most three poles in total, one from each group.
-At a simple point two poles must be complementary
-by Section~\ref{sec:four-triangle-poles}, which
-is impossible for a group with constant partial
-potential. Thus there are three simple poles
-forming a star. The three finite limiting
-distances are $3/U$ by
-Section~\ref{sec:simple-star-poles}. As they are
-the three bounded group members, all $C_j$ equal
-$C=U/3$. The three leading pole coefficients have
-the distinct cube-root phases and hence sum to zero.
+maximal poles by inertia and at most three poles
+in total, one per group. Write $n$ for the maximal pole
+order. If three poles have this order, they form a
+star by the leading Gram condition. Otherwise there
+are two maximal poles, which must be adjacent since
+complementary edges cannot both diverge. Label them
+$12,13$. Their rank-two leading frame gives the
+circular vectors $P=(0,p,-p,0)$ and $M=(-3w,w,w,w)$
+at order $-n$, as in the adjacent two-pole calculation.
+In body $2$ the leading minus force ratio tends to
+zero, since its only potentially finite neighbors
+have the same leading minus coefficient. The time
+pole order $k$ is at least one by bounded inverse-cube
+continuation. The angular velocity has no pole:
+its square would dominate the acceleration ratio,
+as all logarithmic time derivatives of the frame
+coordinate are bounded. If $k>1$, this same weak
+equation forces zero limiting angular speed.
+At order $-n$ the minus acceleration coefficients
+are a common scalar times $M$, by the leading
+exponents for $k=1$ and the zero limiting speed
+for $k>1$. The equation at body $2$ makes this
+scalar zero. The edge $14$ therefore cannot be
+finite, since it would exert a nonzero leading
+minus force at body $1$. Hence at every infinity
+point the polar edges form a star, with orders
+$n,n,m$ for some $1\le m\le n$.
 
-\paragraph{Cancellation at the double points.}
-At a double point, two maximal poles would be
-adjacent, since complementary poles cannot occur
-together. The local force analysis in
-Section~\ref{sec:rational-repeated-exclusion}
-allows only a single bounded edge or a full
-bounded triangle. The first alternative would
-give five polar edges, and the second is locally
-impossible. There are therefore three maximal
-poles forming a star, with all other distances
-finite and tending to $r_0=1/C$. Constancy of
-each partial potential also makes those three
-bounded distances $r_0+O(z^2)$ in a local
-parameter $z$.
+\paragraph{At least four conjugate infinity pairs.}
+If at most two distinct bodies are star centers,
+an edge joining two bodies that are never centers
+has no poles and is fixed. Its companion would
+also be fixed by the constant partial potential.
+Suppose there are three conjugate infinity pairs.
+Their centers must be distinct, say $1,2,3$.
+Write $a_i$ for the pole order of $i4$ at the pair
+centered at $i$. Its companion $jk$ has poles at
+the pairs centered at $j,k$, whose orders sum to
+$a_i$ because the two distance degrees agree.
+Take an index $i$ with largest $a_i$. The orders
+of $ij$ and $ik$ at the pair centered at $i$ are
+strictly less than $a_k$ and $a_j$ respectively,
+as each edge has another pole at the other
+endpoint's pair. Both orders are then less than
+$a_i$, making $i4$ the unique maximal pole,
+contrary to leading inertia.
 
-The rank-two leading star gives Laurent frame
-coordinates as before. Let $W$ be the exterior
-body relative to the triple center. The weak
-center equation bounds its force-to-position
-ratio by $O(z^6)$ in a leading nonzero component.
-It follows that the angular speed is bounded
-and tends to zero if the time pole order $k$
-exceeds one, by the leading acceleration
-comparison of
-Section~\ref{sec:elliptic-degree-twelve-exclusion}.
-The leading internal force on the triple is a
-nonzero scalar times each centered coordinate,
-since its limiting signed lengths are all $r_0$.
-Thus $k>1$ cannot balance the internal force
-on a leading component. Bounded inverse cubes
-give $k\ge1$, so $dt/dz=T/z+O(1)$.
-The weak center equation then cancels the
-order-two pole of $W$ in the inertial minus
-component. The rotation factors have powers
-$z^{-2}$ in plus and $z^2$ in minus, up to
-interchanging signs.
+\paragraph{Cancellation if a simple infinity point is present.}
+Suppose one infinity point is simple. By the simple
+star calculation its three finite limiting distances
+are $3/U$. These are the three bounded group members,
+so all partial potentials equal $C=U/3$. We show the
+principal parts of the distance sum cancel even at
+higher-order poles.
 
-In the inertial frame the center equation now
-gives $W^+=W_0^++O(z^2)$ and
-$W^-=w_0+O(z^6)$ with $w_0\ne0$, since
-the plus and minus forces are $O(z^2)$ and
-$O(z^6)$, respectively. In the triple center
-the positions have the form
-$q_i^+=z^{-4}X_i(z)$ and $q_i^-=z^4Y_i(z)$.
-Indeed the bounded internal squares give the
-minus order along each edge whose leading plus
-coefficient is nonzero. Such edges are
-connected, since the centered leading plus
-vector is nonconstant. If two leading plus
-coordinates agreed, the corresponding
-bounded length would then vanish. Thus all
-three leading plus coordinates are distinct.
+At any infinity point, label the star center $4$,
+and let $W$ be its position relative to the triple
+center. In the
+leading Laurent frame the triple shares a
+circular coordinate, and $W$ has a nonzero
+null leading term at order $-n$, by inertia.
+Take this term to be in the minus direction.
+All three bounded signed lengths tend to
+$r_0=1/C$, since their companions diverge and
+their partial potentials equal $C$. Their
+differences from $r_0$ are $O(z^m)$ by the
+same partial potentials.
 
-Write the three pole distances as
-$r_{i4}=a_i/z^2+O(z^{-1})$ and put
-$S_0=\sum_i 1/a_i$. The leading plus
-center force, paired with the limiting
-minus center, gives the coefficient
-$-(T^2/4)S_0$ of $z^2$ in the exterior
-inertia. Here the factor $4/T^2$ comes
-from applying two time derivatives to
-$z^2$, and the signed-square relation is
-$a_i^2=-w_0 X_i(0)$ as in the simple
-star. The triple inertia therefore has
-coefficient $(T^2/4)S_0$. At order $z^2$,
-the triple potential coefficient is
-$-3/(2r_0^3)$ times the triple inertia
-coefficient, by linearizing the inverse
-lengths as functions of their squares.
-The leading internal force equation gives
-$16/T^2=-3/r_0^3$, so this potential
-coefficient is $2S_0$. The exterior
-potential has coefficient $S_0$ and the
-total is constant. Hence $S_0=0$.
-Together with $\sum_i a_i^2=0$ this gives
-the three distinct cube-root phases, in
-particular $\sum_i a_i=0$.
+The force divided by the leading minus
+component of $W$ tends to zero because its
+forces involve only polar distances. Thus
+the angular speed is bounded and would tend
+to zero if $k>1$. The leading internal
+force on a nonzero centered leading plus
+coordinate of the triangle is the coordinate
+times $-3/r_0^3$, since the three limiting
+lengths are equal. Its acceleration ratio
+cannot tend to zero, so $k=1$. The leading
+minus equation for $W$ then cancels its
+inertial pole, giving rotation factors of
+powers $z^{-n},z^n$ in plus and minus.
+Choose the analytic local parameter $z$ so
+$dt/dz=T/z$ exactly, by absorbing the regular
+part of the time integral into a nonzero
+analytic factor of $z$.
 
-The coefficients of $z^{-1}$ in the three
-pole distances sum to zero as well.
-Write $d/dt=(z/T)(1+\gamma z+O(z^2))d/dz$
-and $X_i(z)=p_i+p_{i,1}z+O(z^2)$.
-The coefficient at order $z^{-3}$ of the
-internal plus equation is
-$9p_{i,1}+28\gamma p_i=16p_{i,1}$,
-since the internal force matrix is its
-constant scalar value up to $O(z^2)$
-and the crossing forces are $O(z^2)$.
-Thus $p_{i,1}=4\gamma p_i$. The pole
-squares consequently have the common
-relative linear correction $4\gamma z$,
-using $W^-=w_0+O(z^6)$. Their signed
-square roots have principal parts
-$a_i(z^{-2}+2\gamma z^{-1})$.
-The sum has no pole at the double point.
-It follows that $C\sum_j(r_j+b_j)$ has
-no pole anywhere and is constant.
+The triple's leading frame plus coordinates
+are distinct. Edges with nonzero leading plus
+difference have frame minus differences
+$O(z^n)$, since their lengths are bounded.
+Those edges connect the triple, so all its
+minus differences have that bound. If two
+leading plus coordinates agreed, their
+distance would tend to zero. Consequently the
+inertial centered triple coordinates have
+powers $z^{-2n},z^{2n}$ in plus and minus.
+Here $W^-=w_0+O(z^{3m})$, with $w_0\ne0$, by
+the center force and the logarithmic time.
+The exterior product $W^+W^-$ stays bounded
+by inertia, so $W^+$ is bounded as well.
+
+For a pole of order $m$ write $a_i$ for
+its leading signed coefficient and put
+$S_m=\sum_{i:\,\operatorname{ord}_{\rm pole}r_{i4}=m}1/a_i$.
+The exterior plus equation is
+\[
+ \mu\ddot W^+
+  =\sum_i\frac{q_i^+-W^+}{r_{i4}^3}
+  =\sum_i \frac{1}{r_{i4}(q_i^--W^-)},
+ \qquad \mu=\tfrac34 .
+\]
+Its coefficient of $z^m$ is $-S_m/w_0$.
+It follows that the exterior inertia $\mu W^+W^-$
+has coefficient $-T^2S_m/m^2$ at order $m$.
+The triangle inertia has the opposite
+coefficient. Since its lengths are $r_0+O(z^m)$,
+the triangle potential coefficient is
+$-3/(2r_0^3)$ times the inertia coefficient.
+The leading triangle force gives $(2n)^2/T^2=-3/r_0^3$,
+so this potential coefficient is $2n^2S_m/m^2$.
+The exterior potential contributes $S_m$ at the
+same order, hence $S_m=0$. If $m<n$ this sum
+has just one term, impossible. Thus all poles
+in the star have order $n$.
+
+Leading inertia and $S_n=0$ give the three
+distinct cube-root phases of the leading signed
+lengths $a_i$, as at the simple star. Their sum
+is zero. In the adapted parameter, the relative
+internal plus force matrix on the centered triple
+is $(-3/r_0^3)\mathrm{Id}+O(z^n)$,
+with additional crossing forces of order $z^n$.
+For $1\le j<n$, its coefficient for a term
+$z^{-2n+j}$ in $q_i^+$ must vanish, since
+$(-2n+j)^2\ne (2n)^2$ and $dt/dz=T/z$ exactly.
+Also $q_i^-=O(z^{2n})$ and $W^-=w_0+O(z^{3n})$.
+Hence $r_{i4}^2=a_i^2z^{-2n}(1+O(z^n))$, so
+$r_{i4}=a_i z^{-n}+O(1)$. The sum of all the
+principal parts vanishes. This proves that
+$C\sum_j(r_j+b_j)$ is constant.
 
 \paragraph{The conic of group sums.}
 
@@ -8530,47 +8618,11 @@ differ by $8S-48\ne0$. Thus $z_j(z_j-4)$ has a
 simple zero where the other two factors are
 nonzero. The product has odd order there, so it
 cannot be a square on the conic. This contradicts
-the Gram identity, proving the claim.
-
-\paragraph{The nonreduced infinity divisor at degree sixteen.}
-At squared-distance degree sixteen the signed-distance
-infinity divisor has degree eight. A finite coincidence
-of at least three distances or a distance zero at
-infinity is still necessary. To see this when the
-divisor is nonreduced, assume neither type of zero
-occurs. As above all three partial potentials are
-constant and every distance is nonconstant. In a
-complementary pair the two zero divisors agree
-and the pole supports are disjoint. The degrees
-are equal and even, hence two or four, since
-the two pole divisors together fit in the
-degree-eight infinity divisor.
-
-At a repeated pair at least two pole orders attain
-the multiplicity of the pair, by leading inertia.
-That multiplicity must be two, and at least two
-complementary groups must have degree four. In each
-such group the two pole divisors partition the whole
-infinity divisor, so precisely one member has a
-double pole at the repeated pair and its companion
-is bounded. If there are only two degree-four
-groups, the double poles are adjacent, say $12,13$,
-and both $24,34$ are finite. The adjacent double-pole
-force calculation in
-Section~\ref{sec:rational-repeated-exclusion} forces
-$234$ to be finite and then excludes that finite
-triangle. This local contradiction is independent
-of the other infinity pairs.
-
-If all three groups have degree four, exactly three
-distances have maximal poles at each infinity point.
-At the repeated pair these form a star. Their pole
-degree is exhausted there. At any other infinity
-pair, the three maximal poles are therefore on the
-complementary edges, which form a triangle. This
-contradicts the leading Gram condition for three
-maximal poles. This completes the degree-sixteen
-claim.
+the Gram identity and excludes a simple infinity
+point. Four conjugate pairs of multiplicity at
+least two give signed-distance degree at least
+sixteen, hence squared-distance degree at least
+thirty-two.
 
 \section{Bounds on the orders of distance zeros at infinity}
 \label{sec:extremal-infinity-zero-orders}

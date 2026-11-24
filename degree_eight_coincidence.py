@@ -36,12 +36,31 @@ def verify_zero_graphs():
 
 
 def verify_degree_ratios():
-    ratios = {Rational(numerator, denominator) for denominator in range(2, 7)
+    ratios = {Rational(numerator, denominator) for denominator in range(2, 9)
               for numerator in range(1, denominator)}
     require(Rational(4, 9) not in ratios, "no matching exterior force at the linear true-pair order")
-    nonreal_matches = [(numerator, denominator) for denominator in range(2, 4)
+    nonreal_matches = [(numerator, denominator) for denominator in range(2, 5)
                        for numerator in range(1, denominator) if Rational(numerator, denominator) == Rational(1, 3)]
-    require(nonreal_matches == [(1, 3)], "a nonreal attached triangle uses the full degree-six divisor")
+    require(nonreal_matches == [(1, 3)], "a nonreal attached triangle has three order-three zeros")
+
+
+def verify_attached_triangle_at_degree_sixteen():
+    u, v = symbols("u v")
+    w = -u-v
+    second = u*v+u*w+v*w
+    third = u*v*w
+    require(expand((u*v)**3+(u*w)**3+(v*w)**3-second**3-3*third**2) == 0,
+            "the centered force determinant at the high-order triangle")
+
+    a, modulus_squared, c1, c2 = symbols("a modulus_squared c1 c2", nonzero=True)
+    projection = 2*c2/a-(c1+c2)*a/modulus_squared
+    require(cancel(projection*modulus_squared/(a*c2)
+                   -(2*modulus_squared/a**2-1-c1/c2)) == 0,
+            "the real part of the polarized quadratic identity at the conjugate pair")
+    shift = symbols("shift", nonnegative=True)
+    ratio = Rational(1, 2)+shift
+    require(expand((ratio-1)**3+3*ratio**2).is_positive,
+            "the force determinant excludes a modulus ratio of at least one half")
 
 
 def verify_force_balances():
@@ -151,6 +170,7 @@ def verify_elliptic_quartic():
 if __name__ == "__main__":
     verify_zero_graphs()
     verify_degree_ratios()
+    verify_attached_triangle_at_degree_sixteen()
     verify_force_balances()
     verify_rational_quartic()
     verify_elliptic_quartic()

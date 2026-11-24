@@ -30,7 +30,7 @@ For four equal masses at degree eight, the forced finite coincidence has exactly
 
 **Degree eight is excluded for four equal masses.** The finite signed-distance zeros are simple, and the zero counts together with the potential and inertia identities exclude both rational and elliptic signed-distance quartics. The [finite-end verifier](finite_complex_limits.py) and [degree-eight verifier](degree_eight_coincidence.py) replay the coefficient and divisor checks.
 
-At degree twelve for four equal masses, every finite signed-distance zero is simple. The only simultaneous finite zeros are disjoint pairs and nontrue triangles. The higher-order force and potential balances exclude the four- and five-edge graphs even with the larger degree bound.
+Through squared-distance degree sixteen for four equal masses, every finite signed-distance zero is simple. The only simultaneous finite zeros are disjoint pairs and triangles with nonzero complex separation vectors. At degree sixteen, the remaining four-edge balance is ruled out by the centered force determinant and positivity of the rational quadratics.
 
 For any positive masses at degree twelve, a signed-distance zero at infinity can occur only at a simple point of the infinity divisor, and the zero is itself simple. If a zero occurs at infinity or the infinity divisor has a repeated pair, the curve has genus at most two. In positive genus its infinity divisor is then linearly equivalent to three fibers of a real degree-two map.
 
@@ -54,7 +54,7 @@ Two adjacent double poles force either an incompatible external force on a bound
 
 **Degree twelve is excluded for four equal masses.** In genus one, the two infinity pairs are fibers of a real degree-two map. At the repeated pair, complementary double poles contradict the constant potential, cycles contradict the pole and zero counts, and stars supply too many triangular edge incidences. A hypothetical nonrigid equal-mass orbit with one-dimensional squared-distance closure must therefore have degree at least sixteen.
 
-In any degree, a hypothetical equal-mass distance curve with a reduced infinity divisor and no distance zeros at infinity must have at least three vanishing distances at some finite point. Otherwise the three complementary distance sums trace a conic. The Gram determinant forces a square in its function field, while positivity on the physical arc gives a simple zero of that product. The double-pole analysis extends the finite-coincidence requirement to every degree-sixteen curve with no distance zeros at infinity, including nonreduced infinity divisors.
+For four equal masses, if all distance zeros are finite and no three distances vanish together, the infinity divisor needs at least four conjugate pairs, each of multiplicity at least two. A simple infinity point makes the complementary sums trace a conic on which the Gram determinant forces a square with a simple zero. The pole supports exclude curves with only two or three infinity pairs. In particular, every hypothetical squared-distance curve below degree thirty-two must have a finite coincidence of at least three distances or a distance zero at infinity.
 
 For any positive masses, if the signed-distance infinity divisor has degree twice `d`, the multiplicity of an infinity pair plus the maximal vanishing order there is at most `d−1`. Equality forces genus at most `d−1`. At squared-distance degree sixteen this bounds the genus by three for a double zero at a simple infinity pair, a zero at a double pair, or a triple infinity pair.
 
