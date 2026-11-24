@@ -45,7 +45,9 @@ among the four bodies and their center of mass are fixed. The invariant
 parallelogram result permits any
 positive masses that match across each opposite pair.
 Any irreducible algebraic curve carrying a nonconstant squared-distance
-orbit has degree at least eight and divisible by four. For four unit masses,
+orbit has degree divisible by four and at least eight. For four equal
+masses the degree-eight case is excluded, so the lower bound rises to
+twelve. For four unit masses,
 a three-dimensional algebraic closure of the squared distances requires
 one of finitely many algebraic pairs of normalized potential and
 angular momentum.
@@ -3675,6 +3677,200 @@ real points lie on a different component of the real locus
 from the strictly positive physical arc. The count and product
 identities are checked in \path{degree_eight_coincidence.py}.
 
+\section{Excluding the elliptic quartic at degree eight}
+\label{sec:elliptic-quartic-exclusion}
+
+For four equal masses, a nonrigid constant-inertia orbit whose
+squared distances have one-dimensional algebraic closure must
+have squared-distance degree at least twelve. It remains to
+exclude the smooth genus-one signed-distance quartic from
+Section~\ref{sec:rational-quartic-exclusion}.
+
+\paragraph{Real fibers of the degree-two distances.}
+As before set the common mass to one. The infinity divisor is
+$A+B$ with $A,B$ distinct conjugate pairs, and no distance
+vanishes at infinity. There is a distance with pole divisor
+$A$ and one with pole divisor $B$. Otherwise at one pole pair
+all nonconstant distances would have poles, and the potential
+would tend to the sum of its fixed-distance terms, which is
+strictly below its value on the physical arc. By Harnack's
+bound~\cite{huisman}, there are exactly two real components.
+One contains the positive physical arc and has no zeros.
+All triangular points are on the other component.
+
+Let $b$ be a real distance with pole divisor $B$. Each real
+component has a compact interval as its image under $b$, since
+there are no real poles. The intervals of the two components
+are disjoint. Indeed, a real value attained regularly on one
+component has at least two preimages there, by the even number
+of transverse crossings of a level on a circle. A critical point
+already gives a preimage of multiplicity two. Thus any value
+attained on a component uses the full degree of $b$. This
+argument applies to every real degree-two function with
+nonreal poles. Its real deck involution preserves each component.
+
+Suppose all distances with pole divisor $B$ have real zeros.
+By Riemann--Roch they are affine functions $u_j b+v_j$ with
+real coefficients and $u_j\ne0$. Since they are positive on
+the physical component and have zeros on the other component,
+the two disjoint intervals force all $u_j$ to have the same sign.
+At a point of $A$, the constant potential minus the fixed-distance
+terms is $\sum_j 1/(u_j b+v_j)$. Its imaginary part is
+\[
+ -\operatorname{Im}(b)\sum_j \frac{u_j}{|u_j b+v_j|^2}.
+\]
+No denominator vanishes there. The sum is nonzero, so $b$ takes
+the same real value at both points of $A$. The divisor of $b$
+minus this value is $A-B$. Thus $A\sim B$ whenever the distances
+of either pole pair all have real zeros, using the same argument
+with the two pairs exchanged.
+
+\paragraph{Counting the real triangular points.}
+For a fixed triangle, the three independent distance hyperplanes
+in the projective span meet in a single point. The curve is
+smooth, so there is at most one point per triangle. The total
+number $N$ of triangles is positive and at most four, and it
+is even. To see the parity, count the real zeros of both members
+of any complementary group of edges. Each distance has an even
+number because its real zeros are simple and occur on a circle
+with no poles. Each real double zero contributes two or zero
+to the group, and every triangle contributes one. Thus $N=2$
+or $N=4$.
+
+\paragraph{Two triangles.}
+The triangles meet in one edge and miss its complementary
+edge. In this group the first distance has two more zeros
+than the companion, since all other zeros in the group must
+be shared doubles. Their degrees as functions are consequently
+$(2,0)$ or $(4,2)$, and the group contributes at most one
+distance of degree two. Each of the other groups has one edge
+at each triangle, so the two members have the same degree.
+Since the degrees are zero, two or four and both pole pairs
+must occur alone, at least one of these groups consists of
+two degree-two distances. If $P,Q$ are the two triangular
+points and $D$ the remaining zero of either member of this
+group, their zero divisors are $P+D$ and $Q+D$. The zeros at
+$D$ are common to both by the disjoint-double classification.
+Equivalence $A\sim B$ would give $P\sim Q$ whether the polar
+divisors agree or differ. Distinct points of a genus-one curve
+are not linearly equivalent, since a function with one simple
+pole would have degree one. Hence $A\not\sim B$.
+
+However, at most one degree-two distance can lack real zeros:
+the edge missed by both triangles. At least one of the two
+pole pairs therefore supports only degree-two distances with
+real zeros. The real-fiber argument gives $A\sim B$, a contradiction.
+
+\paragraph{Four triangles.}
+Each distance vanishes at two real triangular points. The
+real-fiber argument now gives $A\sim B$. Choose a real
+degree-two function $f$ with divisor $B-A$, and write $\iota$
+for its deck involution. The fibers of every distance with
+pole divisor $A$ or $B$ are the same as those of $f$, since
+those spaces of functions are the real spans of $(1,f)$ and
+$(1,1/f)$ respectively.
+
+At any triangle, at most one of its distances has degree two.
+Otherwise two adjacent distances would vanish again at the
+other point in the same fiber of $f$. That point is distinct
+because the zeros are simple, and the adjacent zeros would
+force a repetition of the same triangle. There are at least
+two degree-two distances, one for each pole pair. Each belongs
+to two triangles, so there are exactly two, and their edges
+are complementary. The other four distances have both pole
+pairs. They form two complementary pairs, denoted $(a,b)$ and
+$(c,d)$, with the letters now denoting their signed-distance
+functions. In each pair the two members have two distinct
+triangular zeros apiece and share a divisor of two simple
+double zeros. The double-zero divisors of the two groups
+are disjoint by the exclusion of four simultaneous zeros.
+
+The two degree-two distances divide the four triangles into
+two fibers of $f$, with two points in each fiber. Label
+$(a,b)$ and $(c,d)$ so that in the first fiber the two vanishing
+degree-four distances are $a,c$ at one point and $b,d$ at
+the other. In the second fiber the choices are $a,d$ and
+$b,c$, since the same two adjacent edges cannot occur together
+in two different triangles. Put
+\[
+ H_1=1/a+1/b,\qquad H_2=1/c+1/d .
+\]
+The inverse-distance poles cancel at each shared double zero.
+Each $H_j$ has four simple poles at the four triangles and
+vanishes at all four points of $A+B$. Thus the $H_j$ are
+proportional and are positive on the physical component.
+Their divisors are invariant under $\iota$. Because $\iota$
+preserves the physical component, $H_j\circ\iota/H_j$ is a
+positive constant. Since $\iota^2$ is the identity, this
+constant is one.
+
+The real space of functions with poles bounded by $A+B$ has
+dimension four by Riemann--Roch. Its $\iota$-invariant subspace
+has basis $1,f,1/f$. Indeed these are precisely the rational
+functions of $f$ with at most simple poles at $0,\infty$,
+and these two fibers are unramified. Choose a nonzero real
+anti-invariant function $g$ spanning the remaining dimension
+and write $r=u_r+v_r g$ for each distance $r$, with $u_r$
+invariant and $v_r$ real. For $a,b,c,d$ the coefficients
+$v_r$ are nonzero, since each such distance vanishes at
+exactly one point in each triangle fiber. The two degree-two
+distances have zero $v_r$.
+
+The anti-invariant part of $ab=(a+b)/H_1$ gives
+\[
+ v_a u_b+v_b u_a=(v_a+v_b)/H_1.
+\]
+Equivalently
+$H_1 b-1=-(v_b/v_a)(H_1(a\circ\iota)-1)$.
+Both parenthesized distance expressions are positive on the
+physical component by positivity of the distances and
+$H_1\circ\iota=H_1$. Thus $v_b/v_a<0$. Likewise $v_d/v_c<0$.
+The anti-invariant part of the inertia identity is
+$\sum_r v_r u_r=0$. At the point of the first triangle fiber
+where $a,c$ vanish, the other two vanish at its $\iota$-mate.
+Substituting their invariant parts at the common $f$ value gives
+\[
+ -v_a^2+v_b^2-v_c^2+v_d^2=0 .
+\]
+Here $g\ne0$, because the point in a two-point fiber is not one
+of its zeros. More explicitly, Riemann--Hurwitz gives four
+ramification points for $f$. The anti-invariant $g$ vanishes
+at every one of them, and its pole bound of degree four
+implies these are all its zeros and all are simple. At the
+point of the second fiber where $a,d$ vanish, the same
+substitution gives $-v_a^2+v_b^2+v_c^2-v_d^2=0$. Hence
+$v_b=-v_a$ and $v_d=-v_c$. The anti-invariant pair identities
+then give $u_b=u_a$ and $u_d=u_c$.
+
+At a shared zero of $a,b$, both $u_a$ and $g$ vanish. Thus
+the two double points of this pair are ramification points.
+The two double points of $c,d$ are the other ramification
+points. Each invariant function $u_a,u_c$ has exactly two
+simple zeros as a rational function of $f$, at the two
+distinct branch values of its pair. Both values are nonzero
+and finite. Since the only poles allowed in the $f$ line
+are simple poles at $0$ and $\infty$, both pole orders are
+attained. On the curve this gives
+\[
+ g^2=\Gamma u_a u_c
+\]
+for a real constant $\Gamma>0$: the divisors agree, and
+$u_a=(a+b)/2$, $u_c=(c+d)/2$ are positive on the physical
+component where $g$ is real. The inverse sums become
+\[
+ H_1=\frac{2}{u_a-v_a^2\Gamma u_c},\qquad
+ H_2=\frac{2}{u_c-v_c^2\Gamma u_a}.
+\]
+Since $u_a,u_c$ have different zeros they are linearly
+independent. Proportionality of the denominators would require
+a negative proportionality constant by comparison of the
+$u_a$ coefficients. This contradicts positivity of both
+inverse sums on the physical component.
+
+This rules out the elliptic quartic and completes the
+degree-eight exclusion. The case counts and polynomial
+identities are checked in \path{degree_eight_coincidence.py}.
+
 \section{Two fixed distances between disjoint pairs}
 \label{sec:fixed-disjoint-pairs}
 
@@ -7159,6 +7355,11 @@ lecture notes (2002), Theorem 6.2.1.
 D. Eisenbud, M. Green, K. Hulek, and S. Popescu,
 \emph{Small schemes and varieties of minimal degree}, Theorem 1.4.
 \href{https://arxiv.org/abs/math/0404517}{Preprint}.
+\bibitem{huisman}
+J. Huisman, \emph{On the geometry of algebraic curves having many real
+components}, Revista Matem\'atica Complutense 14 (2001), pages 83 to 92,
+Corollary 2.3.
+\href{https://doi.org/10.5209/rev_REMA.2001.v14.n1.17041}{Published article}.
 \bibitem{mmsformation}
 T. Williams, E. Palmer, N. Ottenstein, and V. Santhosh,
 \emph{Magnetospheric Multiscale Mission formation flight dynamics results:

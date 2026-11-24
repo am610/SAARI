@@ -116,9 +116,41 @@ def verify_rational_quartic():
             "product completion for three triangular pairs")
 
 
+def verify_elliptic_quartic():
+    for doubles in product(range(5), repeat=3):
+        degrees = [(2+doubles[0], doubles[0]), (1+doubles[1],)*2, (1+doubles[2],)*2]
+        if any(value not in (0, 2, 4) for pair in degrees for value in pair):
+            continue
+        if sum(pair.count(2) for pair in degrees) < 2:
+            continue
+        require((2, 2) in degrees[1:], "two triangles require a split group of degree-two distances")
+
+    ua, ub, va, vb, g, H = symbols("ua ub va vb g H", nonzero=True)
+    a, b = ua+va*g, ub+vb*g
+    product_equation = a*b-(a+b)/H
+    odd_coefficient = expand(product_equation).coeff(g, 1)
+    require(cancel(H*b-1+vb/va*(H*(ua-va*g)-1)-H*odd_coefficient/va) == 0,
+            "positive inverse sums force opposite anti-invariant signs")
+
+    va2, vb2, vc2, vd2 = symbols("va2 vb2 vc2 vd2")
+    first = -va2+vb2-vc2+vd2
+    second = -va2+vb2+vc2-vd2
+    require(solve((first, second), (vb2, vd2)) == {vb2: va2, vd2: vc2},
+            "the two triangle fibers force equal anti-invariant squares in each pair")
+
+    uc, vc, gamma = symbols("uc vc Gamma", positive=True)
+    inverse_sum = 1/(ua+va*g)+1/(ua-va*g)
+    require(cancel(inverse_sum-2*ua/(ua**2-va**2*g**2)) == 0, "inverse sum of a paired fiber")
+    scale = symbols("lambda", positive=True)
+    comparison = (uc-vc**2*gamma*ua)-scale*(ua-va**2*gamma*uc)
+    require(expand(comparison).coeff(ua) == -gamma*vc**2-scale,
+            "proportional inverse-sum denominators require a negative scale")
+
+
 if __name__ == "__main__":
     verify_zero_graphs()
     verify_degree_ratios()
     verify_force_balances()
     verify_rational_quartic()
-    print("Verified the finite degree-eight checks and rational-quartic exclusions.")
+    verify_elliptic_quartic()
+    print("Verified the finite degree-eight checks and rational and elliptic quartic exclusions.")
