@@ -144,6 +144,10 @@ def certify(center, reversing=False):
     lengths = [jet[0].value for jet in distance_jets]
     if not any(not jet[1].value.contains(0) for jet in distance_jets):
         raise ArithmeticError("The box does not certify a changing mutual distance")
+    absolute_rates = [abs(jet[1].value) for jet in distance_jets]
+    for rate, jet in zip(absolute_rates, distance_jets, strict=True):
+        if not any(other > rate for other in absolute_rates) and jet[2].value.contains(0):
+            raise ArithmeticError("A pair with fastest squared-distance rate could be stationary in rate")
     if initial[0][0][1].value.contains(0):
         raise ArithmeticError("The first, third and fourth positions could be collinear")
     if not reversing and any((a - b).contains(0) for a, b in combinations(lengths, 2)):
@@ -174,6 +178,7 @@ def main():
             print(f"{name}, derivatives 1 through {last_zero} vanish")
             print(f"contraction bound {contraction}, relative displacement bound {shift}")
             print(f"derivative {last_zero+1} lies in {derivative}")
+        print("No witness has stationary squared-distance rate for a pair of maximal absolute rate")
 
 
 if __name__ == "__main__":

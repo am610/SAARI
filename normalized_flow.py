@@ -1,19 +1,22 @@
 """Export the planar Newtonian flow with the reference pair at unit distance.
 
 The optional Singular file builds inertia conditions at a requested order.
-Its diameter constraints select a state at the largest separation on a
-compact invariant orbit closure.
+It includes conditions for largest separation and largest absolute
+squared-distance rate on a compact invariant orbit closure.
 """
 
 import argparse
 from dataclasses import dataclass
 from pathlib import Path
 
+from sympy import Matrix
 from sympy.polys.domains import QQ
 from sympy.polys.rings import ring
 
+from configuration_pilot import BASE_POINTS
 from gram_flow import PAIRS, asymmetric_shape_conditions
 from rectangle_pilot import require
+from taylor_dynamics import position_taylor_coefficients
 
 
 @dataclass(frozen=True)
@@ -23,6 +26,7 @@ class NormalizedFlow:
     masses: tuple
     reciprocal_constraints: tuple
     pair_squares: tuple
+    pair_radial_products: tuple
     inertia: object
     first: object
     second: object
@@ -35,6 +39,17 @@ class NormalizedFlow:
 
     def derivative(self, value):
         return sum((value.diff(i)*rate for i, rate in enumerate(self.rates) if rate), self.ring.zero)
+
+    @property
+    def pair_rate_acceleration(self):
+        """Half the second derivative of the reference squared distance, scaled by its length."""
+        return self.diameter_curvature + self.radial_speed**2
+
+    @property
+    def pair_rate_jerk(self):
+        """Half the third derivative of the reference squared distance, scaled by length to 5/2."""
+        acceleration = self.pair_rate_acceleration
+        return self.derivative(acceleration) - self.radial_speed*acceleration
 
     def verify(self):
         radial = self.radial_speed
@@ -49,6 +64,9 @@ class NormalizedFlow:
             require(not self.derivative(relation).rem([relation]), "A reciprocal constraint is not invariant")
         require(self.derivative(radial) - radial**2/2 == self.diameter_curvature,
                 "The reference-pair radial acceleration is incorrect")
+        for square, product in zip(self.pair_squares, self.pair_radial_products, strict=True):
+            require(self.derivative(square) + 2*radial*square == 2*product,
+                    "A normalized squared-distance rate is incorrect")
 
     def singular_input(self, order):
         def expr(value):
@@ -59,6 +77,8 @@ class NormalizedFlow:
 
         names = ",".join(map(str, self.ring.gens))
         reciprocals = self.ring.gens[10:15]
+        rate_slack = (self.radial_speed + sign*rate
+                      for rate in self.pair_radial_products[:-1] for sign in (-1, 1))
         return (f"ring phase = 0,({names}),dp;\n"
                 f"ideal distanceEquations = {expressions(self.reciprocal_constraints)};\n"
                 f"list positiveValues = {expressions(reciprocals)};\n"
@@ -72,6 +92,12 @@ class NormalizedFlow:
                 f"list diameterSlack = {expressions(1-value for value in self.pair_squares[:-1])};\n"
                 "// At the global diameter on an orbit closure impose radialSpeed=0,\n"
                 "// diameterSlack >= 0 entrywise, and diameterCurvature <= 0.\n"
+                f"poly pairRateAcceleration = {expr(self.pair_rate_acceleration)};\n"
+                f"poly pairRateJerk = {expr(self.pair_rate_jerk)};\n"
+                f"list pairRateSlack = {expressions(rate_slack)};\n"
+                "// At the largest absolute squared-distance rate, choose its positive sign.\n"
+                "// Impose radialSpeed > 0, pairRateAcceleration = 0,\n"
+                "// pairRateSlack >= 0 entrywise, and pairRateJerk <= 0.\n"
                 "proc alongFlow(poly value) {\n"
                 "    poly rate=0;\n"
                 "    for (int i=1; i<=nvars(basering); i++) { rate=rate+diff(value,var(i))*flowRates[i]; }\n"
@@ -97,7 +123,7 @@ def build_flow(symbolic_masses=False):
     radial, spin = velocities[2]
     reciprocals = (*variables[10:15], one)
     forces = [[zero, zero] for _ in positions]
-    constraints, squares, reciprocal_rates = [], [], []
+    constraints, squares, radial_products, reciprocal_rates = [], [], [], []
     inertia = first = kinetic = potential = angular = zero
     for (i, j), r in zip(PAIRS, reciprocals, strict=True):
         x, y = (a-b for a, b in zip(positions[i], positions[j], strict=True))
@@ -115,6 +141,7 @@ def build_flow(symbolic_masses=False):
         potential = potential + weight*r
         angular = angular + weight*(x*v-y*u)
         squares.append(square)
+        radial_products.append(radial_product)
         constraints.append(r*r*square-1)
         reciprocal_rates.append(radial*r-r**3*radial_product)
 
@@ -127,9 +154,37 @@ def build_flow(symbolic_masses=False):
     gram = tuple(tuple(x*a+y*b for a, b in positions[:3]) for x, y in positions[:3])
     noncollinear, asymmetries = asymmetric_shape_conditions(gram)
     curvature = forces[2][0]-forces[3][0]+spin**2
-    return NormalizedFlow(phase, rates, masses, tuple(constraints[:-1]), tuple(squares), inertia, first,
-                          2*(kinetic-sum(masses)*potential), potential, inertia*kinetic-angular**2,
-                          radial, curvature, noncollinear, asymmetries)
+    return NormalizedFlow(phase, rates, masses, tuple(constraints[:-1]), tuple(squares),
+                          tuple(radial_products), inertia, first, 2*(kinetic-sum(masses)*potential),
+                          potential, inertia*kinetic-angular**2, radial, curvature,
+                          noncollinear, asymmetries)
+
+
+def verify_pair_rates_with_taylor(flow):
+    """Compare the rate conditions to exact Cartesian data at physical length four."""
+    positions = tuple(map(Matrix, BASE_POINTS))
+    velocities = tuple(map(Matrix, ((1, -1), (2, 0), (3, 1), (0, 0))))
+    masses = (2, 3, 5, 7)
+    reciprocals = tuple(1/(positions[i]-positions[j]).norm() for i, j in PAIRS[:-1])
+    coordinates = tuple(value for body in positions[:2]+velocities[:3] for value in body)
+    values = (*coordinates, *reciprocals, *masses)
+    root_length = 2
+    length = root_length**2
+    quarter_turn = Matrix(((0, -1), (1, 0)))
+    physical_positions = [length*quarter_turn*q for q in positions]
+    physical_velocities = [quarter_turn*v/root_length for v in velocities]
+    series = position_taylor_coefficients(masses, physical_positions, physical_velocities, 3)
+    for (i, j), product in zip(PAIRS, flow.pair_radial_products, strict=True):
+        difference = series[i][0]-series[j][0]
+        relative_velocity = series[i][1]-series[j][1]
+        require(product(*values) == difference.dot(relative_velocity)/root_length,
+                "A pair rate does not match the independent Cartesian Taylor series")
+    i, j = PAIRS[-1]
+    offset, speed, quadratic, cubic = (series[i][n]-series[j][n] for n in range(4))
+    require(flow.pair_rate_acceleration(*values) == length*(speed.dot(speed)+2*offset.dot(quadratic)),
+            "The reference square acceleration does not match the Cartesian Taylor series")
+    require(flow.pair_rate_jerk(*values) == 6*root_length**5*(offset.dot(cubic)+speed.dot(quadratic)),
+            "The reference square jerk does not match the Cartesian Taylor series")
 
 
 def main():
@@ -139,8 +194,11 @@ def main():
     args = parser.parse_args()
     if args.order < 2:
         parser.error("The inertia derivative order must be at least two")
-    build_flow(symbolic_masses=True).verify()
+    symbolic_flow = build_flow(symbolic_masses=True)
+    symbolic_flow.verify()
+    verify_pair_rates_with_taylor(symbolic_flow)
     print("Verified the normalized flow identities with symbolic masses")
+    print("Verified the squared-distance rate conditions against exact Cartesian Taylor data")
     if args.singular:
         args.singular.write_text(build_flow().singular_input(args.order))
         print(f"Saved {args.singular}")
