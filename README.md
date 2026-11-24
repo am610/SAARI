@@ -38,7 +38,7 @@ For every positive mass vector, a degree-twelve curve must have a finite complex
 
 For four equal masses at degree twelve, the normalization must have genus zero, one or two. At higher genus the sextic lies in a three-dimensional projective span, where the triangles and the distance hyperplanes at infinity force incompatible pole divisors on complementary edges.
 
-For four equal masses at degree twelve with no distance zeros at infinity and exactly two triangular points, genus two is excluded. An elliptic normalization requires distinct triangle labels and two degree-four distances in at least one complementary group that splits the triangular zeros.
+For four equal masses at degree twelve with no distance zeros at infinity and exactly two triangular points, the normalization must be rational. Degree-two partial potentials exclude genus two. For genus one, the force coefficients at the two triangles give identical exterior derivatives, which constrain the elliptic involution and exclude the remaining pole pattern.
 
 At every real collision-free shape with positive masses, the homogenized inertia equations through order 59 exclude all nonzero complex velocity directions with zero kinetic quadratic form. This makes the complex velocity fiber finite, including at rank loss. The [affine-line verifier](affine_line_potential.py) checks the Wronskian degree bound used in the proof.
 

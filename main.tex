@@ -4691,11 +4691,7 @@ omissions and excludes both genera three and four.
 Suppose the masses are equal, the squared-distance degree
 is twelve, all distance zeros are finite, and there are
 exactly two triangular points on the signed-distance
-normalization. Its genus is at most one. If the two triangle
-labels agree, the normalization is rational. If the
-normalization is elliptic, at least one complementary
-group whose distances vanish at different triangular points
-must consist of two degree-four distances.
+normalization. Then the normalization is rational.
 
 \paragraph{The three partial potentials.}
 Write $T=P+Q$ for the two distinct triangular points and
@@ -4885,8 +4881,10 @@ which contradicts $D_\infty\sim3T$ because $A-T$ has
 order two. This excludes genus one and proves the claim.
 
 \paragraph{The elliptic curve with distinct triangle labels.}
-Suppose the labels differ and write $r_0,b_0$ for the
-common edge distance and its companion. As before their
+Suppose the labels differ. The two triangular points are
+real, since conjugation preserves the triangle label.
+Write $r_0,b_0$ for the common edge distance and its
+companion. As before their
 degrees are $(2,0)$ or $(4,2)$. The other two groups split
 the triangular zeros, so each consists of distances of
 equal degree. They cannot both have degree six within
@@ -4953,6 +4951,315 @@ pole are real multiples of one another. Their positive
 weighted squares cannot cancel in the inertia identity,
 the required contradiction. At least one split group
 must therefore have two degree-four distances.
+
+\paragraph{Three maximal poles must form a star.}
+We will use a leading Gram constraint at infinity. At a
+pole point choose a local parameter and multiply every
+squared distance by its power $2n$, where $n$ is the
+largest signed-distance pole order at the point. The
+resulting leading squares satisfy the homogeneous planar
+Gram determinant and have sum zero by the equal-mass
+inertia identity. Their nonzero entries are exactly the
+distances of maximal pole order.
+
+If exactly three of these entries are nonzero, their
+edges must form a star. For a triangle of nonzero
+entries, the Gram matrix relative to the fourth body
+has zero diagonal and three nonzero off-diagonal entries,
+so its determinant does not vanish. If the nonzero edges
+form a path, so do the complementary zero edges. Label
+the zero path $12,23,34$ and set $x=s_{13}$, $y=s_{24}$,
+$z=s_{14}$ for the nonzero leading squares. The Gram
+determinant relative to body $4$ is
+$-xy(x+y-z)/4$, so $x+y=z$. Their sum cannot be zero
+because it equals $2z$. These exhaust the alternatives
+to a star. In particular exactly three maximal poles
+cannot include two complementary edges.
+
+\paragraph{The two split groups must both have degree-four distances.}
+Suppose one split group has degree-four distances and the
+other has degree-two distances. For the first group, the
+minimum pole divisor is bounded by the zero divisor of
+its degree-two partial potential, and the maximum is bounded
+by $D_\infty$. Their degrees sum to eight. Thus the minimum
+is a conjugate pair $J$ and the maximum is $D_\infty$.
+The partial potential vanishes at $J$, making $J$ a fiber
+of $x$. The degree-two split distances have poles at
+two distinct pairs inequivalent to $T$, as shown by the
+divisor argument above. Thus the infinity divisor consists
+of $J$ and those two pairs, all simple, and $J$ is the
+only one equivalent to $T$.
+
+If $b_0$ is constant, $r_0$ has degree two and pole pair
+$J$ because its zeros are $T$. If $b_0$ has degree two,
+then it cannot share poles with $r_0$. Indeed the overlap
+argument above requires two pairs equivalent to $T$ in
+the pole divisor of $r_0$, counted with multiplicity.
+Here there is only one. Thus $r_0,b_0$ have disjoint
+poles filling $D_\infty$. In either case their group
+contributes exactly one pole at $J$. The high-degree
+split group contributes two there, and the other split
+group contributes none. These three maximal poles contain
+a complementary pair, which is impossible. So both split
+groups consist of degree-four distances.
+
+\paragraph{The remaining infinity divisors for genus one.}
+For each split group let $J_i$ be the minimum of its two
+pole divisors, a conjugate pair equivalent to $T$ by the
+same degree argument. Its maximum is $D_\infty$.
+Also the two pole divisor classes within the group
+differ by $P-Q$ or $Q-P$, since the shared double
+zeros cancel and the two triangular zeros are distinct.
+In particular the two residual pairs once $J_i$ is
+removed cannot have the same class.
+
+If $D_\infty$ had a repeated pair, write it $2A+B$.
+In each split group the poles would be $2A$ and $A+B$,
+so $J_i=A\sim T$ and $B\not\sim T$. The partial potential
+$H_0$ of the common group has value $U$ at $A$, since
+both other partial potentials vanish there. If $b_0$
+is constant then $r_0$ would have poles at $A$, giving
+$H_0(A)=1/b_0<U$. Otherwise $b_0$ and $r_0$ cannot
+share a pole pair: it would be a fiber of $x$, hence $A$,
+where $H_0$ is nonzero. With disjoint poles $b_0$ has
+poles $B$ and $r_0$ poles $2A$. Then $H_0(A)=U$
+gives $b_0(A)=1/U$ at both points of $A$, implying
+$B\sim A$, again impossible. Thus $D_\infty$ is reduced.
+
+Exactly two of its three pairs are equivalent to $T$.
+There cannot be three because the two residual pairs in
+any split group have distinct classes. Suppose there
+were just one, $J$. Both split groups would then have
+common pole pair $J$, with $H_0(J)=U$ again. The case
+$b_0$ constant is excluded as above. If $b_0$ is
+nonconstant and shares poles with $r_0$, its pole pair
+would be $J$, where $H_0$ cannot vanish. With disjoint
+poles, if $b_0$ had a pair other than $J$ then $r_0$
+would have poles at $J$, giving $b_0(J)=1/U$ and making
+its pole pair equivalent to $J$. Hence $b_0$ would have
+poles at $J$. The two split partial potentials both
+vanish at $J$, so the substitution $f=1/H_1$ gives
+$H_0=U-\Lambda/f$ with $\Lambda>0$, and
+$b_0=u f+v$. The same real-root argument as in the
+genus-two case forces a second polar pair equivalent
+to $J$, contradicting its uniqueness.
+
+If $b_0$ is nonconstant, it necessarily shares its pole
+pair with $r_0$. Otherwise, writing $J_0$ for the pole
+pair of $b_0$, we would have $D_\infty\sim T+2J_0$.
+But with two pairs equivalent to $T$ and one residual
+pair $K$ this would force $K\sim T$, whether $J_0$
+is one of the two equivalent pairs or is $K$. So the
+common group shares a pole pair, and that pair and
+the other pole pair of $r_0$ are the two equivalent
+to $T$, using the zero divisor of $H_0$ and the
+divisor relation for $r_0,b_0$.
+
+Finally, if $b_0$ is constant, the split groups must
+share the same pair $J_i=J$. If they had different
+common pole pairs, the three split-group poles at each
+of those pairs would include a complementary pair.
+The remaining distance $r_0$ has just one pole pair
+and could not raise both counts to four. The pole
+pair $J'$ of $r_0$ is therefore the other fiber pair,
+since $H_0(J)=U$ excludes poles of $r_0$ there.
+At $J'$ there are exactly three poles: $r_0$ and one
+distance from each split group. By the leading Gram
+constraint they form a star. Label the common edge
+$12$ and the star center $1$. The two split-group poles
+at $J'$ are then $13,14$, so their companions $24,23$
+are the two poles at the residual pair $K$. At a point
+of $K$ the leading squares of $24,23$ are opposite
+by the inertia identity. In the planar Gram determinant
+relative to body $1$, the coefficient at the leading
+order of the square of either pole gives
+\[
+ s_{34}=2(s_{13}+s_{14})
+\quad\text{at }K .
+\]
+Indeed the only entries with poles are the two
+off-diagonal entries for $2,3$ and $2,4$,
+with opposite leading coefficients. The determinant
+coefficient is proportional to
+$-(s_{13}+s_{14}+2G_{34})=s_{34}-2(s_{13}+s_{14})$.
+Both split potentials vanish at $J$, so write them
+$1/f,\lambda/f$ with $\lambda>0$. At $K$ their
+finite distances $13,14$ are $f$ and $f/\lambda$,
+in one order or the other. Hence the Gram relation
+gives $b_0^2=2(1+\lambda^{-2})f(K)^2$.
+Because $b_0$ is positive constant, $f(K)^2$ is
+positive real and $f(K)$ is real. Both conjugate
+points of $K$ would be a fiber, contradicting
+$K\not\sim T$. Thus $b_0$ cannot be constant.
+
+\paragraph{Exterior values and derivatives at the two triangles.}
+In the remaining elliptic case both split groups consist
+of degree-four distances. The common group $r_0,b_0$ has
+degrees four and two, with a shared pole pair $J_0$ at
+which $H_0$ vanishes. Set $f=1/H_0$. This real degree-two
+function has zeros $T$, poles $J_0$, and is positive on
+the physical real component. All three partial potentials
+are of the form $\lambda_g/f+\mu_g$, where $g$ indexes
+the three complementary groups and $\lambda_g\ne0$.
+Thus the leading coefficients of the three vanishing
+distances in the local parameter $f$ are $1/\lambda_g$
+at both $P$ and $Q$. Their common ratio profile is the
+golden-ratio one by Section~\ref{sec:simple-finite-zeros}.
+Let $\iota$ denote the involution of $f$, which exchanges
+$P$ and $Q$.
+
+At each triangle index the three remaining bodies by
+the complementary groups of their edges to the fourth
+body. Call $S_g$ the exterior squared distances in this
+order. Their sum at the end is the fixed sum of all six
+squared distances. The differences $S_j-S_k$ are
+proportional to the differences of the nonvanishing
+circular coordinates of the three bodies, since their
+other circular coordinates agree at the end. The two
+leading circular vectors of a golden-ratio triangle are
+proportional. Consequently the three exterior square
+differences have magnitudes in the ratio $1:\varphi:\varphi^2$,
+with the difference indexed by the opposite complementary
+group at each vertex. The three entries are real at
+$P,Q$. This fixes their centered vector up to a real
+scale, including reversal: the largest difference is the
+sum of the other two and determines which entry is in
+the middle. None of the centered entries is zero, since
+the three entries are distinct and their successive gaps
+are unequal. The exterior square for the common group
+is $b_0^2$, and $b_0=u f+v$ has the same nonzero value $v$
+at both ends. Hence the common sum and this one exterior
+square fix the entire vector, giving $S(P)=S(Q)$.
+
+Their first derivatives in $f$ also agree. To see this,
+write the nonvanishing circular positions in the triple
+center as $X_i(\tau)$, the vanishing ones as $\tau^2Y_i(\tau)$,
+and the exterior body's relative coordinates as $W^\pm$,
+with $\tau=\sqrt t$ as in Section~\ref{sec:simple-finite-zeros}.
+The relative center force is bounded, so $W^\pm$ have no
+term linear in $\tau$. The first correction of $X$ is
+$-4D X(0)$, with $D$ the leading body acceleration matrix
+on the triple. Since $S_g=(W^+-X_g)(W^--\tau^2Y_g)$ and
+$D$ kills constants, the $\tau$ derivative of $S$ is
+$-4D S$. After ordering by complementary groups, the two
+matrices $D$ are proportional to the same matrix because
+their signed leading distance ratios agree. Converting to
+the local parameter $f$ therefore makes both exterior
+derivative vectors multiples of the same vector. The
+common group has derivative $2uv\ne0$ at each point,
+so these multiples agree.
+
+For a split group let $a$ vanish at $P$ and $b$ at $Q$.
+The ratio $w=a/b$ has a simple zero at $P$ and a simple
+pole at $Q$, with no other real zeros or poles, since
+all common double zeros cancel. The two real triangular
+points lie on the same real component, by the parity of
+the number on each component. On an arc joining them,
+the signs of $w$ and $f$ are each constant away from
+the ends. Near $P$ one has $w/f\to1/(\lambda_g b(P))$,
+and near $Q$ one has $f w\to\lambda_g a(Q)$.
+These limits have the same sign, so $b(P)$ and $a(Q)$
+have the same sign. They have equal squares by the
+exterior calculation, and hence equal values. Their
+first derivatives in $f$ are equal too, from the
+equality of their square derivatives and nonzero values.
+
+It follows that the norm of $w$ under $\iota$ satisfies
+\[
+ w(w\circ\iota)=1+O(f^2)\qquad\text{at }f=0 .
+\]
+Indeed, near $P$ put $\widetilde b=a\circ\iota$ for the
+finite companion value on the other branch and
+$\widetilde a=b\circ\iota$ for its vanishing distance.
+Then $\widetilde b/b=1+O(f^2)$. Also
+\[
+ \frac{a}{\widetilde a}
+   =\frac{H_g-1/\widetilde b}{H_g-1/b}=1+O(f^2),
+\]
+using their common finite value and the simple pole of
+$H_g$. The norm is the product of these two ratios.
+
+\paragraph{The pole fiber of each norm.}
+Write $K$ for the sole infinity pair inequivalent to
+$T$. One point of $K$ has value $z=f(K)$ and the other
+$\overline z$, with $z$ nonreal because $K$ is not a
+fiber. In each split group the two polar divisors share
+their pair $J_i$ equivalent to $T$. Their residual pairs
+are $K$ and the other pair equivalent to $T$, whose
+$f$ value we call $s_i$. Hence the divisor of $w$
+consists of $P-Q$ and the difference of these two
+residual pairs, with one order or the other. Taking
+its norm removes $P-Q$ and gives, on the $f$ line, a
+nonzero constant times
+\[
+ \left(\frac{(f-z)(f-\overline z)}{(f-s_i)^2}\right)^{\pm1},
+\]
+with the denominator omitted if $s_i=\infty$. Its
+logarithmic derivative at $f=0$ vanishes by the first-jet
+identity. Therefore
+\[
+ \frac1z+\frac1{\overline z}=\frac{2}{s_i},
+\]
+using $1/s_i=0$ at infinity. If $J_1,J_2$ were distinct,
+the two residual real fiber values $s_i$ would differ,
+which is impossible. Thus the split groups share a
+single common pair $J$.
+
+The two split partial potentials vanish at $J$, so
+$H_0(J)=U$ and $J\ne J_0$. Therefore the residual
+real fiber pair of both groups is $J_0$, where
+$f=\infty$. The relation just obtained makes $z$
+purely imaginary.
+
+\paragraph{The order-two translation.}
+The split partial potentials are now positive multiples
+of their sum $U-1/f$, since both vanish at $J$. Also
+$r_0=f b_0/(b_0-f)$, and its pole at $J$ with $f=1/U$
+gives $b_0-f=(u-1)(f-1/U)$. In particular
+\[
+ r_0 (U-1/f)=\frac{U b_0}{u-1}.
+\]
+At $K$ there are exactly two leading poles, one from
+each split group, hence they are adjacent. If they
+belong to the same triangle at $P$ or at $Q$, their
+endpoints away from the center are the endpoints of
+the common edge. The adjacent-pole Gram relation would
+then give $r_0^2=2(H_1^{-2}+H_2^{-2})$ at $K$.
+Multiplying by $(U-1/f)^2$ makes $b_0(K)^2$ positive
+real by the preceding identity and positive proportionality.
+Thus $b_0(K)$, and hence $f(K)$, is real, a contradiction.
+So the poles at $K$ belong to different triangles.
+Subtracting the pole divisor class relations of the two
+split groups now gives $K-T\sim P-Q\sim Q-P$.
+The class $\Delta=P-Q$ is nonzero and has order two.
+
+Use the elliptic group law with real origin $O$ and
+write $t_0$ for the class $T-2O$. The involution of
+$f$ maps a point $X$ to $t_0-X$ in this group.
+Translation by $\Delta$ commutes with it and interchanges
+$P,Q$, so it induces a real projective involution $M$
+on the $f$ line fixing $0$. The induced involution
+is nontrivial: translation by a nonzero point has no
+fixed points and cannot equal the ramified deck
+involution. Since $P,Q$ lie on the same real component,
+$\Delta$ belongs to the real identity component,
+and translation preserves the physical component.
+The image of that component under $f$ is a compact
+interval of positive values. By continuity $M$ has
+a fixed point $\eta>0$ there. A nontrivial real projective
+involution fixing $0$ and $\eta$ is
+\[
+ M(w)=\frac{\eta w}{2w-\eta}.
+\]
+If $X$ is a point of $K$, its conjugate satisfies
+$X+\overline X=t_0+\Delta$ in the group since
+$K-T\sim\Delta$. It follows that $\iota(X)$ is the
+translate of $\overline X$ by $\Delta$. Hence
+$z=M(\overline z)$, or $2|z|^2=\eta(z+\overline z)$.
+This contradicts the nonzero purely imaginary value
+of $z$. The last elliptic case is excluded, proving
+rationality when exactly two triangular points occur
+and all distance zeros are finite.
 
 \section{Two fixed distances between disjoint pairs}
 \label{sec:fixed-disjoint-pairs}

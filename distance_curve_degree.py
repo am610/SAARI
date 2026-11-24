@@ -6,7 +6,7 @@ invariance under real affine changes, and the incompatible pole conditions.
 
 from itertools import combinations, combinations_with_replacement, product
 
-from sympy import I, Matrix, cancel, conjugate, expand, im, re, rem, symbols
+from sympy import I, Matrix, Rational, cancel, conjugate, expand, im, re, rem, symbols
 
 from rectangle_pilot import require
 
@@ -160,6 +160,38 @@ def verify_two_triangular_points():
                     "two split groups with four degree-two distances give a directed path")
 
 
+def verify_leading_gram_constraints():
+    x, y, z = symbols("x y z")
+    half = Rational(1, 2)
+    path = Matrix([[z, half*(y+z), half*(z-x)],
+                   [half*(y+z), y, half*y],
+                   [half*(z-x), half*y, 0]])
+    require(expand(4*path.det()+x*y*(x+y-z)) == 0,
+            "a zero path with three nonzero edges violates leading equal-mass inertia")
+
+    a, b, c, d, pole = symbols("a b c d pole")
+    cross = half*(b+c-d)
+    adjacent = Matrix([[a, pole, -pole], [pole, b, cross], [-pole, cross, c]])
+    require(expand(adjacent.det()).coeff(pole, 2) == d-2*b-2*c,
+            "the leading Gram constraint at a pair of adjacent poles")
+
+
+def verify_elliptic_norm():
+    f, z, conjugate_z, s, u, v, potential = symbols("f z zc s u v U")
+    norm = (f-z)*(f-conjugate_z)/(f-s)**2
+    require(cancel((norm.diff(f)/norm).subs(f, 0)+1/z+1/conjugate_z-2/s) == 0,
+            "the norm derivative determines its real pole fiber")
+    b = u*f+v
+    r = f*b/(b-f)
+    require(cancel((r*(potential-1/f)-potential*b/(u-1)).subs(v, (1-u)/potential)) == 0,
+            "the adjacent-pole relation at the second real fiber")
+    eta, real_part, imaginary_part = symbols("eta real_part imaginary_part", real=True)
+    value = real_part+I*imaginary_part
+    relation = value*(2*conjugate(value)-eta)-eta*conjugate(value)
+    require(expand(relation-2*(real_part**2+imaginary_part**2-eta*real_part)) == 0,
+            "the order-two translation cannot fix the conjugate of a nonzero imaginary value")
+
+
 if __name__ == "__main__":
     verify_quadratic_pairing()
     verify_partner_count()
@@ -171,4 +203,6 @@ if __name__ == "__main__":
     verify_planar_double_zero()
     verify_sextic_triangle_count()
     verify_two_triangular_points()
+    verify_leading_gram_constraints()
+    verify_elliptic_norm()
     print("Verified the degree-twelve pole and zero restrictions, planar identities, and triangle counts.")
