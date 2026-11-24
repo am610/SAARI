@@ -13,10 +13,15 @@
 \begin{document}
 \maketitle
 
-\noindent Can four positive point masses change shape under Newtonian gravity
-while keeping their moment of inertia exactly constant? For four identical
-positive masses, this note gives an exact computational answer whenever
-the initial geometry is a rectangle or a rhombus. At a nonsquare shape in
+\noindent A planar Newtonian orbit of four equal masses with constant
+moment of inertia is a relative equilibrium whenever the squared distances
+have complex algebraic closure of dimension at most one. In the curve
+case, all degrees are excluded by a fourth-order force coefficient at a
+required complex pole. The binary equation and the conservation laws give
+opposite signs for the same length correction. A nonrigid equal-mass
+counterexample must have a two- or three-dimensional squared-distance
+closure. Direct real derivative tests also cover equal-mass rectangles
+and rhombi. At a nonsquare shape in
 either family, no centered
 real planar velocity makes the first ten inertia derivatives all vanish.
 At a square, the first four derivatives force circular rigid rotation.
@@ -45,10 +50,7 @@ among the four bodies and their center of mass are fixed. The invariant
 parallelogram result permits any
 positive masses that match across each opposite pair.
 Any irreducible algebraic curve carrying a nonconstant squared-distance
-orbit has degree divisible by four and at least eight. For four equal
-masses we exclude the one-dimensional squared-distance closure in every
-degree. A nonrigid counterexample at equal masses must therefore have a
-two- or three-dimensional squared-distance closure. At degree twelve every positive mass
+orbit has degree divisible by four and at least eight. At degree twelve every positive mass
 vector requires at least three distances to vanish together at a finite complex point
 of the normalized curve. For four equal masses, no distance can vanish
 at a point of the normalized curve where another distance has a pole.
@@ -2598,6 +2600,31 @@ Converting the reduced period to physical time gives a fixed positive
 time shift. The reference frame advances by the same rotation over
 each such shift. Consequently the physical positions and velocities
 repeat up to that common rotation.
+
+\subsection{The equal-mass curve theorem}
+
+For four equal masses, constant inertia and a squared-distance
+closure of dimension at most one force a relative equilibrium.
+Dimension zero fixes the six distances. For a nonrigid curve,
+the signed-distance normalization would have the following properties.
+\begin{enumerate}
+\item Every distance zero is finite. The possible finite graphs are
+two complementary edges or a triangle, each with simple zeros.
+These restrictions are proved in
+Sections~\ref{sec:no-equal-mass-infinity-zeros} and
+\ref{sec:no-attached-finite-zero}.
+\item Each infinity pair is simple and its poles form the four
+crossing edges between two finite binaries. Both distinct and
+coincident leading centers must occur, by
+Sections~\ref{sec:no-repeated-equal-mass-infinity} and
+\ref{sec:degree-thirty-six-reduced-exclusion}.
+\item At a coincident-center pair, the binary with the longer
+bounded length has a positive fourth-order correction from inertia
+and potential conservation. Its own Newton equation gives a
+negative correction. Section~\ref{sec:equal-mass-no-orbit-curve}
+proves the sign contradiction, and Figure~6
+shows the two coefficients.
+\end{enumerate}
 
 \section{Finite complex limits of an algebraic orbit}
 \label{sec:finite-complex-limits}
@@ -20866,6 +20893,19 @@ The solid level arcs in this domain have an axis endpoint at a rectangle
 or rhombus. Dotted portions show the continuation beyond the triangle.
 The argument in Section~\ref{sec:parallelogram-orbits} applies at every
 potential level.\normalsize
+
+\newpage
+\begin{center}
+\includegraphics[width=\linewidth]{figures/curve_force_signs.pdf}
+\end{center}
+\noindent\small Figure 6. Fourth-order correction $r_4$ of the longer
+bounded binary at a coincident-center pole. The short bounded length
+and the first crossing coefficient are normalized to one. The curves
+evaluate the two expressions in Section~\ref{sec:equal-mass-no-orbit-curve}
+over the local range $3/4<\theta<1$. The marked value $\theta_*$
+is the one shared by both pole types in the equal-mass curve case.
+The conservation correction is positive and the Newton correction
+is negative throughout the range.\normalsize
 
 \section{Applications and outlook}\label{sec:applications}
 

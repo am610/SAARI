@@ -472,7 +472,11 @@ The potential-level figure shows the axis endpoints used in the invariant parall
 
 ![Potential levels for the invariant parallelogram family](figures/parallelogram_potential_levels.png)
 
-The figures are also saved as vector PDFs in `figures`. Regenerate them from the exact JSON certificates with
+The pole figure compares the analytic fourth-order length corrections from conservation and the binary equation. The open markers indicate the common cycle residue for the equal-mass curve case.
+
+![Opposite fourth-order corrections at the required complex pole](figures/curve_force_signs.png)
+
+The figures are also saved as vector PDFs in `figures`. Regenerate them from the exact JSON certificates and analytic formulas with
 
 ~~~sh
 python3 -m pip install -r requirements-plots.txt
@@ -480,6 +484,7 @@ python3 plot_rectangles.py
 python3 plot_continuation.py
 python3 plot_central_equal_mass.py
 python3 plot_parallelogram_levels.py
+python3 plot_curve_force_signs.py
 ~~~
 
 ## Literature and scope
