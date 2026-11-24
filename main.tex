@@ -25,6 +25,8 @@ There is a proper real algebraic subset of the positive mass space
 outside which every collision-free planar Newtonian four-body solution
 with constant moment of inertia is a relative equilibrium.
 This holds for all shapes at each mass vector outside that subset.
+In the doubly repeated family $(a,a,b,b)$ it also holds outside
+finitely many ratios $b/a$, including ratio four.
 
 \medskip
 \noindent The complex algebraic closure of the six squared distances
@@ -12068,6 +12070,270 @@ out the other ordering and proves
 $\nu=n$. The two rational identities
 are checked in \path{cycle_invariants.py}.
 
+\section{Doubly repeated masses outside finitely many ratios}
+\label{sec:doubled-mass-saari}
+
+For masses $(a,a,b,b)$ the conjecture holds
+outside finitely many positive ratios $b/a$.
+In particular it holds at ratio four.
+For $a=b$ it was proved separately.
+For $a\ne b$, an infinity point with
+equal masses in each of its two bounded
+pairs has the unique bounded partition
+$(a,a)\mid(b,b)$. We show that outside
+finitely many ratios the other two
+partitions cannot occur. Then the two
+equal-mass distances are bounded at
+every infinity point and are constant
+on the signed-distance curve. The
+two-fixed-distance theorem gives rigidity.
+
+The two other partitions have masses
+$(a,b)$ in both bounded binaries.
+Their scaled centers cannot coincide
+by Section~\ref{sec:generic-mass-saari}.
+Their indices cannot both be $2n$
+by the matched-ratio exclusion in
+Section~\ref{sec:equal-index-cycle}.
+Thus the remaining candidate is a
+different-center cycle with indices
+$2n,n$, and with a different mass in
+each bounded binary.
+
+\paragraph{The fifth-order series.}
+The normalized equations used below
+also apply to arbitrary masses in the
+two bounded pairs. Call the faster
+pair $A$ and the slower one $B$.
+Measure mass in units of the first
+mass of $A$, so $m_1=1$, $m_2=\lambda^2$.
+Measure length in units of its
+limiting pair radius and time in
+units of the inverse frequency of
+the slower pair. The limiting pair
+radii are then $1,\beta$ with
+$\beta^3=4M_B/M_A$, and the gravity
+coefficient is $4/M_A$. Set
+$\epsilon=z^n$. The second time
+derivative multiplies $\epsilon^j$
+by $-j^2$. After a constant circular
+rotation and rescaling of $\epsilon$,
+the limiting center minus coefficient
+is one and the first crossing square
+coefficient is one. Then the leading
+fast plus and minus coefficients
+are $p=-1/\alpha_1$ and $1/p$.
+The slow ones are $q,\beta^2/q$
+with $q\ne0$. Denote the leading
+center plus coefficient by $C$.
+The two row squares have respective
+coefficients $1,-1/\lambda^2$.
+Up to reversal of $\epsilon$ and
+complex conjugation, the first
+signed root in each row is $1,i/\lambda$,
+respectively. The remaining within-row
+signs give four possibilities.
+
+Write the two relative vectors as
+$(\epsilon^{-2}X^+,\epsilon^2X^-)$,
+$(\epsilon^{-1}Y^+,\epsilon Y^-)$
+and the center separation from $A$
+to $B$ as $W$. The expansions in
+the original parameter contain only
+powers of $\epsilon$, through the
+orders needed here. In fact the
+only binary resonances are at
+$n,2n$, the explicit force shifts
+are integral multiples of $n$,
+and a nonmultiple order has no
+source if all previous nonmultiples
+vanish.
+For a crossing edge its normalized
+circular differences are
+\[
+ Z_{ij}^+=\alpha_i X^+-\epsilon\beta_jY^+
+                       -\epsilon^2W^+,\qquad
+ Z_{ij}^-=-W^- -\epsilon\beta_jY^-
+                       +\epsilon^2\alpha_iX^- .
+\]
+The signed inverse cube is $\epsilon^3$
+times the leading inverse cube
+times the power $-3/2$ of the
+normalized square $Z_{ij}^+Z_{ij}^-$
+divided by its leading value.
+The center force has factors
+$\epsilon,\epsilon^3$ in its
+two circles. In the fast and slow
+binary equations the corresponding
+normalized factors are
+$(\epsilon^3,\epsilon)$ and
+$(\epsilon^2,\epsilon^2)$.
+The pair offset coefficients
+$-\alpha_i,\beta_j$ give the two
+relative force contributions.
+The internal multipliers have
+leading values $-4,-1$ and
+are expanded from their pair squares.
+Thus all inhomogeneous coefficients
+at a given order use only earlier
+coefficients.
+
+At order one the slow binary
+matrix is singular. At order two
+the fast matrix is singular.
+In each case solve the other
+binary first and use the invariant
+inertia to determine the sum of
+the two resonant relative corrections.
+The first matrix row and this sum
+determine both coefficients, since
+their two linear rows are
+independent. Keep the other matrix
+row as a necessary compatibility
+equation. At higher orders both
+binary matrices are invertible.
+The three inertia equations of
+orders three, four and five, with
+the resonant compatibility equations,
+are therefore necessary equations in
+$q,q^{-1},C$. All their coefficients
+are rational functions of
+$\lambda,\beta$ and the slow pair
+mass fraction, with the constant $i$.
+
+\paragraph{An exact exclusion and its persistence.}
+At masses $(1,1,4,4)$ the mixed pairing
+has $\lambda=2$ and $\beta=4^{1/3}$.
+The exact checker
+\path{matched_binary_cycles.py}
+replays the recurrence through
+order five over $\mathbb Q(i,4^{1/3})$.
+In each sign case the order-three
+inertia equation determines $C$
+linearly. After this substitution,
+the remaining Laurent polynomials
+in $q$ have constant common divisor
+after their powers of $q$ are
+cleared. In particular they have
+no common root with $q\ne0$.
+This excludes both mixed partitions
+at that mass vector.
+
+The exclusion holds near the sample
+even for complex parameter values.
+First, the order-three coefficient
+of $C$ is independent of $q$ and
+is nonzero at the sample. To see
+the independence, $C$ enters the
+crossing difference only at
+relative order two. Its contribution
+to order three uses only the
+leading crossing coefficients.
+The other center contribution is
+$C$ times the first minus center
+correction at order three, which
+also uses those leading coefficients.
+The earlier binary corrections are
+independent of $C$. Thus near the
+sample the order-three equation
+determines $C$ in terms of $q,q^{-1}$.
+
+If at least one row has opposite
+signs, the order-two compatibility
+equation has Laurent support in
+$[-1,1]$ because the first relative
+crossing variation is linear in
+$q,q^{-1}$. Both extreme
+coefficients are nonzero at the
+sample, as checked by the same
+program. This bounds possible
+$q$ away from zero and infinity
+near the sample. If both rows have
+uniform signs, the sums weighted
+by the slow offsets vanish within
+each row. Consequently all relative
+binary corrections through order
+two, and the corresponding center
+corrections, are independent of
+$q,q^{-1}$. At order three the
+terms independent of $C$ in the
+inertia have Laurent exponents
+between $-2$ and $2$, as do the
+relative binary corrections after
+solving for $C$.
+At order four, the available
+corrections in $Z^\pm$ through
+relative order three have absolute
+Laurent exponent at most their
+order. The coefficient $C$ counts
+as degree two in this bound,
+since it is substituted at relative
+order two. Products and the
+inverse-cube series preserve this
+bound. The slow relative force
+at order four uses crossing order
+two and division by one leading
+factor $q$ or $q^{-1}$.
+The center inertia at that order
+uses at most a degree-one minus
+correction times $C$, and the
+degree-three plus correction.
+It follows that the order-four
+inertia equation has Laurent
+support in $[-3,3]$ after
+eliminating $C$. At the sample
+both extreme coefficients are
+nonzero. Thus in the uniform
+case too, $q$ stays in a compact
+annulus and the determined $C$
+stays bounded. By continuity,
+any sequence of solutions with
+parameters tending to the sample
+would give a solution at the
+sample, which was excluded.
+
+\paragraph{Algebraic consequences.}
+For the family $(a,a,b,b)$ use the
+parameter $\lambda=\sqrt{b/a}$
+and the mixed pairing with
+$\beta=4^{1/3}$. Its necessary
+coefficient equations, after
+clearing denominators and adjoining
+$q^{-1}$ with $q q^{-1}=1$, form
+an algebraic system over $\mathbb C$.
+Its projection to the $\lambda$
+line is constructible. A
+constructible subset of an affine
+line is finite or cofinite, and
+the projection misses a
+neighborhood of $\lambda=2$.
+It is therefore finite. Combined
+with the fixed-pair argument, this
+proves the doubled-mass assertion.
+
+For general masses the same
+coefficient system shows that
+the different-center index pair
+$(2n,n)$ requires a proper
+algebraic mass condition. Indeed
+take $\lambda,\beta$ and the
+slow mass fraction as independent
+complex parameters, so the
+normalized masses are rational
+in these parameters. The
+constructible projection misses
+a neighborhood of the sample
+in this three-dimensional
+parameter space. It cannot be
+Zariski dense, since a dense
+constructible set contains a
+Zariski-open set. Passing back
+to the mass ratios is a finite
+algebraic change on the nonzero
+mass and mass-sum charts,
+so the exceptional set still has
+proper algebraic closure.
+
 \section{Second-order constraints at equal-index cycles}
 \label{sec:equal-index-cycle}
 
@@ -12302,6 +12568,23 @@ both nonzero real and imaginary parts,
 as their squares tend to $1,-1$.
 This contradicts $S=0$ and proves
 the claimed exclusion.
+
+The conditions $S=0$ and
+\eqref{eq:equal-index-cycle-condition}
+are algebraic in the pair fractions,
+the two leading coefficients, and the
+nonzero signed crossing roots.
+After clearing denominators their
+projection to the two pair fractions
+is constructible. The neighborhood
+just excluded is open among the real
+fractions and contains no complex
+solutions in the shape coefficients.
+Hence the projection cannot contain
+a Zariski-open set over $\mathbb C$.
+It follows that the different-center
+case $(2n,2n)$ also requires a proper
+algebraic mass condition.
 
 \section{The indices at coinciding-center cycles}
 \label{sec:coinciding-center-indices}
