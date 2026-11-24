@@ -796,6 +796,15 @@ def verify_repeated_complementary_poles():
         require(expand(elimination-expected) == 0,
                 "a repeated complementary pair with angular invariant three halves")
 
+    y, angular = symbols("y angular")
+    angular_polynomial = (angular*y+Rational(1, 2))**2-y
+    inertia_polynomial = inertia*y**2-y+Rational(1, 2)
+    mixed_phases = ((angular**2/inertia+angular-1)*y
+                    +Rational(1, 4)-angular**2/(2*inertia))
+    require(expand(angular_polynomial-inertia_polynomial*angular**2/inertia
+                   -mixed_phases) == 0,
+            "two nonreal complementary phases are inconsistent with large inertia")
+
 
 def verify_degree_sixteen_infinity_zero_supports():
     x = symbols("x")
