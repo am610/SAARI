@@ -4,6 +4,8 @@
 
 The conjecture also holds for the doubly repeated family `(a,a,b,b)` at every positive ratio `b/a`. The [ratio verifier](doubled_mass_elimination.py) builds the Laurent coefficients with the ratio symbolic and checks the resulting polynomial eliminations with Singular.
 
+For triply repeated masses `(a,a,a,b)` the conjecture holds outside finitely many positive ratios, including ratio four. The [equal-index](one_equal_cycle.py) and [unequal-index](triple_mass_cycles.py) verifiers check the restrictions on the remaining complex cycles.
+
 The [working manuscript](main.tex) gives the proof through algebraic dimension, complex boundary geometry, and the binary Newton equations. The exact calculations below also record the finite-order results. At every nonsquare rectangle or rhombus of equal masses, no centered real planar velocity satisfies the first ten inertia conditions. At the square, the first four conditions force circular rigid rotation. The order-seven analytic determinant excludes an open dense subset of the joint shape and mass space.
 
 The square, the rectangle with sides 6 and 8, the 11 shape survey, the continuous interval, and the isolated algebraic cases remain as independently checkable stages and controls. Some lower order candidates survive through the seventh or eighth derivative. The global argument includes every velocity branch and every singular linear case.

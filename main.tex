@@ -27,6 +27,8 @@ with constant moment of inertia is a relative equilibrium.
 This holds for all shapes at each mass vector outside that subset.
 The conjecture also holds for every mass vector in the doubly
 repeated family $(a,a,b,b)$ with $a,b>0$.
+In the triply repeated family $(a,a,a,b)$ it holds outside
+finitely many positive ratios $b/a$, including ratio four.
 
 \medskip
 \noindent The complex algebraic closure of the six squared distances
@@ -11889,6 +11891,34 @@ There are three candidate values per bounded
 partition, including the result of exchanging
 $A,B$ in the last expression.
 
+\paragraph{A criterion using one local frequency class.}
+For four distinct positive masses, the
+three same-index values of $J$ are always
+distinct. In fact for $f(x,y)=xy/(x+y)^{1/3}$,
+\[
+ \partial_x\partial_y f
+   =\frac{2}{3}(x+y)^{-1/3}
+    +\frac{4xy}{9}(x+y)^{-7/3}>0.
+\]
+If the masses are ordered $x<y<z<w$,
+integrating this derivative over rectangles
+gives
+\[
+ f(x,y)+f(z,w)>f(x,z)+f(y,w)>f(x,w)+f(y,z).
+\]
+The first difference integrates over
+$[x,w]\times[y,z]$ and the second over
+$[x,y]\times[z,w]$. Thus a nonrigid curve
+for distinct masses must admit a cycle with
+indices $(2n,n)$. Otherwise its conserved
+$J$ would fix its bounded partition, and the
+fixed-pair proof below would apply. In
+particular an exceptional vector with four
+distinct masses must meet both the
+invariant coincidence condition below and
+the unequal-index local algebraic condition
+of Section~\ref{sec:doubled-mass-saari}.
+
 \paragraph{The bounded partition is fixed.}
 The three sets of candidate values for the
 three different partitions are disjoint
@@ -12417,6 +12447,25 @@ is homogeneous of degree $-1/2$, and the
 first-order cycle argument gives $S=0$.
 Let $E_A=a\partial_a$, $E_B=b\partial_b$.
 
+The ratio $a/b$ is nonreal. If it were real,
+rescale the squares by a common complex
+factor and relabel the endpoints so that
+$a,b>0$. The two off-diagonal squares
+have opposite signs. Since reciprocals of
+positive and negative squares lie on two
+independent real lines, $S=0$ requires
+two squares of each sign. Each row then
+has constant sign, or each column has
+constant sign. Exchanging the two binaries
+reduces the column case to the row case.
+In the row case cancellation fixes the
+ratio of the two squares in each row to
+the same value, the square of the ratio
+of the two column masses. The difference
+of the squares in each row is $b\ne0$.
+This makes the first square in the two
+rows equal, contradicting $a\ne0$.
+
 The next force equations require either
 \begin{equation}
  E_A S=E_B S=0
@@ -12546,6 +12595,101 @@ This excludes equal-index cycles, in
 particular, for every partition of a
 mass vector of the form $(a,a,b,b)$.
 
+\paragraph{One bounded pair with equal masses.}
+When one bounded pair has equal masses,
+the other pair must have a mass fraction
+in $(0.3187,0.3188)$ or in
+$(0.6812,0.6813)$ for an equal-index
+cycle. There is one algebraic candidate
+in each interval, and the two are exchanged
+by swapping the endpoints of the other pair.
+
+To prove this, normalize the squares as
+the array
+\[
+ \begin{pmatrix}1-rt&1+(1-r)t\\-1-rt&-1+(1-r)t\end{pmatrix},
+\]
+where $r$ is the second pair's mass
+fraction and $t$ is the ratio of leading
+amplitudes in this normalization. Put
+$T=t^2$. We have $t\ne0$ and $T$ is
+outside the positive real axis by the
+nonreal ratio argument. Let $s=1-r$
+and take $r\ne1/2$ by the matched-ratio
+exclusion.
+
+In the critical alternative of
+\eqref{eq:equal-index-cycle-condition},
+the signed potential sum and its
+$t$ derivative vanish. Form the norm
+of the sum of its four terms by fixing
+the first sign and taking the product
+over the eight choices of the other
+signs. If $Z_j$ are the four squared
+terms, this norm is
+\[
+ (2\textstyle\sum_j Z_j^2-(\sum_j Z_j)^2)^2
+       -64\prod_j Z_j.
+\]
+Its denominator is a power of the
+product of the crossing squares. The
+cleared norm is even in $t$, by the
+symmetry between the two equal masses.
+It is a quintic in $T$ over
+$\mathbb Q(r)$. Since $t\ne0$ and the
+squares are nonzero, the critical
+alternative requires a repeated root
+of this quintic. Its discriminant
+together with the leading coefficient
+check in \path{one_equal_cycle.py}
+rules out repeated finite roots for
+$0<r<1$ and $r\ne1/2$.
+
+For the fifth-power alternative use
+the same signed reciprocal roots
+$(z,u)$ and $(v,w)$ in both equations.
+Write $h=s/r$, $d=zv$, $e=uw$,
+$X=z^2+v^2$ and $Y=u^2+w^2$.
+The potential equation gives
+$(u+w)=-h(z+v)$, and so
+$Y+2e=h^2(X+2d)$. The difference
+of the two squares in each column
+is two, giving $(z-v)(z+v)=-2d^2$
+and $(u-w)(u+w)=-2e^2$.
+Thus $z^5-v^5=u^5-w^5$ becomes
+\[
+ h d^2(X^2+Xd-d^2)+e^2(Y^2+Ye-e^2)=0.
+\]
+Put $f=(r^2T-1)^{-1}$, $g=(s^2T-1)^{-1}$,
+$x=-2rf$, $y=2sg$, and $k=(h^2x-y)/2$.
+Then $d^2=f$, $e^2=g$, $X=tx$, $Y=ty$,
+and $e/t=h^2d/t+k$. The fifth-power
+condition is $\ell\,d/t+c=0$ with
+\[
+ \ell=T(hfx+h^2gy),\qquad
+ c=hf(Tx^2-f)+g(Ty^2-g)+Tgyk.
+\]
+The only admissible possible zero
+of $\ell$ is $T=-1/(rs)$. There
+$c=-(2r-1)^2(r^2-r+1)/r\ne0$.
+Consequently the two squared product
+identities require
+\[
+ Tc^2-f\ell^2=0,\qquad
+ T(k\ell-h^2c)^2-g\ell^2=0.
+\]
+Clear denominators, remove factors
+supported at $T=0$ or a zero square
+and take the resultant in $T$.
+The exact factorization and real
+root isolation in
+\path{one_equal_cycle.py} give only
+the two stated interior parameter
+values. The endpoint interchange
+sends $r$ to $1-r$ and preserves
+the equations, giving the claimed
+symmetry of the candidates.
+
 \paragraph{Exclusion near equality within each pair.}
 There is an open neighborhood of
 $(1/2,1/2)$ in the pair mass fractions
@@ -12648,6 +12792,155 @@ a Zariski-open set over $\mathbb C$.
 It follows that the different-center
 case $(2n,2n)$ also requires a proper
 algebraic mass condition.
+
+\section{Triply repeated masses outside finitely many ratios}
+\label{sec:triple-mass-saari}
+
+For masses $(a,a,a,b)$ the conjecture holds
+outside finitely many positive ratios $b/a$.
+In particular it holds at $b/a=4$.
+Assume $b\ne a$. For every bounded
+partition one pair has equal masses and
+the other pair has unequal masses.
+The scaled centers must be different
+by Section~\ref{sec:generic-mass-saari}.
+The preceding equal-index exclusion
+permits only finitely many values of
+$b/a$ and excludes $b/a=4$.
+It remains to handle cycles with
+indices $(2n,n)$ in both orderings.
+
+Apply the recurrence in
+Section~\ref{sec:doubled-mass-saari}
+with $\lambda=\sqrt{b/a}$. When the
+faster pair is equal, its row squares
+are $1,-1$ and $\beta^3=2(1+\lambda^2)$.
+When the slower pair is equal, the
+row squares are $1,-1/\lambda^2$
+and $\beta^3=8/(1+\lambda^2)$.
+The four crossing sign choices apply
+in both cases. Each corresponding
+complex parameter curve in
+$(\lambda,\beta)$ is irreducible,
+since a rational function with a
+simple zero or pole cannot be a cube.
+
+\paragraph{Third-order center equation.}
+In seven of the eight frequency and
+sign combinations, at the sample
+$\lambda=2$ the third-order inertia
+determines $C$ linearly, with
+coefficient independent of $q$.
+After substitution the remaining
+Laurent equations in $q$ have
+constant common divisor after
+clearing powers of $q$. The exact
+checks in \path{triple_mass_cycles.py}
+also establish the full Laurent
+supports needed for persistence.
+With an opposite-sign row, the
+extreme coefficients of the
+$[-1,1]$ second-order resonance
+are nonzero at $\lambda=2$.
+With two uniform rows, the
+fourth-order inertia has support
+in $[-3,3]$ when the faster pair
+is equal, as in the preceding
+matched-pair calculation. When
+the slower pair is equal, its
+endpoint exchange sends $q$ to
+$-q$ and preserves all leading
+crossing signs, so this inertia
+equation is even in $q$. Its
+support is then in $[-2,2]$.
+In each case the extreme
+coefficients are nonzero at the
+sample. Thus a compact annulus
+for $q$, and the solved center
+equation, give an open complex
+neighborhood of the sample
+with no solutions. The
+constructible projection on
+each irreducible parameter
+curve is therefore finite.
+
+\paragraph{Real center condition with alternating signs.}
+If the slower pair is equal and
+both rows have opposite signs,
+the third-order inertia vanishes.
+In fact exchanging the two
+slower endpoints and replacing
+$\epsilon$ by $-\epsilon$
+preserves the initial Laurent
+coefficients and all crossing
+signs. The coefficient recursion
+through fourth order is unique
+after the inertia equations
+determine the sums of the
+resonant corrections. Hence the
+normalized series are even in
+$\epsilon$ to these orders.
+Use instead the resonance at
+order two and the fourth-order
+inertia. The resonance, after
+multiplication by $q$, is
+quadratic in $q$ with no
+linear term. The fourth-order
+equation is affine in $C$.
+To see the latter, the initial
+$C$ first enters the crossing
+series at relative order two.
+In the binary equations it can
+enter at most linearly through
+order four. It first enters
+the minus center force at
+order five, so multiplication
+of that center component by
+the initial $C$ introduces no
+quadratic term through order
+four in the inertia.
+
+In the normalization $W^-(0)=1$,
+$C$ is real, because
+$I=I_A+I_B+\mu C$ and the two
+limiting inertias are real.
+The resultant of the resonance
+and the fourth-order inertia
+with respect to $q$ has degree
+at most two in $C$. At the
+sample it has degree two,
+and its greatest common
+divisor with its coefficient
+conjugate is constant. This
+last exact check is in
+\path{triple_mass_cycles.py}.
+For positive real $\lambda,\beta$,
+the conjugate is obtained by
+replacing $i$ by $-i$ in the
+coefficient expressions. The
+resultant in $C$ of these two
+quadratics is therefore a
+rational expression on the
+complex parameter curve, nonzero
+at the sample. A real $C$
+requires this expression to
+vanish. It can vanish at only
+finitely many admissible
+parameter values.
+
+Each of the three bounded
+partitions has the same pair
+mass profiles. Thus for ratios
+outside the union of these
+finite exceptions, there is
+no possible infinity point
+of the signed-distance
+curve. A nonconstant
+meromorphic distance on a
+compact curve has a pole.
+Consequently all six distances
+must be constant, giving the
+stated relative equilibrium.
 
 \section{The indices at coinciding-center cycles}
 \label{sec:coinciding-center-indices}

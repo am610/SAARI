@@ -27,114 +27,145 @@ RELATIONS = (Q*Q_INVERSE-1, MASS_ROOT*INVERSE_ROOT-1,
 REDUCTION = tuple(RING.from_expr(value) for value in
                   sp.groebner([value.as_expr() for value in RELATIONS],
                               *(value.as_expr() for value in VARIABLES), domain=FIELD, order="grevlex"))
-MASSES = (ONE, MASS_ROOT**2)
-TOTAL = sum(MASSES)
-REDUCED = MASSES[1]*INVERSE_SUM
-INVERSE_REDUCED = 1+INVERSE_ROOT**2
-CENTER_REDUCED = TOTAL/2
-GRAVITY = 4*INVERSE_SUM
-OFFSETS = (REDUCED, -INVERSE_SUM)
 
 
-def reduce_laurent(value):
-    return RING(value).rem(REDUCTION)
+class BinaryCycleSeries:
+    """Newton recurrences in a ring with inverse relations reduced at each step."""
+
+    def __init__(self, ring, reduction, masses, inverse_totals, inverse_reduced,
+                 center_reduced, radius, inverse_radius, imaginary, mass_root):
+        self.ring = ring
+        self.reduction = reduction
+        self.masses = masses
+        self.offsets = tuple((j*inverse, -i*inverse)
+                             for (i, j), inverse in zip(masses, inverse_totals, strict=True))
+        self.reduced = tuple(i*j*inverse
+                             for (i, j), inverse in zip(masses, inverse_totals, strict=True))
+        self.inverse_reduced = inverse_reduced
+        self.center_reduced = center_reduced
+        self.center_weight = sum(inverse_totals)
+        self.gravity = 4*inverse_totals[0]
+        self.radius = radius
+        self.inverse_radius = inverse_radius
+        self.imaginary = imaginary
+        self.mass_root = mass_root
+
+    def reduce_laurent(self, value):
+        return self.ring(value).rem(self.reduction)
+
+    def product_coefficient(self, left, right, order):
+        return self.reduce_laurent(sum(left[k]*right[order-k] for k in range(order+1)))
+
+    def inverse_cube(self, square):
+        require(square[0] == self.ring.one, "The squared distance has been normalized to one")
+        coefficients = [self.ring.one]
+        for j in range(1, len(square)):
+            derivative = sum((2*j+k)*square[k]*coefficients[j-k] for k in range(1, j+1))
+            coefficients.append(self.reduce_laurent(-derivative/(2*j)))
+        return coefficients
 
 
-def product_coefficient(left, right, order):
-    return reduce_laurent(sum(left[k]*right[order-k] for k in range(order+1)))
+    def forces_at_order(self, fast, slow, center, order, signs):
+        zero = self.ring.zero
+        newton_terms = ((fast, self.ring.one, 4), (slow, self.inverse_radius**2, 1))
+        binary = []
+        for components, inverse_square, frequency in newton_terms:
+            square = [self.reduce_laurent(self.product_coefficient(*components, k)*inverse_square)
+                      for k in range(order+1)]
+            cube = self.inverse_cube(square)
+            binary.append([-frequency*self.product_coefficient(axis, cube, order) for axis in components])
+
+        outer = [zero, zero]
+        for i, j in product(range(2), repeat=2):
+            alpha, offset = self.offsets[0][i], self.offsets[1][j]
+            sign = 1 if j == 0 else signs[i]
+            inverse_square = self.ring.one if i == 0 else -self.mass_root**2
+            inverse_cube0 = (self.ring.one if i == 0 else self.imaginary*self.mass_root**3)*sign
+            plus = [self.reduce_laurent(alpha*fast[0][k]-(offset*slow[0][k-1] if k else zero)
+                                        -(center[0][k-2] if k >= 2 else zero))
+                    for k in range(order)]
+            minus = [self.reduce_laurent(-center[1][k]+(alpha*fast[1][k-2] if k >= 2 else zero)
+                                         -(offset*slow[1][k-1] if k else zero))
+                     for k in range(order)]
+            square = [self.reduce_laurent(self.product_coefficient(plus, minus, k)*inverse_square)
+                      for k in range(order)]
+            cube = self.inverse_cube(square)
+            weight = self.gravity*inverse_cube0
+            for axis, component in enumerate((plus, minus)):
+                fast_shift, center_shift = (3, 1) if axis == 0 else (1, 3)
+                if order >= fast_shift:
+                    fast_weight = weight*self.masses[1][j]*(1 if i == 0 else -1)
+                    binary[0][axis] -= self.reduce_laurent(
+                        fast_weight*self.product_coefficient(component, cube, order-fast_shift))
+                if order >= 2:
+                    slow_weight = weight*self.masses[0][i]*(1 if j == 0 else -1)
+                    binary[1][axis] += self.reduce_laurent(
+                        slow_weight*self.product_coefficient(component, cube, order-2))
+                if order >= center_shift:
+                    center_weight = self.center_weight*weight*self.masses[0][i]*self.masses[1][j]
+                    outer[axis] += self.reduce_laurent(
+                        center_weight*self.product_coefficient(component, cube, order-center_shift))
+        return [[self.reduce_laurent(value) for value in force] for force in binary], outer
 
 
-def inverse_cube(square):
-    require(square[0] == ONE, "The squared distance has been normalized to one")
-    coefficients = [ONE]
-    for j in range(1, len(square)):
-        derivative = sum((2*j+k)*square[k]*coefficients[j-k] for k in range(1, j+1))
-        coefficients.append(reduce_laurent(-derivative/(2*j)))
-    return coefficients
+    def inertia_at_order(self, fast, slow, center, order):
+        binary = (self.reduced[0]*self.product_coefficient(*fast, order)
+                  + self.reduced[1]*self.product_coefficient(*slow, order))
+        return self.reduce_laurent(binary+self.center_reduced*self.product_coefficient(*center, order))
 
 
-def forces_at_order(fast, slow, center, order, signs):
-    binary = []
-    for components, square0, frequency in ((fast, ONE, 4), (slow, RADIUS**2, 1)):
-        square = [reduce_laurent(product_coefficient(*components, k)/square0) for k in range(order+1)]
-        cube = inverse_cube(square)
-        binary.append([-frequency*product_coefficient(axis, cube, order) for axis in components])
+    def constraints(self, signs, maximum_order=5):
+        p, inverse_p = -self.inverse_reduced[0], -self.reduced[0]
+        center_constant, q, q_inverse = self.ring.gens[:3]
+        fast = [[p], [inverse_p]]
+        slow = [[q], [self.radius**2*q_inverse]]
+        center = [[center_constant], [self.ring.one]]
+        results = {}
+        for order in range(1, maximum_order+1):
+            for component in fast+slow+center:
+                component.append(self.ring.zero)
+            forces, outer = self.forces_at_order(fast, slow, center, order, signs)
+            for component, force in zip(center, outer, strict=True):
+                component[order] = self.reduce_laurent(-force/order**2)
 
-    outer = [ZERO, ZERO]
-    for i, j in product(range(2), repeat=2):
-        alpha, offset = OFFSETS[i], OFFSETS[j]
-        sign = 1 if j == 0 else signs[i]
-        inverse_square = ONE if i == 0 else -MASS_ROOT**2
-        inverse_cube0 = (ONE if i == 0 else IMAGINARY*MASS_ROOT**3)*sign
-        plus = [reduce_laurent(alpha*fast[0][k]-(offset*slow[0][k-1] if k else ZERO)
-                               -(center[0][k-2] if k >= 2 else ZERO))
-                for k in range(order)]
-        minus = [reduce_laurent(-center[1][k]+(alpha*fast[1][k-2] if k >= 2 else ZERO)
-                                -(offset*slow[1][k-1] if k else ZERO))
-                 for k in range(order)]
-        square = [reduce_laurent(product_coefficient(plus, minus, k)*inverse_square) for k in range(order)]
-        cube = inverse_cube(square)
-        weight = GRAVITY*inverse_cube0
-        for axis, component in enumerate((plus, minus)):
-            fast_shift, center_shift = (3, 1) if axis == 0 else (1, 3)
-            if order >= fast_shift:
-                fast_weight = weight*MASSES[j]*(1 if i == 0 else -1)
-                binary[0][axis] -= reduce_laurent(
-                    fast_weight*product_coefficient(component, cube, order-fast_shift))
-            if order >= 2:
-                slow_weight = weight*MASSES[i]*(1 if j == 0 else -1)
-                binary[1][axis] += reduce_laurent(
-                    slow_weight*product_coefficient(component, cube, order-2))
-            if order >= center_shift:
-                center_weight = 2*INVERSE_SUM*weight*MASSES[i]*MASSES[j]
-                outer[axis] += reduce_laurent(
-                    center_weight*product_coefficient(component, cube, order-center_shift))
-    return [[reduce_laurent(value) for value in force] for force in binary], outer
+            # At order two the fast binary is resonant, so solve the slow one first.
+            for pair in ((1, 0) if order == 2 else (0, 1)):
+                index = (2, 1)[pair]
+                series = (fast, slow)[pair]
+                inverse_constants = ((inverse_p, p), (q_inverse, q*self.inverse_radius**2))[pair]
+                f, g = (self.reduce_laurent(force*inverse) for force, inverse
+                        in zip(forces[pair], inverse_constants, strict=True))
+                off_diagonal = -sp.Rational(3, 2)*index**2
+                a = -order*(order-2*index)+off_diagonal
+                d = -order*(order+2*index)+off_diagonal
+                if order == index:
+                    inverse_square = (self.ring.one, self.inverse_radius**2)[pair]
+                    lower_inertia = self.inertia_at_order(fast, slow, center, order)
+                    amplitude_sum = self.reduce_laurent(-lower_inertia*self.inverse_reduced[pair]*inverse_square)
+                    large = self.reduce_laurent((f-off_diagonal*amplitude_sum)/(a-off_diagonal))
+                    small = self.reduce_laurent(amplitude_sum-large)
+                    results[f"resonance {order}"] = self.reduce_laurent(off_diagonal*large+d*small-g)
+                else:
+                    determinant = a*d-off_diagonal**2
+                    large = self.reduce_laurent((d*f-off_diagonal*g)/determinant)
+                    small = self.reduce_laurent((a*g-off_diagonal*f)/determinant)
+                for component, coefficient in zip(series, (large, small), strict=True):
+                    component[order] = self.reduce_laurent(component[0]*coefficient)
+            results[f"inertia {order}"] = self.inertia_at_order(fast, slow, center, order)
+        return results
 
 
-def inertia_at_order(fast, slow, center, order):
-    binary = product_coefficient(*fast, order)+product_coefficient(*slow, order)
-    return reduce_laurent(REDUCED*binary+CENTER_REDUCED*product_coefficient(*center, order))
+DOUBLED_MASSES = (ONE, MASS_ROOT**2)
+DOUBLED_INVERSE_REDUCED = 1+INVERSE_ROOT**2
+DOUBLED_SERIES = BinaryCycleSeries(
+    RING, REDUCTION, (DOUBLED_MASSES, DOUBLED_MASSES), (INVERSE_SUM, INVERSE_SUM),
+    (DOUBLED_INVERSE_REDUCED, DOUBLED_INVERSE_REDUCED), sum(DOUBLED_MASSES)/2,
+    RADIUS, ONE/RADIUS, IMAGINARY, MASS_ROOT,
+)
 
 
 def inertia_constraints(signs, maximum_order=5):
-    p, inverse_p = -INVERSE_REDUCED, -REDUCED
-    fast = [[p], [inverse_p]]
-    slow = [[Q], [RADIUS**2*Q_INVERSE]]
-    center = [[CENTER], [ONE]]
-    results = {}
-    for order in range(1, maximum_order+1):
-        for component in fast+slow+center:
-            component.append(ZERO)
-        forces, outer = forces_at_order(fast, slow, center, order, signs)
-        for component, force in zip(center, outer, strict=True):
-            component[order] = reduce_laurent(-force/order**2)
-
-        # At order two the fast binary is resonant, so solve the slow one first.
-        for pair in ((1, 0) if order == 2 else (0, 1)):
-            index = (2, 1)[pair]
-            series = (fast, slow)[pair]
-            inverse_constants = ((inverse_p, p), (Q_INVERSE, Q/RADIUS**2))[pair]
-            f, g = (reduce_laurent(force*inverse) for force, inverse
-                    in zip(forces[pair], inverse_constants, strict=True))
-            off_diagonal = -sp.Rational(3, 2)*index**2
-            a = -order*(order-2*index)+off_diagonal
-            d = -order*(order+2*index)+off_diagonal
-            if order == index:
-                square0 = (ONE, RADIUS**2)[pair]
-                amplitude_sum = reduce_laurent(
-                    -inertia_at_order(fast, slow, center, order)*INVERSE_REDUCED/square0)
-                large = reduce_laurent((f-off_diagonal*amplitude_sum)/(a-off_diagonal))
-                small = reduce_laurent(amplitude_sum-large)
-                results[f"resonance {order}"] = reduce_laurent(off_diagonal*large+d*small-g)
-            else:
-                determinant = a*d-off_diagonal**2
-                large = reduce_laurent((d*f-off_diagonal*g)/determinant)
-                small = reduce_laurent((a*g-off_diagonal*f)/determinant)
-            for component, coefficient in zip(series, (large, small), strict=True):
-                component[order] = reduce_laurent(component[0]*coefficient)
-        results[f"inertia {order}"] = inertia_at_order(fast, slow, center, order)
-    return results
+    return DOUBLED_SERIES.constraints(signs, maximum_order)
 
 
 def to_polynomial(value, variable):
@@ -142,7 +173,7 @@ def to_polynomial(value, variable):
     lowest = min(j-k for _, j, k in value)
     highest = max(j-k for _, j, k in value)
     coefficients = {(j-k-lowest,): coefficient for (_, j, k), coefficient in value.items()}
-    return sp.Poly.from_dict(coefficients, variable, domain=FIELD), (lowest, highest)
+    return sp.Poly.from_dict(coefficients, variable, domain=value.ring.domain), (lowest, highest)
 
 
 def verify_matched_binary_cycles():
