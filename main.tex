@@ -47,6 +47,8 @@ the first sixteen conditions.
 For any fixed positive mass vector, normalized constant-inertia
 trajectories cannot accumulate at a configuration with exactly one
 colliding pair and two distinct exterior bodies.
+At a limit with two colliding pairs on comparable scales, the two
+limiting Kepler frequencies must coincide.
 In the unrestricted problem, certified changing-shape states pass the
 first ten inertia tests at an asymmetric equal-mass configuration and
 the first thirteen at an asymmetric unequal-mass configuration. We give
@@ -1709,7 +1711,7 @@ total masses \(M_A\). The decomposition of inertia is
 Suppose the gaps between bodies in different clusters are at least
 \(D>0\) at time zero, and \(I_{\rm in}(0)\to0\) along the sequence.
 Reverse time if needed so that \(I_{\rm out}'(0)\ge0\). There is a fixed
-time interval \([0,T]\) on which the gaps stay at least \(D/2\), and the
+time interval \([-T,T]\) on which the gaps stay at least \(D/2\), and the
 cluster center velocities on that interval are uniformly bounded.
 
 Indeed, use the mass norm \(\|Q\|_M^2=\sum_A M_A|Q_A|^2\). Up to the
@@ -1729,6 +1731,11 @@ strictly below \(D/4\) on \([0,T]\) for all sufficiently large elements
 of the sequence. A gap cannot reach \(D/2\) before \(T\). The estimate
 at \(T\) bounds \(\dot Q(0)\), and integration of the center
 accelerations bounds their velocities throughout the interval.
+For negative time, the bounded initial center velocities and
+accelerations give \(\|Q(t)-Q(0)\|_M=O(|t|)\) up to the first gap
+threshold. In turn \(I_{\rm in}(t)\le I_{\rm in}(0)+2\|Q(t)-Q(0)\|_M\),
+since both center norms are at most one. The same first-exit argument
+then applies on the negative side after shortening \(T\).
 
 \paragraph{The fast motion of an isolated pair.}
 Suppose the limit consists of the pair \(1,2\) and two separated
@@ -1816,6 +1823,142 @@ For four masses at normalized inertia, the other possible collision
 limits have two coincident pairs or a coincident triple and a separate
 body. The isolated binary exclusion leaves those two cases at the
 collision boundary.
+
+\section{Two binary limits on comparable scales}
+\label{sec:two-binary-limits}
+
+Keep the four masses fixed and positive. Suppose a sequence of
+unit-inertia constant-inertia solutions approaches a configuration
+of two coincident pairs with separated centers. Write \(M_j,\nu_j,k_j\)
+for the total mass, reduced mass and product of the masses in pair
+\(j=1,2\), so \(k_j=M_j\nu_j\). Let \(x_j\) be its separation vector.
+If \(d=|x_1(0)|\to0\) and \(|x_2(0)|/d\to c\in(0,\infty)\), then
+\[
+ c=(M_2/M_1)^{1/3}.
+\]
+In particular comparable shrinking binaries must have equal limiting
+sizes for four equal masses.
+
+\paragraph{The two fast circles.}
+Use the separated-cluster estimate of Section~\ref{sec:isolated-binary}
+on a fixed two-sided interval. On the fast scale \(t=d^{3/2}\tau\),
+put \(X_j=x_j/d\) and \(s_j=|X_j|^2\). On bounded fast intervals, the
+\(X_j\) and their time derivatives are bounded, since \(U=O(1/d)\) and
+\(2T_{\rm kin}=U\). The scaled radii are also bounded below since each
+\(k_j/|x_j|\le U\). Away from the crossing collisions the relative
+equations tend to the decoupled Kepler equations
+\(X_j''=-M_jX_j/|X_j|^3\) in fast time. Pass to a subsequence of scaled
+initial velocities and directions, giving limiting solutions on every
+bounded fast interval in both time directions. The convergence also
+holds in \(C^3\), by the smooth scaled equations and the positive lower
+bounds on the radii.
+
+Write \(J_d=d^{-2}(1-I_{\rm out})=\nu_1s_1+\nu_2s_2\) and
+\(V_d=k_1s_1^{-1/2}+k_2s_2^{-1/2}=d(U-W)\), where \(W\) is the potential
+between the two binary clusters. Since \(I_{\rm out}''\) is bounded in
+physical time, the second fast derivative of \(J_d\) is \(O(d)\).
+Its limit is affine and nonnegative for all real \(\tau\), hence
+constant. The limit of \(V_d\) is constant because \(W\) is bounded.
+On a fixed level of the linear expression \(\nu_1s_1+\nu_2s_2\), the
+expression for \(V_d\) is strictly convex on the positive segment.
+A joint level therefore has at most two points. Continuity fixes both
+limiting radii, so each limiting solution is circular. Write
+\(s_{1,*}=1,s_{2,*}=c^2\) and \(\Omega_j^2=M_j s_{j,*}^{-3/2}\) for their
+squared frequencies.
+
+\paragraph{The first fast harmonics of the radial equations.}
+Let \(Q\) denote the two centers. Expand the crossing potential as
+\[
+ W=W_0(Q)+W_2(Q,x_1,x_2)+O\bigl((|x_1|+|x_2|)^3\bigr),\qquad
+ W_2=\sum_j\frac{\nu_j}{2}x_j^{\mathsf T}\mathcal H_j(Q)x_j.
+\]
+Here \(W_0\) is the center-pair potential and \(\mathcal H_j\) is the
+exterior Hessian for pair \(j\) due to the other center. There are no
+linear or mixed quadratic terms because each internal displacement
+has mass-weighted sum zero in its cluster. Let \(Y_j(\tau)\) be the
+corresponding quadratic term with the limiting center positions at
+time zero and the limiting circle of \(X_j\). Set \(Y=Y_1+Y_2\).
+Each \(Y_j\) is a constant plus a nonzero sinusoid at frequency
+\(2\Omega_j\). The nonzero amplitude follows from the distinct radial
+and transverse eigenvalues of a single exterior center's Hessian.
+
+Suppose \(\Omega_1\ne\Omega_2\). We isolate the sinusoidal terms at size
+\(d^3\) in \(J_d,V_d\) and the two squared radii. In fast time, primes
+in the rest of this proof denote \(d/d\tau\). The same outer virial
+calculation as in Section~\ref{sec:isolated-binary} gives
+\(J_d''=-2d S+6d^3Y+o(d^3)\), where
+\(S=\|\dot Q\|_M^2-W_0(Q)\) with \(\dot Q\) in physical time. On a
+fixed fast interval, \(S=S(0)+d^{3/2}\tau S_1+O(d^3)\) in \(C^1\)
+for bounded \(S_1\). This uses the bounded physical velocities and
+accelerations of the centers and their \(O(d^2)\) force correction
+there. Integrating twice gives
+\[
+ J_d=P_d+d^3 J_1+o(d^3),\qquad V_d=R_d-d^3Y+o(d^3),\qquad J_1''=6Y,
+\]
+with polynomial \(P_d,R_d\) of degrees at most three and one. The
+expansions hold in \(C^3\). For the second one, use the affine physical
+time approximation to \(W_0(Q)\) and the convergence of the scaled
+quadratic terms. Three physical derivatives of \(W_0(Q)\) are bounded
+on the fast interval, since the derivative of the center force
+correction is \(O(d^{1/2})\) there. In scaled time the cubic remainder
+of the crossing potential is \(O(d^3)\) in \(C^3\) by smoothness and the
+scaled equations, and it is multiplied by \(d\) in \(V_d\).
+
+In the polynomial approximation, \(P_d(\tau)-P_d(0)=O(d^{1/2})\) in
+\(C^3\). To see this for the linear coefficient, \(I_{\rm out}(0)=1-O(d^2)\),
+\(I_{\rm out}\le1\), and its physical second derivative is uniformly
+bounded on the two-sided interval. Evaluating at physical times
+\(\pm d\) gives \(I_{\rm out}'(0)=O(d)\) in physical time and hence
+\(J_d'(0)=O(d^{1/2})\) in fast time. The nonconstant coefficients of
+\(R_d\) are \(O(d^{5/2})\).
+
+The map from \((s_1,s_2)\) to \((J_d,V_d)\) has Jacobian rows
+\((\nu_1,\nu_2)\) and \(-\tfrac12(\nu_1\Omega_1^2,\nu_2\Omega_2^2)\)
+at the limit. The distinct frequencies give a smooth inverse. Apply
+it to the polynomial parts \((P_d,R_d)\) and to the order-\(d^3\)
+corrections. The smooth inverse of the polynomial parts can itself be
+approximated by a polynomial in \(\tau\) of bounded degree with
+\(O(d^{7/2})\) error in \(C^3\), by taking its degree-six Taylor
+polynomial at \((P_d(0),R_d(0))\). Thus each squared radius is a
+bounded-degree polynomial in \(\tau\) plus \(d^3\) times a correction
+with the frequencies of \(Y\), up to \(o(d^3)\) in \(C^3\). Let
+\(b_{j,\alpha}\) denote the coefficient of \(e^{i\alpha\tau}\) in this
+correction at a nonzero frequency \(\alpha\). The \(V_d\) identity gives
+\[
+ \tfrac12\sum_j \nu_j\Omega_j^2 b_{j,\alpha}=Y_\alpha.
+\]
+
+For the individual relative equation write
+\(X_j''=-M_jX_j/|X_j|^3+g_j\), with
+\(g_j=d^3\mathcal H_j(Q)X_j+o(d^3)\) in \(C^1\). Differentiation of
+\(s_j''\), using the internal energy derivative
+\(E_j'=\nu_j X_j'\cdot g_j\), yields
+\[
+ s_j'''+M_js_j^{-3/2}s_j'
+   =4X_j'\cdot g_j+2(X_j\cdot g_j)'
+   =\frac{8d^3}{\nu_j}Y_j'+o(d^3).
+\]
+In \(s_j^{-3/2}s_j'\), the slow composition is the derivative of
+\(-2s_j^{-1/2}\) applied to the smooth inverse of \((P_d,R_d)\).
+The same Taylor truncation approximates that part by a polynomial
+with \(o(d^3)\) error. The derivative of the slow squared radius is
+\(O(d^{1/2})\), so the harmonic term is obtained by freezing the
+coefficient \(M_js_j^{-3/2}\) at \(\Omega_j^2\).
+The limiting harmonic identities follow by dividing by \(d^3\) and
+working modulo polynomials of bounded degree on the fixed interval.
+That finite-dimensional subspace is closed, and distinct nonzero
+exponentials are linearly independent modulo it. This gives
+\[
+ (\Omega_j^2-\alpha^2)b_{j,\alpha}=(8/\nu_j)(Y_j)_\alpha.
+\]
+
+Choose \(\alpha\) twice the larger frequency and write \(f\) for the
+index of the faster binary. The other pair has no forcing at \(\alpha\)
+and is off resonance, so its \(b_{j,\alpha}\) vanishes. Then the
+potential identity gives \(b_{f,\alpha}=2Y_\alpha/(\nu_f\Omega_f^2)\),
+where \(Y_\alpha=(Y_f)_\alpha\ne0\). Its radial identity would give
+\(-6Y_\alpha/\nu_f=8Y_\alpha/\nu_f\), a contradiction. Therefore the
+two limiting frequencies coincide, proving the claimed scale ratio.
 
 \section{Polynomial flow for the remaining configurations}
 \label{sec:gram-flow}
