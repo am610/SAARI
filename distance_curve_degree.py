@@ -390,6 +390,41 @@ def verify_two_complementary_poles():
             "a bounded group with a nonreal cube-root ratio contributes 1/h")
 
 
+def verify_infinity_zero_profiles():
+    omega = symbols("omega")
+    cubic_phase = omega**2+omega+1
+    require(rem((omega**2)**2-2*(1+omega**2)-3*omega, cubic_phase, omega) == 0,
+            "three distinct cube-root phases violate the adjacent two-pole square identity")
+
+    u, v, w = symbols("u v w")
+    laplacian = Matrix([
+        [u**3+w**3, -u**3, -w**3],
+        [-u**3, u**3+v**3, -v**3],
+        [-w**3, -v**3, v**3+w**3],
+    ])
+    centered_determinant = sum(laplacian.extract(indices, indices).det()
+                               for indices in combinations(range(3), 2))
+    require(expand(centered_determinant-3*(u**3*v**3+u**3*w**3+v**3*w**3)) == 0,
+            "the determinant of the zero triangle force on the centered subspace")
+
+
+def verify_repeated_pair_genus_two():
+    u, invariant_part, odd_coefficient, odd_square = symbols("u a d G")
+    first_norm = invariant_part**2-u**2*odd_coefficient**2*odd_square
+    second_norm = u**2*invariant_part**2-odd_coefficient**2*odd_square
+    numerator = u*second_norm+first_norm
+    factored = (u+1)*((u**2-u+1)*invariant_part**2-u*odd_coefficient**2*odd_square)
+    require(expand(numerator-factored) == 0,
+            "the two changing distances are exchanged by the involution")
+
+    changing_star_degree = 3*6
+    invariant_degree_bound = 2*(2+1+1+1)
+    minimum_triangles = changing_star_degree-invariant_degree_bound
+    total_pole_degree_bound = 2*(4*2+2+4)
+    require(minimum_triangles == 8 and 5*minimum_triangles > total_pole_degree_bound,
+            "a changing star and its corresponding double zeros exceed the pole bound")
+
+
 if __name__ == "__main__":
     verify_quadratic_pairing()
     verify_partner_count()
@@ -412,4 +447,6 @@ if __name__ == "__main__":
     verify_eight_triangular_points()
     verify_four_triangular_points()
     verify_two_complementary_poles()
+    verify_infinity_zero_profiles()
+    verify_repeated_pair_genus_two()
     print("Verified the degree-twelve pole and zero restrictions, planar identities, and triangle counts.")

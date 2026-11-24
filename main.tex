@@ -51,8 +51,9 @@ twelve. At degree twelve and for any positive masses, at least three
 distances must vanish together at a finite complex point of the
 normalized curve. For four equal masses at degree twelve, if all
 distance zeros are finite then there are at least four such triangular
-points. The degree-twelve case is excluded whenever all zeros are finite
-and the infinity divisor is reduced.
+points. A degree-twelve curve for four equal masses must have a
+nonreduced infinity divisor, and distance zeros at infinity are
+impossible in positive genus.
 For four unit masses,
 a three-dimensional algebraic closure of the squared distances requires
 one of finitely many algebraic pairs of normalized potential and
@@ -7141,6 +7142,482 @@ masses any degree-twelve distance curve of a
 hypothetical nonrigid constant-inertia orbit must
 have a distance zero at infinity or a nonreduced
 infinity divisor.
+
+\section{Simple infinity pairs supporting distance zeros}
+\label{sec:equal-mass-infinity-zeros}
+
+For four equal masses at degree twelve, an infinity
+point supporting a distance zero must have three
+simple poles forming a star, with simple zeros on
+the other three edges. Such a point is impossible
+in positive genus and on any normalization with
+reduced infinity divisor.
+
+\paragraph{Leading acceleration at a mixed pole and zero.}
+By Section~\ref{sec:degree-twelve-infinity}, the
+infinity point and each distance zero there are
+simple. There must be at least two zero distances
+to cancel the leading pole of the potential, and
+at least two pole distances to cancel leading
+inertia. Thus there are two, three or four poles.
+Write $a_{ij}=\lim r_{ij}/z$ on each zero edge,
+where $z$ is a local parameter. Set the common
+mass to one.
+
+In the cases below the leading scaled positions
+have rank two, so the centered moving-frame
+coordinates are Laurent, with leading circular
+vectors $P/z,M/z$. The squared frame derivative
+has pole order at most two by leading inertia.
+Once the double pole of the frame angular form
+is excluded, the energy and angular momentum
+equations give $dt/dz=Tz^{-k}(1+o(1))$ with
+$k\le1$, $T\ne0$, and $d\theta/dz=\Theta/z+o(z^{-1})$.
+After removing the rotation factor, the leading
+coefficient of acceleration in a leading circular
+coordinate is its coefficient in $P$ or $M$ times
+\[
+ \frac{\lambda_\pm(\lambda_\pm+k-1)}{T^2},
+ \qquad \lambda_\pm=-1\pm i\Theta ,
+\]
+at order $2k-3$. A zero edge with a nonzero leading
+position difference contributes force at order
+$-4$ in the corresponding component. If some such
+force coefficient is nonzero after summing, then
+$k=-1/2$. Indeed $k>-1/2$ makes the acceleration
+less singular. If $k<-1/2$, both leading multipliers
+must vanish, since each circular vector is nonzero
+and no force is more singular than order $-4$.
+This would put both $\lambda_\pm$ in $\{0,1-k\}$,
+although their sum is $-2$.
+
+\paragraph{Two poles.}
+With two poles the leading shapes are the adjacent
+and complementary shapes reconstructed in
+Section~\ref{sec:four-triangle-poles}. That
+reconstruction and its angular double-pole
+cancellation still apply, as they require only
+bounded lengths on the four nonpolar edges.
+
+For complementary poles $12,34$, the leading plus
+force comes only from $14,23$ and the minus force
+only from $13,24$. At least one of these four zero-edge
+terms is nonzero at order $-4$. Each body can receive
+only one such contribution in each circular component.
+Since both leading vectors have nonzero entries at
+every body, the acceleration multipliers require
+every zero to be accompanied by a zero on its
+complementary edge, with equal cubes of the two
+leading signed distances. A single zero group would
+instead have opposite signed coefficients by the
+potential. If both groups vanish, the finite edge
+squares are $O(z^2)$. The small circular differences
+on the four edges are therefore $O(z^3)$. By centering,
+the plus and minus coordinate vectors are respectively
+scalar multiples of $P,M$, up to $O(z^3)$.
+Since $P\cdot M=0$, the angular form is $O(z)$.
+Thus $\Theta=0$, and the two acceleration multipliers
+agree. All four coefficients $a_{ij}$ have the same
+cube. Their reciprocals cannot sum to zero: the
+three cube-root phases must then occur with equal
+multiplicity, but there are four terms.
+
+For adjacent poles $12,13$, the leading vectors
+are $P=(0,p,-p,0)$ and $M=(-3w,w,w,w)$. The only
+potential leading minus force is from $14$. If
+that edge vanishes the order $-4$ force is
+nonzero. Otherwise the zero edges are in $234$.
+Two such edges give a nonzero leading plus force
+at a leaf. If all three gave zero leading force,
+the equations at $2,3$ would give
+$a_{24}^{-3}=a_{34}^{-3}=-2a_{23}^{-3}$.
+The ratios $u=a_{23}/a_{24}$ and $v=a_{23}/a_{34}$
+would satisfy $u^3=v^3=-2$, $u+v=-1$ by the
+potential. The cube of the sum is $-16$ when
+$u=v$ and $2$ when they differ, a contradiction.
+Thus $k=-1/2$ in every case. The minus equations
+at $2,3$ now force their common multiplier to
+vanish, so $14$ cannot vanish. The plus equation
+at $4$ requires that $24,34$ either both vanish,
+with equal coefficient cubes, or neither vanish.
+At least two distances vanish, so both do. If
+$23$ is bounded nonzero, their opposite signed
+coefficients from the potential contradict equal
+cubes. If all three vanish, the difference
+identity for the small minus components gives
+\[
+ a_{23}^{2}=2(a_{24}^{2}+a_{34}^{2}).
+\]
+If $a_{24}=a_{34}$, the potential gives
+$a_{23}=-a_{24}/2$, violating this identity.
+Otherwise the three coefficients have the distinct
+cube-root phases of one common cube, again by the
+potential and $a_{24}^{3}=a_{34}^{3}$. Their squares
+sum to zero, which also violates the identity.
+
+\paragraph{Four poles.}
+The two nonpolar edges now both vanish. If they
+are adjacent, their leading differences are
+nonzero null vectors of opposite circular types,
+because the edge between their other endpoints
+has a pole. The fourth body has a nonzero leading
+position, since otherwise the centered leading
+triple would have nonzero inertia from that single
+pole edge. Its force is $O(z^2)$, so the angular
+form cannot have a double pole: as in the star
+calculation, this would give nonzero limiting
+angular speed and an uncanceled leading
+acceleration. Thus $k=-1/2$. The leading force
+in each circular direction is nonzero and vanishes
+at the fourth body, so both leading components of
+that body must vanish, a contradiction.
+
+If the zero edges are complementary, the pair
+center separation $W$ has leading square zero by
+inertia. At least one relative difference is nonzero
+in the leading configuration, since otherwise all
+four nonzero leading squares would coincide.
+If $W$ has nonzero leading term, its weak crossing
+force again excludes a double pole of the angular
+form. Otherwise $W$ is holomorphic, while each
+internal angular form is a squared length of order
+two times a circular logarithmic derivative.
+So in both cases $k=-1/2$, since at least one
+internal leading force is nonzero. The two leading
+zero coefficients are opposite by the potential.
+
+When the scaled leading $W$ is zero, the two
+relative leading vectors are nonzero null vectors
+of opposite circular types. The angular form is
+holomorphic, giving $\Theta=0$. The equal
+acceleration multipliers on these two vectors
+require equal coefficient cubes, impossible.
+
+When the scaled leading $W$ is nonzero, choose
+its leading component to be minus. Its weak
+force requires $\lambda_-\in\{0,3/2\}$. Thus the
+leading minus forces on both binaries must vanish,
+and the nonzero relative leading vectors are plus.
+If both are nonzero their plus equations give
+equal cubes, again impossible. If just one is
+nonzero, write $m_\pm\ge0$ for the integral frame
+orders of the other binary's relative coordinates.
+Their sum is two since the squared distance has
+order two. The inertial exponents
+$e_\pm=m_\pm\pm i\Theta$ satisfy
+\[
+ e_+(e_+-3/2)=e_-(e_--3/2)=-2T^2/a^3,
+\]
+where $a$ is that binary's zero coefficient.
+The crossing force is $O(z^2)$ in the moving frame
+and does not enter these coefficients. Since
+$e_++e_-=2$, this gives $e_+=e_-=1$.
+It follows that $i\Theta$ is one of $-1,0,1$,
+and $\lambda_-\in\{0,3/2\}$ forces $i\Theta=-1$.
+Then $\lambda_+=-2$ gives multiplier $7/T^2$
+for the other binary, whereas this binary has
+multiplier $-1/(2T^2)$. Opposite zero coefficients
+would require opposite multipliers, a contradiction.
+
+\paragraph{Three poles.}
+The leading planar Gram condition forces the
+three poles to form a star. As in
+Section~\ref{sec:simple-star-poles}, its outer
+body and the other three bodies' center have
+nonzero null leading separation $W$. Choose the
+nonzero leading component to be minus. All three
+internal leading differences have vanishing minus
+component, and the centered internal plus
+coordinates $x_1,x_2,x_3$ are nonzero because
+each star edge has a pole. The angular form has
+no double pole by the weak force on $W$.
+
+If exactly two internal edges vanish, their
+graph is connected. If both have nonzero leading
+differences, their small minus differences are
+$O(z^3)$, which would make the third distance
+vanish as well. Otherwise just one leading
+difference on these two edges is nonzero.
+Its order $-4$ force gives $k=-1/2$, but the
+third body's nonzero leading plus coordinate
+receives no order $-4$ force. This contradicts
+the common acceleration multiplier. Thus all
+three distances vanish. The $x_i$ must be
+distinct: if two coincide, the two edges to
+the other body give minus differences $O(z^3)$,
+and the repeated pair would have squared distance
+$O(z^3)$, incompatible with a simple distance zero.
+
+\paragraph{Real ratios at a star with three zeros.}
+Suppose the three zero coefficients are real after
+a common scaling. The order $-4$ plus force then
+cannot vanish on the centered internal vector.
+Indeed, for the real scaled reciprocals $u,v,w$
+of the three coefficients, $u+v+w=0$. The
+determinant of the weighted Laplacian on the
+centered subspace is $3(u^3v^3+u^3w^3+v^3w^3)$.
+After an overall sign and relabeling, $u,v>0$ and
+$w=-(u+v)$, so this determinant is nonzero.
+Hence $k=-1/2$.
+
+The product $W^+W^-$ has a nonzero limit by inertia,
+since the internal squared lengths tend to zero.
+The two inertial exponents of $W$ are therefore
+opposite. Its weak force requires each exponent
+to be either zero or $3/2$, so both are zero.
+In particular the rotation factor makes the
+crossing force on inertial $W^+,W^-$ respectively
+$O(z)$ and $O(z^3)$. With $t-t_0$ of order $z^{3/2}$,
+integrating gives a constant and a term linear in
+$t-t_0$ in each component, with remainders
+$O(z^4)$ and $O(z^6)$ respectively. Their product
+therefore has no order $z^2$ contribution once
+constancy of inertia has removed the linear
+term, whose order would be $z^{3/2}$. The order
+$z^2$ internal inertia must vanish, requiring
+$\sum a_{ij}^2=0$ over the three internal edges.
+This is impossible for three nonzero coefficients
+with real ratios. In positive genus the real-value
+argument of Section~\ref{sec:degree-twelve-infinity}
+gives exactly these real ratios. Thus positive
+genus cannot support a distance zero at infinity.
+
+\paragraph{The rational curve with reduced infinity divisor.}
+Assume there is a zero at a conjugate infinity
+pair $A$ and the remaining pairs $B,C$ are
+simple. Neither can support a zero. Otherwise
+two pairs would each have a triangle of zeros.
+Any two triangles share an edge, and a distance
+with zeros at both pairs would have at least four
+zeros but could have poles only at the third pair.
+
+Of the three distances vanishing at $A$, at most
+two have poles at $B$ and at most two at $C$.
+Indeed two-pole and four-pole supports there
+consist of complementary groups, and a star
+cannot contain a full triangle. Each of the three
+distances is nonconstant and must have a pole
+pair. Thus at least two have degree two.
+Two such distances cannot have the same pole
+pair, since with their common zero pair $A$ they
+would be positive scalar multiples, and the
+potential would make the third zero coefficient
+real in the same scaling. Consequently exactly
+two have degree two, with distinct pole pairs,
+and the third has degree four with poles at $B,C$.
+
+In a real rational parameter write $A,B,C$ also
+for the positive quadratics of the three pairs.
+The two degree-two distances are positive multiples
+of $A/B$ and $A/C$. At $B$ there are at least
+three poles, since two of the zero-triangle edges
+have poles there and a two-pole support would be
+complementary. If $B$ were a star or a four-pole
+pair with different leading centers, then $A/C$
+would take a real value at $B$, by the respective
+bounded-distance formulas. This would put $A$ in
+the real span of $B,C$. In turn $C/B$ would be
+real at $A$, giving real ratios of all three zero
+coefficients by the potential. Thus $B$ must be a
+four-pole pair with identical leading centers.
+The same argument applies at $C$.
+
+The total pole degree is now $2(3+4+4)=22$,
+of which six zeros are accounted for at $A$.
+There can be at most five finite triangular
+points, and their number is even, so at most
+four. Both companions of the degree-two distances
+have degree four, since they share one pole pair
+with their partners and also pole at the star $A$.
+They have no infinity zeros and no finite shared
+double zeros, since their partners vanish only at
+$A$. Hence both companions vanish at all four
+finite triangular points. Their edges are adjacent,
+so the four triangles have the same label.
+The third edge of that triangle is the degree-four
+distance vanishing at $A$. It has only two finite
+zeros left, a contradiction.
+
+Together with Section~\ref{sec:four-triangle-poles},
+this rules out all degree-twelve curves with
+reduced infinity divisor for four equal masses.
+
+\section{Genus two with a repeated infinity pair}
+\label{sec:repeated-infinity-genus-two}
+
+For four equal masses at degree twelve, suppose the
+signed-distance normalization has genus two and
+infinity divisor $2A+B$, with $A,B$ distinct conjugate
+pairs. Exactly four distances change under the
+involution of the degree-two map. All four have
+the full pole divisor and form the four-pole cycle
+at $B$. Its two binary centers have different
+leading positions. The other two distances have
+pole divisor $A$, and there are four finite
+triangular points.
+
+\paragraph{The distances that change under the involution.}
+The real-fiber argument in
+Section~\ref{sec:degree-twelve-infinity} makes $A,B$
+fibers of a real degree-two map $f$, with involution
+$\iota$. Its six ramification points are finite,
+since each of $A,B$ contains two distinct points.
+Any nonzero function in $L(2A+B)$ that changes sign
+under $\iota$ vanishes at all six ramification
+points. Its pole bound has degree six. Thus its pole
+divisor is exactly $2A+B$, its zeros are exactly
+the six ramification points, and any two such
+functions are proportional.
+
+At least one signed distance changes under $\iota$,
+since they generate the normalization's function
+field. Choose a real nonzero sign-changing function
+$g$ in this space by taking the corresponding part
+of that distance. Write every signed distance as
+$a_e+c_e g$, with $a_e$ real and invariant, and
+$c_e$ a real scalar. Use a local parameter pulled
+back from the real base at either of the pairs
+$A,B$. In this parameter the leading coefficients
+of $g$ at conjugate points are both conjugate and
+opposite, hence purely imaginary and nonzero.
+The leading coefficient of the invariant part at
+the same order is real. It follows that each
+distance with $c_e\ne0$ has the full pole divisor.
+Write $E$ for its set of edges.
+
+There are at most four poles at $B$. If no
+distance vanishes there this follows from
+Section~\ref{sec:count-poles-infinity}. If there is
+a zero, at least two distances vanish to cancel
+the reciprocal pole in the potential. At $A$ no
+distance vanishes by
+Section~\ref{sec:degree-twelve-infinity}, so at
+most four distances have double poles there.
+
+\paragraph{Excluding one or two changing distances.}
+If only one distance changes under $\iota$, its
+reciprocal is invariant by constancy of the
+potential, a contradiction. Suppose exactly two
+distances change, and write them as $r=a+c g$ and
+$b=\widetilde a+d g$, with $c,d\ne0$. The part of
+the inertia that changes sign gives
+$c a+d\widetilde a=0$. Put $u=c/d$ and $G=g^2$.
+The sign-changing part of the potential gives
+\[
+ \frac{c}{a^2-c^2G}
+ +\frac{d}{u^2a^2-d^2G}=0 .
+\]
+Clearing the denominators gives
+\[
+ (u+1)\bigl((u^2-u+1)a^2-u d^2G\bigr)=0.
+\]
+If $u\ne-1$, this would make $G$ a square in the
+complex invariant field, since $u$ is real and
+nonzero. But $G=g^2$ is nonsquare in that field,
+as any of its two square roots is $g$ or $-g$.
+Hence $u=-1$, $\widetilde a=a$, and $\iota$
+interchanges the two distances while fixing the
+others.
+
+A finite triangular point cannot contain exactly
+one of the two changing edges. Its image under
+$\iota$ would have a three-edge zero set obtained
+by replacing just one edge of a triangle, which
+does not give a triangle. If the edges are
+complementary this already rules out every finite
+triangle. If they are adjacent, a triangle
+containing both would require $g=0$ and a zero of
+an invariant distance at the same point. This is
+impossible because $g$ vanishes only at ramification
+points, where invariant functions have even zero
+order, while all finite distance zeros are simple.
+Consequently neither changing distance has a
+triangular zero. Each has six finite zeros, all
+of which must be shared with its complementary
+distance. That companion must have degree six
+and the same full pole divisor. Equal zero and
+pole divisors make the distances proportional.
+The companions are invariant because the changing
+edges are adjacent. This is a contradiction.
+
+\paragraph{Three changing distances cannot form a star.}
+Suppose $E$ is a star of three edges. Their
+complementary edges, the other three distances,
+are invariant. The three changing distances
+contribute eighteen finite zeros. At most one
+invariant distance has double poles at $A$, and
+at most one invariant distance has poles at $B$.
+Their total pole degree and hence their total
+finite zero count is at most ten.
+
+Each complementary double zero contributes
+equally to the two sets. A triangle contains
+either two changing edges and one invariant edge,
+or three invariant edges. Thus there are at least
+eight triangles containing two changing edges.
+At any such point $P$, $g(P)\ne0$ because the
+invariant distance vanishing there has a simple
+zero. At $\iota(P)$ the two changing distances
+that vanished at $P$ are nonzero, while the same
+invariant distance is still zero. Only the third
+changing distance can supply another zero.
+Therefore $\iota(P)$ is a complementary double
+zero. Distinct triangles give distinct such
+points. There would be at least forty finite
+distance zeros counted by incidences, three per
+triangle and two per double zero. The full pole
+degree across the six distances is at most
+$2(4\cdot2+2+4)=28$, a contradiction.
+
+\paragraph{The remaining pole counts.}
+There are at least three changing distances.
+Exactly three maximal poles at either pair
+would form a star by the leading Gram argument
+in Section~\ref{sec:degree-twelve-repeated-triangle}.
+Because all changing distances have the full
+pole divisor, this would make $E$ the excluded
+three-edge star. Thus there are four double
+poles at $A$ and four simple poles at $B$.
+There are no zeros at infinity by
+Section~\ref{sec:equal-mass-infinity-zeros}, so the
+two bounded edges at $B$ are complementary,
+leaving a cycle of four polar edges. If just
+three edges belong to $E$, the remaining polar
+edge is invariant and its complementary partner
+changes under $\iota$. The first leading
+coefficient is real and the second has nonzero
+imaginary part, so they cannot be opposites.
+Thus the two binary centers have different
+leading positions. At such a point the four
+leading squares are two copies of each of two
+opposite values. A real leading coefficient
+makes one of those squares positive real.
+The other distance with the same square would
+then have a real leading coefficient as well,
+contrary to the nonzero imaginary part of each
+of the three changing distances. This gives
+exactly four changing distances.
+
+The remaining group is bounded at $B$ and has
+at most simple poles at $A$. Its two members
+have combined degree at most four. Each finite
+triangle contains one edge of this group, and
+there are at least four finite triangles by
+Section~\ref{sec:degree-twelve-star}. Hence there
+are exactly four, both bounded distances have
+degree two, and neither has a shared double
+zero. Each of the two polar complementary
+groups at $B$ has total degree twelve, four
+triangular zeros and four shared double-zero
+points. If the binary centers at $B$ were
+identical at leading order, the polar group
+sums would be bounded at $B$ by cancellation.
+Each sum would then have pole degree at most
+four, at $A$, and vanish to order at least two
+at all four shared double zeros. This
+contradicts positivity on the physical arc.
+Thus the binary centers at $B$ have different
+leading positions.
 
 \section{Two fixed distances between disjoint pairs}
 \label{sec:fixed-disjoint-pairs}
