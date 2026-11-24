@@ -44,7 +44,9 @@ affine dimensions. It is also rigid if any two distinct pair
 distances are fixed. The invariant parallelogram result permits any
 positive masses that match across each opposite pair.
 Any irreducible algebraic curve carrying a nonconstant squared-distance
-orbit has degree at least eight and divisible by four.
+orbit has degree at least eight and divisible by four. At equal masses,
+a three-dimensional algebraic closure of the squared distances requires
+one of finitely many algebraic values of the scale-invariant potential.
 The first six inertia derivatives also force rigid rotation throughout
 an open neighborhood of the square, including every shape sufficiently
 close to the minimum of the scale-invariant potential.
@@ -1097,6 +1099,7 @@ An independent Cartesian Taylor calculation verifies the oblique
 implementation at an irrational height through order six.
 
 \subsection{An open dense exclusion for general shapes}
+\label{sec:generic-shape-exclusion}
 
 The fixed degree homogeneous witness extends beyond parallelograms.
 Use the connected normalized shape chart
@@ -2336,71 +2339,104 @@ parallel groups of four distinct noncollinear model points
 and proves the stated reduction. The finite force and sign
 identities can be replayed with \path{affine_dependence.py}.
 
-\paragraph{Degree of an algebraic squared-distance curve.}
-Suppose the six squared distances of a constant-inertia trajectory
-trace a nonconstant arc on an irreducible complex algebraic curve $C$.
-Their positive roots are rational functions on $C$ by the square-class
-property. These roots give a real lift $C'$ in distance coordinates,
-whose projective closure maps birationally onto that of $C$ by squaring
-the homogeneous coordinates. Indeed the positive roots are rational
-functions of the squares on the orbit, while their squares recover
-the original coordinates. If a generic hyperplane meets $C$ in $e$
-points, its pullback is a quadric meeting $C'$ at the same $e$ points
-counted with multiplicity. The hyperplane can avoid the finitely many
-exceptional images and the images of the points at infinity. By
-B\'ezout's theorem $e=2\deg C'$~\cite{skorobogatov}.
+\paragraph{Degree of the algebraic squared-distance closure.}
+Let $V$ be the complex Zariski closure of the squared distances
+of a nonrigid constant-inertia trajectory, and let $d=\dim V>0$.
+The closure is irreducible because the trajectory is analytic.
+Its function field embeds in the time germs. The square-class
+property puts the positive distances in this field. Their closure
+$V'$ in distance coordinates maps birationally to $V$ by squaring.
+The projective map given by squaring all homogeneous coordinates
+is finite and agrees with this map on the affine chart. A general
+codimension-$d$ linear section of $V$ consists of $\deg V$ points
+and avoids the exceptional images and infinity. Its preimage is
+the intersection of $V'$ with $d$ quadrics and has the same points
+counted with multiplicity. B\'ezout gives
+$\deg V=2^d\deg V'$~\cite{gathmann}.
 
-The lifted projective curve is preserved by complex conjugation,
-since the real distance arc is Zariski dense in it. It lies in the
+The lifted projective closure is preserved by conjugation, since
+the real distance arc is Zariski dense in it. It lies in the
 quadric
 \[
  \sum_{i<j}m_i m_j r_{ij}^2=MI r_0^2,
 \]
 where $r_0$ is the homogenizing coordinate and $M$ is the total mass.
 At infinity, $r_0=0$, this quadric has no real projective point.
-The intersection of $C'$ with that hyperplane therefore consists
-of conjugate pairs with equal intersection multiplicities. Its
-degree is even, so $e$ is divisible by four.
+Intersect $V'$ with that hyperplane and with $d-1$ generic real
+hyperplanes. The resulting section has degree $\deg V'$ and consists
+of conjugate pairs with equal multiplicities, so $\deg V'$ is even.
 
-If $e=4$ then $C'$ is a conic in its real projective span. To see
-that the span has dimension at most two, a larger span would admit
-a hyperplane through three distinct independent curve points but
-missing another one, contradicting degree two. In its affine plane,
-the positive inertia quadric cuts out an ellipse, since the section
-contains a real one-dimensional arc. Every distance on the ellipse
-has the form $c+bZ+\overline b/Z$ with $Z=e^{i\theta}$. The potential
-identity is then a rational identity in $Z$. Taking $|Z|\to\infty$
-makes every nonconstant-distance term vanish. The constant terms
-cannot give the full potential, since at a physical real state
-the omitted terms have positive values. Hence $e\ge8$.
+If $\deg V'=2$, its projective span has dimension at most $d+1$
+by the degree bound in the linear span~\cite[Theorem 1.4]{minimal-degree}.
+It cannot have dimension $d$, since the inertia quadric contains
+no entire real affine line. Thus $V'$ is the section of the inertia
+quadric by its real linear span. In the affine span the real section
+is an ellipsoid of positive radius, since it contains the physical
+distance arc. Choose a real two-plane through one physical point and
+the ellipsoid center. On the resulting ellipse every distance has
+the form $c+bZ+\overline b/Z$ with $Z=e^{i\theta}$. The potential
+identity is then rational in $Z$. Taking $|Z|\to\infty$ makes every
+nonconstant-distance term vanish. The constant terms cannot give
+the full potential, since at the physical point the omitted terms
+are positive. Thus $\deg V'\ge4$. In particular $\deg V$ is divisible
+by $2^{d+1}$ and at least $2^{d+2}$. For $d=1$ this says that an
+irreducible squared-distance curve has degree at least eight and
+divisible by four.
 
 \paragraph{Affine dimension of squared-distance motion.}
-For arbitrary positive masses, consider a constant-inertia orbit
-whose vector of six squared distances lies in an affine plane.
-A nonconstant arc cannot lie in a line by the same strict
-convexity calculation. Persistent collinearity already implies
-rigidity. On the plane, the determinant of the relative position
-Gram matrix is a polynomial of degree at most three. If it
-vanishes identically, then near a noncollinear
-point all the matrices in the plane have two positive
-eigenvalues and one zero eigenvalue. They share a kernel:
-the midpoint of two such matrices with different kernels
-would be positive definite. The common kernel gives a
-fixed affine dependence along the orbit.
+For any positive masses let $s$ be the affine dimension of the
+squared-distance orbit, and retain $d$ for the dimension of its
+complex Zariski closure. The determinant of the relative position
+Gram matrix is a polynomial of degree at most three on this affine
+span. If it vanishes identically, then near a noncollinear point
+all the matrices in the span have two positive eigenvalues and
+one zero eigenvalue. They share a kernel, because the midpoint of
+two such matrices with different kernels would be positive definite.
+The common kernel gives a fixed affine dependence and hence rigidity.
+Persistent collinearity already implies rigidity.
 
-Otherwise the arc lies on an irreducible complex plane curve
-of degree at most three, contradicting the degree bound. The same
-bound applies in an affine three-dimensional subspace if the
-Gram determinant and a quadratic equation cut out a curve there.
-Their proper intersection has degree at most six by B\'ezout's
-theorem, so no component can support nonconstant motion.
+Otherwise the determinant gives a nonzero cubic constraint in the
+span, so $s\ge d+1$. If $s=d+1$, $V$ is a hypersurface component of
+that constraint and has degree at most three, contrary to the degree
+bound. Thus any nonrigid orbit must have $s\ge d+2$. The inertia
+identity gives $s\le5$, so $d\le3$, and $d=3$ requires the full
+affine inertia hyperplane. In particular an orbit with one fixed
+pair distance has $d\le2$, and three fixed pair distances force
+rigidity because they leave at most two affine dimensions. In an
+affine three-dimensional span, an additional quadratic equation
+that cuts the Gram surface properly gives degree at most six,
+again too low to support a nonconstant squared-distance curve.
 
-Consequently, for any positive masses, every nonrigid constant-inertia
-orbit varies its affine dependence and spans at least three affine
-dimensions in squared-distance space. In particular three fixed pair
-distances together with constant inertia force rigidity, since the
-three distance constraints and the inertia identity leave at most
-two affine dimensions.
+\paragraph{Possible dimension three at equal masses.}
+At equal masses the third algebraic dimension is possible only at
+finitely many algebraic values of the scale-invariant potential
+$\sqrt I U$.
+To see this, consider the normalized Cartesians of
+Section~\ref{sec:generic-shape-exclusion} and adjoin the positive
+normalized distances. Their complex Zariski closure is irreducible
+and has dimension four. Indeed the open real Cartesian chart is
+connected, the positive roots are analytic there, and the distance
+coordinates are algebraic over the four Cartesians. All nonrigid
+states satisfy the determinant equation $\Phi=0$ from that section.
+Clearing the collision-free denominators gives an algebraic zero set
+of dimension at most three, since the exact base makes $\Phi$ nonzero.
+The chart closure is a component of the four-Cartesian distance-root
+equations, whose projection to the Cartesians is finite. These equations
+and the cleared determinant have rational coefficients, so their
+components are defined over the algebraic numbers.
+
+For any nonrigid orbit relabel the equal masses so the Cartesian
+triple used in the chart is noncollinear on an open time interval.
+On that interval its squared distances are algebraically equivalent
+to the normalized data. The data are algebraic over the squared
+distances, and the original scale is recovered from the fixed inertia.
+Thus the orbit closure has dimension $d$ in this chart as well. If
+$d=3$, it is a component of the zero set above. The rational function
+$I(z)U(z)^2$ on that component takes the constant value $IU^2$ of
+the orbit, since the orbit is dense in its closure. There are only
+finitely many three-dimensional components, so this gives only
+finitely many eligible values, all algebraic. Their classification
+requires identifying the components on which the function is constant.
 
 \section{Two fixed distances between disjoint pairs}
 \label{sec:fixed-disjoint-pairs}
@@ -5268,7 +5304,7 @@ The exact coefficient lists, in descending powers, are also stored in
 \texttt{rectangle\_certificate.json} and regenerated from Newton's
 equations by the pilot script.
 
-\begin{thebibliography}{8}
+\begin{thebibliography}{9}
 \bibitem{moeckel}
 R. Moeckel, \emph{A proof of Saari's conjecture for the three body
 problem in \(\mathbb{R}^d\)}, Discrete and Continuous Dynamical Systems S
@@ -5287,10 +5323,14 @@ masses}, Contemporary Mathematics 198 (1996), pages 131 to 135.
 C. Jackman and J. Mel\'endez, \emph{Hyperbolic shirts fit a \(4\)-body
 problem}, Journal of Geometry and Physics 123 (2018), pages 173 to 183.
 \href{https://doi.org/10.1016/j.geomphys.2017.09.006}{Published article}.
-\bibitem{skorobogatov}
-A. Skorobogatov, \emph{Algebraic Geometry}, Imperial College London
-lecture notes (2003), Theorem 5.9.
-\href{https://wwwf.imperial.ac.uk/~anskor/AG.PDF}{Lecture notes}.
+\bibitem{gathmann}
+A. Gathmann, \emph{Algebraic Geometry}, University of Kaiserslautern
+lecture notes (2002), Theorem 6.2.1.
+\href{https://agag-gathmann.math.rptu.de/class/alggeom-2002/alggeom-2002.pdf}{Lecture notes}.
+\bibitem{minimal-degree}
+D. Eisenbud, M. Green, K. Hulek, and S. Popescu,
+\emph{Small schemes and varieties of minimal degree}, Theorem 1.4.
+\href{https://arxiv.org/abs/math/0404517}{Preprint}.
 \bibitem{mmsformation}
 T. Williams, E. Palmer, N. Ottenstein, and V. Santhosh,
 \emph{Magnetospheric Multiscale Mission formation flight dynamics results:
