@@ -56,7 +56,9 @@ Every infinity pair of an equal-mass orbit curve is simple and has
 cycle support, and both types of leading binary centers must occur.
 At a finite zero point the vanishing edges are two complementary edges
 or a triangle, each simple, with no actual coincidence of limiting
-positions. At least one such triangle must occur. The final
+positions. At least one such triangle must occur. The two pole types
+fix the normalized potential and angular momentum at a single algebraic
+pair. The final
 degree-sixteen exclusion uses a conic involution, and the degree-twenty
 exclusion uses conic identities and the signs of real divisor ratios.
 For four unit masses,
@@ -16405,6 +16407,97 @@ both. The only remaining degree-forty-four
 case has one coincident-center cycle,
 twenty-four triangles and complementary
 multiplicities seven, seven and eight.
+
+\section{Conserved levels and cycle counts in every degree}
+\label{sec:equal-mass-curve-levels}
+
+Every nonrigid one-dimensional equal-mass
+orbit closure has the same normalized
+invariants $J=UL^2$ and $K=U^2I$, with the
+common mass scaled to one. Write
+$\beta=4^{1/3}$. The different-center cycle
+fixes $J=1+\beta+5\beta^2/8$. At a
+coincident-center cycle $W(0)=0$ and the
+normalized bounded sum $p$ satisfies
+$(2J-p)^2=4p$ and $K=(p^2-2p)/2$, with
+$p>9$. Its smaller candidate root is less
+than nine since $J<21/5$. Thus
+\[
+ p=2J+2+\sqrt{8J+4}=6+3\beta+9\beta^2/4,
+ \qquad K=39+201\beta/8+63\beta^2/4 .
+\]
+The radical simplifies because
+$(2+\beta+\beta^2)^2=8J+4$. In particular
+$J\approx4.1623023643$, $K\approx118.5709645024$,
+and $L^2/(IU)=J/K\approx0.0351038923$.
+They are the positive roots of
+\[
+ 32J^3-96J^2-144J-45=0,\qquad
+ 128K^3-14976K^2-23760K-9801=0,
+\]
+respectively.
+
+In the scale-free diameter chart of
+Section~\ref{sec:diameter-condition}, these
+give two further equality constraints for
+the one-dimensional branch. Write $J_*,K_*$
+for the values above, $L_z(v)$ for the angular
+momentum of a projective velocity direction
+in that chart, and $B(v)$ for its doubled
+kinetic energy. Since the virial normalization
+scales that direction by $\sqrt{U(z)/B(v)}$,
+the two constraints on shape and direction are
+\[
+ I(z)U(z)^2=K_*,\qquad
+ U(z)^2 L_z(v)^2=J_* B(v).
+\]
+
+We also obtain a degree range in which
+every coincident-center cycle must bound
+the same complementary group. Let $d$
+be the number of simple pairs and $q$ the
+number with coincident leading centers.
+The finite counts of
+Section~\ref{sec:degree-forty-four-patterns}
+give $N\ge2p_i+8e_i$ and $N\le4m_i$
+in each group. Summing and using
+$\sum m_i=2d$, $\sum e_i=2q$ gives
+$q\le d/3$. If all three groups are
+bounded somewhere at coincident-center
+cycles, the label symmetry requires $q\ge6$,
+hence $d\ge18$. If just two are occupied,
+it requires $q\ge4$ and the third group
+has $e=q$, so $N\ge12q$. Then all groups
+have $m_i\ge3q$ and $2d\ge9q$, again
+giving $d\ge18$.
+
+If only one group is occupied, its sum
+minus the common coincident-center limit
+requires at least $4q$ polar different-center
+pairs. Thus $d\ge5q$. Equality forces
+that group's multiplicity to be $4q$
+and each other group's to be $3q$, with
+$e=q$ and $p=2q$. For the two polar
+groups the corrected square sums $F_i$
+and sums $h_i$ then have exact divisors:
+\[
+ \operatorname{div}(F_i)=3B_i-\mathcal D-2\mathcal C,
+ \qquad
+ \operatorname{div}(h_i)=B_i-\mathcal D+2\mathcal C,
+\]
+where $B_i$ counts their bounded different-center
+pairs and $\mathcal C,\mathcal D$ distinguish
+the two types of cycles. These follow because
+the required zeros exhaust the pole degrees.
+Thus $(F_i/F_j)/(h_i/h_j)^3$ would be
+real constant, while its limit at each
+coincident-center cycle is nonreal as in
+Section~\ref{sec:degree-forty-exclusion}.
+Therefore $d>5q$ when one group is occupied.
+In particular a squared-distance degree below
+seventy-two requires every coincident-center
+cycle to bound the same group, with this
+strict bound on their number.
 
 \section{Bounds on the orders of distance zeros at infinity}
 \label{sec:extremal-infinity-zero-orders}

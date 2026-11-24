@@ -1149,6 +1149,21 @@ def verify_eleven_cycle_profiles():
             "the eleven-cycle divisor inequalities leave exactly three count profiles")
 
 
+def verify_equal_mass_curve_invariants():
+    beta = symbols("beta", positive=True)
+    angular = 1+beta+Rational(5, 8)*beta**2
+    bounded_sum = 6+3*beta+Rational(9, 4)*beta**2
+    inertia = 39+Rational(201, 8)*beta+Rational(63, 4)*beta**2
+    for identity in (
+        (2*angular-bounded_sum)**2-4*bounded_sum,
+        (bounded_sum**2-2*bounded_sum)/2-inertia,
+        32*angular**3-96*angular**2-144*angular-45,
+        128*inertia**3-14976*inertia**2-23760*inertia-9801,
+    ):
+        require(rem(expand(identity), beta**3-4, beta) == 0,
+                "both local cycle types fix the same algebraic pair of conserved levels")
+
+
 def verify_cycle_index_ratio():
     pole, ratio = symbols("pole ratio", nonzero=True)
     slow_index = ratio*pole
@@ -1314,6 +1329,7 @@ if __name__ == "__main__":
     verify_simple_coincident_center_phase()
     verify_ten_cycle_divisor_identities()
     verify_eleven_cycle_profiles()
+    verify_equal_mass_curve_invariants()
     verify_cycle_index_ratio()
     verify_normalization_pole_obstructions()
     verify_second_cycle_correction()
