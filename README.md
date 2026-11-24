@@ -18,6 +18,8 @@ For **arbitrary positive masses**, a constant-inertia orbit with a fixed affine 
 
 If the squared distances of a nonrigid orbit have complex algebraic closure of dimension `d`, its degree is divisible by `2^(d+1)` and is at least `2^(d+2)`. Its affine span has dimension at least `d+2`. In particular an orbit with one fixed pair distance has algebraic dimension at most two. For four unit masses algebraic dimension three is possible only at finitely many algebraic pairs of scale-invariant potential and angular momentum. Classifying those pairs remains open.
 
+For any positive masses, a nonrigid constant-inertia orbit with one-dimensional algebraic closure must repeat up to a common rotation. Its reduced phase orbit is a smooth circle in the real algebraic locus, with a nonvanishing flow.
+
 At every real collision-free shape with positive masses, the homogenized inertia equations through order 59 exclude all nonzero complex velocity directions with zero kinetic quadratic form. This makes the complex velocity fiber finite, including at rank loss. The [affine-line verifier](affine_line_potential.py) checks the Wronskian degree bound used in the proof.
 
 For any positive masses, **any two fixed pair distances** force a constant-inertia trajectory to be rigid. For disjoint pairs the proof uses the fixed distance between the pair centers and the complex limits of the relative angles. For pairs that share a body it uses the radial equations of the two fixed rods to rule out angular poles and cancellation of the potential at complex infinity. The [disjoint-pair verifier](fixed_disjoint_pairs.py) and [adjacent-pair verifier](fixed_adjacent_pairs.py) check the respective coordinates and force identities.
