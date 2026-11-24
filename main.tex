@@ -46,8 +46,8 @@ parallelogram result permits any
 positive masses that match across each opposite pair.
 Any irreducible algebraic curve carrying a nonconstant squared-distance
 orbit has degree divisible by four and at least eight. For four equal
-masses every multiple of four from eight through forty is
-excluded. The lower bound is forty-four.
+masses every multiple of four from eight through forty-four is
+excluded. The lower bound is forty-eight.
 At degree twelve every positive mass
 vector requires at least three distances to vanish together at a finite complex point
 of the normalized curve. For four equal masses, no distance can vanish
@@ -16308,15 +16308,16 @@ triangles, and three with twenty-eight
 triangles. In every case the complementary
 multiplicities are seven, seven and eight.
 
-\section{Coincident-center cycles induce a label symmetry}
+\section{Coincident-center cycles induce label symmetries}
 \label{sec:coincident-cycle-label-symmetry}
 
 At any coincident-center cycle of an equal-mass
-orbit curve, swapping the two members of each
-of its bounded binaries preserves the signed-distance
-curve. It fixes both points of the cycle on
-the normalization and acts by $z\mapsto-z$
-in logarithmic time. In particular, if cycles
+orbit curve, swapping the two members of either
+bounded binary preserves the signed-distance
+curve and exchanges the conjugate points of that
+pair. The product of the swaps fixes each point
+and acts by $z\mapsto-z$ in logarithmic time.
+In particular, if cycles
 with coincident leading centers bound more
 than one complementary group, the number
 bounding each occupied group is even.
@@ -16387,7 +16388,43 @@ signed-distance curve: every defining
 polynomial after relabeling vanishes on
 the same open germ. Its action lifts to
 the normalization and commutes with
-conjugation. At a cycle where a different
+conjugation.
+
+To obtain the single swap, normalize the
+first signed crossing coefficient to one
+and the other to $\rho=\pm i$, with large
+circular coefficients $u^+,v^-$ equal to
+$2,-2$ after factoring out $z^{-1}$.
+The small leading coefficients are then
+real, as are $\theta$ and $T^2$.
+Conjugating the scalar Laurent coefficients
+of the circular equations gives the germ
+of the conjugate distance branch. This
+has the same real leading binary data
+and crossing coefficients $1,-\rho$.
+
+Starting from the original germ, instead
+replace $z$ by $\rho z$, swap the two
+bodies of $v$, and apply the common
+circular scaling $\rho,\rho^{-1}$.
+This again solves the same equations.
+The parameter and circular scalings
+preserve both leading entries of $u$.
+For $v$ they multiply both leading
+entries by $-1$ before its label swap,
+so these are preserved too. The signed
+crossing coefficients become
+$\rho/\rho=1$ and $1/\rho=-\rho$,
+as the swap exchanges the crossing
+groups. Thus the leading data agree
+with the conjugate series, and the
+uniqueness calculation identifies the
+two germs. This proves that the single
+swap preserves the curve and exchanges
+the two points. Composition with the
+double swap gives the other single swap.
+
+At a cycle where a different
 group is bounded, $\sigma$ exchanges the
 two bounded distances in that group.
 Their limiting values are real and distinct.
@@ -16398,6 +16435,12 @@ use a symmetry from a different group
 for each occupied group. The pairs in
 that group must then occur in orbits of
 size two.
+
+If two different groups are bounded
+at coincident-center cycles, their single
+swaps generate all four-body permutations.
+Thus all three groups are occupied, with
+the same even number of such bounded pairs.
 
 At degree forty-four the two-cycle case
 bounding different groups and the three-cycle
@@ -16617,6 +16660,333 @@ Its label involution fixes the two points
 of the coincident-center cycle. By
 Riemann--Hurwitz the quotient has genus
 at most three.
+
+\section{Excluding the last degree-forty-four case}
+\label{sec:degree-forty-four-double-map}
+
+Let $X$ be the label-symmetry quotient of
+the remaining degree-forty-four curve.
+It has genus at most three. We show that
+it has a real degree-two map whose pole
+fiber is the conjugate pair above the
+coincident-center cycle. The single label
+swap is the involution of that map. The
+two distances in the bounded group then
+admit a rational form incompatible with
+their shared finite zeros.
+
+Use labels $0,1,2$ for the groups, with
+group $0$ bounded at the coincident-center
+pair. Write $C$ for that pair on $X$ and
+$B_i$ for the images on $X$ of the bounded
+different-center pairs of group $i$. The
+degree of $B_0$ is two and the degrees of
+$B_1,B_2$ are four. Put $D=B_0+B_1+B_2$.
+Indeed the label involution has no fixed
+point at a different-center pole: it
+exchanges the two distances in at least
+one polar group and would have to fix
+their leading ratio $i$ or $-i$, whereas
+inversion exchanges those values. At the
+coincident-center pair it has local index
+two on the quotient.
+
+Write $r_*,b_*$ for the limiting lengths
+of group $0$ at $C$, and let $r,b$ be its
+two functions. The shifted quotient
+$f=(r-r_*)/(b-b_*)$ has degree four on
+$X$. Its degree is at most four by the
+common fourth-order zeros upstairs, and
+each value $i,-i$ has four preimages by
+the different-center leading ratios.
+Thus its two corresponding fibers sum
+to $B_1+B_2$. Also
+$P=(r-r_*)^2+(b-b_*)^2$ is invariant.
+It has fourth-order zeros at both points
+of $C$ on $X$ and at most simple poles
+at $B_1+B_2$, the squares having opposite
+leading terms. Therefore
+\[
+ \operatorname{div}(P)=4C-D+B_0,
+ \qquad \operatorname{div}(F_i)=3B_i-D-C
+ \quad(i=1,2).
+\]
+In particular $V=1/(P F_1 F_2)$ has
+divisor $2B_0-2C$. The product
+$M=F_0 F_1 F_2$ also has poles only
+at $C$, of order at most two there.
+
+\paragraph{A sixth-order coefficient at the coincident-center cycle.}
+Work upstairs at either point of $C$,
+in the usual logarithmic parameter $z$.
+Choose its scale so that the first
+crossing coefficient $a=1$, with the
+second $\rho=\pm i$. Choose circular
+scale so that the leading coefficients
+of $u^+,v^-$ are $2,-2$. Write the two
+bounded lengths as $r_*>b_*>0$ and choose
+the sign of the circular frame so that
+$3/4<\theta<1$, with the faster index
+$1+\theta$ belonging to the shorter
+length. Let
+\[
+ A_j=(j-\theta)^2,\quad B_j'=(j+\theta)^2,
+ \quad C_r=(3r_*^2+b_*^2)/4,
+ \quad C_b=(r_*^2+3b_*^2)/4.
+\]
+Here $B_j'$ is a scalar, independent
+of the bounded divisors above.
+
+The two binary vectors after their leading
+powers are removed have no corrections
+through order three. At $W=0$ the crossing
+forces in a relative binary equation
+cancel in opposite corners, because both
+the relative vector and the signed leading
+length change sign, and the relative
+equation weights the endpoints oppositely.
+Since $W=O(z^2)$, its first effect on
+those forces is $O(z^5)$ in either
+circular component. This uses the relative
+change $O(z^3)$ of a polar square from
+pairing $W$ with a pole. After factoring
+the small component of order one, the
+first force ratio is of order at least
+four. The internal matrices are nonsingular
+at orders one, two and three, as in
+Section~\ref{sec:coincident-cycle-label-symmetry}.
+
+For the exterior equation let $F_j^+,F_j^-$
+be the center force coefficients at $z^j$
+with $W$ set to zero. Its first two terms
+are
+\[
+ F_2^+=-2(1+\rho),\quad F_2^-=-2(1-\rho),
+ \qquad F_4^+=C_r(1-\rho),\quad F_4^-=C_b(1+\rho).
+\]
+To see the order-four terms, a corner
+vector is $(\sigma u-\varepsilon v)/2$.
+Besides its terms of order $-1$, its
+plus correction at order one is
+$-\varepsilon b_*^2/(2Q)$ and its minus
+correction is $\sigma r_*^2/(2P)$, with
+$P=2,Q=-2$. Its squared length has
+constant term $(r_*^2+b_*^2)/4$, giving
+the corresponding inverse-cube correction.
+Adding the four force terms gives the
+displayed coefficients. In the exterior
+equation the correction linear in $W$
+cancels in the opposite-corner sums,
+so these are also the actual coefficients.
+Therefore $W_j^+=T^2 F_j^+/B_j'$ and
+$W_j^-=T^2 F_j^-/A_j$ for $j=2,4$.
+
+Let $S_j$ be the exterior potential
+coefficient and $G_j^0$ the bounded
+square-sum coefficient. The exterior
+potential vanishes at $W=0$, and its
+linear term in $W$ is the scalar product
+of the center force at zero with $W$.
+Higher terms enter after order six.
+Using this and $G_j^0=-2[W^+W^-]_j$,
+the coefficients are
+\[
+ \begin{aligned}
+ S_4&=4T^2(A_2^{-1}+(B_2')^{-1}),
+ &G_4^0&=-16T^4/(A_2B_2'),\\
+ S_6/\rho&=2T^2\left[C_r((B_4')^{-1}+A_2^{-1})
+                   -C_b(A_4^{-1}+(B_2')^{-1})\right],
+ &G_6^0/\rho&=8T^4\left[C_b/(B_2'A_4)-C_r/(B_4'A_2)\right].
+ \end{aligned}
+\]
+For the bounded coefficients $r_j,b_j$
+at $j=4,6$, inertia and potential give
+$2r_*r_j+2b_*b_j=G_j^0$ and
+$r_j/r_*^2+b_j/b_*^2=S_j$. There are
+no lower distance corrections or quadratic
+distance terms at these orders.
+
+At order four, $G_4^0<0$ and
+$-S_4>-G_4^0/(2b_*^3)$. The latter
+inequality follows from
+$-T^2=(1+\theta)^2 b_*^3/2$ and
+$A_2+B_2'>(1+\theta)^2$. The same
+two inequalities hold for $G_6^0/\rho$
+and $S_6/\rho$. First
+$B_4'A_2<625/16<1089/16<B_2'A_4$
+and $C_r>C_b$. For the other inequality,
+after dividing by $2(-T^2)$ the relevant
+left side exceeds
+$C_r(16/25-1/9-16/121)$ and the right
+side is less than $64C_r/361$. Thus
+solving the two linear equations gives
+\[
+ r_4>0,quad b_4<0,qquad
+ r_6/\rho>0,quad b_6/\rho<0.
+\]
+Indeed $r_j$ has the sign of
+$G_j^0/(2b_*^3)-S_j$ after taking out
+the indicated phase, and then the
+square-sum equation fixes the sign of $b_j$.
+In particular $r_4r_6+b_4b_6\ne0$.
+
+\paragraph{The degree-two map.}
+The product $F_1 F_2$ is
+$-4z^{-4}(1+O(z^4))$: the leading
+square sums are opposite, their
+constant terms agree, and their sums
+$h_i$ vanish to order two. The bounded
+$F_0$ has limit $F_*>0$ and no corrections
+below order four. Positivity follows from
+$h_*>49/5>\lambda+2/U$ and $\kappa<0$,
+since $F_*=h_*^2-(\lambda+2/U)h_*-\kappa$.
+Thus at either point upstairs,
+\[
+ M/V=F_0 P(F_1F_2)^2
+ =16F_*\bigl(r_4^2+b_4^2
+      +2(r_4r_6+b_4b_6)z^2+O(z^4)\bigr).
+\]
+The constant term $c_*$ is real and is
+the same at the two conjugate points.
+The coefficient at order two is nonzero.
+Since $V$ has a pole of order four
+upstairs, $M-c_*V$ has pole order two
+there and no other poles. On $X$ it
+therefore gives a real degree-two map $u$
+with pole fiber $C$.
+
+By Section~\ref{sec:coincident-cycle-label-symmetry},
+a single swap within one bounded binary
+preserves the curve. On $X$ it exchanges
+the two points of $C$ and the two polar
+groups, while fixing the individual
+distances $r,b$. It preserves $M,V$ and
+therefore $u$. Since $u$ has degree two,
+that swap is its involution. Thus $M,V$,
+$r,b$, and the shifted ratio $f$ are
+rational functions of $u$.
+
+The function $V$ is a quadratic polynomial
+in $u$, with divisor $2B_0-2C$ on $X$.
+If its roots were distinct, both points
+of $B_0$ would be ramification points of
+$u$. The bounded distances $r,b$ would
+then have zero first correction there.
+Hence $S=0$ and $F_0$ would vanish to
+order at least three, while $F_1F_2$ has
+at most a double pole. Thus $M$ would
+vanish at both roots of $V$. Being a
+polynomial of degree at most two in $u$,
+it would be a constant multiple of $V$,
+contrary to $u=M-c_*V$. So $B_0$ is
+one fiber and $V=v_0(u-u_0)^2$ with
+$u_0$ real. Moreover $v_0>0$: upstairs
+$V$ has a negative real leading coefficient
+and $u$ has a purely imaginary leading
+coefficient in the normalized coordinate.
+
+\paragraph{The rational distances cannot share a zero.}
+Put $x=u-u_0$. Since $f$ has degree
+four on $X$, it has degree two in $x$.
+Write it as a ratio of real coprime
+quadratics $A,B$, with a common scaling
+chosen so that
+\[
+ r-r_*=\frac{A}{A^2+B^2},
+ \qquad b-b_*=\frac{B}{A^2+B^2}.
+\]
+Indeed the four poles on the $u$ line
+are the two fibers of $f$ over $i,-i$.
+The shifted distances vanish to order
+two at infinity, and their other zeros
+are those of $A$ and $B$, respectively,
+by the exact degree of $f$. Thus their
+divisors give the claimed expressions
+up to one common nonzero real factor,
+absorbed by scaling $A,B$.
+
+Write $A=a_2x^2+a_1x+a_0$ and
+$B=b_2x^2+b_1x+b_0$. At infinity $u$
+has a purely imaginary leading coefficient
+in $z^{-2}$, while $r-r_*,b-b_*$ have
+real coefficients $r_4,b_4$ in $z^4$.
+Consequently $(a_2,b_2)$ is a negative
+real multiple of $(r_4,b_4)$, so
+$a_2<0<b_2$. Since $P=1/(A^2+B^2)$
+and $M=u+c_*V$, the identity for $F_0$
+becomes
+\[
+ F_*(A^2+B^2)+(2r_*-\lambda)A
+       +(2b_*-\lambda)B+1
+   =v_0x^2(x+u_0+c_*v_0x^2).
+\]
+Its cubic coefficient, with $F_*,v_0>0$,
+gives $r_4 a_1+b_4 b_1<0$.
+
+At $x=0$ the ordered limits $(r_d,b_d)$
+of $r,b$ are either $(1,\beta)$ or
+$(\beta,1)$. Put $d=(r_d-r_*,b_d-b_*)$,
+so $(a_0,b_0)=d/\|d\|^2$. The linear
+coefficient of the displayed identity
+gives $v_1 a_1+v_2 b_1=0$, where
+\[
+ v=2F_*(a_0,b_0)+(2r_*-\lambda,2b_*-\lambda)
+ =\left(\mathrm{Id}-2\frac{dd^{\mathsf T}}{\|d\|^2}\right)
+       (2r_d-\lambda,2b_d-\lambda).
+\]
+The last expression uses the conic
+equation $F_0=0$ at those bounded
+different-center lengths.
+Write $d=(-s,t)$, with $s>7$, $0<t<1$
+and $t/s<1/7$. These bounds follow
+from $9<r_*<10$, $3/5<b_*<3/4$ and
+$1\le r_d,b_d\le8/5$. Both components
+of $(\lambda-2r_d,\lambda-2b_d)$
+lie between $138/35$ and six, since
+$50/7<\lambda<576/73$. Thus the
+reflection formula gives
+\[
+ v_1>(24/25)(138/35)-12/7>2,\qquad
+ 0<-v_2<54/7<8 .
+\]
+It follows that $b_1/a_1>1/4$.
+Also $r_4/(-b_4)<b_*/r_*<1/12$
+by the negative square-sum correction
+$G_4^0$. Together with the cubic
+coefficient inequality, these force
+$a_1,b_1>0$.
+
+The group of $r,b$ has four shared
+finite zeros, since its multiplicity is
+eight and $N=24$. At any such point
+the rational formulas require
+\[
+ (A,B)=(A_s,B_s)
+ =\frac{(-r_*,-b_*)}{r_*^2+b_*^2}.
+\]
+Write $\Delta_a=a_0-A_s$ and
+$\Delta_b=b_0-B_s$. We have
+$\Delta_a<0<\Delta_b$: indeed
+$s+t^2/s<s+1\le r_*$, giving
+$s/(s^2+t^2)>r_* /(r_*^2+b_*^2)$,
+and $t>0$ gives the other inequality.
+Eliminating the quadratic terms from
+$A-A_s=B-B_s=0$ gives a unique real
+candidate $x_s$, since
+$L_0=b_2a_1-a_2b_1>0$. At it,
+\[
+ a_1x_s+\Delta_a
+ =\frac{a_2(a_1\Delta_b-b_1\Delta_a)}{L_0}<0 .
+\]
+Adding $a_2x_s^2\le0$ shows $A(x_s)-A_s<0$,
+a contradiction. So the shared zero
+cannot occur.
+
+This excludes degree forty-four.
+A nonrigid orbit of four equal masses
+with one-dimensional squared-distance
+closure must have degree at least
+forty-eight.
 
 \section{Bounds on the orders of distance zeros at infinity}
 \label{sec:extremal-infinity-zero-orders}

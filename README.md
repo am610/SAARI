@@ -124,11 +124,13 @@ At a pole cycle of common order `n` with different leading binary centers, the f
 
 **Degree forty-four is reduced to three cycle patterns.** The complementary group multiplicities must be `(7,7,8)`. There can be one coincident-center cycle with twenty-four triangles, two bounding different groups with twenty-eight triangles, or three with twenty-eight triangles.
 
-**A coincident-center cycle induces a global label symmetry.** Swapping both bounded binaries preserves the signed-distance curve. If coincident-center cycles bound several groups, each occupied group must be bounded an even number of times. This leaves one degree-forty-four pattern, with one coincident-center cycle and twenty-four finite triangles.
+**A coincident-center cycle induces global label symmetries.** Each swap within a bounded binary preserves the signed-distance curve and exchanges the conjugate points. Their product fixes both points. Before the last degree-forty-four exclusion, the double-swap symmetry leaves one pattern, with one coincident-center cycle and twenty-four finite triangles.
 
 **One-dimensional equal-mass counterexamples have a single pair of conserved levels.** With `β = 4^(1/3)`, these are `UL² = 1 + β + 5β²/8` and `U²I = 39 + 201β/8 + 63β²/4`. The exact values are available as two equality constraints in the real diameter chart. Below degree seventy-two, all coincident-center cycles must bound the same group.
 
 **The time differential bounds the genus of an orbit curve.** Its finite zeros and infinity poles give the exact genus of the phase cover. Any additional branching of time on the signed-distance curve is collinear. In the last degree-forty-four case the signed-distance genus is at most six and the label-symmetry quotient has genus at most three.
+
+**Degree forty-four is excluded for four equal masses.** The sixth-order bounded-distance corrections give a real degree-two map whose involution is a single label swap. The two bounded distances then have rational forms whose coefficient signs prohibit a shared finite zero, although their divisors require four. The lower bound for one-dimensional squared-distance closures is now forty-eight.
 
 At every real collision-free shape with positive masses, the homogenized inertia equations through order 59 exclude all nonzero complex velocity directions with zero kinetic quadratic form. This makes the complex velocity fiber finite, including at rank loss. The [affine-line verifier](affine_line_potential.py) checks the Wronskian degree bound used in the proof.
 

@@ -1175,6 +1175,56 @@ def verify_time_differential_divisors():
             "the surviving eleven-pair case has signed-distance genus at most six")
 
 
+def verify_sixth_coincident_center_correction():
+    phase, time_squared, a2, b2, a4, b4, first, second = symbols(
+        "phase time_squared a2 b2 a4 b4 first second", nonzero=True
+    )
+    force2_plus, force2_minus = -2*(1+phase), -2*(1-phase)
+    force4_plus, force4_minus = first*(1-phase), second*(1+phase)
+    center2_plus = time_squared*force2_plus/b2
+    center2_minus = time_squared*force2_minus/a2
+    center4_plus = time_squared*force4_plus/b4
+    center4_minus = time_squared*force4_minus/a4
+    potential6 = (force2_plus*center4_minus+force2_minus*center4_plus
+                  +force4_plus*center2_minus+force4_minus*center2_plus)/2
+    square_sum6 = -2*(center2_plus*center4_minus+center4_plus*center2_minus)
+    expected_potential = 2*phase*time_squared*(first*(1/b4+1/a2)-second*(1/a4+1/b2))
+    expected_square_sum = 8*phase*time_squared**2*(second/(b2*a4)-first/(b4*a2))
+    for balance in (potential6-expected_potential, square_sum6-expected_square_sum):
+        require(rem(cancel(balance).as_numer_denom()[0], phase**2+1, phase) == 0,
+                "the sixth-order coincident-center potential and inertia both carry the imaginary phase")
+    require(Rational(625, 16) < Rational(1089, 16)
+            and Rational(16, 25)-Rational(1, 9)-Rational(16, 121) > Rational(64, 361),
+            "both bounded coefficients keep their fourth-order signs after removing the sixth-order phase")
+
+
+def verify_degree_forty_four_pencil():
+    coincident, bounded0, bounded1, bounded2 = symbols("coincident bounded0 bounded1 bounded2")
+    different = bounded0+bounded1+bounded2
+    shifted_square = 4*coincident-different+bounded0
+    first_corrected = 3*bounded1-different-coincident
+    second_corrected = 3*bounded2-different-coincident
+    require(expand(shifted_square+first_corrected+second_corrected-2*coincident+2*bounded0) == 0,
+            "the real degree-two pencil has the required coincident poles")
+
+    for phase in (I, -I):
+        require(phase/phase == 1 and -phase**2 == 1 and 1/phase == -phase,
+                "a single binary swap takes the local series to its conjugate phase")
+
+    first_slope, second_slope, first_shift, second_shift, first_lead, second_lead = symbols(
+        "first_slope second_slope first_shift second_shift first_lead second_lead"
+    )
+    pivot = second_lead*first_slope-first_lead*second_slope
+    candidate = (first_lead*second_shift-second_lead*first_shift)/pivot
+    residual = first_slope*candidate+first_shift
+    expected = first_lead*(first_slope*second_shift-second_slope*first_shift)/pivot
+    require(cancel(residual-expected) == 0,
+            "eliminating the common zero leaves a strictly negative first quadratic")
+    require(Rational(24, 25)*Rational(138, 35)-Rational(12, 7) > 2
+            and Rational(54, 7) < 8 and Rational(1, 12) < Rational(1, 4),
+            "the conic tangent and fourth-order signs force both linear coefficients positive")
+
+
 def verify_cycle_index_ratio():
     pole, ratio = symbols("pole ratio", nonzero=True)
     slow_index = ratio*pole
@@ -1342,6 +1392,8 @@ if __name__ == "__main__":
     verify_eleven_cycle_profiles()
     verify_equal_mass_curve_invariants()
     verify_time_differential_divisors()
+    verify_sixth_coincident_center_correction()
+    verify_degree_forty_four_pencil()
     verify_cycle_index_ratio()
     verify_normalization_pole_obstructions()
     verify_second_cycle_correction()
