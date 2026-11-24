@@ -250,6 +250,18 @@ def verify_star_applications():
             "the golden-ratio contact forces evenness in the final star arrangement")
 
 
+def verify_pole_counts():
+    simple_total = 2*3*4
+    repeated_total = 2*(4+2*4+2)
+    require([count for count in range(4, 13, 2) if 3*count <= repeated_total] == [4, 6, 8]
+            and 3*8 == simple_total,
+            "the total pole degrees bound the even number of degree-twelve triangles")
+    patterns = tuple(combinations_with_replacement(range(2, 5), 3))
+    require(tuple(pattern for pattern in patterns if sum(pattern) == 9) == ((2, 3, 4), (3, 3, 3))
+            and tuple(pattern for pattern in patterns if sum(pattern) == 11) == ((3, 4, 4),),
+            "simple pole patterns for six triangular points on the rational normalization")
+
+
 if __name__ == "__main__":
     verify_quadratic_pairing()
     verify_partner_count()
@@ -266,4 +278,5 @@ if __name__ == "__main__":
     verify_repeated_pole_numerator()
     verify_single_disjoint_pole_arrangement()
     verify_star_applications()
+    verify_pole_counts()
     print("Verified the degree-twelve pole and zero restrictions, planar identities, and triangle counts.")

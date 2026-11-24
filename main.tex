@@ -6001,6 +6001,218 @@ Section~\ref{sec:degree-twelve-infinity}. Thus if no
 distance vanishes at infinity, at least four finite
 triangular points are necessary.
 
+\section{How many distances can diverge at an infinity point}
+\label{sec:count-poles-infinity}
+
+Suppose no signed distance vanishes at a point over
+infinity on a one-dimensional orbit closure. For any
+positive masses, at most four distances can have the
+maximum pole order there. If exactly four distances
+diverge and all four have that same order, the other
+two distances must be on complementary edges.
+
+\paragraph{Estimates at a body incident only to maximal poles.}
+Let $z$ be a local parameter on the signed-distance
+normalization and $n\ge1$ the maximum pole order.
+Orient by a reference edge with pole order $n$.
+The rescaled moving-frame positions $z^n Q$ are
+bounded and holomorphic in a local square-root
+parameter. In fact the along-edge coordinates are
+holomorphic in $z$ from the scaled Gram entries and
+nonzero scaled reference length. For the perpendicular
+coordinates one can take a square root of a nonzero
+Gram entry and recover all others by products. If
+the leading configuration has rank two, such an entry
+is a unit and no ramification is needed. If it has
+rank one, the perpendicular coordinates of $z^n Q$
+are $O(z^{1/2})$. Accordingly
+\[
+ \langle Q_z,Q_z\rangle_m=O(z^{-2n-1}).
+\]
+In the rank-two case the coefficient of order
+$-2n-2$ vanishes by the leading inertia identity.
+In rank one that coefficient vanishes in the
+along-edge coordinates and the squared perpendicular
+derivatives already have order at least $-2n-1$.
+
+Suppose there is a body $i$ with all its incident
+distances of pole order $n$, and a circular component
+of its centered position has a nonzero leading
+coefficient at $z^{-n}$. In the moving frame the
+force on that component divided by the component
+itself is $O(z^{3n})$. This follows from the
+$O(z^{-n})$ bound for the position differences.
+Use the time and angle differentials with
+$\mathcal A=\langle JQ,Q_z\rangle_m$.
+If the pole order of $\mathcal A$ exceeded $n+1/2$,
+its square would dominate $\langle Q_z,Q_z\rangle_m$,
+so $dt/dz$ would have that same pole order and the
+angular speed would tend to
+$(L\pm i\sqrt{IU-L^2})/I\ne0$.
+All time derivatives of the normalized Laurent factor
+of the position would be lower order in its acceleration.
+In particular the acceleration divided by the inertial
+coordinate would have a nonzero limit
+$-\dot\theta_\infty^{\,2}$, contrary to its force ratio.
+Thus the pole order of $dt/dz$ is at most $n+1/2$.
+It is at least one by the finite-time integral estimate
+in Section~\ref{sec:simple-star-poles}, which applies
+because all signed inverse cubes are bounded.
+
+Write $dt/dz=Tz^{-k}(1+o(1))$, with
+$1\le k\le n+1/2$, $T\ne0$. For the nonzero leading
+component, let $\delta_i^\pm$ be the time logarithmic
+derivative of $Q_i^\pm$. Its leading term is
+$-n z^{k-1}/T$. The logarithmic derivative of the
+inertial position is
+$\delta_i^\pm\pm i\dot\theta$. If $\dot\theta$
+had order less than $k-1$, its square in the
+acceleration ratio would dominate its time derivative
+and every term involving $\delta_i^\pm$. Its order
+would also be strictly below that of the force
+ratio $O(z^{3n})$. Thus
+$\dot\theta=O(z^{k-1})$ and we can write
+\[
+ \delta_i^\pm\pm i\dot\theta
+    =c_\pm z^{k-1}+o(z^{k-1}).
+\]
+The constants are common to all eligible bodies for
+each sign because both $n$ and $\dot\theta$ are common.
+The sum of the two sign coefficients, when both exist,
+is $-2n/T$. In the acceleration divided by this
+position component the coefficient at order $2k-2$
+is $c_\pm^2+(k-1)c_\pm/T$. It must vanish because
+$2k-2<3n$. Hence
+\[
+ T c_\pm\in\{0,-(k-1)\}.
+\]
+The estimates hold for Puiseux expansions of the
+differentials, so vanishing of a displayed coefficient
+simply raises its order.
+
+\paragraph{Excluding the two pole patterns.}
+If five or six distances have order $n$, there are
+two bodies each incident only to order-$n$ poles.
+Their mutual leading square is nonzero, so among
+these bodies there is a nonzero leading plus component
+and a nonzero leading minus component. The two
+coefficient conditions would give
+$T(c_++c_-)=-2n$, while each term is zero or
+$-(k-1)$ with $k-1<n$. This is impossible.
+
+Now suppose four distances diverge at the same order
+and the two finite edges are adjacent, say $12,23$.
+In the leading rescaled shape those two edges have
+zero squares and the square of $13$ is nonzero.
+Thus the two zero squares arise from opposite
+vanishing circular components: a true coincidence
+or two vanishing components of the same type would
+also make $13$ zero. Body $4$ is incident only to
+maximal poles and has a nonzero leading centered
+position. Otherwise the leading triple would itself
+be centered, with inertia proportional to its
+nonzero sole leading square $s_{13}$. This would
+contradict the zero leading total inertia.
+
+Consequently the estimates above apply and in
+particular the angular speed is bounded. Choose
+the circular signs so the leading plus difference
+of edge $12$ vanishes. Its moving-frame relative
+plus coordinate is $o(z^{-n})$. Its acceleration
+in that frame, including rotation terms, is also
+$o(z^{-n})$, since $d/dt$ is $O(z^k)d/dz$ with
+$k\ge1$ and the angular speed and acceleration are
+bounded. But the force from the finite edge $23$
+on body $2$ has a nonzero plus coefficient at
+order $-n$, since its leading minus difference
+vanishes instead. The edge $12$ has only a lower
+order plus force, and all other forces are lower
+because those distances diverge. Thus the relative
+equation for edge $12$ is impossible. The two
+finite edges must be complementary.
+
+\paragraph{Counting the triangular points at degree twelve.}
+For four equal masses at squared-distance degree
+twelve, assume all distance zeros are finite.
+If $D_\infty$ is reduced, it consists of three
+conjugate pairs, each supporting at most four simple
+poles. Thus the sum of the six pole degrees is at
+most $24$. If $D_\infty=A+2B$, at $A$ there are
+at most four simple poles, and at $B$ there are
+at most four double poles with the other distances
+having at most simple poles. The sum of the pole
+degrees is then at most $28$. Each triangular point
+contributes three to the total zero degree, so in
+either case the number of such points is at most
+nine and is even by the complementary-group parity
+argument. It is at least four by
+Section~\ref{sec:degree-twelve-star}. Hence the
+number is four, six or eight.
+
+If there are eight such points and $D_\infty$ is
+reduced, equality in the degree count forces four
+poles at every infinity pair and no double-zero
+points. At each infinity pair the two finite
+distances are complementary. Thus each complementary
+edge group's two distances have identical polar
+supports. Their zero counts sum to eight, one at
+each triangle across the group, so both distances
+have degree four. Each of the four triangle labels
+occurs exactly twice: if $n_i$ counts omissions of
+body $i$, an edge $ij$ vanishes at $8-n_i-n_j$
+triangular points, here equal to four for every
+edge.
+
+\paragraph{Six triangular points on a rational curve with simple poles.}
+In this case the six points form three conjugate pairs.
+Each complementary group accounts for one zero at each
+triangular pair and two more zeros for each shared
+double-zero pair, counting in conjugate pairs. Thus the
+total number of pole incidences over the three infinity
+pairs is $9+2D$, where $D$ is the total number of
+conjugate double-zero pairs. The bound of four poles at
+each infinity pair gives $D\le1$. Each infinity pair
+has at least two poles to cancel leading inertia.
+
+If $D=0$, the pole counts must be $(2,3,4)$ or $(3,3,3)$.
+In the latter case each infinity pair is a star with
+one pole from each complementary group. If no distance
+is constant, the two distances in each group account
+for one and two pole pairs, respectively. Since there
+are no double-zero pairs, each triangle label occurs
+at most once: a repeated label among three triangles
+would leave a constant edge. The three larger-degree
+edges therefore form a star, centered at the body
+omitted by none of the triangles. In a star of poles
+there are either zero or two of their three smaller-degree
+companions. Since each companion has just one pole pair,
+the three stars cannot account for their odd total of
+three poles. If one distance is constant, the triangle
+labels have multiplicities $(2,1,0,0)$ up to permutation:
+$(3,0,0,0)$ would give three constant distances, which
+already forces rigidity. Label the repeated omission $1$
+and the single omission $2$. The edge $34$ then has
+three pole pairs, so all stars contain it and are centered
+at $3$ or $4$. But edges $13$ and $14$ each have just
+one pole pair and are present in every star centered at
+$3$ and $4$, respectively. This accounts for at most
+two stars. Thus $(3,3,3)$ is excluded in both cases.
+
+If $D=1$, the counts are $(3,4,4)$. In either surviving
+pattern there is exactly one star. At four-pole points
+each complementary group contributes zero or two poles.
+In the $(2,3,4)$ case the two-pole point must be a
+single complementary group as well: the total incidence
+in each group is odd, and the star already contributes
+one in every group. Therefore every group has identical
+pole supports for its two members away from the star.
+The member pole at the star has one more pole pair,
+and therefore one more triangular zero pair, than its
+companion. Their triangular counts are two and one,
+so the triangle labels are distinct. The three edges
+with two triangular zero pairs form a star, namely
+the three poles at the unique three-pole infinity point.
+
 \section{Two fixed distances between disjoint pairs}
 \label{sec:fixed-disjoint-pairs}
 
