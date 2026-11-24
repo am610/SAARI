@@ -6,7 +6,7 @@ angular momentum identities for the small-degree and simple-pole analyses.
 
 from itertools import combinations, combinations_with_replacement, product
 
-from sympy import I, Matrix, Rational, cancel, conjugate, expand, im, re, rem, resultant, symbols
+from sympy import I, Matrix, Rational, cancel, conjugate, expand, gcd, im, invert, re, rem, resultant, symbols
 
 from rectangle_pilot import require
 
@@ -701,6 +701,62 @@ def verify_adjacent_triple_pole_invariants():
                 "the constant distance at the simple pair violates the inertia bound")
 
 
+def verify_repeated_star_limits():
+    x, angular = symbols("x angular")
+    for signs, collinear_roots in (
+        ((-1, -1), x+1),
+        ((-1, 1), (x-2)*(x+1)*(2*x-1)),
+        ((1, -1), 2*x-1),
+        ((1, 1), x-2),
+    ):
+        a, b = signs
+        force_1 = 1+a/x**2
+        force_2 = -1+b/(x-1)**2
+        force_3 = -a/x**2-b/(x-1)**2
+        centrality = cancel(force_3-force_1-x*(force_2-force_1)).as_numer_denom()[0]
+        potential = 1+a/x+b/(x-1)
+        inertia = Rational(2, 3)*(x**2-x+1)
+        constraint = cancel(inertia*potential**2-angular).as_numer_denom()[0]
+        elimination = resultant(centrality, constraint, x)
+        if signs == (-1, 1):
+            expected = -1944*angular**2*(2*angular-9)**3
+            real_value = Rational(9, 2)
+        else:
+            expected = -24*(2*angular-25)*(18*angular**2+39*angular+64)**2
+            real_value = Rational(25, 2)
+        require(expand(elimination-expected) == 0, "the real collinear star limits")
+        common_roots = gcd(centrality, constraint.subs(angular, real_value))
+        require(cancel(common_roots/collinear_roots).is_Rational,
+                "the collinear cases all place a vertex at the center")
+
+    omega, a, b, c, e = symbols("omega a b c e")
+    phase = omega**2+omega+1
+    plus = Matrix([1, omega, omega**2])
+    minus = Matrix([1, omega**2, omega])
+    plus_correction = a*plus+b*minus
+    minus_correction = c*plus+e*minus
+    for i in range(3):
+        squared_corrections = [
+            (plus[i]-plus[k])*(minus_correction[i]-minus_correction[k])
+            +(plus_correction[i]-plus_correction[k])*(minus[i]-minus[k])
+            for k in range(3)
+        ]
+        for vector, transverse in ((plus, b*minus), (minus, c*plus)):
+            correction = sum((vector[i]-vector[k])*squared_corrections[k]
+                             for k in range(3))
+            expected = 9*((a+e)*vector[i]+transverse[i])
+            require(rem(correction-expected, phase, omega) == 0,
+                    "the linearized equilateral star force identity")
+
+    partial_potential = (1+omega)/3
+    for other_group, expected in ((4, (1017+801*omega)/98),
+                                  (-Rational(1, 2), (369+396*omega)/98)):
+        inertia = (-invert(partial_potential**2, phase, omega)/2
+                   +other_group*invert((1-partial_potential)**2, phase, omega))
+        require(rem(inertia-expected, phase, omega) == 0,
+                "the nonreal fixed-distance inertia at two simple poles")
+
+
 def verify_degree_sixteen_infinity_zero_supports():
     x = symbols("x")
     product_of_ratios = x*(1-x)
@@ -768,5 +824,6 @@ if __name__ == "__main__":
     verify_degree_sixteen_simple_counts()
     verify_two_poles_with_a_simple_star()
     verify_adjacent_triple_pole_invariants()
+    verify_repeated_star_limits()
     verify_degree_sixteen_infinity_zero_supports()
     print("Verified the pole and zero restrictions, planar identities, and finite coincidence counts.")

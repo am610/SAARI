@@ -9754,6 +9754,228 @@ degree at most $d$. Thus $2(d-2)\le d$,
 or $d\le4$. A triple-pole edge has at
 least six poles, the final contradiction.
 
+\section{Repeated stars of poles}
+\label{sec:repeated-pole-stars}
+
+Set the four masses to one. Suppose that exactly
+three distances have poles at an infinity point,
+all of order $n$, and that the remaining distances
+have finite nonzero limits. The three polar edges
+are a star. In a suitable local parameter, each
+bounded distance is $3/U+O(z^n)$. The leading
+coefficients of the three polar distances have
+distinct cube-root phases, and $UL^2=9$. This
+extends the equal-mass part of
+Section~\ref{sec:simple-star-poles}.
+
+\paragraph{The limiting triangle.}
+The rank-two Laurent frame of the simple star
+argument works with scale $z^n$. The weak minus
+equation for the star center gives bounded angular
+speed, with limit zero if the time pole order
+exceeds one. The three vertices of the bounded
+triangle share their leading minus coordinate.
+Their centered leading plus coordinates $X_i$
+are nonzero by the nonzero leading star squares.
+They are distinct: if two coincided, the other two
+edges would have minus differences $O(z^n)$, so
+the squared length on the coincident edge would
+tend to zero. The centered minus vector of the
+triangle can thus be divided by $z^n$ in the
+Laurent frame. Pairing its limit with the leading
+plus forces gives $-U$, using the product of the
+circular differences on each bounded edge. This
+nonzero force requires a simple time pole.
+
+Absorb the regular part of the time differential
+in the local parameter so that $dt=T\,dz/z$.
+The weak minus equation fixes the rotation factors
+to powers $z^{-n},z^n$ times holomorphic units.
+Write the centered inertial triangle in the form
+$q^+=z^{-2n}X(z)$ and $q^-=z^{2n}Y(z)$, with
+$X,Y$ holomorphic. The exterior separation $W$
+of the fourth body relative to the triangle center
+has nonzero limiting minus coordinate $w_0$. The
+external plus forces are $O(z^n)$, by writing each
+as a reciprocal distance divided by a nonzero
+limiting minus difference. The external minus
+forces are $O(z^{3n})$. Hence $W^+$ is bounded,
+$W^-=w_0+O(z^{3n})$, and the exterior angular
+momentum tends to zero. The forces external to the
+triangle are of higher order than its leading
+inertial positions in both circular components.
+The limiting triangle is therefore a complex
+central configuration with multiplier
+$\lambda=4n^2/T^2$. Its inertia $I_{\rm tri}$
+satisfies $\lambda I_{\rm tri}=-U$, and its two
+circular exponents give $J=UL^2=U^2 I_{\rm tri}$.
+
+We first exclude a collinear limiting triangle.
+The limiting line is nonisotropic since its signed
+lengths are all nonzero. After dividing by the
+signed length on edge $12$, the scalar positions
+can be taken as $0,1,x$ with $x\ne0,1$, and the
+signed lengths as $1,a x,b(x-1)$ with
+$a,b\in\{-1,1\}$. Define the scalar forces
+\[
+ F_1=1+a/x^2,\qquad F_2=-1+b/(x-1)^2,\qquad
+ F_3=-a/x^2-b/(x-1)^2.
+\]
+Centrality gives $F_3-F_1-x(F_2-F_1)=0$.
+The scale-invariant inertia times squared potential
+is $\tfrac23(x^2-x+1)(1+a/x+b/(x-1))^2$.
+Eliminating $x$ from the numerators yields the
+following necessary equations and common roots at
+the allowed nonzero real values of $J$:
+\[
+\begin{array}{c|l|l}
+(a,b)&\text{Resultant up to a nonzero constant}
+     &\text{Common roots at the allowed }J\\ \hline
+(-1,-1)&(2J-25)(18J^2+39J+64)^2&-1\\
+(-1,1)&J^2(2J-9)^3&-1,\, 1/2,\, 2\\
+(1,-1)&(2J-25)(18J^2+39J+64)^2&1/2\\
+(1,1)&(2J-25)(18J^2+39J+64)^2&2
+\end{array}
+\]
+The quadratic in $J$ has negative discriminant,
+and $J=0$ is impossible since $\lambda I_{\rm tri}=-U$.
+Each listed root places a vertex at the center,
+contrary to the three nonzero leading star
+coefficients. The exact elimination is checked in
+\path{distance_curve_degree.py}.
+
+The two centered circular vectors are thus
+independent. As in the simple star calculation,
+the three inverse cubes must agree, and reality of
+$J$ forces all three limiting lengths to equal
+$d=3/U$. In particular $J=9$.
+
+\paragraph{Vanishing corrections below order $n$.}
+In the equilateral limit, after dividing the two
+circular coordinates by constants whose product
+is $d^2/3$, and after relabeling, the leading
+vectors are $X_0=(1,\omega,\omega^2)$ and
+$Y_0=(1,\omega^2,\omega)$, where $\omega^2+\omega+1=0$.
+In these coordinates the limiting squared length
+is three. Suppose the first correction in $X,Y$ has
+order $0<j<n$, with coefficient vectors
+$P=aX_0+bY_0$ and $Q=cX_0+eY_0$. The exterior
+inertia first changes at order at least $n$, so the
+internal inertia coefficient at order $j$ gives
+$a+e=0$. Indeed the two leading vectors have zero
+self-products and $X_0\cdot Y_0=3$.
+
+Write $\delta s_{ik}=(X_{0,i}-X_{0,k})(Q_i-Q_k)
++(P_i-P_k)(Y_{0,i}-Y_{0,k})$ for the coefficient
+in the normalized squared distances. Differentiating
+the inverse cubes uses the identity
+\[
+ \sum_k (X_{0,i}-X_{0,k})\delta s_{ik}
+ =9\bigl((a+e)X_{0,i}+bY_{0,i}\bigr),
+\]
+and the corresponding identity with $Y_0,c$ in
+place of $X_0,b$. The external forces do not enter
+the two relative equations at this order. Upon
+using $T^2/d^3=-4n^2/3$ and subtracting the scalar
+limiting multiplier, the two equations are
+\[
+ j(j-4n)P=-6n^2 bY_0,\qquad
+ j(j+4n)Q=-6n^2 cX_0.
+\]
+The coefficients along $X_0$ in the first equation
+and along $Y_0$ in the second give $a=e=0$.
+The other coefficients contain
+$(j\mp2n)^2+2n^2$, both positive, so $b=c=0$.
+This contradicts the choice of $j$. In particular
+the bounded lengths are $d+O(z^n)$.
+
+\paragraph{The leading star phases.}
+If $a_i$ are the leading coefficients of the
+three polar lengths, let $S=\sum_i1/a_i$. The
+coefficient of $z^n$ in the exterior plus force
+equation is $-S/w_0$ for the force on the exterior
+Jacobi vector with its reduced mass. The Euler time
+operator multiplies its order-$n$ term by $n^2/T^2$.
+Consequently the order-$n$ coefficient of exterior
+inertia is $-T^2 S/n^2$. The internal inertia
+coefficient is $T^2S/n^2$, and the internal
+potential coefficient is $\lambda/2$ times this,
+or $2S$. Since the external potential coefficient
+is $S$, the constant total potential gives $S=0$.
+Together with $\sum_i a_i^2=0$ from inertia, this
+gives the three distinct phases by the same
+symmetric polynomial identity as at a simple star.
+
+\paragraph{No double star on the divisor $2A+2B$.}
+Return to degree sixteen. Suppose $A$ has three
+double poles. They are a star and the remaining
+three edges are bounded there by
+Section~\ref{sec:degree-sixteen-triple-pair}.
+A complementary two-pole support at $B$ has no
+lower poles by that same section, and leaves at
+least two of the triangle's distances constant.
+If $B$ has a cycle of four double poles, its
+bounded group has a constant companion to the
+star pole at $A$. The latter therefore gives
+four triangular zeros, so $N=4$. In both other
+groups the star edge also has four more poles
+than its companion, forcing all triangles to
+contain the full star. If $B$ has two adjacent
+double poles, its sole bounded distance gives
+$J=1/2$, by Section~\ref{sec:rational-repeated-exclusion},
+contrary to $J=9$ at $A$.
+
+If $B$ is also a star, the centers must differ
+since two constant distances force rigidity. Let
+them be $3,4$ at $A,B$, respectively. Each of
+$r_{13}-d$ and $r_{23}-d$ has pole divisor $2A$
+and vanishes to order at least two at both points
+of $B$. Therefore both have divisor $2B-2A$ and
+their ratio is a nonzero real constant, by the real
+physical arc. Their leading coefficient ratio at
+$A$ is a nonreal cube root of unity, a contradiction.
+
+\paragraph{No double star on the divisor $2A+B+C$.}
+Let $A$ have a double star centered at $4$.
+Each of the distances in $123$ is constant or
+has degree at least four, because subtracting $d$
+gives double zeros at both points of $A$. Any
+nonconstant distance in $123$ must therefore
+have simple poles at both $B$ and $C$. No simple
+pole support contains a triangle, so at least one
+distance in $123$ is constant, equal to $d$.
+
+A simple pole pair where a distance is fixed at
+$d=3/U$ must be a star if $J=9$. For four poles,
+different leading centers and zero angular
+coefficient in the coincident-center case both
+give $J<21/5$. In the remaining four-pole case
+the two bounded normalized reciprocals would
+be $1/3,2/3$. Their length sum $p=9/2$ gives
+$K=(p^2-2p)/2=45/8$, contrary to $K\ge54$.
+For two poles, use the bounded-group invariants
+of Section~\ref{sec:rational-repeated-exclusion}.
+Take $x$ to be the normalized partial potential
+of the group containing the fixed distance.
+If its partner has the same limiting reciprocal,
+$x=2/3$, $c_+=4$, and
+$K=c_+/x^2+c_-/(1-x)^2\le45$.
+Otherwise $x=(1+\omega)/3$ with $\omega$ a
+nonreal cube root of unity, and $c_+=-1/2$.
+For $c_-=4$ and $c_-=-1/2$ the resulting $K$
+is respectively $(1017+801\omega)/98$ and
+$(369+396\omega)/98$, neither real.
+
+Thus $B,C$ are both stars. At least two distances
+in $123$ vary and are polar at both simple pairs,
+so $B,C$ have the same center in $123$. The two
+star edges at $A$ that do not meet this center are
+bounded at both simple pairs. After subtracting
+$d$, each has divisor $B+C-2A$. Their ratio is
+real, whereas their leading coefficient ratio
+at $A$ is a nonreal cube root of unity.
+This excludes every double star at degree sixteen.
+
 \section{Counting triangles at degree sixteen with a reduced infinity divisor}
 \label{sec:degree-sixteen-simple-counts}
 
