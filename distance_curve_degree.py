@@ -260,6 +260,21 @@ def verify_pole_counts():
     require(tuple(pattern for pattern in patterns if sum(pattern) == 9) == ((2, 3, 4), (3, 3, 3))
             and tuple(pattern for pattern in patterns if sum(pattern) == 11) == ((3, 4, 4),),
             "simple pole patterns for six triangular points on the rational normalization")
+    require(tuple(pattern for pattern in patterns if sum(pattern) >= 9)
+            == ((2, 3, 4), (2, 4, 4), (3, 3, 3), (3, 3, 4), (3, 4, 4), (4, 4, 4)),
+            "simple pole patterns when real finite double zeros are allowed")
+
+
+def verify_six_triangular_points():
+    f, ratio, alpha_b, delta_b, alpha_c, delta_c, mu, a, b, k = symbols(
+        "f F alpha_B delta_B alpha_C delta_C mu a b k"
+    )
+    first = (alpha_b+f*ratio)*(delta_b+f)
+    second = k*f**2*(alpha_c+mu*(a*ratio+b)/f)*(delta_c+mu/f)
+    coefficient = expand(first-second).coeff(ratio)
+    require(expand(coefficient-f*(delta_b+f)+k*mu*a*(delta_c*f+mu)) == 0
+            and coefficient.coeff(f, 2) == 1,
+            "the product identity for two different degree-two maps has incompatible coefficients")
 
 
 def verify_binary_infinity():
@@ -332,6 +347,7 @@ if __name__ == "__main__":
     verify_single_disjoint_pole_arrangement()
     verify_star_applications()
     verify_pole_counts()
+    verify_six_triangular_points()
     verify_binary_infinity()
     verify_eight_triangular_points()
     print("Verified the degree-twelve pole and zero restrictions, planar identities, and triangle counts.")

@@ -6522,6 +6522,142 @@ $Ur_1,Ur_2$ are the distinct positive real roots of
 $w^2-pw+p$, since their sum and product both equal
 $p>4$.
 
+\paragraph{Six triangular points in positive genus.}
+Assume all distance zeros are finite and the infinity
+divisor is reduced. Let $d_j$ count the finite complementary
+double-zero points in group $j$, including real points.
+At six triangular points the sum of the two pole degrees
+in this group is $6+2d_j$, since each triangle has one
+edge in the group. Thus this group contributes $3+d_j$
+poles across one representative of each of the three
+conjugate infinity pairs. There are at least two and at
+most four poles at each pair. The possible sorted counts
+are
+\[
+ (2,3,4),\quad(3,3,3),\quad(2,4,4),\quad
+ (3,3,4),\quad(3,4,4),\quad(4,4,4).
+\]
+At a three-pole pair the poles form a star, with one edge
+in each complementary group. At a four-pole pair the
+poles consist of both members of each of two groups.
+
+For $(3,3,4)$, the group omitted at the four-pole pair
+gets only two poles, fewer than three. For $(4,4,4)$,
+each group has an even number of poles, so $d_j$ is
+odd. Since $\sum_j d_j=12-9=3$, each $d_j=1$ and
+both members of every group have degree four. Every
+edge would then occur in three triangles. With $n_i$
+the number of triangles omitting body $i$, this would
+give $6-n_i-n_j=3$ for every edge $ij$, requiring
+$n_i=3/2$ for all $i$.
+
+For $(3,3,3)$, there are no double zeros and the two
+pole degrees of every group sum to six. If each group
+contains a constant distance there are already two
+fixed distances, which force rigidity. Otherwise some
+distance has degree two and is bounded at two stars.
+The star limit gives value $3/U$ at both conjugate
+pairs, exceeding the degree of that distance.
+
+For $(2,3,4)$, the total number in each group is three.
+The star contributes one in each group and the four-pole
+pair contributes two in each of two groups. Those two
+groups therefore have identical polar supports with one
+pole member at the star. Their products have the same
+pole divisor and the same zero divisor, the six
+triangular points. The products are positive multiples
+of each other by positivity on the physical arc.
+The bounded member of each group tends to $3/U$ at
+the star, so the ratio of the two leading pole coefficients
+there is positive real, contrary to the star phases.
+
+For $(3,4,4)$, the star gives $UL^2=9$, so the two
+four-pole pairs must have identical leading centers.
+The counts $3+d_j$ are all odd, since each group
+gets one pole at the star and zero or two at each
+four-pole pair. Hence each $d_j$ is even. Their sum
+is two, so two of the groups have $d_j=0$ and one
+four-pole pair each. Their group sums have poles only
+at the star pair, since the leading pole coefficients
+cancel at the four-pole pairs. Their leading ratio at
+the star is a nonreal cube-root phase. In positive
+genus the real functions with poles bounded by this
+degree-two pair span a space of dimension at most
+two, including the constants. Two functions with
+such poles have real leading ratio. This contradiction
+excludes the pattern.
+
+\paragraph{Six triangular points with pole counts $(2,4,4)$.}
+Label the two-pole pair $A$ and the four-pole pairs
+$B,C$. There is one double-zero point $P$. The two
+groups without a double zero have odd counts, so
+each supplies one pole at $A$ and two at one other
+pair. The group with the double zero has four poles
+across the three pairs, two each at $B,C$. Denote its
+distances by $r_*,b_*$. Write $(r_B,b_B)$ for the
+group that has poles at $B$, with $r_B$ also polar
+at $A$ and $b_B$ of degree two. Define $(r_C,b_C)$
+analogously. The groups $(r_B,b_B)$ and $(r_C,b_C)$
+are bounded at $C$ and $B$, respectively.
+
+If both $B$ and $C$ have identical leading centers,
+the sums $r_B+b_B$ and $r_C+b_C$ have poles only
+at $A$. There the inertia identity gives leading
+ratio $i$ or $-i$ between the two poles. As above,
+the positive-genus bound on $L(A)$ instead gives a
+real ratio.
+
+If exactly one of $B,C$ has identical leading centers,
+say $C$, the mixed invariant calculation gives
+$W=O(z)$ in the moving frame at $C$. The difference
+of the squares of the two polar distances $r_*,b_*$
+is bounded, because it is the scalar product of $W$
+with a linear combination of the internal differences,
+which have at most simple poles. Their difference
+has a simple pole, so their sum vanishes at $C$.
+It also vanishes to order at least two at $P$:
+it is the product $r_*b_*$ times the partial potential,
+which is holomorphic at the double zero. But that sum
+has a pole divisor of degree two, at $B$ alone. It
+cannot have these four zeros counted with multiplicity.
+
+It remains to consider different leading centers at
+both $B$ and $C$. Let $\alpha_B,\delta_B$ be the
+values of $r_B,b_B$ at the conjugate points of $C$,
+and let $\alpha_C,\delta_C$ denote the values of
+$r_C,b_C$ at $B$. These values are real and positive
+by the different-center limits. Then $f=b_B-\delta_B$
+has divisor $C-B$, and $b_C=\delta_C+\mu/f$ for some
+nonzero real $\mu$. The function
+\[
+ F=\frac{r_B-\alpha_B}{f}
+\]
+has simple poles at $A$ alone: the numerator vanishes
+at $C$ and its poles at $B$ cancel those of $f$.
+At the two points of $B$, $F$ takes the distinct values
+$i,-i$, from the leading coefficients of the polar
+group. Thus $F$ is not rational in $f$, which has a
+pole at both points of $B$. Similarly the ratio
+$(r_C-\alpha_C)/(b_C-\delta_C)$ has poles at $A$
+alone. It equals $aF+b$ for real constants $a\ne0,b$,
+by the dimension bound on $L(A)$.
+
+Both products $r_B b_B$ and $r_C b_C$ have zero
+divisor the six triangular points. Their pole divisors
+are $A+2B$ and $A+2C$, respectively. Hence their
+ratio is $k f^2$ for a nonzero constant $k$ and
+\[
+ (\alpha_B+fF)(\delta_B+f)
+ =k f^2\bigl(\alpha_C+\mu(aF+b)/f\bigr)
+          (\delta_C+\mu/f).
+\]
+Since $F$ is not rational in $f$, its two
+coefficients must agree as polynomials in $f$.
+On the left the coefficient is $f(\delta_B+f)$,
+whereas on the right it is $k\mu a(\delta_C f+\mu)$.
+They have different degrees. This rules out the
+last six-triangle pattern in positive genus.
+
 \paragraph{Eight triangular points with simple poles.}
 Suppose a degree-twelve squared-distance curve has
 eight triangular points, all distance zeros finite,
@@ -6705,10 +6841,11 @@ distances, contradicting generation of the rational
 normalization's function field.
 
 This excludes eight triangular points for every genus
-under the stated assumptions. For four equal masses,
-all distance zeros finite, and reduced infinity divisor,
-the rational degree-twelve case consequently requires
-exactly four triangular points.
+under the stated assumptions. The six-triangle analyses
+above exclude six points as well. Thus for four equal
+masses, all distance zeros finite, and reduced infinity
+divisor, the degree-twelve case requires exactly four
+triangular points.
 
 \section{Two fixed distances between disjoint pairs}
 \label{sec:fixed-disjoint-pairs}
