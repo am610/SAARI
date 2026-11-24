@@ -34,6 +34,9 @@ the whole equal-mass curve case in every degree. The general case
 with unequal masses is reduced to one-dimensional squared-distance
 closures. Uniform collision estimates and the equal-mass proof
 give the open neighborhood in Section~\ref{sec:near-equal-saari}.
+Outside a proper algebraic subset of the mass space, every complex
+infinity point of a remaining curve has four common-order poles and
+two finite nonzero complementary distances.
 
 \medskip
 \noindent Direct real derivative tests also cover equal-mass rectangles
@@ -10548,6 +10551,294 @@ If one is finite and the other has a weaker
 pole, the polar derivative argument of
 Section~\ref{sec:unequal-curve-polar-time}
 excludes it.
+
+\section{Mixed zeros and poles for generic positive masses}
+\label{sec:generic-mixed-infinity}
+
+Outside a proper algebraic subset of the positive mass
+space, no infinity point on an orbit curve has a length
+tending to zero. Thus all infinity points for these
+masses have four common-order poles and two finite
+nonzero complementary lengths. Here the algebraic subset
+can depend on the uniform curve degree bound, and the
+restrictions below give its defining types.
+
+\paragraph{Time and angle orders at mixed points.}
+Let $n$ be maximal pole order and $s$ maximal zero
+order. At least two lengths have each of these orders,
+by inertia and potential conservation. Thus there are
+two, three or four maximal poles. The leading supports
+and frames in the following cases all have rank two.
+In such a frame write $dt/dz\sim Tz^{-k}$.
+
+If the force ratios on two nonzero leading circular
+coordinates have different orders, the angle differential
+cannot have pole order $p>1$. Indeed at such an order the
+angular square dominates the acceleration ratios in both
+components, with common order $2k-2p$ and nonzero
+coefficient. A frame logarithmic derivative has order
+at least $k-1$, and the time derivative of the angular
+rate has order at least $2k-p-1$. Both effects are
+strictly higher order. This comparison works even when
+the two components have different circular signs.
+
+Another way to obtain the simple angle bound is a
+nonzero leading coordinate whose force ratio is
+$O(z^{3n})$. Inertia in the Laurent frame gives
+$\langle Q_z,Q_z\rangle_m=O(z^{-2n})$, by cancellation
+of the two most singular coefficients. The energy
+formula then excludes a frame angular form of pole
+order greater than $n$. Such a form would fix that
+same time pole order and a nonzero limiting angular
+speed, contradicting the weak force ratio. Therefore
+$k\le n$. An angle differential of order $p>1$
+would give force ratio of order $2k-2p<3n$,
+again impossible.
+
+For a simple or holomorphic angle differential, the
+leading inertial powers of the two circular types from
+frame order $-n$ are $\lambda_\pm=-n\pm i\Theta$,
+where $\Theta$ is the angle residue. Their acceleration
+ratios have coefficient
+$\lambda_\pm(\lambda_\pm+k-1)/T^2$ at order $2k-2$.
+If a force ratio at a nonzero leading coordinate has
+order $-3s$, comparison forces $k=1-3s/2$.
+A larger $k$ would miss that force. For smaller $k$,
+both leading acceleration multipliers would have to
+vanish, since no force can have smaller order than
+$-3s$ in a leading coordinate. This is impossible:
+both $\lambda_\pm$ would belong to $\{0,1-k\}$,
+though they sum to $-2n$.
+
+\paragraph{Three maximal poles forming a path.}
+Use the leading path geometry of
+Section~\ref{sec:no-maximal-pole-path} with maximal
+edges $12,23,34$. All four leading plus coordinates
+are nonzero, and the leading minus differences of
+$13,24$ are nonzero. If $14$ vanishes at order $s$,
+the leading plus force on body $1$ has ratio of order
+$-3s$, whereas the plus ratio on body $2$ has higher
+order. The angle bound and critical time order follow.
+At that time order the zero leading force at body $2$
+and the nonzero one at body $1$ contradict a common
+plus multiplier.
+
+If $14$ has lower vanishing order, or does not vanish,
+then both $13,24$ vanish at order $s$. The leading
+minus force is nonzero at an endpoint with nonzero
+leading minus coordinate. The plus ratios have
+higher order, giving the same angle and time bounds.
+Subtracting the two minus equations in each pair
+requires $(m_1+m_3)/a^3=(m_2+m_4)/b^3$ for the
+two leading zero coefficients. But the potential
+requires $b/a=-m_2m_4/(m_1m_3)<0$, which cannot
+give those equal multipliers. Thus mixed path
+points are excluded for every positive mass vector.
+
+\paragraph{Four maximal poles.}
+Only two lengths can vanish and they must have the
+same order. If they are complementary, the exclusion
+in Section~\ref{sec:unequal-curve-polar-time}
+applies. If the two zero edges are adjacent, their
+nonzero leading circular differences have opposite
+types. The remaining body has a nonzero leading
+position. Otherwise the other three bodies would
+be centered with just one nonzero leading square,
+contradicting zero leading inertia. The remaining
+body is incident only to maximal poles, so either
+of its nonzero leading components has force ratio
+$O(z^{3n})$. The angle bound follows. The two zero
+edges give a nonzero force at order $-n-3s$ in
+each circular type. At least one of these forces
+occurs on a nonzero leading coordinate. Thus
+$k=1-3s/2$. Both multipliers are nonzero, since
+there is a nonzero force in each type even at an
+endpoint whose leading coordinate vanishes.
+The weak force of the remaining body cannot
+then account for its nonzero leading position.
+
+\paragraph{Two adjacent maximal poles.}
+Label the maximal edges $12,13$. Use the frame
+of Section~\ref{sec:unequal-two-maximal-poles},
+with $P_1=P_4=0$, $m_2P_2+m_3P_3=0$, and the
+nonzero leading minus values. If $14$ vanishes at
+order $s$, the minus force ratio of body $1$ has
+order $-3s$, whereas that of body $2$ has higher
+order. For the latter, the inner minus differences
+are suppressed because the inner plus differences
+all have pole order $n$. The angle and time bounds
+give a contradiction to the common minus
+multiplier. Thus $14$ is not a maximal zero.
+At least two of $23,24,34$ vanish at order $s$.
+Their inner plus differences have order $-n$,
+so the two small minus differences have order
+at least $n+2s$. The third minus difference has
+the same bound, forcing all three lengths to
+vanish to order $s$.
+
+Write $a,b,c$ for their coefficients in that
+order, and put $u=a/b$, $v=a/c$. If the leading
+inner plus forces all vanish, the equations at
+$4$ and $2$, and potential conservation, give
+\[
+ u^3=v^3=-(m_2+m_3)/m_4,\qquad
+ m_2m_3+m_4(m_2u+m_3v)=0 .
+\]
+These conditions require a proper algebraic
+mass restriction. In fact $v=\zeta u$ for
+$\zeta^3=1$, and the linear identity determines
+$u=-m_2m_3/[m_4(m_2+\zeta m_3)]$.
+At equal masses neither of the possible cubes of
+this value, $-1/8$ and $1$, equals $-2$.
+
+If some leading plus force is nonzero, it occurs
+on body $2$ or $3$ as well, since the forces
+sum to zero with mass weights. The smaller
+minus force ratio on body $2$ gives the angle
+bound. At $k=1-3s/2$, the plus acceleration at
+body $4$ has zero leading coefficient, forcing
+$b^3=c^3$. The small minus difference identity
+with $r=m_2/m_3$ gives
+\[
+ a^2=(1+r)b^2+(1+r^{-1})c^2 .
+\]
+Thus the same necessary value of $u$ with
+$v=\zeta u$ must satisfy
+$u^2=1+r+(1+r^{-1})/\zeta^2$.
+This is another proper algebraic restriction:
+at equal masses for $\zeta=1$ the two sides
+are $1/4$ and $4$, and at a nonreal phase
+they are $\zeta^2$ and $-2\zeta^2$.
+Both restrictions are polynomial after clearing
+denominators and taking the product over $\zeta$.
+
+Two complementary maximal poles already require
+an equality of complementary mass products by
+Section~\ref{sec:unequal-two-maximal-poles}.
+
+\paragraph{Three maximal poles forming a star.}
+The triangle support was excluded by the leading
+geometry in Section~\ref{sec:no-maximal-pole-path}.
+Use the star frame with exterior vertex $4$ and
+leading outer minus coordinate nonzero. It has
+force ratio $O(z^{3n})$ and gives the simple angle
+bound. All three leading inner plus positions
+are nonzero in the full center, since they are
+nonzero in the triangle center and the exterior
+plus separation has lower pole order.
+If exactly two lengths vanish at order $s$,
+they cannot both have nonzero leading plus
+differences: the two small minus differences
+would force the third length to vanish at least
+to order $s$. If one has zero leading plus
+difference, the other gives a nonzero leading
+plus force, forcing $k=1-3s/2$. The third
+vertex has nonzero leading plus position and
+does not receive a force at that order.
+This is impossible. Therefore the three
+inner distances vanish at common order $s$.
+The leading plus positions are distinct, since
+a repeated pair would have controlled minus
+differences from its two edges to the third
+vertex and hence a smaller square than order
+$2s$.
+
+The internal inertia is $O(z^{2s})$ and the
+product $W^+W^-$ tends to $I/\mu\ne0$.
+If $k>1$ the exterior weak rate gives
+vanishing angular speed and all logarithmic
+rates tend to zero, so kinetic energy tends
+to zero. Here the internal circular products
+are $O(z^{2s})$ even before summation, by
+centering and the distinct leading plus
+positions. If $k=1$, the weak center forces
+make both exterior circular exponents zero,
+so its velocity and again the internal
+kinetic energy tend to zero. Both cases
+contradict $2K=U>0$. Thus $k<1$.
+The center circular exponents are opposite
+and both satisfy $e(e+k-1)=0$ by their weak
+forces. Both are therefore zero. The
+inertial inner coordinates have powers
+$-2n,2n+2s$, and the center force has
+positive orders in both components.
+
+If $k<1-3s/2$, the leading internal plus
+acceleration is too singular for the force
+because its inertial exponent is $-2n<0$.
+If $k>1-3s/2$, the leading internal force
+vanishes in both circular components.
+The weighted force matrix on the centered
+triangle has at most a one-dimensional
+kernel, because its off-diagonal entries
+are nonzero and it kills constants.
+Consequently its two circular vectors are
+proportional and the limiting triangle
+is collinear. The signed force equations
+on a line then require one of
+$m_1^{-1/2},m_2^{-1/2},m_3^{-1/2}$ to
+be the sum of the other two, as derived
+in Section~\ref{sec:no-equal-mass-infinity-zeros}.
+This is a proper algebraic mass condition
+after squaring twice, and fails at equality.
+
+At $k=1-3s/2$, the exterior center is
+constant plus a term linear in $t-t_0$
+through order $2s$, since its acceleration
+tends to zero and $t-t_0$ has order $3s/2$.
+Inertia eliminates the linear term of its
+square, so the leading internal inertia
+vanishes. If $u_e$ are the three leading
+internal reciprocal coefficients and
+$w_{ij}=m_i m_j$, this gives the two
+homogeneous equations
+\[
+ \sum_e w_e u_e=0,\qquad
+ \sum_e w_e\prod_{f\ne e}u_f^2=0 .
+\]
+The weighted internal Laplacian has two
+distinct eigenvalues on the centered space,
+with the ratio of the following positive
+coefficients:
+\[
+ A_+=4n^2+3ns,\qquad
+ A_-=4n^2+5ns+s^2.
+\]
+They come from the two acceleration powers
+$-2n,2n+2s$. Both external forces have higher
+order than the internal equations at this
+scale. If $T_0,D_0$ denote the centered
+trace and determinant of the Laplacian
+with edge inverse cubes $u_e^3$, then
+$D_0-A_+A_-T_0^2/(A_++A_-)^2=0$.
+Eliminating one coordinate with the linear
+equation and taking the binary homogeneous
+resultant of the other two gives a polynomial
+mass condition for each $(n,s)$.
+The resultant is nonzero at equal masses.
+Indeed any projective solution there of
+the first two equations has all coordinates
+nonzero and all three reciprocal cubes
+equal. The resulting centered force matrix is
+scalar, with nonzero trace and $D_0/T_0^2=1/4$,
+which disagrees with the required ratio.
+
+The pole and zero orders $n,s$ are uniformly
+bounded on the signed normalization. On the
+squared-distance curve this follows from the
+uniform degree bound of
+Section~\ref{sec:unequal-curve-polar-time}
+and the degree of each coordinate projection.
+Adjoining the six square roots multiplies
+the degree of a meromorphic function by at
+most $2^6$. Thus only finitely many pairs
+$(n,s)$ enter the resultant restrictions.
+Collecting the finitely many proper mass
+conditions for all label choices gives a
+proper algebraic subset. On its complement
+the classification in
+Section~\ref{sec:maximal-stars-weaker-inner}
+applies at every infinity point.
 
 \section{Limits with four simple poles and two bounded binaries}
 \label{sec:degree-twelve-four-poles}

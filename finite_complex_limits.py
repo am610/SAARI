@@ -312,6 +312,38 @@ def verify_equilateral_star_masses():
     require(expand(polynomial.subs(b, c)-remaining) == 0, "Equilateral star with two equal masses")
 
 
+def verify_mixed_infinity_mass_conditions():
+    """Check the centered spectrum and properness of the mixed mass restrictions."""
+    m1, m2, m3 = masses = symbols("m1:4", positive=True)
+    k12, k13, k23 = symbols("k12 k13 k23")
+    weights = {(0, 1): k12, (0, 2): k13, (1, 2): k23}
+    laplacian = Matrix(3, 3, lambda i, j: -masses[j]*weights[tuple(sorted((i, j)))] if i != j else 0)
+    for i in range(3):
+        laplacian[i, i] = -sum(laplacian[i, j] for j in range(3))
+    determinant = sum(laplacian.extract([i, j], [i, j]).det() for i in range(3) for j in range(i+1, 3))
+    expected = sum(masses)*(m1*k12*k13+m2*k12*k23+m3*k13*k23)
+    require(expand(determinant-expected) == 0, "Determinant in the centered triangle at a mixed pole")
+
+    x, y, q = symbols("x y q")
+    reciprocals = (x, y, -x-y)
+    inertia = sum(reciprocals[i]**2*reciprocals[(i+1)%3]**2 for i in range(3))
+    trace = 2*sum(value**3 for value in reciprocals)
+    determinant = 3*sum((reciprocals[i]*reciprocals[(i+1)%3])**3 for i in range(3))
+    require(expand(inertia-(x*x+x*y+y*y)**2) == 0, "Equal-mass null inertia condition")
+    spectral_remainder = rem(expand((determinant-q*trace**2).subs(x, 1)), y*y+y+1, y)
+    require(expand(spectral_remainder-9*(1-4*q)) == 0,
+            "Equal masses do not satisfy the distinct mixed-star spectrum")
+
+    omega = symbols("omega")
+    cubic_phase = omega**2+omega+1
+    square_difference = rem(omega**2-2-2*omega, cubic_phase, omega)
+    require(rem(omega*(1+omega)+1, cubic_phase, omega) == 0
+            and rem(omega**3-1, cubic_phase, omega) == 0 and square_difference != 0,
+            "Mixed adjacent pole coefficient in the nonreal phase case")
+    require(Rational(-1, 2)**3 != -2 and Rational(1, 4) != 4,
+            "Mixed adjacent pole coefficient in the real phase case")
+
+
 def verify_path_balances():
     m1, m2, m3, m4, beta1, beta2, beta3, b_minus = symbols("m1 m2 m3 m4 r1 r2 r3 B", nonzero=True)
 
@@ -395,6 +427,7 @@ if __name__ == "__main__":
     verify_equal_double_pair_infinity()
     verify_equal_mass_triple()
     verify_equilateral_star_masses()
+    verify_mixed_infinity_mass_conditions()
     verify_path_balances()
     verify_nontrue_zeros()
     print("Verified the finite complex balances, the rescaled collision boundaries, and the potential-level junctions.")

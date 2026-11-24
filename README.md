@@ -82,7 +82,7 @@ For collinear limits, [the conjugate-shape verifier](collinear_star_resonance.py
 
 When no length tends to zero, exactly two maximal poles also cannot be adjacent. If exactly two maximal poles are complementary, their pairwise mass products must agree. The [coefficient verifier](cluster_harmonics.py) checks the first potential correction for the adjacent case.
 
-If the three complementary mass-product equalities all fail, every infinity point with no vanishing length must have four common-order poles and two finite nonzero complementary lengths. This includes the exclusion of maximal stars with weaker poles inside the triangle.
+**Outside a proper algebraic subset of the positive mass space, every infinity point of a hypothetical orbit curve has four common-order poles and two finite nonzero complementary lengths.** The [manuscript](main.tex) gives the exceptional mass conditions for mixed zeros and poles. The [finite-end verifier](finite_complex_limits.py) checks the leading force spectrum and the equal-mass specialization that makes those conditions proper.
 
 At an infinity point with no distance zero, at most four distances can have maximal pole order, for every positive mass vector. If exactly four diverge at that order, the other two edges must be complementary, even when one has a smaller pole order. For four equal masses at degree twelve with all zeros finite, the resulting count leaves four, six, or eight triangular points.
 
