@@ -952,6 +952,24 @@ def verify_degree_twenty_eight_quadruple_pair():
                 "the bounded triangle's squared and reciprocal sums separate its other edges")
 
 
+def verify_both_mixed_star_force_components():
+    first, second = symbols("first second", nonzero=True)
+    for sign_12, sign_23, sign_13 in product((-1, 1), repeat=3):
+        # The common square root of the two component scales drops out.
+        body_one_force = sign_12/first**2+sign_13/(first+second)**2
+        body_two_force = -sign_12/first**2+sign_23/second**2
+        require(cancel(body_one_force*(first+second)**2
+                       -sign_12*((1+second/first)**2+sign_13*sign_12)) == 0
+                and cancel(body_two_force*second**2
+                           +sign_12*((second/first)**2-sign_23*sign_12)) == 0,
+                "the two centered force balances are squared ratio equations")
+        squared_ratio = sign_23*sign_12
+        shifted_square = -sign_13*sign_12
+        ratio = Rational(shifted_square-squared_ratio-1, 2)
+        require(ratio**2 != squared_ratio,
+                "no signed collinear triangle cancels both equal-mass forces")
+
+
 def verify_cycle_index_ratio():
     pole, ratio = symbols("pole ratio", nonzero=True)
     slow_index = ratio*pole
@@ -1108,6 +1126,7 @@ if __name__ == "__main__":
     verify_quadruple_pair_exclusions()
     verify_repeated_mixed_pole_constraints()
     verify_degree_twenty_eight_quadruple_pair()
+    verify_both_mixed_star_force_components()
     verify_cycle_index_ratio()
     verify_normalization_pole_obstructions()
     verify_second_cycle_correction()

@@ -49,10 +49,10 @@ orbit has degree divisible by four and at least eight. For four equal
 masses the degrees eight, twelve, sixteen, twenty and twenty-four are
 excluded, so the lower bound is twenty-eight. At degree twelve every positive mass
 vector requires at least three distances to vanish together at a finite complex point
-of the normalized curve. For four equal masses the same finite
-coincidence is necessary in any degree if there is a simple infinity
-point and no distance vanishes at infinity. Below degree thirty-two
-the coincidence is necessary whenever all zeros are finite. The final
+of the normalized curve. For four equal masses, no distance can vanish
+at a point of the normalized curve where another distance has a pole.
+The same finite coincidence is therefore necessary below degree
+thirty-two, or in any degree with a simple infinity point. The final
 degree-sixteen exclusion uses a conic involution, and the degree-twenty
 exclusion uses conic identities and the signs of real divisor ratios.
 For four unit masses,
@@ -14459,6 +14459,93 @@ excludes the last triple pair. The only
 remaining degree-twenty-eight infinity
 divisors have simple and double pairs,
 and every double pair carries zeros.
+
+\section{No equal-mass distance zeros at infinity}
+\label{sec:no-equal-mass-infinity-zeros}
+
+For four equal masses, at every point of the
+signed-distance normalization where one distance
+has a pole, every other distance either has a
+pole or a nonzero finite limit. This holds in
+every degree. We take the common mass to be one.
+
+Suppose such a point has a zero distance.
+Sections~\ref{sec:equal-mass-infinity-zeros}
+and~\ref{sec:degree-sixteen-double-infinity-zeros}
+show that the poles form a star of order $n$,
+the internal triangle has three zeros of common
+order $s$, and the angular differential has at
+most a simple pole. Write $dt/dz\sim Tz^{-k}$
+as there. Paragraph~\ref{par:infinity-zero-star}
+gives $k>1-3s/2$. The rotation makes the
+exterior separation bounded in both inertial
+circular components. The internal components,
+centered within the triangle, have the form
+\[
+ q^+=z^{-2n}(X+o(1)),\qquad
+ q^-=z^{2n+2s}(Y+o(1)),
+\]
+where the three entries of $X$ are distinct.
+The squared distance is the product of the
+two circular differences, so if $a_{ij}$ is
+the leading coefficient of $r_{ij}/z^s$,
+then $a_{ij}^2=(X_j-X_i)(Y_j-Y_i)$.
+
+The leading internal force in either component
+has order $e-3s$, for $e=-2n$ or $2n+2s$.
+The acceleration is $O(z^{e+2k-2})$, strictly
+higher order because $k>1-3s/2$. The force
+from the exterior body has order at least $n$
+in plus and $3n$ in minus: its signed lengths
+are of order $-n$, and its component differences
+are $O(z^{-2n})$ and $O(1)$, respectively.
+Neither exterior force reaches the leading
+internal order. Hence both $X$ and $Y$ are
+annihilated by the same Laplacian with edge
+weights $a_{ij}^{-3}$.
+
+The Laplacian kills constant vectors and its
+restriction to centered vectors is nonzero, since
+its off-diagonal entries are nonzero. The centered
+kernel already contains $X$, so it is a line.
+Thus $Y=\gamma X$ with $\gamma\ne0$. Put
+$x=X_2-X_1$ and $y=X_3-X_2$, so $x,y,x+y$
+are all nonzero. For signs $\epsilon_{ij}\in\{1,-1\}$,
+the three coefficients $a_{12},a_{23},a_{13}$
+are $\sqrt{\gamma}$ times $\epsilon_{12}x$,
+$\epsilon_{23}y$, $\epsilon_{13}(x+y)$.
+The rows at bodies $1$ and $2$ of the
+force equation for $X$ require
+\[
+ (y/x)^2=\epsilon_{23}/\epsilon_{12},\qquad
+ (1+y/x)^2=-\epsilon_{13}/\epsilon_{12}.
+\]
+Both right sides are real, so subtracting the
+two equations shows that $y/x$ is real. Its
+square is then one, but $y/x=1$ or $-1$
+gives $(1+y/x)^2=4$ or zero, a contradiction.
+
+For later use, the algebra of the last two
+steps also gives a mass restriction whenever
+both leading force coefficients must vanish
+at such a star for unequal masses. In the
+mass-centered subspace, the weighted Newton
+force again has a one-dimensional kernel,
+because all off-diagonal entries are nonzero.
+For internal masses $m_1,m_2,m_3$ the right
+sides of the two displayed equations are
+multiplied by $m_3/m_1$ and $m_3/m_2$,
+respectively. Reality of $y/x$ still follows.
+Taking absolute values and square roots shows
+that one of $m_i^{-1/2}$ must equal the sum
+of the other two. The equal-mass pole and
+order analysis above was used to obtain the
+simultaneous force cancellations.
+
+At degree twenty-eight, the preceding exclusions
+leave only simple pairs, since every double pair
+would have to carry a zero. All distance zeros
+are finite.
 
 \section{Bounds on the orders of distance zeros at infinity}
 \label{sec:extremal-infinity-zero-orders}
