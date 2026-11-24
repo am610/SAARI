@@ -2767,6 +2767,129 @@ surviving true triple branch at equal masses has a null leading
 inertia and specific cube-root phases. The exact coefficient
 comparisons are checked in \path{finite_complex_limits.py}.
 
+\section{Complex zeros on distance curves of small degree}
+\label{sec:small-degree-curves}
+
+Let $C$ be the normalization of the projective signed-distance curve
+of a nonrigid orbit with algebraic dimension one. Thus each physical
+distance $r_e$ is a meromorphic function on $C$, positive on the real
+orbit. Denote the degree of the projective signed-distance curve by
+$d_r$. Section~\ref{sec:affine-dependence} gives $d_r\ge4$ even and
+squared-distance degree $2d_r$. We show that if $d_r\le6$, then either
+at least three distances vanish at a finite point of $C$, or some
+distance vanishes at infinity. The latter is impossible for $d_r=4$.
+
+\paragraph{Divisors from double zeros.}
+The pullback of the hyperplane at infinity is a real divisor of degree
+$d_r$ with no real points, by the positive inertia quadric. It contains
+all poles of the $r_e$. At each of its points some $r_e$ has a pole of
+order equal to the divisor's multiplicity, since at least one of the
+distance coordinates is nonzero in the projective image.
+There must be at least two conjugate pairs of points in the divisor's
+support. With just one pair, every nonconstant $r_e$ would have a pole
+at both points by reality and compactness. At either point the potential
+would then tend to the sum of its constant-distance terms. This is
+strictly smaller than the potential at a real physical state.
+
+Suppose there are no zeros at infinity and no finite point where three
+or more distances vanish. A single zero is impossible by the constant
+potential. By Section~\ref{sec:finite-complex-limits}, all finite zeros
+therefore occur in complementary pairs of edges, with the same vanishing
+orders within each pair. To apply that section at a point of $C$, take a
+branch above it on the finite algebraic phase cover. Pullback multiplies
+the two vanishing orders by the same local degree.
+For each complementary pair $e,f$, the partial potential
+\[
+ C_{ef}=\frac{m_i m_j}{r_e}+\frac{m_k m_l}{r_f},
+ \qquad e=ij,\quad f=kl,
+\]
+is holomorphic at all finite points, since its entire polar part at a
+common zero must cancel in the full potential. It is holomorphic at
+infinity as well by the assumption of no zeros there. Thus $C_{ef}$ is
+constant and is strictly positive on the physical arc. Companion
+distances are either both constant or both nonconstant. If nonconstant,
+they have equal zero divisors and disjoint pole supports, since a
+common pole would make $C_{ef}$ zero. Their pole divisors have equal
+positive even degree. As both fit disjointly in the infinity divisor
+of degree at most six, their degrees are both two. Consequently every
+pole is simple and the infinity divisor has two or three conjugate
+pairs in its support.
+
+\paragraph{Positive inertia and simple pole pairs.}
+Fix a pole pair $A$ that supports nonconstant distances. If $C$ has
+positive genus, the meromorphic functions with poles bounded by $A$
+form a space of dimension at most two, including the constants.
+Indeed three independent functions including 1 would define a
+nondegenerate map to a plane curve with pullback hyperplane degree
+at most two. The image would have to be a conic and the map birational,
+forcing genus zero. Therefore in positive genus all distances with
+this pole pair are real affine functions of one such distance.
+At either pole, their leading coefficients are real multiples of a
+common nonzero coefficient. Their positive weighted squares cannot
+cancel in the inertia identity, a contradiction.
+
+It remains to consider genus zero. Since the real orbit contains a
+smooth real point on $C$, take a real parameter identifying its real
+locus with the real projective line. No distances have poles there.
+They remain positive on this whole connected locus, since a first
+zero reached from the positive arc would make the potential diverge
+with all distances nonnegative. Thus each pole pair is represented
+by a positive real quadratic in the parameter, with its two roots the
+two conjugate poles. Use the same symbol for a pole pair and its
+quadratic. Each nonconstant complementary pair can be written
+\[
+ r_e=c_e Q/A,\qquad r_f=c_f Q/B,
+ \qquad C_{ef}Q=(m_i m_j/c_e)A+(m_k m_l/c_f)B ,
+\]
+with $A,B$ its pole pairs, $Q$ a positive real quadratic for the
+shared zeros, and $c_e,c_f>0$. The last identity follows from the
+constant partial potential. At an $A$ pole the leading term of
+$r_e$ is a positive real multiple of $B/A$. Hence if every distance
+with pole pair $A$ had its companion at the same pair $B$, their
+weighted squares could not cancel. With two pole pairs this already
+contradicts the inertia identity. With three pole pairs, each must
+be linked to both other pairs by complementary distances. There
+are only three complementary pairs of edges, so the links are
+exactly $AB,AC,BC$, one of each.
+
+At a root $a$ of $A$ there are then two distance poles and inertia
+requires $B(a)/C(a)$ to be purely imaginary. Likewise $A(b)/C(b)$
+is purely imaginary at a root $b$ of $B$. These two conditions cannot
+hold for distinct positive quadratics. To see this, associate to
+$P(z)=u z^2+v z+w$ the real vector $(u+w,u-w,v)$ and give these
+vectors the bilinear form $\langle P,Q\rangle=t_Pt_Q-x_Px_Q-y_Py_Q$.
+The square is $4uw-v^2>0$, and $t_P>0$. A real affine change sending
+$a$ to $i$ makes $A$ a positive multiple of $z^2+1$. In that frame
+$\Re(B(i)\overline{C(i)})=x_Bx_C+y_By_C$. Thus the first purely
+imaginary ratio is equivalent to
+\[
+ \langle A,B\rangle\langle A,C\rangle
+   =\langle A,A\rangle\langle B,C\rangle .
+\]
+This equality is invariant under the parameter change because the
+quadratic determinant and its polarized form scale by the same
+factor. Normalize all three vectors to unit square. The same
+identity at $B$ gives $\langle A,B\rangle^2=1$ after eliminating
+the positive products with $C$. However $\langle A,B\rangle>1$
+for distinct positive unit quadratics, as is seen in the frame
+of $A$ where the spatial part of $B$ is nonzero. This contradiction
+excludes the three-pair case. The quadratic identities are checked
+in \path{distance_curve_degree.py}.
+
+\paragraph{No zeros at infinity in degree four.}
+If $d_r=4$, the previously established lower bound on the support
+makes the infinity divisor exactly two simple conjugate pairs.
+Any distance vanishing at one infinity point vanishes also at
+its conjugate. It can have poles only at the other pair, and those
+poles are simple. Therefore all distances vanishing at this pair
+have the same zero and pole divisors and are positive real scalar
+multiples of one another, by evaluation on the real orbit. Their
+inverse potential terms cannot cancel their common pole. Thus no
+distance vanishes at infinity in degree four. In particular every
+hypothetical squared-distance curve of degree eight must meet a
+finite point with at least three vanishing distances. In degree
+twelve a finite point of that type or a zero at infinity is necessary.
+
 \section{Two fixed distances between disjoint pairs}
 \label{sec:fixed-disjoint-pairs}
 
