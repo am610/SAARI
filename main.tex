@@ -3884,6 +3884,40 @@ The central shape is excluded separately by its pointwise
 rigidity theorem. This completes the entire symmetric collinear
 stratum for the rate-extremum selection.
 
+\paragraph{A smaller determinant for general collinear shapes.}
+At any noncentral collinear geometry, the first and third inertia
+tests leave one axial velocity parameter $c$ and three transverse
+parameters $y$. A positive reference rate requires $c\ne0$.
+Reflection in the line negates $y$ and preserves the four forms
+of degrees $2,2,3,4$ used above. The cubic is therefore divisible
+by $c$. After dividing it by $c$, all four forms are even in $c$.
+
+The coefficient of $c^2$ in the fourth inertia form is positive
+when the form is taken with its physical sign. At $y=0$, the
+velocity is axial, so the pair Hessian contribution to $U''$ is
+$2\sum_{i<j}m_i m_j |w_i-w_j|^2/r_{ij}^3$ and the force contribution
+is $(K/U)\|F\|_m^2$. Thus one can solve this form for $c^2$ as a
+quadratic in $y$. Substitution in the reference acceleration,
+the divided cubic and the sixth inertia form gives two conics
+and a quartic in the three homogeneous transverse coordinates.
+The axial-square formula and $c\ne0$ require $y\ne0$.
+
+At the ordered collinear base $(0,1,3,7)$ with equal masses,
+\path{pair_rate_generic.py} verifies full row rank of a degree-six
+matrix with 28 rows and 36 columns separately for each reference
+pair. In pair order $12,13,14,23,24,34$, the six selected minors
+are $27,45,11,46,19,35$ modulo 101. Their continuation uses rational
+coefficients in the two gap ratios on the connected ordered
+collinear chart. For each pair the selected minors and the cleared
+velocity pivots therefore exclude the corresponding rate extremum
+off a proper algebraic set. Taking the union of all six exceptional
+sets still gives a proper algebraic subset of the collinear chart.
+The symmetric collinear proof above covers that full family,
+including its exceptional points for these smaller matrices.
+The same determinant exclusions on an open dense collinear set
+hold for mass vectors sufficiently close to equality, by
+nonvanishing at the fixed base for all six pairs.
+
 \paragraph{Uniform regularity for the equal-mass selection.}
 Normalize to unit inertia and consider the set of states on all
 hypothetical nonrigid constant-inertia trajectories. It is bounded
