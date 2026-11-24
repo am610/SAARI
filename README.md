@@ -82,7 +82,7 @@ For four equal masses, at a star of three poles of common order `n` the three bo
 
 **Infinity multiplicities four and five are excluded at degree twenty-four.** The local force and divisor bounds exclude every divisor `nA+B` with `n≥2` in any degree. The remaining quadruple-pair supports at degree twenty-four fail a second-order calculation of the bounded triangle or the complementary pole constraints.
 
-**Triple infinity pairs are also excluded at degree twenty-four.** The bounded-distance corrections rule out triples without zeros. For triples with zero triangles, real degree-two maps and finite incidence counts exclude the remaining pole divisors. A true-pair resonance at a finite point with four or five vanishing distances requires maximal vanishing order divisible by eighteen.
+**Triple infinity pairs are also excluded at degree twenty-four.** The bounded-distance corrections rule out triples without zeros. For triples with zero triangles, real degree-two maps and finite incidence counts exclude the remaining pole divisors.
 
 At a pole cycle of common order `n` with different leading binary centers, the fast and slow circular exponents have magnitudes `2n` and `n`. The bounded distance sum and square sum satisfy the same affine relation through order `2n−1` as at simple cycles. The force comparison holds at every pole order.
 
@@ -117,6 +117,10 @@ At a pole cycle of common order `n` with different leading binary centers, the f
 **Every equal-mass infinity pair is a simple cycle, in every degree.** The first exterior force on a pair of adjacent maximal poles is incompatible with the internal binary or triangle corrections. Angular momentum rules out repeated cycles, and the complementary square sums force a nonreal divisor ratio if two complementary maximal poles have a lower polar group.
 
 **Degree forty is excluded for four equal masses.** The ten simple cycles leave two final arrangements with coincident leading centers. In each arrangement an exact divisor identity would give a real constant whose local phase is nonreal. The lower bound for a one-dimensional squared-distance closure is now forty-four.
+
+**Both types of leading binary centers must occur in every degree.** The plus equation on the attached edge rules out the last finite true-pair resonance without a degree bound. The conic and spectator-quartic arguments then exclude divisors consisting entirely of different-center cycles, while the complementary products exclude divisors consisting entirely of coincident-center cycles.
+
+**The finite zero graphs are fully classified for four equal masses.** Only two complementary edges or the three edges of a triangle can vanish at a finite point. Each zero is simple and comes from a nonzero complex separation. In particular no additional edge can vanish at a triangle.
 
 At every real collision-free shape with positive masses, the homogenized inertia equations through order 59 exclude all nonzero complex velocity directions with zero kinetic quadratic form. This makes the complex velocity fiber finite, including at rank loss. The [affine-line verifier](affine_line_potential.py) checks the Wronskian degree bound used in the proof.
 

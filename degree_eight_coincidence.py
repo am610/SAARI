@@ -5,8 +5,6 @@ the Puiseux balances and degree-limited order ratios in the manuscript.
 """
 
 from itertools import combinations, combinations_with_replacement, product
-from math import lcm
-
 from sympy import Rational, cancel, expand, solve, symbols
 
 from rectangle_pilot import require
@@ -36,18 +34,40 @@ def verify_zero_graphs():
     require(4 in graph_sizes and 5 in graph_sizes and 6 not in graph_sizes, "graph sizes at nonzero inertia")
 
 
-def verify_degree_ratios():
-    ratios = {Rational(numerator, denominator) for denominator in range(2, 9)
-              for numerator in range(1, denominator)}
-    require(Rational(4, 9) not in ratios, "no matching exterior force at the linear true-pair order")
+def verify_attached_edge_orders():
     maximal_order = Rational(6, 5)
-    attached_ratio = Rational(8, 15)/maximal_order
-    other_triangle_ratio = 1/maximal_order
-    require(lcm(int(attached_ratio.q), int(other_triangle_ratio.q)) == 18,
-            "the true-pair resonance requires maximal vanishing order divisible by eighteen")
+    dominant_plus_force = -3*maximal_order/2
+    attached_order = dominant_plus_force+2
+    require(attached_order == Rational(1, 5)
+            and dominant_plus_force < -Rational(3, 2)
+            and dominant_plus_force < attached_order-3*maximal_order/2,
+            "the attached plus equation fixes the vanishing order with a true pair")
+    require(-3*attached_order/2 > maximal_order-2,
+            "the attached minus force cannot resonate with a true pair in any degree")
     nonreal_matches = [(numerator, denominator) for denominator in range(2, 5)
                        for numerator in range(1, denominator) if Rational(numerator, denominator) == Rational(1, 3)]
     require(nonreal_matches == [(1, 3)], "a nonreal attached triangle has three order-three zeros")
+    triangle_order = Rational(4, 3)
+    require(triangle_order-2 == -triangle_order/2 and triangle_order/3 == Rational(4, 9),
+            "the centered attached force fixes both nontrue squared orders in time")
+
+
+def verify_attached_triangle_linearization():
+    parameter, plus, minus, plus_correction, minus_correction = symbols(
+        "parameter plus minus plus_correction minus_correction", nonzero=True
+    )
+    relative_square = plus_correction/plus+minus_correction/minus
+    force = -(plus+parameter*plus_correction)*(1-Rational(3, 2)*parameter*relative_square)
+    correction = force.diff(parameter).subs(parameter, 0)
+    expected = plus_correction/2+3*plus*minus_correction/(2*minus)
+    require(cancel(correction-expected) == 0,
+            "the linearized plus force splits into the two weighted Laplacians")
+
+    attachment_order = Rational(4, 9)
+    triangle_acceleration = Rational(4, 3)*Rational(1, 3)
+    require(attachment_order*(attachment_order-1) == -Rational(20, 81)
+            and 3*attachment_order*(attachment_order-1)+triangle_acceleration != 0,
+            "the attachment's leading correction cannot balance the constant potential")
 
 
 def verify_attached_triangle_at_degree_sixteen():
@@ -175,7 +195,8 @@ def verify_elliptic_quartic():
 
 if __name__ == "__main__":
     verify_zero_graphs()
-    verify_degree_ratios()
+    verify_attached_edge_orders()
+    verify_attached_triangle_linearization()
     verify_attached_triangle_at_degree_sixteen()
     verify_force_balances()
     verify_rational_quartic()

@@ -53,8 +53,10 @@ vector requires at least three distances to vanish together at a finite complex 
 of the normalized curve. For four equal masses, no distance can vanish
 at a point of the normalized curve where another distance has a pole.
 Every infinity pair of an equal-mass orbit curve is simple and has
-cycle support. Such a curve must have a finite point at which at
-least three distances vanish. The final
+cycle support, and both types of leading binary centers must occur.
+At a finite zero point the vanishing edges are two complementary edges
+or a triangle, each simple, with no actual coincidence of limiting
+positions. At least one such triangle must occur. The final
 degree-sixteen exclusion uses a conic involution, and the degree-twenty
 exclusion uses conic identities and the signs of real divisor ratios.
 For four unit masses,
@@ -3316,6 +3318,22 @@ products of the cubes is
 $(uv)^3-(u+v)^3(u^3+v^3)<0$. This excludes a real
 point of the normalization, using a real parameter.
 
+The triangle's physical-time squared order is in fact
+$p=4/3$. Center the leading large vector $x$ within the
+triangle. Its entry at body $3$ is nonzero. Otherwise
+$x$ is proportional to $(1,-1,0)$, and $\mathcal D x=0$
+would give $z_{13}^3=z_{23}^3=-2z_{12}^3$. The condition
+$\sum z_i=0$ would then require two numbers with cube
+$-2$ to sum to $-1$, impossible since their sum has cube
+$-16$ or $2$. For $p>4/3$ the centered minus acceleration
+has order higher than $-p/2$, since its components have
+order at least $p$. At order $-p/2$ the internal force
+belongs to the image of the symmetric matrix $\mathcal D$
+and is orthogonal to $x$. The attachment gives a nonzero
+multiple of $(-1,-1,2)$ in the centered equation, whose
+pairing with $x$ is nonzero since $x_3\ne0$. This excludes
+$p>4/3$, leaving attached squared order $q=4/9$.
+
 At a nonreal point the bound of four on zero orders
 makes every triangle distance vanish to order three
 and the attached distance to order one. This also
@@ -3404,16 +3422,18 @@ Hence $b=1$, since matching a nonlinear derivative would give
 $r=4/3$. If one nontrue triangle edge has squared order $r$, label
 it $13$. Its force fixes the plus order $a=2-3r/2$. Thus $r=6/5$
 and the other triangle edge $23$ has order $b=1$.
+The attachment $34$ has a nonzero limiting minus difference.
+In the plus equation of $q_4-q_3$, the force on body $3$
+from $13$ is uniquely most singular, of order $-9/5$.
+The force from $23$ has order $-3/2$, the forces through
+$34$ in plus are suppressed, and the other edges at $4$
+are nonzero. Integrating the nonzero leading force twice,
+the vanishing plus difference on $34$ has order $1/5$.
+Thus its squared order is $q=1/5$.
 In the $v^-$ equation the derivative and the force from $12$
-have order $r-2=-4/5$. The only force that could match or
-dominate that from $12$ is the attached edge $34$. If its
-squared order is $q$, then $q>8/15$ makes its force uniquely
-more singular, impossible. Equality would give $q/r=4/9$
-while the other triangle edge has order ratio $1/r=5/6$.
-The common maximal vanishing order on the signed-distance
-normalization would therefore be divisible by eighteen.
-This is forbidden by the degree bound. So $12$ dominates the
-$v^-$ equation and $34$ does not take part in the leading
+have order $r-2=-4/5$. The attached force has order
+$-3q/2=-3/10$, so $12$ dominates the $v^-$ equation
+and $34$ does not take part in the leading
 potential cancellation. The leading $u^+$ and $v^-$ equations
 therefore give the same squared coefficient ratio $2/3$
 for $13$ and $12$ as in the isolated equal-mass triangle
@@ -3463,12 +3483,16 @@ leading term of $v^-$. Thus only one nontrue edge is maximal.
 Label that edge $13$ by choosing the types and labels. The plus
 equation of $u$ gives $a=2-3r/2$, so $r<4/3$, and $23$ has
 squared order $b=r-a$. If $b=1$, then $r=6/5$.
-In the $v^-$ equation the derivative and the true force again
-have order $-4/5$, and only $14$ could interfere. Its squared
-order cannot exceed $8/15$ by the dominant force comparison.
-Equality gives the same ratios $4/9$ and $5/6$ to the maximum
-and requires a vanishing order of at least eighteen. Thus the
-$u^+,v^-$ balances give the same forbidden $2/3$ ratio.
+In the plus equation of $q_4-q_1$, the force on body $1$
+from $13$ is uniquely most singular, of order $-9/5$.
+The true force from $12$ has positive-order plus difference,
+and the forces through $14,24$ in plus are suppressed.
+The edge $34$ is nonzero. Thus the leading vanishing plus
+difference on $14$ has order $1/5$, and so does its squared
+length, since its minus difference is a unit. Its minus
+force has order $-3/10$ and cannot interfere with the true
+force at order $-4/5$ in the $v^-$ equation. The $u^+,v^-$
+balances give the same forbidden $2/3$ ratio.
 
 If $b\ne1$, the minus derivative of $u$ has a nonzero
 term of order $b-2$, more singular than the true force at
@@ -3506,6 +3530,107 @@ the algebraic curve. Since $a/r=2/r-3/2$, this makes $r$
 rational, a contradiction. This finishes the five-edge exclusion.
 The coefficient and order checks are reproduced by
 \path{degree_eight_coincidence.py}.
+
+The true-pair arguments for four and five zeros use no degree
+bound. Together with Section~\ref{sec:finite-complex-limits},
+they exclude every true pair at a finite zero point of a
+four-equal-mass orbit curve. Only nontrue finite zero graphs
+remain in all degrees.
+
+\section{An attached edge cannot vanish at a finite triangle}
+\label{sec:no-attached-finite-zero}
+
+For four equal masses, the remaining four-edge
+graph would have a nontrue triangle $123$ and
+the nontrue attachment $34$. Use the local time
+and labels of Section~\ref{sec:degree-eight-coincidence},
+and set the masses to one. Its only possible
+physical-time squared orders are $p=4/3$ on the
+triangle and $q=4/9$ on the attachment. We show
+that the first correction on the attached edge
+contradicts the potential and force balances.
+
+In the triangle center, write the inertial
+circular coordinates as $X(t),t^pY(t)$, with
+centered limits $X,Y$. A leading triangle length
+is $a_{ij}t^{p/2}$ with
+$a_{ij}^2=(X_j-X_i)(Y_j-Y_i)$. All leading
+edge differences in both vectors are nonzero.
+Let $D$ be the triangle Laplacian with weights
+$a_{ij}^{-3}$. Its large-component force gives
+$DX=0$. Put $E=e_3-\tfrac13\mathbf 1$, write
+$w^-=w_0+o(1)$ for the minus difference on $34$,
+and write $c$ for its leading signed distance
+coefficient, so $r_{34}\sim c t^{q/2}$. The
+normalized leading minus equation is
+\[
+ \lambda Y=-DY+f E,
+ \qquad \lambda=p(p-1)=4/9,\qquad f=w_0/c^3.
+\]
+The exterior plus force on the separation of
+body $4$ from the triangle center has order
+at least $-q/2>-1$. Its plus coordinate is
+therefore constant through orders below one.
+It follows that $X_3(t)-X_3$ has order $q$,
+with leading coefficient $-c^2/w_0$ from
+the vanishing plus difference on $34$.
+
+Consider the first corrections $A,B$ of the
+two normalized vectors at a relative order
+$\mu>0$. The linearized internal plus force
+is $DA/2+3 D_{X/Y}B/2$, where $D_{X/Y}$
+has weights $a_{ij}^{-3}(X_j-X_i)/(Y_j-Y_i)$.
+This follows by differentiating the signed
+inverse cubes. In particular $D_{X/Y}Y=DX=0$.
+The first correction of the normalized
+triangle potential is $-(DY)\cdot A/2$,
+since the term involving $DX$ is zero.
+
+Suppose $\mu<q$. Then $A_3=0$, and the
+triangle alone contributes to the potential
+at order $-p/2+\mu$. Its coefficient is
+$\lambda Y\cdot A/2$, using the leading
+minus equation, and must vanish. Because
+$A$ is centered and $Y_2-Y_1\ne0$, this
+gives $A=0$. The plus equation now gives
+$D_{X/Y}B=0$, since every exterior plus
+force enters at a higher order. The kernel
+on centered vectors is the line of $Y$:
+the matrix is nonzero with nonzero edge
+weights and already kills $Y$. Thus $B$
+is a multiple of $Y$. In the minus
+difference equation of bodies $1,2$, the
+attachment's force cancels at this order,
+as its centered vector is proportional
+to $E$. The internal correction for
+$B$ is $DB/2$. A nonzero multiple of $Y$
+therefore requires $(p+\mu)(p+\mu-1)=-\lambda/2$
+by the leading minus equation on this
+difference. The left side is positive.
+Thus there are no corrections before $q$.
+
+At order $q$ we have $f A_3=-1/c$.
+The plus equation paired with $Y$ gives
+\[
+ (2q(q-1)+\lambda)Y\cdot A=f A_3=-1/c .
+\]
+Here the term with $D_{X/Y}B$ vanishes
+by symmetry and $D_{X/Y}Y=0$. At the
+same physical-time order $-q/2=-p/2+q$
+in the potential, the triangle coefficient
+is $(\lambda Y\cdot A-f A_3)/2$ and
+the attached edge adds $1/c$. Constancy
+therefore gives $\lambda Y\cdot A=-3/c$.
+The two equations would require
+$q(q-1)=-\lambda/3=-4/27$, whereas
+$q=4/9$ gives $-20/81$.
+
+Thus in every degree, a finite zero point
+has either two nontrue complementary
+zeros or a triangle of nontrue zeros.
+Their orders on the signed-distance
+normalization are simple by the local
+regularity argument below.
 
 \section{Simple zeros and the leading triangle at degree eight}
 \label{sec:simple-finite-zeros}
@@ -15200,25 +15325,25 @@ least thirty-six, contradicting $UH<17$.
 This leaves only different-center cycles
 in the reduced case.
 
-\section{The degree-thirty-six divisor cannot be reduced}
+\section{Both types of leading binary centers must occur}
 \label{sec:degree-thirty-six-reduced-exclusion}
 
-Suppose all nine pairs have different leading
-centers, as in the reduced case of
-Section~\ref{sec:degree-thirty-six-supports}.
-Each group is polar at six pairs and bounded
-at three. Let $E_i$ be its bounded divisor
-and $D_\infty$ the full reduced divisor. Use
-the common fast length as unit. With the
+Suppose the infinity divisor is reduced and
+all cycles have different leading centers.
+Every finite zero is nontrue by
+Section~\ref{sec:degree-eight-coincidence}.
+Put $d=3k$, so each group is
+polar at $2k$ pairs and bounded at $k$ by
+Section~\ref{sec:reduced-equal-mass-cycles}.
+Let $E_i$ be its bounded divisor and
+$D_\infty$ the full divisor. Use the
+common fast length as unit. With the
 functions $F_i,G_i,h_i$ from
 Section~\ref{sec:cycle-second-order}, and
 with $Q_i$ the distance product, each nonzero
 $F_i$ has divisor $3E_i-D_\infty$. Its
 double zeros at the bounded pairs exhaust
-its pole degree twelve. The same divisor
-formula holds in every reduced all-different
-case because the bounded and polar counts
-are in the ratio one to two.
+its pole degree $4k$.
 
 \paragraph{No group can satisfy the conic identically.}
 If two $F_i$ vanish identically, at any
@@ -15242,23 +15367,61 @@ the same two conjugate nonreal roots of
 $t^2-\lambda t-\kappa=0$. An odd number
 of these roots cannot sum to a real number.
 
-If one group satisfies $F_i=0$, its ordered
-distances define a degree-six map to the
-nonsingular conic. Each distance has degree
-twelve on the curve and degree two on the
-conic, whose completed square has nonzero
-radius at $(1,\beta)$. At each of the six
-bounded points the map takes one of the
-two real values $(1,\beta)$ and $(\beta,1)$.
-It is ramified there with index at least two:
-$C_0S^2=0$ forces $S=0$, and the first
-corrections of both distances vanish.
-A fiber of degree six can contain at most
-three of the six points. Hence both fibers
-must contain exactly three. Each contains
-a union of conjugate pairs because its
-value is real. This contradicts the odd
-fiber count.
+Suppose exactly one group satisfies $F_i=0$.
+Its ordered distances define a degree-$2k$
+map to the nonsingular conic, since either
+distance has degree $4k$ on the curve and
+degree two on the conic. At the $2k$ bounded
+points the map takes one of the real values
+$(1,\beta)$ and $(\beta,1)$ and is ramified
+with index at least two, since $C_0S^2=0$
+forces both first corrections to vanish.
+Each of the two fibers contains exactly
+$k$ such points, so conjugation already
+excludes odd $k$.
+
+For any $k$, this group cannot have a
+shared zero or an attached zero, since
+its conic misses the origin. Its entire
+finite zero degree is therefore the
+triangle weight $W$. All three groups
+have the same degree $8k$, so this
+weight exhausts the finite zeros in
+every group. They are all simple
+triangles and there are no shared
+zeros or attachments. If $i,j$ are
+the two other groups, their products
+have divisors $\mathcal T-2D_\infty+2E_i$
+and $\mathcal T-2D_\infty+2E_j$, with
+$\mathcal T$ the triangle divisor.
+Thus $A^2/B^3$ is constant for
+$A=F_i/F_j$, $B=Q_i/Q_j$.
+
+At a pair where $i,j$ are both polar,
+the conic group is bounded and has
+$S=0$. The two polar sums and the
+two square sums have opposite leading
+coefficients, so $A\to-1$ and $B\to1$.
+The constant is one, and $f=A/B$
+satisfies $f^2=B$, $f^3=A$.
+At a pair where $i$ is bounded, the
+conic group is polar with slope $\lambda$
+of square sum to sum. The ratio of the
+two polar sum coefficients cannot be
+$\pm i$, since that would give a nonreal
+slope. It cannot be $-1$, since that
+would make $S=0$ and violate the exact
+bounded zero order of $F_i$. Hence both
+polar sums have the same coefficient
+$a$, giving $S=4/a$. The polar $F_j$
+has coefficient $-2\lambda a$, since
+the two leading square sums are opposite.
+Using $Q_i\to\beta$, the leading terms
+of $f^2$ and $f^3$ have coefficients
+$2\beta/a^2$ and $-8C_0/(\lambda a^3)$.
+This requires $(8C_0/\lambda)^2=(2\beta)^3$,
+although the left side is at least
+sixty-four and the right side is thirty-two.
 
 \paragraph{The spectator quartic with vanishing orders.}
 All three $F_i$ are therefore nonzero.
@@ -15289,10 +15452,8 @@ $C_0(4/a)^2$. Consequently
 
 At a finite triangle let $s$ be the
 common order of its edges and $z$ a
-uniformizer. This includes the nontrue
-triangle with an attached edge, whose
-order is $s/3$. The finite true-pair
-exceptions are impossible by degree.
+uniformizer. The finite graph is the
+triangle itself by Section~\ref{sec:no-attached-finite-zero}.
 Write $B=\sum_i h_i$. Each $Q_i$ is
 $O(z^s)$, so $F_i=h_i^2-\lambda h_i-\kappa$
 modulo $z^s$, and $\sum_i h_i^2=4I$
@@ -15307,8 +15468,7 @@ triangle vertices lie on a null line at
 distinct positions, and the exterior
 body has a nonzero transverse difference.
 Thus the three spectator squared lengths
-are distinct, including the single zero
-if the exterior edge is attached.
+are distinct.
 
 Divide the quartic by the monic product
 $\prod_i(t-h_i)$ modulo $z^s$. Its
@@ -15331,27 +15491,31 @@ Their difference is linear in $B$ with
 nonzero coefficient. Therefore $B-B_0$
 vanishes to order at least $s$, where
 $B_0$ is the same constant at every
-triangle, including the exceptions.
+triangle.
 
 The partial potential $h_i/Q_i$ is
 holomorphic at a shared complementary
 zero by constancy of the total potential,
 and has pole order at most $s$ at a
 triangle. Consequently $(B-B_0)h_i/Q_i$
-has no finite poles. At the twelve
+has no finite poles. At the $4k$
 polar infinity points of group $i$ it
 tends to four, by the leading
 coefficients $2a$ for $B$ and $2/a$
 for the first partial potential term.
-At its six bounded points it has a
+At its $2k$ bounded points it has a
 simple pole since the partial potential
 tends to $U$. Subtracting four gives
-twelve zeros with pole degree six.
-This excludes the reduced divisor.
+$4k$ zeros with pole degree $2k$.
 
-Thus at degree thirty-six only the
-three triple cycles with lower center
-pole order two remain.
+This excludes a divisor consisting only
+of different-center cycles in every degree.
+Together with Section~\ref{sec:reduced-equal-mass-cycles},
+both types of leading centers must occur in
+a reduced divisor. In particular the reduced
+degree-thirty-six divisor is excluded,
+leaving only its three triple cycles at
+this stage of the proof.
 
 \section{Complementary distance products at coincident-center cycles}
 \label{sec:coincident-cycle-products}
