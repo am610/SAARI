@@ -5,6 +5,7 @@ the Puiseux balances and degree-limited order ratios in the manuscript.
 """
 
 from itertools import combinations, combinations_with_replacement, product
+from math import lcm
 
 from sympy import Rational, cancel, expand, solve, symbols
 
@@ -39,6 +40,11 @@ def verify_degree_ratios():
     ratios = {Rational(numerator, denominator) for denominator in range(2, 9)
               for numerator in range(1, denominator)}
     require(Rational(4, 9) not in ratios, "no matching exterior force at the linear true-pair order")
+    maximal_order = Rational(6, 5)
+    attached_ratio = Rational(8, 15)/maximal_order
+    other_triangle_ratio = 1/maximal_order
+    require(lcm(int(attached_ratio.q), int(other_triangle_ratio.q)) == 18,
+            "the true-pair resonance requires maximal vanishing order divisible by eighteen")
     nonreal_matches = [(numerator, denominator) for denominator in range(2, 5)
                        for numerator in range(1, denominator) if Rational(numerator, denominator) == Rational(1, 3)]
     require(nonreal_matches == [(1, 3)], "a nonreal attached triangle has three order-three zeros")
