@@ -198,6 +198,20 @@ def verify_weaker_path_response():
             "Kepler response of the two bounded pairs")
 
 
+def verify_two_adjacent_pole_coefficients():
+    """Check the two weak orders and the first potential correction."""
+    n, m, p = sp.symbols("n m p", positive=True)
+    orders = sp.solve((2*(n-p)-3*m, 3*p-2*n+2*m), (m, p))
+    require(orders == {m: 2*n/5, p: 2*n/5}, "The two weak pole orders coincide")
+    t = orders[m]/(2*n)
+    determinant = t*t*(t*t-1)
+    relative_correction = (2*t-t*t)/(2*determinant)
+    force_ratio = sp.Rational(2, 3)**2
+    require(relative_correction == -sp.Rational(75, 16)
+            and 1+force_ratio*(1+relative_correction) == -sp.Rational(23, 36),
+            "First potential correction for two adjacent maximal poles")
+
+
 def verify_two_binary_multipoles():
     a, b, z = sp.symbols("a b z")
 
@@ -239,6 +253,7 @@ if __name__ == "__main__":
     verify_collinear_star_resonance()
     verify_weaker_star_response()
     verify_weaker_path_response()
+    verify_two_adjacent_pole_coefficients()
     verify_radial_coefficients()
     verify_two_binary_multipoles()
     verify_weighted_binary_potential()

@@ -80,6 +80,10 @@ For collinear limits, [the conjugate-shape verifier](collinear_star_resonance.py
 
 **Three maximal-order poles cannot form a path or triangle for any positive masses when no length tends to zero.** At a path, the response of the two bounded binaries to the weaker crossing force has the opposite potential correction from conservation.
 
+When no length tends to zero, exactly two maximal poles also cannot be adjacent. If exactly two maximal poles are complementary, their pairwise mass products must agree. The [coefficient verifier](cluster_harmonics.py) checks the first potential correction for the adjacent case.
+
+If the three complementary mass-product equalities all fail, every infinity point with no vanishing length must have four common-order poles and two finite nonzero complementary lengths. This includes the exclusion of maximal stars with weaker poles inside the triangle.
+
 At an infinity point with no distance zero, at most four distances can have maximal pole order, for every positive mass vector. If exactly four diverge at that order, the other two edges must be complementary, even when one has a smaller pole order. For four equal masses at degree twelve with all zeros finite, the resulting count leaves four, six, or eight triangular points.
 
 For four unit masses, a simple four-pole point with two bounded nonzero distances gives either `UL² = 1 + β + 5β²/8` with `β = 4^(1/3)`, or opposite signed pole coefficients within both complementary cross groups, according to whether the scaled binary centers differ or agree. Together with the star theorem this excludes six triangular points on a rational degree-twelve normalization with all zeros finite and a reduced infinity divisor.

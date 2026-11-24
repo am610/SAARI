@@ -10258,6 +10258,297 @@ The exact response coefficients are
 checked in \path{cluster_harmonics.py}.
 This contradiction excludes the path.
 
+\section{Exactly two maximal poles}
+\label{sec:unequal-two-maximal-poles}
+
+For arbitrary positive masses, exactly two maximal
+poles cannot be adjacent at a curve point where
+no length tends to zero. If the two maximal poles
+are complementary, their pairwise mass products
+must agree, even at a point where other lengths
+vanish. In fact, for complementary maximal edges
+$12,34$, all four crossing squares vanish in the
+leading frame. Vertices $3,4$ must use the two
+opposite circular corners of the nonzero edge
+$12$, because each has zero square to each
+endpoint of that edge. Thus $s_{34}=-s_{12}$
+at leading order. The leading inertia requires
+$m_1m_2=m_3m_4$.
+
+\paragraph{The leading frame for two adjacent edges.}
+Label the maximal edges $12,13$, of order $n$.
+The other three vertices $2,3,4$ have three
+zero leading squares and therefore share an
+isotropic line. They do not all coincide,
+since then the leading square of $14$ would
+be nonzero as well. Choose the common line
+to have constant minus coordinate. The zero
+square of $14$ then requires equal leading
+plus coordinates on vertices $1,4$.
+The leading inertia and centering give
+\[
+ P_1=P_4=0,\qquad m_2P_2+m_3P_3=0
+\]
+for the plus coordinates, with $P_2,P_3\ne0$.
+The minus coordinate of vertex $1$ differs
+from the common minus coordinate of $2,3,4$.
+Both minus values are nonzero by centering.
+The leading frame has rank two.
+
+There is a pole of the time differential
+of order at least one because all signed
+inverse cubes are bounded. The leading
+minus force ratio on body $2$ is zero:
+its edge to body $1$ is maximal and the
+other two minus differences have zero
+leading coefficients. The logarithmic
+derivative equation therefore makes the
+inertial minus acceleration ratios of
+all four bodies tend to zero, as in the
+path calculation. If $r_{14}$ were finite
+and nonzero, the force on vertex $1$
+would instead have a nonzero leading
+minus ratio. Hence $r_{14}$ has a weaker
+pole, of order $m<n$.
+
+The positive potential leaves at least
+one finite nonzero edge among $2,3,4$.
+If all three are finite, the weaker-star
+exclusion applies. Otherwise the finite
+edges form a forest. At a leaf of the forest,
+the finite force has a nonzero leading plus
+coefficient since $P_2,P_3,P_4$ are distinct.
+For time pole order greater than one
+the angle rate and the leading plus
+acceleration would tend to zero, as
+before. Thus the time is logarithmic
+and $D=\gamma z\partial_z$. The inertial
+minus rotation factor has power $z^n$
+and the plus one has power $z^{-n}$.
+
+There cannot be two finite internal
+edges. Each would force its inertial
+minus difference to be $O(z^{2n})$,
+since all the internal plus differences
+have pole order $2n$. The path of two
+edges would give the same bound on
+the third minus difference, making its
+length bounded. Thus exactly one
+internal edge is finite. Every isolated
+vertex in the finite internal graph
+has zero leading plus acceleration and
+therefore zero leading plus position.
+This forces the finite edge to be $23$.
+Write $C_{23}$ for its center of mass.
+The differences from body $4$ to its
+two endpoints share the same leading
+minus coefficient, since the binary
+minus difference is $O(z^{2n})$.
+Consequently $r_{24},r_{34}$ have the
+same weaker pole order $p<n$, and
+$q_4^- -C_{23}^-$ has order $2(n-p)$.
+
+\paragraph{Determination of the weaker orders.}
+Let the leading signed coefficients of
+$r_{14},r_{24},r_{34}$ be $a,b,c$,
+respectively. Put $\eta=(q_1^- -q_4^-)(0)$,
+which is nonzero, and let $B$ be the
+leading coefficient of $q_4^- - C_{23}^-$.
+In the relative minus equation for
+$q_4^- - C_{23}^-$, the force from body
+$1$ has order $3m$ and coefficient
+$m_1\eta/a^3$. Forces along edges $24,34$
+have orders above $2(n-p)$, and the
+center forces from edges $12,13$ have
+order at least $3n$. Thus
+\[
+ 2(n-p)=3m,\qquad
+ (3m\gamma)^2 B=m_1\eta/a^3 .
+\]
+
+The inertial plus force on body $1$
+is $O(z^m)$, because its plus difference
+on edge $14$ has order $-2m$ and its
+other two incident lengths have order
+$-n$. The logarithmic Euler equation
+then makes $q_1^+$ bounded. So $q_4^+$
+has pole order $2m$, with coefficient
+$Q_4=-a^2/\eta$. The force from the
+binary on body $4$ in this plus equation
+has order $3p-2n$ and coefficient
+\[
+ -K/B,\qquad K=m_2/b+m_3/c,
+\]
+using $b^2=-BP_2$, $c^2=-BP_3$.
+Here $K\ne0$, because $b^2/c^2=P_2/P_3$
+is negative real and the two reciprocal
+terms have a purely imaginary ratio.
+The force from body $1$ has order $m$.
+Hence $3p-2n=-2m$. The two order
+equations give $p=m=2n/5$.
+The leading plus acceleration on body
+$4$ now gives $(2m\gamma)^2 Q_4=-K/B$.
+Substituting the two center identities
+yields $K=4m_1/(9a)$.
+
+\paragraph{The first potential correction.}
+Write the finite binary as
+$q_2-q_3=(z^{-2n}X,z^{2n}Y)$ with
+constant leading square $r_0^2=X(0)Y(0)$.
+Its circular frequency is
+$\Omega^2=-4n^2\gamma^2=(m_2+m_3)/r_0^3$.
+Set $I_0=m_2m_3r_0^2/(m_2+m_3)$,
+so $U=\Omega^2 I_0$ at this limit.
+The first normalized external force
+is in the small minus equation at
+order $m$, from body $4$. Its relative
+coefficient, after dividing by $Y(0)$, is
+\[
+ \frac{m_4B}{Y(0)}(b^{-3}-c^{-3})
+ =-\frac{m_4K}{I_0}.
+\]
+This uses the leading squares just
+given and $P_2=m_3X(0)/(m_2+m_3)$,
+$P_3=-m_2X(0)/(m_2+m_3)$.
+The homogeneous epicycle frequency
+has order $2n$, so the first binary
+corrections occur at $m$. By the
+rotating binary matrix of
+Section~\ref{sec:no-maximal-pole-path},
+their sum is
+$(2t-t^2)/(\Omega^2\Delta)$ times
+the relative small-component force,
+with $t=m/(2n)=1/5$ and
+$\Delta=t^2(t^2-1)$.
+The internal potential coefficient
+is $-U/2$ times that sum, or
+$-75m_4 K/16$.
+The three weaker lengths contribute
+$m_4(m_1/a+K)$ at order $m$,
+while the maximal lengths enter later.
+The total potential coefficient is
+\[
+ m_4\left(\frac{m_1}{a}+K-\frac{75}{16}K\right)
+ =-\frac{23}{36}\frac{m_1m_4}{a}\ne0.
+\]
+The order and force coefficients are
+checked in \path{cluster_harmonics.py}.
+This completes the adjacent exclusion.
+
+\section{Maximal stars with weaker internal poles}
+\label{sec:maximal-stars-weaker-inner}
+
+For every positive mass vector, the three maximal
+edges cannot form a star at a curve point where
+no length tends to zero. The case with three
+finite inner lengths was excluded in
+Section~\ref{sec:simple-star-poles}.
+Here label the exterior vertex $4$, let $n$
+be the maximal order, and suppose at least one
+inner length has a weaker pole.
+
+The leading star frame has all three inner
+minus coordinates equal and an exterior minus
+coordinate different from them. If $p<n$ is the
+largest inner pole order, the inner inertia
+is $O(z^{-2p})$. The exterior center separation
+$W^-$ has order $-n$ in the symmetric frame,
+so the inertia identity makes the order of
+$W^+$ at least $n-2p>-n$. The three leading
+inner plus coordinates $P_i$ are therefore
+mass-centered, and each is nonzero because
+each leading star square is nonzero. The
+frame has rank two. The time pole order is
+$k\ge1$ because all inverse cubes are bounded.
+In the exterior minus equation the force ratio
+has positive order, so the logarithmic rate
+of the inertial $W^-$ has positive order as
+in the original star calculation.
+
+At least one inner length is finite and
+nonzero because $U>0$. Suppose a leaf of the
+finite-edge graph has a finite edge whose
+leading plus difference is nonzero.
+If $k>1$, the frame angular rate tends to
+zero, and the leading plus acceleration
+vanishes. The finite edge at the leaf has
+a nonzero force ratio, since other incident
+forces involve divergent distances. Thus
+$k=1$. In this case the inertial plus
+factor has power $z^{-n}$, making each
+leading inner plus position have order
+$-2n$ and its acceleration the nonzero
+multiplier $4n^2\gamma^2$.
+
+If exactly two inner lengths are finite,
+they cannot both have nonzero leading
+plus differences. Otherwise both minus
+differences are $O(z^n)$ in the symmetric
+frame, yielding the same bound for the
+third minus difference and a bounded
+third square. Thus one of the two finite
+edges has coincident leading plus
+coordinates. The other has nonzero leading
+plus difference, since all three plus
+coordinates cannot coincide. Its leaf
+at the third vertex gives $k=1$.
+The other leaf, at the finite edge with
+coincident plus coordinates, has zero
+leading plus force and nonzero leading
+plus acceleration. This is impossible.
+
+If exactly one inner edge is finite,
+and its leading plus difference is
+nonzero, either endpoint gives $k=1$.
+The isolated inner vertex then has zero
+leading force and nonzero leading plus
+acceleration. It remains to consider
+one finite inner pair with coincident
+leading plus coordinates. In this case
+$k=1$ would give the same isolated-vertex
+contradiction. If $k>1$, denote the finite
+pair by $12$. The two circular differences
+of the pair have orders summing to zero,
+and each order is strictly between $-n$
+and $n$ because both leading circular
+differences vanish at scale $z^{-n}$.
+
+The plus differences from body $3$ to
+either endpoint have pole order $n$.
+If such a separation has pole order $m_i>0$,
+its minus difference has order $n-2m_i$.
+The corresponding minus force has order
+$n+m_i>n$. The forces from the exterior body
+have minus order at least $2n$.
+Therefore the external minus force in
+the binary relative equation is of higher
+order than the pair's own minus component.
+Its leading acceleration ratio must be
+the nonzero Kepler multiplier of the
+finite pair. For $k>1$, however, the
+meromorphic logarithmic derivative of its
+moving-frame minus component tends to zero.
+The frame rotation rate and its derivative
+also tend to zero. This makes the inertial
+acceleration ratio tend to zero, the final
+contradiction.
+
+\paragraph{Remaining nonvanishing infinity points.}
+Suppose no two complementary mass products agree.
+At every infinity point with no vanishing
+distance, there must be exactly four maximal
+poles and the two other distances must be
+complementary and finite nonzero. One maximal
+pole cannot cancel the leading inertia, and
+the exclusions above remove two and three.
+The higher pole count restricts four maximal
+poles to a cycle. If both other lengths
+diverge, the potential tends to zero.
+If one is finite and the other has a weaker
+pole, the polar derivative argument of
+Section~\ref{sec:unequal-curve-polar-time}
+excludes it.
+
 \section{Limits with four simple poles and two bounded binaries}
 \label{sec:degree-twelve-four-poles}
 
