@@ -13104,6 +13104,259 @@ $N\ge18+2k$, while $3N\le30+2k$ from
 the total finite degree. Thus the last
 triple pair is excluded.
 
+\section{When the normalization rules out a pole support}
+\label{sec:pole-normalization}
+
+For four equal masses with no distance zero at
+the specified infinity point, a pure
+complementary two-pole support is impossible.
+A pole star or a cycle with different leading
+centers cannot be repeated. At a double cycle
+with coincident leading centers, the center
+separation must have a lower pole. We use unit
+masses and the local parameter of the
+signed-distance normalization throughout.
+
+\paragraph{Pure complementary poles.}
+Suppose the only poles are on $12,34$, with
+common order $n$. Write the centered
+configuration as $U_0P+V_0M+W_0N$, using
+the centered sign vectors
+\[
+ P=(1,-1,1,-1),\quad M=(1,-1,-1,1),
+ \quad N=(1,1,-1,-1).
+\]
+Here $U_0,V_0,W_0$ denote planar vectors.
+In the Laurent frame, the only leading
+circular components are $U_0^+$ and $V_0^-$,
+of order $-n$. The opposite components and
+$W_0^\pm$ have order at least $n$, as in
+Section~\ref{sec:repeated-complementary-poles}.
+The two bounded pairs of opposite edges have
+equal signed lengths in the limit. The
+inverse-cube agreement then says that their
+squared differences are $O(z^{2n})$.
+The relative vectors on the four bounded
+edges are $2(\pm U_0+W_0)$ and $2(\pm V_0+W_0)$.
+Hence
+\[
+ U_0^+W_0^-+U_0^-W_0^+=O(z^{2n}),\qquad
+ V_0^+W_0^-+V_0^-W_0^+=O(z^{2n}).
+\]
+The determinant has order $-2n$, from
+$U_0^+ V_0^-$. Solving gives
+$W_0^\pm=O(z^{3n})$.
+
+The vector $W_0$ is half the separation of
+the centers of the polar pairs. Its force
+is the negative sum of $(\pm U_0+W_0)/r^3$
+and $(\pm V_0+W_0)/r^3$ on the four crossing
+edges. The leading coefficient of $W_0^-$
+in the plus component of this force is
+$12(U_0^+)^2/R_U^5$, where $R_U$ is the
+nonzero common limit of the two $U_0$-side
+lengths. Indeed their squared lengths differ
+by $8(U_0^+W_0^-+U_0^-W_0^+)$, and differentiating
+the signed inverse cube gives the factor
+$-3/(2R_U^5)$. The corresponding term in
+the minus force is $12(V_0^-)^2W_0^+/R_V^5$.
+The other terms linear in $W_0$ in the
+respective equations either have bounded
+coefficients or positive order. If the
+minimum order of the two components of
+$W_0$ is $\ell$, the terms of degree at least
+two in $W_0$ have order at least $2\ell-3n$,
+strictly higher than $\ell-2n$.
+
+If $W_0^-$ attains the minimum order $\ell$,
+the displayed plus force has a nonzero
+coefficient at order $\ell-2n$. The plus
+acceleration cannot have this order: the
+logarithmic time and simple angle pole
+preserve or raise the order of each
+frame component. If $W_0^+$ attains the
+minimum instead, the minus equation gives
+the same contradiction. Thus $W_0=0$.
+The squared center separation, a linear
+combination of squared distances, vanishes
+identically. On the physical arc this
+gives a fixed affine dependence, which
+forces rigidity.
+
+\paragraph{A repeated star or a repeated cycle with different leading centers.}
+Choose $dt=T\,dz/z$ in the genuine local
+parameter on the normalization. In the
+inertial frame of a star, its internal
+holomorphic factors $X,Y$ are defined by
+the powers $z^{-2n},z^{2n}$, and its
+exterior vector is bounded. Its internal
+leading configuration is equilateral.
+For a cycle with different leading
+centers the four internal powers are
+$z^{-2n},z^{2n},z^{-n},z^n$ by
+paragraph~\ref{par:cycle-bounded-coefficients},
+and the exterior vector is again bounded.
+In both cases every explicit power of the
+parameter in the normalized Newton
+equations is a power of $z^n$. Each polar
+length is $z^{-n}$ times a holomorphic
+unit, obtained by taking the signed square
+root of a unit in the crossing squares.
+The frame rotation has integral powers,
+so these holomorphic factors are defined
+in the normalization parameter itself.
+
+Suppose some holomorphic factor has a
+first term of order $j$ not divisible by
+$n$. The exterior equations have forces
+with positive powers of $z^n$. Their
+coefficients at order $j$ are zero, since
+no lower nonmultiple is present and an
+order-$j$ correction affects the force
+only at higher order. Its acceleration
+coefficient is $j^2/T^2$, so the exterior
+order-$j$ coefficients vanish.
+
+For a cycle, the external force ratios
+in the two binary equations also start
+with positive powers of $z^n$, and the
+order-$j$ equations are homogeneous.
+The determinant $j^2(j^2-\nu_i^2)$ is
+nonzero because its indices are $n,2n$.
+For a star, inertia makes the normalized
+corrections $P=aX_0+bY_0$, $Q=cX_0+eY_0$
+satisfy $a+e=0$. With no exterior term
+at this order, the same coefficient
+calculation as in Section~\ref{sec:repeated-pole-stars}
+gives
+\[
+ j(j-4n)P=-6n^2bY_0,\qquad
+ j(j+4n)Q=-6n^2cX_0.
+\]
+All coefficients vanish, since $j$ is
+not $4n$ and the transverse factors
+are $(j\mp2n)^2+2n^2$. There can be
+no first nonmultiple in either case.
+
+All six signed distances therefore have
+Laurent expansions in $z^n$. Since they
+generate the function field, all its
+nonzero elements would have orders
+divisible by $n$. The normalization
+has a uniformizer of order one in
+that field. Thus $n=1$.
+
+\paragraph{A double cycle with coincident leading centers.}
+Choose the holomorphic rotation gauge so
+that the inertial circular factors are
+$z^{\pm i\Theta}$. This is possible after
+integrating the regular part of the angle
+differential. In this gauge the two large
+relative components have order $-n$ on
+opposite sides, with small components
+of order $n$. Suppose the center separation
+$W$ is holomorphic. Its frame equations
+have the operators $(z\,d/dz\pm i\Theta)^2$
+and the crossing forces have order at
+least $2n$. All explicit powers of $z$ in
+these equations and the normalized binary
+equations are again powers of $z^n$.
+
+If $W(0)\ne0$, its weak force implies
+$\Theta=0$. Both binary indices equal
+$n$. As in the preceding induction, an
+order-$j$ term not divisible by $n$ must
+vanish: the exterior multipliers are
+$j^2$ and the binary determinants are
+nonzero. If $W(0)=0$ and $i\Theta$ is
+nonintegral, the same induction applies,
+since $j\pm i\Theta$ and
+$j^2-(n\mp i\Theta)^2$ are nonzero for
+every positive integer $j$. The signed
+distances are unchanged by the circular
+rotation factors, so in either case
+$n>1$ contradicts the order-one uniformizer.
+
+For $n=2$, integrality of $i\Theta$ when
+$W(0)=0$ is excluded by the physical inertia
+bound. The indices $2-i\Theta,2+i\Theta$
+are nonzero. For integral $i\Theta$ the
+ratio between the larger and smaller of
+their absolute values is at most five.
+The leading binary equations give positive
+real bounded lengths, with ratio at most
+$5^{2/3}<3$ after ordering. Thus the
+normalized total length $p$ is less than
+six: it is $2+t+t^{-1}$ for the length
+ratio $1\le t<3$. But
+$K=(p^2-2p)/2\ge54$ requires $p>9$.
+This completes the exclusion of a
+holomorphic center separation at a
+coincident double cycle. The remaining
+lower pole has order one and gives
+$0<J<1/4$.
+
+\paragraph{Consequences at degree twenty-four.}
+The only no-zero double support is now
+a cycle with a lower pole of its center
+separation and $0<J<1/4$. Such a pair
+cannot coexist with any simple infinity
+pair, whose possible angular invariants
+are zero or at least $3/2$. Nor can it
+coexist with a double zero pair, whose
+angular invariant is at least $K/25$.
+
+Consider $D_\infty=2A+2B+2C$. If all
+pairs have no zeros, they are the cycles
+with a lower pole just described. At a
+polar group its sum has pole order one:
+the squared difference pairs the simple
+pole of $W$ with exactly one leading
+binary component of order $-2$, and the
+signed difference has order $-2$. At a
+bounded group, the sum differs from
+its real limit by $O(z^3)$. Subtracting
+that limit gives six zeros and pole
+degree at most four. The sum would be
+constant and hence could not be polar
+at either other pair. Both distances
+would then be fixed.
+
+If one pair carries zeros, all three
+must carry zeros by the angular
+restriction. Their orders agree. Order
+two or three is impossible because two
+zero triangles share an edge with pole
+degree at most four at the third pair.
+Thus all the zero triangles are simple.
+The three centers are distinct, since
+a repeated center would require the
+entire opposite triangle to pole at
+one star. Label the centers $1,2,3$.
+All finite zeros lie on their triangle,
+each edge having finite degree six.
+A finite zero can only occur at a
+triangle of these edges. The finite
+triangles are nontrue and simple, so
+there are six. The three complementary
+products have the same divisor
+$\mathcal T-A-B-C$: at each infinity
+pair a double pole times a simple zero
+gives a simple pole. Their ratios are
+positive and real on the physical arc.
+This contradicts the leading product
+obstruction for a zero triangle at
+infinity, whose proof uses the leading
+inertia and reciprocal force determinant
+and applies at a double star as at a
+simple one.
+
+This excludes $2A+2B+2C$. At degree
+twenty-four, every double pair of a
+remaining divisor therefore carries
+distance zeros, since the other
+remaining divisors have simple pairs.
+
 \section{Bounds on the orders of distance zeros at infinity}
 \label{sec:extremal-infinity-zero-orders}
 

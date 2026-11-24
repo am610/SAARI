@@ -941,6 +941,21 @@ def verify_cycle_index_ratio():
             "the next inertia coefficient for a large slow index away from resonance")
 
 
+def verify_normalization_pole_obstructions():
+    radius = symbols("radius", positive=True)
+    displacement, parameter = symbols("displacement parameter")
+    first_square = radius**2+4*parameter*displacement
+    second_square = radius**2-4*parameter*displacement
+    inverse_cube_difference = first_square**(-Rational(3, 2))-second_square**(-Rational(3, 2))
+    coefficient = inverse_cube_difference.diff(parameter).subs(parameter, 0)
+    require(coefficient == -12*displacement/radius**5,
+            "the transverse force at a pure complementary pole pair")
+
+    residue = symbols("residue")
+    require(expand(5*(residue-2)-(residue+2)-4*(residue-3)) == 0 and 5**2 < 3**3,
+            "integral angle residue gives a bounded length ratio below three at a double cycle")
+
+
 def verify_degree_sixteen_infinity_zero_supports():
     x = symbols("x")
     product_of_ratios = x*(1-x)
@@ -1014,5 +1029,6 @@ if __name__ == "__main__":
     verify_degree_twenty_zero_pair_exclusions()
     verify_quadruple_pair_exclusions()
     verify_cycle_index_ratio()
+    verify_normalization_pole_obstructions()
     verify_degree_sixteen_infinity_zero_supports()
     print("Verified the pole and zero restrictions, planar identities, and finite coincidence counts.")
