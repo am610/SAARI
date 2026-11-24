@@ -34,7 +34,7 @@ At degree twelve for four equal masses, every finite signed-distance zero is sim
 
 For any positive masses at degree twelve, a signed-distance zero at infinity can occur only at a simple point of the infinity divisor, and the zero is itself simple. If a zero occurs at infinity or the infinity divisor has a repeated pair, the curve has genus at most two. In positive genus its infinity divisor is then linearly equivalent to three fibers of a real degree-two map.
 
-If no three distances vanish together at a finite point, a degree-twelve curve must have rational normalization and distance zeros at two or three distinct conjugate pairs at infinity.
+If no three distances vanish together at a finite point, a degree-twelve curve must have rational normalization and distance zeros at exactly two conjugate pairs at infinity. For at least one such pair, a degree-four distance vanishes there and its complementary degree-two distance has poles there.
 
 At every real collision-free shape with positive masses, the homogenized inertia equations through order 59 exclude all nonzero complex velocity directions with zero kinetic quadratic form. This makes the complex velocity fiber finite, including at rank loss. The [affine-line verifier](affine_line_potential.py) checks the Wronskian degree bound used in the proof.
 

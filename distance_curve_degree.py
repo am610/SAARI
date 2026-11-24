@@ -70,9 +70,34 @@ def verify_unit_circle_factorization():
             "the common phase cancels the constant term")
 
 
+def verify_three_infinity_pairs():
+    possible = set()
+    links = tuple(combinations(range(3), 2))
+    for count in range(4):
+        for graph in combinations_with_replacement(links, count):
+            degrees = tuple(sorted(sum(vertex in link for link in graph) for vertex in range(3)))
+            if max(degrees) <= 2:
+                possible.add((count, degrees))
+    require(possible == {(0, (0, 0, 0)), (1, (0, 1, 1)), (2, (0, 2, 2)),
+                         (2, (1, 1, 2)), (3, (2, 2, 2))},
+            "complete graph cases for the three pairs supporting zeros at infinity")
+
+
+def verify_two_infinity_pairs():
+    z = symbols("z")
+    a, b, shift = symbols("a b b0", positive=True)
+    quartic = expand(a*(z**2+shift)**2+b*(z**2+1)**2)
+    leading, constant = quartic.coeff(z, 4), quartic.coeff(z, 0)
+    require(expand(constant-leading-a*(shift**2-1)) == 0
+            and expand(leading*shift**2-constant-b*(shift**2-1)) == 0,
+            "mirrored quadratic factors lie between the two imaginary pole pairs")
+
+
 if __name__ == "__main__":
     verify_quadratic_pairing()
     verify_partner_count()
     verify_infinity_cancellation()
     verify_unit_circle_factorization()
+    verify_three_infinity_pairs()
+    verify_two_infinity_pairs()
     print("Verified the positive-quadratic, complementary-pole, and infinity identities.")

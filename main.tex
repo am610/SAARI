@@ -3961,8 +3961,8 @@ pair supporting such a zero is a fiber of a real degree-two map,
 and $D_\infty$ is linearly equivalent to three times that fiber.
 The same genus bound holds whenever the infinity divisor has
 a repeated pair. If no finite point has three or more vanishing
-distances, the normalization is rational and at least two
-different conjugate pairs at infinity support distance zeros.
+distances, the normalization is rational and exactly two
+conjugate pairs at infinity support distance zeros.
 
 \paragraph{Simplicity of the zeros.}
 Let $A=P+\overline P$ be a conjugate pair at infinity. If $A$
@@ -4197,6 +4197,140 @@ potential is constant. It is even as well. We conclude that
 all signed distances are even, and hence cannot generate the
 rational curve's function field. This excludes the last
 case with just one infinity zero pair.
+
+\paragraph{Three zero pairs at infinity are impossible.}
+Keep the assumption of only complementary double zeros at finite
+points. If $A,B,C$ all support zeros at infinity, each supports
+at least two distances to cancel the potential. Every distance
+can vanish at at most one infinity pair, so all six distances
+vanish at infinity, two at each pair. A distance of degree four
+has two finite zeros in addition. Its complementary distance
+shares those finite zeros and also vanishes at infinity, so it
+also has degree four. The two infinity zero pairs of these
+distances must differ, since otherwise the full divisors would
+agree. Denote their common finite zero quadratic by $D$.
+
+For a distance vanishing at $A$, write its reciprocal potential
+term as $BC/(A Q)$, with $Q$ a positive real quadratic.
+For a degree-four distance, $Q$ is a positive multiple of its
+finite zero quadratic. For a degree-two distance, $Q$ is a
+positive multiple of $B$ or $C$, according to its pole pair.
+Cancellation of the two terms vanishing at $A$ thus requires
+$A$ to be a positive linear combination of their two quadratics
+$Q$. Also, for two complementary degree-four distances whose
+infinity zeros are at $A,B$, their combined partial potential is
+of the form
+\[
+ \frac{C}{AB D}(a B^2+b A^2),\qquad a,b>0 .
+\]
+At a root of $D$, cancellation requires $A/B$ to be purely
+imaginary. All pole quadratics and the other finite zero
+quadratics are nonzero there.
+
+Consider the multigraph on $A,B,C$ with one edge between the
+two infinity zero pairs of each pair of degree-four distances.
+Its degree at each vertex is at most two. If there are no
+edges, cancellation at both $A$ and $B$ gives
+$A=aB+bC$ and $B=cA+dC$ with positive coefficients: using
+only one other pole would make the zero pair coincide with it.
+Eliminating $B$ would make $A$ proportional to $C$.
+
+With one edge $AB$ and finite zero quadratic $D$, both
+distances at $C$ have degree two, so $C$ is a positive
+combination of $A,B$. At a root of $D$, cancellation at $A$
+gives $A$ proportional there to either $B$ or $C$, with
+positive real coefficient. In both cases $A/B$ is real:
+if $A=\lambda C$ there, substitute the combination for $C$
+and use $B\ne0$. This contradicts the required imaginary
+ratio at $D$.
+
+With two edges, parallel edges between $A,B$ would make
+both $A$ and $B$ positive combinations of the same two finite
+zero quadratics. At a root of either of those quadratics
+$A/B$ would be real. Otherwise the graph is a path $A,B,C$.
+Let $D,E$ label its edges $AB,BC$. Cancellation at the
+middle vertex gives $B=pD+qE$, with $p,q>0$. The relations at
+the endpoints have the forms $A=rD+sH$ and $C=tE+uJ$, with
+$H=B$ or $C$, $J=A$ or $B$, and positive coefficients.
+The imaginary ratio at $D$ rules out $H=B$, and the one at
+$E$ rules out $J=B$. Thus $H=C$, $J=A$. At a root of $D$ we
+then have $(1-su)A=st E$ and $B=qE$, making $A/B$ real
+again.
+
+With three edges the graph is a triangle. Label its finite
+zero quadratics $D,E,F$ on $AB,AC,BC$ respectively. Then $A$
+is a positive combination of $D,E$, $B$ of $D,F$, and $C$
+of $E,F$. Thus cancellation at a root of $D$ makes $E/F$
+purely imaginary there. Likewise cancellation at a root of
+$E$ makes $D/F$ purely imaginary there. These are the two
+incompatible conditions on distinct positive quadratics in
+Section~\ref{sec:small-degree-curves}. This eliminates all
+cases with three infinity zero pairs.
+
+\paragraph{A necessary pairing with two zero pairs at infinity.}
+Let $A,B$ be the two infinity zero pairs and $C$ the remaining
+pole pair. At least one complementary pair consists of a
+distance of degree four vanishing at $A$ or $B$, and a distance
+of degree two with poles at that same pair. To prove this, assume
+there is no such pairing. A complementary pair with both
+distances of degree four has one zero pair $A$ and the other
+$B$. Its partial potential is $C K/(AB)$, with
+$D K=aB^2+bA^2$, where $D$ is the common finite zero
+quadratic, $K$ positive, and $a,b>0$. A pair with just one
+degree-four member, say vanishing at $A$, contributes a
+positive multiple of $B/A$ or $C/A$. Indeed, the companion
+then has poles at $B$ or $C$, so the factorization used in
+the single-pair proof applies. There is a symmetric statement
+for a zero at $B$. Degree-two distances vanishing at infinity
+also contribute positive multiples of these pole ratios.
+Pairs of degree-two distances with finite zeros have constant
+partial potential.
+
+After subtracting the constant terms, the potential identity
+has the form
+\[
+ U_* AB=C L+\alpha B^2+\beta A^2,\qquad
+ \alpha,\beta\ge0 ,
+\]
+where $L$ is a sum of positive quadratics from the pairs of
+degree-four distances and a nonnegative combination of $A,B$.
+The remaining potential $U_*$ is positive on the real arc.
+If $L=0$, the identity is impossible because $A/B$ is
+nonconstant. Otherwise $C L$ is positive on the real line.
+Thus $U_*^2-4\alpha\beta>0$: for $\alpha,\beta>0$ this
+follows from $U_* AB>\alpha B^2+\beta A^2$ on that line,
+and otherwise it follows from $U_*>0$. The binary quadratic
+$U_* AB-\alpha B^2-\beta A^2$ factors into real linear
+combinations of $A,B$. Since $C,L$ are irreducible real
+quadratics, both belong to the span of $A,B$.
+
+Choose real homogeneous coordinates and positive rescalings
+so $A=z^2+1$ and $B=z^2+b_0$ with $b_0>1$. This is possible
+by simultaneous diagonalization of the positive forms.
+Then $C$ and $L$ are even. If there is no pair of degree-four
+distances, all the distance numerators are also even: the
+finite zero quadratics in the other pairs are combinations
+of their pole and infinity zero quadratics. The signed
+distances would then generate only the subfield fixed by
+$z\mapsto-z$. If there is a pair of degree-four distances,
+its factorization $D K=a B^2+b A^2$ has no imaginary-axis
+roots because the right side is a positive sum of two real
+squares there. The two real quadratic factors are exchanged
+by $z\mapsto-z$. In particular their common ratio of constant
+to leading coefficient is
+\[
+ \sqrt{\frac{a b_0^2+b}{a+b}}\ \in\ (1,b_0).
+\]
+Thus $\operatorname{Re}K(i)>0$ and
+$\operatorname{Re}K(i\sqrt{b_0})<0$. These signs also hold
+strictly for $L$, because it contains at least one such
+$K$ and the additional nonnegative combinations of $A,B$
+have real parts of the same respective weak signs.
+Now the potential identity at a root of $A$ forces $C(i)<0$,
+and the one at a root of $B$ forces $C(i\sqrt{b_0})>0$.
+This is impossible for an even positive quadratic, whose
+value at $iy$ decreases with $y^2$. The necessary pairing
+follows.
 
 \section{Two fixed distances between disjoint pairs}
 \label{sec:fixed-disjoint-pairs}
