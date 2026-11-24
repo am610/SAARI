@@ -813,6 +813,13 @@ def verify_repeated_complementary_poles():
     require(expand(elimination-expected) == 0,
             "one nonreal complementary phase is inconsistent with real invariants")
 
+    beta = symbols("beta")
+    cube = beta**3-4
+    gap = beta**2-2
+    discriminant = 16+4*(1+beta**2)*gap**2-16*(1+beta)*gap
+    require(rem(discriminant-16*(4-beta**2-beta), cube, beta) == 0,
+            "the conic group takes nonreal companion values at triangular zeros")
+
 
 def verify_degree_sixteen_infinity_zero_supports():
     x = symbols("x")

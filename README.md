@@ -68,7 +68,7 @@ For four equal masses, at a star of three poles of common order `n` the three bo
 
 **The degree-sixteen infinity divisor must be reduced.** The local force orders rule out adjacent double poles. At a cycle of poles of common order `n`, the two bounded distances have no corrections of orders `1` through `n-1`. At two complementary poles the inverse cubes within each bounded pair agree through order `2n-1`. These identities and the angular and divisor constraints exclude `2A+2B` and `2A+B+C`.
 
-**Every remaining degree-sixteen candidate has eight finite triangles and four simple pole cycles with different leading binary centers.** Both bounded groups at a two-pole pair have equal limiting lengths and matching first derivatives. Their difference divisors exclude any two-pole pair. The remaining complementary group pole multiplicities are `(4,2,2)` and `(3,3,2)`.
+**The remaining degree-sixteen pattern has complementary group pole multiplicities `(3,3,2)`.** It has eight nonreal finite triangles and four simple pole cycles with different leading binary centers. The two distances in the group of multiplicity two lie on an explicit conic and define a degree-two map. The signed-distance normalization has genus at most three.
 
 At every real collision-free shape with positive masses, the homogenized inertia equations through order 59 exclude all nonzero complex velocity directions with zero kinetic quadratic form. This makes the complex velocity fiber finite, including at rank loss. The [affine-line verifier](affine_line_potential.py) checks the Wronskian degree bound used in the proof.
 
