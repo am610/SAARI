@@ -34,6 +34,8 @@ this family. When all four masses are equal, eight conditions suffice,
 and explicit nonrigid controls show that seven are insufficient.
 For four equal masses at any central configuration, including the
 collinear one, the first nine inertia derivatives force rigid rotation.
+For four equal masses in the invariant parallelogram problem, constant
+inertia throughout an interval forces a relative equilibrium.
 
 \section{The derivative test}
 
@@ -680,6 +682,86 @@ parameter factor. Hence every nonsquare equal mass rhombus is excluded
 by the first ten inertia conditions. The square has its separate
 rigid rotation result.
 
+\subsection{Constant-inertia parallelogram trajectories}
+\label{sec:parallelogram-orbits}
+
+Suppose the four equal masses are at \(u,-u,v,-v\) with the corresponding
+velocities \(\dot u,-\dot u,\dot v,-\dot v\) at one instant. Central
+inversion with reversal of each opposite pair is a symmetry of the
+equations, so this relation persists. We show that constant inertia in
+this invariant family forces a relative equilibrium. Take each mass to
+be one and put \(s=|u|^2+|v|^2=I/2\).
+
+Use shape sphere coordinates for the parallelogram problem~\cite{jackman-melendez},
+\[
+ X=\frac{|u|^2-|v|^2}{s},\qquad
+ Y=\frac{2u\cdot v}{s},\qquad Z=\frac{2u\times v}{s}.
+\]
+They satisfy \(X^2+Y^2+Z^2=1\) and are unchanged by a common rotation.
+The noncolliding shapes with \(X=0\) are rectangles, since their
+diagonals have equal lengths. The noncolliding shapes with \(Y=0\)
+are rhombi, since their diagonals are perpendicular. Collinear shapes
+lie on \(Z=0\). The potential satisfies
+\[
+ \sqrt{s}\,U=
+ \frac{1}{\sqrt2}\left(\frac1{\sqrt{1+X}}+\frac1{\sqrt{1-X}}\right)
+ +2\left(\frac1{\sqrt{1+Y}}+\frac1{\sqrt{1-Y}}\right).
+\]
+The four omitted collision points on the sphere have \(|X|=1\) or
+\(|Y|=1\).
+
+Constant \(I\) gives \(2T=U\) by the Lagrange--Jacobi identity, so energy
+conservation makes both \(T\) and \(U\) constant. The shape sphere speed
+is also constant. Indeed, if \(L=2(u\times\dot u+v\times\dot v)\), direct
+differentiation of the shape coordinates at constant \(s\) gives
+\[
+ \dot X^2+\dot Y^2+\dot Z^2
+ =\frac{4\left(s(|\dot u|^2+|\dot v|^2)
+              -(u\times\dot u+v\times\dot v)^2\right)}{s^2}
+ =\frac{4(IU-L^2)}{I^2}.
+\]
+At zero shape speed, equality in the angular momentum bound gives
+\(\dot q_i=(L/I)Jq_i\) for every body, hence uniform rotation. It remains
+to treat positive shape speed. The motion extends for all time under
+the constant-inertia hypothesis. The constant positive potential bounds
+each pair distance below by \(1/U\), and constant \(I,T\) bound positions
+and velocities. If the hypothesis holds on an open interval, analyticity
+extends it along the maximal collision-free solution and these bounds
+give completeness in both time directions.
+
+\paragraph{A level arc reaches a rectangle or rhombus.}
+Put \(a=X^2\) and \(b=Y^2\). Write the constant normalized potential as
+\(c=F(a)+G(b)\), with \(F,G\) the first and second even expressions
+above, evaluated at \(X=\sqrt a\) and \(Y=\sqrt b\). The power series of
+\((1+x)^{-1/2}+(1-x)^{-1/2}\) has positive coefficients in powers of
+\(x^2\). Thus \(F',G',F'',G''\) are strictly positive on \([0,1)\),
+and \(F,G\) diverge at one. The minimum level \(F(0)+G(0)\) gives a fixed
+square shape. For a higher level, the positive-quadrant level curve is
+\(b=b(a)\) for \(0\le a\le a_\ast<1\), from \(b(0)\in(0,1)\)
+to \(b(a_\ast)=0\). Implicit differentiation gives
+\[
+ b'=-F'/G'<0,\qquad b''=-\frac{F''+G''(b')^2}{G'}<0.
+\]
+The function \(w(a)=1-a-b(a)\) is strictly convex and positive at both
+endpoints. Its nonpositive set is an interval or is empty. Consequently
+every component with \(w>0\) reaches at least one axis endpoint. This
+is exactly the part of the level curve with \(Z\ne0\).
+
+Suppose a positive-speed orbit avoids both axes. The signs of \(X,Y\)
+are fixed. It must have a point with \(Z\ne0\), because \(w=0\) has at
+most two roots and the collinear points at that level are isolated in
+the sign quadrant. From an interior point of a component of \(w>0\),
+choose the time direction with \(a\) moving toward its axis endpoint.
+While on that branch, \(a\) is a local parameter and its velocity cannot
+vanish at positive shape speed. The arc to the endpoint has finite
+length. Along it, \(\sqrt a\) and \(\sqrt{b(a)}\) are monotone and
+\(\sqrt{w(a)}\) has at most two monotone pieces. Their total variations
+bound the length of the lifted arc on the sphere. The constant positive
+speed therefore reaches the endpoint in finite time, where \(w>0\) and
+one of \(X,Y\) is zero. The rectangle and rhombus exclusions then force
+the relative equilibrium. This contradiction proves Saari's assertion
+for the complete invariant parallelogram family.
+
 \subsection{Skew parallelograms and a rational shape chart}
 
 Write the corners as \(q_{\xi,\eta}=\xi U+\eta V\), with
@@ -1180,6 +1262,101 @@ constraints pair the centered velocity with position and acceleration in
 the mass inner product. They are independent precisely at the noncentral
 configurations.
 
+\section{Polynomial flow for the remaining configurations}
+\label{sec:gram-flow}
+
+Let \(X,V\) have columns \(q_b-q_4,v_b-v_4\) for \(b=1,2,3\). Use the
+Gram blocks \(G=X^{\mathsf T}X\), \(C=X^{\mathsf T}V\), and
+\(K=V^{\mathsf T}V\). Set \(e_{ij}=e_i-e_j\) for the coordinate basis
+\(e_1,e_2,e_3\) and \(e_4=0\), so \(q_i-q_j=Xe_{ij}\). Adjoin one variable
+\(r_{ij}=1/|q_i-q_j|\) per pair. Define the matrix \(A\) by
+\[
+ A_{\cdot b} = \sum_{i<j} r_{ij}^3 e_{ij}
+ \left[m_i(\delta_{jb}-\delta_{j4})-m_j\delta_{ib}\right],
+ \qquad b=1,2,3.
+\]
+The Newtonian equation for the relative columns is \(\dot V=XA\). Thus
+the shape and velocity products satisfy the polynomial equations
+\[
+ \begin{split}
+ \dot G &= C+C^{\mathsf T},\qquad \dot C=K+GA,\\
+ \dot K &= A^{\mathsf T}C+C^{\mathsf T}A,\qquad
+ \dot r_{ij}=-r_{ij}^3 e_{ij}^{\mathsf T}C e_{ij}.
+ \end{split}
+\]
+Require \(r_{ij}>0\), \(r_{ij}^2 e_{ij}^{\mathsf T}G e_{ij}=1\), and
+\[
+ \Gamma=\begin{pmatrix}G&C\\C^{\mathsf T}&K\end{pmatrix}\succeq0,
+ \qquad \operatorname{rank}\Gamma\le2.
+\]
+The Gram factorization gives exactly real planar positions and
+velocities modulo a common orthogonal transformation. The rank and
+positivity constraints can be imposed by the \(3\times3\) minors and
+the principal minors of sizes one and two. If
+\(B=\left(\begin{smallmatrix}0&A\\1_3&0\end{smallmatrix}\right)\), then
+\(\dot\Gamma=B^{\mathsf T}\Gamma+\Gamma B\), which preserves rank and
+positive semidefiniteness by congruence. The reciprocal-distance
+constraints are invariant under the displayed polynomial flow as well.
+
+For \(M=\sum_i m_i\), put
+\(W=M\operatorname{diag}(m_1,m_2,m_3)-mm^{\mathsf T}\) with
+\(m=(m_1,m_2,m_3)^{\mathsf T}\). Centering gives
+\(MI=\operatorname{tr}(WG)\) and \(2MT=\operatorname{tr}(WK)\). The
+two-dimensional scalar product identity for cross products gives
+\[
+ M^2 L^2=\operatorname{tr}(GWKW)-\operatorname{tr}(CWCW).
+\]
+Writing \(D\) for the derivative along the polynomial vector field, the
+virial identity on the physical constraints gives
+\[
+ D^2(MI)=2\bigl(\operatorname{tr}(WK)-MU\bigr),\qquad
+ D^n(MI)=2M D^{n-2}U\quad(n\ge3),\qquad
+ U=\sum_{i<j}m_i m_j r_{ij}.
+\]
+The verifier \path{gram_flow.py} checks these identities and conservation
+of energy and \(L^2\) with symbolic masses. It also reproduces every
+coefficient of the saved inertia equations at the equal-mass skew base
+through order seven, at an unequal-mass example through order eight,
+and at the equal-mass central triangle through order eight.
+
+\paragraph{A smaller chart for noncollinear states.}
+If the first two relative positions are independent, take them as the
+columns of a moving basis \(S\). Write \(X=SP\) and \(V=SQ\), where
+\(P=(1_2,\alpha)\) and \(Q=(\beta_1,\beta_2,\beta_3)\). Let
+\(g=S^{\mathsf T}S\) and \(E=(\beta_1,\beta_2)\). The equations become
+\[
+ \dot g=E^{\mathsf T}g+gE,\qquad
+ \dot\alpha=\beta_3-E\alpha,\qquad
+ \dot Q=PA-EQ.
+\]
+The reciprocal equations use \(C=P^{\mathsf T}gQ\). This chart needs
+17 state variables, comprising three coefficients of \(g\), two of
+\(\alpha\), six of \(Q\), and six reciprocals. The inequalities
+\(g_{11}>0\) and \(\det g>0\) give exactly the physical planar Gram
+matrices in the chart. Permuting which relative positions form the
+basis covers all noncollinear configurations. The full Gram system also
+covers collinear states. The verifier checks that the chart reproduces
+the full Gram vector field by polynomial substitution with symbolic masses.
+
+\paragraph{Finite derivative conditions.}
+Scaling sets \(I=1\) on a constant-inertia orbit. The unresolved
+algebraic feasibility problem is then to impose the Gram and distance
+conditions, \(D^j I=0\) through a finite order, and
+\( (MI)(2MT)-M^2L^2>0\). On \(I''=0\) the last expression is
+\(M^2(IU-L^2)\), the shape-motion term. A real exclusion for this system
+would force rigid rotation for the masses covered by that exclusion.
+There is a finite set of derivatives sufficient to characterize
+constant inertia. Adjoin \(MI-M\) and successive derivatives of \(MI\)
+to the ideal of Gram rank and reciprocal equations. The ascending
+chain of ideals stabilizes in the polynomial ring, even with the masses
+retained as variables. Once the next derivative is in the current
+ideal, differentiation preserves the ideal. The Gram-minor equations
+have this property by the block congruence equation, and the reciprocal
+equations are invariant. At such a stabilization order the physical
+real zero set is invariant under the flow. This gives a finite exact
+test in principle, with the stabilization order and real exclusion
+still to be determined in the unrestricted problem.
+
 \newpage
 \section{Figures}
 \begin{center}
@@ -1216,6 +1393,18 @@ and \(\mathbb F_{101}\), respectively. The dimensions are divided by the
 proved order-nine characteristic-zero lower bounds of nine and ten.
 At order nine both ratios reach one, giving the rank lift in
 Section~\ref{sec:equal-central}.\normalsize
+
+\newpage
+\begin{center}
+\includegraphics[width=\linewidth]{figures/parallelogram_potential_levels.pdf}
+\end{center}
+\noindent\small Figure 5. Two levels of the invariant parallelogram
+potential projected to \((a,b)=(X^2,Y^2)\). The shaded triangle is the
+physical shape domain and the diagonal consists of collinear shapes.
+The solid level arcs in this domain have an axis endpoint at a rectangle
+or rhombus. Dotted portions show the continuation beyond the triangle.
+The argument in Section~\ref{sec:parallelogram-orbits} applies at every
+potential level.\normalsize
 
 \section{Applications and outlook}\label{sec:applications}
 
@@ -1284,7 +1473,7 @@ The exact coefficient lists, in descending powers, are also stored in
 \texttt{rectangle\_certificate.json} and regenerated from Newton's
 equations by the pilot script.
 
-\begin{thebibliography}{6}
+\begin{thebibliography}{7}
 \bibitem{moeckel}
 R. Moeckel, \emph{A proof of Saari's conjecture for the three body
 problem in \(\mathbb{R}^d\)}, Discrete and Continuous Dynamical Systems S
@@ -1299,6 +1488,10 @@ vector fields}, Transactions of the American Mathematical Society
 A. Albouy, \emph{The symmetric central configurations of four equal
 masses}, Contemporary Mathematics 198 (1996), pages 131 to 135.
 \href{https://perso.imcce.fr/alain-albouy/Albouy_Zygeng_ams4.pdf}{Author copy}.
+\bibitem{jackman-melendez}
+C. Jackman and J. Mel\'endez, \emph{Hyperbolic shirts fit a \(4\)-body
+problem}, Journal of Geometry and Physics 123 (2018), pages 173 to 183.
+\href{https://doi.org/10.1016/j.geomphys.2017.09.006}{Published article}.
 \bibitem{mmsformation}
 T. Williams, E. Palmer, N. Ottenstein, and V. Santhosh,
 \emph{Magnetospheric Multiscale Mission formation flight dynamics results:

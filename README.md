@@ -10,6 +10,8 @@ The search inside the exceptional set also settles four equal masses at an equil
 
 For four equal masses at **every central configuration**, including the collinear one, the first nine inertia derivatives force rigid rotation. The remaining two configurations are settled by the [equal-mass rank certificate](central_equal_mass_certificate.json).
 
+Saari's assertion holds for the **complete invariant equal-mass parallelogram family**. If both positions and velocities are antipodal in two opposite pairs, a constant-inertia solution is a relative equilibrium. On the shape sphere a changing shape has constant positive speed, and the geometry of each potential level forces it to reach a rectangle or rhombus. The existing exact family certificates complete the argument.
+
 ## Run on a laptop
 
 The calculations use Python, SymPy and NumPy on the CPU. From this directory, with the dependencies in requirements.txt installed, run
@@ -234,6 +236,8 @@ The full equilateral triangle and center family has an exact order ten exclusion
 
 The [equal-mass central configuration verifier](central_equal_mass.py) covers the concave isosceles and collinear configurations through order nine. Linearization at rigid rotation eliminates constant and linear shape-velocity terms. The number of independent quadratic terms gives characteristic-zero rank bounds, with two additional symmetry constraints in the collinear case. The degree-11 ranks modulo 107 and 101 attain the respective bounds. The rank lift gives every eleventh power of a shape velocity in the homogeneous ideal, so the full real velocity space is covered. Together with the square and equilateral calculations, this removes every equal-mass central configuration from the search for nonrigid trajectories. The remaining candidates in the general shape chart must stay in the noncentral part of the exceptional set.
 
+The [polynomial Gram flow](gram_flow.py) keeps the full planar shape and velocity information modulo orthogonal transformations. Its reciprocal-distance constraints, Gram rank and positivity conditions, and positive shape-motion term specify the real feasibility problem for the remaining configurations. The [flow audit](gram_flow_certificate.json) verifies the conserved quantities with symbolic masses and replays three existing derivative systems exactly. Choosing two independent relative positions as a moving basis reduces the 27-variable Gram model to a 17-variable chart with no rank minors. Export the equal-mass equations with `python3 gram_flow.py --singular /tmp/saari-gram.sing`. Add `--noncollinear-chart` for the smaller system.
+
 ~~~sh
 python3 -m pip install -r requirements-audit.txt
 python3 central_equal_mass.py
@@ -262,6 +266,10 @@ The central configuration figure compares the exact quotient dimensions with the
 
 ![Degree-11 ranks at the remaining equal-mass central configurations](figures/equal_mass_central_ranks.png)
 
+The potential-level figure shows the axis endpoints used in the invariant parallelogram proof. The curves are level curves of the normalized potential.
+
+![Potential levels for the invariant parallelogram family](figures/parallelogram_potential_levels.png)
+
 The figures are also saved as vector PDFs in `figures`. Regenerate them from the exact JSON certificates with
 
 ~~~sh
@@ -269,6 +277,7 @@ python3 -m pip install -r requirements-plots.txt
 python3 plot_rectangles.py
 python3 plot_continuation.py
 python3 plot_central_equal_mass.py
+python3 plot_parallelogram_levels.py
 ~~~
 
 ## Literature and scope

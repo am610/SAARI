@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "formal_identities_with_symbolic_masses": true,
+  "gram_state_variables": 27,
+  "noncollinear_chart_variables": 17,
+  "noncollinear_pullback_verified_with_symbolic_masses": true,
+  "reproduced_jet_cases": [
+    {
+      "source": "configuration_pilot_certificate.json",
+      "last_derivative": 7,
+      "free_velocities": 4
+    },
+    {
+      "source": "configuration_unequal_certificate.json",
+      "last_derivative": 8,
+      "free_velocities": 4
+    },
+    {
+      "source": "central_triangle.py",
+      "last_derivative": 8,
+      "free_velocities": 5
+    }
+  ]
+}
