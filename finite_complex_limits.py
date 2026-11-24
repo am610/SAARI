@@ -112,6 +112,33 @@ def verify_potential_level_connections():
             "common rational connecting curve")
 
 
+def verify_fixed_distance_connections():
+    """Check the fixed-pair pencil and the conic junction at its scale boundary."""
+    x, y, z, s, kappa = symbols("x y z s kappa")
+    pencil = (3-s-4*kappa)*x-(1+s)*y+(3*s-1)*z
+    require(expand(pencil.subs({x: 1, y: 2-3*kappa, z: 1-kappa})) == 0, "fixed-pair pencil base point")
+    triple = pencil.subs({x: 1, y: 1, z: 1})/4
+    spectator = pencil.subs({x: 0, y: 1, z: 0})/4
+    require(solve(triple, s) == [4*kappa-1] and diff(triple, s) == Rational(1, 4), "disjoint junction parameter")
+    require(solve(spectator, s) == [-1] and diff(spectator, s) == Rational(-1, 4), "scale junction parameter")
+    require(pencil.subs({s: -1, kappa: 1}) == -4*z, "exceptional outgoing pencil line")
+
+    w, eta, a, b, c, regular, target = symbols("w eta a b c h U", nonzero=True)
+    sigma, epsilon, nu, root, amplitude, n, k = symbols("sigma epsilon nu lambda A N K", nonzero=True)
+    relation = root**2-nu**2+sigma**2/kappa
+    potential = sigma*(a/epsilon+b/nu+c/root+regular)-target
+    scale_chart = {sigma: w*eta*amplitude, epsilon: w*eta, nu: w, root: w*k}
+    adjacent_chart = {sigma: w, epsilon: w*eta, nu: w*eta*n, root: w*k}
+    require(cancel(relation.subs(scale_chart, simultaneous=True)/w**2-k**2+1-(eta*amplitude)**2/kappa) == 0,
+            "fixed-pair scale conic")
+    require(cancel(relation.subs(adjacent_chart, simultaneous=True)/w**2-k**2+eta**2*n**2-1/kappa) == 0,
+            "fixed-pair adjacent conic")
+    require(cancel(potential.subs(scale_chart, simultaneous=True)-amplitude*(a+eta*(b+c/k)+w*eta*regular)+target) == 0,
+            "fixed-pair scale potential")
+    require(cancel(eta*potential.subs(adjacent_chart, simultaneous=True)-a-b/n-eta*c/k-w*eta*regular+eta*target) == 0,
+            "fixed-pair adjacent potential")
+
+
 def verify_equal_mass_triple():
     for root in (1, -1, I, -I):
         require(root == 1 or expand((root-1)**2) not in (1, -1), "no signed collinear zero-force triple")
@@ -203,6 +230,7 @@ if __name__ == "__main__":
     verify_triangle_forces()
     verify_adjacent_boundary()
     verify_potential_level_connections()
+    verify_fixed_distance_connections()
     verify_equal_mass_triple()
     verify_path_balances()
     verify_nontrue_zeros()
