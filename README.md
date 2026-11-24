@@ -28,6 +28,10 @@ For any positive masses, each circular projection of a two-dimensional orbit clo
 
 **A two-dimensional squared-distance closure must have degree at least twenty-four**, for every positive mass vector. The lowest remaining signed-distance degree was four. The real inertia quadric and positive reciprocal potential exclude every surface of that degree.
 
+At squared-distance degree twenty-four, a signed surface must span at least a projective five-space. Repeated infinity conics in a four-space lead to a contradiction. With three distinct conics, the uncancelled reciprocal pole of a remaining group gives the exclusion.
+
+For equal masses, every physical component of a hypothetical two-dimensional phase closure is a smooth compact torus or Klein bottle with a nonvanishing Newton flow. At zero angular momentum the closed velocity one-form gives a global transverse section.
+
 For any positive masses, a nonrigid constant-inertia orbit with one-dimensional algebraic closure must repeat up to a common rotation. Its reduced phase orbit is a smooth circle in the real algebraic locus, with a nonvanishing flow.
 
 At a finite complex end of such an orbit, exactly two vanishing distances can occur only on disjoint edges whose limiting separations are nonzero complex vectors of zero bilinear square. A vanishing triangle with one true coincidence is excluded. When an equal-mass triple truly coincides, its leading distances must vanish with order `2/3` and cube-root phases, and the leading triple has null inertia. For four equal masses, exact checks through order 18 in the cube root of complex time exclude this true triple branch for every exterior sign pattern. The [finite-end verifier](finite_complex_limits.py) and the [triple-series verifier](true_triple_puiseux.py) reproduce the balances and eliminations.

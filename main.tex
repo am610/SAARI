@@ -22,7 +22,8 @@ opposite signs for the same length correction. For every positive mass
 vector, a rescaled Newton balance and a degeneration of the signed
 potential level exclude algebraic dimension three. A nonrigid equal-mass
 counterexample must therefore have a two-dimensional squared-distance
-closure. Direct real derivative tests also cover equal-mass rectangles
+closure. Its degree is at least twenty-four. Direct real derivative
+tests also cover equal-mass rectangles
 and rhombi. At a nonsquare shape in
 either family, no centered
 real planar velocity makes the first ten inertia derivatives all vanish.
@@ -3262,6 +3263,149 @@ Thus the remaining constant terms cannot give the potential.
 This excludes the last degree-four surface and proves the
 degree bound for the squared distances.
 
+\paragraph{Exclusion of degree twenty-four in a four-dimensional signed span.}
+At squared-distance degree twenty-four the signed surface cannot
+span a projective four-space. Smaller spans are excluded by the
+inertia quadric as above. Its signed degree in a four-space would
+be six on the smooth
+inertia quadric threefold. By the same divisor argument
+as above, the surface is a cubic section $F=0$. After discarding
+constant terms in the potential, its infinity components are smooth
+conics cut by real distance forms. Their total degree is six.
+Denote the remaining positive potential by $U_0$.
+
+At a generic conic $L=t=0$ of multiplicity $m$, write $L$ for
+one of the corresponding nonconstant distance forms. On every
+branch above that conic, $L/t$ is bounded. Otherwise all
+nonconstant lengths would diverge: those whose forms vanish on
+the conic are of the form $c_eL+d_et$ with $c_e\ne0$, and the
+others already have poles. This would give $U_0=0$. In local
+coordinates $(L,t,w)$ on the inertia quadric, with $w$ along the
+conic, the Weierstrass polynomial of $F$ in $L$ has degree $m$.
+All of its roots are $O(t)$ by this boundedness. Its coefficients
+are their elementary symmetric functions, so $F(tv,t,w)$ is
+divisible by $t^m$ for arbitrary bounded $v$. The leading
+polynomial after division by $t^m$ has roots given by the
+possible limits of $L/t$. Each limit is finite and constant
+along any branch over the conic. In fact away from poles of
+$\sum_e w_e/(c_e v+d_e)$, it must make that rational function
+equal to $U_0$. The function tends to zero at infinity, so
+this equation and its finitely many poles give only finitely
+many possible limits.
+
+For a triple conic, write $F=L^3+tK_2$ after taking the equation
+modulo the inertia quadric. Divisibility after $L=tv$ first
+gives $K_2|_{L=t=0}=0$, so $K_2=LA+tB$ modulo that quadric
+for linear forms $A,B$. The coefficient of $t^2$ is then
+$vA|_{C}+B|_{C}$ and must vanish identically. Both $A$ and $B$
+belong to the span of $L,t$, because the conic spans their
+common plane. The cubic reduces to a polynomial in two linear
+forms and factors, contradicting the span and irreducibility.
+
+For a double conic $L=t=0$ and a simple conic $M=t=0$, the same
+divisibility at the double conic gives
+\[
+ F=L^2M+t LA+t^2B
+\]
+modulo the inertia quadric. The limit of $M/t$ on the simple
+conic is $-A/L$, which is constant. Thus $A$ is in the span of
+$L,M,t$. At the double conic the leading equation for $v=L/t$
+is $M v^2+A v+B=0$, restricted to that conic. Since $A/M$
+and $v$ are constant there, so is $B/M$. Hence $B$ also lies
+in the span of $L,M,t$. In the affine chart the equation is
+now a polynomial relation in $L/t,M/t$. Fixing those values
+leaves an affine two-plane, with an inertia ellipse at a
+generic physical point. As in the degree-sixteen exclusion,
+the entire ellipse lies in the signed surface, but its positive
+reciprocal potential cannot be constant. This rules out the
+double conic.
+
+It remains to take three distinct conics, cut by real linear
+forms $L,M,N$ at $t=0$. Write $F=LMN+tK_2$ modulo the inertia
+equation. The limits of $L/t,M/t,N/t$ along their respective
+conics are real constants. Shift each form by its limit times
+$t$, so the new forms have limit zero after dividing by $t$
+on their respective conics. Then
+\[
+ F=LMN+t^2 K
+\]
+in the shifted forms, modulo the inertia equation. In fact
+the coefficient of $t$ after subtracting the shifted product
+vanishes on all three conics of the infinity quadric. A quadratic
+section on that quadric cannot contain three distinct hyperplane
+sections unless it is zero. The remaining form $K$ is linear.
+
+Assign a nonconstant distance to a conic if its restriction at
+infinity is proportional to the corresponding linear form.
+Each conic has at least one assigned distance. If every conic
+has at least two, these take all six available distances, and
+all their forms lie in the span of $L,M,N,t$. This is incompatible
+with the assumed projective span. There is therefore at least
+one conic with a single assigned distance. Call it $C_L$. The
+only bounded nonconstant distance at $C_L$ has nonzero limit,
+and the derivative of its reciprocal contribution with respect
+to $L/t$ is a nonzero constant $a$. The coefficient of $t$ in
+the potential identity at $C_L$ yields, in any local projective
+trivialization,
+\[
+ a\frac{K}{MN}=\sum_{e\text{ unassigned to }C_L}\frac{w_e}{r_e}
+ \qquad\text{on }C_L.
+\]
+The sum is over nonconstant forms and all the forms in this
+identity are restricted to the conic. On a real plane containing
+a smooth conic with no real points, two nonproportional real
+linear forms have disjoint zero sets on the conic. Their lines
+intersect at a real point, which cannot be on the conic. Grouping
+the fractions by proportional restrictions, every group whose
+restriction is proportional to neither $M$ nor $N$ cancels.
+Thus $K|_{C_L}$ is a linear combination of $M,N$ there. Since
+the conic spans its plane, $K$ lies in the span of $L,M,N,t$.
+If $L,M,N$ are dependent modulo $t$, the cubic again depends
+on at most two affine linear coordinates, and the inertia
+ellipse argument excludes it. We may assume independence.
+
+There must be a distance form outside the span of $L,M,N,t$.
+Choose a fourth infinity form $D$ in addition to $L,M,N$. For
+each outside form normalize its nonzero $D$ coefficient to one.
+At every conic with a single assigned distance, each outside
+form must have another outside form proportional to it on that
+conic. Otherwise its pole in the first-order identity cannot
+cancel. No form in the span of $L,M,N,t$ has the same restriction
+up to scale. Two normalized outside forms can have proportional
+restrictions on a conic only if their difference modulo $t$ is
+in the span of that conic's defining form. Therefore, unless
+they are equal modulo $t$, this can happen at only one of the
+three conics.
+
+There are at most three outside forms. One alone is impossible
+by the cancellation condition. If there are two, at least two
+conics have a single assigned distance, so the two normalized
+forms must agree modulo $t$. If there are three, all conics
+have a single assigned distance. Each outside form needs a
+partner at all three conics, forcing an equal pair modulo $t$
+since any unequal pair can match at most once. A third form
+unequal to that pair would match both at the same conic and
+could not match at the other two. Thus all the outside forms
+are proportional modulo $t$. Replace $D$ by one of them.
+
+Their combined contribution in affine coordinates is now a
+rational function $W(D/t)$. It is positive at the physical orbit
+points and tends to zero at infinity. Its Laurent expansion
+at infinity has a first nonzero term $c(D/t)^{-k}$ with $k>0$.
+Take one of the conics with a single assigned distance, $C_L$,
+and a point on it where $D=0$. The zero sets of $M,N$ on that
+conic are disjoint from the zero set of $D$. The same is true
+of every nonconstant in-span length restriction that does not
+vanish identically on the conic. At this point $t$ is a local
+transverse coordinate, since the infinity component is simple
+and the other components do not meet it there. The one assigned
+length has a nonzero limit. Hence the Taylor coefficients in
+$t$ of all in-span reciprocal lengths are holomorphic along the
+conic at that point. In contrast the coefficient of $t^k$
+from the outside group is $c/D^k$ on the conic, with a pole.
+The constant potential identity cannot hold. This excludes the
+three distinct conics and completes the claim.
+
 \paragraph{Relative periodicity in algebraic dimension one.}
 For any positive masses, a nonrigid constant-inertia orbit with a
 one-dimensional squared-distance closure is periodic up to common
@@ -3337,6 +3481,65 @@ negative correction. Section~\ref{sec:equal-mass-no-orbit-curve}
 proves the sign contradiction, and Figure~6
 shows the two coefficients.
 \end{enumerate}
+
+\subsection{The real phase surface in the equal-mass case}
+\label{sec:real-phase-surface}
+
+If a nonrigid equal-mass orbit exists, its entire physical
+reduced phase component is a smooth compact surface with a
+nonvanishing vector field. In particular each connected component
+is a torus or a Klein bottle.
+
+To see this, orient the initial configuration so that a fixed
+relative separation points along the positive horizontal axis,
+and use the same orientation chart for its inertial velocity.
+For the real physical phase locus the chart is global, since
+the fixed positive potential gives $r_{ij}\ge m_i m_j/U$ on
+every edge. The reduced Newton field in this chart is rational
+in the positions, velocities and signed distances. Its denominators
+are regular on the physical locus. Let $X$ be the complex algebraic
+closure of the reduced phase orbit in the chart. It has dimension
+two, by the curve and dimension-three exclusions and the finite
+velocity fibers. The ideal of $X$ is invariant under the reduced
+Newton field, as in the curve argument. Near every physical point,
+the analytic flow and its inverse are local isomorphisms of $X$.
+Consequently the singular locus is invariant there.
+
+If a singular point of $X$ were physical, the solution through it
+would stay in the singular locus, of complex dimension at most
+one. Its squared distances would then have an algebraic closure
+of dimension at most one. By the equal-mass curve theorem the
+solution would be rigid. But the conserved values throughout $X$
+satisfy $U-L^2/I>0$, which excludes rigid rotations. Thus all
+physical points of $X$ are smooth, and their real locus is a
+real two-manifold. The physical points form an open and closed
+subset of the real locus at fixed invariant values, since none
+of the positive distances can approach zero. It is bounded by
+the inertia and kinetic identities and closed in the physical
+chart, where the reference distance is uniformly bounded away
+from zero. It is therefore compact. The projected Newton field
+has no zero there by $U-L^2/I>0$. Each component has Euler
+characteristic zero and is a torus or a Klein bottle by the
+classification of closed real surfaces. The Newton orbit
+through any point of a physical component has a two-dimensional
+algebraic closure, again by the equal-mass curve theorem.
+
+At $L=0$ there is also a global smooth transverse section.
+The horizontal velocity one-form of the isotropic phase surface
+is closed, with positive value $U$ on the Newton field. This
+statement holds even at ramification of the projection: pull
+the one-form back as the pairing of the horizontal velocity
+with the differential of the shape map. It has no zeros.
+On a compact connected component, add a uniformly small linear
+combination of fixed closed representatives for an integral
+basis of the first cohomology to make all periods rational.
+Contraction with the flow remains strictly positive. Multiplying
+by a positive integer gives integral periods, so integrating the
+new form modulo integers defines a smooth map to a circle. The
+map is a submersion everywhere, its fibers are unions of circles,
+and the flow is transverse to the fibers. Every trajectory
+returns to the fiber in finite time, since the rate of change
+of its lifted angle is bounded away from zero.
 
 \section{Finite complex limits of an algebraic orbit}
 \label{sec:finite-complex-limits}
