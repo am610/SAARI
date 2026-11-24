@@ -3125,6 +3125,35 @@ hypothetical squared-distance curve of degree eight must meet a
 finite point with at least three vanishing distances. In degree
 twelve a finite point of that type or a zero at infinity is necessary.
 
+\paragraph{A real fiber from the finite potential terms.}
+The following observation applies at a conjugate infinity pair
+$A$ with no distance zeros there. Suppose the pole bound for
+distances finite at $A$ is a divisor $B$ of degree two, disjoint
+from $A$, on a normalization of positive genus. At least one
+such distance $b$ is nonconstant. Otherwise the limiting
+potential at $A$ would be only the fixed-distance terms.
+Thus $L(B)$ is spanned by $1,b$, as three independent functions
+with this pole bound would give a birational map to a conic.
+
+Choose a physical point where $b=b_0$. Each nonconstant distance
+finite at $A$ has the form $c_i(1+\sigma_i(b-b_0))$ with
+$c_i>0$ and $\sigma_i$ real. Write $S(z)=\sum_i\mu_i/(1+\sigma_i z)$,
+where $\mu_i>0$ are the pair mass products divided by $c_i$.
+At either point of $A$, $S(b-b_0)$ is the potential minus its
+fixed-distance terms, so it is real and strictly greater than
+$S(0)$. The strict inequality holds because the distances
+with poles at $A$ have positive reciprocal terms at the chosen
+physical point. For any nonreal $z$ with $S(z)$ real, however,
+the imaginary part gives $\sum_i\mu_i\sigma_i/|1+\sigma_i z|^2=0$,
+and hence
+\[
+ S(0)-S(z)=|z|^2\sum_i\frac{\mu_i\sigma_i^2}{|1+\sigma_i z|^2}
+ \ \ge0 .
+\]
+Thus $b$ is real at $A$, and since $b$ is a degree-two function
+the two conjugate points are exactly its fiber. Consequently
+$A\sim B$.
+
 \section{Finite coincidences at degrees eight and twelve}
 \label{sec:degree-eight-coincidence}
 
@@ -3775,21 +3804,9 @@ attained on a component uses the full degree of $b$. This
 argument applies to every real degree-two function with
 nonreal poles. Its real deck involution preserves each component.
 
-Suppose all distances with pole divisor $B$ have real zeros.
-By Riemann--Roch they are affine functions $u_j b+v_j$ with
-real coefficients and $u_j\ne0$. Since they are positive on
-the physical component and have zeros on the other component,
-the two disjoint intervals force all $u_j$ to have the same sign.
-At a point of $A$, the constant potential minus the fixed-distance
-terms is $\sum_j 1/(u_j b+v_j)$. Its imaginary part is
-\[
- -\operatorname{Im}(b)\sum_j \frac{u_j}{|u_j b+v_j|^2}.
-\]
-No denominator vanishes there. The sum is nonzero, so $b$ takes
-the same real value at both points of $A$. The divisor of $b$
-minus this value is $A-B$. Thus $A\sim B$ whenever the distances
-of either pole pair all have real zeros, using the same argument
-with the two pairs exchanged.
+At a point of $A$, all finite distances have poles bounded by $B$.
+The real-fiber argument in Section~\ref{sec:small-degree-curves}
+therefore gives $A\sim B$.
 
 \paragraph{Counting the real triangular points.}
 For a fixed triangle, the three independent distance hyperplanes
@@ -3817,20 +3834,14 @@ two degree-two distances. If $P,Q$ are the two triangular
 points and $D$ the remaining zero of either member of this
 group, their zero divisors are $P+D$ and $Q+D$. The zeros at
 $D$ are common to both by the disjoint-double classification.
-Equivalence $A\sim B$ would give $P\sim Q$ whether the polar
+The equivalence $A\sim B$ gives $P\sim Q$ whether the polar
 divisors agree or differ. Distinct points of a genus-one curve
 are not linearly equivalent, since a function with one simple
-pole would have degree one. Hence $A\not\sim B$.
-
-However, at most one degree-two distance can lack real zeros:
-the edge missed by both triangles. At least one of the two
-pole pairs therefore supports only degree-two distances with
-real zeros. The real-fiber argument gives $A\sim B$, a contradiction.
+pole would have degree one. This is a contradiction.
 
 \paragraph{Four triangles.}
-Each distance vanishes at two real triangular points. The
-real-fiber argument now gives $A\sim B$. Choose a real
-degree-two function $f$ with divisor $B-A$, and write $\iota$
+Each distance vanishes at two real triangular points. Choose
+a real degree-two function $f$ with divisor $B-A$, and write $\iota$
 for its deck involution. The fibers of every distance with
 pole divisor $A$ or $B$ are the same as those of $f$, since
 those spaces of functions are the real spans of $(1,f)$ and
@@ -3936,6 +3947,166 @@ inverse sums on the physical component.
 This rules out the elliptic quartic and completes the
 degree-eight exclusion. The case counts and polynomial
 identities are checked in \path{degree_eight_coincidence.py}.
+
+\section{Zeros at infinity and repeated pole pairs at degree twelve}
+\label{sec:degree-twelve-infinity}
+
+For any positive masses, suppose a squared-distance orbit closure
+of degree twelve has a zero of a signed distance at infinity.
+Let $D_\infty$ be the infinity divisor on its signed-distance
+normalization, of degree six. This zero must lie over a simple
+point of $D_\infty$ and must itself be simple. The normalization
+has genus at most two. In positive genus, each conjugate infinity
+pair supporting such a zero is a fiber of a real degree-two map,
+and $D_\infty$ is linearly equivalent to three times that fiber.
+The same genus bound holds whenever the infinity divisor has
+a repeated pair. If no finite point has three or more vanishing
+distances, the normalization is rational.
+
+\paragraph{Simplicity of the zeros.}
+Let $A=P+\overline P$ be a conjugate pair at infinity. If $A$
+occurs in $D_\infty$ with multiplicity $j$, a signed distance
+vanishing there to order at least $k$ belongs to
+$L(D_\infty-(j+k)A)$. Its full pole divisor at these two points
+has been removed, while its zero divisor contains $kA$.
+The degree of the resulting bound is $6-2(j+k)$. When $j+k\ge3$,
+the space has dimension at most one, so all such distances
+are positive real multiples of one another by evaluation on
+the physical arc. They cannot cancel the leading reciprocal
+poles if $k$ is the largest vanishing order there. Thus $j=k=1$
+at every infinity pair with a signed-distance zero.
+
+\paragraph{The degree-two map.}
+Suppose the normalization has positive genus. The distances
+vanishing at $A$ belong to $L(D_\infty-2A)$, a space bounded
+by a divisor of degree two. At least two are independent,
+since their reciprocals must cancel at $P$. There can be at
+most two independent functions in this space. Three would
+give a map to a nondegenerate plane curve with hyperplane
+pullback of degree at most two. The image would be a conic
+and the map would have degree one, forcing genus zero.
+
+Take two independent vanishing distances $r_0,r_1$ and set
+$x=r_1/r_0$. The poles of $x$ are bounded by the effective
+degree-two divisor $\operatorname{div}(r_0)+D_\infty-2A$.
+The curve has positive genus, so $x$ has degree exactly two
+and attains that pole bound. All vanishing distances divided
+by $r_0$ are real affine functions of $x$. At a fixed point
+on the physical arc, say $x=x_0$, these ratios are positive,
+so write them as $c_i(1+\sigma_i(x-x_0))$, with $c_i>0$ and
+$\sigma_i$ real. At $P$ their values are finite and nonzero
+by simplicity. Multiplying the potential by $r_0$ and taking
+the limit gives, with $\mu_i>0$ the pair mass products
+divided by $c_i$,
+\[
+ \sum_i\frac{\mu_i}{1+\sigma_i(x(P)-x_0)}=0 .
+\]
+If $z=x(P)-x_0$ were nonreal, the imaginary part would give
+$\sum_i\mu_i\sigma_i/|1+\sigma_i z|^2=0$. The real part
+would then be $\sum_i\mu_i/|1+\sigma_i z|^2>0$, a
+contradiction. Thus $x(P)$ is real. Since the two points
+$P,\overline P$ are distinct and have the same value of $x$,
+their sum $A$ is a fiber. Equating the zero and pole
+divisors of $x-x(P)$ gives $A\sim D_\infty-2A$ and hence
+$D_\infty\sim 3A$.
+
+\paragraph{Genus and the remaining pole pairs.}
+Set $f=1/(x-x(P))$, with pole divisor $A$, and let $\iota$
+be its deck involution. As $D_\infty\sim3A$, multiply all
+signed-distance coordinates including the constant $1$ by
+one meromorphic function $\gamma$ with divisor $D_\infty-3A$.
+Their products with $\gamma$ belong to $L(3A)$. If every
+member of this space were invariant under $\iota$, then
+the coordinate ratios would also be invariant, contrary to
+the fact that the signed distances generate the function
+field of their normalization. An anti-invariant part is
+therefore nonzero. It has pole degree at most six, but must
+vanish at all $2g+2$ ramification points of the double cover,
+none of which lies in $A$. This follows from Riemann--Hurwitz
+and the sign under the involution. Consequently $g\le2$.
+
+In genus two, $L(2A)$ has no nonzero anti-invariant part by
+the same count, since six ramification zeros exceed its
+pole bound of four. The function $\gamma$ itself belongs
+to $L(2A)$, its divisor being $(D_\infty-A)-2A$. Thus it is
+a polynomial of degree two in $f$, and $D_\infty-A$
+consists of two fibers counted with multiplicity. Also
+the invariant part of $L(3A)$ consists of the polynomials
+of degree at most three in $f$, and its anti-invariant part
+has dimension one by Riemann--Roch. Thus the projective
+span of the signed-distance curve has dimension at most
+four in this case.
+
+\paragraph{A repeated pole pair.}
+If the infinity divisor is not reduced, it has the form
+$D_\infty=2A+B$ for two distinct conjugate pairs. There are
+no distance zeros at $A$, by the simplicity result above.
+All distances finite at $A$ have pole bound $B$ of degree two.
+In positive genus the real-fiber argument therefore gives
+$A\sim B$. Thus $D_\infty\sim3B$, and $B$ is the pole divisor
+of a real degree-two function. The same ramification count
+then gives genus at most two.
+
+\paragraph{Positive genus forces a finite coincidence of at least three distances.}
+Suppose no finite point has three or more vanishing distances.
+The small-degree argument forces a zero at infinity. All finite
+zeros are complementary double zeros, with the two orders equal.
+If a distance has degree six, it has the full pole divisor and
+all six zeros finite. Its companion has the same zero and pole
+divisors, so they are positive multiples, contrary to cancellation.
+If a distance has degree four and no zeros at infinity, its
+companion also has four finite zeros and no zeros at infinity.
+Their partial potential is holomorphic on the projective curve,
+so it is a positive constant. Their pole supports must then be
+disjoint, which would require pole degree eight. Thus every
+degree-four distance vanishes at an infinity pair $A$ and has
+pole divisor $D_\infty-A$. It cannot vanish at any other infinity
+pair. Its two finite zeros form a divisor of class
+$D_\infty-2A\sim A$ in positive genus.
+
+Suppose the genus is positive. For every infinity pair $A$
+supporting a zero, $D_\infty\sim3A$ and $A$ is a fiber of a
+real degree-two map $f$. If any other infinity pair is equivalent
+to $A$, then all infinity pairs are equivalent to $A$, since
+there are at most three pairs and their divisor sum is $D_\infty$.
+In that case they are all fibers of $f$. Every degree-two
+distance, with poles on one pair, is a rational function of
+$f$ by the dimension of the space with that pole bound. A
+degree-four distance vanishes at one fiber, say $J$, and has
+poles at the other two fibers $H,K$ counted with multiplicity.
+Divide it by a rational function of $f$ with divisor $J-H$.
+The quotient has poles bounded by $K$, so it is also rational
+in $f$. Thus all distances would generate only a subfield
+of the curve's function field. This is impossible.
+
+Consequently no infinity pair supporting a zero can be
+equivalent to any different pair. No degree-two distance can
+vanish at infinity either, since its zero and pole divisors
+would be two equivalent pairs. Choose a degree-four distance
+$r$ that vanishes at an infinity pair $A$. Its companion $b$
+shares exactly its two finite zeros, whose divisor has class
+$A$. The companion cannot have degree four, because its own
+infinity zero pair would have to be equivalent to $A$. It
+would then be $A$ itself, making their zero and pole divisors
+identical and precluding cancellation at the shared finite zeros.
+Therefore $b$ has degree two with pole divisor $A$.
+
+Let $\mu,\nu$ be the mass products of $r,b$. The partial
+potential $H=\mu/r+\nu/b$ has poles only at $A$, where it has
+simple poles. Hence $H=c b+d$ for real constants $c\ne0,d$,
+and
+\[
+ r=\frac{\mu b}{c b^2+d b-\nu}.
+\]
+The denominator is negative at the scalar value $b=0$ and
+positive at any physical value of $b$ because it equals
+$\mu b/r$ there. Its two roots are real and distinct.
+Neither is zero. Their fibers on the curve are exactly the
+pole divisor $D_\infty-A$ of $r$. Since all points there are
+nonreal, each real fiber consists of a conjugate pair.
+Both pairs are then equivalent to $A$, a contradiction.
+Thus the degree-twelve branch with no finite coincidence of
+three or more distances has rational normalization.
 
 \section{Two fixed distances between disjoint pairs}
 \label{sec:fixed-disjoint-pairs}
@@ -7394,7 +7565,7 @@ The exact coefficient lists, in descending powers, are also stored in
 \texttt{rectangle\_certificate.json} and regenerated from Newton's
 equations by the pilot script.
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
 \bibitem{moeckel}
 R. Moeckel, \emph{A proof of Saari's conjecture for the three body
 problem in \(\mathbb{R}^d\)}, Discrete and Continuous Dynamical Systems S

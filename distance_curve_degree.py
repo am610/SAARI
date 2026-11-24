@@ -6,7 +6,7 @@ invariance under real affine changes, and the incompatible pole conditions.
 
 from itertools import combinations, combinations_with_replacement
 
-from sympy import I, conjugate, expand, re, symbols
+from sympy import I, cancel, conjugate, expand, im, re, symbols
 
 from rectangle_pilot import require
 
@@ -49,7 +49,19 @@ def verify_partner_count():
     require(candidates == [pairs], "three pole pairs require all three complementary links")
 
 
+def verify_infinity_cancellation():
+    x, slope = symbols("x slope", real=True)
+    y = symbols("y", real=True, nonzero=True)
+    affine = 1+slope*(x+I*y)
+    inverse = 1/affine
+    require(cancel(re(inverse)+x*im(inverse)/y-1/(affine*conjugate(affine))) == 0,
+            "positive projection of a normalized affine reciprocal at a nonreal argument")
+    require(cancel(1-re(inverse)+x*im(inverse)/y-slope**2*(x**2+y**2)/(affine*conjugate(affine))) == 0,
+            "a real reciprocal sum at a nonreal argument cannot exceed its baseline")
+
+
 if __name__ == "__main__":
     verify_quadratic_pairing()
     verify_partner_count()
-    print("Verified the positive-quadratic and complementary-pole identities.")
+    verify_infinity_cancellation()
+    print("Verified the positive-quadratic, complementary-pole, and infinity identities.")

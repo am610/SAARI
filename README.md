@@ -32,6 +32,10 @@ For four equal masses at degree eight, the forced finite coincidence has exactly
 
 At degree twelve for four equal masses, every finite signed-distance zero is simple. The only simultaneous finite zeros are disjoint pairs and nontrue triangles. The higher-order force and potential balances exclude the four- and five-edge graphs even with the larger degree bound.
 
+For any positive masses at degree twelve, a signed-distance zero at infinity can occur only at a simple point of the infinity divisor, and the zero is itself simple. If a zero occurs at infinity or the infinity divisor has a repeated pair, the curve has genus at most two. In positive genus its infinity divisor is then linearly equivalent to three fibers of a real degree-two map.
+
+If no three distances vanish together at a finite point, a degree-twelve curve must have rational normalization.
+
 At every real collision-free shape with positive masses, the homogenized inertia equations through order 59 exclude all nonzero complex velocity directions with zero kinetic quadratic form. This makes the complex velocity fiber finite, including at rank loss. The [affine-line verifier](affine_line_potential.py) checks the Wronskian degree bound used in the proof.
 
 For any positive masses, **any two fixed pair distances** force a constant-inertia trajectory to be rigid. For disjoint pairs the proof uses the fixed distance between the pair centers and the complex limits of the relative angles. For pairs that share a body it uses the radial equations of the two fixed rods to rule out angular poles and cancellation of the potential at complex infinity. The [disjoint-pair verifier](fixed_disjoint_pairs.py) and [adjacent-pair verifier](fixed_adjacent_pairs.py) check the respective coordinates and force identities.
