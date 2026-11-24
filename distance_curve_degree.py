@@ -490,6 +490,28 @@ def verify_infinity_zero_time_orders():
             "the two kinetic contributions give the normalized angular momentum")
 
 
+def verify_double_infinity_zero_counts():
+    shift = symbols("shift", real=True)
+    def acceleration(exponent):
+        return exponent*(exponent-Rational(3, 2))
+
+    require(expand(acceleration(-2+shift)+acceleration(-2-shift)-2*(7+shift**2)) == 0,
+            "the two binary accelerations cannot have opposite signs at coincident leading centers")
+    require(acceleration(-4) == 22 and acceleration(1) == -Rational(1, 2),
+            "the mixed leading binaries cannot have opposite accelerations")
+
+    # Edge order: 12, 13, 14, 23, 24, 34. Count one point from each conjugate pair.
+    groups = ((0, 5), (1, 4), (2, 3))
+    poles_at_a = (0, 0, 2, 0, 2, 2)
+    zeros_at_a = (1, 1, 0, 1, 0, 0)
+    poles_at_b = ((2, 2, 2, 1, 0, 0), (2, 2, 0, 1, 2, 2))
+    for orders, expected in zip(poles_at_b, ((3, 3, 4), (5, 5, 2)), strict=True):
+        finite_zeros = [a+b-z for a, b, z in zip(poles_at_a, orders, zeros_at_a)]
+        counts = tuple(finite_zeros[left]+finite_zeros[right] for left, right in groups)
+        require(counts == expected and len({count % 2 for count in counts}) == 2,
+                "the rational double-pair supports have incompatible finite zero parities")
+
+
 def verify_complementary_pole_invariants():
     ratio, inertia = symbols("x K")
     product_of_ratios = ratio*(1-ratio)
@@ -656,6 +678,7 @@ if __name__ == "__main__":
     verify_two_complementary_poles()
     verify_infinity_zero_profiles()
     verify_infinity_zero_time_orders()
+    verify_double_infinity_zero_counts()
     verify_rational_six_with_repeated_pair()
     verify_repeated_pair_genus_two()
     verify_complementary_pole_invariants()

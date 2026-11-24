@@ -60,7 +60,7 @@ For four equal masses at degree sixteen with a reduced infinity divisor and all 
 
 For any positive masses, if the signed-distance infinity divisor has degree twice `d`, the multiplicity of an infinity pair plus the maximal vanishing order there is at most `d−1`. Equality forces genus at most `d−1`. At squared-distance degree sixteen this bounds the genus by three for a double zero at a simple infinity pair, a zero at a double pair, or a triple infinity pair.
 
-For four equal masses, zeros at a simple infinity pair form a triangle opposite a star of poles. The triangle's leading force cancels, and simple zeros there force `L²/(IU)=1/9`. At degree sixteen the divisor and force conditions exclude double zeros at simple pairs in every genus. With a reduced infinity divisor there can be at most two simple infinity pairs supporting zeros.
+For four equal masses at degree sixteen, **every distance zero at infinity is simple and lies at a simple infinity pair**. Such a pair has a triangle of zeros opposite a star of poles, and the force cancellation requires `L²/(IU)=1/9`. Zeros at a double infinity pair would require `L²/(IU)=1/25` and incompatible divisor counts. There can be at most two simple infinity pairs supporting zeros when the infinity divisor is reduced.
 
 At every real collision-free shape with positive masses, the homogenized inertia equations through order 59 exclude all nonzero complex velocity directions with zero kinetic quadratic form. This makes the complex velocity fiber finite, including at rank loss. The [affine-line verifier](affine_line_potential.py) checks the Wronskian degree bound used in the proof.
 
