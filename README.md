@@ -66,6 +66,8 @@ For four equal masses at degree sixteen, **all distance zeros are finite**. A si
 
 For four equal masses, at a star of three poles of common order `n` the three bounded distances equal `3/U` through order `n-1`, and the leading polar coefficients have distinct cube-root phases. This excludes every double pole star at degree sixteen.
 
+**The divisor `2A+2B` is excluded at degree sixteen.** The local force orders rule out adjacent double poles. At a cycle of poles of common order `n`, the two bounded distances have no corrections of orders `1` through `n-1`. Together with the complementary pole invariants, this excludes two double infinity pairs. The only remaining nonreduced divisor is `2A+B+C`, with complementary double poles or a double pole cycle at `A`.
+
 At every real collision-free shape with positive masses, the homogenized inertia equations through order 59 exclude all nonzero complex velocity directions with zero kinetic quadratic form. This makes the complex velocity fiber finite, including at rank loss. The [affine-line verifier](affine_line_potential.py) checks the Wronskian degree bound used in the proof.
 
 For any positive masses, **any two fixed pair distances** force a constant-inertia trajectory to be rigid. For disjoint pairs the proof uses the fixed distance between the pair centers and the complex limits of the relative angles. For pairs that share a body it uses the radial equations of the two fixed rods to rule out angular poles and cancellation of the potential at complex infinity. The [disjoint-pair verifier](fixed_disjoint_pairs.py) and [adjacent-pair verifier](fixed_adjacent_pairs.py) check the respective coordinates and force identities.

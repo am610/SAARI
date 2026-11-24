@@ -757,6 +757,46 @@ def verify_repeated_star_limits():
                 "the nonreal fixed-distance inertia at two simple poles")
 
 
+def verify_repeated_complementary_poles():
+    order, index, pole = symbols("order index pole")
+    force_variation = Rational(3, 2)*index**2
+    large_entry = order*(order-2*index)
+    small_entry = order*(order+2*index)
+    system = Matrix([[large_entry+force_variation, force_variation],
+                     [force_variation, small_entry+force_variation]])
+    require(expand(system.det()-order**2*(order**2-index**2)) == 0,
+            "the linearized binary equations have a single resonance")
+    other_index = 2*pole-index
+    cancellation = ((2*index-pole)*(other_index**2-pole**2)
+                    +(2*other_index-pole)*(index**2-pole**2))
+    require(expand(cancellation+6*pole*(index-pole)**2) == 0,
+            "the repeated cycle reciprocal cancellation coefficient")
+
+    ratio = symbols("ratio", positive=True)
+    require(expand(1+2*ratio**3-ratio**4-2*ratio
+                   +(ratio-1)**3*(ratio+1)) == 0,
+            "reality of the same-orientation binary angular invariant")
+    require(expand(1-2*ratio**3-ratio**4+2*ratio
+                   +(ratio-1)*(ratio+1)**3) == 0,
+            "reality of the opposite-orientation binary angular invariant")
+
+    x, inertia = symbols("x inertia")
+    for coefficients, expected in (
+        ((4, 4), (256*inertia**2-13088*inertia-3087)**2),
+        ((4, -Rational(1, 2)), 2*(8*inertia**4+1576*inertia**3
+                                  -4876*inertia**2+21402*inertia-2511)),
+        ((-Rational(1, 2), -Rational(1, 2)),
+         (4*inertia**2-20*inertia+153)**2/4096),
+    ):
+        first, second = coefficients
+        angular_equation = ((Rational(3, 2)*x*(1-x)-first*(1-x)-second*x)**2
+                            -4*first*second*x*(1-x))
+        inertia_equation = inertia*x**2*(1-x)**2-first*(1-x)**2-second*x**2
+        elimination = resultant(angular_equation, inertia_equation, x)
+        require(expand(elimination-expected) == 0,
+                "a repeated complementary pair with angular invariant three halves")
+
+
 def verify_degree_sixteen_infinity_zero_supports():
     x = symbols("x")
     product_of_ratios = x*(1-x)
@@ -825,5 +865,6 @@ if __name__ == "__main__":
     verify_two_poles_with_a_simple_star()
     verify_adjacent_triple_pole_invariants()
     verify_repeated_star_limits()
+    verify_repeated_complementary_poles()
     verify_degree_sixteen_infinity_zero_supports()
     print("Verified the pole and zero restrictions, planar identities, and finite coincidence counts.")
