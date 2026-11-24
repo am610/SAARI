@@ -46,12 +46,10 @@ parallelogram result permits any
 positive masses that match across each opposite pair.
 Any irreducible algebraic curve carrying a nonconstant squared-distance
 orbit has degree divisible by four and at least eight. For four equal
-masses the degree-eight case is excluded, so the lower bound rises to
-twelve. At degree twelve and for any positive masses, at least three
-distances must vanish together at a finite complex point of the
-normalized curve. A degree-twelve curve for four equal masses must
-have a nonreduced infinity divisor, genus at most one, and no distance
-zeros at infinity. It has four or six finite triangular points.
+masses the degrees eight and twelve are both excluded, so the lower
+bound is sixteen. At degree twelve and for any positive masses, at
+least three distances must vanish together at a finite complex point
+of the normalized curve.
 For four unit masses,
 a three-dimensional algebraic closure of the squared distances requires
 one of finitely many algebraic pairs of normalized potential and
@@ -7889,6 +7887,436 @@ six distances therefore diverge at $A$, and
 the potential tends to zero there, contrary
 to its positive constant value. This excludes
 genus two at degree twelve.
+
+\section{Excluding adjacent double poles and rational normalization}
+\label{sec:rational-repeated-exclusion}
+
+For four equal masses, a degree-twelve curve with
+infinity divisor $2A+B$ cannot have exactly two
+double poles on adjacent edges at $A$. Consequently
+the normalization cannot be rational. We take the
+masses to be one and use the absence of distance
+zeros at infinity from
+Section~\ref{sec:equal-mass-infinity-zeros}.
+
+\paragraph{The finite edges at an adjacent pair of double poles.}
+Let the double poles be $12,13$. As in
+Section~\ref{sec:four-triangle-poles}, in a leading
+Laurent frame the circular vectors are
+$P/z^2,M/z^2$, with $P=(0,p,-p,0)$ and
+$M=(-3w,w,w,w)$, where $pw\ne0$.
+Both the coefficient of $z^{-4}$ and that of
+$z^{-3}$ in the inertia vanish. These identities
+also remove the $z^{-6}$ and $z^{-5}$ terms of
+$\langle Q_z,Q_z\rangle_m$, so its pole order
+is at most four.
+
+If the frame angular form had pole order greater
+than two, the time differential would have that
+same pole order and the angular velocity would
+have a nonzero limit by the energy and angular
+momentum equations. The rotation term would give
+the only contribution to the minus acceleration
+of body $2$ at order $z^{-2}$. Yet no finite
+edge gives a minus force at this order on that
+body, since its only possible finite neighbors
+are in $234$, where the entries of $M$ agree.
+This contradiction bounds the time pole order
+$k$ by two. It is at least one by continuation
+with bounded inverse cubes.
+
+The angular speed is bounded. Otherwise its
+square would dominate the acceleration divided
+by $Q_2^-$, since logarithmic derivatives of
+$Q_2^-$ in time have order at least $k-1$.
+The same comparison gives zero limiting angular
+speed if $k>1$, since the force ratio tends to
+zero there. At order $z^{-2}$ the minus
+acceleration in the frame is a common scalar
+times $M_i$, including when this scalar is zero.
+The equation at body $2$ makes it zero.
+If $14$ were finite, its minus force on body
+$1$ would have a nonzero coefficient at that
+order. Thus $14$ has a simple pole.
+
+At least one edge of $234$ is finite, because
+the potential has a nonzero limit. Body $4$
+has no leading plus coordinate. If just one of
+$24,34$ were finite, body $4$ would receive
+a nonzero leading plus force at order $z^{-2}$
+with no matching acceleration. If both are
+finite, their minus differences are $O(z^2)$
+because their leading plus differences are
+nonzero at order $z^{-2}$. Then $23$ is finite
+as well. The finite edges are therefore either
+just $23$ or the full triangle $234$.
+
+In both cases the coefficient of order $z^{-2}$
+of the plus force on the triple $234$ is nonzero.
+For one finite edge this follows directly from
+its nonzero leading plus difference. For the
+full triangle, let $Y$ be the limit of the
+centered minus vector of the triple divided by
+$z^2$. It exists because all internal plus
+differences have nonzero leading coefficients.
+Pairing $Y$ with the leading plus force vector
+gives $-\sum_{ij\subset234}1/r_{ij}(0)=-U$,
+by the squared-length identity on each edge.
+If $k>1$, the angular speed would tend to
+zero, and all frame acceleration terms would
+be of higher order. Thus $k=1$. Write
+$dt/dz=T/z+O(1)$ and $d\theta/dz=\Theta/z+O(1)$.
+Vanishing of the leading minus multiplier gives
+$(-2-i\Theta)^2=0$, so the inertial rotation
+factors have leading powers $z^{-2}$ in plus
+and $z^2$ in minus.
+
+\paragraph{A finite triangle is impossible.}
+If $234$ is finite, the inertial minus differences
+within that triangle are $O(z^4)$, and so are
+their time accelerations and internal forces.
+But edge $14$, with a simple pole and nonzero
+limiting inertial minus difference, exerts a
+nonzero force at order $z^3$ on body $4$.
+The two double-pole edges to body $1$ give
+higher-order minus forces. This contradicts
+the relative minus equation for $4$ and $2$.
+
+\paragraph{A single finite edge gives $UL^2=1/2$.}
+Let $r=r_{23}(0)$ be the finite limiting length.
+Then $U=1/r$. The inertial relative coordinates
+of this pair have powers $z^{-4},z^4$. The
+leading plus equation gives $16/T^2=-2/r^3$.
+Thus the limiting angular momentum of the
+internal pair is $(4i/T)(r^2/2)$, up to sign.
+
+To check the exterior contribution, replace
+the pair by its center of mass. This gives
+three exterior coordinates with weights $1,2,1$.
+Their plus forces are $O(z^{-1})$ and their
+minus forces are $O(z^3)$, since all exterior
+distances have at least simple poles, the
+inertial plus positions have poles of order
+at most four and the minus positions are
+bounded. Their plus positions thus have at
+most simple poles, with coefficients $a_i$,
+and their minus positions have expansions
+$w_i+O(z^3)$. The exterior inertia is bounded,
+so its pole coefficient $\sum_i m_i a_iw_i$
+vanishes. This removes the only terms in the
+exterior angular momentum that could have a
+nonzero limit. Consequently $L^2=r/2$ and
+$UL^2=1/2$.
+
+\paragraph{The value $UL^2=1/2$ is impossible at the simple pair.}
+Write $J=UL^2$ and $K=U^2I$. The physical
+distances satisfy $K\ge54$ by the harmonic
+and quadratic mean inequality.
+At a simple star $J=9$ by
+Section~\ref{sec:simple-star-poles}. At four
+simple poles with different leading centers,
+$J>4$. With identical leading centers and
+$\Theta=0$ it is $0$ or $3/2$. For identical
+leading centers and $\Theta\ne0$, the identities of
+Section~\ref{sec:degree-twelve-four-poles} give
+$K=(v^2-2v)/2$ and $(2J-v)^2=4v$ for the
+normalized sum $v$ of the two bounded distances.
+If $J=1/2$, both possible values
+$v=(\sqrt2\pm1)^2$ give $K<54$.
+
+For two complementary simple poles use the
+notation of Section~\ref{sec:four-triangle-poles}
+with $12,34$ polar, and put $n_\pm=1\mp i\Theta$.
+The two bounded groups $14,23$ and $13,24$
+have partial potentials $U_+,U_-$, whose sum
+is $U$. Denote half their sums of squares by
+$S_+,S_-$, respectively. The finite-distance
+conditions make $P_0$ proportional to $P$
+and $M_0$ proportional to $M$. In the next
+Laurent coefficients, the bounded squares give
+$P\cdot M_1=S_+$ and $P_1\cdot M=S_-$.
+Expanding inertia and angular momentum gives
+\[
+ I=S_++S_-,\qquad L=\frac{i}{T}(n_+ S_+-n_- S_-).
+\]
+In particular the terms involving $P_0,M_0$
+have zero dot product. If $r_\pm$ is either
+limiting distance in the corresponding group,
+then $n_\pm^2/T^2=-2/r_\pm^3$ by the two-pole
+force equations, and $S_\pm=U_\pm r_\pm^3/2$
+since the two distances in the group have equal
+cubes. Thus $c_\pm=U_\pm^2S_\pm$ is $4$ if
+the two distances agree and $-1/2$ otherwise.
+
+Put $x=U_+/U$, so $1-x=U_-/U$. Both
+partial potentials are nonzero by the cube
+relation. Squaring the angular momentum
+identity after eliminating the individual
+signs, and applying the inertia identity,
+gives
+\[
+\begin{aligned}
+ (Jx(1-x)-c_+(1-x)-c_-x)^2&=4c_+c_- x(1-x),\\
+ Kx^2(1-x)^2&=c_+(1-x)^2+c_-x^2 .
+\end{aligned}
+\]
+For $J=1/2$, eliminating $x$ gives the following
+necessary factors in $K$, up to exchanging groups.
+The calculation is checked in \path{distance_curve_degree.py}.
+\[
+\begin{array}{c|l}
+ (c_+,c_-) & \text{Polynomial that must vanish}\\ \hline
+ (4,4)& 256K^2-9760K-287\\
+ (4,-1/2)&(2K-1)(16K^2+1496K-23)\\
+ (-1/2,-1/2)&2K-1
+\end{array}
+\]
+Each polynomial is positive for $K\ge54$.
+This excludes the remaining simple-pole pattern
+and hence the case of adjacent double poles.
+
+\paragraph{Rational normalization.}
+On the rational normalization there are no real
+distance zeros. Let $t=2$ or $3$ be the number
+of conjugate pairs of triangular points. In
+every complementary group the sum of pole orders
+counting one point per conjugate pair is $t+2d$,
+where $d$ counts the shared double-zero pairs.
+At the simple pair $B$ the parity is the same
+in each group, so the number of simple poles
+at $A$ has the same parity in each group too.
+If it were odd, there would be exactly three
+simple poles at $A$. With at least two double
+poles and at least one finite distance this
+would leave exactly two double poles. They
+are complementary, so their group would have
+no simple pole. Thus the simple poles at $A$
+occur in complete complementary groups.
+
+If the double poles at $A$ are two complementary
+edges or a cycle of four, both members of each
+group have the same pole order at $A$. A finite
+distance there gives a full group bounded at
+$A$, and that group's total pole order is at
+most two, so $t=2$. Then the poles at $B$ are
+also in complete groups. The two distances
+in each group have equal degrees and equal
+triangular zero counts. Each edge thus has
+two triangular zeros and each body is omitted
+once among the four triangles, impossible for
+nonreal conjugate pairs.
+
+The other possibility is a star of three
+double poles at $A$. Each group contains one
+double pole, so there are no simple poles
+there. If $t=2$, the poles at $B$ are in
+complete groups. In each group the triangular
+zero count of the star edge exceeds its
+companion's by two pairs, so every triangle
+would contain all three edges of a star.
+If $t=3$, the poles at $B$ form a star.
+Any edge common to the stars lies in every
+triangle by the same difference calculation.
+If the centers agree this is already impossible.
+Otherwise the two remaining edges of the double
+star each occur at two triangular pairs, yet
+no triangle containing the common edge can
+contain both. Three pairs cannot supply these
+four occurrences. This excludes the rational
+normalization in all cases.
+
+\section{Excluding genus one at degree twelve}
+\label{sec:elliptic-degree-twelve-exclusion}
+\label{sec:elliptic-repeated-exclusion}
+
+For four equal masses, a nonrigid constant-inertia
+orbit with one-dimensional squared-distance closure
+must have degree at least sixteen. The remaining
+degree-twelve case has genus one and infinity
+divisor $2A+B$, with all distance zeros finite and
+four or six finite triangles. The two infinity pairs
+are fibers of the same real degree-two map by
+Section~\ref{sec:degree-twelve-infinity}. In particular
+the functions with poles bounded by $B$ are the
+real affine functions of one degree-two distance
+with that pole divisor. They take real values at $A$,
+and any two nonconstant such functions have real
+leading pole ratio at $B$.
+
+\paragraph{Time and rotation at the double poles.}
+At $A$ there are two, three or four double poles.
+Two adjacent double poles have been excluded.
+The remaining leading shapes are the two
+complementary poles, the star, and the cycle, all
+of rank two. In the cycle case, rank one would
+collapse the endpoints of both nonmaximal edges,
+so all four nonzero leading squares would be equal
+and would violate leading inertia. For the other
+cases rank two follows from the corresponding
+simple-pole leading shapes.
+
+In a Laurent frame, write the leading positions
+as $P/z^2,M/z^2$ in circular coordinates. The
+coefficients of $z^{-4}$ and $z^{-3}$ in the inertia
+vanish. Therefore the squared frame derivative is
+$O(z^{-4})$, as in the adjacent double-pole
+calculation. Suppose a component with nonzero leading
+coefficient has frame force divided by its coordinate
+of order at least three. This holds for every such
+component of a body whose three incident distances
+diverge. An angular form of pole order greater than
+two would give nonzero limiting angular speed and a
+nonzero acceleration ratio in this component,
+contrary to its force. Consequently the time pole
+order $k$ is at most two and at least one, the latter
+by bounded inverse-cube continuation. The logarithmic
+derivative argument of
+Section~\ref{sec:count-poles-infinity} bounds the angular
+speed by $O(z^{k-1})$: an earlier order would give
+a squared angular term below order $2k-2\le2$.
+Thus $dt/dz$ has leading term $Tz^{-k}$, and
+$d\theta/dz=\Theta/z+o(z^{-1})$. The leading
+inertial acceleration divided by a component with
+leading frame order $-2$ has coefficient
+$\lambda_\pm(\lambda_\pm+k-1)/T^2$ at order $2k-2$,
+where $\lambda_\pm=-2\pm i\Theta$.
+For a component with force ratio of order at least
+three we must have $\lambda_\pm\in\{0,1-k\}$.
+There cannot be such components of both signs, since
+$\lambda_++\lambda_-=-4$ and $1\le k\le2$.
+
+\paragraph{Two complementary double poles.}
+Name the double poles $12,34$. The leading shape is the
+rectangle of Section~\ref{sec:four-triangle-poles}:
+$P=(p,-p,p,-p)$, $M=(w,-w,-w,w)$ with $pw\ne0$.
+The four other distances are finite or have simple
+poles, and at least one is finite. If all four are
+finite, the small circular differences on $14,23$
+and $13,24$ are $O(z^2)$. By centering the frame
+circular vectors are scalar multiples of $P,M$
+up to $O(z^2)$. Since $P\cdot M=0$, the angular form
+is $O(z^{-1})$ and the squared frame derivative is
+$O(z^{-2})$, giving $k=1$.
+
+Otherwise choose a nonmaximal pole and the circular
+direction in which its leading difference is nonzero.
+At either endpoint it is the only lower-order edge
+with leading difference in that direction. The other
+lower-order edge, if finite, has a difference
+$O(z^2)$ in that component by its bounded square.
+Thus the force ratio at this leading coordinate is
+$O(z^3)$, and the preceding estimates apply. A finite
+lower-order edge has a nonzero leading force of order
+$-2$ in its direction, with no other edge contributing
+to that coefficient on the same body. This gives
+$k=1$. In each of the two complementary groups
+$14,23$ and $13,24$ the order $-2$ force-to-position
+coefficient in the corresponding circular direction
+is either zero, for a polar edge, or $-2/r^3$ for
+the finite limiting length $r$. The acceleration
+coefficient is common to all four bodies for that
+direction. Thus each group is either fully polar or
+fully finite, and in a finite group the limiting
+lengths have equal cubes. The cube relation also holds
+when all four distances are finite, by the same
+$k=1$ force comparison.
+
+Every finite group at $A$ must have both its poles at
+$B$: it needs at least four zeros because every
+triangle contributes one. Its distances have degree
+two and the same pole divisor $B$. If $B$ has just
+two poles, their leading ratio there would be
+$\pm i$, contrary to the real ratio of degree-two
+functions with a common pole divisor. Thus $B$ has
+four poles, and the finite group at $A$ has real
+leading ratio at $B$. The leading binary centers at
+$B$ must agree by the four-pole calculation, so the
+group sum is constant, say $h>0$. This applies to
+both groups if all four distances are finite at $A$.
+The limits of each such group at $A$ are real and,
+having equal cubes, both equal $h/2$. The potential
+at $A$ is therefore the sum of $4/h$ over these
+groups. On the positive arc each group contributes
+at least $4/h$, and every group with poles at $A$
+contributes strictly more than zero. This is
+impossible.
+
+\paragraph{Four double poles.}
+The two nonmaximal edges are complementary, and at
+least one is finite. If one has a simple pole, name
+the finite edge $12$ and the polar edge $34$. Bodies
+$3,4$ have only polar incident distances. They cannot
+both have zero leading positions, since centering
+would make the other two positions opposite and all
+four leading cross squares equal. Choose the circular
+sign with a nonzero weak-force leading coordinate to
+be minus. Both weak bodies have zero leading plus
+coordinates by the preceding incompatibility of weak
+components of opposite signs. The finite pair's
+leading plus difference is nonzero: otherwise
+centering would also make both of its leading plus
+coordinates zero, contrary to the four nonzero
+leading squares.
+
+The relative plus force within the finite pair thus
+has a nonzero term of order $-2$, forcing $k=1$.
+The weak minus component then gives $\lambda_-=0$,
+so the plus rotation has power $-2$. In the simple
+pair $34$, the frame relative plus coordinate has
+order $-1$ or zero, since the relative minus order
+is at least $-2$ and their product has order $-2$.
+Its inertial plus coordinate therefore has pole
+order two or three. Its internal force divided by
+that coordinate is $O(z^3)$. The external force in
+the moving frame is $O(z^4)$ from the four double
+poles, so its ratio to the relative plus coordinate
+also tends to zero. This contradicts the nonzero
+acceleration ratio of a pole under logarithmic time.
+
+If both nonmaximal edges are finite, they must both
+have simple poles at $B$, of degree two, to account
+for at least four triangles. There are exactly four
+triangles. As before their real pole ratio at $B$
+requires four poles there with identical leading
+binary centers. One of the groups with double poles
+at $A$ then has both simple poles at $B$. Its two
+members have degree six and together account for
+four triangular zeros, hence share four double-zero
+points. Their sum has poles only at $A$, of degree
+at most four, by cancellation at $B$. At each
+double-zero point the sum vanishes to order at
+least two: it is the product of the two distances
+times their bounded partial potential. This gives at
+least eight zeros and at most four poles. The sum
+cannot vanish identically because it is positive on
+the physical arc.
+
+\paragraph{Three double poles.}
+The double poles form a star. Each of its companions
+at $A$ is finite or has a simple pole, with at least
+one finite. Write $s_j=0$ or $1$ for these orders in
+the three groups. There cannot be two simple poles
+among the companions: then just one edge is finite,
+and the other two bodies have only polar incident
+distances. Their mutual edge is a double pole, so
+their leading positions include nonzero coordinates
+of both circular signs. This contradicts the
+weak-force estimate. Thus $\sum_j s_j\le1$.
+
+Put $s=\sum_j s_j$ and let $N$ be the number of
+triangular points. In each group the difference of
+the pole degrees of its star edge and companion
+equals the difference in their triangular zero counts,
+since every other zero is shared. The contributions
+at $A$ to the sum of these three differences are
+$2(6-s)$. At $B$ the contribution is zero for complete
+complementary groups, and at least $-2$ for a star,
+since two stars have a common edge. Thus the number
+of triangular incidences on the three edges of the
+double star is at least $3N/2+5-s$. For $N=4$ or
+$6$ and $s\le1$, this exceeds $2N$. A triangle
+can contain at most two edges of a star.
+This completes the genus-one exclusion.
 
 \section{Two fixed distances between disjoint pairs}
 \label{sec:fixed-disjoint-pairs}

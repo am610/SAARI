@@ -28,7 +28,7 @@ At the general lower bound of degree eight, at least three distances on a hypoth
 
 For four equal masses at degree eight, the forced finite coincidence has exactly three vanishing edges, forming a triangle whose limiting separations are nonzero complex vectors. The three distances vanish with physical-time order `1/2`. The [degree-eight verifier](degree_eight_coincidence.py) checks the graph, order-ratio, and force balances that exclude four and five zeros.
 
-**Degree eight is excluded for four equal masses.** The finite signed-distance zeros are simple, and the zero counts together with the potential and inertia identities exclude both rational and elliptic signed-distance quartics. Any hypothetical nonrigid constant-inertia orbit with a one-dimensional squared-distance closure must therefore have degree at least twelve. The [finite-end verifier](finite_complex_limits.py) and [degree-eight verifier](degree_eight_coincidence.py) replay the coefficient and divisor checks.
+**Degree eight is excluded for four equal masses.** The finite signed-distance zeros are simple, and the zero counts together with the potential and inertia identities exclude both rational and elliptic signed-distance quartics. The [finite-end verifier](finite_complex_limits.py) and [degree-eight verifier](degree_eight_coincidence.py) replay the coefficient and divisor checks.
 
 At degree twelve for four equal masses, every finite signed-distance zero is simple. The only simultaneous finite zeros are disjoint pairs and nontrue triangles. The higher-order force and potential balances exclude the four- and five-edge graphs even with the larger degree bound.
 
@@ -48,7 +48,11 @@ For four unit masses, a simple four-pole point with two bounded nonzero distance
 
 For four equal masses, **squared-distance degree twelve requires a repeated infinity pair and all distance zeros finite**. With all zeros finite, every reduced-divisor pattern fails by local force balances and degree-two maps. A distance zero at infinity would force a star of poles and a triangle of zeros. The force and inertia balances exclude that arrangement in positive genus, and the divisor and force constraints exclude it on a rational curve. The remaining pole counts require four or six finite triangular points.
 
-**Genus two is also excluded for four equal masses at degree twelve.** For a repeated infinity pair, the degree-two involution and finite triangular zero counts force all six distances to have a pole at the same pair. The potential would then tend to zero. In genus zero, six triangles are excluded too. The remaining simple-pair values conflict with the local force constraints at two adjacent double poles. A rational degree-twelve candidate must therefore have four finite triangular points.
+**Genus two is excluded for four equal masses at degree twelve.** For a repeated infinity pair, the degree-two involution and finite triangular zero counts force all six distances to have a pole at the same pair. The potential would then tend to zero.
+
+Two adjacent double poles force either an incompatible external force on a bounded triangle or the value `UL² = 1/2` from a single bounded pair. The simple infinity pair excludes that value. The remaining pole supports are incompatible with rational normalization and its conjugate pairs of zeros.
+
+**Degree twelve is excluded for four equal masses.** In genus one, the two infinity pairs are fibers of a real degree-two map. At the repeated pair, complementary double poles contradict the constant potential, cycles contradict the pole and zero counts, and stars supply too many triangular edge incidences. A hypothetical nonrigid equal-mass orbit with one-dimensional squared-distance closure must therefore have degree at least sixteen.
 
 At every real collision-free shape with positive masses, the homogenized inertia equations through order 59 exclude all nonzero complex velocity directions with zero kinetic quadratic form. This makes the complex velocity fiber finite, including at rank loss. The [affine-line verifier](affine_line_potential.py) checks the Wronskian degree bound used in the proof.
 

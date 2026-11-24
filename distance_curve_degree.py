@@ -477,6 +477,73 @@ def verify_repeated_pair_genus_two():
             "a changing star and its corresponding double zeros exceed the pole bound")
 
 
+def verify_complementary_pole_invariants():
+    ratio, inertia = symbols("x K")
+    product_of_ratios = ratio*(1-ratio)
+    phase_coefficients = ((4, 4), (4, -Rational(1, 2)),
+                          (-Rational(1, 2), -Rational(1, 2)))
+    expected_resultants = (
+        (256*inertia**2-9760*inertia-287)**2,
+        (2*inertia-1)**2*(16*inertia**2+1496*inertia-23)/4,
+        (2*inertia-1)**4/4096,
+    )
+    for (plus, minus), expected in zip(phase_coefficients, expected_resultants, strict=True):
+        angular = (product_of_ratios/2-plus*(1-ratio)-minus*ratio)**2
+        angular -= 4*plus*minus*product_of_ratios
+        length = inertia*product_of_ratios**2-plus*(1-ratio)**2-minus*ratio**2
+        require(expand(resultant(angular, length, ratio)-expected) == 0,
+                "elimination at two simple complementary poles gives the stated invariant factors")
+
+
+def verify_elliptic_repeated_pair_counts():
+    edges = tuple(combinations(range(4), 2))
+    groups = tuple((edge, tuple(body for body in range(4) if body not in edge))
+                   for edge in edges if 0 in edge)
+    simple_supports = [frozenset(edge for edge in edges if body in edge)
+                       for body in range(4)]
+    simple_supports.extend(frozenset(edge for group in selection for edge in group)
+                           for size in (1, 2) for selection in combinations(groups, size))
+    surviving_counts = set()
+    for values in product(range(3), repeat=6):
+        if 0 not in values:
+            continue
+        orders = dict(zip(edges, values))
+        double_edges = [edge for edge in edges if orders[edge] == 2]
+        valences = [sum(body in edge for edge in double_edges) for body in range(4)]
+        double_count = len(double_edges)
+        if double_count == 3:
+            if max(valences) != 3 or values.count(1) > 1:
+                continue
+        elif double_count in (2, 4):
+            if any(orders[left] != orders[right] for left, right in groups):
+                continue
+            if double_count == 4 and 1 in values:
+                continue
+        else:
+            continue
+
+        for support in simple_supports:
+            degrees = {edge: 2*(orders[edge]+(edge in support)) for edge in edges}
+            for size in (4, 6):
+                for omissions in combinations_with_replacement(range(4), size):
+                    nontriangle = {edge: degrees[edge]-sum(body not in edge for body in omissions)
+                                   for edge in edges}
+                    if any(nontriangle[left] < 0 or nontriangle[left] != nontriangle[right]
+                           for left, right in groups):
+                        continue
+                    require(double_count != 3, "the repeated star has no compatible triangle counts")
+                    finite_groups = [group for group in groups if orders[group[0]] == 0]
+                    require(finite_groups and all(set(group) <= support for group in finite_groups),
+                            "every bounded pair needs two degree-two distances")
+                    if double_count == 4 and len(support) == 4:
+                        require(any(orders[left] == 2 and left in support and nontriangle[left] == 4
+                                    for left, right in groups),
+                                "one polar group must have four shared double zeros")
+                    surviving_counts.add((double_count, len(support), size))
+    require(surviving_counts == {(2, 2, 4), (2, 4, 4), (4, 2, 4), (4, 4, 4)},
+            "the repeated elliptic supports reduce to complete complementary groups")
+
+
 if __name__ == "__main__":
     verify_quadratic_pairing()
     verify_partner_count()
@@ -502,4 +569,6 @@ if __name__ == "__main__":
     verify_infinity_zero_profiles()
     verify_rational_six_with_repeated_pair()
     verify_repeated_pair_genus_two()
+    verify_complementary_pole_invariants()
+    verify_elliptic_repeated_pair_counts()
     print("Verified the degree-twelve pole and zero restrictions, planar identities, and triangle counts.")
