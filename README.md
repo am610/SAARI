@@ -80,7 +80,7 @@ For collinear limits, [the conjugate-shape verifier](collinear_star_resonance.py
 
 **Three maximal-order poles cannot form a path or triangle for any positive masses when no length tends to zero.** At a path, the response of the two bounded binaries to the weaker crossing force has the opposite potential correction from conservation.
 
-When no length tends to zero, exactly two maximal poles also cannot be adjacent. If exactly two maximal poles are complementary, their pairwise mass products must agree. The [coefficient verifier](cluster_harmonics.py) checks the first potential correction for the adjacent case.
+Exactly two maximal poles are impossible at a point where no length tends to zero. The [coefficient verifier](cluster_harmonics.py) checks the first potential correction for adjacent poles. For complementary poles, the two projected binary force equations contradict one another even when the complementary mass products agree.
 
 **Outside a proper algebraic subset of the positive mass space, every infinity point of a hypothetical orbit curve has four common-order poles and two finite nonzero complementary lengths.** The [manuscript](main.tex) gives the exceptional mass conditions for mixed zeros and poles. The [finite-end verifier](finite_complex_limits.py) checks the leading force spectrum and the equal-mass specialization that makes those conditions proper.
 

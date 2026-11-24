@@ -84,6 +84,38 @@ def verify_matching_pair_mass_ratios():
             "No positive matched mass ratio satisfies the equal-index resultant")
 
 
+def verify_complementary_hierarchy():
+    alpha, w, amplitude = sp.symbols("alpha w P", nonzero=True)
+    first, second, mass_a, mass_b = sp.symbols("a b M_A M_B", nonzero=True)
+    reciprocal_force = ((1-alpha)/(first*w*alpha*amplitude)
+                        +alpha/(second*w*(1-alpha)*amplitude))
+    potential = mass_a*mass_b*((1-alpha)**2/first+alpha**2/second)
+    require(sp.cancel(mass_a*mass_b*alpha*(1-alpha)*w*amplitude*reciprocal_force-potential) == 0,
+            "The two weaker crossing forces give the leading exterior potential")
+
+
+def verify_complementary_projectors():
+    m1, m2, m3 = sp.symbols("m1 m2 m3", positive=True)
+    m4 = m1*m2/m3
+    masses = (m1, m2, m3, m4)
+    metric = sp.diag(*masses)
+    p = sp.Matrix([m2+m4, -m1-m3, m2+m4, -m1-m3])
+    q = sp.Matrix([m2+m3, -m1-m4, -m1-m4, m2+m3])
+    require(sp.cancel((p.T*metric*q)[0]) == 0, "Leading circular lines are mass-orthogonal")
+
+    for edges, active, kernel in ((((0, 3), (1, 2)), p, q), (((0, 2), (1, 3)), q, p)):
+        operator = sp.zeros(4)
+        for i, j in edges:
+            total = masses[i]+masses[j]
+            operator[i, i] = masses[j]/total
+            operator[j, j] = masses[i]/total
+            operator[i, j] = -masses[j]/total
+            operator[j, i] = -masses[i]/total
+        require((operator*active-active).applyfunc(sp.cancel) == sp.zeros(4, 1)
+                and (operator*kernel).applyfunc(sp.cancel) == sp.zeros(4, 1),
+                "The equal-frequency pair operator is the required orthogonal projection")
+
+
 def verify_distinct_partition_invariants():
     ctx.prec = 100
     masses = (1, 2, 5, 13)
@@ -107,5 +139,7 @@ if __name__ == "__main__":
     verify_equal_smaller_binary_responses()
     verify_equal_index_second_order()
     verify_matching_pair_mass_ratios()
+    verify_complementary_hierarchy()
+    verify_complementary_projectors()
     verify_distinct_partition_invariants()
     print("Verified the cycle compatibility and separation of the three bounded partitions.")
