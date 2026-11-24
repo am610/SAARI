@@ -20,9 +20,13 @@ If the squared distances of a nonrigid orbit have complex algebraic closure of d
 
 **Algebraic dimension three is excluded for every positive mass vector.** Every three-dimensional component of the signed potential level reaches a generic finite complex boundary where two adjacent distances vanish. The limiting disjoint and projective-infinity branches connect to that boundary by explicit local deformations. A rescaled Newton balance excludes the boundary, including when tangent velocities have poles. The [finite-end verifier](finite_complex_limits.py) checks the coefficients.
 
-**The equal-mass conjecture holds for the entire one-dimensional closure case.** A coincident-center pole is necessary in every degree. There the first bounded-distance correction has opposite signs in the direct binary equation and the conservation laws. A nonrigid equal-mass counterexample would therefore need a two-dimensional squared-distance closure, of degree at least sixteen.
+**The equal-mass conjecture holds for the entire one-dimensional closure case.** A coincident-center pole is necessary in every degree. There the first bounded-distance correction has opposite signs in the direct binary equation and the conservation laws. A nonrigid equal-mass counterexample would therefore need a two-dimensional squared-distance closure.
 
 The two-dimensional phase closure would have vanishing restricted symplectic form. Its projected velocity one-form must satisfy `dα = −L dA`, where `A` is the angular connection, and the projected normal acceleration satisfies a second-fundamental-form equation. A separate shape Hessian test in [the diameter verifier](diameter_velocity.py) excludes every real velocity through order four throughout a rational asymmetric shape box, with no angular momentum parameter in the certificate.
+
+For any positive masses, each circular projection of a two-dimensional orbit closure must cover a projective plane with generically finite fibers. A pair of curve projections or a projective linear relation between the two circular shapes would force every reciprocal distance to vanish at a complex boundary, contradicting the constant positive potential.
+
+**A two-dimensional squared-distance closure must have degree at least twenty-four**, for every positive mass vector. The lowest remaining signed-distance degree was four. The real inertia quadric and positive reciprocal potential exclude every surface of that degree.
 
 For any positive masses, a nonrigid constant-inertia orbit with one-dimensional algebraic closure must repeat up to a common rotation. Its reduced phase orbit is a smooth circle in the real algebraic locus, with a nonvanishing flow.
 

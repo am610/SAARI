@@ -3088,6 +3088,180 @@ real $U_*$, and the complex phase arcs over that component
 would violate Section~\ref{sec:higher-dimensional-adjacent-boundary}.
 This proves the exclusion for arbitrary positive masses.
 
+\paragraph{The two circular projections of an orbit surface.}
+\label{sec:orbit-surface-circular-projections}
+For every positive mass vector, a two-dimensional squared-distance
+closure must project dominantly to each circular projective plane.
+To prove this, let $Y$ be the image closure in the product of the
+two circular planes. The normalized six squared distances are
+algebraic in these coordinates, and the circular coordinates are
+algebraic over the squared distances, so $\dim Y=2$. On physical
+configurations the circular coordinates are complex conjugates.
+Consequently $Y$ is preserved by conjugation followed by exchange
+of the two factors, and the dimensions of its two projections
+agree. If they were both one, $Y$ would be the product of the two
+irreducible projective curves $C_+$ and $C_-=\overline{C_+}$.
+
+No edge hyperplane contains either projection curve, since all
+six distances are positive on the physical orbit. Thus the union
+of the six edge hyperplanes meets $C_-$ in a finite set $E$.
+For each $q\in E$, the hyperplane $P(p,q)=0$ does not contain
+$C_+$, since $\overline q\in C_+$ and
+$P(\overline q,q)=\sum_i m_i|q_i|^2>0$ on representatives.
+Choose $p\in C_+$ off the edge hyperplanes and off those finitely
+many hyperplane sections. The hyperplane $P(p,q)=0$ then meets
+$C_-$ away from $E$: it is a nonzero linear form on the curve
+because it is nonzero at $\overline p$, and a nonzero hyperplane
+section of a projective curve is nonempty. At the resulting point
+of $Y$, every edge product is nonzero and $P=0$. On any arc in
+the signed lift approaching that point, all six lengths tend to
+infinity in modulus. This follows from
+$r_{ij}^2=I l_{ij}(p)l_{ij}(q)/P$. Their reciprocals tend to
+zero, independently of the signs chosen. Properness of the
+compactified finite cover ensures there is such a limit of the
+orbit closure. This contradicts its positive constant potential.
+Dimension zero for both projections is also impossible, so each
+circular projection is dominant and generically finite.
+
+The same boundary argument excludes a projective linear graph
+$q=Bp$ for an invertible complex matrix $B$ on the centered
+circular space. Indeed conjugation and exchange give
+$\overline B B=\lambda\operatorname{Id}$ for some scalar
+$\lambda$. Taking conjugates and using invertibility shows
+$\lambda$ is real. Its cube is $|\det B|^2>0$, so $\lambda>0$,
+and $B$ can be rescaled to $\lambda=1$. The antilinear
+involution $p\mapsto\overline{Bp}$ has a fixed real subspace of
+dimension three whose complexification is the centered circular
+space. On it the quadratic form $P(p,Bp)$ is
+$\sum_i m_i|p_i|^2$, which is positive definite. Thus the complex
+quadratic is nondegenerate and its projective conic is irreducible.
+It cannot be contained in the twelve lines given by the six
+edge hyperplanes in $p$ and the six in $Bp$. Again a point on
+that conic off the edge lines forces all six reciprocals to
+vanish in the limit, contradicting positivity of $U$.
+
+\paragraph{Exclusion of a degree-sixteen squared-distance surface.}
+\label{sec:no-degree-sixteen-surface}
+For any positive masses, a two-dimensional squared-distance
+closure has degree at least twenty-four. The degree formula
+above makes sixteen the smallest possibility, corresponding to
+a signed-distance surface $V'$ of degree four. We exclude this
+degree using the real inertia quadric and the potential identity.
+
+Write $t$ for the homogenizing coordinate and retain $r_e$ for
+the homogeneous signed-distance forms on the real linear span
+of $V'$. The inertia equation has signature $(6,1)$ on the
+ambient real vector space. Its restriction to the span of $V'$
+is nondegenerate, since two distinct real null directions in
+the span generate a plane with a negative direction. The
+orthogonal complement of that negative direction is positive
+definite. The span has projective dimension at least four:
+in dimension three a surface on this quadric would have to be
+the quadric itself, of degree two. The degree bound for a
+nondegenerate surface gives span dimension at most five.
+
+In dimension five, $V'$ is a surface of minimal degree. The
+classification gives a rational normal scroll, possibly a cone,
+or a Veronese surface~\cite{minimal-degree}. A real point in the
+smooth locus of a scroll lies on its uniquely determined ruling
+line. For the degree-four scrolls in dimension five the ruling
+is intrinsic, including on the smooth locus of the cone. Hence
+at a generic real orbit point the ruling line is real. The real
+inertia quadric has no real projective line, since its negative
+index is one. This excludes the scrolls.
+
+For the Veronese case, the real structure on its parameter plane
+is conjugation in a real basis. Indeed an antilinear lift of
+the real structure squares to a real scalar, which is positive
+by taking its determinant in dimension three. After rescaling,
+its fixed real subspace complexifies to the parameter plane.
+The forms $t,r_e$ pull back to real quadratic forms there.
+The form $t$ has no real projective zero by the inertia identity,
+so choose its sign positive. The region of the real parameter
+plane on which all $r_e/t$ are positive is nonempty, and it is
+both open and closed: if a positive length tends to zero, its
+positive reciprocal makes the potential unbounded. The real
+projective plane is connected. Thus each pulled-back length form
+is positive definite and irreducible over $\mathbb C$. If some
+$r_e$ is not proportional to $t$, the pole on its irreducible
+conic cannot cancel in $\sum_e w_e t/r_e$. Every other form with
+the same conic is a positive multiple of it. Therefore all the
+lengths are constant, which contradicts $\dim V'=2$.
+
+In span dimension four, the inertia quadric $Q$ is a smooth
+quadric threefold, and $V'$ is a quadric section of it. In fact,
+over $\mathbb C$ the complement in $Q$ of a tangent hyperplane
+is affine three-space, while the omitted hyperplane section is
+an irreducible quadric cone. Restricting divisors to the affine
+complement shows that the hyperplane class generates the divisor
+class group. The surface has degree four, so its class is twice
+the hyperplane class. The sections of $\mathcal O_Q(2)$ come
+from ambient quadratics, giving a real defining quadric $F$
+after choosing a real generator modulo the equation of $Q$.
+
+Remove the constant distances from the potential identity and
+write $U_0>0$ for the sum of the remaining terms on the physical
+arc. Every nonconstant form $r_e$ restricts to a nonzero form
+at $t=0$. Clearing the remaining reciprocal denominators shows
+that each component of $V'\cap\{t=0\}$ is in a hyperplane
+$r_e=0$ for a nonconstant edge. In the infinity hyperplane,
+the inertia quadric is positive definite on real vectors. Its
+section by any such real hyperplane is therefore a smooth
+irreducible conic over $\mathbb C$. A curve component supported
+in that hyperplane is this whole conic. The infinity section,
+of degree four, consists of two such conics with multiplicity.
+Consequently, after scaling and adding a multiple of the inertia
+equation, we can write
+\[
+ F=r_a r_b+tK
+\]
+for chosen nonconstant edges $a,b$ and a real linear form $K$.
+This follows by comparing the divisors of $F$ and $r_a r_b$
+on the smooth infinity quadric.
+
+If the conics coincide, choose $b=a$. Then $K$ is nonzero at a
+generic point of the conic, since otherwise $F$ would be a
+quadratic in just $r_a,t$, contrary to irreducibility and the
+span. Near that point $t$ vanishes to twice the order of $r_a$.
+Any nonconstant form vanishing along the conic is of the form
+$c_e r_a+d_e t$ with $c_e\ne0$. Its ratio to $t$ tends to
+infinity in modulus. The remaining nonconstant ratios also tend
+to infinity. This contradicts $U_0>0$.
+
+For distinct conics, at a generic point of the conic $r_a=t=0$
+the finite limit of $r_a/t$ is $v=-K/r_b$. Each nonconstant form
+vanishing along the conic is $c_e r_a+d_e t$ with $c_e\ne0$.
+All other nonconstant distances have diverging modulus. If $v$
+is nonconstant on the conic, the potential identity would give
+\[
+ \sum_{e:\,r_e|_{C_a}=0}\frac{w_e}{c_e v+d_e}=U_0
+\]
+as a rational identity in $v$. The left side tends to zero at
+$v=\infty$, a contradiction. Hence $v$ is constant, and $K$
+is in the span of $r_a,r_b,t$, since the conic spans the plane
+$r_a=t=0$.
+
+On the affine chart $t=1$, put $R=r_a/t$, $S=r_b/t$. The second
+quadric has become $(R+c)(S+d)=h$ with $h\ne0$. The linear
+parts of $R,S$ are independent since the two infinity conics
+are distinct. Fixing their values leaves an affine two-plane in
+the real span. Its inertia section is an ellipse at a generic
+physical point. Indeed the degenerate real sections consist
+only of their centers, which depend affinely on $R,S$ and
+describe a set of dimension at most one under the relation
+$(R+c)(S+d)=h$. The orbit is Zariski dense in the surface, so
+it contains a physical point on a nondegenerate ellipse.
+
+The whole ellipse lies in the two quadrics. Parametrize it by
+$Z=e^{i\theta}$, with each signed length of the form
+$a+bZ+\overline b/Z$. Each nonconstant reciprocal tends to
+zero as $|Z|\to\infty$ in the rational potential identity.
+At the physical point the omitted reciprocals are strictly
+positive, and at least one length varies on the ellipse.
+Thus the remaining constant terms cannot give the potential.
+This excludes the last degree-four surface and proves the
+degree bound for the squared distances.
+
 \paragraph{Relative periodicity in algebraic dimension one.}
 For any positive masses, a nonrigid constant-inertia orbit with a
 one-dimensional squared-distance closure is periodic up to common
