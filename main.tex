@@ -46,15 +46,15 @@ parallelogram result permits any
 positive masses that match across each opposite pair.
 Any irreducible algebraic curve carrying a nonconstant squared-distance
 orbit has degree divisible by four and at least eight. For four equal
-masses the degrees eight, twelve and sixteen are excluded, so the lower
-bound is twenty. At degree twelve and for any positive masses, at
-least three distances must vanish together at a finite complex point
+masses the degrees eight, twelve, sixteen and twenty are excluded, so
+the lower bound is twenty-four. At degree twelve every positive mass
+vector requires at least three distances to vanish together at a finite complex point
 of the normalized curve. For four equal masses the same finite
 coincidence is necessary in any degree if there is a simple infinity
 point and no distance vanishes at infinity. Below degree thirty-two
 the coincidence is necessary whenever all zeros are finite. The final
-degree-sixteen exclusion uses the degree-two involution of a conic
-formed by two complementary signed distances.
+degree-sixteen exclusion uses a conic involution, and the degree-twenty
+exclusion uses conic identities and the signs of real divisor ratios.
 For four unit masses,
 a three-dimensional algebraic closure of the squared distances requires
 one of finitely many algebraic pairs of normalized potential and
@@ -10207,6 +10207,21 @@ group sums of leading reciprocals must vanish
 separately, and the leading signed pole
 coefficients are opposites within each group.
 
+At a simple cycle with $W(0)=0$, the
+moving-frame center separation is $O(z^2)$.
+If a circular component had order one, its
+inertial exponent $1\pm i\Theta$ would have
+to vanish since the crossing force is
+$O(z^2)$ in the frame. But that would give
+one binary index $\nu_i=0$, contrary to its
+nonzero limiting force ratio. The difference
+of two polar squared lengths in a group is
+a pairing of $W$ with an internal relative
+vector of pole order at most one, hence is
+$O(z)$. Their signed difference has a simple
+pole, so the group sum vanishes to order at
+least two at each point of the pair.
+
 If $\Theta\ne0$, both bounded lengths have no
 correction even at order $n$. With $S=0$ the
 binary equations at that order are homogeneous.
@@ -12290,6 +12305,258 @@ that sum than its pole degree. No group can
 be bounded everywhere, so all are polar at
 least three times. Their multiplicities are
 then $(4,3,3)$.
+
+\section{Twelve finite triangles are required at degree twenty}
+\label{sec:degree-twenty-triangles}
+
+For four unit masses, the remaining simple-pair
+supports of
+Section~\ref{sec:degree-twenty-finite-zeros}
+have twelve finite triangular points. All finite
+zeros are simple. In particular the normalization
+cannot be rational. We use the square sums of
+complementary distances as well as their sums.
+
+\paragraph{Excluding exceptional four-edge zero graphs.}
+All polar supports are complete complementary
+groups. For a group of multiplicity $m$, each
+distance has degree $d_g=2m$. The sum of the
+three multiplicities is at most ten, so some
+group has $d_g\le6$. There cannot be two groups
+of degree ten, since this would make the third
+one constant.
+
+In the local analysis of
+Section~\ref{sec:degree-eight-coincidence}, the
+exceptional true-pair balance with four or five
+zeros requires the ratio $4/9$ relative to a
+maximal order attained by two adjacent edges.
+Both would have degree at least nine, and
+cannot belong to the same complementary group.
+This is impossible here. The exceptional case
+with four nontrue zeros is nonreal and requires
+the vanishing order ratio $1:3$ between the
+attached edge and the triangle edges. The
+degree bound at a nonreal point gives exactly
+orders one and three, respectively.
+
+Count each ordinary triangle with weight one,
+and the triangle in an exceptional four-edge
+graph with weight three. Let $W$ be the total
+weight, and $W_i$ the weight of the triangles
+omitting body $i$. Every triangle uses one
+edge of each group, so $W\le12$ by the group
+of degree at most six. Write $a_{ij}$ for
+the number of occurrences of $ij$ as an
+attached zero edge. Shared double zeros
+contribute equally to the two edges in a
+group. Equality of their degrees gives
+\[
+ 2(W_i+W_j)-W=a_{ij}-a_{k\ell},
+ \qquad \{i,j,k,\ell\}=\{1,2,3,4\}.
+\]
+The number of exceptional points is even
+by conjugation, and at most four by $W\le12$.
+If there are two, with attached edge $ij$,
+the three equations give $W_i=W_j=W/4+1/2$.
+The exceptional triangle omits one endpoint
+of the attached edge. Its corresponding
+weight is at least six, a contradiction.
+If there are four, they use the full weight
+twelve on at most two labels. Choose $i,j$
+containing these labels. Then the absolute
+value on the left is twelve, but that on the
+right is at most four. Thus no exceptional
+four-edge graph survives.
+
+Write $N=W$ for the ordinary triangle count.
+All zeros are simple and the other zeros
+are shared complementary ones. The equality
+of degrees gives $N/4$ triangles of each
+label. A group of degree $d_g$ has
+$d_g-N/2$ shared double-zero points.
+Its sum vanishes to order at least two
+at each of these points.
+
+\paragraph{A complementary pair forces twelve triangles.}
+Suppose a complementary pair $A$ occurs.
+All four cycles have different leading
+centers. The sum in each group has pole
+degree $d_g$, so $2(d_g-N/2)\le d_g$.
+Some group has $d_g\ge6$ and hence $N=8$
+or $12$.
+
+If $N=8$, consider the two groups bounded
+at $A$. For either, let $D$ be its polar
+divisor and $Z$ the shared double-zero
+divisor. Its difference $r-b$ vanishes
+doubly at $A$ and vanishes at $Z$. These
+use its full pole degree, so its divisor
+is $2A+Z-D$. The product has divisor
+$\mathcal T+2Z-2D$, with $\mathcal T$
+the triangular divisor. Thus $(r-b)^2/(rb)$
+has divisor $4A-\mathcal T$ in both groups.
+Their proportionality constant is positive
+on the physical arc. There is a cycle where
+one group is bounded and the other is polar.
+Otherwise their identical polar supports
+would include all four cycles, leaving the
+third group polar only at $A$ and unable to
+supply eight triangular zeros. At the cycle
+where they differ, the bounded value of
+$(r-b)^2/(rb)$ is positive, while the polar
+value is $-2$. This contradicts the positive
+proportionality. Thus $N=12$, and the sum
+of the multiplicities is nine, so they are
+$(3,3,3)$.
+
+\paragraph{At most one cycle has coincident leading centers.}
+Now suppose all five pairs are cycles. At
+most two have coincident leading centers.
+Let $p_g$ count the different-center cycles
+where group $g$ is polar and let $e_g$ count
+its polar coincident-center cycles. Its sum
+has pole degree $2p_g$ and has a double zero
+at each of the $2e_g$ points of the latter
+cycles by Section~\ref{sec:repeated-complementary-poles}.
+Its degrees are $d_g=2(p_g+e_g)$, so including
+the shared zeros gives $N\ge d_g+6e_g$.
+
+If two cycles have coincident leading centers,
+some group is polar at both. It has $e_g=2$
+and $d_g\ge4$, so $N\ge16$, impossible.
+If exactly one cycle has coincident leading
+centers, the two groups polar there satisfy
+$N\ge2p_g+8$ and hence $p_g\le2$. There
+are eight polar group incidences at the four
+different-center cycles. Since the third
+group can contribute at most four, the two
+polar groups must each have $p_g=2$ and the
+bounded group has $p_g=4$. Hence $N=12$ and
+the multiplicities are $(4,3,3)$. The two
+groups of multiplicity three are polar at
+the coincident-center cycle and each is
+bounded at two different-center cycles.
+
+\paragraph{Five different-center cycles also require twelve triangles.}
+Their multiplicities are $(4,3,3)$, and the
+sum of a group of degree eight gives $N\ge8$.
+If $N=8$, write $h=r+b$ and $G=r^2+b^2$
+for any group of multiplicity $m$. Both have
+pole degree at most $2m$, since the leading
+squared poles cancel at different-center
+cycles. At every bounded cycle their limits
+are $s_0=\alpha+\delta$ and $G_0=\alpha^2+\delta^2$.
+Set $k=G_0/s_0$. Then $G-kh$ vanishes at
+the $2(5-m)$ points where the group is bounded.
+It also vanishes twice at each of the
+$2m-4$ shared zeros. The resulting $2m+2$
+zeros force $G=kh$ in every group.
+
+On the physical arc, $h^2\le2G$ gives
+$h\le2k$. The group product is
+$h(h-k)/2>0$, so its partial potential is
+$2/(h-k)\ge2/k$. Hence $Uk\ge6$.
+But $Uk=(\alpha^2+\delta^2)/(\alpha\delta)
+=\beta+\beta^{-1}<3$, impossible.
+Thus this last case also has $N=12$.
+
+Each triangle label now occurs three times.
+In genus zero every distance remains positive
+on the connected real normalization, so the
+labels could only occur in nonreal conjugate
+pairs. This excludes the rational case.
+
+\section{Excluding degree twenty for four equal masses}
+\label{sec:degree-twenty-exclusion}
+
+The degree-twenty candidate has twelve finite
+triangles by Section~\ref{sec:degree-twenty-triangles}.
+Use $\alpha=\beta\delta$ and $\beta=4^{1/3}$
+for the bounded lengths at any cycle with
+different leading centers. Set
+\[
+ \lambda=\frac{4\delta}{\beta^2-2},\qquad
+ \kappa=\alpha^2+\delta^2-\lambda(\alpha+\delta).
+\]
+In a group $(r,b)$ consider the function
+\[
+ F=r^2+b^2-\lambda(r+b)-\kappa.
+\]
+At a different-center cycle where the group
+is bounded, $F$ vanishes at least doubly.
+The limiting value is zero and its first
+coefficient vanishes by
+paragraph~\ref{par:cycle-bounded-coefficients}.
+At a different-center cycle where the group
+is polar, $F$ has at most a simple pole.
+
+\paragraph{All cycles have different leading centers.}
+If there are five cycles, choose either group
+of multiplicity three. If there is a
+complementary pair and four cycles, choose the
+group polar at the complementary pair. In
+both cases that group has degree six per
+member and is bounded at two different-center
+cycles. Its $F$ has pole degree at most six.
+At the complementary pair, if present, its
+square sum is bounded by inertia and its sum
+has at most simple poles.
+The eight zeros at the two bounded cycles
+therefore force $F$ to vanish identically.
+
+There is no real point of this conic with
+$r=0$ or $b=0$. Indeed the equation for the
+other distance is $t^2-\lambda t-\kappa=0$,
+whose discriminant is negative by
+Section~\ref{sec:degree-sixteen-conic}.
+Every finite triangle includes one edge
+from this group, so no triangle is real.
+But each triangle label occurs three times,
+and conjugation would pair its points.
+
+\paragraph{One cycle has coincident leading centers.}
+Call this pair $B$. There are four
+different-center cycles. The two groups
+polar at $B$ each have multiplicity three
+and are bounded at two other pairs. For
+these groups index the functions $F_1,F_2$
+as above. Write $E_i$ for the two
+different-center pairs where group $i$
+is bounded and $D_i$ for the other two.
+At $B$ both signed lengths have simple
+poles with opposite coefficients, so their
+sum vanishes and their square sum has a
+double pole. Hence $F_i$ has pole degree
+at most eight, and its zeros at $E_i$ use
+that full degree. Its divisor is
+$2E_i-2B-D_i$.
+
+Let $Q_i$ be the product of the two lengths.
+Their twelve zeros consist exactly of the
+twelve triangles, with one zero in each.
+Thus $Q_i$ has divisor $\mathcal T-2B-2D_i$.
+Because $D_i+E_i$ is the sum of all four
+different-center pairs, it follows that
+\[
+ \operatorname{div}(F_1/F_2)=3(E_1-E_2),\qquad
+ \operatorname{div}(Q_1/Q_2)=2(E_1-E_2).
+\]
+Therefore $(F_1/F_2)^2/(Q_1/Q_2)^3$ is
+constant and positive on the physical arc.
+At $B$, the leading squared lengths within
+each group are equal, and the leading
+squares in the two groups are opposite.
+Since the leading signed poles within
+each group are opposites, both $F_1/F_2$
+and $Q_1/Q_2$ tend to $-1$. The constant
+would be $-1$, a contradiction.
+
+These cases exhaust degree twenty. Together
+with the lower-degree exclusions, they show
+that any nonrigid orbit of four equal masses
+with one-dimensional squared-distance closure
+must have degree at least twenty-four.
 
 \section{Bounds on the orders of distance zeros at infinity}
 \label{sec:extremal-infinity-zero-orders}
