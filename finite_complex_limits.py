@@ -217,6 +217,35 @@ def verify_complementary_infinity():
     require(expand(force-2*conservation) == 0 and conservation != 0, "weaker-pole half-frequency mismatch")
 
 
+def verify_same_edge_infinity():
+    """Check the displacement weights and the quadrupole frequency mismatch."""
+    m1, m2, m3, m4 = symbols("m1:5", positive=True)
+    binary_mass = m1+m2
+    total_mass = binary_mass+m3+m4
+    weight = m1*m2
+    reduced_mass = weight/binary_mass
+    first, second = -m2/binary_mass, m1/binary_mass
+    require(cancel(m1*first+m2*second) == 0 and cancel(m1*first**2+m2*second**2-reduced_mass) == 0,
+            "centered internal displacement weights")
+    ratio = symbols("s")
+    p3 = -m4*((total_mass-m4)-m3*ratio)
+    p4 = m3*((total_mass-m3)*ratio-m4)
+    require(expand(p4-p3-binary_mass*(m3*ratio+m4)) == 0, "unique outer pole on the circular line")
+    displacement = symbols("x")
+    potential_coefficient = sum(m*diff((1-offset*displacement)**Rational(-1, 2), displacement, 2).subs(displacement, 0)/2
+                                for m, offset in ((m1, first), (m2, second)))
+    force_coefficient = diff((1-second*displacement)**Rational(-3, 2)
+                             -(1-first*displacement)**Rational(-3, 2), displacement).subs(displacement, 0)
+    require(cancel(potential_coefficient-3*reduced_mass/8) == 0 and cancel(force_coefficient-Rational(3, 2)) == 0,
+            "first nonzero tidal coefficients")
+    radius, frequency = symbols("R omega", nonzero=True)
+    mode = 2*frequency
+    conservation = 2*radius*(mode**3-frequency**2*mode)/weight
+    force = (mode+2*frequency)*(-4*frequency**2*radius/weight)
+    require(expand(conservation-force-28*radius*frequency**3/weight) == 0 and conservation != force,
+            "quadrupole frequency mismatch")
+
+
 def verify_equal_mass_triple():
     for root in (1, -1, I, -I):
         require(root == 1 or expand((root-1)**2) not in (1, -1), "no signed collinear zero-force triple")
@@ -312,6 +341,7 @@ if __name__ == "__main__":
     verify_disjoint_transverse()
     verify_single_bounded_infinity()
     verify_complementary_infinity()
+    verify_same_edge_infinity()
     verify_equal_mass_triple()
     verify_path_balances()
     verify_nontrue_zeros()
