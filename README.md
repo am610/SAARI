@@ -14,12 +14,15 @@ Saari's assertion holds for the **complete invariant equal-mass parallelogram fa
 
 The reflection argument applies to arbitrary positive masses. A constant-inertia orbit with a persistent mass-preserving reflection is a relative equilibrium, including when the axis moves. For four equal masses, this and the rotational symmetry cases imply that a nonrigid candidate can be symmetric or collinear only at isolated times.
 
+The first six inertia derivatives force rigid rotation throughout an **open neighborhood of the square**, with arbitrary real planar velocities. The result covers an entire interval just above the minimum of the scale-invariant potential \(\sqrt I U\). The proof uses an exact positive quadratic combination of two derivatives of the normalized potential in the linearized shape dynamics.
+
 ## Run on a laptop
 
 The calculations use Python, SymPy and NumPy on the CPU. From this directory, with the dependencies in requirements.txt installed, run
 
 ~~~sh
 python3 square_pilot.py
+python3 square_neighborhood.py
 python3 rectangle_pilot.py
 python3 rectangle_family.py --output rectangle_survey.json
 python3 rectangle_symbolic.py --output rectangle_interval_certificate.json
@@ -29,6 +32,8 @@ python3 -m unittest -v test_dynamics test_rectangles
 ~~~
 
 The square script checks a rotating triangle with masses 1, 2, and 3, verifies a symbolic identity for all velocities at the square, and distinguishes a rigid rotation from a changing shape that passes the first three derivative tests.
+
+The [square neighborhood verifier](square_neighborhood.py) rebuilds the shape Hessian from the Newtonian pair potential and proves the needed positive definiteness over `Q(sqrt(2))`. The manuscript gives the nonlinear argument and the comparison with the other equal-mass central configurations.
 
 The rectangle script starts with six free centered velocity components. The first and third derivative constraints remove two components. The fifth derivative splits the remaining search into branches. Exact Sturm counts exclude one branch at order six, and polynomial coprimality excludes the other at order eight. An explicit changing shape control passes the first five derivatives and fails the sixth. The completed rectangle run took about one second in this workspace with Python 3.11 and SymPy 1.14.0.
 

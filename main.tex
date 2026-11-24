@@ -36,6 +36,9 @@ For four equal masses at any central configuration, including the
 collinear one, the first nine inertia derivatives force rigid rotation.
 A constant-inertia trajectory of four equal masses with a spatial
 symmetry at every time in an interval is a relative equilibrium.
+The first six inertia derivatives also force rigid rotation throughout
+an open neighborhood of the square, including every shape sufficiently
+close to the minimum of the scale-invariant potential.
 In the unrestricted problem, certified changing-shape states pass the
 first ten inertia tests at an asymmetric equal-mass configuration and
 the first thirteen at an asymmetric unequal-mass configuration. We give
@@ -74,6 +77,7 @@ conditions only.
 
 \newpage
 \section{An exact check at the square}
+\label{sec:square}
 
 Take unit masses at \(q_1=(1,0),q_2=(-1,0),q_3=(0,1),q_4=(0,-1)\).
 All have acceleration \(\ddot q_i=-\lambda q_i\), with
@@ -107,6 +111,118 @@ grows while the other shrinks. At the initial instant \(I'=I''=I'''=0\),
 but \(I^{(4)}=6\lambda>0\). This example tests whether a proposed search
 can distinguish a changing shape that temporarily satisfies the lower
 order conditions from an orbit of constant inertia.
+
+\section{Rigidity on an open neighborhood of the square}
+\label{sec:square-neighborhood}
+
+For four equal masses there is an open neighborhood of the square in
+shape space where the first six inertia derivatives force a relative
+equilibrium. This local statement allows arbitrary shapes and velocities
+in its domain. Use unit masses and normalize the initial inertia to four.
+Write \(q_*\) for the centered square in Section~\ref{sec:square}, with
+\(\omega_*^2=\lambda=(1+2\sqrt 2)/4\).
+
+In centered coordinates let \(E=\{q_*,Jq_*\}^{\perp}\), with \(J\)
+the common planar rotation through a right angle. Locally write
+\[
+ q=r R_\theta s(x),\qquad
+ r=\sqrt{I/4},\qquad s(x)=\sqrt{1-\|x\|^2/4}\,q_*+x,\quad x\in E.
+\]
+Here the rotation is chosen so that the normalized configuration lies
+in the slice perpendicular to \(Jq_*\). In the rotation quotient,
+\((x,\dot x,r,\dot r,L)\) are smooth coordinates near either circular
+square, with \(L\) the signed angular momentum. The scale-invariant
+potential \(\mathcal U=rU(q)=U(s(x))\) has vanishing linear term and
+quadratic term \(x^{\mathsf T}H x/2\). An orthonormal basis of \(E\) is
+given by the stretch and shear directions of Section~\ref{sec:square}
+and the two directions of the opposite pair means, each divided by
+two. In this basis
+\[
+ H=\operatorname{diag}\left(\tfrac34,\tfrac{3\sqrt2}{2},
+                  \tfrac14+\sqrt2,\tfrac14+\sqrt2\right),\qquad
+ J_E=\operatorname{diag}\left(J_2,J_2\right),\quad
+ J_2=\begin{pmatrix}0&-1\\1&0\end{pmatrix}.
+\]
+The Hessian follows either from the pair potential Hessian on the
+sphere or from the fourth derivative identity at the square.
+
+Choose the positive rotation by time reversal if needed. The reduced
+shape linearization in time \(\tau=\sqrt{\lambda}\,t\) is
+\[
+ \frac{dz}{d\tau}=A z,\qquad
+ z=(x,dx/d\tau),\qquad
+ A=\begin{pmatrix}0&1_4\\H/\lambda&-2J_E\end{pmatrix}.
+\]
+In the rotating frame the linearized force operator is
+\(D^2 U(q_*)+\lambda 1\). It preserves \(E\), since \(q_*\) and
+\(Jq_*\) are Hessian eigenvectors by homogeneity and rotation
+equivariance. The Coriolis operator preserves \(E\) as well, so the
+shape linearization decouples from scale and rotation.
+
+Let \(B_0=\operatorname{diag}(H,0_4)\) and
+\(B_{j+1}=A^{\mathsf T}B_j+B_j A\). On the linearized flow the \(j\)th
+derivative of the quadratic potential is \(z^{\mathsf T}B_j z/2\).
+In the chosen basis, \(B_4+4B_2-1_8/8\) splits into four two-dimensional
+blocks, on index pairs \((1,6),(2,5),(3,8),(4,7)\). Their leading entries
+are strictly above \(3,83,40,40\), and their determinants are strictly
+above \(13,1,388,388\), respectively. The comparisons are in
+\(\mathbb Q(\sqrt2)\) and the script \path{square_neighborhood.py}
+reconstructs the matrices and verifies the bounds. In particular
+\(B_4+4B_2\) is positive definite.
+
+To apply this calculation to the nonlinear derivatives, observe that
+the rotation quotient has an equilibrium at the circular square.
+For a function with vanishing linear term at an equilibrium, the
+quadratic part of each successive derivative along the flow is the
+derivative of the quadratic part along the linearized flow. This
+follows by Taylor expansion and induction. Thus the quadratic part
+of \(d^4\mathcal U/d\tau^4+4\,d^2\mathcal U/d\tau^2\) is
+\(z^{\mathsf T}(B_4+4B_2)z/2\). It is independent of the radial and
+angular momentum perturbations by the decoupling.
+
+At a normalized state satisfying \(I'=I''=0\), one has \(r=1\),
+\(\dot r=0\), and \(\|v\|^2=U\). Removing its common rotation gives
+\(\|v\|^2=L^2/4+O(\|\dot x\|^2)\). Since \(U(s(x))-U(q_*)\)
+is quadratic to leading order, \(L-4\omega_*=O(\|z\|^2)\) near the
+positively rotating square. The full remainder in the derivative
+combination is therefore \(O(\|z\|^3)\) on the two constraints. The
+combination is strictly positive near that equilibrium whenever
+\(z\ne0\). But all derivatives through order six of \(I\) force
+\(d^2\mathcal U/d\tau^2=d^4\mathcal U/d\tau^4=0\) by
+\(I^{(j+2)}=2U^{(j)}\) for \(j\ge1\) and the product rule. Hence the
+only nearby states are circular squares. Time reversal gives the same
+conclusion near the negative rotation.
+
+Finally, if shapes tended to the square with admissible velocities
+outside the two phase neighborhoods, their speeds would be bounded by
+\(I''=0\). A subsequential limit of the velocities would pass the first
+four derivative conditions at the square. Section~\ref{sec:square}
+forces one of the two circular velocities, a contradiction. This
+establishes the neighborhood in shape space alone.
+
+\paragraph{A sublevel set of the normalized potential.}
+For unit masses the square uniquely minimizes \(\mu=\sqrt I U\), up to
+similarity and relabeling, with value \(2+4\sqrt2\). To see this,
+normalize \(I=4\). The potential diverges at collisions, so it attains
+a minimum at a central configuration. The classification used in
+Section~\ref{sec:equal-central} gives three noncollinear types and the
+collinear case~\cite{albouy}. At the centered equilateral triangle
+\(\mu=3+3\sqrt3>8\). For collinear positions with diameter \(D\), the
+three consecutive gaps contribute at least \(9/D\) to \(U\) and
+the other three pairs at least \(3/D\). Hence \(\mu\ge 12/\sqrt2>8\).
+For the concave isosceles configuration the parameters of
+Section~\ref{sec:equal-central} satisfy \(2.11<t<2.12\) and
+\(1.71<z<1.72\). There \(\sqrt I>7/4\) and the six separations are
+\(1,z,\tfrac12\sqrt{z^2+(t-1)^2}\) twice, and
+\(\tfrac12\sqrt{z^2+(t+1)^2}\) twice. They give
+\(U>1+4/7+40/21+10/9\) and \(\mu>8\). In particular all three
+other types have larger \(\mu\) than the square.
+
+Compactness of the normalized potential sublevel sets now gives some
+\(\delta>0\) for which every shape with
+\(\mu<2+4\sqrt2+\delta\) lies in the proved square neighborhood.
+Through order six the derivative test thus settles an entire interval
+of normalized potential values at its lower end.
 
 \newpage
 \section{Exclusion at a rectangle with sides 6 and 8}
