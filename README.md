@@ -30,6 +30,8 @@ For any positive masses, each circular projection of a two-dimensional orbit clo
 
 **A two-dimensional squared-distance closure must have degree at least twenty-four**, for every positive mass vector. The lowest remaining signed-distance degree was four. The real inertia quadric and positive reciprocal potential exclude every surface of that degree.
 
+At fixed conserved levels, the first 59 inertia equations already bound every physical phase component to dimension at most two. The rescaled boundary contradiction needs at most order 58. The resulting Bézout bound gives a finite degree range for orbit surfaces, with upper endpoint `78,702,110,310,400`. At equal masses the normalized potential and angular momentum of any candidate lie on finitely many algebraic curves or isolated points in the level plane. The [normalized flow verifier](normalized_flow.py) checks the phase degrees entering the bound.
+
 At squared-distance degree twenty-four, a signed surface must span at least a projective five-space. Repeated infinity conics in a four-space lead to a contradiction. With three distinct conics, the uncancelled reciprocal pole of a remaining group gives the exclusion.
 
 For equal masses, every physical component of a hypothetical two-dimensional phase closure is a smooth compact torus or Klein bottle with a nonvanishing Newton flow. At zero angular momentum the closed velocity one-form gives a global transverse section.

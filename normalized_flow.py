@@ -251,6 +251,26 @@ def verify_pair_rates_with_taylor(flow):
                 "A squared-distance jerk does not match the Cartesian Taylor series")
 
 
+def verify_surface_degree_bound(flow):
+    """Check the phase degrees used for the order-59 surface bound."""
+    def phase_degree(value):
+        return max((sum(powers[:15]) for powers in value.monoms()), default=0)
+
+    require(max(map(phase_degree, flow.rates)) == 5, "Normalized vector field degree")
+    kinetic = flow.second/2+sum(flow.masses)*flow.potential
+    angular_squared = flow.inertia*kinetic-flow.shape_defect
+    invariants = (flow.inertia*flow.potential**2, flow.potential*angular_squared)
+    first_potential_jet = flow.derivative(flow.potential)-flow.radial_speed*flow.potential
+    initial_equations = (*flow.reciprocal_constraints, *invariants, flow.first, flow.second, first_potential_jet)
+    require(tuple(map(phase_degree, initial_equations)) == (4, 4, 4, 4, 4, 4, 5, 2, 2, 5),
+            "Normalized low-order equation degrees")
+    require(max(map(phase_degree, (flow.potential**2*square for square in flow.pair_squares))) == 4,
+            "Physical squared-distance map degree")
+    potential_jet_degree = phase_degree(flow.potential)+57*(max(map(phase_degree, flow.rates))-1)
+    require(potential_jet_degree == 229 and 16*4**6*5**2*2**2*potential_jet_degree**3 == 78702110310400,
+            "Explicit surface degree ceiling")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--singular", type=Path, help="Write equal-mass equations in the unit-distance chart")
@@ -264,8 +284,10 @@ def main():
     symbolic_flow = build_flow(symbolic_masses=True)
     symbolic_flow.verify()
     verify_pair_rates_with_taylor(symbolic_flow)
+    verify_surface_degree_bound(symbolic_flow)
     print("Verified the normalized flow identities with symbolic masses")
     print("Verified the squared-distance rate conditions against exact Cartesian Taylor data")
+    print("Verified the phase degrees used for the order-59 surface bound")
     if args.singular:
         args.singular.write_text(build_flow().singular_input(args.order, weighted=args.weighted_rate))
         print(f"Saved {args.singular}")
