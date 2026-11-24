@@ -74,7 +74,7 @@ For four equal masses at degree twelve, **if all distance zeros are finite, at l
 
 At a simple star of poles with nonzero finite limits for the other three distances, the leading weighted reciprocal sum of the three diverging distances vanishes for arbitrary positive masses. The finite triple tends to a complex central configuration after circular rescaling. For four unit masses the three leading pole coefficients have distinct cube-root phases, the bounded signed distances all tend to `3/U`, and `UL²=9`.
 
-**A star of three common-order poles and three finite nonzero inner lengths is impossible for every positive mass vector.** For a noncollinear triple, the bounded lengths have the same positive limit. The [finite-end verifier](finite_complex_limits.py) and [cubic verifier](star_resonance.py) force the inner masses to coincide, and the [centered Newton series](equal_inner_star_series.py) excludes that case at order nine.
+**A star of three poles and three finite nonzero inner lengths is impossible for every positive mass vector, including when one pole has smaller order.** For a common-order star with a noncollinear triple, the bounded lengths have the same positive limit. The [finite-end verifier](finite_complex_limits.py) and [cubic verifier](star_resonance.py) force the inner masses to coincide, and the [centered Newton series](equal_inner_star_series.py) excludes that case at order nine.
 
 For collinear limits, [the conjugate-shape verifier](collinear_star_resonance.py) checks both exceptional force-eigenvalue ratios and the cyclic branch. The [transitive-branch verifier](transitive_collinear_star.py) replays the final rational ideal membership with Singular.
 

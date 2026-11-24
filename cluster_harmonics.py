@@ -167,6 +167,25 @@ def verify_collinear_star_resonance():
             "Both collinear star resonances lie strictly between -1 and 1")
 
 
+def verify_weaker_star_response():
+    """Check the shape response to a pure circular force at the weaker pole."""
+    k, t = sp.symbols("k t", real=True)
+    hessian = sp.diag(1+2*k, 1-k)
+    rotation = sp.Matrix([[0, -1], [1, 0]])
+    operator = -t*t*sp.eye(2)-2*sp.I*t*rotation-hessian
+    determinant = t**4-(2-k)*t*t+1+k-2*k*k
+    response = operator.adjugate()*sp.Matrix([1, sp.I])
+    v = (1-t)**2
+    target = sp.Matrix([k-v, sp.I*(-v-2*k)])
+    require(sp.expand(operator.det()-determinant) == 0
+            and (response-target).applyfunc(sp.expand) == sp.zeros(2, 1),
+            "Circular forcing at the weaker star pole")
+    potential = (response.T*hessian*response)[0]
+    require(sp.expand(response[0]+sp.I*response[1]-3*k) == 0
+            and sp.expand(potential-3*k*(2*k*k-k+v*v-2*v)) == 0,
+            "Plus displacement and shape potential pairing")
+
+
 def verify_two_binary_multipoles():
     a, b, z = sp.symbols("a b z")
 
@@ -206,6 +225,7 @@ if __name__ == "__main__":
     verify_equilateral_cubic_formula()
     verify_collinear()
     verify_collinear_star_resonance()
+    verify_weaker_star_response()
     verify_radial_coefficients()
     verify_two_binary_multipoles()
     verify_weighted_binary_potential()
