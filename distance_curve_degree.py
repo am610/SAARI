@@ -686,6 +686,21 @@ def verify_two_poles_with_a_simple_star():
             "the single-star rational pole relations give a positive potential excess")
 
 
+def verify_adjacent_triple_pole_invariants():
+    for ratio, angular in ((Rational(1, 2), Rational(25, 2)),
+                           (-Rational(1, 2), Rational(9, 2))):
+        require((2+ratio)**3/(1+2*ratio**3) == angular,
+                "the symmetric finite triangle gives the stated angular invariant")
+    xi = symbols("xi")
+    require(rem((1-2*xi**3)-(1+xi), 2*xi**2+1, xi) == 0
+            and rem(-(1+xi)**2+Rational(1, 2)+2*xi, 2*xi**2+1, xi) == 0,
+            "a nonreal cubic phase gives a nonreal angular invariant")
+    for reciprocal in (Rational(1, 5), Rational(2, 5), Rational(2, 3)):
+        length_sum = 1/(reciprocal*(1-reciprocal))
+        require((length_sum**2-2*length_sum)/2 < 54,
+                "the constant distance at the simple pair violates the inertia bound")
+
+
 def verify_degree_sixteen_infinity_zero_supports():
     x = symbols("x")
     product_of_ratios = x*(1-x)
@@ -752,5 +767,6 @@ if __name__ == "__main__":
     verify_finite_multiple_zero_on_reduced_divisor()
     verify_degree_sixteen_simple_counts()
     verify_two_poles_with_a_simple_star()
+    verify_adjacent_triple_pole_invariants()
     verify_degree_sixteen_infinity_zero_supports()
     print("Verified the pole and zero restrictions, planar identities, and finite coincidence counts.")
