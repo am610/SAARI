@@ -246,6 +246,35 @@ def verify_same_edge_infinity():
             "quadrupole frequency mismatch")
 
 
+def verify_surface_orthogonality():
+    """Check the three orthogonality equations for the double-pair types."""
+    m1, m2, m3, m4 = masses = symbols("m1:5", positive=True)
+    total_mass = sum(masses)
+    pairings = ((0, 1), (0, 2), (0, 3))
+    products = (m1*m4-m2*m3, m1*m3-m2*m4, m1*m2-m3*m4)
+    for (first, second), expected in zip(((0, 1), (0, 2), (1, 2)), products, strict=True):
+        left, right = pairings[first], pairings[second]
+        inner = total_mass*sum(masses[i] for i in set(left).intersection(right))
+        inner -= sum(masses[i] for i in left)*sum(masses[i] for i in right)
+        require(expand(inner-expected) == 0, "double-pair mass pairing")
+
+
+def verify_equal_double_pair_infinity():
+    """Check the force moment and the synchronous half-frequency comparison."""
+    first, second, center, frequency = symbols("A B Z omega", nonzero=True)
+    inverse_cubes = symbols("k0:4")
+    offsets = (-Rational(1, 2), Rational(1, 2))
+    crossings = [(i, j, center*(j*second-i*first)) for i in offsets for j in offsets]
+    potential = sum(square*cube for (_, _, square), cube in zip(crossings, inverse_cubes, strict=True))
+    first_force = sum(2*i*center*cube for (i, _, _), cube in zip(crossings, inverse_cubes, strict=True))
+    second_force = sum(-2*j*center*cube for (_, j, _), cube in zip(crossings, inverse_cubes, strict=True))
+    require(expand(first*first_force+second*second_force+2*potential) == 0, "synchronous crossing force moment")
+    mode = -frequency/2
+    conservation = mode**3-frequency**2*mode
+    force = (mode+2*frequency)*frequency**2/2
+    require(expand(force-2*conservation) == 0 and conservation != 0, "synchronous half-frequency mismatch")
+
+
 def verify_equal_mass_triple():
     for root in (1, -1, I, -I):
         require(root == 1 or expand((root-1)**2) not in (1, -1), "no signed collinear zero-force triple")
@@ -342,6 +371,8 @@ if __name__ == "__main__":
     verify_single_bounded_infinity()
     verify_complementary_infinity()
     verify_same_edge_infinity()
+    verify_surface_orthogonality()
+    verify_equal_double_pair_infinity()
     verify_equal_mass_triple()
     verify_path_balances()
     verify_nontrue_zeros()

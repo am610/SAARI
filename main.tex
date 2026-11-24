@@ -13,17 +13,27 @@
 \begin{document}
 \maketitle
 
-\noindent A planar Newtonian orbit of four equal masses with constant
-moment of inertia is a relative equilibrium whenever the squared distances
-have complex algebraic closure of dimension at most one. In the curve
-case, all degrees are excluded by a fourth-order force coefficient at a
-required complex pole. The binary equation and the conservation laws give
-opposite signs for the same length correction. For every positive mass
-vector, a rescaled Newton balance and a degeneration of the signed
-potential level exclude algebraic dimension three. A nonrigid equal-mass
-counterexample must therefore have a two-dimensional squared-distance
-closure. Its degree is at least twenty-four. Direct real derivative
-tests also cover equal-mass rectangles
+\noindent\textbf{Equal-mass theorem.}
+Every collision-free planar Newtonian solution of four equal positive
+masses with constant moment of inertia is a relative equilibrium.
+
+\medskip
+\noindent The complex algebraic closure of the six squared distances
+has dimension at most three. A rescaled Newton balance and a
+degeneration of the signed potential level exclude dimension three
+for every positive mass vector. In dimension two the phase surface
+is isotropic. Its closed momentum one-form and the connected infinity
+divisor restrict the boundary to three double-pair types and force
+equality of the masses. The binary force equations exclude each of
+those types at equal masses. In dimension one, a required complex
+pole gives opposite signs for the same fourth-order length correction
+in the binary equation and the conservation laws. This excludes
+the whole equal-mass curve case in every degree. The general case
+with unequal masses is reduced to one-dimensional squared-distance
+closures.
+
+\medskip
+\noindent Direct real derivative tests also cover equal-mass rectangles
 and rhombi. At a nonsquare shape in
 either family, no centered
 real planar velocity makes the first ten inertia derivatives all vanish.
@@ -34,9 +44,8 @@ All centered planar velocities are allowed. A fixed analytic determinant
 also excludes an open dense set of general equal mass shapes through
 derivative seven, and an open dense set in the joint space of shapes and
 positive masses. The exceptional analytic zero set remains unclassified.
-These results do not decide the conjecture for every four body shape
-or for every fixed unequal mass vector. At equal masses, even one fixed
-pair separation suffices for rigidity. An exact computation also settles
+The finite-order calculations provide additional tests and controls
+for the unrestricted unequal-mass problem. An exact computation also settles
 the equilateral triangle of three equal masses with an arbitrary positive
 mass at its center. Ten derivative conditions force rigid rotation for
 this family. When all four masses are equal, eight conditions suffice,
@@ -99,6 +108,33 @@ necessary conditions at the largest pair separation and at the fastest
 change in squared separation. The latter selects a rank-two velocity
 chart on any nonrigid equal-mass orbit and excludes two continuous
 collinear families at that selection.
+
+\section{Proof outline for the equal-mass theorem}
+
+Fix a collision-free planar solution with constant inertia, and take
+the complex algebraic closure of its squared distances. Dimension
+zero gives fixed distances and rigid rotation. The affine inertia
+hyperplane, the planar Gram determinant and the signed-distance
+degree bound leave only dimensions one, two and three.
+
+In dimension three the projected closure fills a component of the
+signed potential level. Every such component approaches a generic
+adjacent complex collision boundary, which the rescaled Newton
+equations exclude. Section~\ref{sec:no-dimension-three} gives the
+component argument for every positive mass vector.
+
+In dimension two the canonical momentum one-form is closed. The
+local boundary exclusions and connectedness of the pairing divisor
+force the three double-pair points and equality of the masses
+in Section~\ref{sec:surface-forces-equal-masses}. At equal masses
+the last infinity profiles at those points contradict the two
+binary equations in Section~\ref{sec:no-equal-mass-orbit-surface}.
+
+For a one-dimensional equal-mass closure, the normalized curve must
+have a simple coincident-center pole. Its fourth-order bounded-length
+corrections have opposite signs in the conservation laws and the
+relative Newton force. Section~\ref{sec:equal-mass-no-orbit-curve}
+gives the contradiction after the all-degree divisor reductions.
 
 \section{The derivative test}
 
@@ -3814,6 +3850,392 @@ $(\partial_\tau+2\lambda)f_y=-16R\lambda^3 H_{++}/w_{12}$.
 The two coefficients differ and $H_{++}$ is nonzero. This
 excludes the generic same-edge profile for all positive masses.
 
+\paragraph{Adjacent vanishing circular edges at infinity.}
+\label{sec:no-adjacent-infinity-surface}
+For any positive masses, a two-dimensional phase closure cannot
+have an infinity divisor dominating $q_1=q_2$ with $p_1=p_3$
+and $P=0$, all other normalized edge products nonzero. Write
+$u=q_2-q_1$, $v=q_3-q_1$ with signed lengths $r,b$. Here $u^+$
+and $v^-$ have pole order $n>0$, as do the four signed lengths
+other than $r,b$. The remaining cases of the potential identity
+are two finite nonzero lengths, one finite length and one weaker
+pole, or two vanishing lengths.
+
+For each case below, rescale the large circular coordinates by
+$z^n$ and the two small internal ones so their initial limits are
+finite and nonzero. Rescale time by $t=z^a\tau$ with the stated
+minimum $a$ and the initial velocity pole orders included in its
+maximum. The threshold in each case is chosen by the force on
+the small components. The large circular accelerations have
+strictly positive order in the scaled equations, so their
+leading motions are affine. The two leading circular spaces are
+the centered two-dimensional spaces with the edge equalities
+$p_1=p_3$ and $q_1=q_2$. They pair nondegenerately because the
+two edge normals have nonzero pairing $1/m_1$. The inertia,
+its derivative, angular momentum and kinetic energy again
+give the four leading null pairings. Thus the leading circular
+vectors are $F p_0$ and $G q_0$ for affine $F=1+c\tau$ and
+$G=1+d\tau$. Denote the large leading components of $u,v$
+by $A=A_0 F$ and $B=B_0 G$.
+
+The circular projections on this boundary both vary. Indeed a
+nonzero vector in either of the two-dimensional spaces determines
+its orthogonal line in the other. Closedness of the canonical
+one-form gives $c=d$. In fact with $w$ along the divisor, the
+leading $dz$ coefficient at order $-2n-a-1$ vanishes by
+$p_0\cdot q_0=0$. The $dw$ coefficient at order $-2n-a$ is
+$(c-d)p_0\cdot(q_0)_w/2$. Since $q_0,(q_0)_w$ span the
+minus space at a generic point, $p_0\cdot(q_0)_w\ne0$.
+Thus the coefficient vanishes only if $c=d$.
+
+We also record a consequence of the leading affine motion
+that applies even before using $c=d$. Choose $w$ from a
+projective coordinate in the minus plane, nonconstant along
+the divisor. Its physical derivative has order greater than
+$-a$, because the leading minus vector changes by a scalar.
+Let $J$ be any of the four crossing squared distances with
+pole order $2n$. Its physical derivative has order at least
+$-2n-a$, as follows from the scaled Cartesian variables.
+In the coordinates $(z,w)$, its normal derivative therefore
+gives $D z=O(z^{1-a})$. For any rotation-invariant phase
+function regular at the divisor, $D^j$ of that function has
+order greater than $-ja$ for every $j\ge1$. This follows by
+the product rule in $(z,w)$, with a strict gain on the first
+derivative and a loss of at most $a$ at each subsequent step.
+Consequently any such function with a finite limiting value
+has a constant leading value in the rescaled time. The
+leading rescaled crossing square itself is a nonzero constant
+times $FG$.
+
+If both $r,b$ have finite nonzero limits, let the small
+variables be $X=z^{-n}u^-$ and $Y=z^{-n}v^+$. The minimum
+$a$ is $n$. Write their leading products $AX=r_0^2$ and
+$BY=b_0^2$ as constant by the preceding argument applied to
+$r^2,b^2$. For $a>n$ the small variables are affine, so all
+four binary components are constant by the product identities.
+This gives $c=d=0$ and all scaled initial velocities vanish,
+contrary to the choice of $a>n$. For $a=n$ the leading small
+force contains $X''=-m_3 B/b_0^3$. If $F$ is constant then
+$X$ is constant, which contradicts this equation. Otherwise
+$X=r_0^2/(A_0 F)$ has second derivative proportional to $F^{-3}$,
+whereas the right side is affine and nonzero. This is also
+impossible.
+
+For one finite length and a weaker pole, take $r$ bounded
+and $b$ of pole order $m$ with $0<m<n$. The complementary
+ordering exchanges the circular types and the two internal
+edges, and both projections still vary. Scale $X=z^{-n}u^-$
+and $Y=z^{2m-n}v^+$. The minimum $a$ is now $n-m$. The
+force from edge $b$ in the scaled $X$ equation has order at
+least $m$, so $A,X$ are affine with constant product $r_0^2$
+and hence are constant. Thus $F=1$. The leading $Y$ is
+affine for $a>n-m$ and quadratic at $a=n-m$, when its
+second derivative is $-m_2 A_0/r_0^3\ne0$. The regular
+function $(b^2)^n/J^m$ has constant leading value, giving
+$(BY)^n$ proportional to $G^m$. Since $BY$ is polynomial
+and $0<m<n$, this forces $G$ and $BY$ constant. Then $Y$
+is constant, contradicting the acceleration at threshold
+or the nonzero scaled velocity above threshold.
+
+If both signed lengths vanish, let their common order be
+$e>0$ and put $\rho=m_3/m_2$. Scale $X=z^{-n-2e}u^-$,
+$Y=z^{-n-2e}v^+/\rho^2$, with minimum $a=n+5e/2$.
+The leading potential yields $AX=BY=R^2$. At threshold
+the small equations have $X''=\kappa B/R^3$ and
+$Y''=-\kappa A/R^3$, with $\kappa=m_2/\rho^2$. But
+$c=d$ makes $A/B$ constant, so the product identity makes
+$Y=(A/B)X$, contradicting the opposite forces. Above
+threshold, $R^2$ is polynomial from the affine leading
+components. The regular function $(r^2)^n J^e$ has constant
+leading value, so $(R^2)^n(FG)^e$ is a nonzero constant.
+All leading components are then constant, again contradicting
+the choice of time scale. This completes the adjacent
+infinity exclusion.
+
+\paragraph{Fixed circular edge points at infinity.}
+An infinity divisor of a surface cannot have one circular
+projection fixed at a point with just one vanishing edge and
+the other projection varying with all its edge differences
+nonzero generically. To verify this, orient the fixed
+projection as the minus plane, with $q_1=q_2$. The bounded
+edge is $12$. Use the three-center calculation of
+Section~\ref{sec:no-single-bounded-infinity-surface}, now with
+fixed minus ratio $Q_3/Q_4$. The affine leading factors $F,G$
+and the four crossing factors
+$(P_jF-\alpha_i x_0)Q_jG$ are unchanged.
+
+The generic distinctness condition on $P_j/\alpha_i$ can be
+replaced by a direct check here. We have $P_3\ne P_4$, because
+the edge $34$ has a nonzero leading square. If one $P_j$ is
+zero, the other gives two distinct nonzero crossing values.
+If both are nonzero and the two pairs of values overlap only
+once, the other two values are single. The only case with no
+single value has $P_4=-P_3$ and $\alpha_2=-\alpha_1$. In that
+case the two plus factors at each shared value are opposites.
+The null cluster pairing gives
+\[
+ m_3(M-m_3+m_4)Q_3=m_4(M-m_4+m_3)Q_4,
+\]
+so $Q_4/Q_3$ is positive. The leading square ratio is negative
+real and the two weighted reciprocal poles cannot cancel.
+Thus there are always at least two distinct nonzero crossing
+values with uncancelled poles. The $a=0$ contradiction and
+the $a>0$ exclusion of $c\ne0$ therefore apply as before.
+
+For $a>0$ with $c=0$, one has $d\ne0$. The leading crossing
+potential then equals its initial value times $G^{-1/2}$.
+The third derivative test makes that initial value zero. But
+it cannot vanish identically on this divisor. With $q$ fixed
+and $P(p,q)=0$, fix the nonzero plus cluster difference
+$P_4-P_3$ as a projective unit. The plus internal amplitude
+$x_0$ then varies freely along the line in the $p$ plane,
+since its internal direction is orthogonal to $q$. As $x_0$
+tends to infinity, the four crossing reciprocal terms tend
+to zero while the term for $34$ is a nonzero constant.
+This holds for every choice of signs, so at a generic point
+the initial value is nonzero. This excludes the fixed
+one-edge points.
+
+\paragraph{Two-dimensional closure forces equality of the masses.}
+\label{sec:surface-forces-equal-masses}
+For an orbit surface, let $Y$ again be its image in the product
+of the two circular projective planes. The two projections are
+dominant. The homogeneous pairing $P$ cuts a nonempty ample
+divisor on $Y$ of class $(1,1)$. Its support is connected.
+For instance, if it split into disjoint nonempty divisors,
+pull them back to a smooth projective resolution. They remain
+disjoint, and their sum is big and nef. Each part has positive
+intersection with the sum, since its strict transform has
+positive degree for the ample class on $Y$. Hence both parts
+have positive square, contradicting the Hodge index theorem
+for their orthogonal classes.
+
+On any component of this divisor at least one edge product
+must vanish identically. Otherwise all six physical distances
+diverge and the potential tends to zero. To apply the phase
+arguments to a component, normalize $Y$ in the finite phase
+function field and take a divisor above it. A generic branch
+there has an algebraic expansion in a uniformizer as used
+above. If the projection with a vanishing circular difference
+varies along the component, it dominates that edge line.
+At its generic point either no edge vanishes in the other
+circular plane or just one does. Indeed, two such differences
+would place the other projection at a fixed intersection
+point. For that point to pair to zero with the entire edge
+line it must be its mass-metric normal, which has just one
+vanishing edge, complementary to the given edge. The
+one-bounded-distance, same-edge, complementary and adjacent
+infinity exclusions cover all the possibilities. Thus the
+projection with the vanishing edge is fixed on each component.
+
+The other projection varies along the pairing line. If this
+line were itself an edge line, the same exclusions would
+apply to that varying projection. Therefore the varying
+projection has no edge equalities at a generic point. The
+fixed one-edge exclusion shows that the fixed point must have
+at least two vanishing circular differences. There are seven
+such points in a circular plane: four triple coincidences
+and three disjoint pair coincidences. Each is represented by
+a real mass-centered indicator of a subset $S$ of the labels,
+with $S$ a singleton or a pair and with $S$ and its complement
+giving the same projective point. Write the representative
+as $e_S=\mathbf1_S-m(S)\mathbf1/M$.
+
+Group the components of the divisor by the fixed circular
+plane and its fixed point. Groups fixed in the same plane
+at different points are disjoint. A group with fixed point
+$e_S$ in one plane can meet a group fixed at $e_T$ in the
+other plane only if
+\[
+ \langle e_S,e_T\rangle_m=m(S\cap T)-m(S)m(T)/M=0 .
+\]
+The conjugation that exchanges the two planes preserves the
+divisor. It exchanges each fixed-point group with its
+counterpart in the other plane, since the seven points are
+real. These counterparts are distinct and disjoint because
+$\langle e_S,e_S\rangle_m>0$.
+
+A singleton representative is orthogonal to none of the
+seven points, so such a group and its conjugate would
+disconnect the divisor. Only the three double-pair types
+remain. Their possible intersections give a graph on two
+copies of those types, with conjugation exchanging the
+copies. An edge joins opposite copies of different types
+exactly when their representatives are orthogonal. If the
+three types are not pairwise orthogonal, their orthogonality
+graph on one copy is bipartite. For each connected part of
+that graph, the graph on two copies has disjoint parts
+exchanged by conjugation, as is seen by assigning opposite
+colors on the two copies. A nonempty connected divisor
+preserved by conjugation is then impossible.
+
+Thus all three double-pair representatives are pairwise
+orthogonal. For the partitions $12|34$, $13|24$, and
+$14|23$, their three pairings give respectively
+$m_1m_4=m_2m_3$, $m_1m_3=m_2m_4$, and $m_1m_2=m_3m_4$.
+With positive masses these equations imply
+$m_1=m_2=m_3=m_4$. This proves that an unequal-mass
+counterexample can only have a one-dimensional squared-distance
+closure. At equal masses the same argument requires the
+three double-pair types to occur as fixed-point groups in
+both circular planes. The pairing divisor has the resulting
+six groups, with potential intersections only between
+different types in opposite planes.
+
+\paragraph{Excluding the fixed double-pair boundary at equal masses.}
+\label{sec:no-equal-mass-orbit-surface}
+Take unit masses and a component whose plus projection is
+fixed at $p_1=p_2$, $p_3=p_4$. The minus projection varies
+along the orthogonal line, so the two minus pair centers
+coincide at leading order. Put $u=q_2-q_1$, $v=q_4-q_3$ and
+let $W$ be the difference of their centers. The large
+components are now $u^-,v^-,W^+$, each of pole order $n>0$.
+Their leading coefficients after multiplying by $z^n$ are
+denoted $A_0,B_0,Z_0$. At a generic point $A_0/B_0$ varies
+along the divisor, $Z_0\ne0$, and the four crossing squares
+all have pole order $2n$. Their leading factors under the
+rescaled time are
+\[
+ Z_0(\beta_jB_0-\alpha_i A_0),\qquad
+ \alpha_1=\beta_3=-1/2,\quad \alpha_2=\beta_4=1/2 .
+\]
+In particular the two antipodal pairs of factors are
+proportional to $A_0+B_0$ and $A_0-B_0$ with opposite signs
+in each pair. The weighted reciprocal roots in a pair have
+nonzero sum for every choice of signs, because the ratio of
+their squares is $-1$. At a generic point the full leading
+crossing potential is nonzero. Its two paired contributions
+have distinct poles as functions of $A_0/B_0$ after removing
+their common scale.
+
+First let both internal signed lengths have finite nonzero
+limits. Use the scalings of the two-bounded-edge proof with
+the circular types now chosen as above. The large-minus
+binary positions and large-plus center are scaled by $z^n$,
+and the opposite components by $z^{-n}$. Again choose $a\ge0$
+from the velocity pole orders. If $a>0$, the leading four
+binary components are affine with constant lengths, by the
+fixed weighted reciprocal sum. Their products are therefore
+constant and all four components are constant. The leading
+center product is constant, so a nonzero leading velocity
+requires $Z_0$ affine and nonconstant. The crossing potential
+has a pole at its zero, since the paired sum at fixed
+$A_0/B_0$ is nonzero generically. But the order-$n$ binary
+coefficients are polynomials in $\tau$ when $a>0$, by the
+positive factor $z^{2a}$ in the internal recursion. They
+cannot cancel that pole.
+
+If $a=0$, both leading lengths are constant by the rational
+two-Kepler argument of Section~\ref{sec:no-distinct-centers-infinity}.
+Call them $R,B_*$ and let the two large circular components
+be exponential with frequencies $\lambda,\xi$. The order-$n$
+potential and radial equations are the same as in that
+section, with entire lower coefficients. If $\lambda\ne\xi$,
+then $A_0/B_0$ takes the values $\pm1$ at infinitely many
+simple crossings. Choose one away from a zero of the affine
+$Z_0$. The paired reciprocal roots have an uncancelled pole,
+giving the same order-six versus order-four derivative
+contradiction in the two radial operators. If $\lambda=\xi$
+and $Z_0$ varies, its zero gives an uncancelled pole as well,
+since the ratio $A_0/B_0$ is then constant in $\tau$. Thus only
+$\lambda=\xi$ with $Z_0$ constant could remain.
+
+In that case the leading crossing potential $H_0$ is a nonzero
+multiple of $e^{-\lambda\tau/2}$. Write $E_u^+,E_v^+$ for the
+leading external relative forces on the two small circular
+components. The force identity is
+\[
+ A_0 E_u^+ + B_0 E_v^+ = -2 H_0.
+\]
+Indeed the coefficient in the combination of the two relative
+forces for a crossing vector has numerator
+$2(\alpha_i A_0-\beta_j B_0)Z_0$, or minus twice its leading
+square. After division by its signed cube this is minus twice
+its reciprocal. With $f=A_0 E_u^+/R^2$, $g=B_0 E_v^+/B_*^2$,
+and $\lambda^2=-2/R^3=-2/B_*^3$, it follows that
+\[
+ f/(2R)+g/(2B_*)=\lambda^2 H_0/2.
+\]
+The potential equation at order $n$ is
+$S_1/(2R)+T_1/(2B_*)=H_0$ up to lower-coefficient terms.
+Those terms, and the corresponding nonlinear terms in the
+radius equations, have only integer frequencies in $\lambda$
+with polynomial coefficients. This follows from the constant
+linear binary system below order $n$, whose frequencies are
+$0,\lambda,-\lambda$. Apply the common radial operator to the
+weighted sum at frequency $-\lambda/2$. The potential side
+gives $3\lambda^3 H_0/8$. The force side gives
+$(\partial_\tau+2\lambda)(\lambda^2 H_0/2)=3\lambda^3 H_0/4$.
+The frequency is distinct from all lower terms, so this is
+impossible. Both finite nonzero radii are excluded.
+
+If one internal length has a weaker pole $m$, $0<m<n$,
+and the other is bounded, use the weaker-pole scalings above.
+The order-$m$ potential again forces the leading weaker
+scaled square to be constant, because its reciprocal must
+be entire in the bounded binary equation. The center product
+is then a nonzero constant after multiplying inertia by
+$z^{2m}$. Thus both leading center components are constant,
+as are both components of the binary with the weaker pole.
+This forces $a=0$ and the bounded pair has opposite
+exponentials at leading order. Its large component gives
+a nonconstant exponential ratio $A_0/B_0$. A simple crossing
+at either value $\pm1$ again gives a pole of the paired sum.
+In the order-$n$ bounded radius equation, the contribution of
+the weaker pair is polynomial in $\tau$, because its forces
+start at positive scaled order. The third derivative of the
+crossing potential has pole order $7/2$, greater than the
+order $5/2$ possible from one derivative of the external
+force. This excludes either ordering of the two pairs.
+
+Finally, if both internal lengths vanish, they have the
+same order $e>0$ and opposite leading signed values. Use the
+scalings and threshold $3e/2$ of the vanishing complementary
+case, with the large components now $u^-,v^-,W^+$. The
+center product is a nonzero constant at leading order, so
+both leading center components are constant. With
+$k=2a-3e=0$ the rescaled radii are constant by the two third
+derivative identities. The two large exponentials have
+opposite squared frequencies, so $A_0/B_0$ is a nonconstant
+exponential. At order $e+n$ the two radial operators then
+give the same pole contradiction at $A_0/B_0=\pm1$.
+
+For $k>0$, the leading four binary components are affine
+and their products are equal to the nonconstant polynomial
+$R^2$. The third derivative comparison with the constant
+potential gives $k=e$ and makes $R^2$ affine, exactly as for
+the previous vanishing complementary case. If just one of
+$A_0,B_0$ varies, the two values $A_0/B_0=\pm1$ give distinct
+crossings, with at least one away from $R^2=0$. The binary
+coefficients through order $e+n$ are analytic there, since
+the scaled external forces first appear above that order.
+They cannot cancel the crossing pole. If both large
+components vary, their respective partners are constant by
+the affine product identity, and $A_0/B_0$ is constant. It
+is also constant if neither varies.
+
+Use $r=z^e$ as usual and choose $w$ on the divisor from the
+ratio $u^-/v^-$. The ratio has nonconstant divisor values
+since the minus projection varies, and its rescaled time
+derivative vanishes at leading order. Hence $D w$ has
+order greater than $-2e$, and $D z$ has exact order $1-2e$
+from the nonzero leading derivative of $r^2$. The invariant
+product $u^-W^+$ has order $-2n$. Its second derivative
+must have exact order $-2n-4e$ by normal differentiation.
+But the Newton product rule gives strictly higher order:
+the internal force term has order at least $-2n-3e$, the
+outer center force term has order at least $n$, and the
+velocity product has order greater than $-2n-4e$ because
+$W^+$ is constant at leading rescaled order. This last
+contradiction exhausts the permitted limiting potentials.
+
+Thus none of the fixed double-pair types can support an
+equal-mass infinity divisor. The ample pairing divisor of
+an orbit surface is nonempty, so the two-dimensional case
+is excluded as well. With dimension three excluded and
+the equal-mass curve theorem, this proves the planar
+Newtonian four-body Saari conjecture for four equal masses.
+
 \paragraph{A reducibility condition for dimension three.}
 At fixed $I\ne0$, use the complex oriented shape space with
 all six signed distances adjoined. Its circular shape coordinates
@@ -4137,7 +4559,8 @@ In the latter case the levels with a fiber of dimension two form
 a constructible subset of dimension at most one. There are only
 finitely many jet components. The squared-distance surface of
 an equal-mass counterexample must therefore occur at a level in
-the union of finitely many algebraic curves and isolated points.
+the union of finitely many algebraic curves and isolated points
+under these finite-order tests.
 
 \paragraph{The two circular projections of an orbit surface.}
 \label{sec:orbit-surface-circular-projections}
@@ -19604,10 +20027,9 @@ Thus the one-dimensional branch is
 empty for four equal masses. Dimension zero
 gives fixed distances and rigidity, and
 Section~\ref{sec:no-dimension-three} excludes
-dimension three for every positive mass
-vector. Any nonrigid equal-mass counterexample
-must have a two-dimensional squared-distance
-closure.
+dimension three for every positive mass vector.
+At equal masses, Section~\ref{sec:no-equal-mass-orbit-surface}
+excludes dimension two, completing the proof.
 
 \section{Bounds on the orders of distance zeros at infinity}
 \label{sec:extremal-infinity-zero-orders}
