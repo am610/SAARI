@@ -26,6 +26,8 @@ For any positive masses, **any two fixed pair distances** force a constant-inert
 
 For arbitrary positive masses, **two fixed distances from the center of mass** also force rigidity. The complex force limits and the constant potential give incompatible constraints on the first correction at a pole of the relative angle. The [center-radius verifier](fixed_center_radii.py) checks the coefficients and polynomial elimination.
 
+Rigidity also follows if one body keeps both a fixed center-of-mass radius and a fixed distance to a second body. The [mixed-constraint verifier](fixed_incident_center.py) checks the inertia identity and the force limits for this case.
+
 For equal masses, an extremum of the weighted rate of affine dependence selects an asymmetric, noncollinear state on any hypothetical nonrigid orbit closure. The [affine rate verifier](affine_rate_generic.py) gives an exact order-six exclusion for all four label choices on an open dense set of selected geometries. The exceptional locus remains to be resolved.
 
 For any fixed positive masses, a sequence of unit-inertia constant-inertia solutions cannot approach a configuration with one coincident pair and two distinct exterior bodies. The two-pair limit requires comparable scales and equal limiting Kepler frequencies. A triple limit also requires comparable internal scales, and its fast motion is a three-body relative equilibrium. The separated-scale proofs use a polynomial differential equation for the slower three-body background and the nonzero tidal harmonic of the tight binary. The two remaining cluster partitions give only two possible limits of `|L|` for four unit masses at unit inertia, `2` and `sqrt(3 sqrt(3)/2)`.
