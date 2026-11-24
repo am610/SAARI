@@ -65,18 +65,18 @@ def fixed_geometry_forms(source, transform):
     return forms
 
 
-def projected_equations(forms):
-    """Eliminate spin by reducing orders five through seven modulo order four."""
-    quadratic = forms[4]
+def projected_generators(quadratic, constraints):
+    """Eliminate spin from a quadratic and homogeneous forms (form, degree, label)."""
     leading, middle, constant = quadratic.all_coeffs()
     require(sp.sympify(leading).is_positive is True, "The noncentral spin coefficient must be positive")
-    remainders = {order: forms[order].rem(quadratic) for order in range(5, 8)}
-    linear = [(order, remainder.coeff_monomial(OMEGA), remainder.coeff_monomial(1))
-              for order, remainder in remainders.items()]
-    equations = [(max(i, j), i+j-5, p_i*q_j - p_j*q_i)
-                 for (i, p_i, q_i), (j, p_j, q_j) in combinations(linear, 2)]
-    equations += [(order, 2*order-4, leading*q*q - middle*p*q + constant*p*p)
-                  for order, p, q in linear]
+    linear = []
+    for form, degree, label in constraints:
+        remainder = form.rem(quadratic)
+        linear.append((degree, label, remainder.coeff_monomial(OMEGA), remainder.coeff_monomial(1)))
+    equations = [(max(left, right), i+j-1, p_i*q_j - p_j*q_i)
+                 for (i, left, p_i, q_i), (j, right, p_j, q_j) in combinations(linear, 2)]
+    equations += [(label, 2*degree, leading*q*q - middle*p*q + constant*p*p)
+                  for degree, label, p, q in linear]
     generators = []
     for order, degree, expression in equations:
         polynomial = sp.Poly(expression, *SHAPE, domain=sp.QQ)
@@ -86,6 +86,11 @@ def projected_equations(forms):
         chart = sp.Poly(polynomial.as_expr().subs(SHAPE[-1], 1), *SHAPE[:-1], domain=sp.QQ)
         generators.append((chart.clear_denoms()[1].primitive()[1], degree, order))
     return generators
+
+
+def projected_equations(forms):
+    """Eliminate spin from inertia orders five through seven."""
+    return projected_generators(forms[4], [(forms[order], order-2, order) for order in range(5, 8)])
 
 
 def certify(path):

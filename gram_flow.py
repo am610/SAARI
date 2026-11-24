@@ -48,7 +48,7 @@ def trace_product(first, second):
 
 def asymmetric_shape_conditions(gram):
     """Return polynomials that are positive at asymmetric noncollinear shapes."""
-    noncollinear = sum(gram[i][i]*gram[j][j] - gram[i][j]**2
+    noncollinear = sum(gram[i][i]*gram[j][j] - gram[i][j]*gram[i][j]
                        for i, j in combinations(range(3), 2))
     squared = {(i, j): gram[i][i] if j == 3 else gram[i][i] + gram[j][j] - 2*gram[i][j]
                for i, j in PAIRS}
@@ -63,8 +63,9 @@ def asymmetric_shape_conditions(gram):
             continue
         square = tuple(permutation[i] for i in permutation)
         if square in (identity, inverse):
-            conditions.append(sum((squared[i, j] - squared[tuple(sorted((permutation[i], permutation[j])))])**2
-                                  for i, j in PAIRS))
+            differences = (squared[i, j]-squared[tuple(sorted((permutation[i], permutation[j])))]
+                           for i, j in PAIRS)
+            conditions.append(sum(value*value for value in differences))
     return noncollinear, tuple(conditions)
 
 
@@ -75,7 +76,7 @@ def asymmetric_weight_factors(gram):
     u = gram[0][0]+gram[2][2]-2*gram[0][2]
     v = gram[1][1]+gram[2][2]-2*gram[1][2]
     uv = gram[0][1]+gram[2][2]-gram[0][2]-gram[1][2]
-    return (area+u*v-uv**2, *asymmetries)
+    return (area+u*v-uv*uv, *asymmetries)
 
 
 @dataclass(frozen=True)

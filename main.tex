@@ -4054,6 +4054,18 @@ stationarity condition is still a homogeneous quadratic in the
 velocity after the kinetic substitution, since $\mathcal D d$
 is linear in velocity.
 
+The restrictions on ties extend to this weight. Put
+$\widehat B_{ij}=L_{ij}/d=B_{ij}-P_{ij}\mathcal Dd/d$.
+Replacing $B$ by $\widehat B$ in the two inertia sums and the
+affine acceleration identity leaves their right hand sides
+unchanged. This follows from the first and third inertia
+equations and the affine identity for $P$. At a tied pair
+$\widehat B_{ij}=0$. Thus at most four pairs can tie. With
+four ties, the shorter of the two untied distances has
+positive $\widehat B$ and the longer has negative
+$\widehat B$. Saturation of the affine rate comparison again
+requires a negative affine-dependence multiplier.
+
 The order-six determinant also works for this selection.
 At the rational asymmetric cocircular base of
 Section~\ref{sec:gram-flow}, the same 165 by 259 matrix with
@@ -4091,6 +4103,90 @@ all-time comparison argument as for the unweighted selection.
 The sum of the squared retained minors has a positive lower
 bound there. This gives finitely many interval charts with
 two rates in $[-1,1]$ and the spin quadratic.
+
+\paragraph{Exact spin elimination at the selected rate extremum.}
+Use three homogeneous shape-velocity coordinates, one of
+which is the reference rate $\sigma$, and the common spin
+$\omega$. Write the homogeneous fourth inertia equation
+as
+\[
+ H=h_2\omega^2+h_1\omega+h_0,\qquad h_2>0 .
+\]
+The stationarity equation and the fifth and sixth inertia
+equations have degrees two, three and four. Reduce them
+modulo $H$ in $\omega$, giving $p_j\omega+q_j$ for
+$j=2,3,4$, where $p_j,q_j$ have degrees $j-1,j$ in the
+shape-velocity coordinates. A common spin requires the six
+equations
+\[
+ p_i q_j-p_j q_i=0\quad(2\le i<j\le4),\qquad
+ h_2 q_j^2-h_1p_jq_j+h_0p_j^2=0\quad(2\le j\le4).
+\]
+If some $p_j\ne0$, these equations give the unique common
+spin $-q_j/p_j$. If all $p_j=0$, they force every $q_j=0$,
+and a real spin exists precisely when $h_1^2-4h_2 h_0\ge0$.
+In this case both real roots can be tested in the remaining
+inequalities. After setting $\sigma=1$ the six equalities
+involve only the two bounded rate coordinates.
+
+The degree-eight multiplication matrix for these forms has
+45 rows and 53 columns. The file \path{rate_spin_projection.py}
+checks full row rank at the unweighted equal-mass skew base
+and at the weighted cocircular base for equal masses and
+masses $(1,2,3,4)$. The selected minors are $87$ modulo 101
+and $45,9$ modulo 103, respectively. The interval search in
+\path{pair_rate_velocity.py} also uses the six projected
+equations before lifting the spin. It excludes all six
+reference pairs for the weighted selection throughout the
+asymmetric equal-mass witness shape box of radius $10^{-8}$
+through order six.
+
+\paragraph{Geometry of the linear spin coefficient.}
+Take centered positions $x$, write $\mathcal J$ for planar
+rotation by a right angle, and use the mass inner product.
+Decompose the homogeneous velocity as $w=\omega\mathcal J x+u$,
+with $u$ orthogonal to $x,\mathcal J x,F_\perp$. Write
+$R=E^*e_x$ for the reference axial vector, where
+$Ew=w_3-w_4$, and let $R_\perp$ be its orthogonal projection
+onto
+\[
+ \operatorname{span}\{x,\mathcal J x,F_\perp,\mathcal J F_\perp\}^{\perp}.
+\]
+Use the normalization $H=U''$ with the kinetic substitution.
+Subtract the multiple of $H$ that cancels $\omega^2$ in
+$L_{34}/d$. The coefficient of $\omega$ in this remainder is
+\[
+ 2\langle \mathcal J R_\perp,u\rangle_m .
+\]
+Indeed the normalized stationarity equation has the same
+spin terms as the reference acceleration since the pair rate
+and $\mathcal Dd$ are invariant under common spin. Its
+quadratic and linear coefficients are $1+IA_x/U$ and
+$2\langle \mathcal J R,u\rangle_m$.
+For $H$ the coefficients are $(I/U)H_\perp$ and
+$2\langle\mathcal J F_\perp,u\rangle_m$, since
+$DF[\mathcal J x]=\mathcal J F$. The ratio of the quadratic
+coefficients is $(A_x+U/I)/H_\perp$. This is the coefficient
+of $\mathcal J F_\perp$ in the projection of $\mathcal J R$
+onto the four-dimensional span, since
+$\langle R,F_\perp\rangle_m=A_x+U/I$. The other three
+directions are orthogonal to $u$. That span is invariant
+under $\mathcal J$, giving the stated formula.
+
+If $R_\perp\ne0$, the zero-linear-coefficient branch of the
+stationarity remainder is at most an affine line in the
+two rate coordinates. If $R_\perp=0$, the remainder is a
+spin-free quadratic. Equivalently in this latter geometry,
+the two off-reference bodies satisfy
+$F_i=a x_i+b\mathcal J x_i$ for the same $a,b$.
+Indeed, identifying $\mathcal J$ with multiplication by $i$,
+the two complex spans of $(x,F)$ and $(x,R)$ coincide.
+Here $x,F$ are complex linearly independent, since total
+torque would make any complex proportionality real and the
+shape would be central. The vector $R$ is supported only on
+the reference pair and cannot be proportional to $x$ because
+the other two bodies are distinct.
+The six elimination equations cover both geometries.
 
 \section{Certified states passing high-order inertia tests}
 \label{sec:high-order-witnesses}

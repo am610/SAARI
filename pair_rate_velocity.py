@@ -3,6 +3,7 @@
 Rotate and rescale the two recorded equal-mass shape boxes to each of the
 six possible reference pairs. Use two pair rates in [-1,1] as coordinates
 for the real velocity search, with both roots of the spin quadratic.
+Also verify the weighted selection in the fully asymmetric shape box.
 Run with requirements-audit.txt.
 """
 
@@ -12,7 +13,9 @@ from flint import arb, arb_mat, arb_poly, ctx, fmpq
 
 from diameter_velocity import (PAIRS, affine_dependence, force_geometry, gravity_ratio,
                                packed_potential_forms, spin_roots)
+from gram_flow import asymmetric_weight_factors
 from inertia_jet_witness import ASYMMETRIC, REVERSING, inertia_coefficients
+from normalized_flow import RATE_WEIGHT_PARAMETER
 
 
 ORDER = 6
@@ -123,7 +126,44 @@ def at_rates(form, rates):
     return arb_poly(result)
 
 
-def velocity_forms(points):
+def weight_data(gram, directions, scaled_inertia):
+    """Evaluate the common weight denominator and its derivatives at fixed inertia."""
+    factors = asymmetric_weight_factors(gram)
+    if any(not factor > 0 for factor in factors):
+        raise ArithmeticError("The weight needs an asymmetric noncollinear box")
+    epsilon = arb(int(RATE_WEIGHT_PARAMETER.p))/int(RATE_WEIGHT_PARAMETER.q)
+    scale = epsilon*scaled_inertia**2
+    denominator = 1+scale*sum(1/factor for factor in factors)
+    derivatives = []
+    for direction in directions:
+        displaced = tuple(tuple(a+b for a, b in zip(left, right, strict=True))
+                          for left, right in zip(gram, direction, strict=True))
+        # Each shape factor is quadratic in the Gram entries.
+        derivative = (a-b-c for a, b, c in zip(asymmetric_weight_factors(displaced),
+                     factors, asymmetric_weight_factors(direction), strict=True))
+        derivatives.append(-scale*sum(value/factor**2 for value, factor in zip(derivative, factors, strict=True)))
+    return denominator, derivatives
+
+
+def weighted_acceleration(points, velocities, geometry, acceleration):
+    def dot(left, right):
+        return sum(a*b for a, b in zip(left, right, strict=True))
+
+    q = points[:3]
+    gram = tuple(tuple(dot(left, right) for right in q) for left in q)
+    directions = []
+    for index in (0, 1, STRIDE):
+        u = tuple((x[index], y[index]) for x, y in velocities[:3])
+        directions.append(tuple(tuple(dot(q_left, u_right)+dot(u_left, q_right)
+                                      for q_right, u_right in zip(q, u, strict=True))
+                                for q_left, u_left in zip(q, u, strict=True)))
+    scaled_inertia = sum(square for square, _ in geometry.values())
+    denominator, slope = weight_data(gram, directions, scaled_inertia)
+    # All shape factors are invariant under the spin and the reference rate is one.
+    return denominator*acceleration-arb_poly([slope[0], slope[1], *([0]*(STRIDE-2)), slope[2]])
+
+
+def velocity_forms(points, weighted=False):
     acceleration, _, geometry = force_geometry(points)
     rates = rate_coordinates(points, geometry)
     velocities = relative_velocities(points, rates)
@@ -131,13 +171,17 @@ def velocity_forms(points):
     potential = packed_potential_forms(points, velocities, geometry, gravity, ORDER)
     radial_force = acceleration[2][0]-acceleration[3][0]
     square_acceleration = 1+velocities[2][1]**2+gravity*radial_force
-    jerk = reference_jerk(points, velocities, geometry, acceleration)
+    if weighted:
+        square_acceleration = weighted_acceleration(points, velocities, geometry, square_acceleration)
+        jerk = arb_poly()
+    else:
+        jerk = reference_jerk(points, velocities, geometry, acceleration)
     return rates, velocities, gravity, potential, square_acceleration, jerk
 
 
-def check_taylor(points):
+def check_taylor(points, weighted=False):
     """Verify the homogeneous forms against the Cartesian recurrence at a point."""
-    projected_rates, velocities, gravity, potential, acceleration, jerk = velocity_forms(points)
+    projected_rates, velocities, gravity, potential, acceleration, jerk = velocity_forms(points, weighted)
     rates, spin = (arb(1)/3, arb(2)/5), -arb(3)/7
 
     def evaluate(poly, degree):
@@ -152,14 +196,50 @@ def check_taylor(points):
                        for rate, distance in zip(projected_rates.values(), distances, strict=True))
     comparisons.extend(time_scale**(n-2)*evaluate(form, n-2)-inertia[n].value*n*(n-1)/8
                        for n, form in potential.items())
-    comparisons.extend((time_scale**2*evaluate(acceleration, 2)-distances[-1][2].value,
-                        time_scale*evaluate(jerk, 1)-3*distances[-1][3].value))
+    expected_acceleration = distances[-1][2].value
+    if weighted:
+        pair_jets = {pair: tuple(data[n].value for n in (0, 1))
+                     for pair, data in zip(PAIRS, distances, strict=True)}
+
+        def gram_coefficient(order):
+            def square(i, j):
+                return arb(0) if i == j else pair_jets[min(i, j), max(i, j)][order]
+            return tuple(tuple((square(i, 3)+square(j, 3)-square(i, j))/2 for j in range(3))
+                         for i in range(3))
+        gram, direction = (gram_coefficient(n) for n in (0, 1))
+        denominator, (slope,) = weight_data(gram, (direction,), sum(jet[0] for jet in pair_jets.values()))
+        expected_acceleration = denominator*expected_acceleration-slope*distances[-1][1].value/2
+    else:
+        comparisons.append(time_scale*evaluate(jerk, 1)-3*distances[-1][3].value)
+    comparisons.append(time_scale**2*evaluate(acceleration, 2)-expected_acceleration)
     if any(not value.contains(0) or not value.abs_upper() < arb("1e-35") for value in comparisons):
         raise ArithmeticError("The rate-extremum chart did not match the Cartesian Taylor data")
 
 
-def exclude_velocities(points):
-    rates, _, _, potential, acceleration, jerk = velocity_forms(points)
+def spin_remainder(form, quadratic):
+    coefficients = form.coeffs()
+    while len(coefficients) > 2:
+        quotient = coefficients.pop()/quadratic[2]
+        coefficients[-1] -= quotient*quadratic[1]
+        coefficients[-2] -= quotient*quadratic[0]
+    return arb_poly(coefficients)
+
+
+def projected_equations_exclude(quadratic, remainders):
+    """Test cross products and quadratic resultants before lifting the spin."""
+    for first, second in combinations(remainders, 2):
+        if not (first[1]*second[0]-first[0]*second[1]).contains(0):
+            return True
+    for remainder in remainders:
+        p, q = remainder[1], remainder[0]
+        value = quadratic[2]*q*q-quadratic[1]*p*q+quadratic[0]*p*p
+        if not value.contains(0):
+            return True
+    return False
+
+
+def exclude_velocities(points, weighted=False):
+    rates, _, _, potential, acceleration, jerk = velocity_forms(points, weighted)
     comparisons = [unpack(rate, 1) for rate in rates.values()]
     fourth = unpack(potential[4], 2)
     leading = fourth[2][0][0]
@@ -178,14 +258,15 @@ def exclude_velocities(points):
         if any(rate > 1 or rate < -1 for rate in predicted_rates):
             continue
         quadratic = at_rates(fourth, box)
-        roots = spin_roots(quadratic[0], quadratic[1], leading)
         radial_test = at_rates(acceleration, box)
-        factor = radial_test[2]/leading
-        radial_remainder = arb_poly([radial_test[k]-factor*quadratic[k] for k in (0, 1)])
-        jerk_test = at_rates(jerk, box)
         inertia_tests = [at_rates(form, box) for form in higher]
-        if all(not radial_test(root).contains(0) or not radial_remainder(root).contains(0) or jerk_test(root) > 0
-               or any(not test(root).contains(0) for test in inertia_tests) for root in roots):
+        remainders = [spin_remainder(form, quadratic) for form in (radial_test, *inertia_tests)]
+        if projected_equations_exclude(quadratic, remainders):
+            continue
+        roots = spin_roots(quadratic[0], quadratic[1], leading)
+        jerk_test = at_rates(jerk, box)
+        tests = (radial_test, *inertia_tests, *remainders)
+        if all(jerk_test(root) > 0 or any(not test(root).contains(0) for test in tests) for root in roots):
             continue
         if depth >= 40:
             raise ArithmeticError(f"Unresolved pair-rate box at {center} with radius {radius}")
@@ -212,6 +293,11 @@ def main():
                 processed = exclude_velocities(normalize(box, pair))
                 print(f"{name}, reference {pair[0]+1}{pair[1]+1}: excluded through order {ORDER} "
                       f"in {processed} rate boxes", flush=True)
+                if name == "asymmetric":
+                    check_taylor(normalize(points, pair), weighted=True)
+                    processed = exclude_velocities(normalize(box, pair), weighted=True)
+                    print(f"{name}, weighted reference {pair[0]+1}{pair[1]+1}: excluded through order {ORDER} "
+                          f"in {processed} rate boxes", flush=True)
 
 
 if __name__ == "__main__":

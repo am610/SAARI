@@ -39,6 +39,12 @@ def homogeneous_chart(form, variables, degree, order):
     return affine.clear_denoms()[1].primitive()[1], degree, order
 
 
+def lift_homogeneous_chart(polynomial, variables, degree):
+    return sum(coefficient*variables[-1]**(degree-sum(powers))
+               *sp.prod(value**power for value, power in zip(variables[:-1], powers, strict=True))
+               for powers, coefficient in polynomial.terms())
+
+
 def weighted_stationarity(masses, positions, velocities, pair_acceleration):
     """Clear the denominator in the derivative of the weighted pair rate."""
     jet = sp.Symbol("t")
@@ -104,9 +110,7 @@ def collinear_generators(points, masses):
     transverse = tuple(value for value in VARIABLES if value != axial)
     forms = {}
     for polynomial, degree, order in generators:
-        expression = sum(coefficient*VARIABLES[-1]**(degree-sum(powers))
-                         *sp.prod(value**power for value, power in zip(VARIABLES[:-1], powers, strict=True))
-                         for powers, coefficient in polynomial.terms())
+        expression = lift_homogeneous_chart(polynomial, VARIABLES, degree)
         forms[order] = sp.Poly(expression, *VARIABLES, domain=sp.QQ)
     axial_coefficient = forms[4].coeff_monomial(axial**2)
     require(axial_coefficient != 0
