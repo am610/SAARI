@@ -4691,7 +4691,8 @@ omissions and excludes both genera three and four.
 Suppose the masses are equal, the squared-distance degree
 is twelve, all distance zeros are finite, and there are
 exactly two triangular points on the signed-distance
-normalization. Then the normalization is rational.
+normalization. Then the normalization is rational and
+its infinity divisor has three distinct conjugate pairs.
 
 \paragraph{The three partial potentials.}
 Write $T=P+Q$ for the two distinct triangular points and
@@ -5260,6 +5261,151 @@ This contradicts the nonzero purely imaginary value
 of $z$. The last elliptic case is excluded, proving
 rationality when exactly two triangular points occur
 and all distance zeros are finite.
+
+\paragraph{A repeated pole pair in genus zero.}
+On the rational normalization all signed distances are
+positive on the connected real locus, so the two triangular
+points form one nonreal conjugate pair and have the same
+label. Write $Q$ for its positive quadratic in a real
+parameter. If $D_\infty$ is not reduced, it is $A+2B$ for
+two distinct conjugate pairs. We also use $A,B$ for their
+positive quadratics.
+
+As above, in each complementary group the triangle edge
+distance $r_i$ and its companion $b_i$ have degrees $(2,0)$
+or $(4,2)$. At least two distances must have double poles
+at $B$ to cancel the leading inertia coefficient. Only the
+three triangle distances are eligible, and they cannot all
+have double poles by the leading Gram constraint on three
+maximal poles. Label the two double-pole triangle edges
+$12,13$ and the remaining edge $23$. Their companions
+are respectively $34,24,14$.
+
+For the double-pole distances $r_1,r_2$, the leading squares
+at $B$ are opposite. The same adjacent-pole Gram calculation
+as above, at the highest order involving these two leading
+squares and one squared simple pole, gives
+\[
+ [r_3^2]_{-2}=2\bigl([b_1^2]_{-2}+[b_2^2]_{-2}\bigr)
+ \quad\text{at }B ,
+\]
+where the subscripts denote Laurent coefficients in a
+common local parameter, and $r_3,b_1,b_2$ have at most
+simple poles there. Indeed the squared double poles
+give the order $-4$ terms in the two Gram entries,
+and the coefficient of order $-10$ compares these
+with entries of order $-2$ in their complementary
+block. All other cubic products have order greater
+than $-10$.
+
+If a companion $b_i$ of a double-pole distance has poles
+at $B$, its leading coefficient is a positive real multiple
+of that of $Q/B$. To see this, write $r_i=cQD_i/B^2$ and
+$b_i=dD_i/B$ with $c,d>0$ and the common finite zero
+quadratic $D_i$. At their common zero the potential
+cancels, so $D_i$ is a positive combination of $B,Q$
+from $B/c+Q/d$. Thus the two possible simple-pole
+contributions on the right of the Gram relation are
+on the same complex ray after squaring.
+
+If $r_3$ has no pole at $B$, the Gram relation therefore
+forces both $b_1,b_2$ to have poles at $A$. Then $r_3$
+would have degree two with pole pair $A$, and $b_3$
+would be constant. At $A$ the three maximal poles
+$23,34,24$ would form a triangle, which is impossible.
+Thus $r_3$ has poles at $B$ and at least one of $b_1,b_2$
+does too. If $r_3$ had degree two with poles only at $B$,
+there would be at most one pole at $A$, precluding
+cancellation in inertia. Therefore $r_3$ has poles at
+$A,B$ and $b_3$ has degree two.
+
+If $b_3$ has poles at $A$, then $b_1,b_2$ both have poles
+at $B$. Otherwise there would be three maximal poles
+at $A$, including the complementary edges of $r_3,b_3$.
+If $b_3$ has poles at $B$, exactly one of $b_1,b_2$
+has poles at $A$, as needed to provide a second pole
+there.
+
+Whenever a group shares a pole pair $H$, its partial
+potential is a positive multiple of $H/Q$ and its
+common finite zero quadratic is in the span of $Q$
+and the other pole factor of the triangle distance.
+In fact if $r=cQD/(HJ)$ and $b=dD/H$, cancellation
+at $D$ makes $D$ proportional to $J/c+Q/d$ and
+gives the indicated partial potential. In the case
+where $b_3$ has poles at $A$, all three groups share
+a pole pair. The sum gives $Q$ in the span of
+$A,B$, and then all the $D_i$ are in that span.
+
+In the case where $b_3$ has poles at $B$, there is
+one group with disjoint poles. It has $r$ with poles
+$2B$, $b$ with poles $A$, and a partial potential $K/Q$,
+where its common finite zero quadratic $D$ satisfies
+$DK=B^2/c+AQ/d$ for $c,d>0$. The other two groups
+contribute positive multiples of $B/Q$, so
+$UQ=K+\kappa B$ with $\kappa>0$. At a root of $K$,
+substituting $Q=\kappa B/U$ in the product identity
+gives $B/c+\kappa A/(Ud)=0$, since $B$ cannot vanish
+there without also making $Q$ vanish. Thus $K$ is
+proportional to a real combination of $A,B$, and
+so is $Q$.
+
+In both cases choose homogeneous real coordinates
+making $A,B$ even by simultaneous diagonalization.
+Then $Q$ and the shared-pole common zero quadratics
+are even. The disjoint group's $D$, when present,
+is even as well from its product identity with $K$.
+All distance functions would descend through $z\mapsto-z$
+in this coordinate, contradicting generation of the
+normalization's function field. This excludes a repeated
+pole pair in the rational case.
+
+\paragraph{A disjoint polar support is necessary in genus zero.}
+Now write the reduced infinity divisor as $A+B+C$.
+If a companion is constant, the other two groups have
+degrees $(4,2)$, while the group with the constant has
+degrees $(2,0)$. There are seven simple pole incidences
+among the six distances. Inertia requires at least two
+at each of the three pairs, so exactly one pair has
+three. Its pole edges form a star. Since the constant
+companion is absent, this star consists of the degree-two
+triangle distance, one degree-four triangle distance,
+and the companion of the other degree-four distance.
+That other degree-four distance has poles at both
+remaining infinity pairs, disjoint from its companion.
+The first degree-four distance has poles at the star
+pair and one of the remaining pairs, so its companion
+must pole at the third pair to supply a second pole
+there. It too has disjoint polar support from its companion.
+
+If every companion is nonconstant, suppose all three
+groups share poles. Each group then contributes two
+poles at its shared pair $H$ and one at the other pole
+pair $J$ of its degree-four distance. If the three
+shared pairs are different, no pair can receive exactly
+one additional pole, since that would give three poles
+including a complementary pair. But the three additional
+poles cannot all occur at the same pair, since one group
+has its shared pair there.
+
+If two groups have shared pair $A$ and the third has
+shared pair $B$, there must be at least two additional
+poles at $C$, which is no group's shared pair. There
+cannot be three there, as the pole edges would be the
+triangle. The third additional pole must go to $A$,
+since adding it to $B$ would give three poles including
+a complementary pair. Thus the two groups sharing $A$
+both have other pole pair $C$. For each of these groups
+the common finite zero quadratic is a positive combination
+of $C,Q$, as in the preceding shared-pole calculation.
+Their degree-four distances then have leading coefficients
+at $C$ equal to positive real multiples of the same
+coefficient of $Q^2/(AC)$. These are the only two poles
+there, so their squares cannot cancel in inertia. Finally,
+if all groups share $A$, there are too few additional
+poles to give two at each of the other two pairs.
+This proves that at least one complementary group has
+disjoint polar supports.
 
 \section{Two fixed distances between disjoint pairs}
 \label{sec:fixed-disjoint-pairs}

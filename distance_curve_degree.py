@@ -192,6 +192,14 @@ def verify_elliptic_norm():
             "the order-two translation cannot fix the conjugate of a nonzero imaginary value")
 
 
+def verify_repeated_pole_numerator():
+    A, B, Q, K, potential, scale, c, d = symbols("A B Q K U kappa c d")
+    numerator = B**2/c+A*Q/d
+    require(cancel(numerator.subs(Q, (K+scale*B)/potential).subs(K, 0)
+                   -B*(B/c+scale*A/(potential*d))) == 0,
+            "a disjoint companion at the repeated pole forces an even quadratic factor")
+
+
 if __name__ == "__main__":
     verify_quadratic_pairing()
     verify_partner_count()
@@ -205,4 +213,5 @@ if __name__ == "__main__":
     verify_two_triangular_points()
     verify_leading_gram_constraints()
     verify_elliptic_norm()
+    verify_repeated_pole_numerator()
     print("Verified the degree-twelve pole and zero restrictions, planar identities, and triangle counts.")
