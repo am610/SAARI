@@ -52,8 +52,8 @@ distances must vanish together at a finite complex point of the
 normalized curve. For four equal masses at degree twelve, if all
 distance zeros are finite then there are at least four such triangular
 points. A degree-twelve curve for four equal masses must have a
-nonreduced infinity divisor, and distance zeros at infinity are
-impossible in positive genus.
+nonreduced infinity divisor and genus at most one. Distance zeros
+at infinity are impossible in positive genus.
 For four unit masses,
 a three-dimensional algebraic closure of the squared distances requires
 one of finitely many algebraic pairs of normalized potential and
@@ -5983,8 +5983,8 @@ Suppose no signed distance vanishes at a point over
 infinity on a one-dimensional orbit closure. For any
 positive masses, at most four distances can have the
 maximum pole order there. If exactly four distances
-diverge and all four have that same order, the other
-two distances must be on complementary edges.
+have that order, the other two edges must be
+complementary.
 
 \paragraph{Estimates at a body incident only to maximal poles.}
 Let $z$ be a local parameter on the signed-distance
@@ -6075,10 +6075,13 @@ coefficient conditions would give
 $T(c_++c_-)=-2n$, while each term is zero or
 $-(k-1)$ with $k-1<n$. This is impossible.
 
-Now suppose four distances diverge at the same order
-and the two finite edges are adjacent, say $12,23$.
-In the leading rescaled shape those two edges have
-zero squares and the square of $13$ is nonzero.
+Now suppose four distances have maximal pole order
+and the other two edges are adjacent, say $12,23$.
+At least one distance is finite, since if all diverged
+the potential would tend to zero. Label the finite
+edge $23$. In the leading rescaled shape both
+$12,23$ have zero squares and $13$ has a nonzero
+square.
 Thus the two zero squares arise from opposite
 vanishing circular components: a true coincidence
 or two vanishing components of the same type would
@@ -6101,10 +6104,10 @@ bounded. But the force from the finite edge $23$
 on body $2$ has a nonzero plus coefficient at
 order $-n$, since its leading minus difference
 vanishes instead. The edge $12$ has only a lower
-order plus force, and all other forces are lower
-because those distances diverge. Thus the relative
-equation for edge $12$ is impossible. The two
-finite edges must be complementary.
+order plus force, even if it has a pole of lower
+order, and all other forces are lower because
+their distances diverge. Thus the relative
+equation for edge $12$ is impossible.
 
 \paragraph{Counting the triangular points at degree twelve.}
 For four equal masses at squared-distance degree
@@ -7442,19 +7445,18 @@ Together with Section~\ref{sec:four-triangle-poles},
 this rules out all degree-twelve curves with
 reduced infinity divisor for four equal masses.
 
-\section{Genus two with a repeated infinity pair}
+\section{Excluding genus two with a repeated infinity pair}
 \label{sec:repeated-infinity-genus-two}
 
-For four equal masses at degree twelve, suppose the
-signed-distance normalization has genus two and
-infinity divisor $2A+B$, with $A,B$ distinct conjugate
-pairs. Exactly four distances change under the
-involution of the degree-two map. All four have
-the full pole divisor and form the four-pole cycle
-at $B$. Its two binary centers have different
-leading positions. The other two distances have
-pole divisor $A$, and there are four finite
-triangular points.
+For four equal masses at degree twelve, the
+signed-distance normalization cannot have genus
+two and infinity divisor $2A+B$, with $A,B$
+distinct conjugate pairs. The involution of a
+degree-two map forces four distances to have
+the full pole divisor. The triangular zero count
+then forces the other two distances to have
+poles at $A$ as well, where the potential cannot
+vanish.
 
 \paragraph{The distances that change under the involution.}
 The real-fiber argument in
@@ -7606,18 +7608,11 @@ there are at least four finite triangles by
 Section~\ref{sec:degree-twelve-star}. Hence there
 are exactly four, both bounded distances have
 degree two, and neither has a shared double
-zero. Each of the two polar complementary
-groups at $B$ has total degree twelve, four
-triangular zeros and four shared double-zero
-points. If the binary centers at $B$ were
-identical at leading order, the polar group
-sums would be bounded at $B$ by cancellation.
-Each sum would then have pole degree at most
-four, at $A$, and vanish to order at least two
-at all four shared double zeros. This
-contradicts positivity on the physical arc.
-Thus the binary centers at $B$ have different
-leading positions.
+zero. Their pole divisors are both $A$. All
+six distances therefore diverge at $A$, and
+the potential tends to zero there, contrary
+to its positive constant value. This excludes
+genus two at degree twelve.
 
 \section{Two fixed distances between disjoint pairs}
 \label{sec:fixed-disjoint-pairs}

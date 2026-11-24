@@ -48,7 +48,7 @@ For four unit masses, a simple four-pole point with two bounded nonzero distance
 
 For four equal masses, **squared-distance degree twelve is excluded whenever the infinity divisor is reduced**. With all zeros finite, the pole patterns fail by local force balances and by degree-two maps. At a distance zero at infinity, the three poles form a star and the three zeros form the opposite triangle. The force and inertia balances rule out real ratios of the three leading zero coefficients, excluding this branch in positive genus. The rational argument excludes it when the infinity divisor is reduced. Any hypothetical degree-twelve example therefore has a repeated infinity pair.
 
-In genus two with infinity divisor `2A+B`, exactly four distances change under the involution of the degree-two map and have the full pole divisor. They form the four-pole cycle at `B`, where the leading binary centers differ. The other two distances have pole divisor `A`, and there are exactly four finite triangular points.
+**Genus two is also excluded for four equal masses at degree twelve.** For a repeated infinity pair, the degree-two involution and finite triangular zero counts force all six distances to have a pole at the same pair. The potential would then tend to zero. The surviving degree-twelve possibilities have genus zero or one and a repeated infinity pair.
 
 At every real collision-free shape with positive masses, the homogenized inertia equations through order 59 exclude all nonzero complex velocity directions with zero kinetic quadratic form. This makes the complex velocity fiber finite, including at rank loss. The [affine-line verifier](affine_line_potential.py) checks the Wronskian degree bound used in the proof.
 
