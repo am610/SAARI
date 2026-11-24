@@ -85,6 +85,40 @@ def verify_radial_coefficients():
         require(sp.expand(coefficient-expected*harmonic) == 0, "The radial harmonic coefficient changed")
 
 
+def verify_equilateral_cubic_formula():
+    """Check the rotating block, adjoint coefficients, and cubic force weights."""
+    b, c, omega = sp.symbols("b c omega")
+    masses = (1-b-c, b, c)
+    vertices = (1, omega, -1-omega)
+
+    def reduce_phases(value):
+        return sp.rem(sp.expand(value), omega**2+omega+1, omega)
+
+    columns = []
+    for differences in ((0, 1, 0), (0, 0, 1)):
+        force = [-sum(masses[j]*(vertices[j]-vertices[i])**2*(differences[j]-differences[i])/2
+                      for j in range(3)) for i in range(3)]
+        columns.append(sp.Matrix([force[1]-force[0], force[2]-force[0]]).applyfunc(reduce_phases))
+    block = sp.Matrix.hstack(*columns)
+    formula = sp.Rational(3, 2)*sp.Matrix([
+        [-c+(c-1)*omega, c*(omega+2)],
+        [b*(1-omega), 1-2*b+(1-b)*omega],
+    ])
+    require((block-formula).applyfunc(sp.expand) == sp.zeros(2), "Off-diagonal circular Hessian block")
+
+    product = (block*block.subs(omega, -1-omega)).applyfunc(reduce_phases)
+    beta = b+c-b*b-b*c-c*c
+    eigenvalue = sp.Rational(9, 4)-sp.Rational(27, 4)*beta
+    require(sp.expand(product[1, 0]-sp.Rational(27, 4)*b*((1-b)*(omega+1)-c)) == 0
+            and sp.expand(eigenvalue-product[1, 1]-sp.Rational(27, 4)*c*(c-1+b*(omega+1))) == 0,
+            "Factored equation for the resonant mode")
+    adjoint_matrix = sp.Matrix([[-44, 17], [33, -12]])
+    require(adjoint_matrix*sp.Matrix([-sp.Rational(23, 11), -5]) == sp.Matrix([7, -9]),
+            "Adjoint response on the two circular components")
+    require(sp.Rational(23, 22)-sp.Rational(17, 18) == sp.Rational(10, 99),
+            "Cubic coefficient from the adjoint response and exterior potential")
+
+
 def verify_collinear():
     points = tuple(sp.Matrix([x/sp.sqrt(2), 0]) for x in (-1, 0, 1))
     mode = tuple(x/sp.sqrt(6) for x in (1, -2, 1))
@@ -144,6 +178,7 @@ def verify_weighted_binary_potential():
 if __name__ == "__main__":
     verify_equilateral()
     verify_weighted_equilateral_spectrum()
+    verify_equilateral_cubic_formula()
     verify_collinear()
     verify_radial_coefficients()
     verify_two_binary_multipoles()

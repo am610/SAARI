@@ -8777,8 +8777,10 @@ $U/3$, and $UL^2=9$ follows.
 \paragraph{The mass restriction at noncollinear stars.}
 \label{sec:noncollinear-star-masses}
 At any noncollinear star limit, the three bounded signed
-lengths are equal and positive. Moreover, either the three
-inner masses coincide or the pole order $n$ is even and
+lengths and the three inner masses coincide within their
+respective triples. For the mass restriction, the first
+nonconstant coefficient of the inner potential requires
+either equal inner masses or an even pole order and
 \begin{equation}
  \frac{m_1m_2+m_1m_3+m_2m_3}{(m_1+m_2+m_3)^2}
  =\frac{5}{576}.
@@ -8900,6 +8902,150 @@ coefficient therefore occurs at order $2j$.
 By \eqref{eq:star-normalized-potential}, $2j=n$,
 so $s^2=-\Omega^2/16$. Substitution in the characteristic
 polynomial gives \eqref{eq:star-mass-resonance}.
+
+\paragraph{Exclusion of the unequal equilateral resonance.}
+\label{sec:unequal-equilateral-star-resonance}
+Assume \eqref{eq:star-mass-resonance} and $S\ne0$. Use
+units with inner mass sum one, side length $\sqrt3$,
+and rotating angular speed $-1$. In these time units the
+internal pair acceleration is $m_k(q_k-q_i)(r_{ik}/\sqrt3)^{-3}$,
+so the internal potential in the same units is $3^{3/2}$
+times the potential for gravitational constant one.
+Set $\epsilon=z^{n/2}$ and take $D\epsilon=s\epsilon$
+with $s=i/4$, reversing time if needed. Let $p_i$ denote
+the leading centered plus coordinates of the rotating
+triangle. Choose the orientation so the uncentered plus
+vertices are $1,\omega,\overline\omega$. The alternative
+orientation conjugates the circular coefficient formulas
+below and leaves their absolute bounds unchanged.
+
+Write the rotating triangle as
+$q_0+A v\epsilon+w\epsilon^2$ through order $n$,
+where $A\ne0$, $v$ is an inner shape mode, and $w$ is the
+second coefficient. Only multiples of $n/2$ can have
+nonzero coefficients through order $3n/2$. Indeed the
+shape frequencies are $1/4$ and $\sqrt{15}/4$, and the
+radial and rotational block has frequencies $1$ and zero.
+There is no other positive integral multiple of the
+local parameter exponent below $3n/2$ with a homogeneous
+mode. Induction on the coefficient order then leaves the
+forcing terms of orders $n$ and $3n/2$ and the products
+of the lower multiples of $n/2$.
+
+Absorb the common exterior mass and time-unit factor
+into the leading reciprocals $b_i$, so the exterior
+potential begins at order $\epsilon^2$ with
+coefficients
+\[
+ S_2=\sum_i m_i b_i,\qquad
+ S_3=-\frac{A}{2}\sum_i m_i b_i v_i^+/p_i.
+\]
+In fact $r_{i4}^2=\epsilon^{-4}(-w_0 p_i)
+(1+A v_i^+\epsilon/p_i+O(\epsilon^2))$. The moduli
+$|b_i|$ are therefore proportional to $|p_i|^{-1/2}$
+with the same positive constant. The exterior plus
+force in the center separation equation gives internal
+inertia coefficients $S_k/(ks)^2$ for $k=2,3$ as in
+the order-$n$ balance. It follows that the coefficients
+of $U_{\rm tri}+I_{\rm tri}/2$ are $-3S_2$ and
+$-17S_3/9$.
+
+Let $H$ now be the Hessian on the full centered triangle
+space, with its bilinear mass pairing $\langle\ ,\ \rangle$.
+Define $L(\sigma)=\sigma^2\operatorname{Id}-2\sigma J-H$,
+and let $Q(v,v)$ denote the quadratic coefficient of the
+internal acceleration along $q_0+\epsilon v$. The
+second-order force equation is
+\[
+ L(2s)w=A^2Q(v,v)+F,\qquad
+ F^+=0,\qquad
+ F_i^-=-b_i/p_i+\sum_j m_j b_j/p_j .
+\]
+The exterior circular components follow from the order
+$\epsilon^2$ relative force in the rotating minus
+equation and $a_i^2=-w_0p_i$. Set
+$E=\langle v,Hv\rangle$ and
+$y=L(-2s)^{-1}Hv$. The adjoint relation for $L$ and the
+expansion of $U_{\rm tri}+I_{\rm tri}/2$ give
+\[
+ \frac{A^2 E}{2}=-3S_2,\qquad
+ A\langle y,F\rangle+A^3 B=-17S_3/9,\qquad
+ B=\langle y+v/3,Q(v,v)\rangle.
+\]
+The factor $1/3$ uses the equality between twice the
+quadratic force pairing and the third derivative of the
+potential. The Hessian pairing $E$ is nonzero by the
+shape mode argument above.
+
+In circular coordinates $H$ has diagonal blocks
+$(3/2)\operatorname{Id}$ and off-diagonal blocks
+$C,\overline C$. Since $L(s)v=0$, the two block equations
+give $Cv^-=-(17/16)v^+$ and
+$\overline C v^+=-(33/16)v^-$. The equation
+$L(-2s)y=Hv$ then gives $y^+=-(23/11)v^+$ and
+$y^-=-5v^-$. Substitute these identities and
+$A^2=-6S_2/E$ into the cubic equation. The resulting
+necessary condition is
+\begin{equation}
+ \sum_{i=1}^3 c_i b_i=0,\qquad
+ c_i=m_i\left(\frac{10 E\, v_i^+}{99p_i}-6B\right).
+ \label{eq:star-cubic-dominance}
+\end{equation}
+
+For the exact bounds, sort the masses, put
+$t=m_3/m_2\in(0,1]$, and write
+\[
+  m_2=\frac{2\beta}{1+t+\sqrt{(1+t)^2-4(1+t+t^2)\beta}},
+  \qquad m_3=t m_2,\qquad m_1=1-(1+t)m_2.
+\]
+The largest mass satisfies $m_1\ge1-2\beta$
+because $\sum_i m_i^2\le m_1$. This selects the
+smaller root in the displayed parametrization.
+For $m_2=b,m_3=c$ and circular differences from
+vertex $1$, the block $C$ is
+\[
+ \frac32
+ \begin{pmatrix}
+   -c+(c-1)\omega & c(\omega+2)\\
+   b(1-\omega) & 1-2b+(1-b)\omega
+ \end{pmatrix}.
+\]
+It follows by differentiating the pair accelerations
+at squared length three. The eigenvalue of
+$C\overline C$ on $v^+$ is $561/256$. The second
+row fixes the plus differences as
+\[
+ (v_2^+-v_1^+,v_3^+-v_1^+)=
+ \left(t\frac{c-1+b(\omega+1)}{(1-b)(\omega+1)-c},\,1\right).
+\]
+The minus differences then follow from
+$\overline C v^+=-(33/16)v^-$. Subtract the
+mass means to recover the centered mode.
+
+The verifier \path{star_resonance.py} checks the strict
+inequality
+\[
+ \frac{|c_1/t|}{\sqrt{|p_1|}}>
+ 2\left(\frac{|c_2/t|}{\sqrt{|p_2|}}+
+        \frac{|c_3/t|}{\sqrt{|p_3|}}\right)
+\]
+on all 256 intervals $[k/256,(k+1)/256]$, using
+outward-rounded real and complex ball arithmetic.
+The apparent factor at $t=0$ cancels analytically.
+The first two centered mode entries in each
+circular component are divisible by $t$, and the
+third entry carries the mass $m_3=t m_2$ in the
+pairings. This permits evaluation of $E/t$ and $B/t$
+through that endpoint. For the quadratic force
+in the check, a side with differences
+$d^\pm,v^\pm$ has squared-distance linear term
+$\delta=d^+v^-+d^-v^+$. Its inverse-cube coefficient
+at order two is $-v^+v^-/2+5\delta^2/24$,
+in addition to its order-one coefficient $-\delta/2$.
+The verified inequality excludes
+\eqref{eq:star-cubic-dominance} for all exterior
+signs. Thus the three inner masses must agree
+at every noncollinear star of common pole order.
 
 \section{Applying the star calculation to degree twelve}
 \label{sec:degree-twelve-star}
