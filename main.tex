@@ -46,8 +46,8 @@ parallelogram result permits any
 positive masses that match across each opposite pair.
 Any irreducible algebraic curve carrying a nonconstant squared-distance
 orbit has degree divisible by four and at least eight. For four equal
-masses every multiple of four from eight through thirty-six is
-excluded. The lower bound is forty.
+masses every multiple of four from eight through forty is
+excluded. The lower bound is forty-four.
 At degree twelve every positive mass
 vector requires at least three distances to vanish together at a finite complex point
 of the normalized curve. For four equal masses, no distance can vanish
@@ -15859,6 +15859,145 @@ Every infinity pair is now simple, so
 Section~\ref{sec:reduced-equal-mass-cycles}
 leaves only cycles with at least one
 different-center pair, in every degree.
+
+\section{Excluding degree forty for four equal masses}
+\label{sec:degree-forty-exclusion}
+
+There are ten simple cycles by
+Section~\ref{sec:no-repeated-equal-mass-infinity}.
+At least one has coincident leading centers,
+since the all-different-center count is
+divisible by three. Let $q$ count the
+coincident-center cycles. The angular
+invariant is $J_d$, and the quantities
+$m,p,e,F_i,h_i$ are as in the preceding
+degree counts.
+
+The true-pair exceptions at finite zeros
+cannot occur. Their two adjacent maximum
+orders are at least eighteen, and the
+edge joining their other endpoints has
+order at least fifteen. These three
+edges belong to different complementary
+groups. Their group multiplicities would
+be at least nine, nine and eight, beyond
+the total twenty. Thus the weighted
+finite count applies and gives $W\le24$,
+since some group has $m\le6$. Then
+$12e\le W+A_g\le32$ gives $e\le2$ and
+$q\le3$.
+
+If $q=1$, the group bounded there has
+$m\ge8$. Each of the two other groups
+would have a nonzero $F$ with pole degree
+at most $2m+2$ and at least $4(10-m)$
+zeros at bounded different-center pairs.
+Both would need $m\ge7$, exceeding the
+total twenty.
+
+If $q=3$, then each group has $e=2$ and
+is bounded at one coincident-center pair.
+Each has $m\ge6$, so at least one has
+$m=6$. That group has four polar
+different-center pairs. The degree-four
+shifted ratio of Section~\ref{sec:degree-thirty-six-supports}
+again implies that $h(1+f^2)/(1+f)^2$
+is constant. Its first-order consequences
+at the bounded different-center pairs
+give $S=0$ there. There are three such
+pairs among the seven different-center
+cycles. Thus the total distance sum has
+at most eight poles counted with degree,
+while its difference from the common
+coincident-center limit vanishes to order
+at least two at the six coincident-center
+points. This would make it constant,
+violating the physical potential as in
+the degree-thirty-six argument.
+
+\paragraph{Two cycles bounding the same group.}
+Let $\mathcal C$ be the sum of the two
+coincident-center pairs and $\mathcal D$
+the sum of the eight different-center
+pairs. If both coincident-center cycles
+bound the same group, it has $p\ge8$
+from its bounded sum subtraction, so
+it is polar at all eight other pairs.
+The other groups have $e=2$ and $m\ge6$
+each, hence $m=6$ by the total twenty.
+For either of these groups let $B_i$ be
+the sum of its four bounded different-center
+pairs. The pole and zero counts are exact:
+\[
+ \operatorname{div}(F_i)=3B_i-\mathcal D-2\mathcal C,
+ \qquad
+ \operatorname{div}(h_i)=B_i-\mathcal D+2\mathcal C.
+\]
+For $F_i$ its sixteen zeros at bounded
+pairs exhaust its pole degree. For $h_i$
+its eight zeros at the coincident-center
+pairs exhaust its pole degree.
+Thus $(F_i/F_j)/(h_i/h_j)^3$ is a real
+constant for the two groups. At a
+coincident-center pair $F_i/F_j$ tends
+to $-1$, while the cube of $h_i/h_j$
+has a nonreal limit by
+Section~\ref{sec:no-repeated-equal-mass-infinity}.
+This gives a contradiction.
+
+\paragraph{Two cycles bounding different groups.}
+Label the pair bounding group $i$ as
+$C_i$ for $i=1,2$, so group $3$ is
+polar at both. The bounds on $m+e$ and
+on $p$ give $m_1,m_2\ge7$ and $m_3\ge6$.
+Hence equality holds. The numbers of
+bounded different-center pairs are two,
+two and four. Write $B_i$ for their
+divisors, so $B_1+B_2+B_3=\mathcal D$.
+As above, $F_3$ and $h_3$ have the
+exact divisors $3B_3-\mathcal D-2\mathcal C$
+and $B_3-\mathcal D+2\mathcal C$.
+
+For $i=1,2$, subtract the real lengths
+$r_{i,*},b_{i,*}$ at $C_i$ and form
+$T_i=(r_i-r_{i,*})^2+(b_i-b_{i,*})^2$.
+It vanishes to order at least eight
+at both points of $C_i$, has a double
+pole at each point of the other pair
+$C_j$, and at most simple poles at its
+six polar different-center pairs, since
+the leading squares are opposite there.
+The sixteen zeros at $C_i$ exhaust
+its pole degree. Thus
+\[
+ \operatorname{div}(T_i)=8C_i-2C_j-\mathcal D+B_i.
+\]
+Combining the four divisors shows that
+$T_1T_2 F_3/h_3^2$ is a nonzero real
+constant.
+
+At $C_1$, the polar crossing coefficients
+have the notation of
+Section~\ref{sec:no-repeated-equal-mass-infinity},
+with $b/a=\rho=\pm i$. The product of
+the leading coefficients of $T_2,F_3$
+is $-4a^4$. The two fourth-order bounded
+distance corrections in group $1$ are
+real multiples of $a^{-4}$, at least
+one nonzero. Thus the leading coefficient
+of $T_1$ is $a^{-8}M$ for a positive
+real $M$. The leading coefficient of
+$h_3$ at order two is
+$-2T^2a^{-2}(\pm C+\rho D)$ in the same
+phase notation. The constant therefore
+has value $-M/(T^4(\pm C+\rho D)^2)$,
+which is nonreal because $C,D$ are real
+and nonzero. This ends the last case.
+
+Degree forty is excluded. Any nonrigid
+equal-mass orbit with a one-dimensional
+squared-distance closure has degree at
+least forty-four.
 
 \section{Bounds on the orders of distance zeros at infinity}
 \label{sec:extremal-infinity-zero-orders}

@@ -1099,6 +1099,20 @@ def verify_simple_coincident_center_phase():
             "the cube of the polar sum ratio is nonreal at the required angles")
 
 
+def verify_ten_cycle_divisor_identities():
+    first_cycle, second_cycle, different_cycles, first_bounded, second_bounded = symbols(
+        "first_cycle second_cycle different_cycles first_bounded second_bounded"
+    )
+    coincident_cycles = first_cycle+second_cycle
+    third_bounded = different_cycles-first_bounded-second_bounded
+    first_shift = 8*first_cycle-2*second_cycle-different_cycles+first_bounded
+    second_shift = 8*second_cycle-2*first_cycle-different_cycles+second_bounded
+    corrected_square_sum = 3*third_bounded-different_cycles-2*coincident_cycles
+    distance_sum = third_bounded-different_cycles+2*coincident_cycles
+    require(expand(first_shift+second_shift+corrected_square_sum-2*distance_sum) == 0,
+            "the second arrangement of ten cycles gives a constant divisor ratio")
+
+
 def verify_cycle_index_ratio():
     pole, ratio = symbols("pole ratio", nonzero=True)
     slow_index = ratio*pole
@@ -1262,6 +1276,7 @@ if __name__ == "__main__":
     verify_coincident_cycle_product_sum()
     verify_adjacent_maximal_force_orders()
     verify_simple_coincident_center_phase()
+    verify_ten_cycle_divisor_identities()
     verify_cycle_index_ratio()
     verify_normalization_pole_obstructions()
     verify_second_cycle_correction()
