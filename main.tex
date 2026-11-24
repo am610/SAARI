@@ -65,7 +65,8 @@ first ten inertia tests at an asymmetric equal-mass configuration and
 the first thirteen at an asymmetric unequal-mass configuration. We give
 necessary conditions at the largest pair separation and at the fastest
 change in squared separation. The latter selects a rank-two velocity
-chart on any nonrigid equal-mass orbit.
+chart on any nonrigid equal-mass orbit and excludes all symmetric
+collinear shapes at that selection.
 
 \section{The derivative test}
 
@@ -3817,6 +3818,72 @@ Hence saturation needs a negative $\nu$ and nonzero affine velocity
 $\sum_i\Delta_i w_i$. In particular the rate comparison inequality
 is strict whenever the multiplier $\nu$ is nonnegative.
 
+\paragraph{Exclusion of all symmetric collinear shapes at the rate extremum.}
+For four unit masses write the positions along the line as
+$(-1,-s,s,1)$, $0<s<1$. At a noncentral shape the position and force
+rows span the centered axial subspace odd under label reversal.
+Thus the first and third inertia conditions force the axial
+velocities to have the form $(c,-c,-c,c)$. A positive maximum
+absolute pair rate requires $c\ne0$. The fastest pairs are exactly
+$13$ and $24$, with opposite rates of equal magnitude. Their
+axial speeds have equal squares and their force contributions
+to the squared-distance acceleration agree.
+
+Write the transverse velocities as $(d+p,-d+q,-d-q,d-p)$.
+The two tied acceleration equations force
+$(2d+p+q)^2=(-2d+p+q)^2$, hence $d(p+q)=0$. Put
+\[
+ \alpha(s)=\frac{(1+s)(1+s^{-2})/4+2/(1+s)}{U},
+\]
+where $U$ is the potential of these positions. The numerator
+is the negative force contraction with the reference separation
+for either of the tied pairs. In homogeneous velocities the common
+acceleration equation equates the squared relative velocity to
+$\alpha K$, where $K$ is the squared centered velocity. Let $G_n$
+denote the potential Taylor coefficient of order $n$ using
+effective gravity $K/U$. At physical velocities these are the
+inertia conditions of order $n+2$, by the Lagrange--Jacobi identity.
+
+When $d=0$, put $r=p+q$, $t=p-q$. The acceleration equation is
+$(1-\alpha)(4c^2+r^2)-\alpha t^2=0$. The reflection across the
+vertical axis with reversed labels and time reversal leaves
+this state invariant. The odd potential coefficients vanish.
+For $\alpha<1$, the acceleration equation gives
+$4(1-\alpha)c^2=\alpha t^2-(1-\alpha)r^2$ and $t\ne0$.
+Substituting for $c^2$ in $G_2,G_4,G_6$ gives binary forms in
+$r,t$ of degrees two, four and six, with coefficients rational
+in $s$. The file \path{symmetric_collinear_rate.py} reconstructs
+them and clears denominators, whose only roots in $0<s<1$ occur
+at $\alpha=1$. With $t=1$, the two resultants of the quadratic
+against the quartic and sextic have degrees 98 and 146 in $s$.
+Their greatest common divisor, up to a constant, is
+\[
+ s^8(s-1)^6(s+1)^8
+ \bigl(s^4-2s^3+8s^2+2s-1\bigr)^4
+ \bigl(s^7+6s^5-s^4+25s^3+2s^2-1\bigr)^2 .
+\]
+The quartic vanishes at $\alpha=1$, and the last factor
+is the central-configuration equation from
+Section~\ref{sec:equal-central}. Thus this branch has no
+noncentral solution for $\alpha<1$ through inertia order eight.
+
+When $p+q=0$, use $r=d$, $t=p$. The acceleration equation is
+$(1-\alpha)(c^2+r^2)-\alpha t^2=0$. The exact cubic coefficient
+is $G_3=-48crt/(1-s)^4$. For $\alpha<1$ the acceleration
+equation and $c\ne0$ force $t\ne0$, so $G_3=0$ gives $r=0$
+and returns to the $d=0$ branch. In either branch $\alpha>1$
+is impossible from the acceleration equation. At $\alpha=1$
+one has $t=0$ in both branches. The verifier isolates the
+single quartic root in $0<s<1$. On $t=0$, write
+$G_2=a_2 c^2+b_2 r^2$ and
+$G_4=a_4 c^4+b_4 c^2r^2+c_4 r^4$. Exact polynomial sign tests
+on the isolating interval give $b_2\ne0$ and
+$a_4 b_2^2-b_4 a_2b_2+c_4 a_2^2>0$ for both branches.
+After solving $G_2=0$, this makes $G_4$ positive for $c\ne0$.
+The central shape is excluded separately by its pointwise
+rigidity theorem. This completes the entire symmetric collinear
+stratum for the rate-extremum selection.
+
 \paragraph{Uniform regularity for the equal-mass selection.}
 Normalize to unit inertia and consider the set of states on all
 hypothetical nonrigid constant-inertia trajectories. It is bounded
@@ -3846,6 +3913,14 @@ It too is bounded uniformly away from zero. Thus the equal-mass
 selection admits a finite collection of regular velocity charts
 with controlled divisions by $\sigma$ and a rank-two pivot. These
 compactness bounds are qualitative.
+
+The selected states themselves, with a fixed reference pair, form
+a closed subset of the compact candidate phase space. Indeed their
+all-time pair-rate bound is an intersection of closed inequalities,
+one for each time and pair, by continuous dependence of the complete
+flow. The symmetric collinear exclusion therefore separates the
+selected shapes uniformly from that closed geometric stratum at
+unit inertia.
 
 \section{Certified states passing high-order inertia tests}
 \label{sec:high-order-witnesses}
