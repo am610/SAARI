@@ -44,6 +44,9 @@ open-neighborhood exclusions through order sixteen or lower. Together
 with a force bound near collisions, they give a uniform gap from the
 maximum normalized angular momentum for every nonrigid state passing
 the first sixteen conditions.
+For any fixed positive mass vector, normalized constant-inertia
+trajectories cannot accumulate at a configuration with exactly one
+colliding pair and two distinct exterior bodies.
 In the unrestricted problem, certified changing-shape states pass the
 first ten inertia tests at an asymmetric equal-mass configuration and
 the first thirteen at an asymmetric unequal-mass configuration. We give
@@ -1685,6 +1688,134 @@ pair distances identically. This follows from analyticity and finiteness
 of the permutations. At a noncollinear point the permutation determines
 a unique orthogonal symmetry and its orientation type is locally
 constant. The preceding arguments then force rigid rotation.
+
+\section{Exclusion of isolated binary collision limits}
+\label{sec:isolated-binary}
+
+Fix four positive masses. Consider any sequence of centered
+constant-inertia solutions with \(I=1\), evaluated at a time set to zero
+in each solution. A limit of these configurations cannot have exactly
+one coincident pair and two other distinct bodies. This is a statement
+about whole solutions and their limits across different energies.
+
+\paragraph{A time interval for separated clusters.}
+Partition the masses into fixed clusters with centers \(Q_A\) and
+total masses \(M_A\). The decomposition of inertia is
+\[
+ I=I_{\rm out}+I_{\rm in},\qquad
+ I_{\rm out}=\sum_A M_A|Q_A|^2,\qquad
+ I_{\rm in}=\sum_A\sum_{i\in A}m_i|q_i-Q_A|^2.
+\]
+Suppose the gaps between bodies in different clusters are at least
+\(D>0\) at time zero, and \(I_{\rm in}(0)\to0\) along the sequence.
+Reverse time if needed so that \(I_{\rm out}'(0)\ge0\). There is a fixed
+time interval \([0,T]\) on which the gaps stay at least \(D/2\), and the
+cluster center velocities on that interval are uniformly bounded.
+
+Indeed, use the mass norm \(\|Q\|_M^2=\sum_A M_A|Q_A|^2\). Up to the
+first time a gap reaches \(D/2\), the internal forces cancel in each
+center's acceleration, so \(\|\ddot Q\|_M\le A_0\) for a fixed \(A_0\).
+Then \(\|Q(t)-Q(0)-t\dot Q(0)\|_M\le A_0t^2/2\). Because
+\(\|Q(t)\|_M\le1\) and \(\langle Q(0),\dot Q(0)\rangle_M\ge0\), this
+gives, with \(B(t)=I_{\rm in}(0)+A_0t^2+A_0^2t^4/4\),
+\[
+ t^2\|\dot Q(0)\|_M^2\le B(t),\qquad I_{\rm in}(t)\le B(t).
+\]
+For the second inequality, compare \(\|Q(0)+t\dot Q(0)\|_M^2\) with
+\(\|Q(t)\|_M^2+A_0t^2+A_0^2t^4/4\). Consequently each body moves by
+at most \((2\sqrt{B(t)}+\sqrt{I_{\rm in}(0)}+A_0t^2/2)/\sqrt{m_{\min}}\)
+from its initial position. Choose \(T>0\) small enough that this is
+strictly below \(D/4\) on \([0,T]\) for all sufficiently large elements
+of the sequence. A gap cannot reach \(D/2\) before \(T\). The estimate
+at \(T\) bounds \(\dot Q(0)\), and integration of the center
+accelerations bounds their velocities throughout the interval.
+
+\paragraph{The fast motion of an isolated pair.}
+Suppose the limit consists of the pair \(1,2\) and two separated
+singletons. Apply the interval estimate to these three clusters. Put
+\[
+ a=m_1+m_2,\qquad k=m_1m_2,\qquad \nu=k/a,\qquad
+ x=q_1-q_2,\qquad r=|x|.
+\]
+The moment of inertia and potential split as
+\[
+ I=\|Q\|_M^2+\nu r^2,\qquad U=k/r+W(Q,x).
+\]
+The function \(W\) is the potential of the pairs joining different
+clusters. Each solution has constant \(U\). Since the crossing
+distances are bounded below, \(W\) stays bounded, and \(U\to\infty\)
+implies \(r\to0\) uniformly on \([0,T]\).
+The expansion in the binary displacement is
+\[
+ W(Q,x)=W_0(Q)+W_2(Q,x)+O(|x|^3),\qquad
+ W_2(Q,x)=\frac{\nu}{2}x^{\mathsf T}\mathcal H(Q)x.
+\]
+Here \(W_0\) is the Newtonian potential of the three cluster centers
+with masses \((a,m_3,m_4)\). The absence of a linear term follows from
+the mass center of the binary. The matrix \(\mathcal H(Q)\) is the
+Hessian of the exterior potential per unit mass at that center.
+Thus the center accelerations are \(\nabla_M W_0+O(r^2)\).
+The uniform velocity bounds and the lower bound on the gaps give a
+subsequence for which the centers converge in \(C^2\) on \([0,T]\) to
+a three-body Newtonian solution \(Q_*\), with inertia one.
+
+Fix \(t_0\) in the open interval. Write \(d=r(t_0)\) for each member of
+the sequence and set \(t=t_0+d^{3/2}\tau\), \(X_d(\tau)=x(t)/d\).
+Constancy of \(U\) and boundedness of \(W\) imply \(|X_d|\to 1\) on
+bounded \(\tau\) intervals. The relative equation gives
+\(X_d''=-aX_d/|X_d|^3+O(d^3)\), where these derivatives are in \(\tau\).
+The scaled initial velocities are bounded by \(2T_{\rm kin}=U\), with
+\(T_{\rm kin}\) the kinetic energy. After a subsequence, the binary
+therefore converges in \(C^2\) on bounded fast-time intervals to a unit
+circle \(X_*\) with angular speed of magnitude \(\sqrt a\).
+
+\paragraph{A necessary condition on the exterior Hessian.}
+The homogeneity degrees in \(Q\) of \(W_0\) and \(W_2\) are \(-1\)
+and \(-3\), respectively. Put \(S=\|\dot Q\|_M^2-W_0(Q)\). The outer
+inertia satisfies \(I_{\rm out}''=2S-6W_2+O(r^3)\), with derivatives
+in physical time. From \(r^2=k^2/(U-W)^2\) one obtains
+\[
+ (r^2)''=\frac{2r^3}{k}W''+\frac{6r^4}{k^2}(W')^2.
+\]
+On the fast interval the slow part \(S\) equals an affine function of
+\(\tau\) up to \(o(d^2)\). In fact,
+\(S'=\langle\dot Q,\nabla_M W_0\rangle_M+O(d^2)\), and the displayed
+leading term has uniformly bounded time derivative, so the error
+after subtracting the affine approximation is
+\(O(d^3+d^{7/2})\) for bounded \(\tau\).
+Also \(W'=O(1)\), since the exterior derivative in \(x\) is \(O(r)\)
+and the binary speed is \(O(d^{-1/2})\). In fast time the second
+derivative of \(W_0(Q)\) is \(O(d^3)\), and the Taylor remainder in
+\(W\) is \(O(d^3)\) in \(C^2\) on the same interval. Hence, writing
+\(Y(\tau)=W_2(Q_*(t_0),X_*(\tau))\), one has
+\(W_2(Q,x)/d^2\to Y\) and \(dW''\to Y''\), where \(Y''\) is in fast
+time. The equation \(I''=0\), divided by \(d^2\), now says that
+\(-6Y+(2/a)Y''\) is a limit of affine functions and is itself affine.
+
+On the limiting circle, the nonconstant part of \(Y\) is a sinusoid at
+twice the binary frequency. Its coefficient in \(-6Y+(2/a)Y''\) is
+\(-14\) times its coefficient in \(Y\). Thus it must vanish, giving
+\(\mathcal H(Q_*(t_0))\) proportional to the identity. This applies at
+every interior time of the limiting outer solution.
+
+Let \(R_3,R_4\) be vectors from the binary center to the singletons, and
+\(e_j=R_j/|R_j|\). The two terms of the exterior Hessian are
+\(m_j|R_j|^{-3}(3e_je_j^{\mathsf T}-1_2)\) for \(j=3,4\).
+Their traceless parts cancel precisely when
+\(m_3/|R_3|^3=m_4/|R_4|^3\) and \(e_3\perp e_4\). The outer triangle
+therefore has a right angle at the binary center and has a fixed
+side ratio on the interval. Its fixed inertia fixes the scale. Angular
+momentum then gives uniform rotation, so the limiting outer solution
+must be a relative equilibrium. A noncollinear three-body central
+configuration has equal pair distances. This follows by subtracting
+two central force equations and taking the component perpendicular
+to that pair, which equates the other two reciprocal cubes.
+The right angle contradicts this requirement, proving the exclusion.
+
+For four masses at normalized inertia, the other possible collision
+limits have two coincident pairs or a coincident triple and a separate
+body. The isolated binary exclusion leaves those two cases at the
+collision boundary.
 
 \section{Polynomial flow for the remaining configurations}
 \label{sec:gram-flow}
