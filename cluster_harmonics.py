@@ -212,6 +212,29 @@ def verify_two_adjacent_pole_coefficients():
             "First potential correction for two adjacent maximal poles")
 
 
+def verify_force_free_mixed_response():
+    kappa, force = sp.symbols("kappa force", nonzero=True)
+    derivative = sp.diag(2*kappa, -kappa)
+    response = derivative.inv()*sp.Matrix([force/2, sp.I*force/2])
+    pairing = (response.T*derivative*response)[0]
+    require(response[0]+sp.I*response[1] == 3*force/(4*kappa)
+            and pairing == 3*force**2/(8*kappa),
+            "The first force-free shape response has nonzero plus component and potential")
+
+
+def verify_adjacent_mixed_finite_edge():
+    chi, h, f = sp.symbols("chi h f", positive=True)
+    potential = f*(chi+2-chi*h)/2
+    angular_energy = f*(chi+2+chi*h)/(2*(chi+1))
+    inner_energy_factor = chi*(chi+2)
+    require(sp.cancel(potential-(1+inner_energy_factor)*angular_energy
+                      +inner_energy_factor*f*(1+h)/2) == 0,
+            "Inertia and kinetic energy at the finite fourth edge")
+    strict_gap = f*chi*(chi+2)*(1-h)/(2*(chi+1))
+    require(sp.cancel(potential-angular_energy-strict_gap) == 0,
+            "The strict kinetic gap forces the center ratio below one")
+
+
 def verify_two_binary_multipoles():
     a, b, z = sp.symbols("a b z")
 
@@ -254,6 +277,8 @@ if __name__ == "__main__":
     verify_weaker_star_response()
     verify_weaker_path_response()
     verify_two_adjacent_pole_coefficients()
+    verify_force_free_mixed_response()
+    verify_adjacent_mixed_finite_edge()
     verify_radial_coefficients()
     verify_two_binary_multipoles()
     verify_weighted_binary_potential()

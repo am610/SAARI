@@ -313,26 +313,17 @@ def verify_equilateral_star_masses():
 
 
 def verify_mixed_infinity_mass_conditions():
-    """Check the centered spectrum and properness of the mixed mass restrictions."""
-    m1, m2, m3 = masses = symbols("m1:4", positive=True)
-    k12, k13, k23 = symbols("k12 k13 k23")
-    weights = {(0, 1): k12, (0, 2): k13, (1, 2): k23}
-    laplacian = Matrix(3, 3, lambda i, j: -masses[j]*weights[tuple(sorted((i, j)))] if i != j else 0)
-    for i in range(3):
-        laplacian[i, i] = -sum(laplacian[i, j] for j in range(3))
-    determinant = sum(laplacian.extract([i, j], [i, j]).det() for i in range(3) for j in range(i+1, 3))
-    expected = sum(masses)*(m1*k12*k13+m2*k12*k23+m3*k13*k23)
-    require(expand(determinant-expected) == 0, "Determinant in the centered triangle at a mixed pole")
-
-    x, y, q = symbols("x y q")
-    reciprocals = (x, y, -x-y)
-    inertia = sum(reciprocals[i]**2*reciprocals[(i+1)%3]**2 for i in range(3))
-    trace = 2*sum(value**3 for value in reciprocals)
-    determinant = 3*sum((reciprocals[i]*reciprocals[(i+1)%3])**3 for i in range(3))
-    require(expand(inertia-(x*x+x*y+y*y)**2) == 0, "Equal-mass null inertia condition")
-    spectral_remainder = rem(expand((determinant-q*trace**2).subs(x, 1)), y*y+y+1, y)
-    require(expand(spectral_remainder-9*(1-4*q)) == 0,
-            "Equal masses do not satisfy the distinct mixed-star spectrum")
+    """Check the mixed-star energy sign and the exceptional adjacent mass condition."""
+    n, s = symbols("n s", positive=True)
+    inertia, left, right = symbols("B Aplus Aminus")
+    a, b = -2*n, 2*n+2*s
+    coefficients = solve((left+right-inertia, s*(right-left)-(b-a)*inertia), (left, right))
+    kinetic = (a*(b+s)*left+(a+s)*b*right).subs(coefficients)
+    require(expand(kinetic-inertia*(4*n*n+4*n*s+3*s*s)) == 0,
+            "The angular and inertia constraints fix the mixed-star inner kinetic energy")
+    center_factor = 1-4*(4*n*n+4*n*s+3*s*s)/(9*s*s)
+    require(cancel(center_factor+(16*n*n+16*n*s+3*s*s)/(9*s*s)) == 0,
+            "The mixed-star potential coefficient is negative")
 
     omega = symbols("omega")
     cubic_phase = omega**2+omega+1

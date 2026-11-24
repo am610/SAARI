@@ -39,9 +39,10 @@ pole gives opposite signs for the same fourth-order length correction
 in the binary equation and the conservation laws. This excludes
 the whole equal-mass curve case in every degree. Uniform collision
 estimates and the equal-mass proof give the open neighborhood in
-Section~\ref{sec:near-equal-saari}. For generic masses, every complex
-infinity point of a remaining curve has four common-order poles and
-two finite nonzero complementary distances. The angular momentum
+Section~\ref{sec:near-equal-saari}. For all positive masses, every
+complex infinity point of a remaining curve has four common-order
+poles and two finite nonzero complementary distances. For generic
+masses the angular momentum
 identifies the same bounded pairs at every such point, so both
 distances are constant. Section~\ref{sec:generic-mass-saari} completes
 the proof from the two fixed disjoint distances. The remaining mass
@@ -10850,16 +10851,13 @@ pole, the polar derivative argument of
 Section~\ref{sec:unequal-curve-polar-time}
 excludes it.
 
-\section{Mixed zeros and poles for generic positive masses}
+\section{No mixed zeros and poles for positive masses}
 \label{sec:generic-mixed-infinity}
 
-Outside a proper algebraic subset of the positive mass
-space, no infinity point on an orbit curve has a length
-tending to zero. Thus all infinity points for these
-masses have four common-order poles and two finite
-nonzero complementary lengths. Here the algebraic subset
-can depend on the uniform curve degree bound, and the
-restrictions below give its defining types.
+For every positive mass vector, no infinity point on
+an orbit curve has a length tending to zero. Thus all
+infinity points have four common-order poles and two
+finite nonzero complementary lengths.
 
 \paragraph{Time and angle orders at mixed points.}
 Let $n$ be maximal pole order and $s$ maximal zero
@@ -11136,21 +11134,188 @@ on $24,34$ are equal and the
 leading plus coordinate of $4$
 is zero, so $m_2=m_3$.
 
-When the fourth edge has a pole,
-the center force tends to zero and
-$W=W_0+V(t-t_0)+o((t-t_0)^2)$.
-The order-$2s$ inertia balance gives
-$\mu V^2=-s^2B_0/T^2$. The kinetic
-and angular momentum balances then give
+In this strict case the remaining
+orders can be restricted further.
+Put $\ell=3m-2n+s>0$. The normalized
+force at the leading triangle is zero.
+The normalized external force first
+enters in minus at order $\ell$, on
+vertex $4$ with its mass mean subtracted.
+Its projection onto the leading
+collinear label line is exactly zero,
+since the leading label vector has
+entry zero at $4$. The two maximal
+edges cannot supply a force in that
+line through order $s$.
+The normalized leading acceleration
+lies on the line and has order $s$
+by $k=1-s$. The force calculation in
+Section~\ref{sec:force-free-mixed-shape}
+then gives $\ell<s$. The first
+shape displacement of order $\ell$
+responds to a pure minus force.
+Its plus component at vertex $4$
+is nonzero, and the first normalized
+inner potential correction is quadratic
+and nonzero. Constancy of the physical
+potential therefore requires $2\ell\ge s$,
+since the normalized inner potential
+has the physical factor $z^{-s}$.
+On the other hand the normalized force
+projection onto the collinear label
+line starts at order $2\ell$.
+It must supply the acceleration at
+order $s$, hence $2\ell=s$.
+
+If $m>0$, the first nonzero coefficient
+of the normalized plus coordinate of
+vertex $4$ has order $2(n-m)$, by the
+weak pole square and bounded center
+separation. The forced response gives
+the same order $\ell$. Combining
+$\ell=s/2=2(n-m)$ with
+$\ell=3m-2n+s$ gives $m=0$,
+a contradiction. Thus the strict
+case requires the fourth edge finite
+and $s=4n$.
+
+In the balanced case $3m=2n-s$,
+a pole on edge $14$ would give
+$X_4=O(z^{2(n-m)})=O(z^{s+m})$.
+Thus $X_4$ vanishes through order $s$.
+The normalized plus force at vertex $4$
+also vanishes through that order,
+because the leading acceleration is
+proportional to the leading plus
+vector and the external plus force
+has higher order. By centering,
+$X_3/X_2=-m_2/m_3$ through order $s$.
+The force at $4$ therefore requires
+equality of the normalized inverse
+cubes on $24,34$ through that order.
+The difference identity for the
+minus components then keeps all
+three squared-length ratios fixed
+through order $s$, as in the leading
+calculation. Both the plus vector
+and its force matrix are proportional
+to their leading values through
+order $s$, so the inner plus force
+vanishes even at order $s$.
+This contradicts the nonzero leading
+plus acceleration at that order.
+Hence the balanced case also requires
+the fourth edge finite, with $s=2n$.
+
+\paragraph{The finite fourth edge violates the real potential bound.}
+Let $d$ be its limiting signed
+length, $C_0=m_1m_4$, and
+$\chi=2n/s$. The balanced and strict
+cases have $\chi=1$ and $\chi=1/2$,
+respectively. In both cases let
+$w=W^-(0)$ and let $x_4$ be the
+limit of the inertial plus coordinate
+of vertex $4$ in the inner center.
+Then $w x_4=I/\mu-d^2$.
+
+In the balanced case all normalized
+inner squared ratios are constant
+below order $s$. Indeed $X_4=O(z^s)$,
+and the plus equation at $4$ keeps
+the inverse cubes on $24,34$ equal
+through lower orders. The small
+minus differences then keep the
+third ratio fixed as well. A
+holomorphic scale and circular
+change makes the normalized shape
+constant through those lower orders.
+The leading normalized internal
+force is the negative of the
+centered exterior minus force.
+The first inner potential coefficient,
+at normalized order $s$, is its
+pairing with the shape change.
+It equals $-C_0 w x_4/(2d^3)$.
+The factor $1/2$ is the circular
+mass pairing. In the strict case
+the normalized force vanishes
+at leading order. The first shape
+response to the exterior minus
+force occurs at order $s/2$ and
+the potential coefficient is
+one-half its force pairing.
+This gives $-C_0 w x_4/(4d^3)$.
+Scaling and circular changes
+have unit leading factors and
+leave these first coefficients
+unchanged. Since exterior poles
+give no potential at the limit,
+both cases give
 \[
- U=-\frac{(2n+s)^2B_0}{T^2},
- \qquad
- \frac{L^2}{IU}=\frac{s^2}{(2n+s)^2}.
+ U=\frac{C_0}{2d}(\chi+2-\chi h),
+ \qquad h=\frac{I}{\mu d^2}.
 \]
-These restrictions leave only the
-exceptional mass surface
+
+The finite-edge force at the center
+has the limiting pairing
+$\mu W_0\cdot\ddot W_0=-C_0(1+h)/(2d)$.
+Indeed the force is proportional
+to the finite exterior difference
+on $14$, whose minus component
+tends to $-w$ and whose plus
+component tends to $-d^2/w$.
+The order-$2s$ center inertia
+balance and limiting kinetic
+energy give
+\[
+ -\frac{s^2 B_0}{T^2}
+ =\frac{L^2}{I}-\frac{C_0(1+h)}{2d},
+ \qquad
+ U=\frac{L^2}{I}
+       -\chi(\chi+2)\frac{s^2 B_0}{T^2}.
+\]
+The first uses the term quadratic
+in $t-t_0$ in $W=W_0+V(t-t_0)
++\ddot W_0(t-t_0)^2/2+o((t-t_0)^2)$.
+The second uses the inner circular
+powers $-\chi s,(\chi+2)s$.
+Elimination gives
+\[
+ \frac{L^2}{I}
+ =\frac{C_0}{2d}\frac{\chi+2+\chi h}{\chi+1}.
+\]
+Thus $U+(\chi+1)L^2/I=C_0(\chi+2)/d>0$,
+so $d>0$. The strict nonrigid
+inequality $U-L^2/I>0$ gives $0<h<1$.
+Consequently
+\[
+ U\sqrt I=C_0\sqrt\mu\,
+         \frac{\sqrt h(\chi+2-\chi h)}{2}
+       <C_0\sqrt\mu .
+\]
+The inequality follows because the
+factor increases to one at $h=1$
+for $\chi=1$ or $1/2$.
+
+On the real orbit every pair satisfies
+$r_{ij}^2\le I/\mu_{ij}$ with
+$\mu_{ij}=m_i m_j/(m_i+m_j)$.
+Let $m_*=\max(m_2,m_3)$ and
+$M_T=m_2+m_3+m_4$. The mass condition
 \eqref{eq:adjacent-mixed-exceptional-mass}
-in the adjacent mixed case.
+gives $m_4\le m_*/4$ and
+$M_T\le9m_*/4$. Thus even the
+potential of the pair with masses
+$m_1,m_*$ gives
+\[
+ U\sqrt I\ge m_1m_*\sqrt{\mu_{1*}}
+ \ge C_0\sqrt\mu\,
+            \frac{m_*}{m_4}\sqrt{\frac{m_*}{M_T}}
+ \ge \frac83 C_0\sqrt\mu ,
+\]
+a contradiction. This excludes all
+adjacent mixed two-pole points for
+positive masses.
 
 \paragraph{Two complementary maximal poles.}
 In fact no mixed point with this support
@@ -11256,71 +11421,211 @@ kernel, because its off-diagonal entries
 are nonzero and it kills constants.
 Consequently its two circular vectors are
 proportional and the limiting triangle
-is collinear. The signed force equations
-on a line then require one of
-$m_1^{-1/2},m_2^{-1/2},m_3^{-1/2}$ to
-be the sum of the other two, as derived
-in Section~\ref{sec:no-equal-mass-infinity-zeros}.
-This is a proper algebraic mass condition
-after squaring twice, and fails at equality.
+is collinear. Its ratios can be taken
+real after a common complex scaling:
+the two force equations on the line
+give real values for both $(y/x)^2$
+and $(1+y/x)^2$, where $x,y$ are the
+two gaps. Their difference makes
+$y/x$ real. Hence the leading inner
+inertia coefficient $B_0$ is nonzero.
+The internal angular momentum and
+time derivative of inertia tend to zero
+since $2s+k-1>0$. The center velocity
+has a finite limit from the conserved
+angular momentum and inertia. As in
+the exceptional adjacent case, the
+inner kinetic energy coefficient
+at order $2s+2k-2$ is nonzero, and
+its vanishing would give $U=L^2/I$.
+Thus $k=1-s$.
 
-At $k=1-3s/2$, the exterior center is
-constant plus a term linear in $t-t_0$
-through order $2s$, since its acceleration
-tends to zero and $t-t_0$ has order $3s/2$.
-Inertia eliminates the linear term of its
-square, so the leading internal inertia
-vanishes. If $u_e$ are the three leading
-internal reciprocal coefficients and
-$w_{ij}=m_i m_j$, this gives the two
-homogeneous equations
-\[
- \sum_e w_e u_e=0,\qquad
- \sum_e w_e\prod_{f\ne e}u_f^2=0 .
-\]
-The weighted internal Laplacian has two
-distinct eigenvalues on the centered space,
-with the ratio of the following positive
-coefficients:
-\[
- A_+=4n^2+3ns,\qquad
- A_-=4n^2+5ns+s^2.
-\]
-They come from the two acceleration powers
-$-2n,2n+2s$. Both external forces have higher
-order than the internal equations at this
-scale. If $T_0,D_0$ denote the centered
-trace and determinant of the Laplacian
-with edge inverse cubes $u_e^3$, then
-$D_0-A_+A_-T_0^2/(A_++A_-)^2=0$.
-Eliminating one coordinate with the linear
-equation and taking the binary homogeneous
-resultant of the other two gives a polynomial
-mass condition for each $(n,s)$.
-The resultant is nonzero at equal masses.
-Indeed any projective solution there of
-the first two equations has all coordinates
-nonzero and all three reciprocal cubes
-equal. The resulting centered force matrix is
-scalar, with nonzero trace and $D_0/T_0^2=1/4$,
-which disagrees with the required ratio.
+In the normalized inner force equation
+the first force must now occur at
+order $s$, with a nonzero coefficient
+on the leading collinear label line.
+In fact its source is the leading
+acceleration on the inertial powers
+$-2n,2n+2s$. The exterior forces have
+normalized orders $3n+3s$ and $n+s$,
+both greater than $s$.
+But the first nonzero force of a
+deformation of a force-free collinear
+triangle lies in the orthogonal shape
+directions, by
+Section~\ref{sec:force-free-mixed-shape}.
+This contradiction excludes the
+force-cancellation branch.
 
-The pole and zero orders $n,s$ are uniformly
-bounded on the signed normalization. On the
-squared-distance curve this follows from the
-uniform degree bound of
-Section~\ref{sec:unequal-curve-polar-time}
-and the degree of each coordinate projection.
-Adjoining the six square roots multiplies
-the degree of a meromorphic function by at
-most $2^6$. Thus only finitely many pairs
-$(n,s)$ enter the resultant restrictions.
-Collecting the finitely many proper mass
-conditions for all label choices gives a
-proper algebraic subset. On its complement
-the classification in
-Section~\ref{sec:maximal-stars-weaker-inner}
-applies at every infinity point.
+It remains to take $k=1-3s/2$. Put
+$\tau=t-t_0$, so $\tau\sim 2Tz^{3s/2}/(3s)$.
+The two exterior acceleration components
+are $O(z^n)$ and $O(z^{3n})$ in the
+inertial frame. Integrating gives
+$W=W_0+V\tau+O(z^{3s+n})$.
+Since the inner inertia starts at order
+at least $2s$, the linear term of the
+exterior squared norm vanishes.
+Consequently $W_0\cdot V=0$ and
+\[
+ I_{\rm tri}=-\mu V^2\tau^2+O(z^{3s+n}).
+\]
+The center angular momentum tends to $L$,
+since the inner angular momentum tends to zero.
+Hence $\mu V^2=L^2/I\ge0$.
+
+Write the centered internal components as
+$z^{a}X(z),z^{b}Y(z)$, with
+$a=-2n$, $b=2n+2s$. The series $X,Y$
+have integral powers through order $s$.
+In fact the frame is Laurent and the
+only possible nonintegral contribution
+to the angular factor is from the term
+$(L/I)\,dt$, whose integral starts at
+order $3s/2>s$. The leading inertia
+coefficient $\langle X_0,Y_0\rangle_m$
+is zero from the center expansion.
+Both leading vectors are nonzero. They
+are independent and nonisotropic: the
+internal plus and minus force multipliers
+are respectively proportional to
+$4n^2+3ns$ and $4n^2+5ns+s^2$ from
+their two acceleration powers. These
+are distinct, so the vectors form two
+orthogonal eigenlines of a self-adjoint
+map on the two-dimensional centered
+mass space.
+
+For the inner angular momentum the
+exterior torque is $O(z^n)$, since the
+largest inner inertial coordinates have
+order $-2n$ and their opposite force
+components have order $3n$.
+Integrating this torque and using
+$L_{\rm tri}=O(z^{s/2})$ gives
+$L_{\rm tri}=O(z^{n+3s/2})$.
+The coefficient of order $j$ in
+$z^{-2s}I_{\rm tri}$ is
+$\sum_{p+q=j}\langle X_p,Y_q\rangle_m$.
+In the similarly normalized angular
+momentum, after factoring out its
+time unit and $z^{s/2}$, the
+corresponding coefficient is
+$\sum_{p+q=j}(a-b+p-q)\langle X_p,Y_q\rangle_m$
+up to a fixed nonzero factor.
+
+For every $0<j<s$, the inertia and
+angular coefficients both vanish.
+Induct on $j$. If all lower $X_p,Y_q$
+lie on their respective leading lines,
+their pairings vanish. At order $j$
+the two coefficient equations then
+give
+$\langle X_j,Y_0\rangle_m=
+\langle X_0,Y_j\rangle_m=0$.
+In the centered two-dimensional
+space this puts $X_j$ on the $X_0$
+line and $Y_j$ on the $Y_0$ line.
+Thus all pairings of two coefficients
+with indices below $s$ vanish.
+
+At order $s$ let
+$A=\langle X_0,Y_s\rangle_m$ and
+$B=\langle X_s,Y_0\rangle_m$.
+The inertia and angular balances
+give
+\[
+ A+B=-\frac{4T^2}{9s^2}\frac{L^2}{I},
+ \qquad s(B-A)=(b-a)(A+B).
+\]
+The limiting doubled inner kinetic
+energy is
+$[a(b+s)A+(a+s)bB]/T^2$.
+All lower pairings vanish by the
+induction. Substituting the angular
+identity, the numerator becomes
+$(4n^2+4ns+3s^2)(A+B)$.
+Adding the limiting doubled center
+kinetic energy $L^2/I$ gives
+\[
+ U=-\frac{L^2}{I}
+      \frac{16n^2+16ns+3s^2}{9s^2}\le0 ,
+\]
+contrary to the positive real
+potential on the orbit. This excludes
+the final mixed star case.
+
+Together with the nonvanishing
+classification of
+Section~\ref{sec:maximal-stars-weaker-inner},
+every infinity point of every remaining
+curve therefore has four common-order
+poles and two finite nonzero
+complementary distances.
+
+\section{Force-free collinear shapes in the mixed limits}
+\label{sec:force-free-mixed-shape}
+
+In the normalized triangle equations at the mixed
+points, suppose the leading plus and minus vectors
+lie on a common nonisotropic centered label line.
+Suppose also that the leading signed force is zero.
+Then the first nonzero force of a deformation
+lies perpendicular to that line in each circular
+component.
+
+Indeed the centered weighted Laplacian has kernel
+equal to the leading label line and a nonzero
+eigenvalue $\kappa$ on the orthogonal label line.
+Choose spatial coordinates with the collinear
+triangle on the horizontal axis. Relative to the
+mass pairing, the derivative of the force along
+the orthogonal label line then has the two spatial
+entries $2\kappa,-\kappa$. They follow by
+differentiating the signed inverse-cube force
+along and across the line. The derivative kills
+the leading label line in each spatial direction.
+
+For a holomorphic normalized shape arc, separate
+the two projections onto the leading line and the
+two shape projections. Divide each circular
+coordinate by its leading-line coefficient,
+normalized to be one initially. This is a
+holomorphic scale change and circular rotation,
+and the signed-force factors are units.
+It puts the leading-line coordinates exactly at
+their limiting values, with the two shape
+projections unchanged to their first nonzero
+order. A shape deformation at first order
+$d$ produces a nonzero force in the shape plane
+at that order, since $2\kappa,-\kappa$ are
+nonzero. The projections of the force onto the
+leading line are quadratic in the shape
+deformation and start no earlier than $2d$.
+The derivative of the normalized potential also
+vanishes at the limit. Its first coefficient
+from the deformation is the force Hessian
+pairing at order $2d$.
+
+If the first prescribed shape force is in one
+circular direction, its linear response has
+nonzero plus projection and nonzero quadratic
+potential coefficient in the case used above.
+For a pure minus force of coefficient $f$,
+its Cartesian components are $(f/2,if/2)$.
+The response under the diagonal derivative
+$(2\kappa,-\kappa)$ has components
+$(f/(4\kappa),-if/(2\kappa))$, giving plus
+coefficient $3f/(4\kappa)$ and Hessian
+pairing $3f^2/(8\kappa)$.
+The signs of the response do not affect the
+quadratic pairing. In the adjacent mixed case
+the orthogonal label vector has a nonzero
+entry at vertex $4$, since the two outer
+entries alone cannot satisfy both centering
+and orthogonality.
+The response coefficients are checked in
+\path{cluster_harmonics.py}.
 
 \section{Rigidity for generic positive masses}
 \label{sec:generic-mass-saari}
@@ -11328,8 +11633,7 @@ applies at every infinity point.
 For every positive mass vector outside a proper algebraic
 subset, the planar Newtonian four-body Saari conjecture
 holds for every collision-free shape and velocity.
-Assume a nonrigid orbit at masses outside the algebraic
-conditions already found, and with no partition into two
+Assume a nonrigid orbit with no partition into two
 pairs having equal masses within each pair. Dimensions
 two and three have been ruled out
 for all positive masses, and dimension zero gives rigidity.
