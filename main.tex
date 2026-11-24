@@ -46,9 +46,9 @@ parallelogram result permits any
 positive masses that match across each opposite pair.
 Any irreducible algebraic curve carrying a nonconstant squared-distance
 orbit has degree divisible by four and at least eight. For four equal
-masses every multiple of four from eight through forty-four is
-excluded. The lower bound is forty-eight.
-At degree twelve every positive mass
+masses we exclude the one-dimensional squared-distance closure in every
+degree. A nonrigid counterexample at equal masses must therefore have a
+two- or three-dimensional squared-distance closure. At degree twelve every positive mass
 vector requires at least three distances to vanish together at a finite complex point
 of the normalized curve. For four equal masses, no distance can vanish
 at a point of the normalized curve where another distance has a pole.
@@ -16987,6 +16987,434 @@ A nonrigid orbit of four equal masses
 with one-dimensional squared-distance
 closure must have degree at least
 forty-eight.
+
+\section{Excluding degrees forty-eight through sixty-four}
+\label{sec:degree-forty-eight-to-sixty}
+
+We use the quotient by both single
+swaps from Section~\ref{sec:coincident-cycle-label-symmetry}.
+Suppose all coincident-center cycles
+bound the same group, called group $0$.
+Let $m_0$ be its polar multiplicity.
+The two single swaps fix its individual
+distances and exchange groups $1,2$.
+Their four-element group acts freely on
+every polar point of group $0$. In fact
+the double swap cannot fix a different-center
+pole because it inverts a polar ratio
+$i$ or $-i$. The single swaps move the
+bounded group there from $1$ to $2$
+or vice versa. They all preserve the
+leading ratio of the two distances in
+group $0$, since those distances are
+fixed individually. Each value $i,-i$
+therefore occurs in orbits of size four.
+Each occurs at $m_0$ points, one per
+conjugate polar pair, so $4$ divides
+$m_0$.
+
+The group also acts freely on every
+finite shared zero of the two distances
+of group $0$. Each of those distances
+is fixed as a function and has a simple
+zero there. A nonidentity stabilizer
+would be an involution with derivative
+$-1$ at the point, incompatible with
+an invariant simple zero. Thus the
+number $2m_0-N/2$ of those zeros is a
+multiple of four. Since $m_0$ is a
+multiple of four, $N$ is a multiple of
+eight whenever only one group is
+bounded at coincident-center cycles.
+
+\paragraph{The occupied group cannot have multiplicity eight if $d\ge12$.}
+Write $Y$ for the quotient by the
+four-element group. Assume $m_0=8$.
+The two distances $r,b$ of group $0$
+have degree four on $Y$. At a chosen
+coincident-center cycle let $C_0$ be
+its image on $Y$, with real limits
+$r_*,b_*$. Each local branch upstairs
+has index two over $C_0$, because the
+double swap fixes it while the single
+swaps exchange the two points. The
+shifted ratio $f=(r-r_*)/(b-b_*)$
+has degree at most two on $Y$ by the
+fourth-order contact upstairs. It
+takes each value $i,-i$ at two distinct
+points on $Y$ by the free action, so
+its degree is two. Let $E$ be its pole
+divisor and let $D_0$ be the four polar
+points of group $0$ on $Y$. Then
+\[
+ \operatorname{div}(b-b_*)=2C_0+E-D_0,
+ \qquad D_0\sim 2E,
+\]
+since its two fibers over $i,-i$ sum
+to $D_0$. It follows that $E\sim2C_0$.
+
+The map $f$ is unramified at $C_0$.
+In fact its first coefficient in the
+quotient parameter $z^2$ is nonzero
+by the fourth- and sixth-order data
+of Section~\ref{sec:degree-forty-four-double-map}.
+To see this, use that section's notation
+and put $L=C_r/(B_4'A_2)$,
+$M=C_b/(B_2'A_4)$ and $\tau=-T^2>0$.
+Then $L>M>0$, and
+\[
+ \frac{G_4^0}{S_4}=\frac{4\tau}{A_2+B_2'},
+ \qquad
+ \frac{G_6^0}{S_6}
+ =\frac{4\tau(L-M)}{(B_4'+A_2)L-(A_4+B_2')M}.
+\]
+The second ratio is strictly smaller
+because $(B_4'-B_2')L>(A_4-A_2)M$.
+Indeed the two factors in parentheses
+are $12+4\theta$ and $12-4\theta$.
+Thus the bounded coefficient vectors
+at orders four and six are independent,
+by the nonsingular system for their
+square and reciprocal sums. The
+coefficient of $z^2$ in $f$ is therefore
+nonzero.
+
+If $Y$ had positive genus, a degree-two
+divisor with two independent sections
+would have exactly two by Riemann--Roch
+and Clifford's inequality. Since $E\sim2C_0$,
+the full degree-two pencil of $f$ would
+then have $2C_0$ as a fiber, contrary
+to being unramified there. Hence $Y$
+is rational. Choose a real coordinate
+$u$ with its only pole at $C_0$.
+As in Section~\ref{sec:degree-forty-four-double-map},
+write $f=A/B$ with real coprime quadratics
+and absorb the common nonzero scale so that
+\[
+ (r-r_*,b-b_*)=(A,B)/(A^2+B^2).
+\]
+Their quadratic coefficients form a
+vector $a=(a_2,b_2)$ with opposite
+nonzero entries, and $|a_2/b_2|<1/12$,
+since that ratio is $r_4/(-b_4)<b_*/r_*$.
+
+There can be at most two coincident-center
+cycles, because the group sum bound
+$4q\le p_0=8$ applies. If there are two,
+their ordered limits must differ. Otherwise
+the two shifted distances would have four
+common zeros counted with multiplicity
+at their two image points, exhausting
+their pole degrees and forcing their
+ratio constant. Thus at the other image
+point $u_1$ the limits are $b_*,r_*$.
+Both derivatives of $r,b$ vanish there
+by fourth-order contact upstairs. The
+inversion $(A,B)=(r-r_*,b-b_*)/
+((r-r_*)^2+(b-b_*)^2)$ is regular there,
+so $A'(u_1)=B'(u_1)=0$. Both quadratics
+are even in $u-u_1$. This makes the
+ratio shifted at the second pair even
+as well, contradicting its nonzero
+first coefficient in the quotient
+parameter there. Hence $q=1$.
+
+At each image point of a different-center
+cycle where group $0$ is bounded, the
+function $F_0$ vanishes to order at least
+two on $Y$. For a free orbit of the label
+group this is the second-order correction
+at a bounded different-center pair. If
+a single swap fixes a point, its local
+derivative is $-1$ and it exchanges the
+polar sums. Their leading coefficients
+are opposite, so $S=0$ and $F_0$ has
+order greater than two upstairs. Invariance
+and the local index two make this order
+at least four upstairs and at least two
+on $Y$. The function is nonzero, since
+its limit at $C_0$ is $F_*>0$. Its pole
+degree is at most four, from its possible
+simple poles at $D_0$.
+
+We show that there cannot be two such
+image points. Otherwise the quartic
+numerator of $F_0$,
+\[
+ F_*(A^2+B^2)+(2r_*-lambda)A
+                 +(2b_*-lambda)B+1,
+\]
+would have a double root at each. In
+the coordinate $x$ centered at their
+midpoint, write $(A,B)=a x^2+b x+c$.
+The quartic numerator is even, so its
+cubic coefficient gives $a\cdot b=0$.
+If the two ordered limits of $r,b$
+agree, then $b=0$, since the two
+distinct opposite values of $x$
+give the same $(A,B)$. At such a
+point the derivative of $(A,B)$ is a
+nonzero multiple of $a$. But the
+gradient of the numerator in the
+$(A,B)$ plane has a positive first
+component and negative second component,
+by the reflection formula in
+Section~\ref{sec:degree-forty-four-double-map}.
+Its pairing with $a$ is nonzero
+because $a$ has opposite signs.
+This contradicts the double root.
+
+If the two ordered limits differ,
+they are $(1,\beta)$ and $(\beta,1)$.
+The chord joining their two images
+in the $(A,B)$ plane must be parallel
+to $b$, hence orthogonal to $a$.
+Put $s=r_*-1$, $t=1-b_*$ and $k=\beta-1$.
+The chord is the difference of the
+inversions of $(-s,t+k)$ and $(-(s-k),t)$.
+After multiplying by their two squared
+norms, its components in that order are
+\[
+ k\bigl[s(s-k)-t^2+2(s-k)t+(s-k)k\bigr],
+ \qquad
+ k\bigl[(s-k)^2-t(2s-k)-t(t+k)\bigr].
+\]
+Both are positive. Using $8<s<9$,
+$0<t<2/5$, and $0<k<3/5$, the first
+is less than $94k$ and the second
+greater than $47k$. Their ratio of
+second to first exceeds $1/2$, while
+$|a_2/b_2|<1/12$. This contradicts
+orthogonality.
+
+Thus there is at most one image of a
+different-center pair where group $0$
+is bounded. Its orbit upstairs has
+size at most four. But with $q=1$ and
+$m_0=8$ there are $d-9$ such pairs,
+so $d\le11$. This proves the claim.
+
+\paragraph{The resulting degree bound.}
+Below squared-distance degree seventy-two,
+all coincident-center cycles bound the
+same group by Section~\ref{sec:equal-mass-curve-levels}.
+For $d\ge12$ its multiplicity now
+satisfies $m_0\ge12$, since it is a
+multiple of four and at least eight.
+The other multiplicities are equal to
+$m=d-m_0/2$ by the single label swap.
+They have $e=q$, so their corrected
+square sums give $4(d-m)\le2m+2q$.
+Equivalently $d+q\ge3m_0/2\ge18$.
+For $12\le d\le15$, the strict bound
+$d>5q$ gives $q\le2$, so $d+q\le17$.
+This is impossible. The squared-distance
+degree of a nonrigid one-dimensional
+equal-mass orbit is therefore at least
+sixty-four.
+
+At degree sixty-four itself, $d=16$,
+the same inequalities give $m_0=12$,
+$m=10$ and $q=2$ or three. If $q=3$,
+the polar groups have $p=7,e=3$ and
+$38\le N\le40$, so $N=40$ and there
+are no shared zeros in them. Their
+corrected square sums have residual
+zero degree two beyond their required
+divisors, as in the two-cycle argument
+of Section~\ref{sec:degree-forty-four-patterns}.
+Consequently the ratio
+$(F_1/F_2)^2/(Q_1/Q_2)^3$ has pole
+degree at most four. Its difference
+from $-1$ vanishes doubly at all
+six coincident-center points, which
+is impossible by its physical sign.
+
+If $q=2$, the polar groups have
+$p=8,e=2$ and $32\le N\le40$.
+Their $F_i$ divisors are exact, since
+their required zeros exhaust their
+pole degree. If $N=40$, their product
+divisors give the same constant ratio
+$-1$. If $N=32$, their four shared
+zeros together with the coincident-center
+zeros exhaust the pole degree of each
+$h_i$. Then $(F_1/F_2)/((Q_1/h_1)/(Q_2/h_2))^3$
+is real constant by the exact divisors,
+whereas its coincident-center limit is
+the nonreal cube of the polar sum ratio.
+The intervening count $N=36$ violates
+the multiple-of-eight condition. This
+excludes degree sixty-four and raises
+the lower bound to sixty-eight.
+
+\section{The remaining cycle patterns at degree sixty-eight}
+\label{sec:degree-sixty-eight-patterns}
+
+At $d=17$, the coincident-center cycles
+still bound the same group. We have
+$q\le3$ and $m_0\ge12$, while
+$3m_0/2\le d+q\le20$. Since $m_0$
+is a multiple of four, this forces
+$m_0=12$ and $m_1=m_2=11$.
+
+If $q=3$, the two polar groups have
+$p=8,e=3$, hence $40\le N\le44$ and
+$N=40$ by the multiple-of-eight count.
+Each of their sums has sixteen poles
+counted with order and all zeros are
+accounted for by the coincident-center
+points and the two shared zeros. Its
+corrected square sum has residual
+effective divisor of degree four beyond
+the required zeros and pole bound.
+Consequently
+\[
+ \Psi=\frac{F_1/F_2}{((Q_1/h_1)/(Q_2/h_2))^3}
+\]
+has pole degree at most four, since
+only the difference of those residual
+divisors remains. At each of the three
+coincident-center pairs, its two limits
+are the same nonreal conjugate values,
+given by the cube of the polar sum
+ratio. They are independent of the
+pair up to conjugation, because the
+two bounded lengths and the angle
+index ratio are fixed by $J,K$.
+The double label swap fixes each point
+and negates its local parameter, so
+$\Psi$ differs from its limiting value
+by at least second order there. Fixing
+one of the conjugate values, subtracting
+it gives at least six zeros with a
+pole degree of at most four. This
+would make the real function constant
+with a nonreal value.
+
+Thus $q=1$ or two. For $q=1$ the polar
+groups give $28\le N\le44$, so $N=32$
+or forty. For $q=2$ they give
+$34\le N\le44$, so $N=40$. These are
+the three surviving degree-sixty-eight
+count patterns.
+
+\section{No nonrigid equal-mass orbit has a squared-distance curve}
+\label{sec:equal-mass-no-orbit-curve}
+
+For four equal masses, a nonrigid orbit
+with constant moment of inertia cannot
+have a one-dimensional complex algebraic
+closure of its squared distances. This
+excludes the entire curve case, in every
+degree. The argument is local at a simple
+coincident-center cycle, which has to occur
+by the preceding all-degree exclusions.
+
+Normalize the first crossing coefficient
+to one and the other to $\rho=\pm i$,
+with leading $u^+,v^-$ coefficients
+$2,-2$ after the common pole power is
+removed. Choose $u$ as the longer bounded
+binary, with limit $r_*$, and let $b_*$
+be the shorter limit. The indices are
+$\nu=1-\theta$ and $1+\theta$, where
+$3/4<\theta<1$ since $J=J_d$.
+With $A_2=(2-\theta)^2$ and
+$B_2'=(2+\theta)^2$, the center terms
+in the moving frame are
+\[
+ W_2^+=-2T^2(1+\rho)/B_2',\qquad
+ W_2^-=-2T^2(1-\rho)/A_2.
+\]
+The normalized internal corrections
+through order three vanish, since the
+exterior relative forces are $O(z^5)$
+by cancellation at $W=0$ and $W=O(z^2)$.
+The internal matrices below order four
+are nonsingular, as in
+Section~\ref{sec:degree-forty-four-double-map}.
+
+From constancy of inertia and potential,
+the corrections $r_4,b_4$ satisfy
+\[
+ 2r_*r_4+2b_*b_4=G_4^0=-16T^4/(A_2B_2'),
+ \qquad
+ r_4/r_*^2+b_4/b_*^2=S_4=4T^2(A_2^{-1}+(B_2')^{-1}).
+\]
+In particular $r_4>0$. Indeed
+\[
+ \left(r_*/b_*^3-1/r_*^2\right)r_4
+ =G_4^0/(2b_*^3)-S_4
+ =\frac{4(-T^2)}{A_2B_2'}
+      \left(A_2+B_2'-(1+\theta)^2\right)>0,
+\]
+where the short binary gives
+$-T^2=(1+\theta)^2 b_*^3/2$.
+
+Now compute the same correction from
+the longer binary's Newton equation.
+The leading circular differences on
+the crossing edges are $\sigma$ in
+plus and $\varepsilon$ in minus after
+factoring out $z^{-1}$. Write
+$a_{\sigma\varepsilon}$ for their signed
+length coefficients, with $a_{++}=1$,
+$a_{+-}=\rho$, $a_{-+}=-\rho$ and
+$a_{--}=-1$. Their squares are
+$\sigma\varepsilon$. The force on the
+relative vector $u=q_1-q_2$ is the
+crossing force weighted by $-\sigma$.
+At order five in its minus component,
+the linear contribution from $W$ is
+therefore
+\[
+ -\sum_{\sigma,\varepsilon}\frac{\sigma}{a_{\sigma\varepsilon}^3}
+ \left(W_2^- -\frac32\varepsilon
+             \frac{\varepsilon W_2^++\sigma W_2^-}
+                  {\sigma\varepsilon}\right).
+\]
+The first term comes from the relative
+vector and the second from the change
+of its inverse cube. The other terms
+are higher order, since the corrections
+at $W=0$ cancel in opposite corners.
+The sum is $(1+\rho)W_2^-+3(1-\rho)W_2^+$,
+or $-4T^2(A_2^{-1}+3(B_2')^{-1})$.
+Dividing by the small-component coefficient
+$r_*^2/2$ gives the relative force
+coefficient at order four,
+\[
+ E=-8T^2(A_2^{-1}+3(B_2')^{-1})/r_*^2>0.
+\]
+There is no order-four relative
+force in the large component, whose
+frame coordinate has a simple pole.
+
+The binary matrix at relative order
+$j=4$ therefore has right-hand side
+$(0,T^2E)^{\mathsf T}$. If $P,Q$ are
+the large and small relative corrections,
+the matrix of
+Section~\ref{sec:repeated-complementary-poles}
+gives
+\[
+ P+Q=\frac{T^2E(j-2\nu)}{j(j^2-\nu^2)}<0.
+\]
+Here $T^2<0$, $E>0$ and $0<\nu<2$.
+But the signed length correction is
+$r_4=r_*(P+Q)/2$, contradicting the
+positive value required by conservation.
+
+Thus the one-dimensional branch is
+empty for four equal masses. The general
+dimension bound already gives dimension
+at most three, and dimension zero gives
+fixed distances and rigidity. Any nonrigid
+equal-mass counterexample must have a
+squared-distance closure of dimension
+two or three.
 
 \section{Bounds on the orders of distance zeros at infinity}
 \label{sec:extremal-infinity-zero-orders}

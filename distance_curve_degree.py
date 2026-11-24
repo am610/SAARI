@@ -1225,6 +1225,60 @@ def verify_degree_forty_four_pencil():
             "the conic tangent and fourth-order signs force both linear coefficients positive")
 
 
+def verify_multiplicity_eight_contact():
+    separation, height, step = symbols("separation height step")
+    first_square = separation**2+(height+step)**2
+    second_square = (separation-step)**2+height**2
+    chord = Matrix([-separation*second_square+(separation-step)*first_square,
+                    (height+step)*second_square-height*first_square])
+    expected = step*Matrix([
+        separation*(separation-step)-height**2+2*(separation-step)*height+(separation-step)*step,
+        (separation-step)**2-height*(2*separation-step)-height*(height+step),
+    ])
+    require((chord-expected).applyfunc(expand) == Matrix.zeros(2, 1),
+            "the two different conic contacts have the stated inversion chord")
+    require(9**2+2*9*Rational(2, 5)+9*Rational(3, 5) < 94
+            and (8-Rational(3, 5))**2-18*Rational(2, 5)-Rational(2, 5) > 47,
+            "the chord is incompatible with the leading quadratic direction")
+    possible = {(pairs, coincident) for pairs in range(12, 17) for coincident in range(1, 4)
+                if pairs > 5*coincident and pairs+coincident >= 18}
+    require(possible == {(16, 2), (16, 3)},
+            "only sixteen pairs can meet the occupied-group multiplicity bound in this range")
+    require((2*12-36//2) % 4 != 0,
+            "the last sixteen-pair pattern violates the free shared-zero orbit count")
+    patterns = {(centers, triangles) for centers in (1, 2, 3) for triangles in range(8, 45, 8)
+                if 2*(11-centers)+8*centers <= triangles}
+    require(patterns == {(1, 32), (1, 40), (2, 40), (3, 40)}
+            and 2*3 > 6*11+2*3-4*17,
+            "the seventeen-pair count leaves only three profiles after the phase exclusion")
+
+
+def verify_first_bounded_binary_force():
+    center_plus, center_minus, time_squared, a2, b2 = symbols(
+        "center_plus center_minus time_squared a2 b2", nonzero=True
+    )
+    for phase in (I, -I):
+        corners = ((1, 1, 1), (1, -1, phase), (-1, 1, -phase), (-1, -1, -1))
+        force = 0
+        for endpoint, opposite, coefficient in corners:
+            square_correction = opposite*center_plus+endpoint*center_minus
+            force -= endpoint*(center_minus-Rational(3, 2)*opposite*square_correction/coefficient**2)/coefficient**3
+        center = {center_plus: -2*time_squared*(1+phase)/b2,
+                  center_minus: -2*time_squared*(1-phase)/a2}
+        require(cancel(force.subs(center)+4*time_squared*(1/a2+3/b2)) == 0,
+                "the exterior force on the slow binary has a positive first relative coefficient")
+
+    index, order, forcing = symbols("index order forcing", positive=True)
+    matrix = Matrix([[order*(order-2*index), 0], [0, order*(order+2*index)]])
+    matrix += Rational(3, 2)*index**2*Matrix.ones(2)
+    correction = matrix.inv()*Matrix([0, forcing])
+    require(cancel(sum(correction)-forcing*(order-2*index)/(order*(order**2-index**2))) == 0,
+            "the order-four binary matrix makes the signed length correction negative")
+    residue = symbols("residue", real=True)
+    require(expand((2-residue)**2+(2+residue)**2-(1+residue)**2) == 7-2*residue+residue**2,
+            "conservation instead makes the same signed length correction positive")
+
+
 def verify_cycle_index_ratio():
     pole, ratio = symbols("pole ratio", nonzero=True)
     slow_index = ratio*pole
@@ -1394,6 +1448,8 @@ if __name__ == "__main__":
     verify_time_differential_divisors()
     verify_sixth_coincident_center_correction()
     verify_degree_forty_four_pencil()
+    verify_multiplicity_eight_contact()
+    verify_first_bounded_binary_force()
     verify_cycle_index_ratio()
     verify_normalization_pole_obstructions()
     verify_second_cycle_correction()

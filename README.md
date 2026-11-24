@@ -18,6 +18,8 @@ For **arbitrary positive masses**, a constant-inertia orbit with a fixed affine 
 
 If the squared distances of a nonrigid orbit have complex algebraic closure of dimension `d`, its degree is divisible by `2^(d+1)` and is at least `2^(d+2)`. Its affine span has dimension at least `d+2`. In particular an orbit with one fixed pair distance has algebraic dimension at most two. For four unit masses algebraic dimension three is possible only at finitely many algebraic pairs of scale-invariant potential and angular momentum. Classifying those pairs remains open.
 
+**The equal-mass conjecture holds for the entire one-dimensional closure case.** A coincident-center pole is necessary in every degree. There the first bounded-distance correction has opposite signs in the direct binary equation and the conservation laws. A nonrigid equal-mass counterexample would therefore need a two- or three-dimensional squared-distance closure.
+
 For any positive masses, a nonrigid constant-inertia orbit with one-dimensional algebraic closure must repeat up to a common rotation. Its reduced phase orbit is a smooth circle in the real algebraic locus, with a nonvanishing flow.
 
 At a finite complex end of such an orbit, exactly two vanishing distances can occur only on disjoint edges whose limiting separations are nonzero complex vectors of zero bilinear square. A vanishing triangle with one true coincidence is excluded. When an equal-mass triple truly coincides, its leading distances must vanish with order `2/3` and cube-root phases, and the leading triple has null inertia. For four equal masses, exact checks through order 18 in the cube root of complex time exclude this true triple branch for every exterior sign pattern. The [finite-end verifier](finite_complex_limits.py) and the [triple-series verifier](true_triple_puiseux.py) reproduce the balances and eliminations.
@@ -131,6 +133,10 @@ At a pole cycle of common order `n` with different leading binary centers, the f
 **The time differential bounds the genus of an orbit curve.** Its finite zeros and infinity poles give the exact genus of the phase cover. Any additional branching of time on the signed-distance curve is collinear. In the last degree-forty-four case the signed-distance genus is at most six and the label-symmetry quotient has genus at most three.
 
 **Degree forty-four is excluded for four equal masses.** The sixth-order bounded-distance corrections give a real degree-two map whose involution is a single label swap. The two bounded distances then have rational forms whose coefficient signs prohibit a shared finite zero, although their divisors require four. The lower bound for one-dimensional squared-distance closures is now forty-eight.
+
+**Degrees forty-eight through sixty-four are excluded.** The binary swaps and the sixth-order correction rule out occupied-group multiplicity eight beyond eleven pole pairs. The same swaps make the finite triangle count divisible by eight when all coincident-center cycles bound one group. That excludes the last degree-sixty-four pattern and raises the lower bound to sixty-eight.
+
+**Before the all-degree curve exclusion, degree sixty-eight reduces to three count patterns.** The complementary group multiplicities are `(12,11,11)`. One coincident-center cycle can have thirty-two or forty triangles, and two can have forty. A divisor ratio excludes the three-cycle case.
 
 At every real collision-free shape with positive masses, the homogenized inertia equations through order 59 exclude all nonzero complex velocity directions with zero kinetic quadratic form. This makes the complex velocity fiber finite, including at rank loss. The [affine-line verifier](affine_line_potential.py) checks the Wronskian degree bound used in the proof.
 
