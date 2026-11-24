@@ -3125,21 +3125,22 @@ hypothetical squared-distance curve of degree eight must meet a
 finite point with at least three vanishing distances. In degree
 twelve a finite point of that type or a zero at infinity is necessary.
 
-\section{The finite coincidence forced at degree eight}
+\section{Finite coincidences at degrees eight and twelve}
 \label{sec:degree-eight-coincidence}
 
 For four equal masses, a hypothetical squared-distance curve of degree
 eight must have a finite point at which exactly three distances vanish,
 forming a triangle with no true coincidence. Their physical-time
-distance order is $1/2$. We prove this by excluding the four- and
-five-edge zero graphs in the preceding existence result. Six zeros
-would give zero inertia. The three-edge possibilities then follow
+distance order is $1/2$. The same description applies to any finite
+point of a degree-twelve curve with at least three vanishing distances.
+We prove both statements by excluding four- and five-edge zero graphs.
+Six zeros would give zero inertia. The three-edge possibilities then follow
 from Section~\ref{sec:finite-complex-limits}, including its higher-order
 exclusion of the true triple.
 
-The signed-distance curve has degree four, so the pole divisor of
-each distance has degree at most four. Its zero order at any point
-is at most four, and at a nonreal point at most two by conjugation.
+The signed-distance curve has degree at most six, so the pole divisor of
+each distance has degree at most six. Its zero order at any point
+is at most six, and at a nonreal point at most three by conjugation.
 Ratios of squared orders in local physical time are ratios of these
 integer vanishing orders, because both passage to a phase cover and
 change of local time multiply orders by a common factor. We use this
@@ -3201,8 +3202,7 @@ same comparison. The linear leading term of $v^-$ requires $q<2/3$,
 since the attached force would otherwise have exponent at most
 $-1$. The $w^+$ equation requires $q\ge1/2$, since its second
 derivative cannot be more singular than the triangle forces at
-order $-3/2$. The degree-four order bound leaves $q=1/2$ as the
-only ratio $q/p$ in $[1/2,2/3)$.
+order $-3/2$.
 
 At $p=1,q=1/2$ write $v^-\sim b t$, $(v-u)^-\sim c t$ and
 $w^+\sim d t^{1/2}$. The two minus corrections at $t^{5/4}$ are
@@ -3219,6 +3219,34 @@ Thus the order $t^{-1/4}$ potential coefficient is
 \]
 This is again impossible.
 
+For $1/2<q<2/3$, keep the leading coefficients $b,c,d$ and
+set $h=1-3q/2$. The first corrections to $v^-$ and $(v-u)^-$
+are both $\gamma t^{1+h}$, where
+$\Lambda(1+h)\gamma=m_4D/\beta_{34}^3$.
+The $u^-$ component has no correction before $t^{3/2}$,
+and the nonvanishing inner plus components have none before
+$t^{1/2}$. For $j=1,2$ let
+\[
+ C_j=\frac{P_{13}}{\beta_{13}b^j}
+           +\frac{P_{23}}{\beta_{23}c^j}.
+\]
+Since $q>1/2$, the leading $w^+$ force at $t^{-3/2}$
+must cancel, giving $C_1=0$. Then $C_2\ne0$ because $b\ne c$.
+The next force coefficient is $-3\gamma C_2/(2m_3)$ at exponent
+$-3/2+h$. It must match the leading derivative of $w^+$,
+so $q=3/5$ and $\Lambda(q)d=-3\gamma C_2/(2m_3)$.
+Now $-q/2=-1/2+2h$. At this order the potential correction
+linear in the next minus coefficient vanishes by $C_1=0$
+because $v^-$ and $(v-u)^-$ still have the same correction.
+The remaining coefficient, using $dD=\beta_{34}^2$, is
+\[
+ \frac{P_{34}}{\beta_{34}}+\frac{3}{8}\gamma^2 C_2
+    =\left(1-\frac{\Lambda(q)}{4\Lambda(1+h)}\right)
+       \frac{P_{34}}{\beta_{34}} .
+\]
+It is nonzero since $\Lambda(q)<0<\Lambda(1+h)$.
+This excludes the uniform triangle with $p<4/3$.
+
 If $p\ge4/3$, the leading triangle force on its nonvanishing circular
 coordinates $x$ must vanish by boundedness, so ${\cal D}x=0$ for
 the leading acceleration matrix ${\cal D}$ in the triple center.
@@ -3229,8 +3257,12 @@ For $q<p/3$ the same argument as for an isolated nontrue triangle
 with $p\ge4/3$ applies: at equality $p=4/3$ symmetry and the potential
 make the inverse cubes equal, and above it both leading chiral vectors
 must be force-free. Both are impossible at equal masses. Thus
-$q/p=1/3$. By the degree bound this requires a real point on the
-signed-distance normalization.
+$q/p=1/3$. At a nonreal point the degree bound forces each triangle
+distance to have a zero of order three there and at its conjugate.
+These three distances would have the same full zero and pole
+divisors of degree six. They would be positive real multiples
+of one another, so their leading inverse-distance terms could
+not cancel. Thus the point is real.
 
 At such a real point, the nonzero squared distances $14,24$ are
 positive because they are squares of real values of signed distances.
@@ -3276,8 +3308,18 @@ minus components suppressed and cannot have order below $-r/2$.
 Hence $b=1$, since matching a nonlinear derivative would give
 $r=4/3$. If one nontrue triangle edge has squared order $r$, label
 it $13$. Its force fixes the plus order $a=2-3r/2$. Thus $r=6/5$
-and the other triangle edge $23$ has order $b=1$, giving ratio
-$5/6$ to $r$. The degree bound excludes this denominator.
+and the other triangle edge $23$ has order $b=1$.
+In the $v^-$ equation the derivative and the force from $12$
+have order $r-2=-4/5$. The only force that could match or
+dominate that from $12$ is the attached edge $34$. If its
+squared order is $q$, then $q>8/15$ makes its force uniquely
+more singular, impossible. Equality would give $q/r=4/9$,
+forbidden by the degree bound. So $12$ dominates the
+$v^-$ equation and $34$ does not take part in the leading
+potential cancellation. The leading $u^+$ and $v^-$ equations
+therefore give the same squared coefficient ratio $2/3$
+for $13$ and $12$ as in the isolated equal-mass triangle
+with a true pair. The potential requires this ratio to be one.
 If only $34$ matches $12$, the minus orders of $13,23$ are both
 $2-3r/2<1/2$ from the attached force. Their plus forces on $u$
 have exponents greater than $-3/4$. The true self force there
@@ -3322,23 +3364,47 @@ leading term of $v^-$. Thus only one nontrue edge is maximal.
 
 Label that edge $13$ by choosing the types and labels. The plus
 equation of $u$ gives $a=2-3r/2$, so $r<4/3$, and $23$ has
-squared order $b=r-a$. If $b=1$ then $b/r=5/6$, excluded by
-degree. Otherwise the minus derivative has a nonzero term of
-order $b-2$, more singular than the self force at $b-3r/2$
-and the suppressed minus forces from $13,23$. It therefore
-needs a force from $14,24$. If $q$ is the larger of their squared
-orders, a necessary condition is
+squared order $b=r-a$. If $b=1$, then $r=6/5$.
+In the $v^-$ equation the derivative and the true force again
+have order $-4/5$, and only $14$ could interfere. Its squared
+order cannot exceed $8/15$ by the dominant force comparison,
+and equality violates the order-ratio bound. Thus the
+$u^+,v^-$ balances give the same forbidden $2/3$ ratio.
+
+If $b\ne1$, the minus derivative of $u$ has a nonzero
+term of order $b-2$, more singular than the true force at
+$b-3r/2$ and the suppressed minus forces from $13,23$.
+It needs a force from $14,24$. If $q$ is the larger of their
+squared orders, then
 \[
- \frac qr\ \ge\ \frac{2-b}{3r/2}=\frac{5-4b/r}{3},
- \qquad q<r.
+ \frac qr\ \ge\ \frac{2-b}{3r/2}
+    =\frac{5-4b/r}{3}>\frac ar .
 \]
-This requires $b/r>1/2$. The degree bound leaves only $2/3$
-and $3/4$. At $2/3$ the required $q/r\ge7/9$ is impossible
-with denominator three. At $3/4$ the only permitted $q/r$ is
-$3/4$. The other edge in the group has order at most $a=r/4$,
-so cannot cancel its force. That unique force is strictly more
-singular than $b-2$ because the required ratio was $2/3$.
-This is also impossible, finishing the five-edge exclusion.
+The other edge in this group has order $a$, so the inequality
+for $q$ is equality by the unique force at $-3q/2=b-2$.
+If this force came from $14$, it would also occur in the $v^-$
+equation, where it would dominate both the derivative and
+the true force at order $r-2$. Hence $24$ has order $q$
+and $14$ has order $a$. The latter gives a force of order
+$-3a/2>r-2$ because $b>0$ implies $r>4/5$. Thus $v^-$
+has only the true force at order $r-2$.
+
+Write the leading coefficients of $u^+,u^-,v^-,v^+$ as $A,C,E,B$.
+Using the opposite signs of $\beta_{12}$ and $\beta_{13}$ from
+potential cancellation at equal masses, the leading equations are
+\[
+ \Lambda(a)A=m B/\beta_{12}^3,\qquad
+ \Lambda(r)E=-m C/\beta_{12}^3 .
+\]
+In particular $r\ne1$, since the true force is nonzero.
+The ratio of the leading squares is
+$BE/(AC)=-\Lambda(a)/\Lambda(r)$. The potential requires one,
+so $\Lambda(a)+\Lambda(r)=0$. Substitution of $a=2-3r/2$
+gives $13r^2-22r+8=0$, whose roots are irrational.
+But $a/r$ is rational: the order of the nonmaximal edge
+$14$ equals $a$, so $a/r$ is a ratio of distance orders on
+the algebraic curve. Since $a/r=2/r-3/2$, this makes $r$
+rational, a contradiction. This finishes the five-edge exclusion.
 The coefficient and order checks are reproduced by
 \path{degree_eight_coincidence.py}.
 
@@ -3389,7 +3455,7 @@ The two contributions to the relative squared-length correction
 are $4M_e/\beta_e^3$ from $X$ and $-4M_e/(3\beta_e^3)$ from $Y$.
 Thus $r_e+r_f$ has a zero of exactly order two at the common end.
 In particular every finite zero of a signed-distance curve of
-degree four for four equal masses is simple, by the exclusions
+degree at most six for four equal masses is simple, by the exclusions
 in Section~\ref{sec:degree-eight-coincidence}.
 
 \paragraph{Reciprocal coefficients at a nontrue triangle.}

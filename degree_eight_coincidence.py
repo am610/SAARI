@@ -1,4 +1,4 @@
-"""Replay the exact finite-zero restrictions at signed-distance degree four.
+"""Replay the finite-zero restrictions and the signed-distance quartic exclusion.
 
 Enumerate the equality graphs of the two circular coordinates and check
 the Puiseux balances and degree-limited order ratios in the manuscript.
@@ -36,25 +36,12 @@ def verify_zero_graphs():
 
 
 def verify_degree_ratios():
-    ratios = {Rational(numerator, denominator) for denominator in range(2, 5)
+    ratios = {Rational(numerator, denominator) for denominator in range(2, 7)
               for numerator in range(1, denominator)}
-    require({ratio for ratio in ratios if Rational(1, 2) <= ratio < Rational(2, 3)} == {Rational(1, 2)},
-            "attached edge ratio with unit triangle order")
-    nonreal_ratios = {Rational(numerator, denominator) for denominator in range(2, 3)
-                      for numerator in range(1, denominator)}
-    require(Rational(5, 6) not in ratios and Rational(1, 3) not in nonreal_ratios,
-            "degree bounds at a finite point and at a nonreal point")
-    above_half = {ratio for ratio in ratios if ratio > Rational(1, 2)}
-    require(above_half == {Rational(2, 3), Rational(3, 4)}, "remaining orders with five edges")
-    for b_ratio in above_half:
-        threshold = (5-4*b_ratio)/3
-        eligible = {Rational(numerator, b_ratio.q) for numerator in range(1, b_ratio.q)
-                    if Rational(numerator, b_ratio.q) >= threshold}
-        if b_ratio == Rational(2, 3):
-            require(not eligible, "denominator three cannot balance the minus force")
-        else:
-            require(eligible == {Rational(3, 4)} and threshold < Rational(3, 4) and 1-b_ratio < threshold,
-                    "denominator four gives a unique overly singular force")
+    require(Rational(4, 9) not in ratios, "no matching exterior force at the linear true-pair order")
+    nonreal_matches = [(numerator, denominator) for denominator in range(2, 4)
+                       for numerator in range(1, denominator) if Rational(numerator, denominator) == Rational(1, 3)]
+    require(nonreal_matches == [(1, 3)], "a nonreal attached triangle uses the full degree-six divisor")
 
 
 def verify_force_balances():
@@ -64,6 +51,16 @@ def verify_force_balances():
     lambda_half = Rational(1, 2)*Rational(-1, 2)
     lambda_five_quarters = Rational(5, 4)*Rational(1, 4)
     require(1-lambda_half/(2*lambda_five_quarters) == Rational(7, 5), "potential correction multiplier")
+
+    q = symbols("q", positive=True)
+    correction_order = 1-3*q/2
+    require(solve(q-2+Rational(3, 2)-correction_order, q) == [Rational(3, 5)],
+            "the next attached-edge force selects the only larger order")
+    q = Rational(3, 5)
+    correction_order = 1-3*q/2
+    require(-q/2 == -Rational(1, 2)+2*correction_order, "second potential correction reaches the attached-edge pole")
+    require(1-q*(q-1)/(4*(1+correction_order)*correction_order) == Rational(17, 11),
+            "the second potential correction cannot cancel the attached-edge pole")
 
     a1, a2, b1, b2 = symbols("a1 a2 b1 b2", positive=True)
     interval_difference = expand((a1+a2)*(b1+b2)**3-a1*b1**3)
@@ -75,6 +72,10 @@ def verify_force_balances():
             "a disjoint maximal pair gives too singular a derivative")
     b = r-(2-3*r/2)
     require(cancel((2-b)/(3*r/2)-(5-4*b/r)/3) == 0, "required five-edge order ratio")
+    a = r-b
+    require(expand(4*(a*(a-1)+r*(r-1))-(13*r**2-22*r+8)) == 0,
+            "matching leading squared coefficients gives an irrational order")
+    require(22**2-4*13*8 == 68, "the coefficient-matching quadratic has nonsquare discriminant")
 
 
 def verify_rational_quartic():
