@@ -29,6 +29,9 @@ The conjecture also holds for every mass vector in the doubly
 repeated family $(a,a,b,b)$ with $a,b>0$.
 It also holds for every triply repeated mass vector $(a,a,a,b)$
 with $a,b>0$.
+There is an open neighborhood of the doubly repeated family
+on which the conjecture holds. For masses $(a,a,b,c)$ it holds
+outside a proper algebraic subset of that mass family.
 
 \medskip
 \noindent The complex algebraic closure of the six squared distances
@@ -12994,6 +12997,169 @@ curve has a pole, and all possible
 cycle poles were excluded. The
 distances therefore remain constant
 and give a relative equilibrium.
+
+\section{Stability near two repeated pairs and generic rigidity with one}
+\label{sec:single-repetition}
+
+\paragraph{One repeated pair.}
+Normalize the masses to $(1,1,x,y)$.
+For $(x,y)$ outside a proper algebraic
+subset the conjecture holds at every
+collision-free shape.
+Write the two mixed bounded partitions
+with pair masses $(1,x)$ and $(1,y)$.
+We exclude these two partitions in
+both frequency classes outside a
+proper algebraic subset of the
+positive $(x,y)$ plane.
+
+The mixed partition cannot have
+coinciding scaled centers unless
+$x=y=1$. For equal-index cycles,
+the pair fractions of the mixed
+partition vary independently with
+$x,y$. The open neighborhood
+of the fractions $(1/2,1/2)$ in
+Section~\ref{sec:equal-index-cycle}
+contains no complex leading
+coefficients satisfying the
+necessary conditions. The
+constructible projection to the
+$(x,y)$ plane therefore has proper
+algebraic closure.
+
+The unequal-index fifth-order
+equations miss a complex neighborhood
+of the sample $x=y=4$, by
+Section~\ref{sec:doubled-mass-saari}.
+For the mixed partition, with the
+$(1,x)$ pair faster, the parameter
+chart is $\lambda^2=x$ and
+$\beta^3=4(1+y)/(1+x)$.
+It is an irreducible finite cover
+on the nonzero mass and mass-total
+chart, with coordinates
+$\lambda,\beta$ and the slower
+fraction determined by them.
+Consequently the constructible
+projection on this chart also has
+proper algebraic closure. The
+same result holds with $x$ and $y$
+exchanged. The finite maps to the
+mass plane give a proper algebraic
+exclusion there.
+
+For the remaining masses in this
+family, every infinity point of a
+nonrigid signed-distance curve
+would have the single bounded
+partition $(1,1)\mid(x,y)$.
+Its complementary signed lengths
+are constant on the compact
+curve. The fixed-pair theorem
+again gives rigidity.
+
+\paragraph{An open neighborhood of the doubly repeated family.}
+Fix a doubly repeated vector
+$(a,a,b,b)$ with $a\ne b$.
+For all mass vectors sufficiently
+close to it, the two mixed
+partitions are again excluded.
+This conclusion requires control
+of the free Laurent amplitudes
+as the masses vary.
+
+For unequal indices, the center
+equation stays nonsingular by
+the exact checks in
+\path{doubled_mass_elimination.py}.
+The reduced second-order resonance
+has nonzero extreme coefficients
+in each nonuniform sign case at
+every positive $\lambda\ne1$.
+In the uniform case, the same
+checker gives both extreme
+coefficients of the reduced
+fourth-order inertia nonzero at
+each such $\lambda$. Its Laurent
+support remains in $[-3,3]$ under
+arbitrary small changes in the
+mass vector, by the order
+calculation in
+Section~\ref{sec:doubled-mass-saari}.
+Thus each possible amplitude
+stays in a compact annulus,
+and the solved center stays
+bounded. A hypothetical sequence
+of solutions at nearby masses
+would limit to one of the
+excluded systems at $(a,a,b,b)$.
+
+For equal indices, consider
+the general matched-fraction
+limit $(r,r)$ with $r\ne1/2$.
+Normalize the leading plus
+coefficients by $\max(|a_0|,|b_0|)=1$.
+If one coefficient tends to
+zero, the leading square array
+has equal squares within
+each row or each column.
+Potential cancellation requires
+opposite signs and equal masses
+within the collapsed direction,
+which is impossible at these
+limiting fractions. If a single
+crossing square tends to zero
+with all other squares bounded
+away from zero, its reciprocal
+dominates the potential sum.
+With both leading coefficients
+nonzero, the only simultaneous
+vanishing at $(r,r)$,
+$r\ne1/2$, occurs on the main
+diagonal when $a_0=b_0$.
+Let $w_{11},w_{22}$ denote the
+limiting positive mass weights
+there. For potential cancellation,
+the ratio of the two singular
+reciprocals tends to
+$-w_{11}/w_{22}$.
+In the critical alternative
+of~\eqref{eq:equal-index-cycle-condition}
+the two singular contributions
+to the derivative with respect
+to $a_0$ would add, since
+the two fast offsets and
+the two reciprocal cubes
+have opposite signs in their
+limiting ratios.
+In the fifth-power alternative
+the singular terms must
+cancel with equal magnitude.
+That forces $w_{11}=w_{22}$
+and $r=1/2$, a contradiction.
+All degenerate limits are
+therefore impossible. A
+nondegenerate limit would give
+an equal-index cycle coefficient
+solution at matching fractions,
+which has already been excluded.
+
+Coinciding scaled centers cannot
+occur on the two mixed partitions
+near this mass vector because
+each mixed pair contains one
+mass near $a$ and one near $b$.
+All possible infinity points
+therefore have the same remaining
+bounded partition, and the
+fixed-pair theorem applies.
+The neighborhood at $a=b$
+was proved separately in
+Section~\ref{sec:near-equal-saari}.
+Taking these neighborhoods
+over all $a,b>0$ proves the
+open-neighborhood assertion.
 
 \section{The indices at coinciding-center cycles}
 \label{sec:coinciding-center-indices}

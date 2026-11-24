@@ -143,8 +143,13 @@ def singular_check(equations, signs):
         fifth = substitute_center(equations["inertia 5"], constant, linear)
         f, factor_f = primitive_amplitude_polynomial(fourth)
         g, factor_g = primitive_amplitude_polynomial(fifth)
+        fourth_coefficients = amplitude_coefficients(f)
+        require(min(fourth_coefficients) == 0 and max(fourth_coefficients) == 6,
+                "Fourth-order inertia has the full Laurent span in the uniform case")
         polynomials.update(f=f, g=g, contentf=factor_f, contentg=factor_g)
-        required.extend(("gcd(contentf,contentfb)", "gcd(contentg,contentgb)"))
+        polynomials.update(lowf=fourth_coefficients[0], highf=fourth_coefficients[6])
+        required.extend(("gcd(contentf,contentfb)", "gcd(contentg,contentgb)",
+                         "gcd(lowf,lowfb)", "gcd(highf,highfb)"))
         required.append("gcd(resultant(f,g,q),resultant(fb,gb,q))")
     else:
         leading, obstruction = nonuniform_obstruction(equations, fourth, signs)
