@@ -49,6 +49,8 @@ trajectories cannot accumulate at a configuration with exactly one
 colliding pair and two distinct exterior bodies.
 At a limit with two colliding pairs, the two scales must be comparable
 and the limiting Kepler frequencies must coincide.
+At a triple collision limit the three internal distances must be
+comparable, with a three-body relative equilibrium on the fast scale.
 In the unrestricted problem, certified changing-shape states pass the
 first ten inertia tests at an asymmetric equal-mass configuration and
 the first thirteen at an asymmetric unequal-mass configuration. We give
@@ -2088,6 +2090,141 @@ Applied to the limit with the nonzero sinusoid, this is a contradiction.
 Thus two-pair limits with separated scales are excluded, and the
 comparable ratio of Section~\ref{sec:two-binary-limits} is necessary
 for any two-pair collision limit.
+
+\section{Triple collision limits}
+\label{sec:triple-collision-limits}
+
+Suppose instead that a normalized sequence at fixed positive masses
+approaches a coincident triple and a separated singleton. A hierarchy
+inside the triple is impossible. After rescaling by an internal length,
+every subsequential fast limit of the triple is a three-body relative
+equilibrium.
+
+\paragraph{Exclusion of an internal hierarchy.}
+If the pair distances in the triple are on separated scales, one pair
+is tight and the other two distances are asymptotically equal by the
+triangle inequality. Write \(x\) for the tight relative position and
+\(y\) for the position of its center relative to the third body. Set
+\(d=|x(0)|\), \(e=|y(0)|\) and suppose \(d/e\to0\). Denote the product,
+total and reduced mass of the tight pair by \(k_1,M_1,\nu_1\). The
+reduced mass for \(y\) is that of \((M_1,m_3)\), denoted by \(\nu_B\).
+Use \(Q\) for the centers of the triple and singleton, so the internal
+inertia is \(\nu_1|x|^2+\nu_B|y|^2\).
+
+The separated-cluster estimate gives a two-sided interval with bounded
+center velocities and accelerations. As in the two-binary hierarchy,
+\(I_{\rm out}'(0)=O(e)\) in physical time and the internal inertia varies
+by \(O(e^{5/2})\) on \(|t|\le e^{3/2}\). While \(|y|\ge e/2\) and
+\(|x|\le e/4\), all potential terms other than \(k_1/|x|\) are \(O(e^{-1})\).
+Since \(U\sim k_1/d\), it follows that \(|x|=O(d)\) and
+\(|y|^2=e^2+O(e^{5/2}+d^2)\). A first-exit argument gives these bounds
+on the whole interval. The scaled acceleration of \(y/e\) in time
+\(\sigma=t/e^{3/2}\) is bounded, so \(\dot y=O(e^{-1/2})\) on a smaller
+interval. In tight time \(\tau=t/d^{3/2}\), \(|x|/d\to1\), and the
+exterior force correction to the scaled Kepler equation is
+\(O((d/e)^3)\), since the nearest exterior body is at distance
+comparable to \(e\). Thus the tight pair tends to a unit Kepler circle.
+
+\paragraph{The fast harmonic and the slower solution.}
+Let \(U_B(Q,y)\) be the three-body potential with the tight pair replaced
+by its center and let superscript \(0\) denote this background Newtonian
+solution from the same initial \(Q,y,\dot Q,\dot y\). Write
+\(c=d/e\) and \(\epsilon=d^2/e^3\). The full potential is
+\[
+ U=k_1/|x|+U_B+W_2+O(\epsilon c),\qquad
+ W_2=(\nu_1/2)x^{\mathsf T}\mathcal H(Q,y)x.
+\]
+Both the remainder estimate and its first two tight-time derivatives
+are uniform on bounded intervals. This follows by Taylor expansion in
+\(x/e\) for the near exterior body and in \(x\) for the far singleton.
+In tight time \(W_2/\epsilon\) tends in \(C^2\) to a function \(Y(\tau)\)
+given by the exterior Hessian of the near body on the limiting circle.
+It has a nonzero second harmonic. The near direction \(y/e\) is frozen
+in tight time and the far Hessian contribution vanishes at this scale.
+
+Here are the background comparison estimates on a fixed tight-time
+interval. In the scaled relative equation for \(y/e\), replacing the
+tight pair by its center changes the acceleration by \(O(c^5)\). In
+physical time the near quadrupole force is \(O(d^2/e^4)\), which is
+multiplied by \(d^3/e\) in this equation. The scaled Kepler term has
+coefficient \(c^3\), so its Lipschitz constant stays bounded. In the
+center equation the direct change from collapsing the tight pair is
+\(O(d^5)\) in tight time. The center equation has Lipschitz coefficient
+\(O(d^3 e^2)\) with respect to \(y/e\), since the far force averaged in
+the triple has no linear term in its internal displacement. From zero
+initial differences, integration gives
+\[
+ (y-y^0)/e=O(c^5),\qquad Q-Q^0=O(d^5+d^3e^2c^5)=O(d^5)
+\]
+in \(C^2\) in tight time. For the first estimate one may first bound both
+differences by \(O(c^5)\) using the combined Lipschitz bound and then
+apply the smaller center coefficient for the second estimate.
+Consequently \(U_B-U_B^0=O(c^5/e)+O(d^5)=o(\epsilon)\) in \(C^2\).
+For \(S_B=\|\dot Q\|_M^2+\nu_B|\dot y|^2-U_B\), the near kinetic
+difference is \(O(c^{7/2}/e)\) and the center kinetic difference is
+\(O(d^{7/2})\). Thus \(S_B-S_B^0=o(\epsilon)\) as well.
+
+The homogeneity computation for the background part of the inertia
+gives its second physical derivative \(2S_B-6W_2+o(\epsilon)\).
+For the remainder, Euler's identity in all coordinates reduces its
+background radial derivative to its total degree and its derivative
+in the tight displacement, preserving the displayed remainder order.
+Define \(\widehat r=k_1/(U-U_B^0)\). Then \(\widehat r/d\to1\) in
+\(C^2\) in tight time and the potential identity gives
+\[(|x|^2-\widehat r^2)/(d^3\epsilon)\ \longrightarrow\ 2Y/k_1
+\quad\text{in }C^2.\]
+Using \(I''=0\) gives the limit \(6Y-(2/M_1)Y''\) for
+\(B_{d,e}(d^{3/2}\tau)/\epsilon\), where
+\(B_{d,e}=2S_B^0+\nu_1(d^2/dt^2)(\widehat r^2)\) and \(Y''\) is in
+tight time. The background is again a three-body hierarchy with one
+internal distance on scale \(e\), so the polynomial construction of
+Section~\ref{sec:binary-hierarchy} applies with the two inner masses
+\(M_1,m_3\). The polynomial observable is \(e^3 B_{d,e}\). Its derivative
+ideal forces every bounded limit on the shrinking time scale to be a
+polynomial even after multiplication by a sequence of constants, here
+\(1/(e^3\epsilon)\). The nonzero second harmonic in the computed limit
+contradicts this. Hence there is no internal hierarchy.
+
+\paragraph{The remaining comparable triple.}
+Scale the three internal positions by the shortest internal distance
+\(d\), center them, and use time \(t/d^{3/2}\). The comparable-size
+assumption bounds the initial scaled positions, and \(U=O(d^{-1})\)
+bounds the scaled velocities. The internal distances stay uniformly
+positive in the scaled variables on bounded fast intervals by
+\(m_i m_j/|q_i-q_j|\le U\). Exterior acceleration differences vanish
+in the scaled equations. Pass to a subsequence of initial states and
+obtain an isolated three-body solution on every bounded fast interval.
+Its inertia is the limit of \(I_{\rm in}/d^2\). The second fast
+derivative of that expression is \(-d I_{\rm out}''\), which tends to
+zero. The limit is affine and nonnegative on the entire real line,
+so is constant. Moeckel's three-body theorem~\cite{moeckel} now gives
+a relative equilibrium. Thus the remaining triple limits have an
+equilateral or collinear central configuration on the fast scale.
+
+\paragraph{Angular momentum at the collision boundary.}
+For either of the two remaining cluster partitions, all initial
+internal distances are comparable to the shortest distance \(d\).
+The initial internal angular momentum is \(O(\sqrt d)\) by the bound
+\(I_{\rm in}=O(d^2)\) and \(2T_{\rm kin}=U=O(d^{-1})\). On the fixed
+two-sided interval, internal distances tend uniformly to zero.
+Otherwise there would be a limiting configuration at a sequence of
+times on that interval with a positive internal distance. The crossing
+gaps stay bounded below, and \(U\to\infty\) ensures some pair shrinks.
+For either partition this would give exactly one coincident pair and
+two distinct singletons, which Section~\ref{sec:isolated-binary}
+excludes. The center motions therefore converge along subsequences
+to Newtonian two-body motion at inertia one, hence to circular
+rotation. If the two cluster masses are \(M_A,M_B\), their limiting
+separation is \((M_AM_B/(M_A+M_B))^{-1/2}\). Their angular momentum gives
+the necessary limit
+\[
+ |L|^2\ \longrightarrow\ M_AM_B\sqrt{\frac{M_AM_B}{M_A+M_B}}.
+\]
+For four unit masses the only limits for \(|L|\) are \(2\) and
+\(\sqrt{3\sqrt3/2}\). Consequently, on any closed set of angular
+momenta whose absolute values omit neighborhoods of both values,
+the potential of constant-inertia solutions at unit inertia is
+uniformly bounded.
 
 \section{Polynomial flow for the remaining configurations}
 \label{sec:gram-flow}
