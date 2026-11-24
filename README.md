@@ -1,6 +1,6 @@
 # Saari's conjecture for four bodies
 
-**The manuscript proves the planar Newtonian four-body Saari conjecture at equal masses and throughout an open neighborhood of equality.** Every collision-free solution with constant moment of inertia is a relative equilibrium for these masses. For arbitrary positive masses, a nonrigid solution would have a one-dimensional complex algebraic closure of the squared distances. Unequal-mass curves outside the neighborhood are the remaining case.
+**The manuscript proves the planar Newtonian four-body Saari conjecture for generic positive masses and for all masses in an open neighborhood of equality.** Generic means outside a proper algebraic subset of the mass space. For every mass vector covered by either result, all collision-free solutions with constant moment of inertia are relative equilibria. The remaining cases lie on the exceptional algebraic subset outside the neighborhood of equality.
 
 The [working manuscript](main.tex) gives the proof through algebraic dimension, complex boundary geometry, and the binary Newton equations. The exact calculations below also record the finite-order results. At every nonsquare rectangle or rhombus of equal masses, no centered real planar velocity satisfies the first ten inertia conditions. At the square, the first four conditions force circular rigid rotation. The order-seven analytic determinant excludes an open dense subset of the joint shape and mass space.
 
@@ -83,6 +83,8 @@ For collinear limits, [the conjugate-shape verifier](collinear_star_resonance.py
 When no length tends to zero, exactly two maximal poles also cannot be adjacent. If exactly two maximal poles are complementary, their pairwise mass products must agree. The [coefficient verifier](cluster_harmonics.py) checks the first potential correction for the adjacent case.
 
 **Outside a proper algebraic subset of the positive mass space, every infinity point of a hypothetical orbit curve has four common-order poles and two finite nonzero complementary lengths.** The [manuscript](main.tex) gives the exceptional mass conditions for mixed zeros and poles. The [finite-end verifier](finite_complex_limits.py) checks the leading force spectrum and the equal-mass specialization that makes those conditions proper.
+
+The conserved quantity `UL²` takes different candidate values at infinity for different bounded partitions, outside a further proper algebraic mass subset. Hence both distances in one complementary pair are bounded everywhere on the compact curve and are constant. The two-fixed-distance theorem gives rigidity. The [cycle invariant verifier](cycle_invariants.py) checks the binary compatibility and certifies separation of the partitions at a concrete mass vector.
 
 At an infinity point with no distance zero, at most four distances can have maximal pole order, for every positive mass vector. If exactly four diverge at that order, the other two edges must be complementary, even when one has a smaller pole order. For four equal masses at degree twelve with all zeros finite, the resulting count leaves four, six, or eight triangular points.
 

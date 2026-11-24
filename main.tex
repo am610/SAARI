@@ -20,6 +20,13 @@ The same statement holds throughout an open neighborhood of
 equality in the positive mass space.
 
 \medskip
+\noindent\textbf{Generic-mass theorem.}
+There is a proper real algebraic subset of the positive mass space
+outside which every collision-free planar Newtonian four-body solution
+with constant moment of inertia is a relative equilibrium.
+This holds for all shapes at each mass vector outside that subset.
+
+\medskip
 \noindent The complex algebraic closure of the six squared distances
 has dimension at most three. A rescaled Newton balance and a
 degeneration of the signed potential level exclude dimension three
@@ -30,13 +37,15 @@ equality of the masses. The binary force equations exclude each of
 those types at equal masses. In dimension one, a required complex
 pole gives opposite signs for the same fourth-order length correction
 in the binary equation and the conservation laws. This excludes
-the whole equal-mass curve case in every degree. The general case
-with unequal masses is reduced to one-dimensional squared-distance
-closures. Uniform collision estimates and the equal-mass proof
-give the open neighborhood in Section~\ref{sec:near-equal-saari}.
-Outside a proper algebraic subset of the mass space, every complex
+the whole equal-mass curve case in every degree. Uniform collision
+estimates and the equal-mass proof give the open neighborhood in
+Section~\ref{sec:near-equal-saari}. For generic masses, every complex
 infinity point of a remaining curve has four common-order poles and
-two finite nonzero complementary distances.
+two finite nonzero complementary distances. The angular momentum
+identifies the same bounded pairs at every such point, so both
+distances are constant. Section~\ref{sec:generic-mass-saari} completes
+the proof from the two fixed disjoint distances. The remaining mass
+vectors lie in a proper algebraic subset.
 
 \medskip
 \noindent Direct real derivative tests also cover equal-mass rectangles
@@ -10839,6 +10848,297 @@ proper algebraic subset. On its complement
 the classification in
 Section~\ref{sec:maximal-stars-weaker-inner}
 applies at every infinity point.
+
+\section{Rigidity for generic positive masses}
+\label{sec:generic-mass-saari}
+
+For every positive mass vector outside a proper algebraic
+subset, the planar Newtonian four-body Saari conjecture
+holds for every collision-free shape and velocity.
+Assume a nonrigid orbit at masses outside the algebraic
+conditions already found and outside the pairwise mass
+equalities. Dimensions two and three have been ruled out
+for all positive masses, and dimension zero gives rigidity.
+The signed distances of the orbit therefore continue on
+a compact algebraic curve. By
+Section~\ref{sec:generic-mixed-infinity}, each infinity
+point consists of four common-order crossing poles and
+two finite nonzero complementary distances.
+
+\paragraph{Time and binary orders at a cycle.}
+Label the bounded pairs $A=12$ and $B=34$. Let
+$u=q_1-q_2$, $v=q_3-q_4$, and $W$ be the center
+of $B$ relative to the center of $A$. The leading
+frame has rank two: in rank one the two leading
+zero squares would identify the two endpoints of
+each pair. All four crossing squares would then
+have the same nonzero coefficient, inconsistent with
+zero leading inertia and positive masses.
+Let $n$ be the crossing pole order. Both internal
+squares and $W^+W^-$ are bounded in the symmetric
+Laurent frame. The center force is $O(z^{2n})$
+in this frame.
+
+The time pole order is at least one by bounded
+inverse cubes. If a component of $W$ has a pole
+of order $\ell\le n$, its force ratio has positive
+order. The logarithmic rate argument makes the
+angular speed tend to zero if the time pole order
+is greater than one. In a circular component of
+either binary with nonpositive frame order, the
+limiting force ratio is its nonzero Kepler
+multiplier. The crossing force cannot contribute
+to that limit. Hence the time pole is simple.
+The weak center equation fixes the circular rotation
+to powers $z^\ell,z^{-\ell}$, with the positive
+power in the sign of the center pole. Inertially
+both center components are holomorphic and their
+force orders are at least $2n-\ell$ and $2n+\ell$.
+
+If $W$ is holomorphic in the symmetric frame, both
+internal pairs have squared derivatives of order
+at least $-2$ and angular forms of order at least
+$-1$, by their finite squares and logarithmic
+derivatives. The same bounds hold for the sum
+with $W$. The energy formula then gives time
+pole order at most one, hence exactly one.
+When $W(0)\ne0$, the weak force requires zero
+angle residue and the center is constant through
+order $n$ in inertia. When $W(0)=0$, suppose its
+two nonzero circular orders are $j_+,j_->0$.
+If $j_++j_-\le n$, both orders are below $2n$.
+Their weak forces would require both inertial
+leading exponents to vanish, contrary to their
+positive sum. Thus the center square has order
+above $n$, or is identically zero if one circular
+component vanishes identically. In all cases the
+center angular momentum tends to zero.
+Use the adapted parameter $D=\gamma z\partial_z$.
+
+For later use, a binary with inertial factors
+$z^{-\nu},z^\nu$ and fixed leading signed length
+has at order $j$, after lower corrections vanish,
+the linearized binary matrix
+\[
+ \gamma^2\left[
+ \begin{pmatrix}j(j-2\nu)&0\\0&j(j+2\nu)\end{pmatrix}
+ +\frac32\nu^2
+ \begin{pmatrix}1&1\\1&1\end{pmatrix}\right].
+\]
+The determinant inside the brackets is
+$j^2(j^2-\nu^2)$, as used in the preceding
+binary calculations. A resonance at some
+$0<j<n$ is harmless if it occurs in only one
+binary: the absence of a center inertia term
+at that order forces the sum of its two
+relative corrections to vanish. The two
+diagonal equations then force each correction
+to vanish. Thus, if crossing force ratios
+begin at order $n$ or later and at most one
+binary is resonant for each $j<n$, all binary
+corrections below order $n$ vanish.
+
+\paragraph{Coinciding scaled centers require matching masses within both pairs.}
+When the scaled center separation is zero,
+the two leading binary components must have
+opposite circular types to give nonzero leading
+crossing squares. Take $u^+$ and $v^-$ to
+be the large components in the symmetric frame.
+Their orders are $-n$ and their partner
+orders are $n$. After the angular rotation,
+the two large powers are $-\nu_A,-\nu_B$
+with $\nu_A+\nu_B=2n$. Their partners have
+opposite powers. These indices are nonzero by
+the leading internal binary equations.
+The crossing force ratios start at order $n$
+or higher and the center inertia has no
+variation through order $n$. At most one
+binary can resonate at each $0<j<n$,
+so all lower corrections vanish.
+
+Let $a_{ij}$ denote the leading signed crossing
+coefficients and $S=\sum_{i\in A,j\in B}m_i m_j/a_{ij}$.
+Write $\alpha_1=m_2/(m_1+m_2)$,
+$\alpha_2=-m_1/(m_1+m_2)$, and analogously
+$\beta_3,\beta_4$ for $v$. If $p,q$ are the
+leading $u^+,v^-$ coefficients in the symmetric
+frame, then $a_{ij}^2=-\alpha_i\beta_jpq$.
+For pair $A$, the reduced mass times its relative
+small minus force at order $n$ is $-S/p$ after
+factoring out the corresponding leading frame
+power. Indeed the force summand is
+$-m_i m_j\alpha_i(-\beta_j q)/a_{ij}^3
+=-m_i m_j/(p a_{ij})$.
+The same calculation gives $-S/q$ for the
+small plus force of pair $B$. Thus the relative
+small-component forcing coefficients are $-S/I_A$
+and $-S/I_B$, with $I_A,I_B$ the limiting pair
+inertias. The leading large-component forcing at
+this order is zero.
+
+Let $I_{A,n},I_{B,n}$ be the order-$n$
+inertia corrections. The binary matrices give
+\[
+ (\nu_i^2-n^2)I_{i,n}
+    =-\frac{2\nu_i-n}{n\gamma^2}S,\qquad i=A,B.
+\]
+This identity follows by multiplying out the
+linear equations and holds at resonance as well.
+Since $I_{A,n}+I_{B,n}=0$, combining the equations
+with $\nu_A+\nu_B=2n$ gives
+$-6n(\nu_A-n)^2S=0$. If $\nu_A=n$, its
+own equation still forces $S=0$.
+
+Within the $2\times2$ coefficient array
+$a_{ij}^2=-\alpha_i\beta_j p q$, the two
+diagonals have opposite phases. Their
+reciprocal contributions form two separate
+real lines after a common complex rescaling.
+For each real-line pair to cancel, the two
+weighted magnitudes on its diagonal must
+agree. Let $x_i=m_i/\sqrt{|\alpha_i|}$ and
+$y_j=m_j/\sqrt{|\beta_j|}$. The two conditions
+are $x_1 y_3=x_2 y_4$ and $x_1 y_4=x_2 y_3$.
+Positivity gives $x_1=x_2$ and $y_3=y_4$.
+Since $x_1/x_2=(m_1/m_2)^{3/2}$, and
+similarly in the second pair, both internal
+mass equalities are required. Our mass vector
+lies outside these equalities.
+
+\paragraph{Different scaled centers give finitely many values of \(UL^2\).}
+Now the center has a frame pole of order $n$.
+Choose signs so $W^-=w+O(z^{3n})$ inertially,
+where $w\ne0$, and $W^+$ is holomorphic.
+All circle-minus coordinates are bounded and
+the crossing force is $O(z^n)$ in plus and
+$O(z^{3n})$ in minus. Each binary must
+have a pole in its inertial plus component.
+Otherwise both components would tend to
+nonzero constants by the bounded nonzero
+length, contradicting the log-time Kepler
+equations. The two large indices are
+$0<\nu_A,\nu_B\le 2n$, integers because
+the rotation powers are integral. At least
+one is $2n$, to give crossing poles of
+order $n$. Choose $A$ with $\nu_A=2n$.
+All crossing force ratios have order at
+least $n$, and the center inertia has no
+change below order $n$. The binary matrices
+therefore give zero corrections below $n$,
+including the possible isolated resonance.
+
+If $0<\nu_B<2n$, the leading crossing
+squares depend only on the endpoint of $A$,
+because $v^+$ has smaller pole order.
+Within a row of this array the two squares
+are equal, while the squares across rows
+have negative real ratio by the two opposite
+mass-centered offsets of $A$. The row
+contributions to $S$ thus lie on two distinct
+real lines. Each row is nonzero because the
+two masses in $B$ differ, even with opposite
+sign choices. Hence $S\ne0$. At order $n$,
+pair $B$ has no exterior forcing. If
+$\nu_B\ne n$, it has no resonance there
+either, so $I_{B,n}=0$.
+
+The center equation gives the order-$n$
+center inertia coefficient $-S/(n\gamma)^2$:
+its plus force at order $n$ is $-S/w$ after
+multiplying by the reduced mass, since the
+crossing minus differences tend to $-w$.
+If $I_{B,n}=0$, the internal inertia
+coefficient comes entirely from $A$. Its
+potential coefficient is $2S$, by the
+leading multiplier $4n^2\gamma^2$.
+Together with the exterior coefficient $S$,
+this contradicts constant potential.
+Thus if $\nu_B<2n$, it must equal $n$.
+If $\nu_B=2n$, the same potential
+relation applies to the sum of the
+internal inertia corrections and implies
+$S=0$. For the invariant calculation both
+$(2n,n)$ and $(2n,2n)$ may be retained.
+
+Put
+\[
+ k_{ij}=\frac{m_i m_j}{(m_i+m_j)^{1/3}},
+\]
+with the positive real cube root, and
+write $k_A,k_B$ for the two pairs.
+When both indices equal $2n$, the
+leading squared frequencies agree
+at $\Omega^2=-4n^2\gamma^2$.
+Then $U=\Omega^2(I_A+I_B)$ and
+$L^2=U(I_A+I_B)>0$ since the two
+circular motions have the same sign
+and the center angular momentum tends
+to zero. In particular $\Omega^2>0$.
+The two reciprocal lengths have positive
+real cubes and a positive real weighted
+sum, hence both are positive real.
+Substituting the two radii therefore gives
+\[
+ J=UL^2=(k_A+k_B)^3 .
+\]
+
+When the indices are $(2n,n)$, put
+$\Omega^2=-n^2\gamma^2$ and $\delta=I_B/I_A$.
+The leading equations give
+$U=\Omega^2(4I_A+I_B)$ and
+$L^2=\Omega^2(2I_A+I_B)^2$.
+Also $\Omega^4 I_A^3=k_A^3/16$, so
+\[
+ J=\frac{k_A^3}{16}(4+\delta)(2+\delta)^2 .
+\]
+The binary frequencies give
+$\delta=\delta_0\zeta$ with
+$\delta_0=4^{2/3} k_B/k_A>0$ and $\zeta^3=1$.
+If $\zeta$ is nonreal, the imaginary part of
+$(4+\delta)(2+\delta)^2$ vanishes only at
+$\delta_0=5/2$. At this value its real part
+is $-147/8$, which contradicts $J\ge0$.
+Thus $\delta=\delta_0$, giving
+\[
+ J=(k_A+4^{-1/3}k_B)(k_A+2^{1/3}k_B)^2 .
+\]
+There are three candidate values per bounded
+partition, including the result of exchanging
+$A,B$ in the last expression.
+
+\paragraph{The bounded partition is fixed.}
+The three sets of candidate values for the
+three different partitions are disjoint
+outside a proper algebraic mass subset.
+Indeed each value is algebraic in the masses.
+For the mass vector $(1,2,5,13)$ the three
+sets lie respectively in the disjoint
+intervals $(17000,19000)$, $(2000,2600)$,
+and $(1000,1500)$, as checked with exact
+enclosures in \path{cycle_invariants.py}.
+Thus no difference of two candidate values
+from different partitions is identically
+zero. A nonzero algebraic function satisfies
+a polynomial equation with a nonzero
+constant coefficient over the rational
+function field in the masses. Clearing
+denominators shows that its zero set on
+the positive cube-root branches lies in
+a proper algebraic subset of the mass
+space. There are only finitely many such
+differences.
+
+Since $J=UL^2$ is conserved, all infinity
+points must have the same bounded partition.
+Its two signed distances are meromorphic
+on the normalized compact curve and have
+no poles anywhere. They are constant
+and give two fixed disjoint separations.
+Section~\ref{sec:fixed-disjoint-pairs}
+then forces a relative equilibrium,
+contrary to the assumed nonrigid orbit.
+Combining the finitely many proper
+algebraic exclusions proves the theorem.
 
 \section{Limits with four simple poles and two bounded binaries}
 \label{sec:degree-twelve-four-poles}
