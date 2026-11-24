@@ -46,13 +46,14 @@ parallelogram result permits any
 positive masses that match across each opposite pair.
 Any irreducible algebraic curve carrying a nonconstant squared-distance
 orbit has degree divisible by four and at least eight. For four equal
-masses the degrees eight, twelve, sixteen, twenty and twenty-four are
-excluded, so the lower bound is twenty-eight. At degree twelve every positive mass
+masses the degrees eight through twenty-eight divisible by four are
+excluded, so the lower bound is thirty-two. At degree twelve every positive mass
 vector requires at least three distances to vanish together at a finite complex point
 of the normalized curve. For four equal masses, no distance can vanish
 at a point of the normalized curve where another distance has a pole.
-The same finite coincidence is therefore necessary below degree
-thirty-two, or in any degree with a simple infinity point. The final
+If all infinity pairs are simple, their supports must all be cycles.
+With a simple infinity point, an equal-mass orbit curve must have a
+finite point at which at least three distances vanish. The final
 degree-sixteen exclusion uses a conic involution, and the degree-twenty
 exclusion uses conic identities and the signs of real divisor ratios.
 For four unit masses,
@@ -14546,6 +14547,183 @@ At degree twenty-eight, the preceding exclusions
 leave only simple pairs, since every double pair
 would have to carry a zero. All distance zeros
 are finite.
+
+\section{A reduced equal-mass infinity divisor consists of cycles}
+\label{sec:reduced-equal-mass-cycles}
+
+Suppose every infinity pair of an equal-mass
+orbit curve is simple. There are no distance
+zeros at infinity, and pure complementary
+supports are impossible. Thus the supports are
+stars and cycles. We show that there are no
+stars and that at least one cycle has different
+leading centers.
+
+Let $o$ count the stars and $f$ the cycles.
+If $o>0$, the stars give $J=9$. Every cycle
+then has coincident leading centers and $W(0)=0$.
+Put $c=3/U$, the common bounded limit at a star.
+Any constant distance equals $c$. At a cycle
+it would have normalized reciprocal $1/3$, so
+the other bounded length would have normalized
+reciprocal $2/3$. Their normalized sum would
+be $9/2$, contradicting $K\ge54$ at that cycle.
+Hence a constant distance would force $f=0$.
+Then each varying distance polar at $p$ stars
+has $4(o-p)\le2p$ from its zeros after
+subtracting $c$. At least five distances vary,
+so their pole incidences exceed $3o$, impossible.
+
+Thus all six distances vary. For a complementary
+group with $e$ polar cycles, its sum $h$ has
+a simple pole at every star and a double zero
+at least at each point of its $e$ polar pairs.
+So $2e\le o$. Summing over groups gives $4f\le3o$.
+For a distance polar at $p_s$ stars and $p_f$
+cycles, subtracting $c$ gives $2o\le3p_s+p_f$.
+Summing gives $3o\le4f$. All these inequalities
+must be equalities. Each group has $p_f=e=o/2$,
+and each of its distances has $p_s=o/2$.
+
+Write its distances as $r,b$, their polar star
+divisors as $S_r,S_b$, and the common polar
+cycle divisor as $C_p$. The equalities exhaust
+the zero degrees and give
+\[
+ \operatorname{div}(r-c)=2S_b-S_r-C_p,\qquad
+ \operatorname{div}(b-c)=2S_r-S_b-C_p,\qquad
+ \operatorname{div}(h)=2C_p-S_r-S_b.
+\]
+In particular $h(r-c)(b-c)$ is a nonzero real
+constant. Each group is bounded at some cycle,
+since $f-e=o/4>0$. At that cycle the normalized
+lengths $Ur,Ub$ are positive, have reciprocal
+sum one and have sum $p>9$. The larger is
+greater than three, and the smaller, whose
+reciprocal is one minus the larger's reciprocal,
+is less than three. Thus the constant is
+negative in each group. On the physical arc
+$h>0$, so each group has one length less than
+$3/U$. Those three lengths contribute more than
+$U$ to the potential, a contradiction.
+
+Only cycles remain. If all have coincident
+leading centers, the three group sums have
+no poles and are constant. None can vanish,
+so there is no pair with $W(0)=0$. At any
+pair the sum of its bounded group is $4/U$
+or $1/U$. The group's physical potential
+would already be at least $U$. Hence at least
+one cycle has different leading centers, and
+all cycles share its angular invariant $J_d>4$.
+
+\paragraph{When all leading centers differ.}
+Let $d=o+f$ be the number of simple pairs,
+now all cycles. If all have different leading
+centers, every group is polar at exactly
+$2d/3$ pairs. To see this, consider a group
+polar at $m>0$ pairs. Use the same bounded
+fast length for normalization at each pair,
+since it is determined by $U$. The function
+$F=G-\lambda h-\kappa$ of
+Section~\ref{sec:cycle-second-order} has at
+least $4(d-m)$ zeros at bounded pairs and
+pole degree at most $2m$. If $3m<2d$, this
+forces $F=0$. Its second coefficient at
+each bounded pair is $C_0S^2$ with $C_0>0$,
+so $S=0$ there. Then $h-h_0$ vanishes to
+order at least two at every bounded point,
+with $h_0$ the common bounded limit. This
+function also has at least $4(d-m)$ zeros
+and pole degree $2m$, impossible for a
+polar group. Thus $3m\ge2d$. The three
+multiplicities sum to $2d$, so they are all
+$2d/3$. In particular $d$ is divisible by
+three.
+
+\section{Excluding degree twenty-eight for four equal masses}
+\label{sec:degree-twenty-eight-exclusion}
+
+At degree twenty-eight the infinity divisor
+is reduced by Section~\ref{sec:no-equal-mass-infinity-zeros}.
+It consists of seven simple cycles, of which
+at least one has different leading centers.
+A complementary group is polar at $m$ cycles
+for some $m$, and both distances in that group
+have degree $2m$. The three $m$ sum to fourteen.
+Each $m$ is positive, since two fixed distances
+force rigidity.
+
+\paragraph{At most one cycle has coincident leading centers.}
+Finite zeros are shared complementary zeros,
+triangles, and possibly four-edge exceptions
+with a nontrue triangle and an attached edge.
+The true-pair exceptions require vanishing
+order at least eighteen, exceeding the signed
+degree bound fourteen. Give each triangle
+weight equal to its common edge order. Write
+$W$ for the total triangle weight. Each
+triangle uses one edge of every group, so
+$W\le16$ by the group with $m\le4$. The
+total attached order is at most $W/3$, since
+an attachment has one third of its triangle's
+order.
+
+For a group polar at $p$ different-center
+cycles and $e$ coincident-center cycles, its
+sum has pole degree $2p$. At each of the
+$2e$ coincident-center points the sum vanishes
+to order at least two because $J=J_d>4$.
+If $E$ is the number of its shared finite
+zeros, each contributes at least one more
+zero of the sum. Hence $E\le2p-4e$.
+Writing $A_g$ for its attached order, the
+finite degrees give $4(p+e)=W+A_g+2E$.
+Therefore $12e\le W+A_g\le64/3$, so
+$e\le1$. Each coincident-center cycle is
+polar in two groups, leaving room for at
+most one such cycle among the three groups.
+
+\paragraph{The second-order constraints exclude all seven cycles.}
+Choose a group with $m\le4$. At a simple
+different-center cycle where it is bounded,
+the normalized function $F=G-\lambda h-\kappa$
+of Section~\ref{sec:cycle-second-order}
+vanishes to order at least two. At such a
+cycle where it is polar, $F$ has at most a
+simple pole. The normalization uses the same
+bounded fast length at every different-center
+cycle, since that length is fixed by $U$.
+
+The all-different-center case is excluded by
+the preceding divisibility condition since
+$d=7$.
+
+If there is one coincident-center cycle and
+the chosen group is polar there, $h$ is
+holomorphic while $G$ has a double pole
+because the two leading squares agree.
+Hence $F$ has pole degree at most
+$2(m-1)+4\le10$ and is nonzero. There are
+still at least three different-center pairs
+where it is bounded, giving twelve zeros.
+
+Finally suppose that group is bounded at the
+coincident-center cycle. Its two lengths
+differ from their respective real limits by
+$O(z^4)$ at both conjugate points. After
+subtracting the limits each has at least
+eight zeros and pole degree at most eight.
+As both lengths vary this forces degree eight,
+and the two functions have the same divisors.
+Their ratio is a real constant, although the
+leading ratio at any of their polar cycles
+is $i$ or $-i$.
+
+This excludes degree twenty-eight. A nonrigid
+orbit of four equal masses with one-dimensional
+squared-distance closure must have degree at
+least thirty-two.
 
 \section{Bounds on the orders of distance zeros at infinity}
 \label{sec:extremal-infinity-zero-orders}
