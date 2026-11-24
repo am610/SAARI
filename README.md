@@ -8,6 +8,8 @@ The conjecture holds for triply repeated masses `(a,a,a,b)` at every positive ra
 
 Rigidity persists on an open neighborhood of every doubly or triply repeated vector. Within the single-repetition family `(a,a,b,c)`, it holds outside a proper algebraic subset of the two mass ratios.
 
+For distinct rational masses, any remaining counterexample requires a rational value of the conserved quantity `UL^2` shared by two different bounded partitions. This gives explicit cube conditions on their pair mass totals. The [equal-index verifier](equal_index_polynomials.py) tests the local cycle equations by real polynomial GCDs at specified rational mass fractions.
+
 The [working manuscript](main.tex) gives the proof through algebraic dimension, complex boundary geometry, and the binary Newton equations. The exact calculations below also record the finite-order results. At every nonsquare rectangle or rhombus of equal masses, no centered real planar velocity satisfies the first ten inertia conditions. At the square, the first four conditions force circular rigid rotation. The order-seven analytic determinant excludes an open dense subset of the joint shape and mass space.
 
 The square, the rectangle with sides 6 and 8, the 11 shape survey, the continuous interval, and the isolated algebraic cases remain as independently checkable stages and controls. Some lower order candidates survive through the seventh or eighth derivative. The global argument includes every velocity branch and every singular linear case.

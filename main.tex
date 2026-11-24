@@ -11956,6 +11956,108 @@ contrary to the assumed nonrigid orbit.
 Combining the finitely many proper
 algebraic exclusions proves the theorem.
 
+\paragraph{An arithmetic restriction on ties between partitions.}
+Suppose that the four masses are
+distinct. Normalize $m_1=1$ and let
+$K=\mathbb Q(m_2,m_3,m_4)$,
+a subfield of $\mathbb R$. A nonrigid
+curve requires two different bounded
+partitions whose candidate values $J$
+are in $K$. In particular, for
+distinct rational masses any
+cross-partition tie must have
+rational $J$. For each tied partition
+the following cube condition is necessary:
+\[
+ \frac{M_A}{M_B}\in K^3
+       \quad\hbox{for equal indices},\qquad
+ \frac{2M_A}{M_B}\in K^3
+       \quad\hbox{for unequal indices with $A$ faster}.
+\]
+
+To prove the restriction, put
+$A_0=k_A^3$ and $B_0=k_B^3$, both
+in $K$. The equal-index formula
+has the expansion
+\[
+ J=A_0+B_0+3A_0t+3A_0t^2,\qquad
+ t^3=B_0/A_0,\quad t>0.
+\]
+For the unequal-index formula,
+take $t=2^{1/3}k_B/k_A$ and expand:
+\[
+ J=A_0+B_0+\frac52 A_0 t+2A_0t^2,
+ \qquad t^3=2B_0/A_0.
+\]
+Both expansions have nonzero
+coefficients on $t$ and $t^2$.
+If $t^3$ is not a cube in $K$,
+then $[K(t):K]=3$, and $J$
+generates $K(t)$. Thus
+$J\in K$ is equivalent to $t\in K$,
+and these conditions give the
+stated cube restrictions because
+$A_0,B_0$ are products of cubes
+of masses divided by pair totals.
+
+Assume two candidate values agree
+outside $K$, with parameters $t,t'$.
+Then $K(t)=K(t')$. Write
+$\omega$ for a primitive cube
+root of unity. Over $K(\omega)$
+the automorphism sending $t$
+to $\omega t$ multiplies $t'$
+by a cube root of unity. This
+follows by keeping $(t')^3$
+fixed. Its eigenspaces in
+$K(\omega,t)$ have bases
+$1,t,t^2$, so $t'=v t$ or
+$t'=v t^2$ for some positive
+$v\in K$. Here membership in
+$K$ follows by expanding $t'$
+in the $K$ basis $1,t,t^2$.
+
+For two unequal-index values,
+if $t'=v t$, equality of the
+linear and quadratic coefficients
+gives $v=1$ and
+$(A_0',B_0')=(A_0,B_0)$.
+If $t'=v t^2$, comparing the
+same coefficients gives
+$A_0'=(128/125)B_0$ and
+$B_0'=(125/128)A_0$.
+Equality of the constant terms
+again forces $A_0'=A_0$ and
+$B_0'=B_0$. Across distinct
+partitions an equality of
+$k_{ij}$ implies repeated masses.
+Indeed the two pairs share
+one endpoint and $k_{ij}$
+is strictly increasing in the
+other mass. Hence two unequal-index
+values outside $K$ cannot tie.
+
+If an equal-index and an
+unequal-index value agree,
+exchanging the equal-index pairs
+if necessary allows $t'=v t$
+where $t$ is the equal-index
+parameter. Equality of the
+linear and quadratic coefficients
+gives $v=5/4$,
+$A_0'=(24/25)A_0$ and
+$B_0'=(15/16)B_0$. Both
+constants decrease strictly,
+contrary to equality of the
+constant terms. Two equal-index
+values from distinct partitions
+were already excluded by the
+strict partition ordering.
+This proves the claim, since
+at least two distinct bounded
+partitions must occur on a
+nonrigid curve.
+
 \section{A smaller cycle binary with equal masses}
 \label{sec:equal-smaller-cycle-binary}
 
@@ -12611,6 +12713,103 @@ since $m_i\alpha_i=\mu_A\sigma_i$ and
 $m_j\beta_j=\mu_B\tau_j$.
 The binary projection and the compatibility
 identity are checked in \path{cycle_invariants.py}.
+
+\paragraph{A real polynomial test with arbitrary pair fractions.}
+The two alternatives can be tested
+without choosing complex square-root
+branches. Normalize the square
+array to
+\[
+ \begin{pmatrix}A&B\\A-1&B-1\end{pmatrix},
+ \qquad A=r-st,\qquad B=r+(1-s)t,
+\]
+with $0<r,s<1$ and $t=b/a\notin\mathbb R$.
+Let $a_1=1-r$, $a_2=r$,
+and $h=(1-s)/s$. For the signed
+reciprocal array $(z,u;v,w)$,
+put $d=zv$, $e=uw$ and
+$f=[A(A-1)]^{-1}$,
+$g=[B(B-1)]^{-1}$, so
+$d^2=f$, $e^2=g$.
+The two weighted column sums
+are $p=a_1 z+a_2v$ and
+$q=a_1u+a_2w$.
+Potential cancellation gives
+$q=-hp$. On squaring this
+identity one obtains
+\[
+ e=h^2d+k,\qquad
+ k=\frac{h^2(a_1^2z^2+a_2^2v^2)
+             -(a_1^2u^2+a_2^2w^2)}
+           {2a_1a_2}.
+\]
+Here $k$ depends only on the
+squares. It cannot vanish:
+if $k=0$, then $g=h^4 f$ and
+\[
+ (a_1^2+a_2^2)(A-h^2 B)=a_1^2(1-h^2).
+\]
+The coefficient of $t$ in the
+left side is nonzero and all
+other coefficients are real,
+contradicting $t\notin\mathbb R$.
+The two weighted sums are also
+nonzero. Otherwise $p=q=0$
+would make the ratio of the
+two squares within a column
+positive real. Since they differ
+by one, they would both be
+real, again forcing real $t$.
+
+Write $\Delta=g-h^4 f-k^2$.
+The product identities give
+$d=\Delta/(2h^2k)$ and require
+$\Delta^2-4h^4k^2 f=0$.
+Clearing denominators gives
+a real polynomial $P(t)$ of
+degree at most twelve. At a
+critical point $S=S'=0$ its
+root is repeated. Indeed before
+clearing denominators the
+expression for $P$ factors
+using a local analytic choice
+of $d,e$, and one of its factors
+is $e-h^2d-k=(q^2-h^2p^2)/(2a_1a_2)$.
+Thus it vanishes at least to
+second order with $q+hp$.
+
+For the fifth-power alternative
+write $X=z^2+v^2$,
+$Y=u^2+w^2$,
+$Z=a_1z^2+a_2v^2$ and
+$W=a_1u^2+a_2w^2$.
+Because $(z+v)p=Z+d$ and
+$(u+w)q=W+e$, the equality
+$z^5-v^5=u^5-w^5$ becomes
+\[
+ f(X^2-f+Xd)(W+e)
+       +h g(Y^2-g+Ye)(Z+d)=0.
+\]
+Substitute the rational expressions
+for $d,e$ and clear denominators.
+The resulting real polynomial
+$Q(t)$ has degree at most
+seventeen. Neither clearing step
+uses a denominator which vanishes
+at an admissible point.
+The formulas and degrees are
+checked in \path{equal_index_polynomials.py}.
+Factors supported at $t=0$, a
+zero crossing square, or $k=0$
+may be discarded. The critical
+or fifth-power alternative
+then requires a common
+nonreal root of $P,P'$ or
+of $P,Q$, respectively.
+In particular the appropriate
+greatest common divisor must
+have degree at least two since
+its conjugate root is distinct.
 
 \paragraph{Two binaries with matching internal mass ratios.}
 If the two pairs have the same mass fractions,
