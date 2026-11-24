@@ -6,7 +6,7 @@ invariance under real affine changes, and the incompatible pole conditions.
 
 from itertools import combinations, combinations_with_replacement
 
-from sympy import I, cancel, conjugate, expand, im, re, symbols
+from sympy import I, Matrix, cancel, conjugate, expand, im, re, rem, symbols
 
 from rectangle_pilot import require
 
@@ -93,6 +93,36 @@ def verify_two_infinity_pairs():
             "mirrored quadratic factors lie between the two imaginary pole pairs")
 
 
+def verify_single_matched_pair():
+    z = symbols("z")
+    a, d, gap, excess, b, ratio = symbols("a d Delta E b ell", real=True)
+    numerator = (-gap+(a-d)*z)**2+ratio*(-d*z)*(excess-d*z)
+    remainder = rem(numerator, z**2+d*z+b, z)
+    correction = (a-d)**2+ratio*d**2
+    require(expand(remainder-(gap**2-b*correction
+                             +z*(-2*gap*(a-d)-ratio*d*excess-d*correction))) == 0,
+            "finite cancellation at the matched double zero")
+    p, q, alpha, delta, kappa = symbols("p q alpha delta kappa", real=True, nonzero=True)
+    x, y = 1-I*alpha, -I*delta
+    value = p*x+q*x/y-kappa/x
+    normalized = kappa/(1+alpha**2)
+    require(cancel(im(value)-(-p*alpha+q/delta-normalized*alpha)) == 0,
+            "imaginary part at the remaining pole")
+    require(cancel((re(value)-p-q).subs(q, delta*(p+normalized)*alpha)
+                   -((p+normalized)*alpha*(alpha-delta)-normalized)) == 0,
+            "the real and imaginary parts imply the reversed ordering")
+
+
+def verify_planar_double_zero():
+    x1, x2, y1, y2 = symbols("x1 x2 y1 y2")
+    opposite = Matrix([[x1*y1, x1*y2], [x2*y1, x2*y2]])
+    require(expand(opposite.det()) == 0, "opposite null components give a rank-one cross matrix")
+    x, y, u, v = symbols("x y u v")
+    same = Matrix([[x*y, (x-v)*y], [(x+u)*y, (x+u-v)*y]])
+    require(expand(same[0, 0]+same[1, 1]-same[0, 1]-same[1, 0]) == 0,
+            "parallel null components give equal complementary squared sums")
+
+
 if __name__ == "__main__":
     verify_quadratic_pairing()
     verify_partner_count()
@@ -100,4 +130,6 @@ if __name__ == "__main__":
     verify_unit_circle_factorization()
     verify_three_infinity_pairs()
     verify_two_infinity_pairs()
-    print("Verified the positive-quadratic, complementary-pole, and infinity identities.")
+    verify_single_matched_pair()
+    verify_planar_double_zero()
+    print("Verified the degree-twelve pole and zero restrictions and planar distance identities.")

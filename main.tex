@@ -47,7 +47,9 @@ positive masses that match across each opposite pair.
 Any irreducible algebraic curve carrying a nonconstant squared-distance
 orbit has degree divisible by four and at least eight. For four equal
 masses the degree-eight case is excluded, so the lower bound rises to
-twelve. For four unit masses,
+twelve. At degree twelve and for any positive masses, at least three
+distances must vanish together at a finite complex point of the
+normalized curve. For four unit masses,
 a three-dimensional algebraic closure of the squared distances requires
 one of finitely many algebraic pairs of normalized potential and
 angular momentum.
@@ -3960,9 +3962,9 @@ has genus at most two. In positive genus, each conjugate infinity
 pair supporting such a zero is a fiber of a real degree-two map,
 and $D_\infty$ is linearly equivalent to three times that fiber.
 The same genus bound holds whenever the infinity divisor has
-a repeated pair. If no finite point has three or more vanishing
-distances, the normalization is rational and exactly two
-conjugate pairs at infinity support distance zeros.
+a repeated pair. Every squared-distance orbit closure of
+degree twelve must have a finite point with at least three
+vanishing distances.
 
 \paragraph{Simplicity of the zeros.}
 Let $A=P+\overline P$ be a conjugate pair at infinity. If $A$
@@ -4331,6 +4333,240 @@ and the one at a root of $B$ forces $C(i\sqrt{b_0})>0$.
 This is impossible for an even positive quadratic, whose
 value at $iy$ decreases with $y^2$. The necessary pairing
 follows.
+
+\paragraph{The remaining complementary edge patterns.}
+Continue with two infinity zero pairs $A,B$ and the
+remaining pole pair $C$. Call a group of complementary
+edges \emph{matched at $A$} if its degree-four distance
+vanishes at $A$ and its degree-two distance has poles at
+$A$. Use the analogous description at $B$. At least one
+group is matched, as just proved. At most two are matched,
+because each contributes just one infinity zero and there
+are at least four such zeros among the six distances.
+
+Suppose first that there is no group with both distances of
+degree four, and that all matched groups are at $A$. Every
+pole of the partial potentials at $B$ now comes from a
+positive multiple of $A/B$ or $C/B$. Canceling there forces
+$B$ to be a positive combination of $A,C$. At a root of $A$,
+the two values $B,C$ thus lie on the same ray. As in the
+single-pair proof, choose the phase of their evaluations
+so both are positive real. The matched groups at $A$ have
+partial potentials $K/A$ with positive quadratic factors
+$K$ of positive multiples of $BC+\ell A^2$, $\ell>0$.
+All these factors have strictly positive real part at that
+root, by the same unit-circle argument. The other residues
+at $A$ come from positive multiples of $B/A,C/A$, so
+cancellation is impossible.
+
+If there is no group with both distances of degree four
+but there is a matched group at each of $A,B$, the third
+group must consist of two degree-two distances with zeros
+at $A,B$, respectively. Otherwise the required four infinity
+zeros would be unavailable. Let $D,E$ be the finite zero
+quadratics of the matched groups at $A,B$. Cancellation
+at $A$ gives $A=uD+vH$, with $u,v>0$ and $H=B$ or $C$,
+by combining the two distances with zero at $A$. At a
+root of $D$ the ratio $A/H$ is real. The matched group's
+finite cancellation gives $BC+\ell A^2=0$ there, for some
+$\ell>0$, so the values of $A,B,C$ at that root all belong
+to the same real one-dimensional subspace of $\mathbb C$.
+Evaluation at a nonreal point maps the real space of
+quadratics onto $\mathbb C$, so $A,B,C$ are linearly
+dependent. The relation for $A$ also puts $D$ in their
+span, and the analogous cancellation at $B$ puts $E$
+there. Then all the distance ratios are even in a common
+real coordinate after simultaneous diagonalization of
+$A,B$. This cannot generate the rational function field.
+Hence there is at least one group with both degrees four.
+
+There cannot be two such groups. In that case the third
+group is matched, say at $A$. The only partial potentials
+with poles at $B$ would have numerators $C K_1,C K_2$ over
+$AB$, where each $K_i$ is a positive quadratic factor of
+$a_i B^2+b_i A^2$ with $a_i,b_i>0$. At a root of $B$ both
+$K_i$ have strictly negative real part in the coordinates
+used above, so $C(K_1+K_2)$ cannot vanish. Thus there is
+exactly one group whose two distances have degree four.
+Let $F$ be its finite zero quadratic. The group has one
+distance vanishing at $A$ and one at $B$. At a root of
+$F$, the ratio $A/B$ is purely imaginary.
+
+If there are two matched groups, their matching must be
+at distinct infinity pairs to provide two zeros at each.
+It remains to consider one matched group, which we take
+to be at $A$, with finite zero quadratic $D$. If the
+third group has a degree-four member, it must vanish at $B$
+to supply the second zero there. Its degree-two companion
+has poles at $A$ or $C$, since this group is unmatched.
+In this case the only distances with poles at $B$ are the
+two degree-four distances vanishing at $A$. The same
+statement holds if the third group contains only degree-two
+distances or constants and all its nonconstant distances
+vanish at $B$. The inertia identity at $B$ then forces
+$D/F$ to be purely imaginary at its root, by the positive
+weights of those two poles. There are only two distances
+vanishing at $A$, so $A$ is a positive combination of
+$D,F$. At a root of $F$, the imaginary ratio $A/B$ implies
+that $D/B$ is also imaginary. The two imaginary ratios
+at $B$ and $F$ violate the quadratic obstruction in
+Section~\ref{sec:small-degree-curves}.
+
+The only other possibility with just one matched group is two
+degree-two distances vanishing at $A,B$, respectively.
+The distance vanishing at $B$ cannot have poles at $C$.
+If it did, cancellation at $B$ with the degree-four
+distance from the group labeled $F$ would make $B$ a
+positive combination of $F,A$. At a root of $F$ this
+would make $A/B$ real. Thus this degree-two distance has
+poles at $A$, and the other has poles at $H=B$ or $C$.
+Cancellation at $B$ now makes $B$ a positive combination
+of $F,C$.
+
+Normalize $F=z^2+1$, $C=z^2+c$ with $c>1$ by simultaneous
+diagonalization and positive rescaling. The relation for $B$
+allows us to take $B=z^2+b$ with $1<b<c$. The ratio $A/B$
+is purely imaginary at a root of $F$, so $A/C$ is too.
+This makes the even part of $A$ proportional to $F$.
+At a root of $B$, the two degree-four distances with zero
+at $A$ have leading pole terms proportional to $D,F$ times
+a common factor. If $H=B$, the degree-two distance with
+zero at $A$ also has a pole there, with leading coefficient
+proportional to $C$ times that factor. But $C/F$ is real
+there by the relation for $B$. Hence in either case inertia
+makes $D/F$ purely imaginary at the root of $B$.
+This makes the even part of $D$ proportional to $B$.
+After positive rescaling and, if necessary, reversing $z$,
+write
+\[
+ A=F+a z,\qquad D=B+d z,\qquad a>0,\quad d\ne0 .
+\]
+
+The two reciprocal terms of the distances vanishing at $B$
+combine to a positive multiple of $A/F$: before cancellation
+their sum is $A(\beta C+\chi F)/(BF)$ with $\beta,\chi>0$,
+and the numerator factor in parentheses is proportional to
+$B$. The potential therefore has the form
+\[
+ U=p\frac{A}{F}+q\frac{A}{D}
+       +r\frac{BC}{AD}+s\frac{BC}{AF}+t\frac{H}{A},
+ \qquad p,q,r,s,t>0 .
+\]
+At the real parameter value $z=\infty$ all the displayed
+ratios equal one, so $U>p+q$. At a root of $D$ the canceled
+pole gives $A^2+\ell BC=0$ with $\ell=r/q>0$. Set
+$\Delta=b-1$ and $E=c-b$. Reduction modulo $D$ uses
+$B=-dz$, $A=-\Delta+(a-d)z$, $C=E-dz$. The constant
+coefficient of the remainder first gives
+$(a-d)^2+\ell d^2=\Delta^2/b$. The linear coefficient
+then gives
+\[
+ 2\Delta(d-a)=d(\ell E+\Delta^2/b).
+\]
+
+At $z=i\sqrt b$, a root of $B$, let
+$x=A/F=1-i\alpha$ and $y=D/F=-i\delta$, where
+$\alpha=a\sqrt b/\Delta>0$ and $\delta=d\sqrt b/\Delta$.
+The potential there is $U=p x+q x/y-\kappa/x$ with
+$\kappa=0$ if $H=B$ and $\kappa=t E/\Delta$ if $H=C$.
+Let $T=\kappa/(1+\alpha^2)\ge0$. The imaginary part gives
+$q/\delta=(p+T)\alpha$, so $\delta>0$. The real part gives
+\[
+ U-p-q=(p+T)\alpha(\alpha-\delta)-T .
+\]
+As $U>p+q$, this implies $a>d>0$, contrary to the linear
+coefficient at $D$. This excludes the sole matched group.
+
+\paragraph{Planar geometry excludes the two matched groups.}
+It remains to exclude the case with one group of two
+degree-four distances and matched groups at both $A$ and $B$.
+Let $F$ be the common finite zero quadratic of the first
+group, and $D,E$ those of the groups matched at $A,B$.
+These three finite zero pairs are distinct, as otherwise
+four distances would vanish at a finite point. Cancellation
+between the two distances vanishing at $A$ expresses $A$
+as a positive combination of $D,F$. The analogous conclusion
+at $B$ expresses $B$ as a positive combination of $E,F$.
+Rescale the quadratics positively so
+\[
+ A=D+F,\qquad B=E+F .
+\]
+Let $p_e>0$ denote the mass product of an edge. For the two
+distances vanishing at $A$, the weighted reciprocals $p_e/r_e$
+have the forms $a BC/(A D)$ and $a BC/(A F)$, with the same
+coefficient $a>0$ by the cancellation. The corresponding
+terms for $B$ are $b AC/(B E)$ and $b AC/(B F)$, with
+$b>0$. The degree-two companions from the matched groups
+give terms $u A/D$ and $v B/E$, with $u,v>0$. Thus finite
+potential cancellation gives
+\[
+ \begin{array}{ll}
+ a E^2+b D^2=0 & \text{at a root of }F,\\
+ a B C+u F^2=0 & \text{at a root of }D,\\
+ b A C+v F^2=0 & \text{at a root of }E .
+ \end{array}
+\]
+In particular $D/E$ is purely imaginary at a root of $F$.
+Also $E/F$ is nonreal at a root of $D$, and $D/F$ is
+nonreal at a root of $E$. To see the latter claims, take
+real homogeneous coordinates making $D,E$ even by
+simultaneous diagonalization. The even polynomial
+$a E^2+b D^2$ has no roots on the imaginary axis,
+because $D,E$ are real there and have no common root.
+Its positive real factor $F$ therefore has a nonzero
+linear coefficient. At the purely imaginary roots of
+$D,E$, its imaginary part is nonzero, proving both claims.
+
+Now consider a finite root of $F$. The two vanishing
+distances are on complementary edges, say $12,34$, and
+both have nonzero limiting separation vectors of zero
+bilinear square by Section~\ref{sec:finite-complex-limits}.
+If their vanishing circular components are opposite,
+then the cross squared-distance matrix of rows $1,2$
+and columns $3,4$ has determinant zero. Indeed one
+circular-coordinate factor of its entries depends only
+on the row, and the other depends only on the column.
+It follows that the ratio of the signed-distance products
+in the two other complementary groups is $1$ or $-1$.
+But these two groups are matched at $A,B$. At $F=0$,
+where $A=D$ and $B=E$, their degree-four distances
+are positive real multiples of
+\[
+ \frac{D^2}{a E C},\qquad \frac{E^2}{b D C},
+\]
+respectively, and their degree-two distances are positive
+real constants there. The ratio of the two products is
+therefore a positive real multiple of $(D/E)^3$,
+which is purely imaginary. So the vanishing components
+of $12,34$ are the same.
+
+With the same vanishing circular component, their limiting
+separation vectors have zero bilinear dot product. Expanding
+this dot product shows
+$s_{13}+s_{24}=s_{14}+s_{23}$ for the squared distances.
+The difference of the squares of the two degree-four distances
+is a strictly positive real multiple of $(E/C)^2$: the
+first degree-four distance divided by $E/C$ is nonzero
+real, and the second divided by $E/C$ is nonzero purely
+imaginary, since $D/E$ is purely imaginary. The other
+two distances are real at this point, so the identity
+forces $(E/C)^2$ to be real. Thus $C$ is aligned in complex
+phase with $E$ or $D$ at the root of $F$. Because $C,D,E,F$
+are real quadratics, this gives either
+$C\in\operatorname{span}_{\mathbb R}(E,F)$ or
+$C\in\operatorname{span}_{\mathbb R}(D,F)$.
+
+If $C$ is in the span of $D,F$, it is a nonzero real
+multiple of $F$ at a root of $D$. The cancellation
+$a B C+u F^2=0$ then makes $B/F$ real there, and hence
+$E/F$ real since $B=E+F$. This contradicts the nonreal
+ratio proved above. If $C$ is in the span of $E,F$, the
+same argument at $E$ makes $D/F$ real. This excludes the
+last rational case and proves the forced finite coincidence
+at degree twelve for all positive masses. For four equal
+masses that coincidence has exactly three vanishing
+distances forming a nontrue triangle, by
+Section~\ref{sec:degree-eight-coincidence}.
 
 \section{Two fixed distances between disjoint pairs}
 \label{sec:fixed-disjoint-pairs}

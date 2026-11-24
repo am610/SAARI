@@ -24,7 +24,7 @@ At a finite complex end of such an orbit, exactly two vanishing distances can oc
 
 Any finite point with exactly three vanishing distances must have those edges form a triangle. When all three separations are nonzero complex vectors and their masses agree, their distances vanish with order `1/2`. A cycle of exactly four vanishing edges is impossible for four equal masses.
 
-At the general lower bound of degree eight, at least three distances on a hypothetical squared-distance curve must vanish together at a finite complex point. At degree twelve, the same conclusion holds if none vanishes at infinity. The [small-degree verifier](distance_curve_degree.py) checks the quadratic identities behind this pole-count argument.
+At the general lower bound of degree eight, at least three distances on a hypothetical squared-distance curve must vanish together at a finite complex point. The [small-degree verifier](distance_curve_degree.py) checks the quadratic identities behind the pole-count argument.
 
 For four equal masses at degree eight, the forced finite coincidence has exactly three vanishing edges, forming a triangle whose limiting separations are nonzero complex vectors. The three distances vanish with physical-time order `1/2`. The [degree-eight verifier](degree_eight_coincidence.py) checks the graph, order-ratio, and force balances that exclude four and five zeros.
 
@@ -34,7 +34,7 @@ At degree twelve for four equal masses, every finite signed-distance zero is sim
 
 For any positive masses at degree twelve, a signed-distance zero at infinity can occur only at a simple point of the infinity divisor, and the zero is itself simple. If a zero occurs at infinity or the infinity divisor has a repeated pair, the curve has genus at most two. In positive genus its infinity divisor is then linearly equivalent to three fibers of a real degree-two map.
 
-If no three distances vanish together at a finite point, a degree-twelve curve must have rational normalization and distance zeros at exactly two conjugate pairs at infinity. For at least one such pair, a degree-four distance vanishes there and its complementary degree-two distance has poles there.
+For every positive mass vector, a degree-twelve curve must have a finite complex point where at least three distances vanish together. For four equal masses, exactly three vanish and form a triangle of nonzero separation vectors with zero bilinear square. A pole and zero divisor argument, followed by a planar distance identity, excludes the last rational configuration without such a point. The [small-degree verifier](distance_curve_degree.py) replays the exact identities.
 
 At every real collision-free shape with positive masses, the homogenized inertia equations through order 59 exclude all nonzero complex velocity directions with zero kinetic quadratic form. This makes the complex velocity fiber finite, including at rank loss. The [affine-line verifier](affine_line_potential.py) checks the Wronskian degree bound used in the proof.
 
