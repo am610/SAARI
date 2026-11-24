@@ -9793,7 +9793,7 @@ three distances have poles at an infinity point,
 all of order $n$, and that the remaining distances
 have finite nonzero limits. The three polar edges
 are a star. In a suitable local parameter, each
-bounded distance is $3/U+O(z^n)$. The leading
+bounded distance is $3/U+O(z^{n+1})$. The leading
 coefficients of the three polar distances have
 distinct cube-root phases, and $UL^2=9$. This
 extends the equal-mass part of
@@ -9936,6 +9936,19 @@ is $S$, the constant total potential gives $S=0$.
 Together with $\sum_i a_i^2=0$ from inertia, this
 gives the three distinct phases by the same
 symmetric polynomial identity as at a simple star.
+
+Now the order-$n$ coefficients in the normalized
+internal equations also vanish. The exterior
+inertia coefficient is zero because $S=0$.
+The leading exterior minus force at order $3n$
+has the same coefficient at every triangle vertex,
+since it is proportional to $w_0/a_i^3$ and all
+three cubes agree. It cancels upon subtracting
+the triangle center force. The exterior plus
+force still enters at higher normalized order.
+Thus the same homogeneous coefficient equations
+apply at $j=n$ and force zero corrections, giving
+$3/U+O(z^{n+1})$ for all three bounded distances.
 
 \paragraph{No double star on the divisor $2A+2B$.}
 Return to degree sixteen. Suppose $A$ has three
@@ -10193,6 +10206,19 @@ are opposite. As in the simple case the two
 group sums of leading reciprocals must vanish
 separately, and the leading signed pole
 coefficients are opposites within each group.
+
+If $\Theta\ne0$, both bounded lengths have no
+correction even at order $n$. With $S=0$ the
+binary equations at that order are homogeneous.
+At most one index can be $n$ or $-n$, since the
+indices sum to $2n$ and equality of both with
+$n$ would force $\Theta=0$. If one matrix is
+singular, constancy of inertia forces the sum
+of its two relative coefficients to vanish, as
+in the calculation below order $n$. The two
+coefficients then vanish separately. Thus the
+bounded lengths differ from their limits by
+$O(z^{n+1})$ at such a cycle.
 
 \paragraph{Real bounded lengths at a cycle.}
 For different leading centers put
@@ -11257,8 +11283,8 @@ so the squared-distance degree is $4d$. At a
 conjugate infinity pair of multiplicity $n$ with
 no distance zeros, suppose every polar distance
 has pole order $n$. A complementary two-pole
-support requires $d\ge3n$. A star or cycle
-requires $d\ge2n$.
+support requires $d\ge3n$, a star $d\ge2n+1$,
+and a cycle $d\ge2n$.
 
 For a complementary support the two bounded
 groups have equal limiting lengths in each group,
@@ -11278,8 +11304,8 @@ rigidity. If $W$ vanishes identically, the fixed
 affine dependence gives the same conclusion.
 
 At a star, subtracting the real limit $3/U$
-from a bounded distance gives order at least $n$
-at both conjugate points. If $d<2n$, the pole
+from a bounded distance gives order at least $n+1$
+at both conjugate points. If $d<2n+1$, the pole
 degree bound $2(d-n)$ makes all three bounded
 distances constant. The cycle gives the same
 conclusion for its two bounded distances if their
@@ -11655,6 +11681,341 @@ rational function of $r_0$. Their simple zeros
 at $A$ have a real leading ratio, contrary to
 the zero triangle at the mixed star. This excludes
 $2A+2B+C$ at degree twenty.
+
+\paragraph{A single double pair which carries distance zeros.}
+At degree twenty, let $D_\infty=2A+B+C+D$.
+Every simple pair supports at most two edges of
+any triangle, whether it carries zeros or not.
+If the double pair has zeros, their order at
+$A$ is at most two and they form a triangle.
+Each triangle edge has poles only at the three
+simple pairs. For zero order two, each edge
+would need at least two simple pole pairs.
+The six available incidences would be exhausted,
+and all three edges would have zero divisor
+$2A$. Their partial potential would then have
+no poles except possibly at $A$, where the
+three other reciprocals tend to zero. Thus
+it would be constantly $U$, incompatible with
+the other positive reciprocal terms on the
+physical arc. Only simple zeros are possible
+at $A$, giving $L^2/(IU)=1/25$ and excluding
+zeros at all simple pairs.
+
+In this case $J\ge54/25>3/2$, so every bounded
+distance at a simple pair has a real limit.
+Suppose one of the zero triangle distances has
+degree two. Its degree-two map has all four
+infinity pairs as fibers, by its zero, pole
+and two real limiting values. Another zero
+distance has degree at most four, because the
+three distances have at most six simple pole
+incidences in total. Its values at $A$ and at
+one simple pair where it is bounded are fixed
+by the deck involution. Its difference from
+its pullback has at least these four zeros
+and at least two ramification zeros. The pole
+bound is four since all its polar pairs are
+fibers. Thus the difference vanishes. The
+two distances have a real leading ratio at
+their simple zeros at $A$, which is impossible.
+
+Consequently each zero triangle edge has poles
+at exactly two simple pairs and degree four,
+and each simple pair contains two such poles.
+The simple pairs are stars or cycles. If $k$
+of them are cycles, the companion of a zero
+triangle edge has degree $6+2k-4e$, where $e=1$
+if that edge's bounded pair is a cycle and
+$e=0$ otherwise. Indeed the companion poles
+at $A$, at each polar cycle of the edge, and
+at its bounded pair if it is a star. The three
+bounded pairs are distinct, so the three
+companion degrees sum to $18+2k$.
+
+All finite zeros have the same types as at
+degree sixteen. To check the degree-dependent
+cases from Section~\ref{sec:degree-eight-coincidence},
+the exceptional nontrue four-zero pattern needs
+a triangle with each edge of zero order at
+least three. The three distances vanishing at
+$A$ have only two finite zeros each counted
+with multiplicity, and the other three form
+a star. For four or five zeros with a true
+coincidence, the exceptional ratio $4/9$
+requires two distinct distances with the
+common maximal order at least nine. At most
+one distance has degree as large as nine, as
+the displayed companion degrees show. Thus
+all the finite zeros are simple and are only
+triangles or shared complementary pairs.
+
+Write $N$ for the finite triangle count. In a
+group, the shared zeros contribute equally to
+both distances. The difference of triangular
+counts is therefore the companion degree minus
+two, the finite zero degree of the zero triangle
+edge. Summed over the three groups, the number
+of triangular incidences on the polar star at
+$A$ is $3N/2+6+k$. A triangle contains at most
+two star edges, so $N\ge12+2k$. But the total
+finite zero degree is $24+2k$, so $3N\le24+2k$.
+This contradiction excludes a zero at the
+single double pair.
+
+\paragraph{A single double star.}
+At a double star $A$, each distance in the
+bounded triangle differs from $d_0=3/U$ by
+$O(z^3)$. A nonconstant edge of this triangle
+must therefore pole at every simple pair.
+Since no simple pole support contains a triangle,
+at least one distance is constant at $d_0$.
+No simple pair can carry zeros because then
+every distance would pole or vanish. The fixed
+value $d_0$ and $J=9$ force every simple pair to
+be a star by the fixed-distance argument in
+Section~\ref{sec:repeated-pole-stars}.
+
+Two distinct simple star centers, or a center
+equal to that of $A$, would leave at least two
+of the three triangle edges bounded at some
+simple pair. They would both be constant.
+Thus all three simple stars have the same
+center, different from that of $A$. Two edges
+polar at $A$ are then bounded at all three
+simple stars with value $d_0$. They each have
+pole degree four, so the six zeros after
+subtracting $d_0$ again force rigidity.
+
+\paragraph{A double cycle with coincident leading centers.}
+If $W$ has a simple pole at $A$, then
+$0<J<1/4$; no simple support has this invariant.
+A simple zero pair gives $J\ge6$, and the
+no-zero simple configurations give $J>3/2$
+or $J=0,3/2$. If $W$ is holomorphic with
+nonzero limit at $A$, the two values $J=0,3/2$
+force every simple pair to be a cycle with
+coincident leading centers. The group bounded
+at $A$ then has a sum holomorphic everywhere,
+and its limiting value is $4/U$ or $1/U$.
+The resulting constant sum violates the
+physical potential bound.
+
+If $W(0)=0$ at the double cycle, the inertia
+bound makes the two bounded lengths real and
+forces $\Theta\ne0$. Indeed equal indices at
+$\Theta=0$ would give cubes agreeing and
+$p=4$ or $1$, impossible for $K\ge54$.
+The strengthened cycle estimate then makes the
+bounded lengths differ from their limits by
+$O(z^3)$. Each nonconstant bounded distance
+must therefore pole at all three simple pairs.
+If one distance is constant, no simple pair
+can carry zeros, and all three must be stars
+to split the bounded group. This gives $J=9$
+and fixes the constant distance at $3/U$.
+At $A$ the remaining reciprocal of the bounded
+group is then $2U/3$, giving $K=45/8$.
+
+If both distances vary, both are polar at
+all three simple pairs, so none can have a
+star or a zero triangle. The two functions
+formed by subtracting the respective real
+limits at $A$ have identical divisors
+$3A-B-C-D$. Thus the leading signed ratio
+at all the simple pairs is real. All must
+be coincident-center cycles with polar ratio
+$-1$, and the sum of the two distances is
+constant and positive. But $J>3/2$ and so
+their sum vanishes at each simple cycle.
+
+\paragraph{A double cycle with different leading centers.}
+Now $4\le J<5$. None of the simple pairs can
+carry zeros or be a star. Hence the two distances
+bounded at $A$ are polar together at each of
+their simple pole pairs. They cannot be constant,
+as constancy of one in a group with complete
+supports would make the other constant too.
+
+Each has at least two simple pole pairs by the
+order-two estimate. If there were just two, the
+functions obtained by subtracting the respective
+real limits at $A$ would be proportional by
+their divisors. This forces a real polar ratio
+at both pairs. Both pairs would then have
+coincident leading centers, with ratio $-1$,
+so the two distances would have constant sum.
+But their sum vanishes at those pairs.
+The same argument applies with three simple
+polar pairs if the corrections at $A$ vanish
+through order two. Thus both distances are
+polar at all three simple pairs and the slow
+index at $A$ must be two, by
+paragraph~\ref{par:cycle-bounded-coefficients}.
+In particular $J=1+\beta+5\beta^2/8$, where
+$\beta=4^{1/3}$.
+
+Write $X=r-\alpha$ and $Y=b-\delta$ for the
+two subtracted distances, with the slow and
+fast limits $\alpha=\beta\delta$ and $\delta$.
+The ratio $f=X/Y$ has degree at most two,
+since its possible poles are the zeros of $Y$
+outside the common divisor $2A$. The order-two
+coefficients at $A$ are nonzero, since their
+common factor $S$ cannot vanish by the same
+proportionality argument. Thus at $A$ the ratio
+is $c=-\beta^2/2$, and at the simple pairs its
+values are $i,-i$ or $-1$ by the leading pole
+coefficients. It is nonconstant, of degree two,
+and $A$ is one fiber.
+
+At a simple complementary pair or a cycle
+with different leading centers, $X^2+Y^2$
+has pole order at most one. The polar squared
+sum is bounded in the complementary case
+and at most simply polar in the cycle case.
+If all three simple pairs had these types,
+the eight zeros at $A$ would exceed the pole
+degree six. Thus at least one simple cycle
+has coincident leading centers. At such a pair
+$f=-1$ at both points, so there is exactly one,
+which we call $B$. The value $J>3/2$ forces
+$W(0)=0$ there, so its polar sums vanish.
+
+The other simple pairs cannot be complementary.
+At a complementary pair, eliminating $y$ from
+$Ky^2=4-8y$ and $(Jy-4)^2=64y$ gives
+\[
+ Q=J^4-16J^3-8J^2K-64J^2-192JK+16K^2-512K=0.
+\]
+At $B$, $K=(p^2-2p)/2$ and $(2J-p)^2=4p$.
+Eliminating $p$ from these constraints at the
+given $J$ and reducing modulo $\beta^3-4$
+gives a nonzero factor times
+$6321237072\beta^2+10035201829\beta+15917541632$.
+This polynomial is positive. The exact elimination is
+checked in \path{distance_curve_degree.py}.
+Thus $C,D$ are cycles with different leading
+centers.
+
+The ratio $f$ has fibers $A,B$ over $c,-1$,
+and its fibers over $i,-i$ each contain one
+point of $C$ and one point of $D$. The sum
+$X+Y$ has divisor $2A-C-D$, since the polar
+sum vanishes at $B$ and the sum before
+subtracting its limit is $\alpha+\delta$ at $A$.
+The squared sum $X^2+Y^2$ has divisor
+$4A-2B-C-D$ by its pole bound and eight zeros.
+Their quotient has divisor $2A-2B$ and is
+therefore a real multiple of
+$((f-c)/(f+1))^2$. Since the quotient is
+$(f^2+1)Y/(f+1)$, this gives
+\[
+ Y=\kappa\frac{(f-c)^2}{(f+1)(f^2+1)},\qquad
+ X=fY,\qquad
+ \kappa=-\frac{2(\alpha+\delta)}{(1+c)^2}.
+\]
+The constant follows from the vanishing
+of $r+b$ at $B$. All four indicated fibers
+are unramified, and the infinity divisor
+is invariant under the involution of $f$.
+Some signed distance has nonzero difference
+from its pullback under that involution,
+since the signed distances generate the
+function field. Its difference has pole
+degree at most ten and vanishes at all
+$2g+2$ ramification points, giving $g\le4$.
+
+The first and second distances have squarefree
+cubic numerators as functions of $f$. Indeed,
+after measuring lengths in units of $\delta$
+and clearing the common factors, their numerators
+in a variable $x$ are
+\[
+\begin{aligned}
+ R(x)&=\beta(1+c)^2(x+1)(x^2+1)
+       -2(\beta+1)x(x-c)^2,\\
+ F(x)&=(1+c)^2(x+1)(x^2+1)
+       -2(\beta+1)(x-c)^2.
+\end{aligned}
+\]
+Their discriminants, reduced modulo $\beta^3-4$,
+are $12(759\beta^2-268\beta-1480)$ and
+$-12(119\beta^2+210\beta-631)$. The first is
+positive and the second negative by
+$\beta>317/200$. The leading coefficients are
+nonzero and no denominator factor cancels.
+In particular the fast distance $b$ has one
+real root in the base of the degree-two map,
+and its two other roots are nonreal conjugates.
+
+The finite zeros have the same types as at
+degree sixteen. For the exceptional pattern
+with four nontrue zeros, one of the two
+distances in the group bounded at $A$ must
+belong to the triangle of zero order at least
+three. Its cubic numerator is squarefree,
+so its zero order is at most two on a degree-two
+cover. The remaining degree-dependent case,
+with a true pair among four or five zeros,
+requires two adjacent edges of zero order at
+least nine by the ratio $4/9$ in
+Section~\ref{sec:degree-eight-coincidence}.
+At most one complementary group can have
+degree ten per member, because the other
+two groups account for the poles at $A$ and
+each simple cycle omits one group. All
+other distances have degree at most eight.
+Two adjacent edges cannot both belong to
+that one group. This excludes the exceptional
+case and leaves only simple finite zeros.
+
+Let $N$ be the number of finite triangles.
+Each member of the group bounded at $A$ has
+degree six, and the group sum vanishes at
+$B$ and has pole degree four at $C,D$.
+Its $6-N/2$ shared double-zero points each
+give two zeros of the sum, so
+$2(6-N/2)+2\le4$ and $N\ge10$.
+The group supplies at most twelve triangular
+zeros. All groups have equal degrees within
+each pair, so $N$ is a multiple of four.
+Thus $N=12$, with each triangle label occurring
+three times and no shared zeros in this group.
+
+Place the slow and fast distances on $12,34$,
+and let $\mathcal T_j$ be the three triangular
+points omitting body $j$. The zeros of $34$
+are $\mathcal T_1+\mathcal T_2$. Each of these
+two real divisors of odd degree has a real
+point. Both real points lie over the unique
+real zero of $F$ and exhaust that fiber.
+The other two points in each divisor are
+one over each of the nonreal conjugate roots
+of $F$. Hence the involution $\tau$ of $f$
+exchanges $\mathcal T_1$ and $\mathcal T_2$.
+
+The function
+$g=(r_{13}/r_{24})(r_{14}/r_{23})$ has divisor
+$2(\mathcal T_2-\mathcal T_1)$. The equal pole
+orders within groups and all shared zeros
+cancel in the ratios. Thus $g(g\circ\tau)$ is
+constant. At $A$ each ratio has values $i,-i$
+on the conjugate fiber, so the constant is one.
+At $B$, one of the two groups is polar, giving
+ratio $-1$, and the other is bounded with two
+distinct positive real limits. The latter
+ratio is real with square different from one.
+Both ratios have the same value at the two
+points of the fiber $B$. Their product cannot
+satisfy $g(g\circ\tau)=1$. This excludes the
+last single double pair, proving that every
+degree-twenty infinity divisor is reduced.
+
+At a simple infinity pair with zeros of order
+$s$, the other four simple pairs can supply
+at most eight polar incidences for the zero
+triangle. Hence $3s\le8$ and $s\le2$.
 
 \section{Bounds on the orders of distance zeros at infinity}
 \label{sec:extremal-infinity-zero-orders}

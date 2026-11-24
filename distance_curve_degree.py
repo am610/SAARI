@@ -6,7 +6,7 @@ angular momentum identities for the small-degree and simple-pole analyses.
 
 from itertools import combinations, combinations_with_replacement, product
 
-from sympy import I, Matrix, Rational, cancel, conjugate, expand, gcd, im, invert, re, rem, resultant, symbols
+from sympy import I, Matrix, Rational, cancel, conjugate, discriminant, expand, gcd, im, invert, re, rem, resultant, symbols
 
 from rectangle_pilot import require
 
@@ -839,6 +839,37 @@ def verify_higher_multiplicity_pole_balances():
     sum_bound = Rational(89, 40)
     require((sum_bound**2+2*sum_bound)/2 < 5,
             "different leading centers at a double cycle require angular invariant below five")
+
+    angular, inertia, product, length_sum, beta = symbols("angular inertia product length_sum beta")
+    complementary = resultant(inertia*product**2+8*product-4,
+                              (angular*product-4)**2-64*product, product)/16
+    cycle = (2*angular-length_sum)**2-4*length_sum
+    mixed = resultant(complementary.subs(inertia, (length_sum**2-2*length_sum)/2),
+                      cycle, length_sum)
+    angular_cycle = 1+beta+Rational(5, 8)*beta**2
+    remainder = rem(mixed.subs(angular, angular_cycle), beta**3-4, beta)
+    expected = -Rational(147, 16384)*(6321237072*beta**2+10035201829*beta+15917541632)
+    require(expand(remainder-expected) == 0,
+            "complementary poles and a coincident cycle cannot share the different-center invariant")
+
+    coordinate = symbols("coordinate")
+    parameter_limit = -beta**2/2
+    denominator = (1+parameter_limit)**2*(coordinate+1)*(coordinate**2+1)
+    correction = 2*(beta+1)*(coordinate-parameter_limit)**2
+    slow_numerator = rem(beta*denominator-coordinate*correction, beta**3-4, beta)
+    fast_numerator = rem(denominator-correction, beta**3-4, beta)
+    for numerator, expected in (
+        (slow_numerator, 12*(759*beta**2-268*beta-1480)),
+        (fast_numerator, -12*(119*beta**2+210*beta-631)),
+    ):
+        actual = discriminant(numerator, coordinate)
+        require(rem(actual-expected, beta**3-4, beta) == 0,
+                "the bounded distances of the last double cycle have squarefree cubic numerators")
+    phase_lower_bound = Rational(317, 200)
+    require(phase_lower_bound**3 < 4
+            and 759*phase_lower_bound**2-268*phase_lower_bound-1480 > 0
+            and 119*phase_lower_bound**2+210*phase_lower_bound-631 > 0,
+            "the fast cubic has one real root while the slow cubic has three")
 
 
 def verify_degree_sixteen_infinity_zero_supports():

@@ -64,15 +64,17 @@ For four equal masses at degree sixteen, **all distance zeros are finite**. A si
 
 **A triple infinity pair is excluded at degree sixteen.** Two adjacent triple poles give an angular invariant incompatible with the remaining simple pair. For complementary triple poles and triple-pole cycles, paired orders and the complementary sums give impossible finite zero counts. A triple-pole star also fails the finite triangle counts.
 
-For four equal masses, at a star of three poles of common order `n` the three bounded distances equal `3/U` through order `n-1`, and the leading polar coefficients have distinct cube-root phases. This excludes every double pole star at degree sixteen.
+For four equal masses, at a star of three poles of common order `n` the three bounded distances equal `3/U` through order `n`, and the leading polar coefficients have distinct cube-root phases. This excludes every double pole star at degree sixteen.
 
 **The degree-sixteen infinity divisor must be reduced.** The local force orders rule out adjacent double poles. At a cycle of poles of common order `n`, the two bounded distances have no corrections of orders `1` through `n-1`. At two complementary poles the inverse cubes within each bounded pair agree through order `2n-1`. These identities and the angular and divisor constraints exclude `2A+2B` and `2A+B+C`.
 
 **Degree sixteen is excluded for four equal masses.** The final pole pattern has complementary group multiplicities `(3,3,2)` and eight nonreal finite triangles. Two complementary distances lie on an explicit conic and define a degree-two map. Its involution determines an invariant distance ratio with incompatible values on two exchanged infinity pairs. A hypothetical nonrigid equal-mass orbit with one-dimensional squared-distance closure must have degree at least twenty.
 
-**Every infinity pair at degree twenty has multiplicity at most two.** At a no-zero pair of multiplicity `n` with all poles of order `n`, the squared-distance degree is at least `12n` for complementary two-pole supports and `8n` for stars and cycles. An infinity pair of multiplicity `n` with maximal zero order `s` has angular ratio `L²/(IU) = s²/(2n+s)²` when `n=1` or `s≤2`. These restrictions, the adjacent-pole force orders, and a finite zero count exclude `4A+B`, `3A+2B`, and `3A+B+C`.
+**Every infinity pair at degree twenty has multiplicity at most two.** At a no-zero pair of multiplicity `n` with all poles of order `n`, the squared-distance degree is at least `12n` for complementary two-pole supports, `8n+4` for stars, and `8n` for cycles. An infinity pair of multiplicity `n` with maximal zero order `s` has angular ratio `L²/(IU) = s²/(2n+s)²` when `n=1` or `s≤2`. These restrictions, the adjacent-pole force orders, and a finite zero count exclude `4A+B`, `3A+2B`, and `3A+B+C`.
 
 **Two double infinity pairs are excluded at degree twenty.** For pairs without distance zeros, the first allowed corrections of the bounded distances and the squared-sum pole counts exclude `2A+2B+C`. With a zero triangle at one double pair, its degree-two distance map forces real leading ratios, which violate the force balance.
+
+**The degree-twenty infinity divisor must be reduced.** In the last single double pair case, two distances give an explicit degree-two map. The real root counts of their cubic numerators determine how its involution exchanges two triangle labels, which contradicts the limits of the other distances. The five remaining infinity pairs are simple and any zeros there have order at most two.
 
 At every real collision-free shape with positive masses, the homogenized inertia equations through order 59 exclude all nonzero complex velocity directions with zero kinetic quadratic form. This makes the complex velocity fiber finite, including at rank loss. The [affine-line verifier](affine_line_potential.py) checks the Wronskian degree bound used in the proof.
 
