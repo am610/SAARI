@@ -47,8 +47,8 @@ the first sixteen conditions.
 For any fixed positive mass vector, normalized constant-inertia
 trajectories cannot accumulate at a configuration with exactly one
 colliding pair and two distinct exterior bodies.
-At a limit with two colliding pairs on comparable scales, the two
-limiting Kepler frequencies must coincide.
+At a limit with two colliding pairs, the two scales must be comparable
+and the limiting Kepler frequencies must coincide.
 In the unrestricted problem, certified changing-shape states pass the
 first ten inertia tests at an asymmetric equal-mass configuration and
 the first thirteen at an asymmetric unequal-mass configuration. We give
@@ -1959,6 +1959,135 @@ potential identity gives \(b_{f,\alpha}=2Y_\alpha/(\nu_f\Omega_f^2)\),
 where \(Y_\alpha=(Y_f)_\alpha\ne0\). Its radial identity would give
 \(-6Y_\alpha/\nu_f=8Y_\alpha/\nu_f\), a contradiction. Therefore the
 two limiting frequencies coincide, proving the claimed scale ratio.
+
+\section{Two binary limits with separated scales}
+\label{sec:binary-hierarchy}
+
+The two-pair collision limit of Section~\ref{sec:two-binary-limits}
+cannot have \(d/e\to0\), where \(d=|x_1(0)|\), \(e=|x_2(0)|\) and
+both lengths tend to zero. Keep the previous mass notation. We show
+this by replacing the tight pair with its center while retaining the
+Newtonian internal motion of the larger pair.
+
+\paragraph{Bounds on the larger binary.}
+The separated-cluster estimate applies on a fixed two-sided physical
+interval. There \(I_{\rm out}''\) is bounded, \(I_{\rm out}\le1\), and
+\(1-I_{\rm out}(0)=O(e^2)\). Evaluating at times \(\pm e\) gives
+\(I_{\rm out}'(0)=O(e)\). On \(|t|\le e^{3/2}\), it follows that
+\(I_{\rm in}(t)=I_{\rm in}(0)+O(e^{5/2})\). While \(|x_2|\ge e/2\), the
+bounded crossing potential and \(U\sim k_1/d\) give \(|x_1|=O(d)\).
+Consequently \(|x_2|^2=e^2+O(e^{5/2}+d^2)\), and a first-exit argument
+gives this estimate on the entire interval. In its own fast time
+\(\sigma=t/e^{3/2}\), the normalized larger binary \(x_2/e\) is
+bounded in position and acceleration. This bounds its scaled
+velocity on a smaller interval about zero, so \(\dot x_2=O(e^{-1/2})\).
+In the tight time \(\tau=t/d^{3/2}\), constancy of \(U\) gives
+\(|x_1|/d\to1\) on every bounded interval. Its scaled equation tends
+to Kepler motion as before. After a subsequence \(x_1/d\) tends to a
+unit circle of angular speed \(\sqrt{M_1}\) in magnitude.
+
+\paragraph{Comparison with the three-body solution.}
+Write \(Q\) for the two pair centers and \(y=x_2\). Let \(U_B(Q,y)\)
+be the potential with the tight pair replaced by a point of mass
+\(M_1\) at its center. Use the exact three-body solution with these
+initial positions and velocities as background, denoted by superscript
+\(0\). The full potential is \(k_1/|x_1|+U_B+W_2+O(|x_1|^3)\), where
+\(W_2=(\nu_1/2)x_1^{\mathsf T}\mathcal H(Q,y)x_1\) is the tide due to
+the two exterior bodies. This expansion is uniform away from crossing
+collisions, and \(W_2\) has degree \(-3\) in \((Q,y)\).
+
+In time \(\tau\), the differences \(Q-Q^0\) and \((y-y^0)/e\) are
+\(O(d^5)\) in \(C^2\) on any fixed interval. For this estimate, use
+\(Q,y/e\) as the position variables. Their acceleration equations
+have bounded Lipschitz constants there. In the scaled equation for
+\(y/e\) the Kepler force is multiplied by \((d/e)^3\). Crossing forces
+carry a factor \(d^3\), and in the relative equation their difference
+divided by \(e\) is smooth through \(e=0\), by taking a difference of
+the same exterior field at the two members of the larger pair.
+The perturbation in each crossing force from the tight pair is
+\(O(d^2)\), including the scaled relative force. Its first-order term
+vanishes by mass centering. The two solutions start with identical
+data, so the scaled acceleration discrepancy \(O(d^5)\) and the
+bounded Lipschitz constants give the stated estimate by integration.
+
+It follows that \(U_B-U_B^0=O(d^5/e)=o(d^2)\) in \(C^2\) in tight time.
+In physical time the differences of the center velocities are
+\(O(d^{7/2})\), and the larger relative velocity differs by
+\(O(e d^{7/2})\). Define
+\(S_B=\|\dot Q\|_M^2+\nu_2|\dot y|^2-U_B\). These bounds give
+\(S_B-S_B^0=o(d^2)\). The inertia of the background coordinates in the
+full solution has second physical derivative \(2S_B-6W_2+O(d^3)\), by
+the degree of \(W_2\) in those coordinates.
+
+Define \(\widehat r=k_1/(U-U_B^0)\) using the full constant \(U\).
+On bounded tight-time intervals, \(\widehat r/d\to1\) in \(C^2\), since
+\(dU\to k_1\) and \(dU_B^0=O(d/e)\) in \(C^2\). Let
+\(Y(\tau)=\lim W_2/d^2\). This limit in \(C^2\) uses the limiting tight
+circle and the Hessian from the separated exterior center of mass
+\(M_2\). Expanding \(|x_1|^2=k_1^2/(U-U_B-W_2-O(d^3))^2\) about
+\(\widehat r^2\) gives
+\[
+ \frac{|x_1|^2-\widehat r^2}{d^5}\ \longrightarrow\ \frac{2}{k_1}Y
+ \quad\text{in } C^2\text{ in tight time}.
+\]
+Consequently \(I''=0\) in physical time gives, on any fixed tight-time
+interval,
+\[
+ \frac{B_{d,e}(d^{3/2}\tau)}{d^2}\ \longrightarrow\
+  6Y-\frac{2}{M_1}Y'',\qquad
+ B_{d,e}=2 S_B^0+\nu_1\frac{d^2}{dt^2}(\widehat r^2),
+\]
+where \(Y''\) denotes the tight-time derivative. The limit on the
+right contains a nonzero sinusoid at twice the tight binary frequency,
+since the exterior Hessian from a single center is anisotropic.
+
+\paragraph{A polynomial limit for the background.}
+The background in time \(\sigma=t/e^{3/2}\) is an autonomous polynomial
+system after adjoining reciprocal distances. Use coordinates \(Q^0\),
+physical center velocities \(P^0=\dot Q^0\), and scaled relative
+coordinates \((y^0/e,\sqrt e\,\dot y^0)\). Adjoin the reciprocal \(b\)
+of the scaled larger radius, the two crossing reciprocal distances,
+and \(w=\widehat r/d\), together with constant parameters
+\(\sqrt e,d,d/e,dU\). The center equations have a factor \(e^{3/2}\)
+in this time variable. In the scaled relative acceleration the
+internal Kepler term is polynomial in \(y^0/e,b\), and the exterior
+force carries a factor \(e^2\). Derivatives of reciprocal distances
+are obtained by the chain rule, and
+\(w'=(w^2/k_1)\, (dU_B^0)'\), where \(dU_B^0\) is polynomial in
+these coordinates. Thus all rates are polynomial, with absolutely
+bounded coordinates on the tight-time interval. If \(D\) denotes their
+polynomial derivative operator, then
+\[
+ F=e^3 B_{d,e}
+   =2e^3(\|P^0\|_M^2-W^0)
+     +2e^2(\nu_2|\sqrt e\,\dot y^0|^2-k_2 b)
+     +\nu_1 d^2 D^2(w^2)
+\]
+is a polynomial, with \(W^0\) the crossing potential of the background.
+
+The ascending chain of ideals generated by \(F,DF,\ldots\) gives a
+fixed order \(N\) and polynomial coefficients \(A_j\) such that
+\(D^N F=\sum_{j<N} A_j D^j F\). In tight time put
+\(f(\tau)=B_{d,e}(d^{3/2}\tau)/d^2\). Its derivatives satisfy
+\[
+ f^{(N)}=\sum_{j<N}(d/e)^{3(N-j)/2} A_j f^{(j)}.
+\]
+The
+coefficients tend uniformly to zero. A uniformly convergent sequence
+of solutions of these equations has a polynomial limit of degree
+less than \(N\). Indeed the corresponding companion systems converge
+uniformly to that for \(f^{(N)}=0\), so their fundamental matrices
+converge. If the vectors of initial derivatives were unbounded,
+normalizing by their norms would give a nonzero limiting polynomial
+from a convergent subsequence of unit initial vectors, whereas the
+normalized functions would converge to zero by the assumed boundedness.
+Hence the initial vectors are bounded and every limit solves
+\(f^{(N)}=0\).
+
+Applied to the limit with the nonzero sinusoid, this is a contradiction.
+Thus two-pair limits with separated scales are excluded, and the
+comparable ratio of Section~\ref{sec:two-binary-limits} is necessary
+for any two-pair collision limit.
 
 \section{Polynomial flow for the remaining configurations}
 \label{sec:gram-flow}
