@@ -7501,39 +7501,46 @@ $k>1-3s/2$: at or below that order both leading
 acceleration multipliers would have to vanish,
 contrary to $\lambda_++\lambda_-=-2n$.
 
-\paragraph{The angular momentum at a simple zero.}
+\paragraph{The angular momentum at a zero of order $s$.}
 \label{par:infinity-zero-angular}
-Let $s=1$. The half-integral time order now leaves
-$k=0,1/2,1$. The internal inertial coordinates have
-orders $-2n,2n+2$, so their contribution to twice the
-kinetic energy is $O(z^{2k})$. If $k=1$, the bounded
-exterior position and logarithmic time make its
-velocity tend to zero too, contrary to the virial
-identity $2K=U$, with $K$ the kinetic energy.
-If $k=1/2$, put $\tau=t-t_0$, so $z=O(\tau^2)$
-and the internal inertia is $O(\tau^4)$. Bounded
-exterior positions and their force estimates give
-$W=W_0+V\tau+O(\tau^4)$. The first two coefficients
-of the inertia give $W_0\cdot V=V^2=0$, so $V=0$
-since $W_0^2\ne0$ in the two-dimensional plane.
-Again the kinetic energy would tend to zero.
+The coefficient $B$ of $z^{2s}$ in the internal
+inertia is nonzero. Indeed $3B=\sum a_{ij}^2$,
+so $B=0$ together with $\sum 1/a_{ij}=0$ would
+give $\sigma_2=0$ for the reciprocal coefficients.
+This contradicts $\sigma_2^3=-3\sigma_3^2$.
+The internal inertial coordinates have orders
+$-2n,2n+2s$, so their contribution to doubled
+kinetic energy has exact order $2s+2k-2$.
 
-Therefore $k=0$ and $\tau=Tz+O(z^2)$. Write
-$I_{\rm tri}=Bz^2+O(z^3)$ and
-$W=W_0+V\tau+O(\tau^3)$. Constancy of inertia
-gives $W_0\cdot V=0$ and
-$\mu V^2=-B/T^2$, with $\mu=3/4$ the exterior
-reduced mass. The internal circular orders give
-leading doubled kinetic energy $-2n(2n+2)B/T^2$.
+If $k=1$, the bounded exterior position has
+vanishing velocity in logarithmic time, and the
+internal term tends to zero, contrary to $2K=U$,
+with $K$ the kinetic energy. Otherwise time has
+a finite limit and we write $\tau=t-t_0$.
+The exterior force tends to zero, so
+$W=W_0+V\tau+o(\tau^2)$.
+If $k<1-s$, the internal kinetic term would
+diverge while the exterior one stays bounded.
+If $k>1-s$, then $I_{\rm tri}=o(\tau^2)$ and the
+first two exterior inertia coefficients give
+$W_0\cdot V=V^2=0$. This forces $V=0$ since
+$W_0^2\ne0$ in the plane. Again both kinetic
+contributions would tend to zero.
+
+Thus $k=1-s$ and $\tau=(T/s)z^s(1+o(1))$.
+The inertia identity gives $W_0\cdot V=0$ and
+$\mu V^2=-s^2 B/T^2$ for $\mu=3/4$.
+The internal circular orders give limiting doubled
+kinetic energy $-2n(2n+2s)B/T^2$.
 Thus
 \[
- U=-(2n+1)^2 B/T^2,\qquad L^2=I\mu V^2=-IB/T^2 .
+ U=-(2n+s)^2 B/T^2,\qquad L^2=I\mu V^2=-s^2 IB/T^2 .
 \]
 Here the internal angular momentum tends to zero,
 and the exterior identity follows by squaring the
 area form of $W_0,V$ with $W_0\cdot V=0$.
-In particular $L^2/(IU)=1/(2n+1)^2$, which is $1/9$
-at a simple infinity point.
+In particular $L^2/(IU)=s^2/(2n+s)^2$. At a simple
+infinity point, where $n=1$, this is at least $1/9$.
 
 \paragraph{Complementary products at a simple zero.}
 At a simple infinity point with a star of poles,
@@ -9498,8 +9505,8 @@ complementary group.
 
 \paragraph{Three maximal poles have no lower poles.}
 This local fact applies without any assumption on
-the other infinity pairs when the common maximal
-order $n$ is two or three. The three maximal
+the other infinity pairs or on the common maximal
+order $n$. The three maximal
 poles form a star. The center relative to the
 other three bodies has a nonzero leading minus
 component, up to interchanging the circular signs.
@@ -9528,20 +9535,22 @@ multiplier on the three nonzero plus
 coordinates.
 
 If two lower edges were polar, consider the
-relative equation of the sole finite pair in
-the triple. The external plus force is
-$O(z^{3-n})$ because all external distances
-have pole order at least one. The external
-minus force is $O(z^{4-n})$ or smaller:
-the two lower edges have zero leading minus
-difference within the triple, and the edges
-to the outer body have maximal pole order.
-If the finite pair's minus coordinate has
-order at most zero, its external force ratio
-tends to zero since $n\le3$. Otherwise its
-plus coordinate has negative order, and
-again the corresponding external force
-ratio tends to zero. The internal force
+relative equation of the sole finite pair in the
+triple. If its leading plus difference at order
+$-n$ is nonzero, the external plus force ratio
+tends to zero since all its external edges are
+polar. Otherwise the two endpoints have the
+same leading plus coordinate. In the triple
+center this coordinate is nonzero, and the third
+body has a different leading plus coordinate.
+The minus component of the finite pair has order
+less than $n$, since its plus component has order
+greater than $-n$ and their product is a unit.
+The external minus forces due to the third body
+equal reciprocal lengths divided by plus differences,
+so they have order at least $n+1$. The outer body's
+minus force has order at least $2n$. Thus the external
+minus force ratio tends to zero. The internal force
 ratio has a nonzero limit in either case.
 This forces $k=1$, since if $k>1$ both the
 angular speed and the logarithmic time
@@ -9586,9 +9595,8 @@ are polar, their pole orders must be equal,
 say $m$, and their leading squared length
 coefficients are opposite.
 
-For use at double pairs, this also shows
-that no such lower polar group exists if
-$3m<2n$. In the finite binary $14$ its
+This also shows that no such lower polar
+group exists if $3m\le2n$. In the finite binary $14$ its
 relative inertial minus coordinate and its
 acceleration are $O(z^{2n})$. The two
 lower crossing edges give relative minus
@@ -9596,25 +9604,29 @@ force at order $3m$, proportional to the
 difference of their inverse coefficient
 cubes, which is nonzero because the
 squared coefficients are opposite.
-Neither the internal force nor the
-maximal crossing poles can cancel it.
-This excludes lower poles when $n=2$,
-$m=1$.
+If $3m<2n$, neither the internal force nor
+the maximal crossing poles can cancel it.
+If $3m=2n$, the leading acceleration and
+internal force in the minus equation already
+agree, since the dominating plus equation
+gives their common multiplier $4n^2/T^2$.
+Thus only $3m>2n$ is possible. In particular
+there is no lower polar group for $n=2$ or $3$.
 
-\paragraph{Adjacent triple poles with one finite edge.}
-Let $12,13$ be triple poles. The only possible
+\paragraph{Adjacent maximal poles with one finite edge.}
+Let $12,13$ have maximal pole order $n$. The only possible
 finite support is $23$ alone or the triangle
 $234$, by
 Section~\ref{sec:degree-sixteen-infinity-zero-global}.
 In the first case the leading plus force on
-$23$ makes $k=1$: the weak leading minus
+$23$ makes $k=1$ since the weak leading minus
 force at body $2$ would otherwise make the
 angular speed tend to zero. Its minus
 equation at logarithmic time also gives
-rotation powers $z^{-3},z^3$. Let $r$ be the
+rotation powers $z^{-n},z^n$. Let $r$ be the
 finite limiting length $23$. The internal
-inertial exponents are $-6,6$, so
-$36/T^2=-2/r^3$ in the leading plus equation,
+inertial exponents are $-2n,2n$, so
+$4n^2/T^2=-2/r^3$ in the leading plus equation,
 where $dt/dz=T/z+O(1)$. The limiting
 internal angular momentum has square $r/2$.
 
@@ -9627,32 +9639,34 @@ minus differences, so $W$ has plus force
 $O(z)$ and minus force $O(z^3)$. Both of
 its coordinates are bounded in logarithmic
 time, with velocities tending to zero.
-If $m_1,m_2$ are the pole orders of $24,34$,
-then $Y^-=O(z^{6-2\max(m_1,m_2)})$ by
-their squared lengths and their nonzero
-leading plus differences. Its plus force
-from these edges is $O(z^{-6+3\min(m_1,m_2)})$,
-while that from body $1$ is $O(z)$.
-If $m_1,m_2$ differ, they are $1,2$ in some
-order. The leading plus force then has a
-single nonzero term at order $-3$, so $Y^+$
-has a triple pole. The smaller minus order
-is two, with nonzero coefficient from the
-length of order two. Thus $Y^+Y^-$ would
-have a pole, contrary to the inertia formula
-in the three Jacobi vectors $W,Y,q_2-q_3$.
-If $m_1=m_2=m$, the bound on the plus force
-gives $Y^+=O(z^{\min(0,-6+3m)})$ in
-logarithmic time. Together with the minus
-bound this gives a product of strictly
-positive order, and the corresponding angular
-momentum tends to zero. Thus $L^2=r/2$ and
-$U=1/r$, giving $J=1/2$. A simple pair
-without zeros cannot have this invariant,
-by the two-, three- and four-pole calculation
-of Section~\ref{sec:rational-repeated-exclusion}.
+The plus differences on $24,34$ have nonzero
+leading coefficients at order $-2n$. Their minus
+differences agree up to order $2n$, the order of
+the small component of $q_2-q_3$. Hence the two
+pole orders on $24,34$ must agree, say at $m$,
+and $Y^-$ has exact order $2n-2m$. In the minus
+equation for $Y$, both crossing forces between
+body $4$ and the binary have order $2n+m$, and
+the forces between the binary and body $1$ have
+order at least $3n$. The remaining edge $14$
+has force of exact order $3j$, where $j$ is its
+pole order. Since logarithmic time preserves the
+leading positive order of $Y^-$, this forces
+$2n-2m=3j$. In particular $j$ is even and $n\ge4$.
 
-\paragraph{Adjacent triple poles with a finite triangle.}
+The plus force on $Y$ from the edges $24,34$ is
+$O(z^{-2n+3m})$, and the force from body $1$ is
+$O(z)$. Thus $Y^+=O(z^{\min(0,-2n+3m)})$ in
+logarithmic time. Its product with $Y^-$ has
+strictly positive order, so the exterior angular
+contribution from $Y$ also tends to zero. Hence
+$L^2=r/2$ and $U=1/r$, giving $J=1/2$. A simple
+pair without zeros cannot have this invariant
+by Section~\ref{sec:rational-repeated-exclusion}.
+A simple pair with zeros gives $J\ge K/9\ge6$
+by Section~\ref{sec:equal-mass-infinity-zeros}.
+
+\paragraph{Adjacent maximal poles with a finite triangle.}
 Now $234$ is finite and $14$ has a lower
 pole. The centered leading plus coordinates
 of the triple are $X=(p,-p,0)$. Pairing
@@ -9661,17 +9675,17 @@ small minus coordinates of the triple gives
 $-U$, by summing the squared-length identity
 on its three edges. This nonzero force gives
 $k=1$ by the weak outer equation, and the
-rotation powers are again $z^{-3},z^3$.
+rotation powers are again $z^{-n},z^n$.
 The exterior separation $W$ of body $1$
 from the triple stays bounded, with zero
 limiting angular contribution, by the
 same force bounds as above. In the triple
-center its inertial orders are $-6,6$.
+center its inertial orders are $-2n,2n$.
 Write $w,u,v$ for the limiting reciprocals
 on edges $23,24,34$. The plus equation on
 $4$ gives $u^3=v^3$, and the common plus
 multiplier on $X$ is
-$\lambda=36/T^2=-2w^3-u^3$.
+$\lambda=4n^2/T^2=-2w^3-u^3$.
 Pairing with the scaled minus coordinates
 gives $\lambda I_{\rm tri}=-U$ in the limit,
 even though the minus force can involve
@@ -10164,8 +10178,8 @@ group sums of leading reciprocals must vanish
 separately, and the leading signed pole
 coefficients are opposites within each group.
 
-\paragraph{Real bounded lengths at a double cycle.}
-Take $n=2$. For different leading centers put
+\paragraph{Real bounded lengths at a cycle.}
+For different leading centers put
 $x=(\nu_1/\nu_2)^{1/3}\ge1$ after ordering.
 The signed cube ratio gives
 $r_2(0)/r_1(0)=x^2\eta^{-1}$ with $\eta^3=1$.
@@ -10180,18 +10194,21 @@ ratio is positive, both bounded lengths are
 positive real by their reciprocal sum $U$, and
 $J\ge4$ by the two binary angular contributions.
 
-For coincident centers and a simple pole of
-$W$, the indices are $3,1$, and the opposite
-orientation gives the same formula with
-$1-x\eta$ in place of $1+x\eta$. A nonreal
-$\eta$ would require $(x-1)(x+1)^3=0$, whereas
-$x=3^{1/3}$. The lengths are again positive
-real and $J<1/4$ since $1<x<3/2$.
+For coincident centers and a pole of $W$ of
+order $0<\ell<n$, the indices are $n+\ell,n-\ell$.
+The opposite orientation gives the same formula
+with $1-x\eta$ in place of $1+x\eta$. A nonreal
+$\eta$ would require $(x-1)(x+1)^3=0$, although
+$x>1$. The lengths are again positive real.
+At a double cycle $x=3^{1/3}<3/2$, giving $J<1/4$.
 If $W$ is holomorphic and has nonzero limit,
 $\Theta=0$ gives equal indices and $x=1$ in
 the opposite-orientation formula. This gives
 $J=0$ with both lengths positive real or
-$J=3/2$ with a nonreal cube ratio.
+$J=3/2$ with a nonreal cube ratio. In the latter
+case their sum is $1/U$, since their normalized
+lengths are $-\omega,-\omega^2$ for a nonreal
+cube root of unity $\omega$.
 If $W(0)=0$, its inertia and angular momentum
 vanish in the limit and the internal angular
 momenta have squares $r_i(0)/2$. With
@@ -10205,8 +10222,9 @@ $p\ge1+\sqrt{109}>4$. The two normalized
 lengths, which have sum and product $p$, are
 positive real. These equations also exclude
 $J=1/2$, as in the simple case. No double cycle
-therefore has $J=1/2$, and the only possible
-nonreal bounded lengths have $J=3/2$.
+therefore has $J=1/2$. At any cycle the only
+possible nonreal bounded lengths have $J=3/2$
+and real sum $1/U$.
 
 \paragraph{There are no adjacent double poles.}
 Suppose there are exactly two double poles, on
@@ -11188,6 +11206,107 @@ Combining with the degree-eight and degree-twelve
 exclusions, any nonrigid equal-mass orbit with
 one-dimensional squared-distance closure has
 degree at least twenty.
+
+\section{High-multiplicity pole pairs beyond degree sixteen}
+\label{sec:high-multiplicity-pole-bounds}
+
+Set the four masses to one. Write $2d$ for the
+degree of the signed-distance infinity divisor,
+so the squared-distance degree is $4d$. At a
+conjugate infinity pair of multiplicity $n$ with
+no distance zeros, suppose every polar distance
+has pole order $n$. A complementary two-pole
+support requires $d\ge3n$. A star or cycle
+requires $d\ge2n$.
+
+For a complementary support the two bounded
+groups have equal limiting lengths in each group,
+by Section~\ref{sec:degree-sixteen-four-cycles}.
+In each group the difference vanishes with order
+at least $2n$ at both points, by the inverse-cube
+agreement. Its pole degree is at most $2(d-n)$.
+If $d<3n$, both complementary equalities hold
+identically. In the Jacobi variables $u,v,W$ of
+Section~\ref{sec:degree-twelve-four-poles}, those
+equalities give $W\cdot(u+v)=W\cdot(u-v)=0$.
+On a real interval where $W\ne0$, reflection
+in the line joining the binary centers exchanges
+the two bodies in each binary. The
+mass-preserving reflection result then forces
+rigidity. If $W$ vanishes identically, the fixed
+affine dependence gives the same conclusion.
+
+At a star, subtracting the real limit $3/U$
+from a bounded distance gives order at least $n$
+at both conjugate points. If $d<2n$, the pole
+degree bound $2(d-n)$ makes all three bounded
+distances constant. The cycle gives the same
+conclusion for its two bounded distances if their
+limits are real. The only nonreal cycle case in
+Section~\ref{sec:repeated-complementary-poles}
+has limiting sum $1/U$, so then the sum minus
+$1/U$ vanishes to order at least $n$ at both
+points. Thus the sum would be constant. On
+the real arc the group's partial potential is
+at least four divided by this sum, or $4U$,
+which is impossible.
+
+\paragraph{A quadruple infinity pair is impossible at degree twenty.}
+Let $d=5$ and suppose a quadruple pair $A$ is
+present. The infinity divisor is $4A+B$, and no
+distance vanishes at $A$ by the order bound of
+Section~\ref{sec:extremal-infinity-zero-orders}.
+There are two, three or four maximal poles.
+If there are three or four, they form a star
+or cycle respectively and all other distances
+are bounded by the local support results in
+Sections~\ref{sec:degree-sixteen-triple-pair}
+and~\ref{sec:degree-sixteen-infinity-zero-global}.
+The bound $d\ge2n$ excludes both.
+
+For two complementary maximal poles, the only
+possible lower polar group has equal orders $m$
+with $3m>2n$, so $n=4$ requires $m=3$. The
+case of no lower poles is excluded by $d\ge3n$.
+With $m=3$, the two finite binaries have common
+inertial exponents $-2n,2n$ in the same circular
+orientation. The weak center equation and the
+leading binary equation are as in
+Section~\ref{sec:degree-sixteen-triple-pair}.
+The exterior center is bounded. Its plus force
+has order at least $m$, and its minus force at
+least $3m$, so its inertia is constant through
+order $m-1$ and its angular momentum tends to
+zero. The leading binary exponents give equal
+cubes of the two limiting lengths. The same-orientation
+angular equation of
+Section~\ref{sec:repeated-complementary-poles},
+with equal indices, forces both limiting lengths
+to be $r_0=2/U$. Then their squared sum is
+$2r_0^2+O(z^m)$ by inertia. Writing the two
+distances as $r_0+O(z)$ and expanding their
+squares shows that their sum is $2r_0+O(z^2)$.
+This sum has pole degree at most two, at $B$,
+and thus must be constant. On the physical arc
+the partial potential is at least $4/(2r_0)=U$,
+contradicting the positive contribution of the
+other four distances.
+
+Finally suppose the maximal poles are adjacent.
+With just one finite edge, the invariant $J=1/2$
+is incompatible with the simple pair $B$, whether
+or not $B$ carries zeros. With a finite triangle,
+if $B$ carries zeros, they form a triangle
+opposite a pole star. An edge bounded at $A$
+cannot vanish at $B$, since it would have no
+poles. Thus the entire triangle bounded at $A$
+would have to lie in the pole star at $B$.
+If $B$ has no zeros, the adjacent-pole finite
+triangle calculation in
+Section~\ref{sec:degree-sixteen-triple-pair}
+excludes a single remaining simple pair. This
+exhausts the supports at $A$ and rules out
+$4A+B$ at degree twenty.
 
 \section{Bounds on the orders of distance zeros at infinity}
 \label{sec:extremal-infinity-zero-orders}

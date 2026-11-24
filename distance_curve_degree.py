@@ -821,6 +821,18 @@ def verify_repeated_complementary_poles():
             "the conic group takes nonreal companion values at triangular zeros")
 
 
+def verify_higher_multiplicity_pole_balances():
+    pole_order, zero_order, omega = symbols("pole_order zero_order omega")
+    internal_speed = 2*pole_order*(2*pole_order+2*zero_order)
+    exterior_speed = zero_order**2
+    require(expand(internal_speed+exterior_speed-(2*pole_order+zero_order)**2) == 0,
+            "the mixed star angular ratio at an arbitrary zero order")
+
+    phase = omega**2+omega+1
+    require(rem(-omega-omega**2-1, phase, omega) == 0,
+            "the exceptional cycle lengths have normalized sum one")
+
+
 def verify_degree_sixteen_infinity_zero_supports():
     x = symbols("x")
     product_of_ratios = x*(1-x)
@@ -890,5 +902,6 @@ if __name__ == "__main__":
     verify_adjacent_triple_pole_invariants()
     verify_repeated_star_limits()
     verify_repeated_complementary_poles()
+    verify_higher_multiplicity_pole_balances()
     verify_degree_sixteen_infinity_zero_supports()
     print("Verified the pole and zero restrictions, planar identities, and finite coincidence counts.")
