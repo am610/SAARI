@@ -8807,7 +8807,7 @@ thirty-two.
 
 Set the four masses to one. At a pair of multiplicity
 $n\ge2$ with distance zeros of maximal order
-$s\in\{1,2\}$, the polar edges form a star of
+$s\in\{1,2,3\}$, the polar edges form a star of
 order $n$ and the other three distances vanish
 to order $s$. We then apply this local result to
 exclude zeros at a double infinity pair at
@@ -8826,15 +8826,20 @@ vanish. Let $k$ be the order of the time pole,
 allowing negative and half-integral values.
 
 Suppose a frame component with a pole has force
-ratio $O(z^{2n-2})$. An angular form of order
+ratio $O(z^{2n-3})$. An angular form of order
 greater than $n$ would give a time pole of that
 order and a nonzero limiting angular speed,
 incompatible with the weak force. Thus $k\le n$.
 If the angle differential had pole order $p>1$,
 the angular speed squared would dominate the
 acceleration ratio, since a frame logarithmic time
-derivative has order at least $k-1$. Its order
-$2k-2p<2n-2$ would contradict the force bound.
+derivative has order at least $k-1$. If $p\ge2$,
+its order is at most $2n-4$. If $p=3/2$, then
+$k$ is not integral: an integral time pole gives
+a Laurent time differential, and hence a Laurent
+angle differential. Thus $k\le n-1/2$, and the
+order $2k-2p$ is again at most $2n-4$.
+Either estimate contradicts the force bound.
 
 This comparison applies to adjacent maximal
 poles $12,13$, using the minus component of
@@ -8968,7 +8973,7 @@ lies in $[1-n-s,n+s-1]$. Together with
 $\lambda_-\in\{0,3s/2\}$ this implies $i\Theta=-n$.
 The leading binary has multiplier $g(-2n)=4n^2+3ns$,
 and the other $g(s)=-s^2/2$. Their sum is positive
-for $n\ge2$, $s\le2$. This excludes four maximal poles.
+for $n\ge2$, $s\le3$. This excludes four maximal poles.
 
 Thus there are three maximal poles, forming a
 star. At least two internal distances vanish
@@ -11333,10 +11338,9 @@ the real arc the group's partial potential is
 at least four divided by this sum, or $4U$,
 which is impossible.
 
-\paragraph{A quadruple infinity pair is impossible at degree twenty.}
-Let $d=5$ and suppose a quadruple pair $A$ is
-present. The infinity divisor is $4A+B$, and no
-distance vanishes at $A$ by the order bound of
+\paragraph{Two infinity pairs, one of them simple.}
+Suppose the infinity divisor is $nA+B$ with
+$n\ge2$. No distance vanishes at $A$ by the order bound of
 Section~\ref{sec:extremal-infinity-zero-orders}.
 There are two, three or four maximal poles.
 If there are three or four, they form a star
@@ -11344,13 +11348,14 @@ or cycle respectively and all other distances
 are bounded by the local support results in
 Sections~\ref{sec:degree-sixteen-triple-pair}
 and~\ref{sec:degree-sixteen-infinity-zero-global}.
-The bound $d\ge2n$ excludes both.
+Since $d=n+1<2n$, the degree bounds exclude both.
 
 For two complementary maximal poles, the only
 possible lower polar group has equal orders $m$
-with $3m>2n$, so $n=4$ requires $m=3$. The
-case of no lower poles is excluded by $d\ge3n$.
-With $m=3$, the two finite binaries have common
+with $3m>2n$ and $m<n$, requiring $n\ge4$ and
+$m\ge3$. The case of no lower poles is excluded
+by $d\ge3n$. With the lower group polar, the two
+finite binaries have common
 inertial exponents $-2n,2n$ in the same circular
 orientation. The weak center equation and the
 leading binary equation are as in
@@ -11388,7 +11393,9 @@ triangle calculation in
 Section~\ref{sec:degree-sixteen-triple-pair}
 excludes a single remaining simple pair. This
 exhausts the supports at $A$ and rules out
-$4A+B$ at degree twenty.
+$nA+B$. In particular there is no quadruple
+pair at degree twenty and no quintuple pair
+at degree twenty-four.
 
 \paragraph{Triple infinity pairs are impossible at degree twenty.}
 Suppose $A$ has multiplicity three. If it has
@@ -12557,6 +12564,246 @@ with the lower-degree exclusions, they show
 that any nonrigid orbit of four equal masses
 with one-dimensional squared-distance closure
 must have degree at least twenty-four.
+
+\section{Large infinity multiplicities at degree twenty-four}
+\label{sec:degree-twenty-four-high-multiplicity}
+
+For four equal masses, the degree-twenty-four
+infinity divisor has no pair of multiplicity four
+or five. Multiplicity five would give $5A+B$,
+excluded by Section~\ref{sec:high-multiplicity-pole-bounds}.
+We take the masses to be one and consider the
+two possibilities $4A+2B$ and $4A+B+C$.
+
+\paragraph{The quadruple pair cannot carry zeros.}
+Since $d=6$, zeros at $A$ would have order one.
+They would form a triangle opposite a pole star
+and give $L^2/(IU)=1/81$ by
+Section~\ref{sec:degree-sixteen-double-infinity-zeros}.
+No other pair could carry zeros. At a double
+infinity pair the maximal zero order is at most
+three, and the angular ratio is at least $1/25$. At a simple
+pair with zeros the ratio is at least $1/9$.
+
+For $4A+2B$, a double pair without zeros has
+only complementary, star or cycle support,
+all poles of order two. It cannot supply poles
+to every edge of the zero triangle. For
+$4A+B+C$, the pole counts of the zero triangle
+are the same as in the rational triple-pair
+argument of Section~\ref{sec:high-multiplicity-pole-bounds}.
+In positive genus the extremal order bound
+already forces the forbidden real leading ratios.
+In genus zero two zero distances have degree two
+with distinct polar pairs $B,C$, and the third
+has degree four with poles at both. A star at
+either simple pair would force a real limit
+for the degree-two distance bounded there.
+The representation by real quadratics again
+makes the leading ratios real at $A$. Thus
+$B,C$ are cycles.
+
+The finite zero analysis also applies here.
+The real locus of the rational normalization
+has no zeros, and its nonreal zero orders
+are at most six, excluding the ratio $4/9$.
+In the exceptional four-edge case with three
+nontrue triangle zeros of order at least three,
+each edge of that triangle would have degree
+at least six. Only the three star edges at
+$A$ can have this degree. Hence all finite
+zeros are simple and are triangular or shared
+complementary zeros. The companions of the
+two degree-two distances each have ten finite
+zeros, all triangular. The total pole degree
+is forty, with six zeros at $A$, so there are
+at most ten triangles by conjugation. All ten
+would contain both companions, and therefore
+the third distance of the zero triangle at
+$A$. That distance has just two finite zeros.
+
+\paragraph{Complementary maximal poles at the quadruple pair.}
+There are no zeros at $A$. The degree bounds
+exclude a star, a cycle, and a complementary
+support without lower poles. With complementary
+maximal poles, the only remaining possibility
+has lower poles of order three and one bounded
+group. As in the $nA+B$ argument the two finite
+limits are both $r_0=2/U$ and $J=4$. In that
+group the squared sum satisfies
+$r^2+b^2=2r_0^2+O(z^3)$ and the sum is
+$r+b=2r_0+O(z^2)$.
+
+For $4A+2B$, a zero pair at $B$ would give
+one of these bounded edges a zero with no
+poles. For $4A+B+C$, a simple zero pair is
+impossible because $J=4<6$. Thus the other
+pairs have no zeros. None is a star, since
+$J\ne9$. Nor can a cycle have different
+leading centers, since those give $J>4$.
+Indeed the two indices are unequal by
+paragraph~\ref{par:cycle-bounded-coefficients},
+so $x>1$ in their angular invariant formula.
+At any coincident-center cycle the group
+sum has no poles and vanishes when polar,
+since $J=4$ forces $W(0)=0$.
+
+The group sum minus $2r_0$ has double zeros
+at $A$. If there are two simple pairs, both
+must supply poles to this sum or it is
+constant. Hence both must be complementary
+pairs polar in the bounded group at $A$.
+For a single double pair, that pair must
+likewise be complementary and polar in the
+same group. A constant sum $2r_0$ would
+already contribute at least $U$ to the
+physical potential. In the remaining cases
+the squared sum is bounded at every pole
+pair by inertia, because there it is the
+only polar group. Thus $r^2+b^2=2r_0^2$
+identically, giving $r+b\le2r_0$ on the
+physical arc and the same contradiction.
+
+\paragraph{Adjacent maximal poles and one double pair.}
+Only adjacent maximal poles remain at $A$.
+With just one bounded edge, $J=1/2$. A zero
+pair at $B$ would give $J\ge K/25>1/2$,
+and all no-zero double supports exclude
+$J=1/2$. A simple pair also excludes this
+invariant. Thus $A$ has a finite triangle.
+Its finite reciprocal profiles give $J=9/2$
+or $25/2$, as in
+Section~\ref{sec:degree-sixteen-triple-pair}.
+
+For $4A+2B$, the pair $B$ cannot have zeros,
+since all three bounded triangle edges at
+$A$ would have to pole on its star. A
+complementary support at $B$ gives two
+constant triangle distances and a star gives
+$J=9$. A double cycle with different leading
+centers has $x=(4/\nu)^{1/3}$ for $\nu=1,2,3$.
+With $t=x+1/x$, its invariant is
+$J=(t^2+2t)/2$. For $\nu\ge2$, $t<25/12$
+gives $J<9/2$. For $\nu=1$, the bounds
+$25/16<x<8/5$ give $9/2<J<5$.
+The remaining double cycle has coincident
+leading centers and $W(0)=0$ since its
+angular invariant is at least $9/2$.
+It leaves one edge of the finite triangle
+constant. Its normalized reciprocal is in
+$\{1/5,2/5,2/3\}$, making the normalized
+bounded sum at most $25/4$ and $K<54$.
+This excludes $4A+2B$.
+
+\paragraph{Adjacent maximal poles and two simple pairs.}
+For $4A+B+C$, label the finite triangle as
+$234$ and put $a=r_{24}$, $b=r_{34}$ and
+$c=r_{23}$. At $A$ their limits are
+$d_0,d_0,2\sigma d_0$, with $\sigma=1$ for
+$J=25/2$ and $\sigma=-1$ for $J=9/2$.
+Thus $Ud_0=2+\sigma/2$. The lower pole on
+$14$ must have order three, since its order
+$m$ satisfies $3m>2n=8$. The crossing
+potential is $O(z^3)$ and the exterior
+inertia is constant through order two, by
+the weak center equations. Both the squared
+sum and reciprocal sum of $a,b,c$ are
+therefore constant through order two.
+
+At order one these identities give
+$a_1+b_1=-2\sigma c_1=-c_1/4$, so $c_1=0$
+and $a_1+b_1=0$. If $c$ were constant,
+the negative limit would contradict its
+physical sign. In the positive case its
+normalized reciprocal would be $1/5$.
+It cannot be constant at a zero pair, and
+at any no-zero simple pair the only
+possibilities are a complementary pair or
+a coincident-center cycle with $W(0)=0$.
+The former would give two equal bounded
+lengths in the group containing $c$, so
+$x=2/5$ and $K=25+100/9<54$. The latter
+would give normalized sum $25/4$, again
+with $K<54$. Hence $c$ varies and must
+pole at both simple pairs, since after
+subtracting its real limit it has four
+zeros at $A$.
+
+If one simple pair has zeros, $J$ must be
+$25/2$ and the zeros must be simple.
+Indeed $s=1$ gives $J=K/9\ge6$, while
+$s\ge2$ would give $K\le4J\le50$.
+Then $K=9J$. A no-zero simple pair could
+only be complementary or a coincident
+cycle with $W(0)=0$. The two necessary
+angular polynomials at $K=9J$ of
+Section~\ref{sec:degree-twenty-finite-zeros}
+are both nonzero at $J=25/2$. Thus in this
+case both simple pairs have zeros. The two
+edges $a,b$ each pole at one of them and
+vanish at the other. They cannot be
+constant, and the pair already containing
+the pole on $c$ has room for at most one
+further triangle pole.
+
+If neither pair carries zeros, a simple
+star or a different-center cycle is
+excluded by $J$. If both are complementary,
+they must support the group of $c$, so that
+$a,b$ are both fixed. If just one is
+complementary, the other is a cycle and
+one of $a,b$ is bounded at both simple
+pairs. Its fixed value $d_0$ is in the
+bounded group of the cycle. The normalized
+reciprocal $2/5$ or $2/3$ then gives $K<54$.
+If both are cycles, they must bound
+different triangle edges for the same
+reason. Consequently $a,b$ each has a
+simple pole pair and is bounded at the
+other pair, where its limit is real
+positive. These cycles have $W(0)=0$.
+
+In either case label the pole pairs of
+$a,b$ as $B,C$, respectively. The
+degree-two function
+$f=(a-d_0)/(a(C)-d_0)$ has fibers $A,B,C$
+over $0,\infty,1$. The constant in the
+denominator is nonzero since $a-d_0$ has
+zero divisor $A$. Here $a(C)$ denotes
+the common real limiting value at the two
+points of $C$. We have
+\[
+ a=d_0+kf,\qquad b=d_0+\ell\frac{f}{f-1},
+ \qquad k=a(C)-d_0,\quad \ell=b(B)-d_0.
+\]
+For the second identity, the difference has
+poles only at $C$ and vanishes at $A$ and
+$B$, forcing agreement. At $A$, the first
+coefficients sum to zero and $f$ has a
+simple zero, so $k=\ell$. Let $v=a_1\ne0$.
+The sum $a+b$ has order-two coefficient
+$s_2=-v^2/k$ by the displayed expressions.
+
+Write $c_2$ for the order-two coefficient of
+$c$. The squared and reciprocal sums give
+\[
+ 2d_0s_2+2v^2+4\sigma d_0c_2=0,
+ \qquad s_2+c_2/4=2v^2/d_0 .
+\]
+Thus $s_2=17v^2/(7d_0)$ when $\sigma=1$
+and $s_2=5v^2/(3d_0)$ when $\sigma=-1$.
+Comparison with $-v^2/k$ yields
+$w=a(C)=b(B)=d_0+k=10d_0/17$ or
+$2d_0/5$, respectively. This excludes the
+two zero pairs since they would have $w=0$.
+In the no-zero case $Uw$ is $25/17$ or
+$3/5$. The value $3/5$ is incompatible
+with the other positive reciprocal in the
+bounded group of a cycle. The value $25/17$
+makes the normalized sum $625/136$ and
+$K<54$. This excludes $4A+B+C$ and all
+pairs of multiplicity four at degree
+twenty-four.
 
 \section{Bounds on the orders of distance zeros at infinity}
 \label{sec:extremal-infinity-zero-orders}

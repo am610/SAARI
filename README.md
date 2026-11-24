@@ -70,7 +70,7 @@ For four equal masses, at a star of three poles of common order `n` the three bo
 
 **Degree sixteen is excluded for four equal masses.** The final pole pattern has complementary group multiplicities `(3,3,2)` and eight nonreal finite triangles. Two complementary distances lie on an explicit conic and define a degree-two map. Its involution determines an invariant distance ratio with incompatible values on two exchanged infinity pairs.
 
-**Every infinity pair at degree twenty has multiplicity at most two.** At a no-zero pair of multiplicity `n` with all poles of order `n`, the squared-distance degree is at least `12n` for complementary two-pole supports, `8n+4` for stars, and `8n` for cycles. An infinity pair of multiplicity `n` with maximal zero order `s` has angular ratio `L²/(IU) = s²/(2n+s)²` when `n=1` or `s≤2`. These restrictions, the adjacent-pole force orders, and a finite zero count exclude `4A+B`, `3A+2B`, and `3A+B+C`.
+**Every infinity pair at degree twenty has multiplicity at most two.** At a no-zero pair of multiplicity `n` with all poles of order `n`, the squared-distance degree is at least `12n` for complementary two-pole supports, `8n+4` for stars, and `8n` for cycles. An infinity pair of multiplicity `n` with maximal zero order `s` has angular ratio `L²/(IU) = s²/(2n+s)²` when `n=1` or `s≤3`. These restrictions, the adjacent-pole force orders, and a finite zero count exclude `4A+B`, `3A+2B`, and `3A+B+C`.
 
 **Two double infinity pairs are excluded at degree twenty.** For pairs without distance zeros, the first allowed corrections of the bounded distances and the squared-sum pole counts exclude `2A+2B+C`. With a zero triangle at one double pair, its degree-two distance map forces real leading ratios, which violate the force balance.
 
@@ -79,6 +79,8 @@ For four equal masses, at a star of three poles of common order `n` the three bo
 **All distance zeros at degree twenty are finite.** The five simple infinity pairs have two or four poles, with at most one two-pole pair. If a two-pole pair is present, the other four are cycles with different leading centers. Without a two-pole pair there are five cycles, at most one with coincident leading centers.
 
 **Degree twenty is excluded for four equal masses.** The remaining pole patterns require twelve finite triangles. The first corrections of the bounded distances force either a conic with no real triangle points or a contradictory sign in a divisor identity. A hypothetical nonrigid equal-mass orbit with one-dimensional squared-distance closure must have degree at least twenty-four.
+
+**Infinity multiplicities four and five are excluded at degree twenty-four.** The local force and divisor bounds exclude every divisor `nA+B` with `n≥2` in any degree. The remaining quadruple-pair supports at degree twenty-four fail a second-order calculation of the bounded triangle or the complementary pole constraints.
 
 At every real collision-free shape with positive masses, the homogenized inertia equations through order 59 exclude all nonzero complex velocity directions with zero kinetic quadratic form. This makes the complex velocity fiber finite, including at rank loss. The [affine-line verifier](affine_line_potential.py) checks the Wronskian degree bound used in the proof.
 

@@ -881,6 +881,10 @@ def verify_degree_twenty_zero_pair_exclusions():
     require(expand(reduced_cycle-(4*angular**3-44*angular**2-31*angular-36)) == 0
             and resultant(complementary, reduced_cycle, angular) == 25869282856704,
             "a simple zero pair precludes simultaneous complementary and four-pole supports")
+    collinear_angular = Rational(25, 2)
+    require(complementary.subs(angular, collinear_angular) != 0
+            and reduced_cycle.subs(angular, collinear_angular) != 0,
+            "a simple zero pair and the bounded collinear triangle exclude both even supports")
 
     magnitude = symbols("magnitude")
     imaginary_square = magnitude-Rational(1, 4)
@@ -895,6 +899,28 @@ def verify_degree_twenty_zero_pair_exclusions():
     require(rem(scaled_coefficient-reduced_coefficient, phase_constraint, magnitude) == 0
             and resultant(scaled_coefficient, phase_constraint, magnitude) == -Rational(7047, 8),
             "the squares of the polar-cube times zero coefficients cannot all have real ratios")
+
+
+def verify_quadruple_pair_exclusions():
+    lower = Rational(25, 16)
+    upper = Rational(4, 3)
+    require(lower**3 < 4 and upper**3 > 2
+            and (lower+1/lower)**2+2*(lower+1/lower) > 9
+            and (upper+1/upper)**2+2*(upper+1/upper) < 9,
+            "the different-center double cycles miss the bounded collinear angular values")
+
+    for sign, sum_coefficient, endpoint_coefficient, normalized_limit in (
+        (1, Rational(17, 7), -Rational(12, 7), Rational(25, 17)),
+        (-1, Rational(5, 3), Rational(4, 3), Rational(3, 5)),
+    ):
+        require(2*sum_coefficient+2+4*sign*endpoint_coefficient == 0
+                and sum_coefficient+endpoint_coefficient/4 == 2,
+                "the second-order squared and reciprocal sums of the bounded triangle")
+        require((1-1/sum_coefficient)*(2+Rational(sign, 2)) == normalized_limit,
+                "the second-order relation determines the opposite simple-pair value")
+    normalized_sum = Rational(625, 136)
+    require((normalized_sum**2-2*normalized_sum)/2 < 54,
+            "the forced real simple-pair value violates the normalized inertia bound")
 
 
 def verify_degree_sixteen_infinity_zero_supports():
@@ -968,5 +994,6 @@ if __name__ == "__main__":
     verify_repeated_complementary_poles()
     verify_higher_multiplicity_pole_balances()
     verify_degree_twenty_zero_pair_exclusions()
+    verify_quadruple_pair_exclusions()
     verify_degree_sixteen_infinity_zero_supports()
     print("Verified the pole and zero restrictions, planar identities, and finite coincidence counts.")
