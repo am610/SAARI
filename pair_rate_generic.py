@@ -45,8 +45,8 @@ def lift_homogeneous_chart(polynomial, variables, degree):
                for powers, coefficient in polynomial.terms())
 
 
-def weighted_stationarity(masses, positions, velocities, pair_acceleration):
-    """Clear the denominator in the derivative of the weighted pair rate."""
+def weight_jet(masses, positions, velocities):
+    """Return the inverse asymmetry weight and its physical time derivative."""
     jet = sp.Symbol("t")
     points = [point-positions[3]+jet*(velocity-velocities[3])
               for point, velocity in zip(positions[:3], velocities[:3], strict=True)]
@@ -63,6 +63,12 @@ def weighted_stationarity(masses, positions, velocities, pair_acceleration):
     denominator = 1+RATE_WEIGHT_PARAMETER*scaled_inertia**2*inverse_sum
     denominator_rate = RATE_WEIGHT_PARAMETER*(2*scaled_inertia*inertia_rate*inverse_sum
                        -scaled_inertia**2*sum(rate/value**2 for rate, value in zip(slope, values, strict=True)))
+    return denominator, denominator_rate
+
+
+def weighted_stationarity(masses, positions, velocities, pair_acceleration):
+    """Clear the denominator in the derivative of the weighted pair rate."""
+    denominator, denominator_rate = weight_jet(masses, positions, velocities)
     pair_rate = (positions[2]-positions[3]).dot(velocities[2]-velocities[3])
     return denominator*pair_acceleration-pair_rate*denominator_rate
 

@@ -4627,6 +4627,73 @@ is available with changing shape and a fastest-pair comparison.
 The positive pencils exclude every velocity at the weighted
 selection throughout this box.
 
+\section{Selecting by the rate of affine dependence}
+\label{sec:affine-rate}
+
+The fixed-affine-dependence theorem gives a second orbit selection for
+equal masses. Let $n_i$ be the alternating signed determinant of the
+triangle opposite body $i$, with a common sign convention. Then
+$\sum_i n_i=0$, $\sum_i n_i q_i=0$, and $A=\sum_i n_i^2=a_0$ is positive
+at every noncollinear shape. Set $k_i=n_i^2/A$. The four numbers are
+scale-invariant, and their sum is one. If they are all constant on an
+open noncollinear interval, continuity fixes the normalized signed
+vector $n/\sqrt A$ there. Section~\ref{sec:affine-dependence} then
+forces a relative equilibrium.
+
+Use the same asymmetry weight $W=1/d$ as for the pair rate. Each
+score $W\dot k_i$ extends continuously by zero to collinear and
+symmetric states. Indeed $|\dot k_i|\le4\|\dot n\|/\sqrt A$ and
+$W\le A/(\epsilon J^2)$, so its product with $W$ tends to zero
+near collinearity for bounded states of positive inertia. At other
+symmetric states the rate is regular and $W$ tends to zero.
+On every hypothetical nonrigid equal-mass orbit some score is
+nonzero in every open time interval, since such an interval contains
+an asymmetric noncollinear subinterval and the dependence varies
+there. Maximizing the absolute scores over the compact orbit closure
+and the four labels therefore gives an asymmetric noncollinear point
+with at least one nonzero score. At every maximizing label its signed
+score has zero first derivative and its squared score has nonpositive
+second derivative. The maximum over each time interval $[-1,1]$ is
+positive and continuous in the initial state. On the compact invariant
+candidate set it has a positive uniform lower bound. This gives
+uniform separation of the selected states from the zeros of $W$.
+
+The rate $\dot k_i$ is a linear velocity form at fixed shape and is
+independent of the $I'$ and $U'$ rows at a selected point, because it
+is nonzero on the selected velocity. The total rank is three since
+the equal-mass central configurations are already excluded. Fixing
+this rate and the first and third inertia equations gives a regular
+affine velocity chart with two shape rates and a common spin.
+All three rows annihilate the common spin. Their squared minors
+have a positive uniform sum at selected states by compactness.
+
+For exact algebra set $N_i=n_i^2$ and $H_i=A\dot N_i-N_i\dot A$.
+The score is $H_i/(d A^2)$ and the stationarity condition is
+\[
+ d A^2 (A\ddot N_i-N_i\ddot A)-H_i(d A^2)'=0 .
+\]
+At fixed shape this is quadratic homogeneous in velocity after
+homogenizing the acceleration by the kinetic substitution from
+Section~\ref{sec:diameter-condition}. The exact calculation takes
+the first two physical time derivatives of the triangle determinants
+and combines this form with the homogeneous inertia equations of
+orders four, five, and six. A selected orbit must pass all those
+conditions with nonzero velocity.
+
+At the rational asymmetric cocircular base of
+Section~\ref{sec:gram-flow}, the degree-eight multiplication matrix
+has 165 rows and 259 columns for each label. For equal masses the
+selected maximal minors are $71,30,93,58$ modulo 103 in label order.
+At masses $(1,2,3,4)$ they are $67,44,51,46$. The file
+\path{affine_rate_generic.py} checks all eight full ranks. Continuing
+the minors with the cleared linear kernel and weight denominators
+gives an open dense order-six exclusion for affine-rate stationary
+states in the equal-mass shape space and in the joint space of shapes
+and positive masses. In the joint space this is a statement about
+the stationary states wherever the asymmetry weight is positive.
+For equal masses every nonrigid orbit has a selected state and must
+meet the resulting exceptional analytic locus there.
+
 \section{Certified states passing high-order inertia tests}
 \label{sec:high-order-witnesses}
 
