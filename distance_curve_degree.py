@@ -916,6 +916,25 @@ def verify_quadruple_pair_exclusions():
             "the forced real simple-pair value violates the normalized inertia bound")
 
 
+def verify_repeated_mixed_pole_constraints():
+    pole_order, zero_order, index_ratio = symbols("n s x", positive=True)
+    leading_multiplier = 4*pole_order**2+3*pole_order*zero_order
+    smaller_multiplier = -zero_order**2/2
+    require(expand(2*(leading_multiplier+smaller_multiplier)
+                   +(zero_order-3*pole_order)**2-17*pole_order**2) == 0,
+            "the mixed-cycle resonance has an irrational ratio of orders")
+    angular_invariant = (1+index_ratio**-2)*(index_ratio-1)**2/2
+    require(cancel(angular_invariant.diff(index_ratio)
+                   -(index_ratio-1)*(1+index_ratio**-3)) == 0,
+            "the opposite-orientation angular invariant is strictly increasing")
+    for ratio, upper, angular_bound in (
+        (3, Rational(3, 2), Rational(1, 4)),
+        (5, Rational(7, 4), Rational(1, 2)),
+    ):
+        require(ratio < upper**3 and angular_invariant.subs(index_ratio, upper) < angular_bound,
+                "the repeated no-zero cycle has a small angular invariant")
+
+
 def verify_cycle_index_ratio():
     pole, ratio = symbols("pole ratio", nonzero=True)
     slow_index = ratio*pole
@@ -1070,6 +1089,7 @@ if __name__ == "__main__":
     verify_higher_multiplicity_pole_balances()
     verify_degree_twenty_zero_pair_exclusions()
     verify_quadruple_pair_exclusions()
+    verify_repeated_mixed_pole_constraints()
     verify_cycle_index_ratio()
     verify_normalization_pole_obstructions()
     verify_second_cycle_correction()
