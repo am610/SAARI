@@ -2550,6 +2550,192 @@ orbit. This restricts the highest-dimensional branch to finitely many
 conserved levels and leaves the lower-dimensional branches to be
 analyzed separately.
 
+\paragraph{The symplectic constraint in dimensions two and three.}
+At a smooth point of a nonrigid phase
+closure, keep the center of mass fixed and
+reduce the common rotation at angular
+momentum $L$. The constraints $I=I_0$ and
+$\sum_i m_i q_i\cdot v_i=0$ remove the
+radial position and momentum. Their
+Poisson bracket is $2I_0\ne0$, so the
+restriction before rotation reduction
+is symplectic. The Newton field is tangent
+to these constraints along the orbit
+and its algebraic closure. Its contraction
+with the reduced symplectic form is the
+restriction of $dH$, where $H$ is the
+Newtonian energy. This vanishes on the
+tangent space of the phase closure because
+$H=-U/2$ is constant. The velocity fibers
+are finite on a generic chart as above,
+so the phase and squared-distance closures
+have the same dimension there.
+
+In dimension two a skew form with a
+nonzero kernel must vanish. Thus the
+phase surface is isotropic. There is
+an explicit consequence for the real
+velocity on any regular chart of this
+surface. Use a local centered shape
+frame $Q$ of inertia $I_0$, and put
+\[
+ {\cal A}=I_0^{-1}\langle JQ,dQ\rangle_m,
+ \qquad
+ g=\langle dQ,dQ\rangle_m-I_0{\cal A}^2.
+\]
+Here $J$ in the frame denotes the
+quarter-turn, and $g$ is the horizontal
+shape metric. If $v$ is the projected
+shape velocity in physical time, write
+$\alpha=g(v,\cdot)$ for its momentum
+one-form. The canonical one-form in
+the shape frame is $\alpha+L({\cal A}+d\theta)$,
+with $\theta$ the common rotation. This
+follows by separating the inertial
+velocity into its horizontal part and
+$(L/I_0)JQ$. Thus on the phase surface
+\[
+ d\alpha=-L\,d{\cal A},
+ \qquad \alpha(v)=U-L^2/I_0 .
+\]
+The first identity requires the velocity
+graph over the shape surface to match
+the rotational curvature. Locally it
+is equivalent to $\alpha=dS-L{\cal A}$
+for a scalar function $S$, with fixed
+norm condition
+$g^{-1}(dS-L{\cal A},dS-L{\cal A})=U-L^2/I_0$.
+The identities are unchanged by a change
+of the oriented shape frame.
+
+On the complex normalization, the closed
+one-form $\alpha+L{\cal A}$ is meromorphic
+on an algebraic frame chart. Its polar
+part at a smooth divisor is an exact
+principal part plus a constant logarithmic
+term. In local coordinates $z,w$ with
+divisor $z=0$, write the two coefficients
+as $\sum_j a_j(w)z^j$ and $\sum_j b_j(w)z^j$.
+Closedness gives $a_j'=(j+1)b_{j+1}$.
+Thus $a_{-1}$ is constant along the
+divisor, and subtracting the differential
+of $\sum_{j\le-2}a_j(w)z^{j+1}/(j+1)$
+and the term $a_{-1}\,dz/z$ leaves a
+holomorphic form. This gives a residue
+condition on the two-dimensional branch
+without assuming a one-dimensional orbit
+closure.
+
+The normal acceleration gives an additional
+condition on a real smooth projected
+shape surface. In the fixed-inertia
+shape manifold, let $\operatorname{II}$
+be its second fundamental form for $g$.
+The angularly reduced Lagrangian is
+$g(v,v)/2+L{\cal A}(v)+U-L^2/(2I_0)$.
+Its Euler--Lagrange equation gives
+\[
+ \operatorname{II}(v,v)=\nabla_g U+L Y(v)^\perp,
+ \qquad g(Y(v),w)=d{\cal A}(w,v),
+\]
+where the superscript denotes normal
+projection. The gradient is normal
+because $U$ is constant on the surface.
+These relations apply on the real locus
+where the finite projection is regular.
+
+For either of the higher-dimensional
+branches there is also a real shape
+test at a given normalized potential
+and angular momentum. Let $c=U-L^2/I_0>0$.
+Along the projected trajectory $dU(v)=0$,
+$g(v,v)=c$, and the shape equation gives
+\[
+ \operatorname{Hess}_g U(v,v)+\|\nabla_g U\|^2
+        +L\,d{\cal A}(\nabla_g U,v)=0.
+\]
+The curvature on horizontal representatives
+is $d{\cal A}(w,v)=2\langle Jw,v\rangle_m/I_0$,
+by differentiating the defining one-form.
+Let $\lambda_{\min}$ be the least Hessian
+eigenvalue restricted to $dU(v)=0$,
+using the real metric $g$. A sufficient
+exclusion at that shape is therefore
+\[
+ c\lambda_{\min}+\|\nabla_g U\|^2
+    -\frac{2|L|\sqrt c}{I_0}\|\nabla_g U\|>0.
+\]
+The ingredients can be computed directly
+in centered Cartesian coordinates. The
+horizontal gradient is $F+(U/I_0)Q$,
+where $F$ is the Newtonian acceleration.
+Euler homogeneity gives
+$\langle F,Q\rangle_m=-U$, and zero
+torque gives horizontality. The Hessian
+on horizontal $v$ is the ambient potential
+Hessian plus $U\|v\|^2/I_0$. This follows
+by lifting a quotient geodesic to the
+great circle at fixed inertia, whose
+initial acceleration is $-\|v\|^2Q/I_0$.
+The test thus needs a real symmetric
+quadratic form on the three-dimensional
+space of centered horizontal directions
+orthogonal to $F$ at a noncentral shape.
+
+The angular momentum can also be
+eliminated from this sufficient test.
+Put $G=\|\nabla_g U\|>0$ and
+$x=|L|/\sqrt{I_0U}$. The lower bound
+above, minimized over $0\le x\le1$,
+is at least
+\[
+ G^2+\frac{U}{2}\left(\lambda_{\min}
+       -\sqrt{\lambda_{\min}^2+4G^2/I_0}\right),
+\]
+by the least eigenvalue of the real
+two-by-two form on $(\sqrt{1-x^2},x)$.
+It is positive if and only if
+$\lambda_{\min}>U/I_0-G^2/U$.
+Equivalently the ambient potential
+Hessian plus $(G^2/U)$ times the mass
+metric is positive on the centered
+horizontal directions orthogonal to $F$.
+This excludes all real angular momenta
+at that shape. The test uses only the
+first four inertia derivatives: at such
+a state $I'=I''=0$ makes the radial
+speed and acceleration zero, while the
+Lagrange--Jacobi identity makes $U'=U''=0$
+from the next two conditions.
+
+For four unit masses the test certifies
+an asymmetric shape box of radius $10^{-5}$
+in the eight Cartesian coordinates about
+\[
+ \bigl((-14,-91),\,(-71,-19),\,(-52,-63),\,(-9,-28)\bigr)/100 .
+\]
+The verifier \path{diameter_velocity.py}
+encloses the Hessian there by ball
+arithmetic. It adds a positive multiple
+of the projector onto translation, scale,
+rotation and the horizontal force, which
+vanishes on the indicated test space.
+Strict positivity of the resulting matrix
+certifies the fourth-order exclusion for
+every real velocity in the box.
+
+In dimension three the restricted
+symplectic form $\omega_X$ has rank
+zero or two. On the rank-two part its
+kernel is the time direction, and
+$\alpha\wedge\omega_X$ is a nonzero
+invariant volume form. Indeed contraction
+with the flow gives $(U-L^2/I_0)\omega_X$,
+which is closed. The derivatives of
+these identities give constraints on
+the higher-dimensional branches that
+are separate from the curve proof.
+
 \paragraph{Relative periodicity in algebraic dimension one.}
 For any positive masses, a nonrigid constant-inertia orbit with a
 one-dimensional squared-distance closure is periodic up to common

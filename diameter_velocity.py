@@ -77,6 +77,54 @@ def force_geometry(points):
     return acceleration, centered, pair_geometry
 
 
+def verify_shape_hessian_bound():
+    """Certify the fourth-order shape test for every angular momentum in a rational box."""
+    radius = arb("1e-5")
+    coordinates = ((-14, -91), (-71, -19), (-52, -63), (-9, -28))
+    points = tuple(tuple(arb(fmpq(value, 100))+arb(0, radius) for value in point) for point in coordinates)
+    acceleration, centered, pair_geometry = force_geometry(points)
+    squares = tuple(square for square, _ in pair_geometry.values())
+    if any((left-right).contains(0) for left, right in combinations(squares, 2)):
+        raise ArithmeticError("The Hessian box must have six distinct distances")
+
+    potential = sum(inverse for _, inverse in pair_geometry.values())
+    inertia = sum(value**2 for point in centered for value in point)
+    horizontal_force = tuple(f+potential*q/inertia for force, point in zip(acceleration, centered, strict=True)
+                             for f, q in zip(force, point, strict=True))
+    gradient_squared = sum(value**2 for value in horizontal_force)
+    if not gradient_squared > 0:
+        raise ArithmeticError("The Hessian box must be noncentral")
+
+    bound = arb_mat(8, 8)
+    for (i, j), (_, inverse) in pair_geometry.items():
+        difference = tuple(a-b for a, b in zip(points[i], points[j], strict=True))
+        for axis in range(2):
+            for other_axis in range(2):
+                coefficient = 3*difference[axis]*difference[other_axis]*inverse**5
+                if axis == other_axis:
+                    coefficient -= inverse**3
+                bound[2*i+axis, 2*i+other_axis] += coefficient
+                bound[2*j+axis, 2*j+other_axis] += coefficient
+                bound[2*i+axis, 2*j+other_axis] -= coefficient
+                bound[2*j+axis, 2*i+other_axis] -= coefficient
+    for index in range(8):
+        bound[index, index] += gradient_squared/potential
+
+    normals = ((1, 0)*4, (0, 1)*4, tuple(value for point in centered for value in point),
+               tuple(value for x, y in centered for value in (-y, x)), horizontal_force)
+    for normal in normals:
+        # This augmentation vanishes on the horizontal potential-level tangent space.
+        weight = arb(100)/sum(value**2 for value in normal)
+        for row in range(8):
+            for column in range(8):
+                bound[row, column] += weight*normal[row]*normal[column]
+    for size in range(1, 9):
+        minor = arb_mat([[bound[row, column] for column in range(size)] for row in range(size)])
+        if not minor.det() > 0:
+            raise ArithmeticError(f"The Hessian positivity certificate failed at minor {size}")
+    print(f"Excluded all real velocities through order four in a shape box of radius {radius.str(1, radius=False)}")
+
+
 def verify_pair_rate_shape_bound():
     """Exclude the reference pair throughout a rational shape box using orders one to three."""
     radius = arb("1e-4")
@@ -263,6 +311,7 @@ def exclude_slopes(forms, swap_coordinates):
 def main():
     verify_collinear_rank_factor()
     with ctx.workprec(320):
+        verify_shape_hessian_bound()
         verify_pair_rate_shape_bound()
         certify(REVERSING, reversing=True)
         a, b = map(arb, REVERSING[:2])
