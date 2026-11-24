@@ -805,6 +805,14 @@ def verify_repeated_complementary_poles():
                    -mixed_phases) == 0,
             "two nonreal complementary phases are inconsistent with large inertia")
 
+    t, v, u = symbols("t v u")
+    reciprocal_balance = t**2+u-v*(1+u)
+    phase_balance = (8*t-1)*u-8*t**3+1
+    elimination = resultant(reciprocal_balance, phase_balance, u).subs(t, 8*v**2)
+    expected = (4*v-1)*(16*v**2+4*v+1)*(64*v**4-128*v**3+2*v-1)
+    require(expand(elimination-expected) == 0,
+            "one nonreal complementary phase is inconsistent with real invariants")
+
 
 def verify_degree_sixteen_infinity_zero_supports():
     x = symbols("x")

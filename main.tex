@@ -10821,6 +10821,166 @@ bounded at each four-pole pair. In either
 case all four pairs have different leading
 centers.
 
+\section{Only four-pole pairs remain at degree sixteen}
+\label{sec:degree-sixteen-four-cycles}
+
+For four unit masses, every remaining degree-sixteen
+candidate has eight finite triangular points and four
+simple infinity pairs, each a pole cycle with different
+leading centers. We first strengthen the constraints
+on the two complementary pole support.
+
+\paragraph{Both bounded groups have equal lengths at two poles.}
+The calculation in
+Section~\ref{sec:degree-sixteen-infinity-reduced}
+excludes two nonreal phase coefficients. Suppose
+one is $4$ and the other is $-1/2$. In the notation
+of Section~\ref{sec:rational-repeated-exclusion},
+let $a,b$ be the two terms of the limiting angular
+momentum multiplied by $\sqrt U$. Then
+\[
+ a+b\in\mathbb R,\qquad a^2=4/x,\qquad
+ b^2=-1/(2(1-x)),\qquad K=a^4/4-2b^4.
+\]
+If $x$ is real and $0<x<1$, the angular invariant
+equation has negative right-hand side. If $x<0$,
+both $a,b$ are purely imaginary and would have to
+cancel. Their squares cannot agree, since
+$4/x=-1/(2(1-x))$ requires $x=8/7$.
+If $x>1$, the inertia equation gives $K<4$.
+Neither $x=0$ nor $x=1$ is possible since the two
+partial potentials are nonzero.
+
+If $x$ is nonreal, write $a=p+iq$, $b=r-iq$
+with $p,q,r$ nonzero real. The imaginary part of
+$4/a^2-1/(2b^2)=1$ gives $r=-t p$ for $t>0$.
+With $v=\sqrt{t/8}$ and $u=q^2/p^2$, it also gives
+$(t^2+u)/(1+u)=v$. Taking the real part of the
+same equation gives
+\[
+ p^2=\frac{4(1-t)(1+u/t)}{(1+u)^2}.
+\]
+Thus $t<1$. The imaginary part of $K$ gives
+$(8t-1)u=8t^3-1$, with $8t-1\ne0$.
+Substitution in the equation for $v$ gives,
+using $t=8v^2$,
+\[
+ 0=(4v-1)(16v^2+4v+1)(64v^4-128v^3+2v-1).
+\]
+For $0<v<1/2$, the last factor is negative and
+the middle factor positive. Thus $v=1/4$,
+$t=1/2$, and $u=0$, a contradiction. Both bounded
+groups therefore have equal signed limiting lengths.
+The inverse-cube agreement of
+Section~\ref{sec:degree-sixteen-infinity-reduced}
+works also at order $n=1$, so the difference in
+either bounded group vanishes doubly there.
+
+\paragraph{Excluding four triangles.}
+Let $m_j$ count the simple infinity pairs where
+group $j$ is polar, and $f$ the number of cycles.
+For $N=4$ every $m_j$ is one or two and $f\le2$
+by the preceding section. A group with $m_j=2$
+has two shared double-zero points, so its sum
+must attain its full pole degree four. A cycle
+with coincident leading centers cannot support
+such a group, by leading cancellation. If any
+cycle is present, $\sum_j m_j=4+f\ge5$,
+so there is at most one group with $m_j=1$.
+Thus every cycle has different leading centers.
+
+At the sole polar pair $E$ of a group with
+$m_j=1$, the two signed lengths have leading
+ratio $i$ or $-i$. This is impossible in positive
+genus, where $L(E)$ has dimension at most two.
+Two real functions with that pole bound must
+be affinely related, giving a real leading ratio.
+Genus zero is excluded by triangle parity as
+in the preceding section. Hence all $m_j=2$,
+and $f=2$.
+
+Choose a group $(r,b)$ polar at a two-pole pair.
+The function $(r^2+b^2)/(rb)$ has poles only at
+the four triangles, each simple, since $r,b$
+vanish together at their other zeros. It vanishes
+doubly at the two-pole pair, where $r^2+b^2$ is
+bounded by inertia. It vanishes at least simply
+at the other polar pair of the group, since the
+leading ratios are $i$ or $-i$ there. The resulting
+six zeros exceed the pole degree four. Thus $N=8$.
+
+\paragraph{Excluding two two-pole pairs at eight triangles.}
+Now $m_j\ge2$ for every group and $f\ge2$.
+If $f=2$, all $m_j=2$. Some group is bounded
+at both two-pole pairs, since each bounds two
+of the three groups. Its two distances have
+equal limits and matching first derivatives there,
+so their difference has eight zeros and pole degree
+at most four. It would be identically zero, which
+is impossible for any polar group at a simple pair.
+
+\paragraph{Excluding a single two-pole pair at eight triangles.}
+Suppose $f=3$, with one two-pole pair $A$. The
+group multiplicities are $(3,2,2)$. The group
+of multiplicity three has two shared double-zero
+points, so its sum has at least four zeros.
+If all cycles had coincident leading centers, this
+sum would have at most two poles, at $A$ alone.
+Thus at least one cycle has different leading
+centers and $J>4$. At any coincident-center
+cycle the angular coefficient is then nonzero,
+so each polar group sum vanishes as in
+Section~\ref{sec:degree-twelve-four-poles}.
+The group of multiplicity three cannot be polar
+at such a cycle: it would have at most four poles
+and at least six zeros. Hence all cycles polar
+in that group have different leading centers.
+
+For either group bounded at $A$, write its two
+lengths as $r,b$, its polar divisor as $D$, and
+its shared double-zero divisor as $Z$. Here
+$\deg D=2m_j$ and $\deg Z=2m_j-4$.
+The difference $r-b$ has double zeros at $A$
+and vanishes at $Z$. These use its whole pole
+degree, so its divisor is $2A+Z-D$. Since
+$rb$ has divisor $\mathcal T+2Z-2D$, where
+$\mathcal T$ is the triangular divisor, the
+function $(r-b)^2/(rb)$ has divisor $4A-\mathcal T$.
+The two functions for the groups bounded at
+$A$ are therefore proportional.
+
+If the group polar at $A$ has multiplicity three,
+the two bounded groups are both polar at a common
+cycle, since each is polar at two of the three.
+If the group polar at $A$ has multiplicity two,
+one bounded group is polar at all three cycles
+and the other at two. In either case, at a common
+polar cycle the two functions take the same value,
+$-2$ for different leading centers or $-4$ for
+coincident leading centers, by the leading ratios.
+Thus they agree identically. The two bounded
+groups have different polar supports: in the
+equal-multiplicity case, if their supports agreed,
+the remaining cycle would have at most one
+polar group. Moreover, some cycle is polar in one
+of the two groups and bounded in the other, with
+the multiplicity-three group polar there. If this
+group is polar at $A$, choose either cycle where
+the two bounded groups differ, since the third
+cycle bounded in the multiplicity-three group
+is polar in both. If it is bounded at $A$, it is
+polar at every cycle. At the chosen cycle the
+corresponding values are $-2$ and a positive
+real number, since the finite signed lengths at
+different leading centers are positive and distinct.
+This contradicts equality.
+
+It follows that $f=4$. The last calculation of
+the preceding section then requires different
+leading centers at all four cycles. The only
+remaining polar multiplicities are $(4,2,2)$
+and $(3,3,2)$.
+
 \section{Bounds on the orders of distance zeros at infinity}
 \label{sec:extremal-infinity-zero-orders}
 
