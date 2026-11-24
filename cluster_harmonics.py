@@ -186,6 +186,18 @@ def verify_weaker_star_response():
             "Plus displacement and shape potential pairing")
 
 
+def verify_weaker_path_response():
+    """Check the two-component Kepler response at a maximal pole path."""
+    t = sp.Symbol("t")
+    matrix = sp.Matrix([[t*(t-2)+sp.Rational(3, 2), sp.Rational(3, 2)],
+                        [sp.Rational(3, 2), t*(t+2)+sp.Rational(3, 2)]])
+    response = -matrix.adjugate()*sp.Matrix([0, 1])
+    require(sp.expand(matrix.det()-t*t*(t*t-1)) == 0
+            and response[0] == sp.Rational(3, 2)
+            and sp.expand(sum(response)-(2*t-t*t)) == 0,
+            "Kepler response of the two bounded pairs")
+
+
 def verify_two_binary_multipoles():
     a, b, z = sp.symbols("a b z")
 
@@ -226,6 +238,7 @@ if __name__ == "__main__":
     verify_collinear()
     verify_collinear_star_resonance()
     verify_weaker_star_response()
+    verify_weaker_path_response()
     verify_radial_coefficients()
     verify_two_binary_multipoles()
     verify_weighted_binary_potential()

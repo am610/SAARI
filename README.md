@@ -78,6 +78,8 @@ At a simple star of poles with nonzero finite limits for the other three distanc
 
 For collinear limits, [the conjugate-shape verifier](collinear_star_resonance.py) checks both exceptional force-eigenvalue ratios and the cyclic branch. The [transitive-branch verifier](transitive_collinear_star.py) replays the final rational ideal membership with Singular.
 
+**Three maximal-order poles cannot form a path or triangle for any positive masses when no length tends to zero.** At a path, the response of the two bounded binaries to the weaker crossing force has the opposite potential correction from conservation.
+
 At an infinity point with no distance zero, at most four distances can have maximal pole order, for every positive mass vector. If exactly four diverge at that order, the other two edges must be complementary, even when one has a smaller pole order. For four equal masses at degree twelve with all zeros finite, the resulting count leaves four, six, or eight triangular points.
 
 For four unit masses, a simple four-pole point with two bounded nonzero distances gives either `UL² = 1 + β + 5β²/8` with `β = 4^(1/3)`, or opposite signed pole coefficients within both complementary cross groups, according to whether the scaled binary centers differ or agree. Together with the star theorem this excludes six triangular points on a rational degree-twelve normalization with all zeros finite and a reduced infinity divisor.

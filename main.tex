@@ -10064,6 +10064,200 @@ so the triangle labels are distinct. The three edges
 with two triangular zero pairs form a star, namely
 the three poles at the unique three-pole infinity point.
 
+\section{No maximal pole path with nonvanishing lengths}
+\label{sec:no-maximal-pole-path}
+
+For arbitrary positive masses, at a curve point where
+no signed length tends to zero, exactly three maximal-order
+poles cannot form a path. They cannot form a triangle
+either. In the latter case the three vertices have
+pairwise distinct leading plus coordinates and pairwise
+distinct leading minus coordinates. The fourth vertex
+can share each type of coordinate with at most one of the
+three vertices, whereas all three of its incident squares
+would have to vanish in the leading shape.
+
+\paragraph{Leading coordinates and time.}
+For a path label the order-$n$ edges $12,23,34$.
+The complementary path consists of $13,14,24$.
+Successive zero squares on this complementary path
+have opposite vanishing circular components, since
+the endpoints of the two successive edges have a
+nonzero leading square. A true coincidence would
+also give a zero endpoint square. After choosing
+the two circular signs, the scaled Laurent frame
+has leading components with
+\[
+ p_1=p_3,\qquad p_2=p_4,\qquad q_1=q_4 .
+\]
+The two plus values differ and are both nonzero
+because of mass centering. Each of the two
+internal edges $13,24$ has a nonzero leading
+minus difference. This leading frame has rank
+two since $p_1\ne p_4$ but $q_1=q_4$, while
+$q_1\ne q_3$.
+
+Since no length vanishes, the bounded-force
+linear-system estimate gives time pole order
+$k\ge1$. The ratio of the force on the plus
+coordinate of body $2$ to that coordinate tends
+to zero: edges $12,23$ have maximal poles and
+the plus difference of $24$ has smaller order.
+The logarithmic derivative equation from the
+star frame then makes the inertial logarithmic
+rate of that coordinate have positive order.
+All four plus coordinates have the same leading
+frame pole order, so their logarithmic rates
+and acceleration ratios tend to zero as well.
+If edge $14$ were bounded, its force in the
+plus equation of body $1$ would have nonzero
+leading ratio, a contradiction. Thus $14$ has
+a weaker pole of order $m<n$.
+
+The positive potential requires that at least
+one of the internal lengths $r_{13},r_{24}$
+remain finite and nonzero. If $k>1$, the
+vanishing of the plus rate makes the frame
+rotation rate tend to zero. The leading
+normalized minus acceleration would also tend
+to zero. At a finite internal edge its force
+on either endpoint has a nonzero leading minus
+coefficient, while all crossing forces are
+smaller. This contradicts $k>1$.
+Thus $D=\gamma z\partial_z$ in the logarithmic
+parameter. The plus inertial rotation factor
+has power $z^{n}$, so the minus factor has
+power $z^{-n}$. The inertial plus coordinates
+are holomorphic and the leading minus terms
+have order $-2n$.
+
+If one internal length diverged, the leading
+minus accelerations for both of its endpoints
+would force their two leading minus coordinates
+to be zero. Then the equality $q_1=q_4$ of the
+leading minus coordinates and mass centering
+would make every leading minus coordinate zero.
+Consequently both internal lengths are finite
+and nonzero. For each pair its leading minus
+center of mass vanishes, as follows by adding
+its two leading minus equations. With
+$u=q_1-q_3$, $v=q_4-q_2$ and the pair-center
+separation $W$ from the second pair to the
+first, write
+\[
+ u^-=z^{-2n}(a_0+o(1)),\quad
+ v^-=z^{-2n}(b_0+o(1)),\quad
+ u^+=z^{2n}(p_0+o(1)),\quad
+ v^+=z^{2n}(q_0+o(1)).
+\]
+The center coordinate $W^+$ has nonzero
+constant $w$, and $W^-$ is holomorphic by
+the inertia identity. Put
+$M_A=m_1+m_3$, $M_B=m_2+m_4$,
+$\alpha=m_3/M_A$, $\beta=m_2/M_B$.
+The equality of the two weak-edge leading
+minus coordinates gives $\alpha a_0=\beta b_0=d\ne0$.
+
+\paragraph{Response to the weaker crossing force.}
+The two minus equations give a common
+frequency $\Omega^2=-4n^2\gamma^2$ with
+$\Omega^2=M_A/r_A^3=M_B/r_B^3$ for the
+two limiting signed lengths. As both
+binaries have the same circular factors
+and the exterior center angular momentum
+tends to zero, $L^2=U I_0$ for their
+limiting total inertia $I_0$.
+This follows from $U=\Omega^2 I_0$
+and the circular exponents of the two
+relative vectors. Thus $\Omega^2>0$. The
+two reciprocals have positive real cubes
+and a positive real weighted sum $U$,
+so both are positive real.
+
+Write $r_{14}\sim a z^{-m}$. The weak
+crossing plus component tends to $w$,
+so its force enters the normalized small
+plus equation at order $\nu=3m-2n$.
+If $\nu<0$, it contradicts analyticity.
+If $\nu=0$, the gravitational multiplier
+already determined from each minus equation
+agrees with the leading plus acceleration,
+leaving no term to cancel the nonzero
+crossing force. Thus $0<\nu<n$.
+At orders below $\nu$ both binary systems
+are homogeneous. Their only nonzero
+rotating homogeneous frequency has modulus
+$\Omega$, corresponding to order $2n$,
+so the first perturbations are forced at $\nu$.
+
+At order $j=\nu$ write $P_A,Q_A$ for
+the relative corrections of $u^-,u^+$,
+and $P_B,Q_B$ for those of $v^-,v^+$.
+Let $F_A=-m_4w/a^3$ and $F_B=m_1w/a^3$
+be the plus force coefficients. With
+$t=j/(2n)$ and $\Delta=t^2(t^2-1)$,
+the binary matrix is
+\[
+ -\Omega^2
+ \begin{pmatrix}
+  t(t-2)+3/2&3/2\\
+  3/2&t(t+2)+3/2
+ \end{pmatrix}.
+\]
+For pair $A$ its right-hand side is
+$(0,F_A/p_0)$, and for pair $B$ it is
+$(0,F_B/q_0)$. In each case the first
+component of the response is
+$3/(2\Omega^2\Delta)$ times the
+nonzero right-hand component, and the
+sum of the two components is
+$(2t-t^2)/(\Omega^2\Delta)$ times that
+component.
+
+The correction to the weak crossing
+minus component after factoring out
+$z^{-2n}$ has coefficient
+\[
+ d(P_A-P_B)
+ =-\frac{3w d^2}{2\Omega^2\Delta a^3}\,E,
+ \qquad E=\frac{m_4}{\alpha r_A^2}
+                  +\frac{m_1}{\beta r_B^2}>0.
+\]
+This uses $a_0p_0=r_A^2$, $b_0q_0=r_B^2$.
+The weak edge therefore has order
+$2(n-m)=\nu$, giving $m=4n/5$.
+Its leading square identity is
+\[
+ \frac{w^2d^2}{a^5}
+         =-\frac{2\Omega^2\Delta}{3E}.
+\]
+
+Set $S=m_1m_4/a$ and
+$V=U_{\rm pairs}+(\Omega^2/2)I_{\rm pairs}$.
+The exterior center minus force produces
+the internal inertia correction $S/(\gamma m)^2$
+at order $m$ as in the weaker star, since
+the center plus force starts at $3m$ and
+$W^+\to w$. The potential gives correction $-S$.
+Hence $[z^m]V/S=-(1+2n^2/m^2)<0$.
+On the other hand $V$ is critical with
+respect to each pair square at the limit.
+The order-$m$ coefficient, with $m=2\nu$,
+is the sum of its quadratic responses
+$3\Omega^2 I_{A,0}(P_A+Q_A)^2/8$ and
+$3\Omega^2 I_{B,0}(P_B+Q_B)^2/8$.
+Using the responses above and the reduced
+masses $m_1\alpha,m_4\beta$, their ratio to
+$S$ is
+\[
+ \frac{3(2t-t^2)^2E}{8\Omega^2\Delta^2}
+          \frac{w^2d^2}{a^5}
+ =-\frac{(2t-t^2)^2}{4\Delta}>0.
+\]
+The exact response coefficients are
+checked in \path{cluster_harmonics.py}.
+This contradiction excludes the path.
+
 \section{Limits with four simple poles and two bounded binaries}
 \label{sec:degree-twelve-four-poles}
 
