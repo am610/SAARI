@@ -46,8 +46,8 @@ parallelogram result permits any
 positive masses that match across each opposite pair.
 Any irreducible algebraic curve carrying a nonconstant squared-distance
 orbit has degree divisible by four and at least eight. For four equal
-masses every multiple of four from eight through thirty-two is
-excluded. The lower bound is thirty-six.
+masses every multiple of four from eight through thirty-six is
+excluded. The lower bound is forty.
 At degree twelve every positive mass
 vector requires at least three distances to vanish together at a finite complex point
 of the normalized curve. For four equal masses, no distance can vanish
@@ -15199,6 +15199,264 @@ lengths and of their reciprocals is at
 least thirty-six, contradicting $UH<17$.
 This leaves only different-center cycles
 in the reduced case.
+
+\section{The degree-thirty-six divisor cannot be reduced}
+\label{sec:degree-thirty-six-reduced-exclusion}
+
+Suppose all nine pairs have different leading
+centers, as in the reduced case of
+Section~\ref{sec:degree-thirty-six-supports}.
+Each group is polar at six pairs and bounded
+at three. Let $E_i$ be its bounded divisor
+and $D_\infty$ the full reduced divisor. Use
+the common fast length as unit. With the
+functions $F_i,G_i,h_i$ from
+Section~\ref{sec:cycle-second-order}, and
+with $Q_i$ the distance product, each nonzero
+$F_i$ has divisor $3E_i-D_\infty$. Its
+double zeros at the bounded pairs exhaust
+its pole degree twelve. The same divisor
+formula holds in every reduced all-different
+case because the bounded and polar counts
+are in the ratio one to two.
+
+\paragraph{No group can satisfy the conic identically.}
+If two $F_i$ vanish identically, at any
+pair where both groups are polar their
+square sums have opposite leading
+coefficients. Their sums, which are their
+square sums divided by $\lambda$ to leading
+order, also have opposite coefficients.
+The bounded group's crossing reciprocal
+sum $S$ vanishes there, so the second
+coefficient $C_0S^2$ of its $F$ vanishes.
+The exact divisor required for a nonzero
+$F$ is violated, so all three vanish.
+Then the total distance sum is real constant
+by adding the conic equations and using
+inertia. A finite triangle exists by the
+finite coincidence result for a simple
+infinity pair. At such a triangle $Q_i=0$
+in all groups, and each $h_i$ is one of
+the same two conjugate nonreal roots of
+$t^2-\lambda t-\kappa=0$. An odd number
+of these roots cannot sum to a real number.
+
+If one group satisfies $F_i=0$, its ordered
+distances define a degree-six map to the
+nonsingular conic. Each distance has degree
+twelve on the curve and degree two on the
+conic, whose completed square has nonzero
+radius at $(1,\beta)$. At each of the six
+bounded points the map takes one of the
+two real values $(1,\beta)$ and $(\beta,1)$.
+It is ramified there with index at least two:
+$C_0S^2=0$ forces $S=0$, and the first
+corrections of both distances vanish.
+A fiber of degree six can contain at most
+three of the six points. Hence both fibers
+must contain exactly three. Each contains
+a union of conjugate pairs because its
+value is real. This contradicts the odd
+fiber count.
+
+\paragraph{The spectator quartic with vanishing orders.}
+All three $F_i$ are therefore nonzero.
+Their product is real constant by the
+divisors. The phase calculation of
+Section~\ref{sec:cycle-second-order}
+then gives equal leading coefficients
+$a,a$ for the two polar sums at every
+cycle, and one value of $y^2$ for the
+squares of their leading square-sum to
+sum ratios. Put $s_0=1+\beta$ and
+$H_i=h_j+h_k-h_i$ for the other two
+groups $j,k$. Then $H_i$ has poles only
+at $E_i$ by the leading cancellation.
+At the other pairs $H_i-s_0$ takes one
+of the two values with square
+$D^2=(y+\beta^2/(2y))^2$, by the same
+signed first-correction formula as in
+the twelve-triangle case there. The
+zeros of $(H_i-s_0)^2-D^2$ already
+exhaust its pole degree. At $E_i$ its
+leading coefficient is $4a^2$, while
+the coefficient of $F_i$ is
+$C_0(4/a)^2$. Consequently
+\[
+ F_i((H_i-s_0)^2-D^2)=64C_0 .
+\]
+
+At a finite triangle let $s$ be the
+common order of its edges and $z$ a
+uniformizer. This includes the nontrue
+triangle with an attached edge, whose
+order is $s/3$. The finite true-pair
+exceptions are impossible by degree.
+Write $B=\sum_i h_i$. Each $Q_i$ is
+$O(z^s)$, so $F_i=h_i^2-\lambda h_i-\kappa$
+modulo $z^s$, and $\sum_i h_i^2=4I$
+modulo $z^s$. Hence the three $h_i$ are
+roots modulo $z^s$ of
+\[
+ (t^2-\lambda t-\kappa)
+ ((B-s_0-2t)^2-D^2)-64C_0.
+\]
+Their limiting values are distinct. The
+triangle vertices lie on a null line at
+distinct positions, and the exterior
+body has a nonzero transverse difference.
+Thus the three spectator squared lengths
+are distinct, including the single zero
+if the exterior edge is attached.
+
+Divide the quartic by the monic product
+$\prod_i(t-h_i)$ modulo $z^s$. Its
+remainder has degree less than three
+and vanishes at the $h_i$. The pairwise
+differences are units, so the remainder
+is zero. The cubic coefficient gives
+the fourth root $\lambda-s_0$ modulo
+$z^s$. Substitution and comparison of
+the quadratic coefficient, as in
+Section~\ref{sec:cycle-second-order}, give
+the two equations
+\[
+ (B+s_0-2\lambda)^2=D^2+32C_0/\beta,
+ \qquad
+ (B-s_0)^2=8I+2s_0^2-D^2-4(1+\beta^2)
+ \pmod{z^s}.
+\]
+Their difference is linear in $B$ with
+nonzero coefficient. Therefore $B-B_0$
+vanishes to order at least $s$, where
+$B_0$ is the same constant at every
+triangle, including the exceptions.
+
+The partial potential $h_i/Q_i$ is
+holomorphic at a shared complementary
+zero by constancy of the total potential,
+and has pole order at most $s$ at a
+triangle. Consequently $(B-B_0)h_i/Q_i$
+has no finite poles. At the twelve
+polar infinity points of group $i$ it
+tends to four, by the leading
+coefficients $2a$ for $B$ and $2/a$
+for the first partial potential term.
+At its six bounded points it has a
+simple pole since the partial potential
+tends to $U$. Subtracting four gives
+twelve zeros with pole degree six.
+This excludes the reduced divisor.
+
+Thus at degree thirty-six only the
+three triple cycles with lower center
+pole order two remain.
+
+\section{Complementary distance products at coincident-center cycles}
+\label{sec:coincident-cycle-products}
+
+At an equal-mass cycle with coincident
+leading centers, the sum of the three
+complementary distance products is
+holomorphic. Its limit is
+$-(r_*-b_*)^2/2$, where $r_*,b_*$ are
+the two bounded signed lengths. The
+calculation holds at any pole order.
+
+Let $u,v$ be the relative vectors of
+the bounded binaries and $W$ their center
+separation. Use moving-frame circular
+coordinates, with $u^+,v^-$ of order $-n$
+and $u^-,v^+$ of order $n$. The center
+product $W^+W^-$ is bounded by inertia.
+Let $\ell<n$ be the larger of zero and
+the pole orders of its two components.
+If a component has a pole, call it minus,
+exchanging $u,v$ and the signs if needed.
+Thus $W^-=O(z^{-\ell})$ and
+$W^+=O(z^\ell)$.
+
+In each polar group the squared lengths
+are those of $W\pm(u+v)/2$ or of
+$W\pm(u-v)/2$. Put
+\[
+ A=(u^+v^-+u^-v^+)/4,\qquad
+ B=W^+W^-+(u^+u^-+v^+v^-)/4,
+\]
+\[
+ \xi=(W^+u^-+W^-u^+)/2,\qquad
+ \eta=(W^+v^-+W^-v^+)/2.
+\]
+In the two groups the pairs of squares
+are $s_\pm+d_\pm$ and $s_\pm-d_\pm$,
+where $s_\pm=B\pm A$ and
+$d_\pm=\xi\pm\eta$. Here $A$ has pole
+order $2n$, $B$ is bounded, and
+$\xi=O(z^{-n-\ell})$, $\eta=O(z^{-n+\ell})$.
+The two signed lengths in each group
+have opposite leading coefficients by
+Section~\ref{sec:repeated-complementary-poles}.
+Their sum $h_\pm$ therefore satisfies
+\[
+ h_\pm^2
+ =2s_\pm\left(1-\sqrt{1-x_\pm^2}\right),
+ \qquad x_\pm=d_\pm/s_\pm,
+\]
+with the square root equal to one at zero.
+
+Although each term can have a pole, their
+sum has the same limit as
+$d_+^2/s_++d_-^2/s_-$. Indeed $x_\pm$
+are $O(z^{n-\ell})$, and
+\[
+ x_++x_-=\frac{2B\xi-2A\eta}{B^2-A^2}
+ =O(z^{n+\ell}).
+\]
+Thus $x_+^2-x_-^2=O(z^{2n})$. For the
+holomorphic remainder
+$R(t)=2(1-\sqrt{1-t})-t=O(t^2)$, the
+difference $R(x_+^2)-R(x_-^2)$ equals
+$(x_+^2-x_-^2)O(z^{2(n-\ell)})$.
+Multiplying by $s_+$ still gives positive
+order. The remaining term
+$(s_++s_-)R(x_-^2)$ also vanishes, since
+$s_++s_-=2B$ is bounded.
+
+The quadratic contribution is
+\[
+ \frac{d_+^2}{s_+}+\frac{d_-^2}{s_-}
+ =\frac{2B(\xi^2+\eta^2)-4A\xi\eta}{B^2-A^2}
+ =\frac{4\xi\eta}{A}+o(1).
+\]
+In the product $\xi\eta$, the mixed
+circular terms give $A W^+W^-$. The
+other terms divided by $A$ have positive
+order, since their pole orders are at
+most $2\ell<2n$. It follows that
+$h_+^2+h_-^2$ is holomorphic with limit
+$4\lim W^+W^-$. Adding the bounded
+group and using
+$I=(u^+u^-+v^+v^-)/2+W^+W^-$ yields
+\[
+ \lim\sum_i h_i^2
+ =(r_*+b_*)^2+4I-2(r_*^2+b_*^2)
+ =4I-(r_*-b_*)^2.
+\]
+Since $\sum_i h_i^2=4I+2\sum_i Q_i$,
+this proves the asserted product limit.
+
+If all infinity pairs have coincident
+leading centers and at least one pair has
+real bounded lengths, the sum of products
+would be constant and nonpositive. It is
+strictly positive on the physical arc.
+This excludes the remaining degree-thirty-six
+divisor, whose triple cycles all have
+positive real bounded lengths. Therefore
+the squared-distance degree of any
+nonrigid equal-mass orbit with a
+one-dimensional closure is at least forty.
 
 \section{Bounds on the orders of distance zeros at infinity}
 \label{sec:extremal-infinity-zero-orders}

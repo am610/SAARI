@@ -1033,6 +1033,25 @@ def verify_nine_simple_cycle_coincidence():
             "the bounded derivative is nonzero in the other orientation as well")
 
 
+def verify_coincident_cycle_product_sum():
+    a, b, fast, slow = symbols("a b fast slow", nonzero=True)
+    plus_square, minus_square = b+a, b-a
+    plus_skew, minus_skew = fast+slow, fast-slow
+    quadratic = plus_skew**2/plus_square+minus_skew**2/minus_square
+    expected = (2*b*(fast**2+slow**2)-4*a*fast*slow)/(b**2-a**2)
+    require(cancel(quadratic-expected) == 0,
+            "the two polar signed-root expansions have a bounded quadratic sum")
+
+    parameter = symbols("parameter")
+    triple_orders = {a: a/parameter**6, fast: fast/parameter**5, slow: slow/parameter}
+    require(cancel(quadratic.subs(triple_orders)).subs(parameter, 0) == 4*fast*slow/a,
+            "the triple-cycle quadratic sum retains four times the center product")
+    for power in (4, 6):
+        paired_term = plus_skew**power/plus_square**(power-1)+minus_skew**power/minus_square**(power-1)
+        require(cancel(paired_term.subs(triple_orders)).subs(parameter, 0) == 0,
+                "the higher triple-cycle signed-root terms cancel at constant order")
+
+
 def verify_cycle_index_ratio():
     pole, ratio = symbols("pole ratio", nonzero=True)
     slow_index = ratio*pole
@@ -1193,6 +1212,7 @@ if __name__ == "__main__":
     verify_adjacent_quadruple_poles()
     verify_eight_simple_cycle_counts()
     verify_nine_simple_cycle_coincidence()
+    verify_coincident_cycle_product_sum()
     verify_cycle_index_ratio()
     verify_normalization_pole_obstructions()
     verify_second_cycle_correction()
