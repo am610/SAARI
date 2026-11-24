@@ -1012,6 +1012,27 @@ def verify_eight_simple_cycle_counts():
                 raise AssertionError("a degree-thirty-two cycle profile passed all divisor inequalities")
 
 
+def verify_nine_simple_cycle_coincidence():
+    r, b, r_limit, b_limit, beta = symbols("r b r_limit b_limit beta", positive=True)
+    total = r+b
+    coincident_sum = r_limit+b_limit
+    expression = total*((r-r_limit)**2+(b-b_limit)**2)/(total-coincident_sum)**2
+    derivative = 2*expression.diff(r)-beta**2*expression.diff(b)
+    simple_sum = 1+beta
+    squared_difference = (1-r_limit)**2+(beta-b_limit)**2
+    projected_difference = 2*(1-r_limit)-beta**2*(beta-b_limit)
+    expected = ((beta**2-2)*(simple_sum+coincident_sum)*squared_difference
+                -2*simple_sum*(coincident_sum-simple_sum)*projected_difference)
+    require(cancel(derivative.subs({r: 1, b: beta})*(simple_sum-coincident_sum)**3-expected) == 0,
+            "the degree-four ratio identity forces the bounded first correction to vanish")
+    require(Rational(19, 12)**3 < 4 < Rational(8, 5)**3
+            and 16/(1+Rational(12, 19)) > Rational(49, 5)
+            and 17/(1+Rational(5, 8)) < Rational(21, 2),
+            "the coincident and different center length bounds are disjoint")
+    require(Rational(14, 25)*14*73 < 2*Rational(5, 2)*Rational(36, 5)*Rational(333, 20),
+            "the bounded derivative is nonzero in the other orientation as well")
+
+
 def verify_cycle_index_ratio():
     pole, ratio = symbols("pole ratio", nonzero=True)
     slow_index = ratio*pole
@@ -1171,6 +1192,7 @@ if __name__ == "__main__":
     verify_both_mixed_star_force_components()
     verify_adjacent_quadruple_poles()
     verify_eight_simple_cycle_counts()
+    verify_nine_simple_cycle_coincidence()
     verify_cycle_index_ratio()
     verify_normalization_pole_obstructions()
     verify_second_cycle_correction()
