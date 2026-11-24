@@ -26,6 +26,8 @@ Any finite point with exactly three vanishing distances must have those edges fo
 
 At the minimum possible squared-distance degree of eight, at least three distances must vanish together at a finite complex point. At degree twelve, the same conclusion holds if none vanishes at infinity. The [small-degree verifier](distance_curve_degree.py) checks the quadratic identities behind this pole-count argument.
 
+For four equal masses at degree eight, the forced finite coincidence has exactly three vanishing edges, forming a triangle whose limiting separations are nonzero complex vectors. The three distances vanish with physical-time order `1/2`. The [degree-eight verifier](degree_eight_coincidence.py) checks the graph, order-ratio, and force balances that exclude four and five zeros.
+
 At every real collision-free shape with positive masses, the homogenized inertia equations through order 59 exclude all nonzero complex velocity directions with zero kinetic quadratic form. This makes the complex velocity fiber finite, including at rank loss. The [affine-line verifier](affine_line_potential.py) checks the Wronskian degree bound used in the proof.
 
 For any positive masses, **any two fixed pair distances** force a constant-inertia trajectory to be rigid. For disjoint pairs the proof uses the fixed distance between the pair centers and the complex limits of the relative angles. For pairs that share a body it uses the radial equations of the two fixed rods to rule out angular poles and cancellation of the potential at complex infinity. The [disjoint-pair verifier](fixed_disjoint_pairs.py) and [adjacent-pair verifier](fixed_adjacent_pairs.py) check the respective coordinates and force identities.

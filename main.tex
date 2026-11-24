@@ -3123,6 +3123,223 @@ hypothetical squared-distance curve of degree eight must meet a
 finite point with at least three vanishing distances. In degree
 twelve a finite point of that type or a zero at infinity is necessary.
 
+\section{The finite coincidence forced at degree eight}
+\label{sec:degree-eight-coincidence}
+
+For four equal masses, a hypothetical squared-distance curve of degree
+eight must have a finite point at which exactly three distances vanish,
+forming a triangle with no true coincidence. Their physical-time
+distance order is $1/2$. We prove this by excluding the four- and
+five-edge zero graphs in the preceding existence result. Six zeros
+would give zero inertia. The three-edge possibilities then follow
+from Section~\ref{sec:finite-complex-limits}, including its higher-order
+exclusion of the true triple.
+
+The signed-distance curve has degree four, so the pole divisor of
+each distance has degree at most four. Its zero order at any point
+is at most four, and at a nonreal point at most two by conjugation.
+Ratios of squared orders in local physical time are ratios of these
+integer vanishing orders, because both passage to a phase cover and
+change of local time multiply orders by a common factor. We use this
+bound below.
+
+\paragraph{Four zeros with distinct limiting positions.}
+There are two possible four-edge graphs. The cycle is already excluded
+at equal masses by inertia. The other graph is a triangle $12,13,23$
+and one attached edge $34$. If all limiting separations are nonzero,
+the triangle has one common vanishing circular component, say minus,
+while the attached edge has its plus component vanishing. Set
+$u=q_2-q_1$, $v=q_3-q_1$, $w=q_4-q_3$ and put
+$A=u^+(0)$, $B=v^+(0)$, $D=w^-(0)$, all nonzero. The leading plus
+component of $v-u$ is $B-A\ne0$. Write $P_e$ for a pair mass product,
+$\beta_e$ for its leading signed distance coefficient, and
+$\Lambda(s)=s(s-1)$.
+
+Suppose the three triangle orders are unequal. The minimum of their
+squared orders occurs twice, so only the largest can match the
+attached edge in the leading cancellation. It must be edge $12$,
+since $13$ or $23$ would give adjacent maximal edges of opposite
+types. Denote the maximal squared order by $r$ and the smaller
+triangle order by $p<r$. The leading force of $12$ on $u^+$ has
+exponent $-3r/2$, so boundedness gives $r<4/3$. The force on $u^-$
+has leading order $-r/2$ from $12$, since the other triangle forces
+have order $-p/2$. This gives $r=1$, since a nonlinear leading term
+would require $r=4/3$. The $v^-$ equation is dominated by the force
+of $34$ on body 3 and gives $p=1/2$.
+
+Write $v^-\sim b t^{1/2}$ and $w^+\sim d t$. Then
+$\Lambda(1/2)b=m_4D/\beta_{34}^3$ and $dD=\beta_{34}^2$.
+The coefficient $d_1$ of $w^+$ at $t^{5/4}$ comes from the plus
+forces of $13,23$ and obeys
+\[
+ \Lambda(5/4)d_1=m_1 B/\beta_{13}^3+m_2(B-A)/\beta_{23}^3
+                 =\frac{m_1/\beta_{13}+m_2/\beta_{23}}{b}.
+\]
+At order $t^{-1/4}$ in the potential, the relative correction of
+$s_{34}$ is $d_1/d$, and $s_{12}$ has no correction at this order
+relative to its leading square. Indeed its plus component first
+changes at order $t^{1/2}$ and its minus component has its first
+correction to the linear term at $t^{3/2}$. Substitution of $d_1,d,b$
+shows the potential coefficient is
+\[
+ \left(1-\frac{\Lambda(1/2)}{2\Lambda(5/4)}\right)
+       \left(\frac{P_{13}}{\beta_{13}}+\frac{P_{23}}{\beta_{23}}\right)
+ =\frac75\left(\frac{P_{13}}{\beta_{13}}+\frac{P_{23}}{\beta_{23}}\right).
+\]
+At equal masses its vanishing gives $\beta_{23}=-\beta_{13}$,
+so $(B-A)b=Bb$ and $A=0$, impossible.
+
+Now let all three triangle squared orders be $p$, with attached
+squared order $q$. A unique largest order is impossible, so $q\le p$.
+If $q=p$, the $v^-$ equation is dominated by the attached force,
+requiring $p=4/5$. The $u^-$ equation has only suppressed triangle
+forces of order $-p/2$, too small to match its second derivative.
+Take $q<p$. For $p<4/3$ the $u^-$ equation requires $p=1$ by the
+same comparison. The linear leading term of $v^-$ requires $q<2/3$,
+since the attached force would otherwise have exponent at most
+$-1$. The $w^+$ equation requires $q\ge1/2$, since its second
+derivative cannot be more singular than the triangle forces at
+order $-3/2$. The degree-four order bound leaves $q=1/2$ as the
+only ratio $q/p$ in $[1/2,2/3)$.
+
+At $p=1,q=1/2$ write $v^-\sim b t$, $(v-u)^-\sim c t$ and
+$w^+\sim d t^{1/2}$. The two minus corrections at $t^{5/4}$ are
+both $\gamma=m_4D/\big(\Lambda(5/4)\beta_{34}^3\big)$, while
+the edge $12$ has no relative correction at order $t^{1/4}$.
+The plus equation of $w$ gives
+$\Lambda(1/2)d=m_1 B/\beta_{13}^3+m_2(B-A)/\beta_{23}^3$.
+Thus the order $t^{-1/4}$ potential coefficient is
+\[
+ \frac{P_{34}}{\beta_{34}}-\frac{\gamma}{2}
+       \left(\frac{P_{13}}{\beta_{13} b}+\frac{P_{23}}{\beta_{23} c}\right)
+ =\left(1-\frac{\Lambda(1/2)}{2\Lambda(5/4)}\right)
+       \frac{P_{34}}{\beta_{34}}\ne0 .
+\]
+This is again impossible.
+
+If $p\ge4/3$, the leading triangle force on its nonvanishing circular
+coordinates $x$ must vanish by boundedness, so ${\cal D}x=0$ for
+the leading acceleration matrix ${\cal D}$ in the triple center.
+The vanishing coordinates have force contributions of orders
+$-p/2$ from that matrix and $-3q/2$ from the attached edge.
+For $q>p/3$ the latter is too singular and has no cancellation.
+For $q<p/3$ the same argument as for an isolated nontrue triangle
+with $p\ge4/3$ applies: at equality $p=4/3$ symmetry and the potential
+make the inverse cubes equal, and above it both leading chiral vectors
+must be force-free. Both are impossible at equal masses. Thus
+$q/p=1/3$. By the degree bound this requires a real point on the
+signed-distance normalization.
+
+At such a real point, the nonzero squared distances $14,24$ are
+positive because they are squares of real values of signed distances.
+They equal $BD,(B-A)D$. Multiply the nonvanishing circular
+coordinates by $D$ and the other coordinates by $D^{-1}$, so that
+all the first differences are real. Choose a real
+local parameter of the signed-distance curve. In a parameter on the
+phase cover whose power is this local parameter, all leading signed
+distances also have real coefficients. Thus the leading differences
+in the other circular coordinate have the same ordering as those
+of the first one, since their products are positive squares. This
+description of ${\cal D}x=0$ is unchanged by the common phase from
+physical time. To see the contradiction, order the three real
+coordinates and denote the shorter successive differences in the
+two components by $(a_1,a_2)$ and $(b_1,b_2)$, all positive. At an
+extreme body the magnitudes of the two terms in ${\cal D}x$ are
+proportional to
+\[
+ \frac{1}{\sqrt{a_1}\, b_1^{3/2}},\qquad
+ \frac{1}{\sqrt{a_1+a_2}\,(b_1+b_2)^{3/2}}.
+\]
+They are strictly different, so no signs can make ${\cal D}x=0$.
+This excludes the four-edge graph with all separations nontrue.
+
+\paragraph{Four zeros with a true pair.}
+In the same triangle and attached-edge graph a true coincidence
+can only be $12$. A true coincidence involving $3$ would also
+connect its partner to $4$, adding an edge. Choose the circular
+components as above, now with $u$ vanishing in both. Let
+$a,b>0$ be the orders of $u^+,u^-$ and set $r=a+b$. The smaller
+of the squared orders of $13,23$ is at most $b<r$, by subtraction.
+If the maximum order exceeded $r$, its cancellation would need
+one of $13,23$ and the attached edge $34$, adjacent nontrue
+edges of opposite types. This is excluded by the double-maximum
+argument in Section~\ref{sec:finite-complex-limits}. Thus the
+maximum is $r$, attained also by $34$ or by one of $13,23$.
+In either case a nonvanishing component at body 3 or 4 has a
+noncanceled force of order $-3r/2$, giving $r<4/3$.
+
+The dominant force in the minus equation of $u$ is its true
+pair force at order $b-3r/2$. The two triangle forces have their
+minus components suppressed and cannot have order below $-r/2$.
+Hence $b=1$, since matching a nonlinear derivative would give
+$r=4/3$. If one nontrue triangle edge has squared order $r$, label
+it $13$. Its force fixes the plus order $a=2-3r/2$. Thus $r=6/5$
+and the other triangle edge $23$ has order $b=1$, giving ratio
+$5/6$ to $r$. The degree bound excludes this denominator.
+If only $34$ matches $12$, the minus orders of $13,23$ are both
+$2-3r/2<1/2$ from the attached force. Their plus forces on $u$
+have exponents greater than $-3/4$. The true self force there
+has exponent $a-3r/2=-1-r/2$, so it dominates. The plus equation
+then requires $r=4/3$, a contradiction. This completes the
+four-edge exclusion.
+
+\paragraph{Five zeros.}
+A circular component cannot be equal for all four bodies, since
+that would give zero inertia. Its equality classes give at most
+three edges. A three-edge class is a triple, and it meets every
+two-edge matching, so five zeros require two distinct triples,
+one for each circular component, with one shared edge. Thus
+there is a true pair $12$, and $13,23$ have one type of vanishing
+component while $14,24$ have the other. Only $34$ is nonzero.
+Use $u=q_2-q_1$, $v=q_3-q_1$, $w=q_4-q_1$ with $v^+(0)$ and
+$w^-(0)$ nonzero. Let $a,b$ be the orders of $u^+,u^-$ and $r$
+the maximal squared order among the five edges. At most one edge
+in each nontrue group can have order $r$, since the differences
+in those groups have orders $b$ and $a$, both less than $a+b$.
+
+If $r>a+b$, both nontrue groups must have one maximum. They cannot
+be adjacent by the opposite-type argument, so label them $13,24$.
+Their nonvanishing forces give $r<4/3$ and force the earliest
+nonlinear terms of both $u^+,u^-$ to have order $h=2-3r/2$.
+If $h\ge1$ the condition $r>a+b$ is impossible. Otherwise
+$a=b=h$ and $r>1$. In the equation of $v^-$, of order $r$, the
+true edge contributes at exponent $-2h$. The other possible
+exponents are at least the minimum of $-r/2,-3h/2,-h/2$, since
+the nonmaximal nontrue edges have squared order $h$. But
+$r-2$ is below all of these exponents and below $-2h$, because
+$1<r<4/3$ and $h=2-3r/2$. This contradicts the leading derivative.
+
+Now let $r=a+b$. If both nontrue groups have a maximal edge,
+their nonvanishing forces again give $a=b=2-3r/2$ and $r<4/3$,
+so $r=1$ and $a=b=1/2$. One maximum is $13$. If the other is
+$14$, the minus equation of $v$ has a dominant force of order
+$-3/2$ from $14$. If it is $24$, that equation instead has
+dominant order $-1$ from the true force on $q_1$, since $14$
+then has squared order $1/2$. Both contradict the linear
+leading term of $v^-$. Thus only one nontrue edge is maximal.
+
+Label that edge $13$ by choosing the types and labels. The plus
+equation of $u$ gives $a=2-3r/2$, so $r<4/3$, and $23$ has
+squared order $b=r-a$. If $b=1$ then $b/r=5/6$, excluded by
+degree. Otherwise the minus derivative has a nonzero term of
+order $b-2$, more singular than the self force at $b-3r/2$
+and the suppressed minus forces from $13,23$. It therefore
+needs a force from $14,24$. If $q$ is the larger of their squared
+orders, a necessary condition is
+\[
+ \frac qr\ \ge\ \frac{2-b}{3r/2}=\frac{5-4b/r}{3},
+ \qquad q<r.
+\]
+This requires $b/r>1/2$. The degree bound leaves only $2/3$
+and $3/4$. At $2/3$ the required $q/r\ge7/9$ is impossible
+with denominator three. At $3/4$ the only permitted $q/r$ is
+$3/4$. The other edge in the group has order at most $a=r/4$,
+so cannot cancel its force. That unique force is strictly more
+singular than $b-2$ because the required ratio was $2/3$.
+This is also impossible, finishing the five-edge exclusion.
+The coefficient and order checks are reproduced by
+\path{degree_eight_coincidence.py}.
+
 \section{Two fixed distances between disjoint pairs}
 \label{sec:fixed-disjoint-pairs}
 
