@@ -1,0 +1,52 @@
+"""Verify the leading tidal harmonics for the collision-limit exclusions.
+
+The exterior body is on the horizontal axis at unit distance. Other
+distances and the exterior mass multiply the coefficients by nonzero
+constants. The equilateral inner triangle has unit inertia.
+"""
+
+from itertools import combinations
+
+import sympy as sp
+
+from rectangle_pilot import require
+
+
+def verify_equilateral():
+    h = sp.sqrt(3)
+    points = tuple(sp.Matrix(point)/h for point in ((1, 0), (-sp.S.Half, h/2), (-sp.S.Half, -h/2)))
+    stretch, shear = sp.diag(1, -1), sp.Matrix([[0, 1], [1, 0]])
+    basis = tuple(tuple(matrix*point for point in points) for matrix in (stretch, shear))
+    shape_hessian = 3*sp.eye(2)
+    for i, j in combinations(range(3), 2):
+        delta = points[i]-points[j]
+        directions = sp.Matrix.hstack(*(mode[i]-mode[j] for mode in basis))
+        require(sp.simplify(delta.dot(delta)) == 1, "The normalized triangle side is not one")
+        shape_hessian += directions.T*(3*delta*delta.T-sp.eye(2))*directions
+    require(shape_hessian.applyfunc(sp.simplify) == 9*sp.eye(2)/2,
+            "The inner equilateral Hessian did not verify")
+
+    c, s = sp.symbols("c s", real=True)
+    rotation = sp.Matrix([[c, -s], [s, c]])
+    displacements = tuple(rotation*point for point in points)
+    quadratic = sum((3*point[0]**2-point.dot(point))/2 for point in displacements)
+    cubic = sum((3*point[0]*point.dot(point)-5*point[0]**3)/2 for point in displacements)
+    require(sp.expand(quadratic-(c*c+s*s)/4) == 0,
+            "The equilateral quadrupole is not isotropic")
+    require(sp.expand(cubic+5*(c**3-3*c*s*s)/(8*h)) == 0,
+            "The equilateral cubic does not have the required third harmonic")
+
+
+def verify_radial_coefficients():
+    t = sp.Symbol("t", real=True)
+    frequency_squared = sp.Symbol("a", positive=True)
+    for degree, expected in ((2, -14), (3, -26)):
+        harmonic = sp.cos(degree*sp.sqrt(frequency_squared)*t)
+        coefficient = -2*(degree+1)*harmonic+2/frequency_squared*sp.diff(harmonic, t, 2)
+        require(sp.expand(coefficient-expected*harmonic) == 0, "The radial harmonic coefficient changed")
+
+
+if __name__ == "__main__":
+    verify_equilateral()
+    verify_radial_coefficients()
+    print("Verified the equilateral shape Hessian, cubic harmonic, and radial mismatches")

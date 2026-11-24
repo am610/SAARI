@@ -51,6 +51,7 @@ At a limit with two colliding pairs, the two scales must be comparable
 and the limiting Kepler frequencies must coincide.
 At a triple collision limit the three internal distances must be
 comparable, with a three-body relative equilibrium on the fast scale.
+For an equal-mass triple only a collinear fast limit remains possible.
 In the unrestricted problem, certified changing-shape states pass the
 first ten inertia tests at an asymmetric equal-mass configuration and
 the first thirteen at an asymmetric unequal-mass configuration. We give
@@ -2225,6 +2226,137 @@ For four unit masses the only limits for \(|L|\) are \(2\) and
 momenta whose absolute values omit neighborhoods of both values,
 the potential of constant-inertia solutions at unit inertia is
 uniformly bounded.
+
+\section{Exclusion of an equilateral triple limit}
+\label{sec:equilateral-triple-limit}
+
+In the comparable triple limit of Section~\ref{sec:triple-collision-limits},
+suppose the three internal masses are equal. Use units in which they
+are one. The fourth mass may be any positive number. An equilateral
+fast limit is impossible. The proof uses the expanding and contracting
+linear shape directions of the inner triangle and its cubic exterior
+potential term.
+
+\paragraph{Control of the shape perturbation.}
+Set \(r=\sqrt{I_{\rm in}}\), \(d=r(0)\), and use \(\tau=t/d^{3/2}\) for
+the inner triple. On the fixed two-sided physical interval with
+separated cluster centers, the three internal distances are uniformly
+of order \(d\). To see this, they tend to zero uniformly by the isolated
+binary exclusion. The constant \(U\) is of order \(d^{-1}\) and bounds
+each internal distance below by a constant times \(d\). At each instant
+some internal pair has distance at most a constant times \(d\), since
+the exterior potential is bounded. If any other distance were larger
+by an unbounded factor at some sequence of times, this would be an
+internal hierarchy, excluded in Section~\ref{sec:triple-collision-limits}.
+
+Translate to the inner center and divide the positions by \(d\). The
+scaled phase trajectories approach the set of circular three-body
+central configurations uniformly on the physical interval. Otherwise,
+take a sequence of times where they stay away from that set. The fast
+limit at those times must be a relative equilibrium by the comparable
+triple argument. The scaled potential has the same limit at every
+time, fixing the scale of each limiting central type. At that scale
+the equilateral and collinear circles, with the two spin signs and
+the finitely many labelings, form disjoint compact rotation classes
+after identifying classes that coincide. A continuous path uniformly
+approaching their union and starting near an equilateral circle must
+stay near that class. Thus, if the initial limiting fast motion is
+equilateral, the scaled state stays uniformly close to this circle's
+rotation class over a fast interval of length of order \(d^{-3/2}\).
+
+For the unit-inertia equilateral triple write \(\kappa=\sqrt I U=3\).
+On the two shape directions the Hessian of the restricted potential
+is \(3\kappa/2\) times the identity in an orthonormal basis. In fact
+the two directions are the planar traceless extension and shear of
+the triangle. In either direction the pair Hessian gives \(\kappa/2\)
+times the identity, and the inertia constraint adds \(\kappa\).
+The rotation of the two directions acts by the usual planar \(J_2\).
+Thus the reduced linearization has the equation
+\[
+ z''+2\omega J_2 z'=\tfrac32\kappa z,\qquad \omega^2=\kappa,
+\]
+whose exponents have nonzero real parts, \(\pm\sqrt{\kappa/2}\).
+
+Use the local rotation quotient and inertia normalization for the
+inner triple, with shape displacement and velocity collected in \(Z\).
+For the isolated triple the shape subsystem vanishes at \(Z=0\) for
+all scale, scale velocity and angular momentum parameters, because
+the equilateral shape is preserved by its homographic motions. The
+exterior force on the scaled inner coordinates has size \(O(d^3)\),
+as the common acceleration cancels. The shape equation on the long
+fast interval therefore has the form
+\[
+ Z'=(A+E_d(\tau))Z+F_d(\tau),\qquad
+ \sup\|E_d\|\to0,\qquad \sup\|F_d\|=O(d^3),
+\]
+with \(A\) the equilateral matrix above. This follows by expanding
+the smooth shape subsystem at zero shape displacement and velocity,
+uniformly as the remaining phase variables approach the circular values.
+
+Split the solution into the subspaces with positive and negative
+real parts for \(A\). Variation of constants, from the two opposite
+ends, bounds \(\|Z(\tau)\|\) by a constant times the sum of the decaying
+endpoint terms and a convolution with \(e^{-\gamma|\tau-s|}\) of
+\(\sup\|E_d\|\,\|Z(s)\|+O(d^3)\), for some \(\gamma>0\).
+On an interval \([-T_d,T_d]\), divide this bound by
+\(d^3+e^{-\gamma(\tau+T_d)/2}+e^{-\gamma(T_d-\tau)/2}\) and take the
+supremum. The convolution of that denominator is bounded by a fixed
+multiple of it. Since \(\sup\|E_d\|\to0\), the resulting term can be
+absorbed. This gives \(Z=O(d^3)\) on bounded fast intervals about zero,
+as \(T_d\) grows like \(d^{-3/2}\). The equation also gives the same
+bound for the second shape position derivative there. The scale-invariant
+inner potential is critical at the equilateral shape, so
+\(r U_{\rm in}=\kappa+O(d^6)\) in \(C^2\) in fast time.
+
+\paragraph{The cubic potential of the exterior body.}
+Let \(Q\) be the two cluster centers and let \(W_j\) be the degree-\(j\)
+term of the exterior potential in the inner displacements, with
+\(W_0\) the center-pair potential. The linear term vanishes. The quadratic
+term has the form \(W_2=\alpha(Q)r^2+O(d^5)\) in \(C^2\) in fast time.
+Indeed the equal-mass inertia tensor of the equilateral shape is
+isotropic, and the shape displacement is \(O(d^3)\). The comparison
+\(r/d=(\kappa+O(d^6))/(dU-dW)\), where \(W\) is the exterior potential,
+gives \(r/d=1+O(d^{5/2})\) in \(C^2\) on bounded fast intervals. Here
+\(W-W_0=O(d^2)\) in \(C^2\) and the change in \(W_0\) is \(O(d^{3/2})\)
+in the same norm, by bounded center velocities and accelerations.
+Hence \(W_2=W_2(0)+o(d^3)\) in \(C^2\) in fast time.
+
+The scaled cubic term \(W_3/d^3\) instead tends to a nonzero sinusoid
+\(Y\) of frequency \(3\sqrt\kappa\). In the cubic pair expansion the
+terms containing the squared norm of an inner displacement and its
+projection on the exterior direction sum to zero, because the radii
+are equal and the displacements sum to zero. The remaining sum is a
+nonzero multiple of the sum of the cubed projections. For three equally
+spaced directions this is a nonzero multiple of \(\cos(3\theta)\),
+where \(\theta\) is the rotation angle of the inner triangle. The
+Taylor remainder is \(O(d^4)\) in \(C^2\) in the fast variable.
+
+Use the exact two-body center motion \(Q^0\) from the same initial
+center data. By the cancellation of the first exterior moment,
+the force difference from using point clusters is \(O(d^2)\) on bounded
+fast intervals. Thus \(Q-Q^0=O(d^5)\) in \(C^2\) in fast time, and
+the physical velocity difference is \(O(d^{7/2})\). The quantity
+\(S=\|\dot Q\|_M^2-W_0(Q)\) therefore equals its two-body background
+value up to \(o(d^3)\). That background can be replaced by its quadratic
+Taylor polynomial in physical time, because its first three
+derivatives are uniformly bounded. This is also a polynomial in
+the fast time.
+
+Set \(\widehat r=\kappa/(U-W_0(Q^0)-W_2(0))\). The potential identity
+and the preceding estimates give
+\[
+ (r^2-\widehat r^2)/d^6\ \longrightarrow\ 2Y/\kappa
+ \quad\text{in }C^2\text{ in fast time}.
+\]
+The physical second derivative of \(\widehat r^2\) divided by \(d^3\)
+has an asymptotically constant value on this interval, by the
+smooth two-body background and the radial chain rule of
+Section~\ref{sec:isolated-binary}. The center inertia equation is
+\(I_{\rm out}''=2S-6W_2-8W_3+O(d^4)\), using the respective degrees
+\(-1,-3,-4\) in the centers. In \(I''=I_{\rm out}''+(r^2)''=0\),
+divide by \(d^3\) and work modulo polynomials of degree two in fast time.
+The limiting nonpolynomial part is \(-8Y+(2/\kappa)Y''=-26Y\).
+It cannot vanish, proving the exclusion.
 
 \section{Polynomial flow for the remaining configurations}
 \label{sec:gram-flow}
