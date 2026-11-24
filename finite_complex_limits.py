@@ -58,8 +58,44 @@ def verify_equal_mass_triple():
     require(-3*mass/(Rational(2, 3)*Rational(-1, 3)) == 27*mass/2, "true triple distance coefficient")
 
 
+def verify_path_balances():
+    m1, m2, m3, m4, beta1, beta2, beta3, b_minus = symbols("m1 m2 m3 m4 r1 r2 r3 B", nonzero=True)
+
+    def acceleration_factor(exponent):
+        return exponent*(exponent-1)
+
+    leading_factor = acceleration_factor(Rational(4, 5))
+    A = leading_factor*beta1**2*beta2**3/(m3*b_minus)
+    C = leading_factor*beta3**2*beta2**3/(m2*b_minus)
+    forces = (m1*A/beta1**3 + m4*C/beta3**3)*m2*m3*b_minus/(leading_factor*beta2**3)
+    require(cancel(forces-m1*m2/beta1-m3*m4/beta3) == 0, "equal-order path force sum")
+    require(acceleration_factor(Rational(1, 2))/acceleration_factor(Rational(5, 4)) == Rational(-4, 5),
+            "linear outer component correction")
+
+    p, q = symbols("p q", positive=True)
+    h, e = 2-3*p/2, (p-q)/2
+    denominator_sum = acceleration_factor(h)+acceleration_factor(p+h)
+    require(expand(denominator_sum-(5*(p-Rational(6, 5))**2+Rational(4, 5))/2) == 0,
+            "nonzero correction for outer order above one")
+    require(solve((p-2+3*q/2, h-e), (p, q)) == {p: Rational(8, 7), q: Rational(4, 7)},
+            "outer order above one")
+    require(solve((p-2+3*q/2, 1-p-e), (p, q)) == {p: Rational(10, 11), q: Rational(8, 11)},
+            "outer order below one")
+    at_eight_sevenths = h.subs(p, Rational(8, 7))
+    first = 1/acceleration_factor(at_eight_sevenths)
+    second = 1/acceleration_factor(Rational(8, 7)+at_eight_sevenths)
+    require(first/(first+second) == Rational(3, 2), "middle force cancellation at p = 8/7")
+    require(acceleration_factor(Rational(8, 11))+3*acceleration_factor(Rational(10, 11)) < 0,
+            "incompatible middle and outer acceleration signs")
+
+    x1, x2, y1, y2 = symbols("x1 x2 y1 y2")
+    diagonals = (x2-x1)*(y2-y1) + (x1-x2)*(y2-y1)
+    require(expand(diagonals) == 0, "equal-mass cycle has zero inertia")
+
+
 if __name__ == "__main__":
     verify_local_exponents()
     verify_triangle_forces()
     verify_equal_mass_triple()
-    print("Verified the finite complex pair and triangle balances.")
+    verify_path_balances()
+    print("Verified the finite complex pair, triangle, and path balances.")

@@ -2767,6 +2767,150 @@ surviving true triple branch at equal masses has a null leading
 inertia and specific cube-root phases. The exact coefficient
 comparisons are checked in \path{finite_complex_limits.py}.
 
+\paragraph{Three nontrue zeros cannot form a path.}
+With exactly three vanishing edges and no true coincidence, the
+graph cannot be a star. Two of its edges at the center would have
+the same vanishing circular component, giving another zero between
+their endpoints. A path would have to alternate the vanishing
+component. We now exclude that case for any positive masses.
+
+Label the path $12,23,34$, set $u=q_2-q_1$, $v=q_3-q_2$,
+$w=q_4-q_3$, and choose the nonzero limiting components
+$A=u^+(0)$, $B=v^-(0)$, $C=w^+(0)$. Number the path edges $1,2,3$,
+with pair mass products $P_i$ and inverse cubes $k_i$. The singular
+parts of the relative accelerations are
+\[
+ \begin{aligned}
+ u''&=-M_1 k_1 u+m_3 k_2 v+O(1),\\
+ v''&=m_1 k_1 u-M_2 k_2 v+m_4 k_3 w+O(1),\\
+ w''&=m_2 k_2 v-M_3 k_3 w+O(1),
+ \end{aligned}
+\]
+where $M_i$ is the mass sum of the corresponding edge.
+If all three squared orders agree at $p$, the $u^-$ equation
+requires $p=4/5$, since the force $m_3 k_2 v^-$ has exponent
+$-3p/2$. Write the leading signed distance coefficients as $\beta_i$
+and $\Lambda(x)=x(x-1)$. The three vanishing components then give
+\[
+ \Lambda(p)\frac{\beta_1^2}{A}=m_3 B\beta_2^{-3},\qquad
+ \Lambda(p)\frac{\beta_3^2}{C}=m_2 B\beta_2^{-3},\qquad
+ \Lambda(p)\frac{\beta_2^2}{B}=m_1 A\beta_1^{-3}+m_4 C\beta_3^{-3}.
+\]
+Eliminating $A,C$ gives $P_2/\beta_2=P_1/\beta_1+P_3/\beta_3$,
+contrary to cancellation of the leading potential. A unique maximal
+order is impossible as well. If two edges have maximal order they
+cannot be adjacent, by the opposite-type argument for double zeros.
+
+Thus the two outer edges have squared order $p$ and the middle edge
+has order $q<p$. Write $u^-\sim a t^p$, $w^-\sim c t^p$,
+$v^+\sim b t^q$, and put $K_i=\beta_i^{-3}$ for the leading inverse
+cube coefficients. The potential gives $P_1/\beta_1+P_3/\beta_3=0$.
+Define the difference of relative squared-distance corrections
+\[
+ \Delta=\frac{s_{12}}{\beta_1^2 t^p}-\frac{s_{34}}{\beta_3^2 t^p}.
+\]
+Since the middle potential is the only other divergent term,
+\[
+ \Delta\sim D t^e,\qquad e=(p-q)/2,\qquad
+ D=\frac{2P_2\beta_1}{P_1\beta_2}\ne0 .
+\]
+The plus equations of $u,w$ have leading forces at exponent
+$-3p/2$, so $p<4/3$. Their first relative corrections have order
+$h=2-3p/2$. With $K=-M_1K_1+M_3K_3\ne0$, their normalized
+difference $\Delta_+=u^+/A-w^+/C$ is asymptotic to
+$K t^h/\Lambda(h)$ whenever $h<1$, as in all cases below.
+
+First take $p=1$. For $q<1/2$ the leading second derivative of
+$v^+$ is more singular than all its forces. For $q>1/2$ its
+leading forces from $12,34$ must instead cancel, so
+$m_1 K_1 A+m_4 K_3 C=0$. Together with the leading potential
+cancellation, this gives $a/m_3=c/m_2$. The middle force cancels
+in $(u^-/a-w^-/c)''$, leaving $O(|t|^{-1/2})$. With its linear
+term zero, $u^-/a-w^-/c=O(|t|^{3/2})$. The plus relative differences
+are also of order at least $1/2$, so $\Delta=O(|t|^{1/2})$,
+inconsistent with $e<1/4$.
+
+At $p=1,q=1/2$, the $u^-,w^-$ corrections at order $t^{5/4}$
+come from $m_3 k_2 v^-,m_2 k_2 v^-$, respectively. The plus
+corrections enter later, so the coefficient of $\Delta$ at
+$t^{1/4}$ is
+\[
+ \frac{K_2 B}{\Lambda(5/4)}\left(\frac{m_3}{a}-\frac{m_2}{c}\right)
+ =\frac{\Lambda(1/2)}{\Lambda(5/4)}\frac{m_3\beta_1}{m_1\beta_2}
+ =-\frac45\frac{m_3\beta_1}{m_1\beta_2} .
+\]
+The second equality uses $\Lambda(1/2)b=m_1 K_1 A+m_4 K_3 C$
+from $v^+{}''$, the leading potential cancellation, and $Bb=\beta_2^2$.
+This is incompatible with $D=2m_3\beta_1/(m_1\beta_2)$.
+
+Now take $p\ne1$. The leading $u^-$ force must be the middle
+one, since its derivative is more singular than the self term
+at order $-p/2$. Thus $p=2-3q/2$, giving $4/5<p<4/3$.
+Both minus equations give $\Lambda(p)a=m_3 K_2 B$ and
+$\Lambda(p)c=m_2 K_2 B$, so again $a/m_3=c/m_2$. The difference
+of their relative corrections is
+\[
+ \Delta_- =\frac{u^-/a-w^-/c}{t^p}
+ =\ell t^{1-p}+\frac{K}{\Lambda(p+h)}t^h+o(|t|^h),
+\]
+obtained by canceling the middle force before integrating. Here
+$\ell=0$ for $p>1$. The squared corrections are products of the
+two normalized circular components, so to leading order their
+difference is $\Delta_++\Delta_-$. More explicitly the error is
+$o(|\Delta_+|+|\Delta_-|)$, since each normalized component tends to one.
+
+If $p>1$, the coefficient at $t^h$ is
+$K(1/\Lambda(h)+1/\Lambda(p+h))\ne0$, because the sum of the two
+denominators is $(5p^2-12p+8)/2>0$. Thus $h=e$, $p=8/7$ and
+$q=4/7$. If $p<1$, then $h>e$ and $h>1-p$, so $\ell$ must be
+nonzero and $1-p=e$. This gives $p=10/11$, $q=8/11$.
+
+In both remaining cases, the leading $v^+$ force from the two
+outer edges cancels by $a/m_3=c/m_2$ and the potential ratio.
+Its coefficient at exponent $-3p/2+e=q-2$ therefore comes from
+the difference of the plus corrections minus $3\Delta/2$,
+multiplied by $m_1 K_1 A$. The middle self term in $v^+$ is of
+higher order. At $p=8/7$, the coefficient of $\Delta_+$ at $t^e$
+is $3D/2$, since $\Lambda(h)=-10/49$ and
+$\Lambda(p+h)=30/49$. The force coefficient is zero, contrary
+to $\Lambda(q)b\ne0$. At $p=10/11$ the plus difference is of
+higher order, so $\Lambda(q)b=-3m_1 K_1 A D/2=-3\Lambda(p)b$.
+The last identity uses $\Lambda(p)a=m_3 K_2 B$ and the formula
+for $D$. Both $\Lambda(q)$ and $\Lambda(p)$ are negative, so
+this is impossible. This excludes the path with three zeros.
+
+\paragraph{Nontrue triangles and cycles.}
+Thus any three-edge zero graph is a triangle. If all three
+separations are nonzero, they must have one common vanishing
+circular component. The three orders there are equal, since
+their minimum is attained at least twice by the triangle sum
+and a unique larger order would give an uncanceled potential
+pole. For equal masses in this triple, let $p$ be this common
+squared order. Center the triple and write $x$ for the limiting
+nonvanishing circular coordinates and $y$ for the leading order
+$p$ coefficients of the vanishing coordinates. Write $D$ for
+the leading acceleration matrix. If $p<4/3$, the vanishing
+equations require $p=1$, because for $p\ne1$ their derivative
+is more singular than the force of order $-p/2$. If $p>4/3$,
+both $Dx$ and $Dy$ must vanish, the first by boundedness of the
+position and the second by the exponent comparison. This gives
+the impossible equal-mass zero-force shape already excluded above.
+At $p=4/3$, boundedness still gives $Dx=0$, while $Dy=4y/9$.
+Symmetry forces $\langle x,y\rangle_m=0$. The leading potential
+is zero, so as in the true triple the three root coefficients
+have equal cubes. Then $D$ is a nonzero scalar on the centered
+space, contradicting $Dx=0$. Thus the nontrue triangle of equal
+masses has distance order $1/2$.
+
+An exactly four-edge zero graph that is a cycle must alternate
+circular components. A true pair would add a diagonal zero because
+its endpoints have the same vanishing separations to the other
+bodies. The two nonzero diagonal squares of the cycle are
+opposites: the four limiting positions have the two possible
+coordinates in each circular component, with all four
+combinations. For equal masses this gives zero total inertia,
+which rules out this cycle at a finite end.
+
 \section{Complex zeros on distance curves of small degree}
 \label{sec:small-degree-curves}
 

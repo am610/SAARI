@@ -22,6 +22,8 @@ For any positive masses, a nonrigid constant-inertia orbit with one-dimensional 
 
 At a finite complex end of such an orbit, exactly two vanishing distances can occur only on disjoint edges whose limiting separations are nonzero complex vectors of zero bilinear square. A vanishing triangle with one true coincidence is excluded. When an equal-mass triple truly coincides, its leading distances must vanish with order `2/3` and cube-root phases, and the leading triple has null inertia. The [finite-end verifier](finite_complex_limits.py) checks the exact exponent and force balances.
 
+Any finite point with exactly three vanishing distances must have those edges form a triangle. When all three separations are nonzero complex vectors and their masses agree, their distances vanish with order `1/2`. A cycle of exactly four vanishing edges is impossible for four equal masses.
+
 At the minimum possible squared-distance degree of eight, at least three distances must vanish together at a finite complex point. At degree twelve, the same conclusion holds if none vanishes at infinity. The [small-degree verifier](distance_curve_degree.py) checks the quadratic identities behind this pole-count argument.
 
 At every real collision-free shape with positive masses, the homogenized inertia equations through order 59 exclude all nonzero complex velocity directions with zero kinetic quadratic form. This makes the complex velocity fiber finite, including at rank loss. The [affine-line verifier](affine_line_potential.py) checks the Wronskian degree bound used in the proof.
