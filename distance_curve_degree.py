@@ -252,7 +252,7 @@ def verify_star_applications():
 
 def verify_pole_counts():
     simple_total = 2*3*4
-    repeated_total = 2*(4+2*4+2)
+    repeated_total = 2*(4+2*4+1)
     require([count for count in range(4, 13, 2) if 3*count <= repeated_total] == [4, 6, 8]
             and 3*8 == simple_total,
             "the total pole degrees bound the even number of degree-twelve triangles")
@@ -406,6 +406,29 @@ def verify_infinity_zero_profiles():
                                for indices in combinations(range(3), 2))
     require(expand(centered_determinant-3*(u**3*v**3+u**3*w**3+v**3*w**3)) == 0,
             "the determinant of the zero triangle force on the centered subspace")
+
+    triangle = ((0, 1), (0, 2), (1, 2))
+    companions = ((2, 3), (1, 3), (0, 3))
+    possible = set()
+    for companion_orders in product(range(3), repeat=3):
+        if all(companion_orders):
+            continue
+        orders = dict(zip(triangle+companions, (2, 2, 1)+companion_orders))
+        double_edges = [edge for edge, order in orders.items() if order == 2]
+        valences = [sum(body in edge for edge in double_edges) for body in range(4)]
+        if len(double_edges) == 3 and max(valences) != 3:
+            continue
+        if len(double_edges) == 4 and valences != [2]*4:
+            continue
+        if len(double_edges) > 4:
+            continue
+        for triangles in range(1, 5):
+            extra_zeros = [orders[edge]+orders[companion]-triangles
+                           for edge, companion in zip(triangle, companions)]
+            if all(extra >= 0 and extra % 2 == 0 for extra in extra_zeros):
+                possible.add((companion_orders, triangles))
+    require(possible == {((1, 1, 0), 1), ((0, 0, 1), 2)},
+            "the repeated pole orders for a rational curve with a zero at infinity")
 
 
 def verify_repeated_pair_genus_two():

@@ -49,11 +49,9 @@ orbit has degree divisible by four and at least eight. For four equal
 masses the degree-eight case is excluded, so the lower bound rises to
 twelve. At degree twelve and for any positive masses, at least three
 distances must vanish together at a finite complex point of the
-normalized curve. For four equal masses at degree twelve, if all
-distance zeros are finite then there are at least four such triangular
-points. A degree-twelve curve for four equal masses must have a
-nonreduced infinity divisor and genus at most one. Distance zeros
-at infinity are impossible in positive genus.
+normalized curve. A degree-twelve curve for four equal masses must
+have a nonreduced infinity divisor, genus at most one, and no distance
+zeros at infinity. It has four or six finite triangular points.
 For four unit masses,
 a three-dimensional algebraic closure of the squared distances requires
 one of finitely many algebraic pairs of normalized potential and
@@ -6117,12 +6115,13 @@ conjugate pairs, each supporting at most four simple
 poles. Thus the sum of the six pole degrees is at
 most $24$. If $D_\infty=A+2B$, at $A$ there are
 at most four simple poles, and at $B$ there are
-at most four double poles with the other distances
-having at most simple poles. The sum of the pole
-degrees is then at most $28$. Each triangular point
+at most four double poles and at most one other
+simple pole when there are four double poles,
+since at least one distance is bounded. The sum of
+the pole degrees is at most $26$. Each triangular point
 contributes three to the total zero degree, so in
 either case the number of such points is at most
-nine and is even by the complementary-group parity
+eight and is even by the complementary-group parity
 argument. It is at least four by
 Section~\ref{sec:degree-twelve-star}. Hence the
 number is four, six or eight.
@@ -6140,6 +6139,24 @@ occurs exactly twice: if $n_i$ counts omissions of
 body $i$, an edge $ij$ vanishes at $8-n_i-n_j$
 triangular points, here equal to four for every
 edge.
+
+\paragraph{Eight triangular points with a repeated infinity pair.}
+For $D_\infty=2A+B$, a complementary group must
+have combined pole degree at least eight to supply
+one zero at each triangle. Count orders once per
+conjugate pair, so the group needs total order at
+least four. If there are four double poles at $A$,
+they form a cycle, leaving one complementary group
+with total order at most one there, since at least one
+distance is bounded. That group acquires at most
+two more at $B$, a contradiction. Otherwise the
+total order at $A$ is at most eight, and at $B$ it
+is at most four. Eight triangles exhaust their sum,
+so there are three double poles at $A$ and four
+simple poles at $B$. The double poles form a star,
+giving one double pole in each group. The group
+bounded at $B$ can then have total order at most
+three, again a contradiction.
 
 \paragraph{Six triangular points on a rational curve with simple poles.}
 In this case the six points form three conjugate pairs.
@@ -7153,8 +7170,7 @@ For four equal masses at degree twelve, an infinity
 point supporting a distance zero must have three
 simple poles forming a star, with simple zeros on
 the other three edges. Such a point is impossible
-in positive genus and on any normalization with
-reduced infinity divisor.
+for four equal masses at degree twelve.
 
 \paragraph{Leading acceleration at a mixed pole and zero.}
 By Section~\ref{sec:degree-twelve-infinity}, the
@@ -7445,6 +7461,125 @@ Together with Section~\ref{sec:four-triangle-poles},
 this rules out all degree-twelve curves with
 reduced infinity divisor for four equal masses.
 
+\paragraph{A rational curve with a repeated infinity pair.}
+It remains to rule out a distance zero when
+$D_\infty=2A+B$ and the normalization is rational.
+The only possible zero pair is $B$, where the star
+and triangle result applies. Name the star center
+$4$. Each triangular distance has poles only at
+$A$, with order one or two. Two distances of pole
+order one would have the same divisors and be
+positive multiples, forcing real coefficient
+ratios for all three zeros at $B$. This is
+impossible by the real-ratio argument above.
+If all three had double poles at $A$, they
+would form a triangle of maximal poles. Three
+maximal poles must form a star, and four must
+form a cycle by Section~\ref{sec:count-poles-infinity}.
+Thus two triangular distances have double poles
+and the third has simple poles. Label them
+$12,13$ and $23$, respectively.
+
+For each complementary group let $k,k'$ be the
+pole orders at $A$ of its triangle member and
+star member, respectively, allowing $k'=0$.
+Write $t$ for the number of finite triangular
+conjugate pairs and $d$ for the number of
+shared double-zero conjugate pairs in the group.
+All finite zeros are nonreal by positivity on
+the connected real locus of the rational curve.
+The group's finite zero count in pairs gives
+\[
+ k+k'=t+2d.
+\]
+Here the triangle member has one zero pair at
+$B$, and the star member has one pole pair there.
+At $A$ at least one distance is bounded, or
+the potential would tend to zero.
+
+If there are four double poles at $A$, the
+cycle containing $12,13$ also contains $24,34$.
+The remaining star member $14$ is bounded.
+Its group gives $k+k'=1$, so $t=1$, whereas
+the other two groups have $k+k'=4$, of wrong
+parity. If there are three double poles, the
+star containing $12,13$ includes $14$. Its
+group gives $k+k'=3$, so $t$ is odd. In the
+other two groups this requires $k'=1$,
+leaving all distances polar at $A$.
+
+Thus only $12,13$ have double poles. If $t$
+is odd, parity forces $k'=1$ in their groups
+and $k'=0$ in the group of $23$. Consequently
+$t=1$. The finite zeros of $12,13$ then both
+occur at shared double zeros, one in each
+group. The only possible finite triangular
+edges are $14,24,34$, which form a star.
+If $t$ is even, parity forces $24,34$ to be
+bounded at $A$ and $14$ to have a simple pole.
+All three groups give $k+k'=2$. There is a
+finite triangle, so $t=2$ and there are no
+shared double-zero pairs. Both triangles
+contain $14$ and their labels are distinct:
+$12,13$ each have just one finite zero pair.
+Denote the pairs for triangles $124,134$ by
+$T,S$ respectively. Using real quadratics for
+all four pairs, the four distances are positive
+multiples of
+\[
+ r_{12}\ \propto\ \frac{BT}{A^2},\qquad
+ r_{13}\ \propto\ \frac{BS}{A^2},\qquad
+ r_{24}\ \propto\ \frac{T}{B},\qquad
+ r_{34}\ \propto\ \frac{S}{B}.
+\]
+Leading inertia at $A$ makes the ratio of
+the double-pole coefficients $\pm i$, so
+$T/S$ is purely imaginary at a root of $A$.
+The limiting ratio $r_{24}/r_{34}$ is therefore
+purely imaginary as well.
+
+The leading shape at $A$ is the adjacent two-pole
+shape of Section~\ref{sec:four-triangle-poles},
+now at order two. Write the moving-frame
+circular vectors as
+$Pz^{-2}+P_1z^{-1}+O(1)$ and
+$Mz^{-2}+M_1z^{-1}+O(1)$, with
+$P=(0,p,-p,0)$, $M=(-3w,w,w,w)$.
+The squares on edges of $234$ are $O(z^{-2})$
+and their leading plus differences are nonzero.
+Hence the $M_1$ entries on $234$ agree, giving
+$P\cdot M_1=0$. The inertia coefficient of
+order $-3$ gives $P_1\cdot M=0$. These identities
+bound the squared frame derivative by $O(z^{-4})$
+and the angular form by $O(z^{-3})$.
+Body $1$ has only polar incident distances and a
+nonzero leading minus component. Its force
+divided by that component is $O(z^3)$, since
+all its incident distances have pole order at
+least one. The angular form cannot have a triple
+pole, which would give nonzero limiting angular
+speed and an uncanceled leading acceleration at
+body $1$. Thus the time differential has pole
+order $k\le2$, and $k\ge1$ by the bounded
+inverse-cube continuation estimate. The same
+logarithmic derivative comparison as in
+Section~\ref{sec:count-poles-infinity}, using
+$O(z^3)$ and $2k-2\le2$, bounds the angular
+speed by $O(z^{k-1})$.
+
+Body $4$ has no leading plus component, so its
+plus acceleration in the moving frame, including
+rotation terms, has order at least $2k-3\ge-1$.
+Its two finite edges $24,34$ give plus force
+at order $-2$ with coefficient
+$p(r_{24}(0)^{-3}-r_{34}(0)^{-3})$.
+Its other edge is polar and does not contribute
+at this order. Consequently the limiting ratio
+$r_{24}(0)/r_{34}(0)$ is a cube root of unity,
+contradicting the purely imaginary ratio above.
+Thus no degree-twelve curve for four equal masses
+has a distance zero at infinity.
+
 \section{Excluding genus two with a repeated infinity pair}
 \label{sec:repeated-infinity-genus-two}
 
@@ -7452,11 +7587,10 @@ For four equal masses at degree twelve, the
 signed-distance normalization cannot have genus
 two and infinity divisor $2A+B$, with $A,B$
 distinct conjugate pairs. The involution of a
-degree-two map forces four distances to have
-the full pole divisor. The triangular zero count
-then forces the other two distances to have
-poles at $A$ as well, where the potential cannot
-vanish.
+degree-two map forces four common polar edges at
+the two infinity pairs. The triangular zero count
+then forces the other two distances to have poles
+at $A$ as well, where the potential cannot vanish.
 
 \paragraph{The distances that change under the involution.}
 The real-fiber argument in
@@ -7581,24 +7715,13 @@ pole divisor, this would make $E$ the excluded
 three-edge star. Thus there are four double
 poles at $A$ and four simple poles at $B$.
 There are no zeros at infinity by
-Section~\ref{sec:equal-mass-infinity-zeros}, so the
-two bounded edges at $B$ are complementary,
-leaving a cycle of four polar edges. If just
-three edges belong to $E$, the remaining polar
-edge is invariant and its complementary partner
-changes under $\iota$. The first leading
-coefficient is real and the second has nonzero
-imaginary part, so they cannot be opposites.
-Thus the two binary centers have different
-leading positions. At such a point the four
-leading squares are two copies of each of two
-opposite values. A real leading coefficient
-makes one of those squares positive real.
-The other distance with the same square would
-then have a real leading coefficient as well,
-contrary to the nonzero imaginary part of each
-of the three changing distances. This gives
-exactly four changing distances.
+Section~\ref{sec:equal-mass-infinity-zeros}. The
+four double-pole edges at $A$ and the four
+simple-pole edges at $B$ each form a cycle by
+Section~\ref{sec:count-poles-infinity}. They share
+at least the three edges in $E$. Three edges of
+a four-cycle on four vertices determine its
+fourth edge, so the two cycles coincide.
 
 The remaining group is bounded at $B$ and has
 at most simple poles at $A$. Its two members
