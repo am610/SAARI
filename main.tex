@@ -27,8 +27,8 @@ with constant moment of inertia is a relative equilibrium.
 This holds for all shapes at each mass vector outside that subset.
 The conjecture also holds for every mass vector in the doubly
 repeated family $(a,a,b,b)$ with $a,b>0$.
-In the triply repeated family $(a,a,a,b)$ it holds outside
-finitely many positive ratios $b/a$, including ratio four.
+It also holds for every triply repeated mass vector $(a,a,a,b)$
+with $a,b>0$.
 
 \medskip
 \noindent The complex algebraic closure of the six squared distances
@@ -12793,154 +12793,207 @@ It follows that the different-center
 case $(2n,2n)$ also requires a proper
 algebraic mass condition.
 
-\section{Triply repeated masses outside finitely many ratios}
+\section{Triply repeated masses at every positive ratio}
 \label{sec:triple-mass-saari}
 
 For masses $(a,a,a,b)$ the conjecture holds
-outside finitely many positive ratios $b/a$.
-In particular it holds at $b/a=4$.
-Assume $b\ne a$. For every bounded
-partition one pair has equal masses and
-the other pair has unequal masses.
-The scaled centers must be different
-by Section~\ref{sec:generic-mass-saari}.
-The preceding equal-index exclusion
-permits only finitely many values of
-$b/a$ and excludes $b/a=4$.
-It remains to handle cycles with
-indices $(2n,n)$ in both orderings.
+at every positive ratio $b/a$.
+Assume $b\ne a$. For every bounded partition
+one pair has equal masses and the other pair
+has unequal masses. The scaled centers must
+be different by Section~\ref{sec:generic-mass-saari}.
+We exclude both remaining frequency classes.
 
+\paragraph{Unequal indices.}
 Apply the recurrence in
 Section~\ref{sec:doubled-mass-saari}
-with $\lambda=\sqrt{b/a}$. When the
-faster pair is equal, its row squares
-are $1,-1$ and $\beta^3=2(1+\lambda^2)$.
-When the slower pair is equal, the
-row squares are $1,-1/\lambda^2$
+with $\lambda=\sqrt{b/a}$.
+When the faster pair is equal,
+the two leading row squares are $1,-1$
+and $\beta^3=2(1+\lambda^2)$.
+When the slower pair is equal,
+the row squares are $1,-1/\lambda^2$
 and $\beta^3=8/(1+\lambda^2)$.
-The four crossing sign choices apply
-in both cases. Each corresponding
-complex parameter curve in
-$(\lambda,\beta)$ is irreducible,
-since a rational function with a
-simple zero or pole cannot be a cube.
-
-\paragraph{Third-order center equation.}
-In seven of the eight frequency and
-sign combinations, at the sample
-$\lambda=2$ the third-order inertia
-determines $C$ linearly, with
-coefficient independent of $q$.
-After substitution the remaining
-Laurent equations in $q$ have
-constant common divisor after
-clearing powers of $q$. The exact
-checks in \path{triple_mass_cycles.py}
-also establish the full Laurent
-supports needed for persistence.
-With an opposite-sign row, the
-extreme coefficients of the
-$[-1,1]$ second-order resonance
-are nonzero at $\lambda=2$.
-With two uniform rows, the
-fourth-order inertia has support
-in $[-3,3]$ when the faster pair
-is equal, as in the preceding
-matched-pair calculation. When
-the slower pair is equal, its
-endpoint exchange sends $q$ to
-$-q$ and preserves all leading
-crossing signs, so this inertia
-equation is even in $q$. Its
-support is then in $[-2,2]$.
-In each case the extreme
-coefficients are nonzero at the
-sample. Thus a compact annulus
-for $q$, and the solved center
-equation, give an open complex
-neighborhood of the sample
-with no solutions. The
-constructible projection on
-each irreducible parameter
-curve is therefore finite.
-
-\paragraph{Real center condition with alternating signs.}
-If the slower pair is equal and
-both rows have opposite signs,
-the third-order inertia vanishes.
-In fact exchanging the two
-slower endpoints and replacing
-$\epsilon$ by $-\epsilon$
-preserves the initial Laurent
-coefficients and all crossing
-signs. The coefficient recursion
-through fourth order is unique
-after the inertia equations
-determine the sums of the
-resonant corrections. Hence the
-normalized series are even in
-$\epsilon$ to these orders.
-Use instead the resonance at
-order two and the fourth-order
-inertia. The resonance, after
-multiplication by $q$, is
-quadratic in $q$ with no
-linear term. The fourth-order
-equation is affine in $C$.
-To see the latter, the initial
-$C$ first enters the crossing
-series at relative order two.
-In the binary equations it can
-enter at most linearly through
-order four. It first enters
-the minus center force at
-order five, so multiplication
-of that center component by
-the initial $C$ introduces no
-quadratic term through order
-four in the inertia.
-
-In the normalization $W^-(0)=1$,
-$C$ is real, because
-$I=I_A+I_B+\mu C$ and the two
-limiting inertias are real.
-The resultant of the resonance
-and the fourth-order inertia
-with respect to $q$ has degree
-at most two in $C$. At the
-sample it has degree two,
-and its greatest common
-divisor with its coefficient
-conjugate is constant. This
-last exact check is in
+The four sign choices apply in both
+cases. The exact check at $\lambda=2$
+is available separately in
 \path{triple_mass_cycles.py}.
-For positive real $\lambda,\beta$,
-the conjugate is obtained by
-replacing $i$ by $-i$ in the
-coefficient expressions. The
-resultant in $C$ of these two
-quadratics is therefore a
-rational expression on the
-complex parameter curve, nonzero
-at the sample. A real $C$
-requires this expression to
-vanish. It can vanish at only
-finitely many admissible
-parameter values.
 
-Each of the three bounded
-partitions has the same pair
-mass profiles. Thus for ratios
-outside the union of these
-finite exceptions, there is
-no possible infinity point
-of the signed-distance
-curve. A nonconstant
-meromorphic distance on a
-compact curve has a pole.
-Consequently all six distances
-must be constant, giving the
-stated relative equilibrium.
+For the parameter-dependent proof,
+use $u=\beta$ when the faster pair is equal.
+Then both pairs' masses and inverse
+totals are rational in $u$ and
+$u^3>2$, $u^3\ne4$. When the
+slower pair is equal, use
+$u=1/\beta$, so
+$u^3=(1+\lambda^2)/8$.
+All recurrences take place in the
+localized polynomial ring in the
+coefficients and these mass parameters
+over $\mathbb Q(i)$. The verifier
+\path{triple_mass_elimination.py}
+constructs the coefficients exactly
+and performs the following eliminations.
+
+In seven of the eight frequency and
+sign combinations the third-order
+inertia equation is affine in $C$.
+Its $C$ coefficient is independent
+of $q$ up to a denominator-clearing
+power of $q$. The common divisor of
+this coefficient and its conjugate
+has no admissible zero, so we solve for
+$C$ and substitute it into the
+higher inertia equations. If at least
+one row changes sign, take the
+resultants of the order-two resonance
+with each of the order-four and
+order-five inertia equations in $q$.
+If both rows are uniform, take
+the resultants pairing order four
+with orders five and six in $q$.
+In the latter case with an equal
+slower pair, exchanging its endpoints
+sends $q$ to $-q$ and preserves
+the coefficients. After clearing
+powers of $q$, use $q^2$ as the
+amplitude variable.
+
+In the eighth case the slower pair
+is equal and both rows change sign.
+Exchanging its endpoints and replacing
+$\epsilon$ by $-\epsilon$ preserves
+the leading modes and the crossing
+signs. The recursion with its resonant
+inertia equations is unique, so the
+normalized series are even in $\epsilon$.
+The third-order inertia vanishes.
+Use the order-two resonance together
+with the order-four and order-six
+inertia equations. Take the two
+resultants $F(C),H(C)$ in $q$ with
+the resonance. Since
+$I=I_A+I_B+\mu C$ with $I_A,I_B$
+real, a physical cycle requires real
+$C$. Thus $F(C)$, its coefficient
+conjugate, and $H(C)$ have a
+common root. Two resultants in $C$,
+pairing $F$ with each of the other
+two, are necessary conditions on
+the mass parameters.
+
+When the slower pair is equal, reduce
+each elimination polynomial modulo
+$u^3-(1+\lambda^2)/8$ and take its
+resultant with that monic polynomial
+in $u$. This gives necessary conditions
+in $\lambda$. Common divisors of the
+two final polynomials are then checked
+in every case. In the faster-equal case
+the only factors divide
+$u(u^3-2)(u^3-4)$. In the slower-equal
+case the only factors divide
+\[
+ \lambda(\lambda^2-1)(1+\lambda^2)(3+\lambda^2)
+  \big((\lambda^2-1)^2+\lambda^2\big)
+  \big((\lambda^4-\lambda^2+1)^2
+           +\lambda^2(\lambda^2-1)^2\big).
+\]
+All monomial factors removed along the
+way are nonzero for the admissible
+amplitude and radius, and all removed
+mass factors are included in the
+displayed products. The last two
+factors are strictly positive for
+real positive $\lambda$. Every
+unequal-index candidate is excluded.
+
+\paragraph{Equal indices.}
+The preceding one-equal-pair test
+gives two isolated candidates for
+the unequal pair's mass fraction $r$.
+At the smaller fraction, the two
+necessary polynomial equations in
+$T=t^2$ have a linear subresultant
+with nonzero leading coefficient.
+Exact root isolation for $r$ gives
+a certified enclosure of $T$ in
+the negative real axis. Exchanging
+the other pair's endpoints sends
+$r$ to $1-r$ and $t$ to $-t$, so
+the other candidate has the same
+$T$. By conjugation take $t$ to
+have positive imaginary part.
+At each fraction, one of the eight
+signed reciprocal root choices
+with the first sign fixed can
+satisfy both potential cancellation
+and the fifth-power condition.
+The other choices are excluded by
+interval bounds.
+
+Now normalize the equal-mass pair's
+radius to one and its leading plus
+coefficient to $-2$. The other pair
+has leading plus coefficient $-t$
+and cubed radius $M_B/M_A$.
+Both indices are two in the
+$\epsilon$ variable. The crossing
+components are
+\[
+ Z_{ij}^+=\alpha_i X^+-\beta_jY^+-\epsilon^2 W^+,qquad
+ Z_{ij}^-=-W^-+\epsilon^2(\alpha_i X^--\beta_jY^-).
+\]
+For both binaries the force shifts
+in their plus and minus components
+are $3$ and $1$. The center has shifts
+$1$ and $3$. Thus the Newton recurrence
+is the same binary matrix construction
+with both indices two.
+At order two both matrices resonate.
+Take $H$ to be the sum of the first
+binary's two relative corrections.
+The order-two inertia equation
+then determines the corresponding
+sum for the second binary. The first
+matrix row determines each pair
+of corrections from its sum.
+
+The third-order inertia is affine
+in $C,H$, since neither enters
+the normalized relative forces
+through order one, and $C$ first
+enters a crossing difference at
+relative order two. Its coefficient
+of $H$ is nonzero at both parameter
+values. Substitute the resulting
+affine $H(C)$ in the fourth- and
+fifth-order inertia equations.
+They have degree at most two in
+$C$. Indeed through order five
+a product can use at most two
+order-two terms from the binary
+or normalized crossing series.
+The center minus component first
+responds at order three, so its
+product with the constant $C$
+also has degree at most two.
+The center is real by the limiting
+inertia identity. The real parts
+of the fourth- and fifth-order
+polynomials have nonzero
+quadratic resultant at each
+parameter value, verified by
+directed interval arithmetic in
+\path{triple_equal_index_elimination.py}.
+This excludes both real fractions.
+
+Every nonconstant meromorphic
+distance on the compact signed-distance
+curve has a pole, and all possible
+cycle poles were excluded. The
+distances therefore remain constant
+and give a relative equilibrium.
 
 \section{The indices at coinciding-center cycles}
 \label{sec:coinciding-center-indices}

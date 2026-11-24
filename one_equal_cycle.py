@@ -74,11 +74,15 @@ def verify_one_equal_cycle():
     resultant = sp.Poly(sp.resultant(*equations, T), r)
     require(not resultant.is_zero, "The shared fifth-power and potential equations have finite projection")
     interior = []
+    candidate_polynomial = None
     for factor, _ in sp.factor_list(resultant)[1]:
         for (lo, hi), _ in factor.intervals(inf=0, sup=1, eps=sp.Rational(1, 10**7)):
             if lo == hi and lo in (0, sp.Rational(1, 2), 1):
                 continue
             interior.append((factor.degree(), lo, hi))
+            require(candidate_polynomial is None or candidate_polynomial == factor,
+                    "Both interior fractions belong to the same algebraic factor")
+            candidate_polynomial = factor
     interior.sort()
     require(len(interior) == 2 and all(degree == 30 for degree, _, _ in interior),
             "One degree-30 factor gives the two reciprocal exceptional ratios")
@@ -87,6 +91,7 @@ def verify_one_equal_cycle():
             and sp.Rational(6812, 10000) < right[1] <= right[2] < sp.Rational(6813, 10000),
             "The two mass fractions are isolated in the specified intervals")
     print("Equal-index cycles with one equal pair require a mass fraction in (0.3187, 0.3188) or (0.6812, 0.6813).")
+    return candidate_polynomial, equations, T
 
 
 if __name__ == "__main__":
