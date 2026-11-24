@@ -44,9 +44,10 @@ affine dimensions. It is also rigid if any two distinct pair
 distances are fixed. The invariant parallelogram result permits any
 positive masses that match across each opposite pair.
 Any irreducible algebraic curve carrying a nonconstant squared-distance
-orbit has degree at least eight and divisible by four. At equal masses,
+orbit has degree at least eight and divisible by four. For four unit masses,
 a three-dimensional algebraic closure of the squared distances requires
-one of finitely many algebraic values of the scale-invariant potential.
+one of finitely many algebraic pairs of normalized potential and
+angular momentum.
 The first six inertia derivatives also force rigid rotation throughout
 an open neighborhood of the square, including every shape sufficiently
 close to the minimum of the scale-invariant potential.
@@ -1168,9 +1169,80 @@ row minor of determinant 7 modulo 101. This gives an explicit smaller
 matrix for the open dense argument and a projective system in which to
 study the surviving real directions on the exceptional set.
 
-This proves an open dense result in the joint mass and shape space,
-not a result for every fixed unequal mass vector. The complete zero
-set \(\Phi=0\) remains unclassified. Separate fixed shape calculations
+\paragraph{A uniform bound for the zero-kinetic complex directions.}
+At any real collision-free configuration with positive masses, a
+nonzero complex centered velocity with $B=0$ fails the homogenized
+inertia conditions by order 59. Thus a homogeneous elimination
+through that order has only complex directions that can be rescaled
+to the original kinetic constraint. In particular the velocity fiber
+is finite at every such geometry. The argument uses the separation of
+the homogeneous pieces by velocity degree.
+
+Write $p_e(t)=|(q_i-q_j)+t(v_i-v_j)|^2$ for an edge $e=ij$, using
+the bilinear square over the complex numbers. Each $p_e$ has degree
+at most two and is positive at $t=0$. Let $f_e=p_e^{-1/2}$ be the
+branch positive there. The degree-$k$ velocity part of $I^{(k+2)}$
+is twice the $k$th derivative of $U(q+tv)$ at zero for $k\ge1$.
+In fact $I^{(k+2)}=2(d/dt)^k U$ along Newton's equations. In taking
+each derivative the free advection $v\cdot\partial_q$ raises the
+velocity degree by one, while $F(q)\cdot\partial_v$ lowers it by one.
+At $B=0$ only the top velocity degree survives homogenization.
+
+The analytic germ $g(t)=\sum_e m_i m_j(f_e(t)-f_e(0))$ is a linear
+combination of $1$ and the six $f_e$. Choose a basis of their span
+consisting of $1$ and $\ell\le6$ of the $f_e$. If $g$ is nonzero,
+its zero order is at most $(3\ell^2+\ell)/2$. To see this, write
+$f_e^{(j)}=f_e P_{e,j}/p_e^j$. The recurrence
+\[
+ P_{e,0}=1,\qquad P_{e,j+1}=p_e P_{e,j}'-(j+\tfrac12)p_e'P_{e,j}
+\]
+gives $\deg P_{e,j}\le j$. In the Wronskian expand along the constant
+column. From each remaining column factor out $f_e/p_e^\ell$.
+The polynomial determinant left over has row $j$ of degree at most
+$2\ell-j$ for $1\le j\le\ell$. Its degree is at most
+$(3\ell^2-\ell)/2$. The Wronskian is nonzero: a constant change
+of basis makes the leading Taylor orders distinct, and the leading
+coefficient of the resulting determinant is a nonzero Vandermonde
+determinant times the leading coefficients. All prefactors are
+regular and nonzero at the base. On the other hand, changing the
+basis to contain $g$ shows that the Wronskian vanishes to order
+at least $\operatorname{ord}_0 g-\ell$, because it takes at most
+$\ell$ derivatives in that column. Combining the bounds gives
+$\operatorname{ord}_0 g\le57$. The recurrence and degree counts
+are checked in \path{affine_line_potential.py}.
+
+If the inertia tests through order 59 all vanish at $B=0$, then
+the derivatives through order 57 of $g$ vanish, so the potential
+is constant on the complex affine line. The square-class property
+of Section~\ref{sec:persistent-rank-one} applied to $\mathbb C(t)$
+makes every $p_e$ a square there. Its square root is a polynomial
+of degree at most one, since a reduced denominator of a rational
+square root of a polynomial is constant. Taking $t$ to infinity
+in the potential identity removes all nonconstant-distance terms.
+Positivity at zero then forces every distance to be constant.
+Each $v_i-v_j$ is thus bilinearly orthogonal to the nonzero real
+vector $q_i-q_j$ and has zero square. The orthogonal complement
+of a nonzero real planar vector contains no nonzero complex
+vector of zero square. Hence all relative velocities vanish,
+and centering makes $v=0$, a contradiction.
+
+The projective velocity fiber is closed in the projectivization of
+the centered complex velocity space, using the first and third
+equations as homogeneous linear constraints. Every positive-dimensional
+projective component would meet the hypersurface $B=0$. Since that
+intersection is empty, the fiber is zero-dimensional or empty, and
+therefore finite. For $B\ne0$, each direction gives at most two complex
+velocities after imposing the original kinetic equation $B=1$. This
+argument uses the full centered space and works at rank loss as well.
+It also works over a Zariski open part of the algebraic shape chart
+containing all its real positive-distance shapes. Indeed the projection
+of the projective equations with $B=0$ is closed after restricting
+to the open chart where the coefficients are regular, and that closed
+set misses all the real physical shapes.
+
+The order-seven determinant gives an open dense exclusion in the
+joint mass and shape space. The complete zero set \(\Phi=0\) remains
+unclassified. Separate fixed shape calculations
 exclude a nonparallelogram equal mass example through order eight and
 the same geometry with masses \((1,2,3,4)\) through order eight. All
 these statements concern initial configurations and retain every
@@ -2408,7 +2480,7 @@ that cuts the Gram surface properly gives degree at most six,
 again too low to support a nonconstant squared-distance curve.
 
 \paragraph{Possible dimension three at equal masses.}
-At equal masses the third algebraic dimension is possible only at
+Take the common mass as the unit of mass. The third algebraic dimension is possible only at
 finitely many algebraic values of the scale-invariant potential
 $\sqrt I U$.
 To see this, consider the normalized Cartesians of
@@ -2437,6 +2509,27 @@ the orbit, since the orbit is dense in its closure. There are only
 finitely many three-dimensional components, so this gives only
 finitely many eligible values, all algebraic. Their classification
 requires identifying the components on which the function is constant.
+
+The finite velocity fibers through order 59 of
+Section~\ref{sec:generic-shape-exclusion} also bound the dimension
+of the lifted phase locus. Over the open chart with finite fibers,
+take the projective velocity equations and add $\Phi=0$ on the base.
+The resulting locus has dimension at most three. A nonrigid orbit
+with $d=3$ is Zariski dense in a three-dimensional component of this
+locus, because its projection already has dimension three. In the
+unit-distance chart let $L_z(v)$ be the angular momentum form at
+a centered velocity representative $v$. Homogenization and Newtonian
+scaling give the two rational invariants on the phase locus
+\[
+ I(z)U(z)^2=IU^2,
+ \qquad \frac{L_z(v)^4}{B(v)^2 I(z)}=\frac{L^4}{I}
+\]
+on the orbit. These rational functions must both be constant on its
+component. Consequently only finitely many algebraic pairs of
+$\sqrt I U$ and $L/I^{1/4}$ can occur for a dimension-three equal-mass
+orbit. This restricts the highest-dimensional branch to finitely many
+conserved levels and leaves the lower-dimensional branches to be
+analyzed separately.
 
 \section{Two fixed distances between disjoint pairs}
 \label{sec:fixed-disjoint-pairs}
