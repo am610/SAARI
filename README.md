@@ -12,6 +12,8 @@ For four equal masses at **every central configuration**, including the collinea
 
 Saari's assertion holds for the **complete invariant equal-mass parallelogram family**. If both positions and velocities are antipodal in two opposite pairs, a constant-inertia solution is a relative equilibrium. On the shape sphere a changing shape has constant positive speed, and the geometry of each potential level forces it to reach a rectangle or rhombus. The existing exact family certificates complete the argument.
 
+The reflection argument applies to arbitrary positive masses. A constant-inertia orbit with a persistent mass-preserving reflection is a relative equilibrium, including when the axis moves. For four equal masses, this and the rotational symmetry cases imply that a nonrigid candidate can be symmetric or collinear only at isolated times.
+
 ## Run on a laptop
 
 The calculations use Python, SymPy and NumPy on the CPU. From this directory, with the dependencies in requirements.txt installed, run
@@ -237,6 +239,10 @@ The full equilateral triangle and center family has an exact order ten exclusion
 The [equal-mass central configuration verifier](central_equal_mass.py) covers the concave isosceles and collinear configurations through order nine. Linearization at rigid rotation eliminates constant and linear shape-velocity terms. The number of independent quadratic terms gives characteristic-zero rank bounds, with two additional symmetry constraints in the collinear case. The degree-11 ranks modulo 107 and 101 attain the respective bounds. The rank lift gives every eleventh power of a shape velocity in the homogeneous ideal, so the full real velocity space is covered. Together with the square and equilateral calculations, this removes every equal-mass central configuration from the search for nonrigid trajectories. The remaining candidates in the general shape chart must stay in the noncentral part of the exceptional set.
 
 The [polynomial Gram flow](gram_flow.py) keeps the full planar shape and velocity information modulo orthogonal transformations. Its reciprocal-distance constraints, Gram rank and positivity conditions, and positive shape-motion term specify the real feasibility problem for the remaining configurations. The [flow audit](gram_flow_certificate.json) verifies the conserved quantities with symbolic masses and replays three existing derivative systems exactly. Choosing two independent relative positions as a moving basis reduces the 27-variable Gram model to a 17-variable chart with no rank minors. Export the equal-mass equations with `python3 gram_flow.py --singular /tmp/saari-gram.sing`. Add `--noncollinear-chart` for the smaller system.
+
+For the equal-mass orbit problem the export supplies `noncollinearValue > 0` and 13 `asymmetryValues > 0` tests on squared pair distances. Their strict inequalities select noncollinear, asymmetric states. It suffices to exclude nonrigid states on these charts because any putative nonrigid constant-inertia orbit must pass through one.
+
+The [spin projection](spin_projection.py) uses the strictly positive rotation coefficient of the fourth derivative at any noncentral shape to eliminate the common rotation. It gives six homogeneous equations in three shape-velocity variables, with a discriminant check for a real spin if all linear remainders vanish. Running `python3 spin_projection.py` replays the exact [91-row rank witnesses](spin_projection_certificate.json) at the skew base and the asymmetric examples with equal and unequal masses. This excludes all three fixed geometries through order seven.
 
 ~~~sh
 python3 -m pip install -r requirements-audit.txt

@@ -34,8 +34,8 @@ this family. When all four masses are equal, eight conditions suffice,
 and explicit nonrigid controls show that seven are insufficient.
 For four equal masses at any central configuration, including the
 collinear one, the first nine inertia derivatives force rigid rotation.
-For four equal masses in the invariant parallelogram problem, constant
-inertia throughout an interval forces a relative equilibrium.
+A constant-inertia trajectory of four equal masses with a spatial
+symmetry at every time in an interval is a relative equilibrium.
 
 \section{The derivative test}
 
@@ -1262,6 +1262,84 @@ constraints pair the centered velocity with position and acceleration in
 the mass inner product. They are independent precisely at the noncentral
 configurations.
 
+\section{Trajectories with persistent spatial symmetry}
+\label{sec:persistent-symmetry}
+
+We first give a crossing bound that uses only the constant-inertia
+hypothesis and positive masses. A constant-inertia solution is
+complete in both time directions. Indeed \(U\) and \(T\) are constant,
+the pair distances satisfy \(r_{ij}\ge m_i m_j/U\), and \(I,T\) bound
+positions and velocities. Analyticity extends constant inertia from any
+open time interval along the maximal collision-free solution.
+
+\paragraph{A fixed half-plane cannot retain the same bodies.}
+In the center of mass frame, let \(y_i\) be projection onto a fixed unit
+normal. Suppose a nonempty group \(A\) satisfies \(y_i>0\) for \(i\in A\)
+and \(y_j\le0\) for \(j\notin A\) throughout an interval. Write
+\(B=\sum_{i\in A}m_i y_i>0\) and \(M=\sum_i m_i\). The center of mass
+condition gives \(\sum_{j\notin A}m_jy_j=-B\). Internal forces cancel,
+so with \(R\) an upper bound for all pair distances,
+\[
+ \ddot B=-\sum_{i\in A,\,j\notin A}\frac{m_i m_j(y_i-y_j)}{r_{ij}^3}
+ \le -\frac{M}{R^3}B.
+\]
+For example, one may take \(R^2=I\max_{i<j}(m_i^{-1}+m_j^{-1})\).
+Put \(\kappa=M/R^3\). The derivative of
+\(\arctan(\dot B/(\sqrt\kappa B))\) is at most \(-\sqrt\kappa\).
+Since the arctangent takes values in \((-\pi/2,\pi/2)\), such an interval
+has length at most \(\pi\sqrt{R^3/M}\).
+
+\paragraph{Reflection symmetry for arbitrary positive masses.}
+Suppose a trajectory retains a mass-preserving reflection about a
+possibly moving line over an interval. First let its label permutation
+be fixed. The line passes through the center of
+mass. Its angle \(\theta(t)\) can be chosen smoothly using the normal
+through a reflected pair, or using a pair along the line if the bodies
+are collinear. Write \(q_i=R_{\theta}x_i\) so the reflection acts in a
+fixed line on the \(x_i\). The reflected pairs cancel the angular
+momentum of the \(x_i,\dot x_i\) system. Hence \(L=I\dot\theta\), and
+\(\omega=\dot\theta\) is constant when \(I\) is constant. The rotating
+frame equations are
+\[
+ \ddot x_i+2\omega J\dot x_i-\omega^2 x_i
+   =\frac{1}{m_i}\nabla_i U(x).
+\]
+Among these terms, only \(J\dot x_i\) changes sign under the combined
+reflection and label permutation. Thus \(\omega\dot x_i=0\) for every
+body. At \(\omega\ne0\) the shape is fixed in the rotating frame,
+giving a relative equilibrium.
+
+At \(\omega=0\) the reflection line is fixed. The phase state at any
+interior instant is reflection-invariant, so uniqueness preserves the
+same symmetry for the complete solution. Each off-axis body must stay
+on its original side since reaching the axis would collide with its
+reflected partner. This contradicts the half-plane crossing bound.
+If all bodies lie on the fixed axis, the rightmost body stays rightmost
+and has strictly negative axial acceleration bounded away from zero
+by the upper distance bound \(R\). This contradicts bounded motion.
+If the reflection permutation is initially allowed to vary, the
+finitely many closed time sets specifying the permutation cover the
+interval. One has nonempty interior, where the same argument applies.
+
+\paragraph{Consequence for four equal masses.}
+A nonidentity rotational symmetry of a four-body shape has order two,
+three, or four. These are the antipodal parallelogram, centered equilateral
+triangle, and square cases. A persistent symmetry of order two keeps
+both opposite positions and opposite velocities antipodal, so
+Section~\ref{sec:parallelogram-orbits} applies. The other two are central
+configurations covered by Section~\ref{sec:equal-central}. Together
+with the reflection argument this proves that a four-equal-mass
+constant-inertia trajectory with persistent symmetry is rigid.
+
+In fact a nonrigid candidate can have symmetric or collinear instants
+only at isolated times. If such instants accumulate in a collision-free
+interval, either the signed areas of all triangles of bodies vanish
+identically, or a fixed nonidentity permutation preserves all six squared
+pair distances identically. This follows from analyticity and finiteness
+of the permutations. At a noncollinear point the permutation determines
+a unique orthogonal symmetry and its orientation type is locally
+constant. The preceding arguments then force rigid rotation.
+
 \section{Polynomial flow for the remaining configurations}
 \label{sec:gram-flow}
 
@@ -1338,6 +1416,51 @@ basis covers all noncollinear configurations. The full Gram system also
 covers collinear states. The verifier checks that the chart reproduces
 the full Gram vector field by polynomial substitution with symbolic masses.
 
+\paragraph{Eliminating the common rotation.}
+At a noncentral configuration the first and third derivative constraints
+give a four-dimensional velocity kernel. It contains \(Jq\), the
+infinitesimal common rotation, because \(I,U\) are rotation-invariant.
+Write \(v=\omega Jq+\eta\) with \(\eta\) mass-orthogonal to \(Jq\).
+The shape velocity \(\eta\) has three coordinates. Let \(f_i=\ddot q_i\)
+and \(\|v\|_m^2=\sum_i m_i|v_i|^2\). Using the kinetic energy substitution
+of the projective test, the homogeneous form for \(I^{(4)}/2\) is
+\[
+ H_4(v)=D_q^2U[v,v]+\frac{\|v\|_m^2}{U}\|f\|_m^2.
+\]
+Rotation invariance and homogeneity give \(D_q^2U[Jq,Jq]=-U\).
+Therefore \(H_4=A\omega^2+2B(\eta)\omega+C(\eta)\), where
+\[
+ A=\frac I U\,\big\| f+(U/I)q\big\|_m^2>0
+\]
+at every noncentral configuration. This follows from
+\(\langle q,f\rangle_m=-U\). In particular any nonzero solution of
+the homogeneous equations has \(\eta\ne0\).
+
+Divide each of \(H_5,H_6,H_7\) by \(H_4\) in the spin variable, leaving
+the linear remainders \(P_j(\eta)\omega+Q_j(\eta)\). The division uses
+only powers of the strictly positive \(A\) as denominators. The six
+projected equations are
+\[
+ \begin{split}
+ P_iQ_j-P_jQ_i&=0,\qquad 5\le i<j\le7,\\
+ A Q_j^2-2B P_j Q_j+C P_j^2&=0,\qquad 5\le j\le7.
+ \end{split}
+\]
+If some \(P_j\ne0\), these equations are equivalent to a common root
+with \(\omega=-Q_j/P_j\). If every \(P_j=0\), they force all \(Q_j=0\).
+In that case a complex spin always exists, and a real spin exists
+precisely if \(B^2-AC\ge0\). The projected shape direction is thus on
+\(\mathbb{RP}^2\), with the real discriminant test in the last case.
+
+At the original skew base, the asymmetric co-circular equal-mass
+example, and the same asymmetric shape with masses \((1,2,3,4)\),
+the degree-12 homogeneous matrices for these equations have 91 rows
+and 113 columns. The exact full row minors are respectively \(93,17,35\)
+modulo 101. The verifier \path{spin_projection.py} reconstructs the
+underlying derivatives and spin coefficients. This gives order-seven
+exclusion at all three examples and a smaller projective problem for
+the exceptional shapes.
+
 \paragraph{Finite derivative conditions.}
 Scaling sets \(I=1\) on a constant-inertia orbit. The unresolved
 algebraic feasibility problem is then to impose the Gram and distance
@@ -1345,6 +1468,23 @@ conditions, \(D^j I=0\) through a finite order, and
 \( (MI)(2MT)-M^2L^2>0\). On \(I''=0\) the last expression is
 \(M^2(IU-L^2)\), the shape-motion term. A real exclusion for this system
 would force rigid rotation for the masses covered by that exclusion.
+
+For four equal masses it suffices to exclude states whose positions are
+noncollinear and have no spatial symmetry. Any nonrigid trajectory has
+such a state by Section~\ref{sec:persistent-symmetry}. Noncollinearity is
+the strict positivity of the sum of the principal \(2\times2\) minors
+of \(G\). For symmetry, write \(s_{ij}=e_{ij}^{\mathsf T}G e_{ij}\) and
+require strict positivity of
+\[
+ A_\sigma=\sum_{i<j}(s_{ij}-s_{\sigma(i)\sigma(j)})^2
+\]
+for every nonidentity label permutation \(\sigma\). It suffices to use
+permutations of prime order, because any nonidentity subgroup of the
+permutation group contains such an element. Inverse permutations give
+the same sum. Thus nine order-two and four order-three tests suffice.
+The Singular export supplies these polynomial inequalities alongside the
+physical constraints.
+
 There is a finite set of derivatives sufficient to characterize
 constant inertia. Adjoin \(MI-M\) and successive derivatives of \(MI\)
 to the ideal of Gram rank and reciprocal equations. The ascending

@@ -8,7 +8,7 @@ formal identities and replay fixed-geometry inertia equations exactly.
 import argparse
 from dataclasses import dataclass
 from functools import lru_cache
-from itertools import combinations, combinations_with_replacement
+from itertools import combinations, combinations_with_replacement, permutations
 import json
 from math import factorial
 from pathlib import Path
@@ -44,6 +44,28 @@ def symmetric(entries):
 
 def trace_product(first, second):
     return sum(first[i][j]*second[j][i] for i, j in ORDERED)
+
+
+def asymmetric_shape_conditions(gram):
+    """Return polynomials that are positive at asymmetric noncollinear shapes."""
+    noncollinear = sum(gram[i][i]*gram[j][j] - gram[i][j]**2
+                       for i, j in combinations(range(3), 2))
+    squared = {(i, j): gram[i][i] if j == 3 else gram[i][i] + gram[j][j] - 2*gram[i][j]
+               for i, j in PAIRS}
+    identity = tuple(range(4))
+    conditions = []
+    # A nontrivial permutation group contains an element of prime order.
+    # For four bodies those orders are two and three. Inverse pairs give
+    # identical sums of squared distance differences.
+    for permutation in permutations(identity):
+        inverse = tuple(permutation.index(i) for i in identity)
+        if permutation == identity or permutation > inverse:
+            continue
+        square = tuple(permutation[i] for i in permutation)
+        if square in (identity, inverse):
+            conditions.append(sum((squared[i, j] - squared[tuple(sorted((permutation[i], permutation[j])))])**2
+                                  for i, j in PAIRS))
+    return noncollinear, tuple(conditions)
 
 
 @dataclass(frozen=True)
@@ -123,6 +145,7 @@ class GramFlow:
 
         variables = ",".join(map(str, self.ring.gens))
         total_mass = sum(self.masses)
+        noncollinear, asymmetric = asymmetric_shape_conditions(self.gram)
         planar_constraints = (f"list nonnegativeValues={expressions(nonnegative)};\n"
                               f"ideal rankEquations={expressions(minors)};\n") if minors else ""
         return (f"ring phase=0,({variables}),dp;\n"
@@ -135,6 +158,9 @@ class GramFlow:
                 f"poly unitInertia=scaledInertia-({expression(total_mass)});\n"
                 "// Search for nonrigid normalized states with unitInertia=0 and shapeDefect>0.\n"
                 f"poly shapeDefect={expression(self.inertia*self.kinetic_norm-self.angular_momentum_squared)};\n"
+                "// The equal-mass orbit problem suffices with these additional strict inequalities.\n"
+                f"poly noncollinearValue={expression(noncollinear)};\n"
+                f"list asymmetryValues={expressions(asymmetric)};\n"
                 f"list flowRates={expressions(self.rates)};\n")
 
 
@@ -296,6 +322,29 @@ def reproduce_witness(path):
     return {"source": path.name, "last_derivative": order, "free_velocities": len(variables)}
 
 
+def audit_shape_conditions():
+    examples = (
+        ("asymmetric", ((0, 0), (1, 0), (0, 2), (3, 4)), True, True),
+        ("collinear", ((0, 0), (1, 0), (3, 0), (11, 0)), False, True),
+        ("square", ((1, 1), (-1, 1), (-1, -1), (1, -1)), True, False),
+        ("reflection", ((0, 0), (3, 0), (-1, 2), (-1, -2)), True, False),
+        ("equilateral_center", ((0, 0), (1, 0), (-sp.Rational(1, 2), H/2),
+                                (-sp.Rational(1, 2), -H/2)), True, False),
+    )
+    records = []
+    for label, raw, noncollinear, asymmetric in examples:
+        points = tuple(map(sp.Matrix, raw))
+        relative = tuple(point - points[3] for point in points[:3])
+        gram = tuple(tuple(left.dot(right) for right in relative) for left in relative)
+        area, values = asymmetric_shape_conditions(gram)
+        require(len(values) == 13 and (sp.simplify(area) > 0) == noncollinear
+                and all(sp.simplify(value) > 0 for value in values) == asymmetric,
+                f"The exact shape conditions failed on the {label} example")
+        records.append({"configuration": label, "noncollinear": noncollinear,
+                        "all_prime_order_permutations_broken": asymmetric})
+    return records
+
+
 def audit():
     symbolic = build_flow(None)
     symbolic.verify_identities()
@@ -314,7 +363,8 @@ def audit():
     cases.append({"source": "central_triangle.py", "last_derivative": 8, "free_velocities": len(VARIABLES)})
     return {"schema": 1, "formal_identities_with_symbolic_masses": True,
             "gram_state_variables": STATE_DIMENSION, "noncollinear_chart_variables": 11+len(PAIRS),
-            "noncollinear_pullback_verified_with_symbolic_masses": True, "reproduced_jet_cases": cases}
+            "noncollinear_pullback_verified_with_symbolic_masses": True, "reproduced_jet_cases": cases,
+            "shape_condition_examples": audit_shape_conditions()}
 
 
 def main():

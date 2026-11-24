@@ -20,5 +20,32 @@
       "last_derivative": 8,
       "free_velocities": 5
     }
+  ],
+  "shape_condition_examples": [
+    {
+      "configuration": "asymmetric",
+      "noncollinear": true,
+      "all_prime_order_permutations_broken": true
+    },
+    {
+      "configuration": "collinear",
+      "noncollinear": false,
+      "all_prime_order_permutations_broken": true
+    },
+    {
+      "configuration": "square",
+      "noncollinear": true,
+      "all_prime_order_permutations_broken": false
+    },
+    {
+      "configuration": "reflection",
+      "noncollinear": true,
+      "all_prime_order_permutations_broken": false
+    },
+    {
+      "configuration": "equilateral_center",
+      "noncollinear": true,
+      "all_prime_order_permutations_broken": false
+    }
   ]
 }
