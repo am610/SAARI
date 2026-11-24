@@ -12017,6 +12017,280 @@ $s$, the other four simple pairs can supply
 at most eight polar incidences for the zero
 triangle. Hence $3s\le8$ and $s\le2$.
 
+\section{No distance vanishes at infinity at degree twenty}
+\label{sec:degree-twenty-finite-zeros}
+
+Set all four masses to one. By the preceding
+section the degree-twenty infinity divisor
+consists of five simple pairs. We first exclude
+stars without zeros, then exclude the pairs
+where a zero triangle accompanies a pole star.
+There can be at most one complementary
+two-pole pair throughout.
+
+\paragraph{Restrictions from the complementary sums.}
+If there were two complementary two-pole
+pairs, some group would be bounded at both.
+The equality of its limiting lengths and
+first derivatives gives eight zeros of their
+difference and pole degree at most six. They
+would therefore agree identically. Such a group
+cannot be polar at any simple pair. A star
+splits the group and a complementary support or
+cycle has polar ratio $i$, $-i$ or $-1$, never
+one. Both distances would be constant.
+
+There cannot be two stars without zeros. They
+have at least one common bounded edge. Its
+distance differs from $3/U$ by $O(z^2)$ at
+both of them, forcing a constant by the same
+pole degree bound. This fixed value rules out
+any pair with zeros and forces every simple
+pair to be a star. Among five centers at
+least two coincide, making all three distances
+of their bounded triangle constant.
+
+Suppose there is exactly one star without
+zeros, centered at $4$. If all other pairs
+have no zeros, there are $t\le1$ complementary
+pairs and $f=4-t\ge3$ cycles. Since $J=9$, all
+cycles have coincident leading centers and
+$W(0)=0$. Each cycle contributes two zeros
+of group sums when counted once per conjugate
+pair. The star contributes three poles and the
+complementary pairs at most $t$ to these sums.
+The inequality $2f\le3+t$ fails.
+
+If there is a zero pair in the presence of this
+star, its order is one, since order two with
+$J=9$ would give $K=36<54$. Thus $K=81$.
+These invariants exclude complementary pairs
+and cycles, as in
+Section~\ref{sec:degree-sixteen-infinity-zero-global}.
+All other four pairs must carry zero triangles.
+Let $m_{ij}$ count their centers incident to
+edge $ij$ and let $e_{ij}$ be one when $ij$
+is incident to $4$, zero otherwise. The finite
+zero degree of the edge is
+$2(e_{ij}+2m_{ij}-4)$, so $m_{ij}\ge2$.
+Since complementary edges have incidences
+summing to four, $m_{ij}=2$ for every edge.
+All finite zeros are therefore on the three
+edges incident to $4$, with degree two each.
+At a finite point they cannot give a single
+zero, a complementary pair or a triangle. A
+star of three zeros is impossible by the null
+separation graph, as in
+Section~\ref{sec:finite-complex-limits}.
+This excludes the last star without zeros.
+
+\paragraph{The number of zero pairs.}
+Suppose there are $q\ge1$ zero pairs. Their
+order is the same by the angular ratio, and
+they give $J\ge K/9\ge6$. The other pairs are
+complementary or cycles with coincident leading
+centers and $W(0)=0$. Let their counts be
+$t\le1$ and $f=5-q-t$. At every cycle the two
+polar group sums vanish. The possible poles
+of all group sums are supplied by the zero
+pairs and complementary pairs. Counting once
+per conjugate pair gives $2f\le3q+t$.
+For $q=1$ this fails. Two zero triangles have
+a common edge, and order two at both pairs
+would give that edge at least eight zeros
+with at most six poles. Thus the shared order
+is one and $K=9J$.
+
+A complementary pair cannot now coexist with a
+cycle. At $K=9J$, the complementary invariant
+polynomial in the preceding section, after division
+by $J$ and a nonzero constant, is
+$J^3-88J^2-496J-4608$. The coincident-cycle
+equations after eliminating the bounded length
+sum and dividing by $4J$ give
+$4J^3-44J^2-31J-36$. Their resultant is
+$25869282856704$, nonzero as checked in
+\path{distance_curve_degree.py}.
+
+\paragraph{Four or five zero pairs.}
+Write $m$ for the number of zero stars with
+center incident to a given edge and $a$ for
+the number of no-zero pairs where its group
+is polar. That edge has finite zero degree
+$2(2m+a-q)$. Its companion has the same
+formula with $m$ replaced by $q-m$. For
+$q=5$, both would require $m,q-m\ge3$,
+which is impossible. For $q=4$ we have
+$a\le1$, so both require $m=2$. Each edge
+has finite zero degree $2a$.
+
+At the sole remaining pair, the complementary
+groups bounded there therefore have constant
+products. Each of their two distances has
+opposite zero and pole divisors on the four
+zero pairs, and has no other zeros or poles.
+The products are positive on the physical arc.
+If the sole pair is complementary, the two
+bounded groups have equal lengths within each
+group there. Each partial potential then takes
+the value $2/\sqrt{P}$ for the corresponding
+constant product $P$, the minimum on the
+physical arc. These values already sum to
+$U$, though the polar group contributes
+strictly more than zero on the physical arc.
+
+If the sole pair is a cycle, the two polar
+partial potentials vanish to order at least
+three there. Their sums vanish and each
+product has a double pole. The bounded group
+has constant product, so its sum differs
+from its limiting value by $O(z^3)$, using
+the constant total potential. The two bounded
+lengths are distinct because $W(0)=0$ and
+$K\ge54$. A change in either length with
+constant product changes their sum to first
+order at those limits. Each bounded length
+therefore differs from its real limit by
+$O(z^3)$. It has degree four, incompatible
+with the six zeros after subtracting its
+limit. Thus $q=4$ is impossible.
+
+\paragraph{Three zero pairs.}
+The two no-zero pairs must be cycles. For
+each group the nonnegativity of the two
+finite degrees $2(2m+a-3)$ and $2(2(3-m)+a-3)$
+forces $a\ge1$. The three counts are $(2,1,1)$.
+For any edge the mixed incidence $m$ is one
+or two, so the three star centers are distinct.
+Among the triangle edges on those three
+centers, each has $m=2$ and finite degree
+$2(a+1)$. Each companion has $m=1$ and
+finite degree $2(a-1)$.
+
+The only finite zeros are simple triangular
+or shared complementary zeros. The exceptional
+four-zero case would need three edges with
+finite zero degree at least six, at a nonreal
+conjugate pair. Only one edge has that degree.
+The other degree-dependent case would need
+zero order nine, while all degrees are at
+most eight. In each of the groups with $a=1$
+all four finite zeros are on one triangle
+edge and must be triangular. There are exactly
+four triangles since these groups supply no
+more zeros. The group with $a=2$ therefore
+has two shared double-zero points. Its sum
+vanishes twice at those points and also at
+both no-zero cycles, for at least eight zeros.
+Its poles are only at the three zero pairs,
+for degree at most six.
+
+\paragraph{Two zero pairs.}
+The three other pairs are cycles. Every group
+sum has poles only at the two zero pairs, and
+zeros at each cycle where the group is polar.
+Each group can therefore be polar at at most
+two cycles, and all must be polar at exactly
+two. If the two zero pairs have the same
+center, the finite degrees are eight on its
+star and zero elsewhere, again an impossible
+finite zero graph. Thus the centers are distinct,
+say $1,2$. The edge $12$ has eight finite
+zeros, its companion $34$ has none, and each
+other edge has four. The finite zeros are
+simple, by the same degree argument as above.
+Only $12$ could have finite zero degree at
+least six, and no distance has degree nine.
+All eight zeros of $12$ are triangular, so
+there are eight triangles and no shared zeros.
+
+For group $j$ write $P_j$ for the product,
+$h_j$ for the sum and $D_j$ for the two
+cycles where it is polar. The product has
+divisor $\mathcal T-2D_j$ for the triangular
+divisor $\mathcal T$. The sum has divisor
+$D_j-A-B$ for the two zero pairs $A,B$.
+Thus the three functions $P_j h_j^2$ have
+the same divisor and positive real ratios.
+At either zero pair, denote by $a_i$ the
+leading signed pole of a star edge and by
+$b_i$ the leading zero of its companion.
+The three leading coefficients of $P_j h_j^2$
+are $a_i^3 b_i$, so these would also have
+positive real ratios.
+
+To see the force obstruction, put $u_i=1/b_i$.
+The leading force cancellation in the triangle
+makes $u_i^3 X_i$ the same for all $i$, where
+$X_i$ is the oriented leading circular difference
+on the edge opposite vertex $i$. In fact the
+three oriented force terms have zero difference
+at each vertex. The leading triangle coordinates
+are proportional to $a_i^2$ by the polar squares.
+Solving their difference equations in the triple
+center shows that the $a_i^2$ are proportional to
+$b_k^3-b_j^3$ for cyclic $(i,j,k)$.
+
+Normalize the reciprocal roots to
+$u_1=1$, $u_2=-1/2+iy$, $u_3=\overline{u_2}$,
+as allowed by $\sigma_2^3=-3\sigma_3^2$.
+With $\xi=|u_2|^2$ we have
+$(1-\xi)^3=3\xi^2$ and $y^2=\xi-1/4$.
+The sum of the three inverse cubes is zero,
+so $b_2^3=-1/2+iv$ with
+$v=y(\xi-1)/\xi^3\ne0$.
+Up to a common nonzero factor,
+$(a_1^3b_1)^2=(-2iv)^3$ is purely imaginary,
+while $(a_2^3b_2)^2=(3/2+iv)^3/u_2^2$.
+Multiplying the real part of the latter
+by $\xi^{11}$ and reducing modulo the
+equation for $\xi$ gives
+$-3(128\xi^2-94\xi+17)/2$.
+Its resultant with $(1-\xi)^3-3\xi^2$ is
+nonzero. The two squares cannot have real
+ratio. This contradicts the product-sum
+divisors and excludes the last zero pairs.
+
+\paragraph{The remaining no-zero supports.}
+If there is one complementary pair, at least
+one of the four cycles has different leading
+centers. Otherwise every cycle would have
+$W(0)=0$ because the complementary invariant
+has $J>3/2$. The groups bounded at the
+complementary pair would have sums with no
+poles, but they vanish at any cycle where
+they are polar. They must be polar somewhere
+to avoid constant distances. Once one cycle
+has different leading centers, the invariant
+elimination for $J=1+\beta+5\beta^2/8$ in
+Section~\ref{sec:high-multiplicity-pole-bounds}
+excludes any coincident-center cycle.
+
+If there is no complementary pair, there
+must still be a cycle with different leading
+centers. With five coincident-center cycles
+all group sums would be constant. They cannot
+vanish, so at every cycle $W(0)$ would be
+nonzero and $J$ would be zero or $3/2$. A
+group bounded at any pair would have constant
+sum $4/U$ or $1/U$, again contradicting the
+physical potential. Thus $J$ is the value of
+the different-center cycle. Any coincident
+cycle then gives two zeros of group sums,
+counting once per conjugate pair. A cycle
+with different leading centers contributes
+two poles. At most two cycles can therefore
+have coincident leading centers.
+
+If all five cycles have different leading
+centers, the limiting bounded sum is the same
+at every pair. A group polar at only one or two
+pairs would have more zeros after subtracting
+that sum than its pole degree. No group can
+be bounded everywhere, so all are polar at
+least three times. Their multiplicities are
+then $(4,3,3)$.
+
 \section{Bounds on the orders of distance zeros at infinity}
 \label{sec:extremal-infinity-zero-orders}
 

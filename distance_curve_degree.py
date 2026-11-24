@@ -872,6 +872,31 @@ def verify_higher_multiplicity_pole_balances():
             "the fast cubic has one real root while the slow cubic has three")
 
 
+def verify_degree_twenty_zero_pair_exclusions():
+    angular, bounded_sum = symbols("angular bounded_sum")
+    complementary = angular**3-88*angular**2-496*angular-4608
+    cycle = resultant(bounded_sum**2-2*bounded_sum-18*angular,
+                     (2*angular-bounded_sum)**2-4*bounded_sum, bounded_sum)
+    reduced_cycle = cancel(cycle/(4*angular))
+    require(expand(reduced_cycle-(4*angular**3-44*angular**2-31*angular-36)) == 0
+            and resultant(complementary, reduced_cycle, angular) == 25869282856704,
+            "a simple zero pair precludes simultaneous complementary and four-pole supports")
+
+    magnitude = symbols("magnitude")
+    imaginary_square = magnitude-Rational(1, 4)
+    imaginary_ratio = (magnitude-1)/magnitude**3
+    real_coefficient = ((Rational(27, 8)-Rational(9, 2)*imaginary_square*imaginary_ratio**2)
+                        *(Rational(1, 2)-magnitude)
+                        -(Rational(27, 4)*imaginary_ratio
+                          -imaginary_square*imaginary_ratio**3)*imaginary_square)
+    scaled_coefficient = cancel(real_coefficient*magnitude**9)
+    phase_constraint = (1-magnitude)**3-3*magnitude**2
+    reduced_coefficient = -Rational(3, 2)*(128*magnitude**2-94*magnitude+17)
+    require(rem(scaled_coefficient-reduced_coefficient, phase_constraint, magnitude) == 0
+            and resultant(scaled_coefficient, phase_constraint, magnitude) == -Rational(7047, 8),
+            "the squares of the polar-cube times zero coefficients cannot all have real ratios")
+
+
 def verify_degree_sixteen_infinity_zero_supports():
     x = symbols("x")
     product_of_ratios = x*(1-x)
@@ -942,5 +967,6 @@ if __name__ == "__main__":
     verify_repeated_star_limits()
     verify_repeated_complementary_poles()
     verify_higher_multiplicity_pole_balances()
+    verify_degree_twenty_zero_pair_exclusions()
     verify_degree_sixteen_infinity_zero_supports()
     print("Verified the pole and zero restrictions, planar identities, and finite coincidence counts.")

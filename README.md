@@ -76,6 +76,8 @@ For four equal masses, at a star of three poles of common order `n` the three bo
 
 **The degree-twenty infinity divisor must be reduced.** In the last single double pair case, two distances give an explicit degree-two map. The real root counts of their cubic numerators determine how its involution exchanges two triangle labels, which contradicts the limits of the other distances. The five remaining infinity pairs are simple and any zeros there have order at most two.
 
+**All distance zeros at degree twenty are finite.** The five simple infinity pairs have two or four poles, with at most one two-pole pair. If a two-pole pair is present, the other four are cycles with different leading centers. Without a two-pole pair there are five cycles, at most two with coincident leading centers.
+
 At every real collision-free shape with positive masses, the homogenized inertia equations through order 59 exclude all nonzero complex velocity directions with zero kinetic quadratic form. This makes the complex velocity fiber finite, including at rank loss. The [affine-line verifier](affine_line_potential.py) checks the Wronskian degree bound used in the proof.
 
 For any positive masses, **any two fixed pair distances** force a constant-inertia trajectory to be rigid. For disjoint pairs the proof uses the fixed distance between the pair centers and the complex limits of the relative angles. For pairs that share a body it uses the radial equations of the two fixed rods to rule out angular poles and cancellation of the potential at complex infinity. The [disjoint-pair verifier](fixed_disjoint_pairs.py) and [adjacent-pair verifier](fixed_adjacent_pairs.py) check the respective coordinates and force identities.
