@@ -25,8 +25,8 @@ There is a proper real algebraic subset of the positive mass space
 outside which every collision-free planar Newtonian four-body solution
 with constant moment of inertia is a relative equilibrium.
 This holds for all shapes at each mass vector outside that subset.
-In the doubly repeated family $(a,a,b,b)$ it also holds outside
-finitely many ratios $b/a$, including ratio four.
+The conjecture also holds for every mass vector in the doubly
+repeated family $(a,a,b,b)$ with $a,b>0$.
 
 \medskip
 \noindent The complex algebraic closure of the six squared distances
@@ -12070,19 +12070,17 @@ out the other ordering and proves
 $\nu=n$. The two rational identities
 are checked in \path{cycle_invariants.py}.
 
-\section{Doubly repeated masses outside finitely many ratios}
+\section{Doubly repeated masses at every positive ratio}
 \label{sec:doubled-mass-saari}
 
 For masses $(a,a,b,b)$ the conjecture holds
-outside finitely many positive ratios $b/a$.
-In particular it holds at ratio four.
+at every positive ratio $b/a$.
 For $a=b$ it was proved separately.
 For $a\ne b$, an infinity point with
 equal masses in each of its two bounded
 pairs has the unique bounded partition
-$(a,a)\mid(b,b)$. We show that outside
-finitely many ratios the other two
-partitions cannot occur. Then the two
+$(a,a)\mid(b,b)$. We show that the
+other two partitions cannot occur. Then the two
 equal-mass distances are bounded at
 every infinity point and are constant
 on the signed-distance curve. The
@@ -12292,25 +12290,90 @@ parameters tending to the sample
 would give a solution at the
 sample, which was excluded.
 
-\paragraph{Algebraic consequences.}
+\paragraph{Exclusion at every positive doubled-mass ratio.}
 For the family $(a,a,b,b)$ use the
 parameter $\lambda=\sqrt{b/a}$
 and the mixed pairing with
-$\beta=4^{1/3}$. Its necessary
-coefficient equations, after
-clearing denominators and adjoining
-$q^{-1}$ with $q q^{-1}=1$, form
-an algebraic system over $\mathbb C$.
-Its projection to the $\lambda$
-line is constructible. A
-constructible subset of an affine
-line is finite or cofinite, and
-the projection misses a
-neighborhood of $\lambda=2$.
-It is therefore finite. Combined
-with the fixed-pair argument, this
-proves the doubled-mass assertion.
+$\beta=4^{1/3}$. The recurrence
+through order five takes place in
+$\mathbb Q(i,\beta)[C,q,q^{-1},\lambda,\lambda^{-1},
+(1+\lambda^2)^{-1}]$. The verifier
+\path{doubled_mass_elimination.py}
+constructs the exact polynomials
+from the recurrence and checks
+the following univariate eliminations
+with Singular.
 
+Clear the denominators of the
+order-three inertia equation to
+write it as $c_0+c_1 C=0$. A
+power of $q$ is the only dependence
+of $c_1$ on $q$. The greatest common
+divisor of its remaining coefficient
+and its coefficient conjugate has
+only factors from
+$\lambda(\lambda^2-1)(\lambda^2+1)$.
+Hence $c_1$ is nonzero on the real
+parameter range $\lambda>0$,
+$\lambda\ne1$, $q\ne0$.
+Substitute $C=-c_0/c_1$ in
+the higher equations and clear
+its denominator.
+
+If one or both rows have opposite
+signs, let $e_j$ be one on those
+rows and zero otherwise. The
+fast compatibility equation is
+\[
+ q^2=\frac{A}{B},\qquad
+ A=-\beta^2(e_1-i\lambda^3 e_2),
+ \qquad B=3(e_1+i\lambda^5 e_2).
+\]
+The leading coefficient of the
+cleared compatibility equation
+is nonzero on the same parameter
+range, by the same conjugate
+divisor check. Also $B\ne0$
+there. Reduce the order-four
+inertia polynomial modulo
+$Bq^2-A$ and clear powers of $B$.
+The resulting equation has
+the form $f_0+qf_1=0$. Thus
+$Bf_0^2-Af_1^2=0$. In each of the
+three sign cases the common
+divisor of this polynomial and
+its coefficient conjugate is
+nonzero and has only factors
+from $\lambda(\lambda^2-1)(\lambda^2+1)$.
+This excludes the three cases.
+
+If both rows have uniform signs,
+the fast compatibility equation
+vanishes identically. In each of
+the order-four and order-five
+inertia polynomials remove its
+lowest power of $q$ and the
+common divisor of its coefficients
+in $\mathbb Q(i,\beta)[\lambda]$.
+The removed coefficient divisors
+have no zeros in our parameter
+range, by the conjugate divisor
+check. The resultant in $q$ of
+the remaining two polynomials
+and the coefficient conjugate
+of that resultant have a nonzero
+common divisor with only factors
+from $\lambda(\lambda^2-1)(\lambda^2+1)$.
+Here $\lambda$ is real, so any
+zero of a polynomial is also a
+zero of its coefficient conjugate.
+Hence the two inertia polynomials
+have no common admissible root.
+This excludes both mixed bounded
+partitions at every unequal
+positive ratio and completes the proof.
+
+\paragraph{Consequence for arbitrary masses.}
 For general masses the same
 coefficient system shows that
 the different-center index pair

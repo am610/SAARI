@@ -1,10 +1,9 @@
-"""Replay the matched 2:1 cycle obstruction at masses (1, 1, 4, 4).
+"""Construct the exact matched 2:1 cycle inertia coefficients.
 
-Both bounded binaries are assumed to have masses (1, 4). Construct their
-Newton series and the center series through degree five. Exact univariate
-gcds exclude the four crossing sign cases after the degree-three inertia
-equation eliminates the center constant. The support of the first
-remaining Laurent condition checks the compactness argument near this ratio.
+Both bounded binaries have masses (1, lambda**2). Construct their Newton
+series and the center series through degree five with lambda symbolic.
+Running this file evaluates the four sign certificates at lambda=2.
+The full positive-ratio elimination is in doubled_mass_elimination.py.
 """
 
 from itertools import product
@@ -17,21 +16,28 @@ from rectangle_pilot import require
 
 BETA = sp.root(4, 3)
 FIELD = sp.QQ.algebraic_field(sp.I, BETA)
-RING, CENTER, Q, Q_INVERSE = ring("C q qi", FIELD)
+RING, CENTER, Q, Q_INVERSE, MASS_ROOT, INVERSE_ROOT, INVERSE_SUM = ring(
+    "C q qi lambda_root inverse_root inverse_sum", FIELD, order="grevlex")
 ZERO, ONE = RING.zero, RING.one
 RADIUS = RING.ground_new(FIELD.from_sympy(BETA))
-ROW_TWO_ROOT = RING.ground_new(FIELD.from_sympy(sp.I/2))
-RELATION = Q*Q_INVERSE-1
-MASSES = (sp.Rational(1), sp.Rational(4))
+IMAGINARY = RING.ground_new(FIELD.from_sympy(sp.I))
+VARIABLES = (CENTER, Q, Q_INVERSE, MASS_ROOT, INVERSE_ROOT, INVERSE_SUM)
+RELATIONS = (Q*Q_INVERSE-1, MASS_ROOT*INVERSE_ROOT-1,
+             (1+MASS_ROOT**2)*INVERSE_SUM-1)
+REDUCTION = tuple(RING.from_expr(value) for value in
+                  sp.groebner([value.as_expr() for value in RELATIONS],
+                              *(value.as_expr() for value in VARIABLES), domain=FIELD, order="grevlex"))
+MASSES = (ONE, MASS_ROOT**2)
 TOTAL = sum(MASSES)
-REDUCED = MASSES[0]*MASSES[1]/TOTAL
+REDUCED = MASSES[1]*INVERSE_SUM
+INVERSE_REDUCED = 1+INVERSE_ROOT**2
 CENTER_REDUCED = TOTAL/2
-GRAVITY = 4/TOTAL
-OFFSETS = (MASSES[1]/TOTAL, -MASSES[0]/TOTAL)
+GRAVITY = 4*INVERSE_SUM
+OFFSETS = (REDUCED, -INVERSE_SUM)
 
 
 def reduce_laurent(value):
-    return RING(value).rem([RELATION])
+    return RING(value).rem(REDUCTION)
 
 
 def product_coefficient(left, right, order):
@@ -57,24 +63,32 @@ def forces_at_order(fast, slow, center, order, signs):
     outer = [ZERO, ZERO]
     for i, j in product(range(2), repeat=2):
         alpha, offset = OFFSETS[i], OFFSETS[j]
-        root = (ONE if i == 0 else ROW_TWO_ROOT)*(1 if j == 0 else signs[i])
+        sign = 1 if j == 0 else signs[i]
+        inverse_square = ONE if i == 0 else -MASS_ROOT**2
+        inverse_cube0 = (ONE if i == 0 else IMAGINARY*MASS_ROOT**3)*sign
         plus = [reduce_laurent(alpha*fast[0][k]-(offset*slow[0][k-1] if k else ZERO)
                                -(center[0][k-2] if k >= 2 else ZERO))
                 for k in range(order)]
         minus = [reduce_laurent(-center[1][k]+(alpha*fast[1][k-2] if k >= 2 else ZERO)
                                 -(offset*slow[1][k-1] if k else ZERO))
                  for k in range(order)]
-        square = [reduce_laurent(product_coefficient(plus, minus, k)/root**2) for k in range(order)]
+        square = [reduce_laurent(product_coefficient(plus, minus, k)*inverse_square) for k in range(order)]
         cube = inverse_cube(square)
-        weight = GRAVITY*MASSES[i]*MASSES[j]/root**3
+        weight = GRAVITY*inverse_cube0
         for axis, component in enumerate((plus, minus)):
             fast_shift, center_shift = (3, 1) if axis == 0 else (1, 3)
             if order >= fast_shift:
-                binary[0][axis] -= weight*alpha*product_coefficient(component, cube, order-fast_shift)/REDUCED
+                fast_weight = weight*MASSES[j]*(1 if i == 0 else -1)
+                binary[0][axis] -= reduce_laurent(
+                    fast_weight*product_coefficient(component, cube, order-fast_shift))
             if order >= 2:
-                binary[1][axis] += weight*offset*product_coefficient(component, cube, order-2)/REDUCED
+                slow_weight = weight*MASSES[i]*(1 if j == 0 else -1)
+                binary[1][axis] += reduce_laurent(
+                    slow_weight*product_coefficient(component, cube, order-2))
             if order >= center_shift:
-                outer[axis] += weight*product_coefficient(component, cube, order-center_shift)/CENTER_REDUCED
+                center_weight = 2*INVERSE_SUM*weight*MASSES[i]*MASSES[j]
+                outer[axis] += reduce_laurent(
+                    center_weight*product_coefficient(component, cube, order-center_shift))
     return [[reduce_laurent(value) for value in force] for force in binary], outer
 
 
@@ -83,13 +97,13 @@ def inertia_at_order(fast, slow, center, order):
     return reduce_laurent(REDUCED*binary+CENTER_REDUCED*product_coefficient(*center, order))
 
 
-def inertia_constraints(signs):
-    p = -ONE*TOTAL/MASSES[1]
-    fast = [[p], [ONE/p]]
+def inertia_constraints(signs, maximum_order=5):
+    p, inverse_p = -INVERSE_REDUCED, -REDUCED
+    fast = [[p], [inverse_p]]
     slow = [[Q], [RADIUS**2*Q_INVERSE]]
     center = [[CENTER], [ONE]]
     results = {}
-    for order in range(1, 6):
+    for order in range(1, maximum_order+1):
         for component in fast+slow+center:
             component.append(ZERO)
         forces, outer = forces_at_order(fast, slow, center, order, signs)
@@ -100,7 +114,7 @@ def inertia_constraints(signs):
         for pair in ((1, 0) if order == 2 else (0, 1)):
             index = (2, 1)[pair]
             series = (fast, slow)[pair]
-            inverse_constants = ((ONE/p, p), (Q_INVERSE, Q/RADIUS**2))[pair]
+            inverse_constants = ((inverse_p, p), (Q_INVERSE, Q/RADIUS**2))[pair]
             f, g = (reduce_laurent(force*inverse) for force, inverse
                     in zip(forces[pair], inverse_constants, strict=True))
             off_diagonal = -sp.Rational(3, 2)*index**2
@@ -108,7 +122,8 @@ def inertia_constraints(signs):
             d = -order*(order+2*index)+off_diagonal
             if order == index:
                 square0 = (ONE, RADIUS**2)[pair]
-                amplitude_sum = -inertia_at_order(fast, slow, center, order)/(REDUCED*square0)
+                amplitude_sum = reduce_laurent(
+                    -inertia_at_order(fast, slow, center, order)*INVERSE_REDUCED/square0)
                 large = reduce_laurent((f-off_diagonal*amplitude_sum)/(a-off_diagonal))
                 small = reduce_laurent(amplitude_sum-large)
                 results[f"resonance {order}"] = reduce_laurent(off_diagonal*large+d*small-g)
@@ -122,11 +137,6 @@ def inertia_constraints(signs):
     return results
 
 
-def substitute_center(value, center_value):
-    return reduce_laurent(sum(RING.ground_new(coefficient)*center_value**i*Q**j*Q_INVERSE**k
-                              for (i, j, k), coefficient in value.items()))
-
-
 def to_polynomial(value, variable):
     require(bool(value), "Elimination uses a nonzero Laurent polynomial")
     lowest = min(j-k for _, j, k in value)
@@ -136,15 +146,33 @@ def to_polynomial(value, variable):
 
 
 def verify_matched_binary_cycles():
+    sample_ring, center, amplitude, inverse_amplitude = ring("C q qi", FIELD)
+    relation = amplitude*inverse_amplitude-1
+    mass_root = FIELD.convert(2)
+    inverse_root = FIELD.convert(sp.Rational(1, 2))
+    inverse_sum = FIELD.convert(sp.Rational(1, 5))
+
+    def specialize(value):
+        result = sample_ring.zero
+        for (i, j, k, mass, inverse, total), coefficient in value.items():
+            term = coefficient*mass_root**mass*inverse_root**inverse*inverse_sum**total
+            result += sample_ring.ground_new(term)*center**i*amplitude**j*inverse_amplitude**k
+        return result.rem([relation])
+
+    def substitute_center(value, center_value):
+        result = sum(sample_ring.ground_new(coefficient)*center_value**i*amplitude**j*inverse_amplitude**k
+                     for (i, j, k), coefficient in value.items())
+        return result.rem([relation]) if result else sample_ring.zero
+
     variable = sp.Symbol("q")
     for signs in product((-1, 1), repeat=2):
-        equations = inertia_constraints(signs)
+        equations = {name: specialize(value) for name, value in inertia_constraints(signs).items()}
         require(not equations["resonance 1"], "The first-order slow correction is compatible")
         center_equation = equations["inertia 3"]
         linear = {powers: value for powers, value in center_equation.items() if powers[0]}
         require(set(linear) == {(1, 0, 0)}, "The third inertia equation determines the center")
-        coefficient = RING.ground_new(linear[1, 0, 0])
-        value = -(center_equation-coefficient*CENTER)/coefficient
+        coefficient = sample_ring.ground_new(linear[1, 0, 0])
+        value = -(center_equation-coefficient*center)/coefficient
         equations_at_center = [substitute_center(equations[name], value)
                                for name in ("resonance 2", "inertia 4", "inertia 5")]
         if signs == (1, 1):

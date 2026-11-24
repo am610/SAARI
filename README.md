@@ -2,7 +2,7 @@
 
 **The manuscript proves the planar Newtonian four-body Saari conjecture for generic positive masses and for all masses in an open neighborhood of equality.** Generic means outside a proper algebraic subset of the mass space. For every mass vector covered by either result, all collision-free solutions with constant moment of inertia are relative equilibria. The remaining cases lie on the exceptional algebraic subset outside the neighborhood of equality.
 
-The conjecture also holds for the doubly repeated family `(a,a,b,b)` outside finitely many ratios `b/a`, including ratio four. The [matched binary verifier](matched_binary_cycles.py) replays the fifth-order Laurent calculation at `(1,1,4,4)`.
+The conjecture also holds for the doubly repeated family `(a,a,b,b)` at every positive ratio `b/a`. The [ratio verifier](doubled_mass_elimination.py) builds the Laurent coefficients with the ratio symbolic and checks the resulting polynomial eliminations with Singular.
 
 The [working manuscript](main.tex) gives the proof through algebraic dimension, complex boundary geometry, and the binary Newton equations. The exact calculations below also record the finite-order results. At every nonsquare rectangle or rhombus of equal masses, no centered real planar velocity satisfies the first ten inertia conditions. At the square, the first four conditions force circular rigid rotation. The order-seven analytic determinant excludes an open dense subset of the joint shape and mass space.
 
