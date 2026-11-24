@@ -10982,12 +10982,9 @@ $4$ and $2$, and potential conservation, give
  u^3=v^3=-(m_2+m_3)/m_4,\qquad
  m_2m_3+m_4(m_2u+m_3v)=0 .
 \]
-These conditions require a proper algebraic
-mass restriction. In fact $v=\zeta u$ for
-$\zeta^3=1$, and the linear identity determines
+In particular $v=\zeta u$ for $\zeta^3=1$,
+and the linear identity determines
 $u=-m_2m_3/[m_4(m_2+\zeta m_3)]$.
-At equal masses neither of the possible cubes of
-this value, $-1/8$ and $1$, equals $-2$.
 
 If some leading plus force is nonzero, it occurs
 on body $2$ or $3$ as well, since the forces
@@ -11003,12 +11000,157 @@ with $r=m_2/m_3$ gives
 Thus the same necessary value of $u$ with
 $v=\zeta u$ must satisfy
 $u^2=1+r+(1+r^{-1})/\zeta^2$.
-This is another proper algebraic restriction:
-at equal masses for $\zeta=1$ the two sides
-are $1/4$ and $4$, and at a nonreal phase
-they are $\zeta^2$ and $-2\zeta^2$.
-Both restrictions are polynomial after clearing
-denominators and taking the product over $\zeta$.
+
+In either case a nonreal $\zeta$ would require
+$(m_2+\zeta m_3)^3$ to be positive real.
+For the force-cancellation case this follows
+from the required negative real value of $u^3$.
+For the nonzero-force case the required right-hand
+side for $u^2$ factors as
+$(m_2+m_3)(m_2+\zeta m_3)/(m_2m_3)$.
+The imaginary part of $(m_2+\zeta m_3)^3$
+is $3m_2m_3(m_2-m_3)\operatorname{Im}\zeta$.
+It is zero only when $m_2=m_3$, in which case
+the cube is negative. So $\zeta=1$.
+The nonzero-force condition at $\zeta=1$
+gives exactly the same value of $u^3$ as
+force cancellation, a contradiction.
+Consequently the leading inner plus forces
+all vanish and the mass condition is
+\begin{equation}
+ m_4=\frac{(m_2m_3)^{3/2}}{(m_2+m_3)^2}.
+ \label{eq:adjacent-mixed-exceptional-mass}
+\end{equation}
+This is a proper algebraic condition after
+squaring, and it fails at equality.
+
+\paragraph{Time and the fourth edge at the exceptional adjacent point.}
+Assume \eqref{eq:adjacent-mixed-exceptional-mass}
+and retain the notation of the two adjacent
+maximal poles. The distances on $234$ all
+vanish at order $s$, with relative signed
+coefficients real by $\zeta=1$.
+Let $W$ be body $1$ relative to the center
+of $234$. The inner plus coordinates in
+the Laurent frame are $O(z^{-n})$ and
+the minus coordinates are $O(z^{n+2s})$
+by their three distinct leading plus
+positions. Thus their circular products are
+$O(z^{2s})$ individually in the inner center.
+The center product $W^+W^-$ tends to $I/\mu$
+where $\mu$ is the center reduced mass.
+
+The angular form has at most a simple
+pole and the squared frame derivative at
+most a double pole, using the bounded
+individual circular products and their
+logarithmic derivatives. Hence $k\le1$.
+If $k=1$, the internal angular momentum
+and kinetic energy tend to zero. The
+same limits on the center product and
+its logarithmic derivative give the
+center kinetic energy $L^2/(2I)$,
+which contradicts the strict nonrigid
+identity $U-L^2/I>0$. Thus $k<1$.
+The two inertial powers of $W$ are
+opposite. If they were nonzero, the
+center angular momentum would diverge
+at order $z^{k-1}$, and the inner
+contribution has at least $2s$ higher
+order. Therefore both center powers
+are zero. The inertial inner circular
+coordinates have orders $-2n,2n+2s$,
+with a zero entry allowed in their
+leading coefficients.
+
+Let $\rho$ be the order of $r_{14}$,
+so $-n<\rho<s$. Relative to the
+nonzero limiting center components,
+its leading force ratios have orders
+$-3\rho$ in minus and $-\rho$ in plus.
+The other exterior edges have strictly
+higher force orders in the respective
+components. Since the leading inner
+plus force vanishes, its acceleration
+forces $k>1-3s/2$: otherwise the
+nonzero leading plus entries would
+accelerate at order at most $-2n-3s$,
+below all remaining forces.
+In particular the inner angular momentum
+and the time derivative of its inertia
+are $O(z^{2s+k-1})=o(1)$. The center
+velocity therefore tends to a finite
+vector $V$ with $W(0)\cdot V=0$.
+This follows by combining the
+derivative of $W^+W^-$ with the
+limiting angular momentum.
+
+Write $B_0$ for the coefficient of
+$z^{2s}$ in the inner inertia.
+It is nonzero because all three
+leading squared-length coefficients
+have positive real ratios and positive
+mass weights. The leading doubled
+inner kinetic energy is proportional
+to $-2n(2n+2s)B_0 z^{2s+2k-2}$.
+If $k<1-s$ it diverges, whereas the
+center velocity stays bounded.
+If $k>1-s$, only the center
+contributes to kinetic energy, again
+giving $U=L^2/I$. Consequently
+$k=1-s$ and
+$t-t_0\sim (T/s) z^s$.
+
+The fourth edge $14$ cannot have
+$\rho>0$. In that case its minus
+force on $W$ has a nonzero coefficient
+at order $-3\rho$. Finiteness of the
+velocity first requires $s>3\rho$.
+After the term linear in $t-t_0$,
+the leading center minus correction
+is then of order $2s-3\rho$ with
+nonzero coefficient. The center
+plus correction starts at order
+$2s-\rho$, strictly later.
+The linear center inertia term
+vanishes because $W(0)\cdot V=0$.
+The remaining order-$2s-3\rho$
+term cannot cancel against the
+inner inertia of order $2s$.
+
+Thus write $m=-\rho\ge0$ for the
+fourth edge, using $m=0$ for a
+finite nonzero length. Its inner
+minus force enters the inertial equation at
+order $3m$, whereas the internal
+leading minus force has order
+$2n-s$ and the acceleration has
+order at least $2n$. Hence
+$3m\ge2n-s$. If the inequality is
+strict, the leading minus force
+must vanish. The two inner vectors
+then lie on the same centered
+kernel line of the leading force
+matrix. The squared coefficients
+on $24,34$ are equal and the
+leading plus coordinate of $4$
+is zero, so $m_2=m_3$.
+
+When the fourth edge has a pole,
+the center force tends to zero and
+$W=W_0+V(t-t_0)+o((t-t_0)^2)$.
+The order-$2s$ inertia balance gives
+$\mu V^2=-s^2B_0/T^2$. The kinetic
+and angular momentum balances then give
+\[
+ U=-\frac{(2n+s)^2B_0}{T^2},
+ \qquad
+ \frac{L^2}{IU}=\frac{s^2}{(2n+s)^2}.
+\]
+These restrictions leave only the
+exceptional mass surface
+\eqref{eq:adjacent-mixed-exceptional-mass}
+in the adjacent mixed case.
 
 \paragraph{Two complementary maximal poles.}
 In fact no mixed point with this support

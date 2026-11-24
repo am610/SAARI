@@ -342,6 +342,15 @@ def verify_mixed_infinity_mass_conditions():
             "Mixed adjacent pole coefficient in the nonreal phase case")
     require(Rational(-1, 2)**3 != -2 and Rational(1, 4) != 4,
             "Mixed adjacent pole coefficient in the real phase case")
+    a, b = symbols("a b", positive=True)
+    cube = rem(expand((a+omega*b)**3), cubic_phase, omega)
+    require(expand(cube.coeff(omega)-3*a*b*(a-b)) == 0 and cube.subs(b, a) == -a**3,
+            "The nonreal adjacent phase cannot yield a positive real cube")
+    auxiliary_mass = (a*b)**Rational(3, 2)/(a+b)**2
+    real_ratio = -a*b/(auxiliary_mass*(a+b))
+    require(cancel(real_ratio**2-(a+b)**2/(a*b)) == 0
+            and cancel(real_ratio**3+(a+b)/auxiliary_mass) == 0,
+            "The real adjacent phase requires the zero-force mass relation")
 
 
 def verify_path_balances():

@@ -84,6 +84,8 @@ Exactly two maximal poles are impossible at a point where no length tends to zer
 
 **Outside a proper algebraic subset of the positive mass space, every infinity point of a hypothetical orbit curve has four common-order poles and two finite nonzero complementary lengths.** The [manuscript](main.tex) gives the exceptional mass conditions for mixed zeros and poles. The [finite-end verifier](finite_complex_limits.py) checks the leading force spectrum and the equal-mass specialization that makes those conditions proper.
 
+For mixed zeros and adjacent maximal poles `12,13`, the three inner plus forces must cancel, which requires `m4 = (m2 m3)^(3/2)/(m2+m3)^2`. A smaller zero on the fourth edge `14` is impossible, and a weaker pole on that edge fixes the ratio `L²/(IU)` in terms of the two orders.
+
 The conserved quantity `UL²` takes different candidate values at infinity for different bounded partitions, outside a further proper algebraic mass subset. Hence both distances in one complementary pair are bounded everywhere on the compact curve and are constant. The two-fixed-distance theorem gives rigidity. The [cycle invariant verifier](cycle_invariants.py) checks the binary compatibility and certifies separation of the partitions at a concrete mass vector.
 
 Among the remaining mass vectors, equal-index cycles with different scaled centers are excluded when the two bounded pairs have matching internal mass ratios. This applies to every partition of a vector of the form `(a,a,b,b)` for that cycle type.
