@@ -9346,11 +9346,167 @@ one. Then the calculation at $(-1,iy,1)$
 forces equal inverse cubes. This completes
 the exclusion of the cyclic sign case.
 
-Any collinear star remaining at a common
-pole order therefore has genuinely complex
-position ratios in the transitive sign case,
-$S=0$, and two distinct centered force
-eigenvalues.
+\paragraph{Exclusion of the transitive signed collinear branch.}
+\label{sec:transitive-collinear-star}
+It remains to exclude the transitive case
+$\tau=1$ with genuinely complex $t$ and $S=0$.
+The two centrality rows are again obtained by
+reducing the gap centrality equation modulo
+$t^2-At+B$. The polynomial coefficient row
+before reduction is
+\[
+ (t^5+3t^4+3t^3,\quad
+  t^5+2t^4+t^3-t^2-2t-1,\quad
+  -3t^2-3t-1).
+\]
+Let $(M_1,M_2,M_3)$ be the cross product of
+its constant and linear rows after reduction.
+If this vanishes, the rank ideal gives
+\[
+ A^2+2A-B^4-3B^2+2B+1=0,\qquad
+ (B-1)(B^4+B^3+4B^2+B+1)=0.
+\]
+Since $B>0$, this entails $B=1$ and
+$A^2+2A-1=0$. At these values all three
+entries reduce to $2-3(A+1)t$.
+The constant centrality row then requires
+zero total mass, which is impossible.
+Thus $T_M=\sum M_i\ne0$ and the normalized
+masses are $M_i/T_M$. If $B=1$, reversal
+of the labels takes $t$ to $\overline t$.
+By the uniqueness of the mass ratios,
+the two endpoint masses agree. The
+transitive calculation at $(-1,iy,1)$
+above then gives $J<0$, contrary to
+its positive value. Hence $B\ne1$.
+
+For $x=(0,1,1+t)$ put $p_i=T_M x_i-\sum M_jx_j$.
+The cancellation $S=0$ gives the polynomial
+$F$ of Section~\ref{sec:noncollinear-star-masses}
+with $m_i=M_i$. Here the same clearing of
+denominators applies because $a_i^2$ is
+proportional to $p_i$ and all $p_i$ are
+nonzero. Let $F_0,F_1$ be the constant and
+linear coefficients of its remainder modulo
+$t^2-At+B$, each divided by $T_M$.
+Both must vanish. Write $n_0+n_1t$ and
+$d_0+d_1t$ for the remainders of $N_U^2N_I$
+and $t^2(1+t)^2$ as in the cyclic case.
+For the reality equation define
+\[
+ D_0=M_1M_2M_3 B(A^2-4B)(B-1)(A+B+1),
+ \qquad H=(n_0d_1-n_1d_0)/D_0.
+\]
+The divisions defining $F_0,F_1,H$ are exact
+polynomial divisions. Here $D_0\ne0$ and
+$T_M\ne0$. On the candidate branch we have
+$F_0=F_1=H=0$. The exact rational standard
+basis calculation in \path{transitive_collinear_star.py}
+verifies
+\[
+ (T_M D_0)^2\in (F_0,F_1,H)\subset\mathbb Q[A,B].
+\]
+This contradicts $T_M D_0\ne0$ and completes
+the collinear exclusion.
+
+\paragraph{Exclusion of the equal-inner-mass equilateral star.}
+\label{sec:equal-inner-star-series}
+The only remaining possibility is an equilateral
+limiting triple with equal inner masses, with
+the exterior mass arbitrary. Use units in which
+the inner masses are one, the equilateral side
+is $\sqrt3$, and the angular speed has modulus
+one. Write the exterior mass as $h>0$, and set
+$\mu=3h/(3+h)$. Set $\epsilon=z^n$, so
+$D^2$ multiplies $\epsilon^j$ by $-j^2/4$.
+A constant circular rotation and a nonzero
+rescaling of $\epsilon$ yield $W^-(0)=1$ and
+$X_i(0)=\xi_i$, $Y_i(0)=\xi_i^{-1}$ for
+$\xi=(1,\omega,\overline\omega)$. The leading
+pole coefficients satisfy $a_i^2=-\xi_i$.
+They have the three distinct cube-root phases
+because $\sum a_i^{-1}=0$ and $\sum a_i^2=0$.
+Their common cube can be taken as $i$ after
+$\epsilon\mapsto-\epsilon$ if necessary.
+The exterior force coefficient in the normalized
+time units is then $g=h\sqrt3/i$.
+
+Let $X,Y,W^+,W^-$ denote the normalized circular
+series, with $q_i^+=\epsilon^{-2}X_i$,
+$q_i^-=\epsilon^2Y_i$. Let $C=W^+(0)$.
+At positive orders in $z$ below $n$, the shape
+equations are homogeneous with no resonant
+exponent. At order $n$, the exterior relative
+minus force is uniform and cancels from the
+centered equations, while the plus force starts
+later. The exterior position coefficients through
+order $2n$ vanish: the leading plus force sums
+to zero because $\sum\xi_i=0$, and the minus
+force starts at $3n$. There is no force on the
+internal variables at order $2n$. At this order
+the radial and rotational block has its only
+nonzero homogeneous frequency, of modulus one.
+A mode there has nonzero radial projection, since
+the spin equation with zero radial projection
+would have nonzero frequency and zero forcing.
+Inertia has no exterior correction at this order,
+so it removes the radial mode. The two shape
+frequencies have no purely imaginary exponents
+in the rotating frame. Thus there are no other
+positive-order homogeneous coefficients.
+
+The Newton equations now give unique Taylor
+coefficients. By induction on order, they are
+in powers of $\epsilon$: a nonmultiple of $n$
+has zero forcing if all lower nonmultiples vanish.
+The transformation $\epsilon\mapsto\omega\epsilon$
+cyclically permutes the leading triangle.
+Uniqueness gives the same permutation on all
+the normalized coefficients, with the circular
+factors $\epsilon^{\mp2}$ included. Consequently
+the order-$j$ coefficients of $X,Y$ lie in
+the phases $(\xi_i^{j+1})$ and $(\xi_i^{j-1})$,
+respectively. A constant phase has zero
+coefficient by centering. The exterior
+series only have powers divisible by three.
+
+The verifier \path{equal_inner_star_series.py}
+uses these phases to solve the centered internal
+equations one or two coefficients at a time.
+For an internal edge its normalized square is
+$(X_i-X_j)(Y_i-Y_j)/3$. For an exterior edge
+let $Z_i^+=X_i-\epsilon^2 W^+$ and
+$Z_i^-=\epsilon^2Y_i-W^-$. Its normalized
+square is $-Z_i^+Z_i^-/\xi_i$.
+Both normalizations have constant term one.
+For a square $P(\epsilon)$ the inverse-cube
+factor $K=P^{-3/2}$ follows from
+$P K'=-3P'K/2$, with $K(0)=1$. Each
+normalized internal pair acceleration is the
+corresponding difference times $K/3$.
+The exterior force on $W$ is the sum
+of $(g\epsilon Z_i^+ K/\mu,\,
+g\epsilon^3 Z_i^- K/\mu)$. The relative
+triangle force is the negative of each exterior
+term with its mean subtracted, with factors
+$\mu\epsilon^2,\mu\epsilon^{-2}$ in the
+two normalized coordinates.
+
+Substitute the resulting series into
+$I=\sum_i X_iY_i+\mu W^+W^-$. The order-three
+coefficient is $4g(15+7C)/15$.
+Setting $C=-15/7$, the order-six coefficient
+is $g^2(87\mu-77)/(147\mu)$.
+Thus constancy requires $\mu=77/87$ and
+$h=231/184$. At these values the verified
+order-nine coefficient is
+\[
+ -\frac{71311805}{100158744}(1+2\omega),
+\]
+which is nonzero. This contradiction excludes
+the equilateral branch and hence every star with
+three common-order poles and three finite nonzero
+inner lengths, for all positive masses.
 
 \section{Applying the star calculation to degree twelve}
 \label{sec:degree-twelve-star}
