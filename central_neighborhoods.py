@@ -3,10 +3,12 @@
 Check homogeneous quadratic rank witnesses at the kite and the collinear
 configuration. At the equilateral triangle with a central body, verify the
 nonresonance and the cubic coefficients for the remaining linear modes.
+Check the third harmonics against the full quadratic spectrum needed
+when the equal masses are perturbed.
 Run with requirements.txt and requirements-audit.txt.
 """
 
-from itertools import combinations
+from itertools import combinations, combinations_with_replacement
 
 from flint import nmod_mat
 import sympy as sp
@@ -148,6 +150,11 @@ def verify_triangle():
     require(len(differences) == 12 and 0 not in differences
             and all(3*root % prime not in differences | {0} and -2*root % prime not in roots for root in roots),
             "A quadratic frequency or second harmonic is resonant")
+    signed_roots = (*roots, *((-root) % prime for root in roots))
+    quadratic_sums = {(first+second) % prime
+                      for first, second in combinations_with_replacement(signed_roots, 2)}
+    require(len(set(signed_roots)) == 8 and all(3*root % prime not in quadratic_sums for root in roots),
+            "A third harmonic is resonant with the full quadratic spectrum")
     cross_terms = tuple(reduce((mode.subs(e, first).T*hessian*mode.subs(e, second))[0])
                         for first, second in combinations(roots, 2))
     cubic_terms = tuple(reduce(numerator.subs(e, root)) for root in roots)
@@ -165,6 +172,7 @@ def main():
         print(f"{name}: order {count+2}, rank {rows} of {rows} by {columns}, minor {determinant} modulo {prime}")
     roots, cross_terms, cubic_terms = verify_triangle()
     print(f"equilateral with center: roots {roots}, mixed terms {cross_terms}, cubic numerators {cubic_terms} modulo 337")
+    print("The third harmonics avoid the full quadratic spectrum modulo 337")
 
 
 if __name__ == "__main__":

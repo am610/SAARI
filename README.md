@@ -22,6 +22,8 @@ The first six inertia derivatives force rigid rotation throughout an **open neig
 
 The three other equal-mass central shapes also have complete open-neighborhood exclusions. The first eleven derivatives suffice near the collinear configuration, twelve near the concave kite, and sixteen near the centered equilateral triangle. The last proof uses a cubic coefficient to rule out oscillations whose quadratic potential stays constant. These exclusions and a force bound near collision give a **uniform positive lower bound on `1 - L²/(I U)`** for any nonrigid equal-mass state satisfying the first sixteen inertia constraints. The global gap is qualitative. With unit inertia and shortest distance at most `1/12`, the explicit bound is `1/96` and needs only the second and fourth conditions.
 
+For masses in an open neighborhood of equality, the first forty inertia derivatives force rigid rotation throughout neighborhoods of all central configurations. Orders six, eleven and twelve still suffice for the continued square, collinear shape and concave kite. The continued triangle uses the full quadratic spectrum and a modular nonresonance check. The same mass neighborhood can be chosen to retain a uniform normalized angular momentum gap for nonrigid states passing order forty. The sizes of the neighborhoods and the gap are qualitative.
+
 ## Run on a laptop
 
 The calculations use Python, SymPy and NumPy on the CPU. From this directory, with the dependencies in requirements.txt installed, run

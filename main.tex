@@ -46,6 +46,8 @@ open-neighborhood exclusions through order sixteen or lower. Together
 with a force bound near collisions, they give a uniform gap from the
 maximum normalized angular momentum for every nonrigid state passing
 the first sixteen conditions.
+For masses sufficiently close to equality, the central neighborhoods
+and a uniform angular momentum gap persist through order forty.
 For any fixed positive mass vector, normalized constant-inertia
 trajectories cannot accumulate at a configuration with exactly one
 colliding pair and two distinct exterior bodies.
@@ -1572,6 +1574,130 @@ quantity multiplied by \(3ie\). Since \(e\) is real and nonzero, they
 force \(b=0\), contradicting the nonzero limiting direction. This
 completes the local result at the centered equilateral triangle.
 
+\section{Central neighborhoods for masses close to equality}
+\label{sec:near-equal-centrals}
+
+For positive masses sufficiently close to $(1,1,1,1)$, all central
+configurations have shape neighborhoods in which the first forty
+inertia derivatives force a relative equilibrium. The orders six,
+eleven and twelve still suffice on the continuations of the square,
+collinear shape and concave kite, respectively. The mass and shape
+neighborhoods here are qualitative.
+
+\paragraph{Continuation of the central shapes.}
+In a centered, rotation-fixed shape slice at fixed inertia, the
+central shapes are the critical points of the normalized potential
+$\mathcal U$. At equal masses, the square shape Hessian is positive
+definite. The collinear and concave kite Hessians are invertible by
+the quadratic rank certificates. A null vector $x$ of either
+Hessian would give a stationary linearized solution $(x,0)$ on which
+every quadratic generator vanishes. At the equilateral triangle
+with a central body, invertibility follows from the nonzero
+constant term of the cyclic quartic. The implicit function theorem
+in the mass-dependent shape slices therefore continues all four
+types, with the corresponding labelings, as isolated critical
+points. The slices and their coordinates can be chosen smoothly
+in the masses by centering in the mass inner product, normalizing
+the inertia, and fixing the rotation locally.
+
+These continuations contain all central configurations for masses
+near equality. Indeed, assume $a\le m_i\le b$ with $a>0$, normalize
+to $I=1$, and write $d$ for the shortest separation. The projection
+used in Section~\ref{sec:angular-gap}, now with the mass inner product,
+gives
+\[
+ -\sum_i m_i\phi_i\cdot F_i\ge a^2/d,\qquad
+ \|\phi\|_m\le\sqrt b\,d,\qquad
+ \|F\|_m\ge \frac{a^2}{\sqrt b\,d^2}.
+\]
+The first inequality uses the closest pair and nonnegative
+contributions from every other pair. Yet a central force satisfies
+$\|F\|_m=U\le6b^2/d$ at $I=1$. Thus $d\ge a^2/(6b^{5/2})$,
+uniformly for masses in the given bounds. Any sequence of central
+shapes with masses tending to equality has a collision-free limit
+after a subsequence, and its limit is an equal-mass central shape.
+Local uniqueness from the implicit function theorem then places
+the sequence on the continued branches.
+
+\paragraph{Uniform Taylor expansion on the continued branches.}
+Consider a sequence of states with masses tending to equality and
+shape tending to one of the equal-mass central shapes. Suppose the
+states pass the indicated derivative test. After normalizing the
+inertia, velocities are bounded by the virial condition. Any limiting
+velocity is circular by the pointwise tests at that central shape,
+using order four at the square and order nine at the other shapes.
+We can take positive rotation by time reversal. Center local phase
+coordinates at the continued circular equilibrium for each mass.
+The radial coordinate and radial velocity are fixed,
+and on the virial constraint the angular momentum deviation is
+quadratic in the shape phase variables $\xi$. These are the
+mass-weighted versions of the slice and estimate in
+Section~\ref{sec:square-neighborhood}, whose constants can be taken
+uniformly near each equal-mass equilibrium. In particular $\xi=0$
+at a constrained state gives precisely circular motion.
+
+Let $X_m$ denote differentiation in the rotating frame in time
+scaled by the continued circular angular speed. The scaled shape
+linearization, written $A_m$, acts on eight real phase coordinates.
+It decouples from scale and rotation, since the mass force Hessian
+and $J$ preserve the span of the equilibrium positions and their
+rotation and preserve its orthogonal complement. The scale and
+rotation invariance of $\mathcal U$ and its criticality imply that
+its Hessian annihilates the two scale and rotation directions.
+Each successive derivative of $\mathcal U$ has zero linear part
+at the equilibrium. Its quadratic part is given by $A_m$ and the
+smoothly varying shape Hessian. All positive derivatives through order
+$N-2$ vanish if the first $N$ derivatives of $I$ vanish.
+For the square, collinear shape and concave kite, dividing the
+relevant equations by $\|\xi\|^2$ along a sequence of nonrigid states
+would give a unit direction in the common zero set of the
+equal-mass quadratic forms. The proved positivity or rank
+certificates exclude that direction at the stated orders.
+
+\paragraph{The continued triangle.}
+Use the endomorphism $\mathcal L_m$ of the 36-dimensional space of
+homogeneous quadratic forms in $\xi$, defined by
+$\mathcal L_m f(\xi)=df(\xi)[A_m\xi]$. Set
+\[
+ \Psi_m(s)=s\det(s\,\mathrm{Id}-\mathcal L_m).
+\]
+This real polynomial varies smoothly in the masses. The observable
+$\Psi_m(X_m)\mathcal U$ has zero constant and quadratic parts by
+the factor $s$ and the Cayley--Hamilton identity. Its linear part
+already vanishes. Consequently $\Psi_m(X_m)\mathcal U$ and
+$X_m\Psi_m(X_m)\mathcal U$ both start at cubic order. They use positive
+derivatives of $\mathcal U$ through order 38 and hence vanish on
+states passing the inertia test through order forty.
+
+At equal masses write $\Psi_*$ for this polynomial. The full
+linear spectrum on shape phase space is $i e_j$ and $-i e_j$
+for the four roots of the cyclic quartic of
+Section~\ref{sec:central-neighborhoods}. The quadratic spectrum
+consists of pair sums of these eight exponents, including
+repeated indices. Thus the polynomial $P$ of the equal-mass proof
+divides $\Psi_*$. The verifier \path{central_neighborhoods.py}
+also checks that, modulo 337, none of the four triples $3e_j$
+belongs to the pair sums of the eight signed residues. The
+residue roots lift as in the cyclic calculation, so
+$\Psi_*(3ie_j)\ne0$ in characteristic zero.
+
+At a hypothetical sequence of nonrigid states near the continued
+triangle, the first twelve potential derivative equations at
+quadratic order constrain a limiting unit direction to a single
+real oscillation of the equal-mass problem. Write it with exponent
+$ie$ and nonzero amplitude $b$. On this oscillation the cubic
+term of $\Psi_*(X_m)\mathcal U$ at equal masses is the term for
+$P(X_m)\mathcal U$ acted on by the quotient polynomial evaluated
+on the linear flow. Thus its value is
+$2\operatorname{Re}(\Psi_*(3ie)C(e)b^3)$, with $C(e)$ from the
+equal-mass calculation. The extra derivative multiplies the
+complex amplitude by $3ie$. Divide the two vanishing
+observables by $\|\xi\|^3$ and pass to the limit. Both resulting
+real parts vanish. Since $e$ is nonzero and real and
+$\Psi_*(3ie)C(e)\ne0$, this forces $b=0$, a contradiction.
+The sequence argument proves an open mass and shape neighborhood
+at each central type with the claimed order.
+
 \section{A uniform normalized angular momentum gap}
 \label{sec:angular-gap}
 
@@ -1622,6 +1748,28 @@ unit-inertia states. In fact \(\|f+Uq\|^2=\|f\|^2-U^2\) is at least
 \(\|f+Uq\|/U^2\ge\sqrt3/72\). For \(d\ge1/12\), shapes outside the
 proved central neighborhoods form a compact set on which the same
 ratio is positive.
+
+For masses in a sufficiently small neighborhood of equality, there
+is also a positive uniform lower bound on $\delta$ for nonrigid
+states passing the first forty tests. With fixed bounds
+$0<a\le m_i\le b$, the projection and pair norm estimates give, at
+$I=1$,
+\[
+ \frac{a^2}{\sqrt b\,d^2}
+ \le \|F\|_m
+ \le U+\sqrt{\textstyle\sum_i m_i}\,d^{-3/2}\sqrt{U\delta}
+ \le \frac{6b^2}{d}+\frac{\sqrt{24 b^3\delta}}{d^2}.
+\]
+The middle inequality follows on the fourth inertia condition
+by the same Hessian argument, using
+$\sum_{i<j} m_i m_j|\eta_i-\eta_j|^2=(\sum_i m_i)\|\eta\|_m^2$
+for the centered residual velocity. If no such uniform bound
+existed, take a sequence with masses tending to equality and
+$\delta\to0$. The inequality bounds its shortest distance away
+from zero. Its subsequential limit is pure rotation, which
+forces a central configuration by the fourth condition. The
+open neighborhoods of Section~\ref{sec:near-equal-centrals}
+then force the sequence to be rigid, a contradiction.
 
 \section{Trajectories with persistent spatial symmetry}
 \label{sec:persistent-symmetry}
@@ -3442,6 +3590,9 @@ For equal masses, all central configurations are already excluded
 on a nonrigid orbit by Section~\ref{sec:equal-central}. Hence the
 selected state has rank two. For arbitrary positive masses, the
 same argument gives rank two at every noncentral selected state.
+For masses sufficiently close to equality, the central
+neighborhood result in Section~\ref{sec:near-equal-centrals}
+also guarantees rank two at the selection.
 
 For the homogeneous velocity search one can fix $\sigma=1$. The
 linear first and third inertia conditions then leave two affine
