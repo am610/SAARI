@@ -38,6 +38,8 @@ For every positive mass vector, a degree-twelve curve must have a finite complex
 
 For four equal masses at degree twelve, the normalization must have genus zero, one or two. At higher genus the sextic lies in a three-dimensional projective span, where the triangles and the distance hyperplanes at infinity force incompatible pole divisors on complementary edges.
 
+For four equal masses at degree twelve with no distance zeros at infinity and exactly two triangular points, genus two is excluded. An elliptic normalization requires distinct triangle labels and two degree-four distances in at least one complementary group that splits the triangular zeros.
+
 At every real collision-free shape with positive masses, the homogenized inertia equations through order 59 exclude all nonzero complex velocity directions with zero kinetic quadratic form. This makes the complex velocity fiber finite, including at rank loss. The [affine-line verifier](affine_line_potential.py) checks the Wronskian degree bound used in the proof.
 
 For any positive masses, **any two fixed pair distances** force a constant-inertia trajectory to be rigid. For disjoint pairs the proof uses the fixed distance between the pair centers and the complex limits of the relative angles. For pairs that share a body it uses the radial equations of the two fixed rods to rule out angular poles and cancellation of the potential at complex infinity. The [disjoint-pair verifier](fixed_disjoint_pairs.py) and [adjacent-pair verifier](fixed_adjacent_pairs.py) check the respective coordinates and force identities.

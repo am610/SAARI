@@ -4685,6 +4685,275 @@ belong to a triangle. Each color must then consist of two
 complementary edges. This contradicts their distinct
 omissions and excludes both genera three and four.
 
+\section{Two triangular points at degree twelve}
+\label{sec:degree-twelve-repeated-triangle}
+
+Suppose the masses are equal, the squared-distance degree
+is twelve, all distance zeros are finite, and there are
+exactly two triangular points on the signed-distance
+normalization. Its genus is at most one. If the two triangle
+labels agree, the normalization is rational. If the
+normalization is elliptic, at least one complementary
+group whose distances vanish at different triangular points
+must consist of two degree-four distances.
+
+\paragraph{The three partial potentials.}
+Write $T=P+Q$ for the two distinct triangular points and
+set the common mass to one. Each partial potential
+$H=1/r+1/b$ of complementary distances has exactly
+two simple poles, at $P,Q$, because each triangle
+contains just one of the two edges and at a complementary
+double zero the entire polar part cancels inside the group.
+In positive genus take a real degree-two function $x$
+with pole divisor $T$, for example one of the partial
+potentials. All the partial potentials are real affine
+functions of $x$ since $L(T)$ has dimension two.
+
+When a distance $r$ vanishes at both points, its companion
+$b$ vanishes at neither of them. All other zeros of $r,b$
+are on the same finite double-zero divisor, with their
+orders equal. Thus the degrees of $r,b$ as functions differ
+by two. The degree possibilities for $(r,b)$ are $(2,0)$
+and $(4,2)$. The only other possibility, $(6,4)$, gives
+at least four zeros of $H$ counted with multiplicity
+at common poles, since $r$ would have the full pole
+divisor $D_\infty$. This exceeds the pole degree of $H$.
+
+\paragraph{Genus two.}
+On a genus-two normalization any degree-two function is
+rational in $x$. Otherwise the two functions would give
+a birational map to a curve of bidegree $(2,2)$ in a
+product of projective lines, whose arithmetic genus is one.
+Thus if the triangle labels agree, all companions of the
+three triangle edges are rational in $x$, because their
+degrees are at most two. The partial potentials are rational
+in $x$ as well, so the remaining three distances are also.
+This contradicts generation of the normalization's function
+field.
+
+If the labels differ, the triangles have one common edge.
+In its complementary group, denote the distance of that
+edge by $r_0$ and its companion by $b_0$. They are both
+rational in $x$ for the same reason as above. In each of
+the other two groups, one distance vanishes at $P$ and
+the other at $Q$. Neither distance is rational in $x$,
+since $P,Q$ are a fiber. Their pole degrees are therefore
+at least four. The minimum of their two pole divisors is
+bounded by the zero divisor of their partial potential,
+which has degree two. Their maximum pole divisor is bounded
+by $D_\infty$, of degree six. Since the degrees of the
+minimum and maximum sum to the total pole degree of the
+two distances, both distances have degree four, the
+minimum has degree two, and the maximum is $D_\infty$.
+The degree-two intersection divisor $J$ is a conjugate
+pair, and it is the zero divisor of the partial potential.
+Thus it is a fiber of $x$.
+
+The two polar divisors in such a group have the forms
+$J+A$ and $J+B$, where $A,B$ are disjoint conjugate
+pairs and $D_\infty=J+A+B$. Neither $A$ nor $B$ can be
+a fiber of $x$. If $A$ were a fiber, for example,
+the distance with pole divisor $J+A$ would be invariant
+under the involution of the degree-two map. Indeed, its
+anti-invariant part has poles bounded by those two fibers
+and must vanish at the six ramification points, which lie
+outside the two nonreal pairs. A bound of degree four
+rules out a nonzero such part. In particular neither
+$A$ nor $B$ equals $J$. The three pairs of $D_\infty$
+are distinct, and $J$ is the only one that is a fiber
+of $x$. Both groups that split the two triangular points
+therefore have intersection divisor $J$.
+
+Let $f$ be the reciprocal of one of the two corresponding
+partial potentials. It has zeros $T$, poles $J$, and
+is positive on the physical arc. The two partial potentials
+vanishing at $J$ are positive real multiples of $1/f$,
+so the partial potential of $r_0,b_0$ is
+$H_0=U-\Lambda/f$ for $\Lambda>0$.
+If $b_0$ is constant, $r_0$ has degree two and its poles
+must be $J$, the sole infinity pair that is a fiber of $f$.
+Then $H_0$ has value $1/b_0$ at $J$, but also $U$.
+This is impossible, because all the other reciprocal
+terms are positive on the physical arc. Hence $b_0$
+has degree two, with pole divisor $J$. Write
+$b_0=u f+v$ with $u\ne0$ and $v\ne0$ real, the latter
+since $b_0$ is nonzero on $T$. Then
+\[
+ r_0=\frac{f(u f+v)}{(U f-\Lambda)(u f+v)-f}.
+\]
+The denominator is a real quadratic in the scalar $f$,
+positive at a physical value since $f,b_0,r_0$ are positive
+there. If it had no real root, it would be positive
+on the entire real line. Its values at $0$ and at $-v/u$
+are $-\Lambda v$ and $v/u$, respectively. Positivity
+of both would give $v<0$ and $u<0$, contradicting
+$b_0>0$ at physical values of $f>0$. Thus the denominator
+has a real root at which the numerator is nonzero,
+since their only possible common scalar roots would be
+$0$ and $-v/u$, where the denominator is nonzero.
+The fiber of that real root is a polar fiber of $r_0$,
+disjoint from $J$. There are no real points at infinity,
+so the fiber must consist of two distinct nonreal
+conjugate points. This would be a second infinity pair
+equivalent to $T$, a contradiction. Genus two is excluded
+for both triangle label patterns.
+
+\paragraph{The elliptic curve with a repeated triangle label.}
+Assume genus one and that the labels agree.
+In each complementary edge group, let $r$ be the distance
+vanishing at both points and $b$ its companion. The
+leading pole coefficients of the
+three partial potentials at either triangular point are
+in the same fixed real ratios, since they are affine
+functions of $x$. Thus the three vanishing distances
+have the golden-ratio profile at both points, with the
+same assignment of the three edges after accounting for
+a common scale. By the first correction calculated in
+Section~\ref{sec:simple-finite-zeros}, the same real linear
+combination $r_1-r_2+r_3$ then vanishes to order at least
+three at both points, where the indices use the profile
+$(1,-\varphi,-\varphi^2)$. This combination is nonzero by
+the independence of the three distances. Its pole bound
+has degree six, which the six vanishing orders exhaust.
+Therefore
+\[
+ D_\infty\sim 3T .
+\]
+
+At least one companion $b$ is not rational in $x$, or all
+the distances would be rational in $x$. Let $A$ be its
+pole divisor, a conjugate pair, and $R$ the divisor of
+poles of its corresponding $r$. The two pole supports
+are disjoint. Otherwise $r$ would have poles at both
+points of $A$, so $H=1/r+1/b$ would vanish on $A$.
+This would make $A$ a fiber of $x$ and $b$, with poles
+bounded by $A$, would be rational in $x$. Since their
+degrees are two and four, disjointness gives $R+A=D_\infty$.
+The common double zeros cancel in the difference of
+their zero divisors. Thus $R\sim T+A$ and
+\[
+ 2(A-T)\sim0,\qquad A\not\sim T .
+\]
+
+In fact no conjugate infinity pair $J$ can be equivalent
+to $T$. If it were, $J$ would be a fiber of $x$ and would
+belong to $R$, since $A$ is inequivalent to $T$. At its
+two points $H=1/b$. The partial potential $H$ takes
+the same real value on both points of this fiber, so
+$b$ also takes the same finite real value. It follows
+that $J$ is a fiber of $b$, giving $J\sim A$, a
+contradiction. Now every companion is nonconstant and
+noninvariant. Indeed, an invariant degree-two companion
+would have a pole pair equivalent to $T$. If a companion
+were constant, its corresponding $r$ would be rational
+in $x$ of degree two and would also have such a pole pair.
+Thus every group gives the same divisor conditions above,
+with some conjugate pole pair $A$ for its companion.
+
+The nonzero classes $A-T$ from the three groups belong
+to the identity component of the real elliptic group
+of degree-zero divisor classes. To see this, take a real
+origin $O$ and identify the curve with its degree-zero
+divisor classes~\cite[Theorem 18.19]{cutkosky}. A conjugate
+pair minus $2O$ belongs to the identity component, because
+the map $Z\mapsto [Z+\overline Z-2O]$ is continuous on
+the connected complex curve and sends $O$ to the identity.
+This handles $T$ if $P,Q$ are conjugate. If $P,Q$ are
+real, they lie on the same real component. In fact each
+component has an even number of real triangular points:
+count the zeros of any two complementary distances, as
+in Section~\ref{sec:degree-twelve-genus}. The sum of two
+points in the same component, after subtracting $2O$,
+lies in the identity component, since the real elliptic
+group has at most two components~\cite{huisman}. This
+proves the claim in either case.
+
+The real identity component is a circle group and has
+just one nonzero element of order two. Thus all three
+companions have linearly equivalent pole pairs of the
+same class $A$. If two of those pole pairs were distinct,
+the remaining conjugate pair in $D_\infty$ would have
+class $3T-2A\sim T$, which was excluded above. Therefore
+all the companions have the same pole pair $A$, and the
+other three distances have poles everywhere in
+$D_\infty-A$. At each pair in that remainder the finite
+distances are the companions, with pole bound $A$ of
+degree two. The real-fiber argument in
+Section~\ref{sec:small-degree-curves} gives that every
+such pair is equivalent to $A$. Hence $D_\infty\sim3A$,
+which contradicts $D_\infty\sim3T$ because $A-T$ has
+order two. This excludes genus one and proves the claim.
+
+\paragraph{The elliptic curve with distinct triangle labels.}
+Suppose the labels differ and write $r_0,b_0$ for the
+common edge distance and its companion. As before their
+degrees are $(2,0)$ or $(4,2)$. The other two groups split
+the triangular zeros, so each consists of distances of
+equal degree. They cannot both have degree six within
+a group, since their partial potential would have zeros
+throughout $D_\infty$, of degree six, but only two poles.
+Thus the degrees within each split group are $2$ or $4$.
+Assume both split groups consist of degree-two distances.
+
+Write their pole pairs as $A_i,B_i$ for $i=1,2$, with
+the corresponding distances vanishing at $P$ and $Q$
+respectively. Their shared finite double zero is a single
+point $E_i$. Hence the divisor classes satisfy
+\[
+ A_i\sim P+E_i,\qquad B_i\sim Q+E_i .
+\]
+In particular $A_i,B_i$ are distinct and inequivalent.
+Neither pair is equivalent to $T$: a degree-two function
+with poles in a fiber of $x$ would be rational in $x$ and
+could not vanish at only one of $P,Q$. Also the two
+sources $A_1,A_2$ in the assignments $A_i\mapsto B_i$
+have distinct classes, and likewise the two targets.
+In fact equality of either class would make $E_1,E_2$
+linearly equivalent. Distinct degree-one divisors cannot
+be equivalent in positive genus, while $E_1=E_2$ would
+give four distances vanishing at one finite point.
+
+If $b_0$ is constant, there are just five nonconstant
+distances, all with simple poles at one infinity pair.
+Then $D_\infty$ is reduced. The inertia identity would
+require at least two poles in every one of its three
+pairs, which is impossible. So $b_0$ has degree two
+and $r_0$ has degree four. Let $J,R$ be their respective
+pole divisors. If their supports met, their partial
+potential would vanish at $J$, making $J\sim T$.
+Since their zero divisors differ by $T$, we also have
+$R-J\sim T$. The two conjugate pairs in $R$ would
+therefore both have class $T$, counting repetition.
+Together with the two distinct pairs of any split group
+they would use at least eight degrees of $D_\infty$,
+which has degree six. Thus $R,J$ have disjoint supports
+and $D_\infty=R+J\sim T+2J$.
+
+The infinity divisor is reduced in this case too. A
+repeated pair could only lie in $R$ and $r_0$ would be
+the only distance with a double pole there, contrary to
+the inertia identity. The group $r_0,b_0$ thus contributes
+exactly one pole at each of the three conjugate pairs.
+Every pair must also be used by a split group, or its
+single pole would again contradict inertia. The two
+assignments $A_i\mapsto B_i$ with distinct sources
+and distinct targets therefore form a directed path
+$A\mapsto B\mapsto C$ using all three pairs. The
+relations of their classes give $A-B\sim B-C$ and
+thus $D_\infty\sim3B$. If $J=B$, comparison with
+$D_\infty\sim T+2J$ would give $B\sim T$, excluded
+for a split-group pole pair.
+
+So $J$ is one endpoint of the path. The only two
+distances with poles there are $b_0$ and the degree-two
+distance from the split group at that endpoint. Both
+belong to the same two-dimensional real space $L(J)$
+with constants. Hence their leading coefficients at a
+pole are real multiples of one another. Their positive
+weighted squares cannot cancel in the inertia identity,
+the required contradiction. At least one split group
+must therefore have two degree-four distances.
+
 \section{Two fixed distances between disjoint pairs}
 \label{sec:fixed-disjoint-pairs}
 

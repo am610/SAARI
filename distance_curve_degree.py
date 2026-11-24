@@ -141,6 +141,25 @@ def verify_sextic_triangle_count():
     require(color_count == 6, "all proper three-colorings of the edges of four bodies")
 
 
+def verify_two_triangular_points():
+    degrees = (0, 2, 4, 6)
+    possible = [(r, b) for r, b in product(degrees, repeat=2) if r-b == 2 and r+b-6 <= 2]
+    require(possible == [(2, 0), (4, 2)], "degree bounds for a distance vanishing at both triangles")
+    split = [(r, b) for r, b in product(degrees, repeat=2) if r == b and r >= 4 and r+b-6 <= 2]
+    require(split == [(4, 4)], "degree bounds for two noninvariant split distances")
+
+    f, potential, scale, u, v = symbols("f U Lambda u v", real=True)
+    denominator = (potential*f-scale)*(u*f+v)-f
+    require(denominator.subs(f, 0) == -scale*v and cancel(denominator.subs(f, -v/u)-v/u) == 0,
+            "denominator signs for the invariant distance with two triangular zeros")
+
+    arcs = tuple((source, target) for source, target in product(range(3), repeat=2) if source != target)
+    for first, second in combinations(arcs, 2):
+        if len(set(first+second)) == 3 and first[0] != second[0] and first[1] != second[1]:
+            require(first[1] == second[0] or second[1] == first[0],
+                    "two split groups with four degree-two distances give a directed path")
+
+
 if __name__ == "__main__":
     verify_quadratic_pairing()
     verify_partner_count()
@@ -151,4 +170,5 @@ if __name__ == "__main__":
     verify_single_matched_pair()
     verify_planar_double_zero()
     verify_sextic_triangle_count()
+    verify_two_triangular_points()
     print("Verified the degree-twelve pole and zero restrictions, planar identities, and triangle counts.")
