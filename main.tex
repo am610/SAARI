@@ -10856,8 +10856,9 @@ For every positive mass vector outside a proper algebraic
 subset, the planar Newtonian four-body Saari conjecture
 holds for every collision-free shape and velocity.
 Assume a nonrigid orbit at masses outside the algebraic
-conditions already found and outside the pairwise mass
-equalities. Dimensions two and three have been ruled out
+conditions already found, and with no partition into two
+pairs having equal masses within each pair. Dimensions
+two and three have been ruled out
 for all positive masses, and dimension zero gives rigidity.
 The signed distances of the orbit therefore continue on
 a compact algebraic curve. By
@@ -11035,9 +11036,12 @@ are equal, while the squares across rows
 have negative real ratio by the two opposite
 mass-centered offsets of $A$. The row
 contributions to $S$ thus lie on two distinct
-real lines. Each row is nonzero because the
-two masses in $B$ differ, even with opposite
-sign choices. Hence $S\ne0$. At order $n$,
+real lines. If $S=0$, both row sums vanish,
+so the two masses in $B$ agree and the two
+signed coefficients in each row are opposite.
+Section~\ref{sec:equal-smaller-cycle-binary}
+handles that case and gives $\nu_B=n$.
+Suppose then that $S\ne0$. At order $n$,
 pair $B$ has no exterior forcing. If
 $\nu_B\ne n$, it has no resonance there
 either, so $I_{B,n}=0$.
@@ -11139,6 +11143,153 @@ then forces a relative equilibrium,
 contrary to the assumed nonrigid orbit.
 Combining the finitely many proper
 algebraic exclusions proves the theorem.
+
+\section{A smaller cycle binary with equal masses}
+\label{sec:equal-smaller-cycle-binary}
+
+In the different-center cycle, let the two
+large inertial indices be $2n,\nu$ with
+$0<\nu<2n$. Suppose $S=0$, so the smaller
+pair has two equal masses $b$ and opposite
+crossing signs within each row. Then necessarily
+$\nu=n$. This removes the need to exclude
+individual pairwise mass equalities in the
+generic argument.
+
+Continue to write $W=C_B-C_A$ and
+$W^-(0)=w\ne0$. Write $p$ for the leading
+large plus coefficient of $u$, and $q_+,q_-$
+for the leading circular coefficients of $v$,
+with exponents $-\nu,\nu$. The plus offsets
+of the larger pair are $\alpha_i p$, while
+the offsets of the smaller pair are $\beta_j$
+times $v$ with $\beta_j=\pm1/2$. Denote
+the opposite signed pole coefficients in row
+$i$ by $a_i,-a_i$, so $a_i^2=-w\alpha_i p$.
+The ratios of the two row coefficients are
+purely imaginary. Both sums
+$H_1=\sum_{i\in A}m_i/a_i$ and
+$H_3=\sum_{i\in A}m_i/a_i^3$ are nonzero.
+
+Assume $\nu\ne n$ and set
+$h=\min(\nu,2n-\nu)$ and $j=n+h$.
+The row-wise cancellation persists through
+order $j-1$ in the exterior potential and in
+the center plus force. Indeed the first row
+differences in normalized squared crossing
+lengths, arising from the smaller binary,
+are proportional to
+\[
+ \beta_j\left(\frac{q_-}{w}z^\nu
+              -\frac{q_+}{\alpha_i p}z^{2n-\nu}\right).
+\]
+Here the index on $\beta_j$ labels the
+endpoint in pair $B$. The larger binary
+has no external relative force below order
+$n+h$ by the same row cancellation, and
+the two component force ratios for the
+smaller binary have orders at least
+$n+\nu$ and $3n-\nu$. The center minus
+force starts no earlier than $3n$.
+The center inertia and the two binary
+coefficient equations therefore have
+no changes below order $n+h$, including
+the possible single resonance there.
+
+Let $S_j$ be the exterior potential
+coefficient at order $j=n+h$. For $\nu<n$
+the leading difference comes from the
+small minus component of pair $B$, giving
+\[
+ S_j=-\frac{b q_-}{2w}H_1 .
+\]
+The extra factor $1/d_{ij}^-$ in the
+center plus force adds twice its reciprocal
+coefficient, so the reduced-mass center
+equation has plus coefficient $-3S_j/w$.
+The first forcing on the smaller pair
+is in its large plus component. Multiplying
+its relative coefficient by $I_B=bq_+q_-/2$
+gives $2S_j$, since the unnormalized force
+coefficient on its large component is
+$-2H_1/w$. The first force on the larger
+pair is in its small minus component, where
+the coefficient times $I_A$ is $-S_j$.
+This follows from the crossed-force identity
+$\alpha_i d_{ij}^-=r_{ij}^2/u^+$ to the
+order in question.
+
+For $\nu>n$ the leading difference comes
+from the large plus component of $B$,
+so
+\[
+ S_j=-\frac{b w q_+}{2}H_3 .
+\]
+Now $d_{ij}^-$ has no correction at the
+relative order $h$, giving center plus
+coefficient $-S_j/w$. The first force
+on the smaller pair is in its small
+minus component, where the relative
+coefficient times $I_B$ is $2S_j$.
+The unnormalized minus force is
+$-2w H_3$ at order $3n$.
+For the larger pair the correction
+to $\alpha_i d_{ij}^-=r_{ij}^2/u^+$
+has relative coefficient
+$\beta_j q_+/(\alpha_i p)$ at order $h$.
+After summation this adds $2S_j$ to
+the force expression, giving relative
+small-minus coefficient times $I_A$
+equal to $-3S_j$. All these forcing
+coefficients are nonzero where used
+since $H_1,H_3$ are nonzero.
+
+Set $x=\nu/n$. If $0<x<1$, the
+binary matrices at order $j=n+\nu$
+are nonsingular. For a forcing in the
+small or large component of a binary,
+the inertia response multiplies the
+right-hand side times the limiting
+inertia by
+\[
+ \frac{j-2\nu_i}{\gamma^2j(j^2-\nu_i^2)}
+ \quad\hbox{or}\quad
+ \frac{j+2\nu_i}{\gamma^2j(j^2-\nu_i^2)},
+\]
+respectively. This follows by summing
+the two components of the matrix inverse.
+Here the center inertia coefficient is
+$-3S_j/(\gamma j)^2$. The total inertia
+coefficient, divided by $S_j/(\gamma j)^2$,
+must therefore equal zero. Substitution
+of the two binary responses yields
+\[
+ \frac{6(x^4+2x^3-2x^2+1)}
+ {(x-1)(x+3)(2x+1)}=0.
+\]
+Its numerator is positive since
+$x^4+2x^3-2x^2+1=(1-x^2)^2+2x^3$.
+
+If $1<x<2$, then $j=3n-\nu$.
+At $x=3/2$ the smaller binary is
+resonant at this order. Its nonzero
+small-component forcing is incompatible
+with the binary matrix, whose left
+null vector is $(-3,1)$. At all other
+$x$ in this interval, the two inertia
+responses with center correction
+$-S_j/(\gamma j)^2$ give
+\[
+ \frac{-2(x^4-6x^3+14x^2-24x+21)}
+ {(x-5)(x-1)(2x-3)}=0 .
+\]
+The monic integer numerator has no
+rational root strictly between $1$
+and $2$, by the rational-root theorem.
+But $x=\nu/n$ is rational. This rules
+out the other ordering and proves
+$\nu=n$. The two rational identities
+are checked in \path{cycle_invariants.py}.
 
 \section{Limits with four simple poles and two bounded binaries}
 \label{sec:degree-twelve-four-poles}

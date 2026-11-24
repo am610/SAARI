@@ -35,6 +35,23 @@ def verify_complex_radius_phases():
             "The nonreal phase gives negative U L squared")
 
 
+def verify_equal_smaller_binary_responses():
+    x = sp.Symbol("x")
+    low = 1+x
+    first = -low*(low-4)/(low**2-4)
+    second = 2*low*(low+2*x)/(low**2-x**2)
+    expected = 6*((1-x*x)**2+2*x**3)/((x-1)*(x+3)*(2*x+1))
+    require(sp.cancel(first+second-3-expected) == 0,
+            "Inertia response below the matched ratio")
+
+    high = 3-x
+    first = -3*high*(high-4)/(high**2-4)
+    second = 2*high*(high-2*x)/(high**2-x**2)
+    expected = -2*(x**4-6*x**3+14*x**2-24*x+21)/((x-5)*(x-1)*(2*x-3))
+    require(sp.cancel(first+second-1-expected) == 0,
+            "Inertia response above the matched ratio")
+
+
 def verify_distinct_partition_invariants():
     ctx.prec = 100
     masses = (1, 2, 5, 13)
@@ -55,5 +72,6 @@ def verify_distinct_partition_invariants():
 if __name__ == "__main__":
     verify_binary_compatibility()
     verify_complex_radius_phases()
+    verify_equal_smaller_binary_responses()
     verify_distinct_partition_invariants()
     print("Verified the cycle compatibility and separation of the three bounded partitions.")
