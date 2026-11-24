@@ -4188,6 +4188,46 @@ the reference pair and cannot be proportional to $x$ because
 the other two bodies are distinct.
 The six elimination equations cover both geometries.
 
+\paragraph{A position-only quadratic test through order four.}
+On the linear velocity space given by the first and third inertia
+equations, let $G$ be the homogeneous second Taylor coefficient
+of the potential. At a weighted selection with reference pair
+$ij$, both $G$ and $L_{ij}$ must vanish. If $G+\lambda L_{ij}$
+is positive definite for some real $\lambda$, the reference
+pair is excluded through order four. This uses only the shape.
+The coefficients are given by the pair Hessian of the potential
+and the weighted stationarity formula, without higher jets.
+
+For example, this test applies near a shape where $G$ is positive
+semidefinite and $L_{ij}$ is definite on its null space for each
+pair. Choose the sign of $\lambda$ to make the null-space block
+positive and take its magnitude small. The positive block of
+$G$ remains positive, and the Schur complement correction to the
+null-space block is quadratic in $\lambda$, whereas the positive
+term there is linear. Thus one choice of $\lambda$ per pair works
+on an open shape neighborhood, including shapes where $G$ is
+indefinite if the neighborhood meets that set.
+
+The file \path{weighted_quadratic_pencil.py} verifies an explicit
+equal-mass box of radius $10^{-6}$ about the rational decimal
+coordinates
+\[
+ z_1=(0.7509457,1.0459463),\qquad
+ z_2=(-0.5234703,0.6048503),\quad z_3=e_x,\quad z_4=0 .
+\]
+The multipliers in pair order $12,13,14,23,24,34$ are
+\[
+ (-58/177,\ 26/159,\ 131/174,\ -203/171,\ 16/89,\ -35/146).
+\]
+All six pencils have strictly positive symmetric elimination
+pivots on the whole box. The verifier also checks a direction
+with positive reference rate where $G<0$ throughout the box.
+Adding common spin preserves the six rates and makes $G$
+positive for sufficiently large spin, so a zero of $G$ alone
+is available with changing shape and a fastest-pair comparison.
+The positive pencils exclude every velocity at the weighted
+selection throughout this box.
+
 \section{Certified states passing high-order inertia tests}
 \label{sec:high-order-witnesses}
 

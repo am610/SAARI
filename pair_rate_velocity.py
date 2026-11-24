@@ -163,12 +163,12 @@ def weighted_acceleration(points, velocities, geometry, acceleration):
     return denominator*acceleration-arb_poly([slope[0], slope[1], *([0]*(STRIDE-2)), slope[2]])
 
 
-def velocity_forms(points, weighted=False):
+def velocity_forms(points, weighted=False, order=ORDER):
     acceleration, _, geometry = force_geometry(points)
     rates = rate_coordinates(points, geometry)
     velocities = relative_velocities(points, rates)
     gravity = gravity_ratio(velocities, geometry)
-    potential = packed_potential_forms(points, velocities, geometry, gravity, ORDER)
+    potential = packed_potential_forms(points, velocities, geometry, gravity, order)
     radial_force = acceleration[2][0]-acceleration[3][0]
     square_acceleration = 1+velocities[2][1]**2+gravity*radial_force
     if weighted:
