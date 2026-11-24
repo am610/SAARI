@@ -7461,6 +7461,51 @@ Together with Section~\ref{sec:four-triangle-poles},
 this rules out all degree-twelve curves with
 reduced infinity divisor for four equal masses.
 
+\paragraph{Two adjacent double poles.}
+\label{par:adjacent-double-poles}
+Suppose $12,13$ have double poles, the other
+distances have at most simple poles and no zeros,
+and some body has only polar incident distances.
+The leading shape is the adjacent two-pole
+shape of Section~\ref{sec:four-triangle-poles},
+now at order two. The frame circular vectors are
+$Pz^{-2}+P_1z^{-1}+O(1)$ and
+$Mz^{-2}+M_1z^{-1}+O(1)$, where
+$P=(0,p,-p,0)$ and $M=(-3w,w,w,w)$.
+The squares on $234$ are $O(z^{-2})$, and their
+leading plus differences are nonzero. Hence the
+$M_1$ entries on $234$ agree, giving
+$P\cdot M_1=0$. The inertia coefficient of
+order $-3$ gives $P_1\cdot M=0$. The squared
+frame derivative is thus $O(z^{-4})$ and the
+angular form is $O(z^{-3})$.
+
+The body with only polar incident distances has a
+nonzero leading minus component. Its force divided
+by that component is $O(z^3)$. An angular triple
+pole would give nonzero limiting angular speed
+and an uncanceled leading acceleration at that
+body. Thus the time differential has pole order
+$k\le2$, and $k\ge1$ by the bounded inverse-cube
+continuation estimate. The logarithmic derivative
+comparison in Section~\ref{sec:count-poles-infinity},
+using $O(z^3)$ and $2k-2\le2$, bounds the angular
+speed by $O(z^{k-1})$.
+
+In particular $14$ cannot be bounded. Its minus
+force would occur at order $-2$ and would require
+$2k-4\le-2$, hence $k=1$. At this order the minus
+accelerations in the rotating frame are all the
+same multiple of the entries of $M$. The force is
+zero at this order on bodies $2,3$, but nonzero on
+$1,4$, contrary to their nonzero entries in $M$.
+Also body $4$ has no leading plus component, so
+its plus acceleration has order at least
+$2k-3\ge-1$. Only $24,34$ can contribute to its
+plus force at order $-2$. Thus either both of
+these distances are polar, or both are bounded
+and have equal cubes in the limit.
+
 \paragraph{A rational curve with a repeated infinity pair.}
 It remains to rule out a distance zero when
 $D_\infty=2A+B$ and the normalization is rational.
@@ -7538,47 +7583,155 @@ $T/S$ is purely imaginary at a root of $A$.
 The limiting ratio $r_{24}/r_{34}$ is therefore
 purely imaginary as well.
 
-The leading shape at $A$ is the adjacent two-pole
-shape of Section~\ref{sec:four-triangle-poles},
-now at order two. Write the moving-frame
-circular vectors as
-$Pz^{-2}+P_1z^{-1}+O(1)$ and
-$Mz^{-2}+M_1z^{-1}+O(1)$, with
-$P=(0,p,-p,0)$, $M=(-3w,w,w,w)$.
-The squares on edges of $234$ are $O(z^{-2})$
-and their leading plus differences are nonzero.
-Hence the $M_1$ entries on $234$ agree, giving
-$P\cdot M_1=0$. The inertia coefficient of
-order $-3$ gives $P_1\cdot M=0$. These identities
-bound the squared frame derivative by $O(z^{-4})$
-and the angular form by $O(z^{-3})$.
-Body $1$ has only polar incident distances and a
-nonzero leading minus component. Its force
-divided by that component is $O(z^3)$, since
-all its incident distances have pole order at
-least one. The angular form cannot have a triple
-pole, which would give nonzero limiting angular
-speed and an uncanceled leading acceleration at
-body $1$. Thus the time differential has pole
-order $k\le2$, and $k\ge1$ by the bounded
-inverse-cube continuation estimate. The same
-logarithmic derivative comparison as in
-Section~\ref{sec:count-poles-infinity}, using
-$O(z^3)$ and $2k-2\le2$, bounds the angular
-speed by $O(z^{k-1})$.
-
-Body $4$ has no leading plus component, so its
-plus acceleration in the moving frame, including
-rotation terms, has order at least $2k-3\ge-1$.
-Its two finite edges $24,34$ give plus force
-at order $-2$ with coefficient
-$p(r_{24}(0)^{-3}-r_{34}(0)^{-3})$.
-Its other edge is polar and does not contribute
-at this order. Consequently the limiting ratio
-$r_{24}(0)/r_{34}(0)$ is a cube root of unity,
+Body $1$ has only polar incident edges at $A$.
+The adjacent double-pole calculation therefore
+makes the limiting ratio $r_{24}(0)/r_{34}(0)$ a
+cube root of unity,
 contradicting the purely imaginary ratio above.
 Thus no degree-twelve curve for four equal masses
 has a distance zero at infinity.
+
+\section{Six triangles on the rational curve with a repeated infinity pair}
+\label{sec:rational-six-repeated}
+
+Assume equal unit masses, rational normalization,
+$D_\infty=2A+B$, and six finite triangular points.
+All zeros are finite. On the connected real locus
+there are no real zeros, since a first zero from
+the positive arc would make the potential diverge.
+In each complementary group, count each conjugate
+pair once. Its total pole order over $A,B$ is
+$3+2d$, where $d$ counts its finite double-zero
+pairs. There is at least one bounded distance at
+$A$, by positivity of the constant potential.
+At $B$ the poles form a complementary pair,
+a star, or a cycle.
+
+\paragraph{Reducing the double-pole supports.}
+If there are four double poles at $A$, they form a
+cycle. The group outside the cycle has total order
+at most one at $A$, and needs two poles at $B$.
+Thus $B$ contributes zero or two in each group.
+The two groups in the cycle then give even total
+orders, impossible.
+
+If there are three double poles at $A$, they form
+a star, contributing order two in each group. If
+$B$ is not a star, each companion must have a
+simple pole at $A$ by parity, leaving no bounded
+distance. If $B$ is a star, no companion has a
+simple pole at $A$. Equal star centers would leave
+three constant distances, contrary to rigidity
+with two fixed distances. For distinct centers,
+name them $3$ at $A$ and $4$ at $B$. The degree-six
+distance $34$ vanishes at every triangle, since
+no group has a shared double zero. Their labels
+are therefore $134$ or $234$. But edges $13,14$
+both vanish exactly on the $134$ triangles and
+have degrees four and two, respectively.
+
+Two complementary double poles at $A$ are also
+impossible. Their group contributes four there,
+requiring one pole at $B$ by parity. This makes
+$B$ a star, and the other groups each require two
+simple poles at $A$, again leaving no bounded
+distance. Thus the double poles are adjacent;
+name them $12,13$. Let $x,y$ be the simple-pole
+orders of their companions at $A$ and let $h$
+count the simple poles in the remaining group
+$14,23$. If $B$ is a star, parity gives $x=y=0$,
+$h=2$, since the remaining group's total order
+is at least three. Otherwise $x=y=1$, $h=1$,
+and both $14,23$ have poles at $B$.
+
+\paragraph{The simple star.}
+At $A$ the distances $24,34$ are bounded and have
+equal limiting cubes by the adjacent double-pole
+calculation, since body $1$ has only polar edges.
+Their reciprocal sum is $U$. If the star at $B$
+is centered at $1$, both distances are constant,
+which forces rigidity. If it is at $2$ or $3$,
+one is constant with value $3/U$ by the simple-star
+theorem. The reciprocal sum gives value $3/(2U)$
+for the other at $A$, impossible. Hence the star
+is centered at $4$. There are no shared double
+zeros, as each group has total pole order three.
+The triangular pairs are those omitting $2,3,4$,
+one of each, by the degrees of the six distances.
+Write $T_i$ for their real quadratics and use
+the same convention for $A,B$. The ratios
+$r_{12}/r_{13}$ and $r_{24}/r_{34}$ are positive
+multiples of $T_3/T_2$. The first has imaginary
+nonzero limit at $A$ by leading inertia and the
+second has a cube-root limit. This is impossible.
+
+\paragraph{The remaining supports.}
+Now $24,34$ have simple poles at $A$. Exactly
+one of $14,23$ is bounded there. A body with
+only polar incident distances exists, since
+only one edge is bounded. The adjacent
+double-pole calculation forces $14$ to be polar,
+so $r_{23}=1/U$ at $A$ by the potential.
+If $B$ has four poles, interchange $2,3$ so its
+extra group is $13,24$. This group then has one
+shared double-zero pair $D$; every other group
+has none. In each case the three triangular pairs
+again omit $2,3,4$ once each: the three edges at
+$1$ have two triangular pairs each and the other
+edges have one each. With all scalar coefficients
+positive the distances are
+\[
+\begin{array}{lll}
+ r_{12}=aT_3T_4/A^2,& r_{13}=b\chi T_2T_4/A^2,
+   & r_{14}=cT_2T_3/(AB),\\
+ r_{34}=dT_2/A,&r_{24}=e\chi T_3/A,
+   & r_{23}=fT_4/B ,
+\end{array}
+\]
+where $\chi=1$ for two poles at $B$ and
+$\chi=D/B$ for four. The real value of $r_{23}$
+at $A$ puts $T_4$ in the real span of $A,B$.
+At a root of $B$ write $x=T_2/A$, $y=T_3/A$,
+and $s=T_4/A$. All are nonzero and $s$ is real.
+
+\paragraph{Two poles at the simple pair.}
+The bounded groups have equal cubes within each
+pair by the two-complementary-pole calculation.
+Thus $\eta=asy/(dx)$ and $\xi=bsx/(ey)$ are cube
+roots of unity. Their product $ab s^2/(de)$ is
+positive real, so $\xi=\eta^{-1}$. The potential
+at $B$ gives
+\[
+ U=\frac{1+\eta^{-1}}{dx}+\frac{1+\eta}{ey},
+ \qquad
+ Ux=(1+\eta^{-1})\left(\frac1d+\frac{as}{de}\right).
+\]
+Since $y=d\eta x/(as)$, the product $xy$ is real.
+But the leading pole ratio $r_{14}/r_{23}$
+is a real nonzero multiple of $xy/s$ and must be
+$i$ or $-i$ by inertia.
+
+\paragraph{Four poles at the simple pair.}
+The leading ratios $r_{14}/r_{23}$ and $r_{13}/r_{24}$
+at $B$ are positive multiples of $xy/s$ and $xs/y$.
+If the binary centers differ at leading order, the
+bounded ratio $r_{12}/r_{34}=asy/(dx)$ is real by
+the four-pole calculation. Then $xs/y$ is real,
+contrary to the leading ratio $\pm i$.
+
+If the leading centers agree, both polar ratios
+are $-1$. Their product is a positive multiple of
+$x^2$, making $x$ real. The second ratio then
+makes $y$ real. Thus all $T_i$ lie in the real
+span of $A,B$. In the simultaneous real diagonal
+coordinates of these positive quadratics, all
+distances except possibly $r_{13},r_{24}$ are
+even. The reciprocal sum of the latter is a
+nonzero even function divided by $\chi$.
+Constancy of the potential therefore makes
+$\chi$ even also. At the conjugate imaginary
+roots of $A$ the leading ratio $r_{12}/r_{13}$
+is then real, contradicting inertia.
 
 \section{Excluding genus two with a repeated infinity pair}
 \label{sec:repeated-infinity-genus-two}

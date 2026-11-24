@@ -431,6 +431,35 @@ def verify_infinity_zero_profiles():
             "the repeated pole orders for a rational curve with a zero at infinity")
 
 
+def verify_rational_six_with_repeated_pair():
+    edges = tuple(combinations(range(4), 2))
+    groups = tuple((edge, tuple(body for body in range(4) if body not in edge))
+                   for edge in edges if 0 in edge)
+    orders_at_a = (2, 2, 1, 1, 0, 0), (2, 2, 1, 0, 1, 1)
+    supports = {
+        frozenset(((0, 3), (1, 2))),
+        frozenset(((0, 3), (1, 3), (2, 3))),
+        frozenset(((0, 2), (0, 3), (1, 2), (1, 3))),
+    }
+    for support in supports:
+        order = orders_at_a[0 if len(support) == 3 else 1]
+        pole_orders = {edge: value+(edge in support) for edge, value in zip(edges, order)}
+        shared_zeros = [pole_orders[left] + pole_orders[right] - 3 for left, right in groups]
+        require(sorted(shared_zeros) == ([0, 0, 2] if len(support) == 4 else [0, 0, 0]),
+                "the remaining six-triangle supports give the stated shared zero counts")
+        for group, excess in zip(groups, shared_zeros):
+            for edge in group:
+                triangular_zeros = sum(omission not in edge for omission in (1, 2, 3))
+                require(pole_orders[edge] == triangular_zeros+excess//2,
+                        "the triangle pairs omit the three bodies away from the star center")
+
+    eta, x, a, d, e, s = symbols("eta x a d e s", nonzero=True)
+    y = d*eta*x/(a*s)
+    potential = (1+1/eta)/(d*x) + (1+eta)/(e*y)
+    require(cancel(x*potential-(1+1/eta)*(1/d+a*s/(d*e))) == 0,
+            "the potential at a simple complementary pole gives a real product of the two factors")
+
+
 def verify_repeated_pair_genus_two():
     u, invariant_part, odd_coefficient, odd_square = symbols("u a d G")
     first_norm = invariant_part**2-u**2*odd_coefficient**2*odd_square
@@ -471,5 +500,6 @@ if __name__ == "__main__":
     verify_four_triangular_points()
     verify_two_complementary_poles()
     verify_infinity_zero_profiles()
+    verify_rational_six_with_repeated_pair()
     verify_repeated_pair_genus_two()
     print("Verified the degree-twelve pole and zero restrictions, planar identities, and triangle counts.")
