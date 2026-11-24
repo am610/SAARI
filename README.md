@@ -52,7 +52,7 @@ For four equal masses, **squared-distance degree twelve requires a repeated infi
 
 Two adjacent double poles force either an incompatible external force on a bounded triangle or the value `UL² = 1/2` from a single bounded pair. The simple infinity pair excludes that value. The remaining pole supports are incompatible with rational normalization and its conjugate pairs of zeros.
 
-**Degree twelve is excluded for four equal masses.** In genus one, the two infinity pairs are fibers of a real degree-two map. At the repeated pair, complementary double poles contradict the constant potential, cycles contradict the pole and zero counts, and stars supply too many triangular edge incidences. A hypothetical nonrigid equal-mass orbit with one-dimensional squared-distance closure must therefore have degree at least sixteen.
+**Degree twelve is excluded for four equal masses.** In genus one, the two infinity pairs are fibers of a real degree-two map. At the repeated pair, complementary double poles contradict the constant potential, cycles contradict the pole and zero counts, and stars supply too many triangular edge incidences.
 
 For four equal masses, if all distance zeros are finite and no three distances vanish together, the infinity divisor needs at least four conjugate pairs, each of multiplicity at least two. A simple infinity point makes the complementary sums trace a conic on which the Gram determinant forces a square with a simple zero. The pole supports exclude curves with only two or three infinity pairs. In particular, every hypothetical squared-distance curve below degree thirty-two must have a finite coincidence of at least three distances or a distance zero at infinity.
 
@@ -68,7 +68,7 @@ For four equal masses, at a star of three poles of common order `n` the three bo
 
 **The degree-sixteen infinity divisor must be reduced.** The local force orders rule out adjacent double poles. At a cycle of poles of common order `n`, the two bounded distances have no corrections of orders `1` through `n-1`. At two complementary poles the inverse cubes within each bounded pair agree through order `2n-1`. These identities and the angular and divisor constraints exclude `2A+2B` and `2A+B+C`.
 
-**The remaining degree-sixteen pattern has complementary group pole multiplicities `(3,3,2)`.** It has eight nonreal finite triangles and four simple pole cycles with different leading binary centers. The two distances in the group of multiplicity two lie on an explicit conic and define a degree-two map. The signed-distance normalization has genus at most three.
+**Degree sixteen is excluded for four equal masses.** The final pole pattern has complementary group multiplicities `(3,3,2)` and eight nonreal finite triangles. Two complementary distances lie on an explicit conic and define a degree-two map. Its involution determines an invariant distance ratio with incompatible values on two exchanged infinity pairs. A hypothetical nonrigid equal-mass orbit with one-dimensional squared-distance closure must have degree at least twenty.
 
 At every real collision-free shape with positive masses, the homogenized inertia equations through order 59 exclude all nonzero complex velocity directions with zero kinetic quadratic form. This makes the complex velocity fiber finite, including at rank loss. The [affine-line verifier](affine_line_potential.py) checks the Wronskian degree bound used in the proof.
 

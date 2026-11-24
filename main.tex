@@ -46,14 +46,15 @@ parallelogram result permits any
 positive masses that match across each opposite pair.
 Any irreducible algebraic curve carrying a nonconstant squared-distance
 orbit has degree divisible by four and at least eight. For four equal
-masses the degrees eight and twelve are both excluded, so the lower
-bound is sixteen. At degree twelve and for any positive masses, at
+masses the degrees eight, twelve and sixteen are excluded, so the lower
+bound is twenty. At degree twelve and for any positive masses, at
 least three distances must vanish together at a finite complex point
 of the normalized curve. For four equal masses the same finite
 coincidence is necessary in any degree if there is a simple infinity
 point and no distance vanishes at infinity. Below degree thirty-two
-the coincidence is necessary whenever all zeros are finite. For four
-equal masses at degree sixteen every distance zero is finite.
+the coincidence is necessary whenever all zeros are finite. The final
+degree-sixteen exclusion uses the degree-two involution of a conic
+formed by two complementary signed distances.
 For four unit masses,
 a three-dimensional algebraic closure of the squared distances requires
 one of finitely many algebraic pairs of normalized potential and
@@ -11135,6 +11136,58 @@ In particular all eight triangular points in
 this remaining pattern are nonreal. The
 discriminant and binary coefficient checks
 are reproduced in \path{distance_curve_degree.py}.
+
+\section{Excluding degree sixteen for four equal masses}
+\label{sec:degree-sixteen-exclusion}
+
+On the last degree-sixteen pattern of
+Section~\ref{sec:degree-sixteen-conic}, let
+$\tau$ be the deck involution of the degree-two
+map to the conic of the two distances $r_{12},r_{34}$.
+Write $\mathcal T_j$ for the two triangular points
+whose triangle omits body $j$. Each $\mathcal T_j$
+is a conjugate pair since all eight points are
+nonreal and each label occurs twice.
+
+At both $\mathcal T_3$ and $\mathcal T_4$ the
+distance $r_{12}$ vanishes. In each pair its
+companion $r_{34}$ takes the two distinct nonreal
+conjugate values given by the conic. Thus each
+of the two conic points with $r_{12}=0$ has one
+preimage in $\mathcal T_3$ and the other in
+$\mathcal T_4$, so $\tau$ exchanges these
+divisors. At $r_{34}=0$ the same reasoning
+shows that $\tau$ exchanges $\mathcal T_1$ and
+$\mathcal T_2$.
+
+Now put $f=r_{13}/r_{24}$, using one of the
+groups of multiplicity three. Its zero divisor
+is $\mathcal T_2+\mathcal T_4$ and its pole
+divisor is $\mathcal T_1+\mathcal T_3$: the
+common pole orders at infinity and the shared
+double zeros make no contribution. The
+involution exchanges these zero and pole
+divisors, so $f(f\circ\tau)$ is constant.
+At the infinity pair $A$ the conic group is
+bounded and the group of $f$ is polar. There
+$f$ has values $i,-i$ at the two conjugate
+points, which $\tau$ exchanges. Hence the
+constant is one, and $f+1/f$ is invariant
+under $\tau$.
+
+The involution exchanges the two infinity
+pairs $C,D$ where the conic group is polar.
+The group of $f$ is polar at one of them and
+bounded at the other. In the first case
+$f+1/f=0$ by the leading polar ratio; in the
+second it equals $\beta+1/\beta>0$ by the
+finite binary limits. This contradicts
+invariance and excludes degree sixteen.
+
+Combining with the degree-eight and degree-twelve
+exclusions, any nonrigid equal-mass orbit with
+one-dimensional squared-distance closure has
+degree at least twenty.
 
 \section{Bounds on the orders of distance zeros at infinity}
 \label{sec:extremal-infinity-zero-orders}
