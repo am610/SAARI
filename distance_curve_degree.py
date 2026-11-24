@@ -6,7 +6,7 @@ invariance under real affine changes, and the incompatible pole conditions.
 
 from itertools import combinations, combinations_with_replacement, product
 
-from sympy import I, Matrix, Rational, cancel, conjugate, expand, im, re, rem, symbols
+from sympy import I, Matrix, Rational, cancel, conjugate, expand, im, re, rem, resultant, symbols
 
 from rectangle_pilot import require
 
@@ -200,6 +200,56 @@ def verify_repeated_pole_numerator():
             "a disjoint companion at the repeated pole forces an even quadratic factor")
 
 
+def verify_single_disjoint_pole_arrangement():
+    a, b, c, q, e, w, u, k, nu, chi = symbols("A B C Q E W U k nu chi")
+    product_identity = w*e-b*c-nu*a*q
+    reduced = product_identity.subs({w: nu*a/u+chi*b, e: u*q-k*b}, simultaneous=True)
+    require(cancel(reduced-b*(chi*(u*q-k*b)-c-nu*k*a/u)) == 0,
+            "the five-pole value gives a linear factor for the disjoint numerator")
+
+    v, m, d0 = symbols("v m d0")
+    reduced = product_identity.subs(w, nu*a/u+v*c-m*b+d0*q)
+    factorization = (b-v*e)*(c+m*e)-d0*q*e+nu*k*a**2/u+v*m*e**2
+    require(cancel((reduced+factorization).subs(e, u*q-k*a)) == 0,
+            "the cubic-contact identity gives reflected quadratic factors")
+
+    g, b, d, kappa, t = symbols("g b d kappa t")
+    scale = d**2+kappa
+
+    def imaginary_condition(m, n):
+        return ((g-b)*(scale**2+2*t*m*scale+t**2*(2*m**2-n*scale))
+                +2*d*(m*scale+2*t*n*scale+t**2*n*m))
+
+    at_c = imaginary_condition(-g*d, g**2-kappa)
+    at_b = imaginary_condition(b*d, b**2-kappa)
+    bracket = d**2*(b+g)**2+kappa*(b-g)**2-4*d**2*kappa
+    require(expand(resultant(at_c, at_b, t)-(b+g)**2*scale**3*bracket**3) == 0,
+            "the two imaginary pole ratios have a strictly positive resultant")
+
+
+def verify_star_applications():
+    omega = symbols("omega")
+    cubic_phase = omega**2+omega+1
+    require(rem((2+omega)**6+27, cubic_phase, omega) == 0
+            and rem((omega-1)-omega*(2+omega), cubic_phase, omega) == 0,
+            "the two-equal finite star values have negative sixth powers")
+
+    a, b, c, q, h1, h2, k = symbols("A B C Q h1 h2 k", nonzero=True)
+    pole_ratio = b**2*c/h2
+    leading_case_b = b**2/(c*h1)
+    leading_case_c = c/h1
+    require(cancel(pole_ratio*leading_case_b-b**4/(h1*h2)) == 0
+            and cancel(pole_ratio/leading_case_c-b**2*h1/h2) == 0,
+            "the two mixed star arrangements force incompatible cube-root phases")
+
+    k1, k2, nu1, nu2, t, e1, e2, e3 = symbols("K1 K2 nu1 nu2 t e1 e2 e3")
+    relation = (e1*b*(a*c+nu1*b*q)*k2+e2*a*(b*c+nu2*a*q)*k1
+                +e3*c*(a+t*q)*k1*k2/k)
+    coefficient = expand(relation).coeff(c)
+    require(cancel(coefficient.subs(a, 0)-e3*t*q*k1*k2/k) == 0,
+            "the golden-ratio contact forces evenness in the final star arrangement")
+
+
 if __name__ == "__main__":
     verify_quadratic_pairing()
     verify_partner_count()
@@ -214,4 +264,6 @@ if __name__ == "__main__":
     verify_leading_gram_constraints()
     verify_elliptic_norm()
     verify_repeated_pole_numerator()
+    verify_single_disjoint_pole_arrangement()
+    verify_star_applications()
     print("Verified the degree-twelve pole and zero restrictions, planar identities, and triangle counts.")

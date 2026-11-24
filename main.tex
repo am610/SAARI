@@ -49,7 +49,9 @@ orbit has degree divisible by four and at least eight. For four equal
 masses the degree-eight case is excluded, so the lower bound rises to
 twelve. At degree twelve and for any positive masses, at least three
 distances must vanish together at a finite complex point of the
-normalized curve. For four unit masses,
+normalized curve. For four equal masses at degree twelve, if all
+distance zeros are finite then there are at least four such triangular
+points. For four unit masses,
 a three-dimensional algebraic closure of the squared distances requires
 one of finitely many algebraic pairs of normalized potential and
 angular momentum.
@@ -5406,6 +5408,598 @@ if all groups share $A$, there are too few additional
 poles to give two at each of the other two pairs.
 This proves that at least one complementary group has
 disjoint polar supports.
+
+\paragraph{A single disjoint group forces the same companion poles.}
+Suppose just one group has disjoint polar supports.
+Then all the companions are nonconstant, since the
+constant-companion case has two disjoint groups. The
+disjoint group supplies one pole at every infinity
+pair. If the other two groups shared poles at different
+pairs, each of these pairs would have two poles from
+one shared group and one from the disjoint group.
+Each would require a further pole to avoid a triple
+of poles containing complementary edges. There are
+just two additional poles available, one from each
+shared group, so the third pair would have only the
+pole from the disjoint group. This violates inertia.
+Thus both shared groups have the same shared pair.
+
+Suppose this pair is different from the pair of the
+disjoint group's degree-two companion. Label the
+shared pair $B$ and the disjoint companion's pair $A$,
+with $C$ the remaining pair. The degree-four distance
+of the disjoint group has poles $B,C$. The degree-four
+members of the two shared groups have other pole pairs
+$A,C$ respectively, since both pairs need a second
+pole. Write their triangle distances as $r_1,r_2$ and
+the disjoint triangle distance as $r_3$. The corresponding
+partial potentials have the forms
+\[
+ H_1=\frac{\kappa_1 B}{Q},\qquad
+ H_2=\frac{\kappa_2 B}{Q},\qquad
+ H_3=\frac{K_3}{Q},\qquad
+ K_3=UQ-(\kappa_1+\kappa_2)B ,
+ \quad \kappa_1,\kappa_2>0 .
+\]
+The three leading inverse distances at either point of
+$Q$ therefore have real ratios, with the third of
+opposite sign to the first two. The golden-ratio result
+in Section~\ref{sec:simple-finite-zeros} applies. Put
+$a_i=1/\kappa_i$ for $i=1,2$, $k=\kappa_1+\kappa_2$,
+and $a_3=1/k$. With $\epsilon=\operatorname{sgn}(a_2-a_1)$,
+the profile gives $|a_2-a_1|=a_3$ and the combination
+\[
+ \ell=r_3+\epsilon(r_2-r_1)
+\]
+vanishes to order at least three at both points of $Q$,
+by the first correction of the golden-ratio profile.
+It is nonzero, with poles bounded by the degree-six
+infinity divisor, and is positive on the real locus by
+the triangle inequality and the absence of real zeros.
+Thus $\ell=h Q^3/(ABC)$ for some $h>0$.
+
+The ratios of the two distances in each shared group
+give
+\[
+ r_1=\frac{Q}{B}\left(a_1+\frac{LQ}{A}\right),\qquad
+ r_2=\frac{Q}{B}\left(a_2+\frac{MQ}{C}\right),
+ \qquad L,M>0 .
+\]
+In the disjoint group write $r_3=QW/(BC)$ and its
+companion as $W/(\nu A)$, with $W$ a positive real
+quadratic and $\nu>0$. Then
+\[
+ W K_3=BC+\nu A Q .
+\]
+At $B$ there are five poles. The only finite distance
+is $W/(\nu A)$, so its reciprocal tends to $U$ there.
+Consequently $W-\nu A/U$ vanishes at the two roots
+of $B$ and equals a real multiple $\chi B$. Using
+$K_3=UQ-kB$ in the product identity then gives
+\[
+ \chi K_3=C+\nu k A/U,\qquad
+ W+\frac{C}{k}=\frac{\chi U}{k}Q .
+\]
+In particular $\chi>0$ since $A,C,K_3$ are positive.
+
+Multiply the identity for $\ell$ by $ABC/Q$. The terms
+of degree four give
+\[
+ A W+\frac{AC}{k}
+    +\epsilon Q(MA-LC)=h Q^2 .
+\]
+After the preceding substitution and division by $Q$
+this is a linear relation among $A,C,Q$ with nonzero
+coefficient on $C$. Since $C=\chi(UQ-kB)-\nu k A/U$,
+it forces $A,B,Q$ to lie in a two-dimensional real
+span. Choose homogeneous real coordinates diagonalizing
+$A,B$. Then $C,Q,W$ are even in the resulting affine
+coordinate, and the displayed formulas make all the
+distances even, including the companions by their
+partial potentials. This contradicts generation of the
+rational function field. Hence in the single-disjoint
+case all three companions have the same pole pair.
+
+\paragraph{The single disjoint group is impossible.}
+Let $A$ be the common pole pair of the companions,
+so the shared groups have degree-four pole divisors
+$A+B,A+C$ and the disjoint group has poles $B+C$.
+The two other pole factors must be $B$ and $C$ since
+each of these pairs needs a second pole. As before,
+their partial potentials are $\kappa_1 A/Q,\kappa_2 A/Q$
+and $E/Q$, with $E=UQ-kA$ positive and $k=\kappa_1+\kappa_2$.
+The leading inverse-distance ratios are real at the
+triangle. Relabel the shared groups so $a_2>a_1$ for
+$a_i=1/\kappa_i$. The golden-ratio profile gives
+$a_2-a_1=1/k$ and
+\[
+ r_3-r_1+r_2=hQ^3/(ABC),\qquad h>0 .
+\]
+The distances have the forms
+\[
+ r_1=\frac{Q}{A}\left(a_1+\frac{LQ}{B}\right),\qquad
+ r_2=\frac{Q}{A}\left(a_2+\frac{MQ}{C}\right),\qquad
+ r_3=\frac{QW}{BC},
+ \qquad WE=BC+\nu A Q ,
+\]
+with $L,M,\nu>0$. The last identity comes from the
+disjoint companion $W/(\nu A)$.
+
+Multiplying the golden-ratio combination by $ABC/Q$
+and eliminating $BC$ gives
+\[
+ W=\frac{\nu}{U}A+v C-w B+d_0 Q,
+ \qquad v=\frac{kL}{U},\quad w=\frac{kM}{U},\quad
+ d_0=\frac{kh}{U}.
+\]
+Consequently
+\[
+ (B-vE)(C+wE)=d_0 Q E-\frac{\nu k}{U}A^2-vw E^2 .
+\]
+Choose real homogeneous coordinates in which $A,Q$ are
+even. The right side is then even. If $C$ is even,
+$B$ must also be even, and then the distance functions
+are all even by the formulas above and the partial
+potentials. Thus $C$ is not even. The positive quadratic
+$C+wE$ is irreducible over the reals and distinct from
+its reflection under $z\mapsto-z$. Hence the other
+factor is a nonzero real multiple of that reflection.
+At a root of the even positive quadratic $E$, this
+multiple is negative: the product $BC$ there is
+$-\nu k A^2/U<0$, and the reflected value of $C$
+is its complex conjugate. Thus
+\[
+ B+\rho C(-z)=\theta E,\qquad \rho,\theta>0,
+\]
+where $\theta>0$ follows from positivity on the real
+line. Scale $C$ by $\rho$ in the following calculation,
+which preserves all root locations and complex phases.
+
+The two poles at a root of $B$ are $r_1,r_3$. Their
+leading ratio is a positive multiple of $CE/A^2$,
+using $WE=\nu A Q$ there. Likewise at a root of $C$
+the two poles $r_2,r_3$ have leading ratio a positive
+multiple of $BE/A^2$. By inertia both ratios are purely
+imaginary. We show that the relation between $B,C,E$
+above makes these two conditions incompatible.
+
+Rescale the variable and $E$ so $E=z^2+1$, still with
+$A$ even. Set $y=(z^2-1)/E$ and $x=z/E$, so
+$y^2+4x^2=1$. For real coefficients $b,g,d,\xi,t$
+we have
+\[
+ \frac{C}{E}=g+d y+\xi x,\qquad
+ \frac{B}{E}=b-d y+\xi x,\qquad
+ \frac{A}{E}=\alpha(1+t y),\quad \alpha>0 .
+\]
+Here $\xi\ne0$ and, writing $\kappa=\xi^2/4>0$,
+positive definiteness of $B,C$ gives
+$b,g>\sqrt{d^2+\kappa}$. At a root of $C$ the value
+of $y$ satisfies $(g+d y)^2=\kappa(1-y^2)$, and at a
+root of $B$ it satisfies $(b-d y)^2=\kappa(1-y^2)$.
+Both values of $y$ are nonreal, since a real $y$
+would make the nonreal root $z$ purely imaginary,
+impossible when $\xi\ne0$. Set $S=d^2+\kappa$. The
+respective pairs $(S\operatorname{Re}y,S|y|^2)$ are
+\[
+ (-gd,g^2-\kappa),\qquad (bd,b^2-\kappa).
+\]
+At these two points the inertia conditions ask for
+$(g-b+2dy)/(1+t y)^2$ to have zero real part, up to
+an overall sign. With either pair $(m,n)$ just
+displayed, clearing the nonzero denominator gives
+the quadratic in $t$
+\[
+ (g-b)\bigl(S^2+2tmS+t^2(2m^2-nS)\bigr)
+      +2d\bigl(mS+2tnS+t^2 n m\bigr)=0 .
+\]
+The resultant of the two quadratics is
+\[
+ (b+g)^2 S^3
+ \bigl[d^2(b+g)^2+\kappa(b-g)^2-4d^2\kappa\bigr]^3 .
+\]
+The bracket is positive if $d\ne0$, since $b+g>2\sqrt{S}$.
+If $d=0$ it is positive unless $b=g$, in which case
+$B,C$ would be proportional. Hence the resultant is
+nonzero. This excludes the last possibility with just
+one disjoint group. The resultant and the preceding
+polynomial identities are checked in
+\path{distance_curve_degree.py}.
+
+\section{Newtonian constraints at a simple star of poles}
+\label{sec:simple-star-poles}
+
+Consider a point on the signed-distance normalization
+where exactly three distances have simple poles, they
+form a star, and the other three distances have finite
+nonzero limits. For arbitrary positive masses label
+the star center $4$, choose a local parameter $z$, and
+write $r_{i4}=a_i/z+O(1)$, $i=1,2,3$. Then
+\[
+ \sum_{i=1}^3\frac{m_i m_4}{a_i}=0.
+\]
+Also the three bodies whose mutual distances have finite
+limits have a limiting complex central configuration
+after a common circular rescaling of their relative
+coordinates. In the equal-mass case the $a_i$ are
+proportional to the three distinct cube-root phases,
+and the three finite limiting signed distances have
+equal cubes.
+
+\paragraph{The Laurent frame and the time differential.}
+The leading squared-distance vector, obtained by
+multiplying by $z^2$, satisfies the planar Gram
+determinant. Its relative Gram matrix has rank two.
+If the rank were at most one, the leading planar
+configuration would lie on a nonisotropic line, since
+some leading square is nonzero. The three zero
+squares in the triangle would then identify all
+three vertices, and the inertia identity would give
+a positive mass multiple of one nonzero leading
+star square equal to zero.
+
+Orient using a star edge of nonzero leading square.
+In the rescaled configuration the along-edge coordinates
+are holomorphic functions of the scaled squares and
+the rescaled reference length. At least one perpendicular
+coordinate has nonzero square at $z=0$ by rank two;
+choose its local holomorphic square root and recover
+the other perpendicular coordinates by Gram products.
+Undoing the scale gives centered coordinates
+$Q(z)=Q_{-1}/z+O(1)$ in the moving frame, meromorphic
+in $z$. The inertia identity gives
+$\langle Q_{-1},Q_{-1}\rangle_m=0$.
+Use the time and angle differentials of
+Section~\ref{sec:finite-complex-limits}, and put
+$\mathcal A=\langle JQ,Q_z\rangle_m$.
+By skew symmetry $\mathcal A$ has pole order at most
+two. Also $\langle Q_z,Q_z\rangle_m$ has pole order
+at most two: its quartic term vanishes by inertia,
+and $Q_z$ has no simple-pole term.
+
+If $\mathcal A$ had a double pole, $dt/dz$ would
+have a double pole from
+\[
+ (dt/dz)^2
+  =\frac{\langle Q_z,Q_z\rangle_m-\mathcal A^2/I}{U-L^2/I}.
+\]
+The angular velocity would tend to
+$(L\pm i\sqrt{IU-L^2})/I\ne0$. In the moving-frame
+acceleration of body $4$, the term
+$-\dot\theta^2 Q_4$ then has a nonzero simple pole:
+$Q_{4,-1}\ne0$ since the leading triangle shares one
+circular coordinate, different from that of body $4$,
+and the positions are centered. All terms involving
+time derivatives of $Q_4$ or angular acceleration
+have lower order, because $dz/dt=O(z^2)$. Yet the
+moving-frame force on body $4$ is $O(z^2)$, since
+all its distances diverge. This is impossible.
+
+Now both $dt/dz$ and $d\theta/dz$ have at most simple
+poles. If $dt/dz$ has no term of order $z^{-1}$, its
+absolute integral to the end is finite on a local
+ray, after taking a square-root branch if needed.
+The Newton equations in the inertial frame are a
+linear system in the position and velocity vectors
+with coefficient matrix bounded along this ray,
+because all signed inverse cubes are bounded.
+The norm of position and velocity along the continued
+solution is then bounded by the integral estimate for
+a linear system along a path of finite time length.
+This contradicts the divergent distances. Thus for
+some $T\ne0$ and some $\Theta$,
+\[
+ dt/dz=T/z+O(1),\qquad d\theta/dz=\Theta/z+O(1).
+\]
+The rotation factors on the circular components are
+$z^{\pm i\Theta}$ times holomorphic units.
+
+\paragraph{The exterior motion and the relative triangle.}
+In any circular component where $Q_{4,-1}$ is nonzero,
+the leading inertial position of body $4$ has power
+$-1\pm i\Theta$ of $z$. In its acceleration the
+coefficient is multiplied by $(-1\pm i\Theta)^2/T^2$.
+But the force in the moving frame is $O(z^2)$,
+so that exponent must vanish. Interchange the circular
+components if necessary so it vanishes in the minus
+component. Thus the minus rotation factor has power $1$
+and the plus factor has power $-1$. The plus component
+of $Q_{4,-1}$ must be zero, since its exponent would
+otherwise be $-2$. Consequently all inertial minus
+coordinates are bounded and the plus coordinates have
+poles of order at most two. The exterior plus
+coordinate has at most a simple pole initially,
+but its acceleration is $O(z)$, which excludes that
+pole as well.
+
+Let $W$ be the exterior position relative to the center
+of the triple, and let $q_i$ now denote positions in the
+triple center, for $i=1,2,3$. Set
+$\mu=m_4(m_1+m_2+m_3)/(m_1+m_2+m_3+m_4)$.
+The exterior force identity is
+\[
+ \mu \ddot W = \sum_{i=1}^3
+       m_i m_4 (q_i-W)/r_{i4}^3 .
+\]
+It gives $W^-=w_0+O(z^3)$ with $w_0\ne0$, and
+$W^+=W_0^++W_1^+z+O(z^2)$. Indeed in the exterior
+minus equation the force is $O(z^3)$, so neither
+the linear nor quadratic term can occur. Write
+$p_i$ for the coefficient of $z^{-2}$ in $q_i^+$.
+The three leading star squares satisfy $a_i^2=-w_0 p_i$.
+Also the $p_i$ cannot all coincide because they are
+centered and the star squares are nonzero. For a pair
+with distinct $p_i,p_j$, boundedness of its squared
+distance gives $q_i^- - q_j^-=O(z^2)$. If two $p_i$
+coincide, applying this bound along the two edges to
+the third yields the same bound for the coincident
+pair. Its plus difference would be only $O(z^{-1})$,
+making its square tend to zero, contrary to the
+hypothesis. Thus the $p_i$ are distinct, and in the
+triple center
+\[
+ q_i^+=z^{-2}X_i(z),\qquad q_i^-=z^2Y_i(z)
+\]
+with $X_i,Y_i$ holomorphic. The circular products
+of the relative differences are unchanged by these
+rescalings.
+
+Since $d/dt=(z/T+O(z^2))d/dz$, the leading internal
+accelerations in both components have multiplier
+$4/T^2$. The exterior forces are higher order in
+both equations, $O(z)$ and $O(z^3)$ respectively,
+including the subtraction of the triple center force.
+Thus the centered coordinates $(X_i(0),Y_i(0))$ have
+Newtonian accelerations equal to $4/T^2$ times themselves
+with the three limiting signed distances. This is the
+claimed complex central configuration.
+
+\paragraph{The reciprocal sum of the leading pole coefficients.}
+Put $S=\sum_i m_i m_4/a_i$. The order $z$ term of the
+exterior plus equation is
+\[
+ \frac{\mu W_1^+}{T^2}
+   =\sum_i \frac{m_i m_4 p_i}{a_i^3}
+   =-\frac{S}{w_0}.
+\]
+In the decomposition $I=I_{\rm tri}+\mu W^+W^-$,
+the exterior derivative in $z$ at zero is therefore
+$-T^2S$. This gives $I_{\rm tri}'(0)=T^2 S$.
+In the rescaled triple coordinates the potential has
+gradient $4/T^2$ times the mass-weighted position at
+the limit, giving
+$U_{\rm tri}'(0)=(2/T^2)I_{\rm tri}'(0)=2S$.
+But the exterior potential is $Sz+O(z^2)$, and
+the total potential is constant. Thus $3S=0$.
+
+\paragraph{The equal-mass phases.}
+For equal masses, $\sum a_i^2=\sum a_i^{-1}=0$.
+The three reciprocals have first and second elementary
+symmetric functions zero: in the formula for
+$\sum a_i^2$ their second elementary symmetric
+function is squared, since their sum is zero.
+Hence the $a_i$ have the three distinct cube-root
+phases. In particular $\sum_i p_i^2=0$. If the
+rescaled limiting central configuration were collinear,
+its centered minus vector would be proportional to
+its plus vector $(p_i)$, and its inertia would be zero.
+Euler homogeneity and the force multiplier $4/T^2$
+would give zero internal potential, contradicting
+the limit $U>0$. Thus the two centered circular vectors
+are independent. The equal-mass internal acceleration
+matrix is scalar on their two-dimensional centered
+space and kills constants. Its three off-diagonal
+inverse cubes must be equal. This gives the last
+claim of the theorem.
+
+\section{Applying the star calculation to degree twelve}
+\label{sec:degree-twelve-star}
+
+Return to the equal-mass rational branch of
+Section~\ref{sec:degree-twelve-repeated-triangle}, with one
+conjugate pair of finite triangular points, no distance
+zeros at infinity, and three distinct pole pairs. Denote
+the triangle's positive quadratic by $Q$, and use $K_i/Q$
+for the three complementary partial potentials, including
+any constant terms in their numerators. Each $K_i$ is a
+positive real quadratic, with $\sum_i K_i=UQ$. At the
+roots of $Q$ their leading coefficients give the three
+inverse-distance ratios of the finite triangle. In
+particular they are distinct, by all four profiles of
+Section~\ref{sec:simple-finite-zeros}. Therefore no two
+$K_i$ are identical.
+
+\paragraph{Three disjoint groups are impossible.}
+If all groups have disjoint polar supports, each group
+has degrees $(4,2)$ and contributes one pole at each
+infinity pair. Each pair therefore has three poles
+forming a star. At any such pair the limiting partial
+potentials are the inverses of the three finite limiting
+distances. They have equal cubes by the star calculation
+and have sum $U>0$. Thus they are all equal or exactly
+two are equal. Three distinct cube-root phases would
+have sum zero.
+
+If they were all equal at one infinity pair $P$, all
+three quadratics $K_i-UQ/3$ would be multiples of $P$.
+In particular the $K_i$ would lie in the span of $Q,P$.
+At each other infinity pair some two $K_i/Q$ are
+equal. Their difference is nonzero as a function, so
+its vanishing makes $P/Q$ real there. All partial
+potential values there would then be real. Equal
+cubes force them to be equal again. But all-equality
+at two distinct pairs would make each $K_i-UQ/3$
+identically zero, contrary to the finite triangle poles.
+
+Hence at each infinity pair exactly two potential values
+are equal. The equality must involve different pairs of
+indices at the three ends, because each nonzero quadratic
+$K_i-K_j$ can vanish at just one conjugate pair. Thus the
+three pole quadratics are proportional to the three
+differences $K_i-K_j$, and their span has dimension two.
+Choose real coordinates making all three even. At any
+of their roots, where the repeated potential value is
+$K_i/Q$ and the other is $\omega K_i/Q$ with
+$\omega^3=1$ and $\omega\ne1$, one has
+\[
+ (K_j-K_i)/Q=U(\omega-1)/(2+\omega)=U\omega .
+\]
+The numerator is real at the purely imaginary root
+$z=iy$, $y>0$, since it is even. Therefore $Q(iy)$
+has real-to-imaginary-part ratio in
+$\{1/\sqrt3,-1/\sqrt3\}$. If $Q$ is even this is
+impossible. Otherwise, writing $Q=q_2 z^2+q_1 z+q_0$,
+the ratio is $(q_0/y-q_2 y)/q_1$, strictly monotone
+for $y>0$ because $q_0,q_2>0$. It cannot take just
+these two values at three distinct positive $y$.
+This excludes three disjoint groups.
+
+\paragraph{A constant companion is impossible.}
+If one companion is constant, the other two groups
+have disjoint polar supports by the earlier pole count.
+Label the triangle distances $r_1,r_2,r_3$, with $r_3$
+of degree two and its companion constant $b_3=k_0>0$.
+Relabel the other groups and pole pairs so that the
+unique star of poles is at $A$, with poles of
+$r_1,r_3,b_2$. The pole supports then give
+\[
+ \begin{aligned}
+ &r_1=\frac{QW_1}{AB},\quad b_1=\frac{W_1}{\nu_1 C},
+ \qquad
+ r_2=\frac{QW_2}{BC},\quad b_2=\frac{W_2}{\nu_2 A},\\
+ &r_3=\frac{Q}{\alpha A},\quad b_3=k_0,\qquad
+ W_1 K_1=AB+\nu_1 C Q,\quad W_2 K_2=BC+\nu_2 A Q ,
+ \end{aligned}
+\]
+where all scalar coefficients and the real quadratics
+$W_1,W_2$ are positive, and
+$K_3=Q/k_0+\alpha A$.
+
+At $A$ the finite distances are $b_1,r_2,b_3$. Their
+inverses have equal cubes, one is the positive real
+$1/k_0$, and their sum is real and positive. The only
+possibility is that all three equal $1/k_0$: any unequal
+phases would give zero or a nonreal sum. Thus
+$K_i(A)/Q(A)=1/k_0$ for all three, so $U=3/k_0$ and
+the $K_i$ lie in the span of $Q,A$. At $Q$ the leading
+inverse coefficients consequently have real ratios.
+The golden-ratio relation gives
+\[
+ \epsilon_1 r_1+\epsilon_2 r_2+\epsilon_3 r_3
+      =hQ^3/(ABC),\qquad \epsilon_i\in\{1,-1\},\quad h\ne0 .
+\]
+
+At $A$ the leading ratio of $r_1$ to $r_3$ is a
+positive multiple of $C/B$, since the product identity
+gives $W_1=\nu_1 k_0 C$ at its root. The leading
+ratio of $b_2$ to $r_3$ has phase $BC/Q^2$ there
+by the second product identity. The three leading
+star distances have distinct cube-root phases. These
+two ratios therefore have opposite cube-root phases,
+so their product, a positive multiple of $C^2/Q^2$,
+is positive real. This makes $C/Q$ real at $A$ and
+hence $C$ is in the real span of $A,Q$. Choose real
+coordinates in which $A,Q,C,K_1,K_2$ are all even.
+
+Multiply the golden-ratio relation by $ABC K_1K_2/Q$
+and use the two product identities. Its only term
+that can contain an odd part in $z$ is
+\[
+ B C\bigl(\epsilon_1 A K_2+\epsilon_2 A K_1
+                +\epsilon_3 K_1K_2/\alpha\bigr).
+\]
+The factor in parentheses is nonzero, since at a root
+of $A$ its last term is nonzero. Thus $B$ is even.
+The product identities then make $W_1,W_2$ even, so
+all distances are invariant under $z\mapsto -z$.
+They cannot generate the rational function field.
+This rules out a constant companion.
+
+\paragraph{Two disjoint groups are impossible.}
+It remains that two groups have disjoint polar supports
+and all six distances are nonconstant. Use $r_3,b_3$ for
+the shared-pole group, with poles $A+B$ for $r_3$ and
+$B$ for $b_3$. Each of the two disjoint groups contributes
+one pole at every infinity pair. Thus $A$ is the unique
+pair with three poles, forming a star. In addition to
+$r_3$, one of the other two poles must be a triangle
+edge and one a companion: three triangle edges do not
+form a star, and the two companions alone are incident
+to the exterior body, which is not an endpoint of $r_3$.
+Label these other poles as $r_1,b_2$. Then $b_2$ has
+poles $A$ and $r_2$ has poles $B+C$. Write $R$ for the
+other pole pair of $r_1$ and $P$ for the pole pair of
+$b_1$. Thus either $(P,R)=(B,C)$ or $(C,B)$.
+
+The partial potential of the shared group is $kB/Q$,
+and the ratio $r_3/b_3$ is $tQ/A$, with $k,t>0$.
+The distances at issue have the forms
+\[
+ \begin{aligned}
+ r_3&=\frac{Q}{kB}\left(1+\frac{tQ}{A}\right),\\
+ r_1&=\frac{QW_1}{AR},\qquad W_1K_1=AR+\nu_1 P Q,\\
+ b_2&=\frac{W_2}{\nu_2 A},\qquad W_2K_2=BC+\nu_2 A Q ,
+ \end{aligned}
+\]
+with positive scalar coefficients. At a point of $A$
+write $h_i=K_i/Q$ for the finite limiting partial
+potentials, so $h_3=kB/Q$. The leading ratio $r_1/r_3$
+is a positive multiple of $PB/(RK_1)$, and the leading
+ratio $b_2/r_3$ a positive multiple of $B^2 C/(Q^2 K_2)$,
+by the two product identities at $A$. These ratios must
+be the two opposite cube-root phases by the star theorem.
+
+The three $h_i$ at $A$ also have equal cubes and sum
+to $U>0$. If they are not all equal, exactly two are
+equal, with the repeated value $U/(2+\omega)$ for
+$\omega^3=1$, $\omega\ne1$. Since $(2+\omega)^6=-27$,
+all $h_i$ then have the same negative real sixth power.
+If $(P,R)=(B,C)$, the product of the two leading pole
+ratios is a positive multiple of $h_3^4/(h_1 h_2)$.
+Its cube is strictly negative, while the product of
+opposite cube-root phases is one. If $(P,R)=(C,B)$,
+the quotient of the second ratio by the first is a
+positive multiple of $h_3^2 h_1/h_2$, whose cube is
+again strictly negative, whereas the cube of the
+quotient of the prescribed phases is one. Both are
+impossible.
+
+Thus the three $h_i$ at $A$ equal $U/3$. The pair
+$(P,R)=(C,B)$ is still impossible: the quotient just
+used would be positive real, while two distinct cube-root
+phases have nonreal quotient. In the case $(P,R)=(B,C)$,
+all $K_i-UQ/3$ are multiples of $A$ and $K_3=kB$,
+so $A,B,Q,K_i$ can all be made even by real simultaneous
+diagonalization of $A,Q$. At the roots of $Q$ the three
+inverse-distance ratios are real, hence golden. Thus
+$\sum_i\epsilon_i r_i=hQ^3/(ABC)$ with
+$\epsilon_i\in\{1,-1\}$ and $h\ne0$. Multiply by
+$ABC K_1K_2/Q$. Since $r_2=QW_2/(BC)$, the product
+identities above show that the only possibly odd term
+is
+\[
+ C\left(\epsilon_1 AB K_2+\epsilon_2 AB K_1+
+                 \epsilon_3 (A+tQ)K_1K_2/k\right).
+\]
+The coefficient of $C$ is nonzero: at a root of $A$
+only the last term survives, and $Q,K_1,K_2$ are all
+nonzero there. Therefore $C$ is also even. Then so
+are $W_1,W_2$ and all distances, contradicting
+generation of the rational function field.
+
+This excludes the rational branch with one conjugate
+triangle pair and no zeros at infinity. Along with
+Section~\ref{sec:degree-twelve-repeated-triangle},
+it excludes every equal-mass degree-twelve curve with
+exactly two triangular points when all distance zeros
+are finite. The total number of triangular points is
+even in this setting: each real component has even
+triangle count by the complementary-group parity
+argument, and the nonreal points occur in conjugate
+pairs. There is at least one triangular point by
+Section~\ref{sec:degree-twelve-infinity}. Thus if no
+distance vanishes at infinity, at least four finite
+triangular points are necessary.
 
 \section{Two fixed distances between disjoint pairs}
 \label{sec:fixed-disjoint-pairs}

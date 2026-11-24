@@ -38,7 +38,9 @@ For every positive mass vector, a degree-twelve curve must have a finite complex
 
 For four equal masses at degree twelve, the normalization must have genus zero, one or two. At higher genus the sextic lies in a three-dimensional projective span, where the triangles and the distance hyperplanes at infinity force incompatible pole divisors on complementary edges.
 
-For four equal masses at degree twelve with no distance zeros at infinity and exactly two triangular points, the normalization must be rational and its infinity divisor must consist of three distinct conjugate pairs. Degree-two partial potentials exclude genus two. In genus one, the force coefficients at the two triangles give identical exterior derivatives and constrain the elliptic involution. In genus zero, the leading Gram constraint excludes repeated pole pairs and requires disjoint poles in at least one complementary edge group.
+For four equal masses at degree twelve, **if all distance zeros are finite, at least four triangular points are necessary**. Degree-two partial potentials and the first force coefficients exclude positive genus in the two-point case. In genus zero the pole classification and Newton's equations at a simple star of poles exclude every remaining arrangement.
+
+At a simple star of poles with nonzero finite limits for the other three distances, the leading weighted reciprocal sum of the three diverging distances vanishes for arbitrary positive masses. The finite triple tends to a complex central configuration after circular rescaling. For four equal masses the three leading pole coefficients have distinct cube-root phases, and the three bounded signed distances have equal limiting cubes.
 
 At every real collision-free shape with positive masses, the homogenized inertia equations through order 59 exclude all nonzero complex velocity directions with zero kinetic quadratic form. This makes the complex velocity fiber finite, including at rank loss. The [affine-line verifier](affine_line_potential.py) checks the Wronskian degree bound used in the proof.
 
