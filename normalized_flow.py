@@ -267,8 +267,12 @@ def verify_surface_degree_bound(flow):
     require(max(map(phase_degree, (flow.potential**2*square for square in flow.pair_squares))) == 4,
             "Physical squared-distance map degree")
     potential_jet_degree = phase_degree(flow.potential)+57*(max(map(phase_degree, flow.rates))-1)
-    require(potential_jet_degree == 229 and 16*4**6*5**2*2**2*potential_jet_degree**3 == 78702110310400,
+    phase_surface_degree = 4**6*5**2*2**2*potential_jet_degree**3
+    require(potential_jet_degree == 229 and 16*phase_surface_degree == 78702110310400,
             "Explicit surface degree ceiling")
+    curve_degree = 4*phase_surface_degree*(phase_surface_degree+4)
+    require(curve_degree == 96781596364303233115750400 and curve_degree > 4*phase_surface_degree*potential_jet_degree,
+            "Explicit unequal-mass curve degree ceiling")
 
 
 def main():
@@ -287,7 +291,7 @@ def main():
     verify_surface_degree_bound(symbolic_flow)
     print("Verified the normalized flow identities with symbolic masses")
     print("Verified the squared-distance rate conditions against exact Cartesian Taylor data")
-    print("Verified the phase degrees used for the order-59 surface bound")
+    print("Verified the phase degrees used for the order-59 surface and curve bounds")
     if args.singular:
         args.singular.write_text(build_flow().singular_input(args.order, weighted=args.weighted_rate))
         print(f"Saved {args.singular}")

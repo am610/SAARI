@@ -34,6 +34,10 @@ For any positive masses, each circular projection of a two-dimensional orbit clo
 
 At fixed conserved levels, the first 59 inertia equations already bound every physical phase component to dimension at most two. The rescaled boundary contradiction needs at most order 58. The resulting Bézout bound gives a finite degree range for orbit surfaces, with upper endpoint `78,702,110,310,400`. At equal masses the normalized potential and angular momentum of any candidate lie on finitely many algebraic curves or isolated points in the level plane. The [normalized flow verifier](normalized_flow.py) checks the phase degrees entering the bound.
 
+For unequal masses, any remaining orbit curve is periodic up to a common rotation and has a uniform degree ceiling. A surface component of the order-59 system either meets its conjugate along the curve or is cut by the derivative of a polynomial vanishing on that component. The resulting squared-distance degree bound is about `9.68e25`, too large for a degree-by-degree enumeration.
+
+On an orbit curve, a polar distance function cannot have a nonconstant polynomial limit in rescaled time. This removes five-pole configurations with one bounded length, four-pole configurations with a bounded edge and a weaker complementary pole or two vanishing complementary edges, and the adjacent two-edge profiles at infinity.
+
 At squared-distance degree twenty-four, a signed surface must span at least a projective five-space. Repeated infinity conics in a four-space lead to a contradiction. With three distinct conics, the uncancelled reciprocal pole of a remaining group gives the exclusion.
 
 For equal masses, every physical component of a hypothetical two-dimensional phase closure is a smooth compact torus or Klein bottle with a nonvanishing Newton flow. At zero angular momentum the closed velocity one-form gives a global transverse section.
@@ -307,7 +311,7 @@ The complete suite has 52 passing tests. It includes direct pair formulas, indep
 
 ## Search inside the exceptional set
 
-The active target is now the exceptional set `Phi=0`. A zero of one selected minor can reflect its matrix choice, a singular velocity pivot, a rigid rotation, or an unresolved shape. The search distinguishes these cases before treating a surviving velocity as a possible counterexample. The complete zero set remains unclassified.
+The open mathematical case is the unequal-mass orbit curve. The finite-order calculations below also study the exceptional set `Phi=0`. A zero of one selected minor can reflect its matrix choice, a singular velocity pivot, a rigid rotation, or an unresolved finite-order state.
 
 The first structural target is three unit outer masses at an equilateral triangle of radius one, with a positive central mass `mu`. Every such mass ratio is a central configuration, so the first and third inertia constraints are dependent before reducing velocities. This is a genuine family inside `Phi=0` for every choice of the generic pivot. All six centered velocity components are retained before the first constraint leaves five free variables.
 

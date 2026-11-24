@@ -4562,6 +4562,183 @@ an equal-mass counterexample must therefore occur at a level in
 the union of finitely many algebraic curves and isolated points
 under these finite-order tests.
 
+\paragraph{A uniform degree bound for unequal-mass orbit curves.}
+\label{sec:unequal-curve-degree-bound}
+The remaining unequal-mass curves have a uniform degree ceiling
+as well. Let
+\[
+ D_2=4^6 5^2 2^2 229^3=4\,918\,881\,894\,400
+\]
+be the phase degree bound from the order-59 system. Fix the mass
+vector and the conserved levels of an orbit curve, and let $C$
+be its closure in the normalized phase chart. Its dimension is
+one by finite velocity fibers. Let $Z$ be an irreducible
+component of the order-59 zero set containing $C$. If $Z$ is
+one-dimensional then $Z=C$. The ten lower equations and four
+generic combinations of the higher ones give $\deg C\le229D_2$.
+The same local rank calculation applies at a noncentral real
+point on the orbit. If $Z$ is two-dimensional then $\deg Z\le D_2$.
+
+We use a projection fact for an irreducible affine surface of
+degree $d$. At a smooth point and a prescribed transverse vector,
+there is a polynomial of degree at most $d$ vanishing on the
+surface and with nonzero derivative on that vector. To see this,
+project linearly to affine three-space using a generic center at
+infinity. The center can avoid the secant directions through the
+specified point, its tangent plane, and the span enlarged by the
+transverse vector. The projective closure then has a single
+immersed preimage of that point in its image, so the image
+hypersurface is smooth there. The projection does not increase
+degree, and the pullback of its defining equation has the required
+nonzero derivative. The same argument, choosing the center to
+avoid secant directions through a point outside the surface,
+gives a degree-$d$ equation separating that point from the surface.
+
+If $Z$ is different from its conjugate, then $C$ lies in their
+intersection. A degree-$D_2$ equation of the conjugate surface
+that is nonzero on $Z$ cuts $C$ as a curve component, yielding
+$\deg C\le D_2^2$. If $Z$ is preserved by conjugation, it cannot
+be invariant under the normalized Newton field. Otherwise it
+would give a two-dimensional invariant phase surface on the
+fixed levels, with a nonstationary real point from the orbit.
+For this implication the surface exclusion uses only conjugation,
+invariance, and the conserved levels. Invariance provides the
+constant-inertia flow along every generic analytic phase arc.
+The conserved angular momentum can be fixed after taking the
+finite scale lift with the physical sign. This lift retains
+the conjugation symmetry and the same shape-image dimension.
+
+Thus at a generic smooth point of $Z$ the polynomial normalized
+field $D$ is transverse. Take the degree-$D_2$ equation $f$
+from the projection argument. Its derivative $Df$ has degree
+at most $D_2+4$ and is nonzero on $Z$. It vanishes on $C$
+because every point of the orbit stays in $Z$. B\'ezout gives
+$\deg C\le D_2(D_2+4)$. This is the largest of the three phase
+degree bounds. The map to physical squared distances has degree
+at most four as above, so the remaining unequal-mass curves satisfy
+\[
+ \deg V\le 4D_2(D_2+4)=96\,781\,596\,364\,303\,233\,115\,750\,400.
+\]
+This bound uses the finite order-59 system and one differentiation
+on a surface component. It is uniform over all positive masses
+and conserved levels, and is too large for enumeration by degree.
+
+\paragraph{A polar derivative test for the remaining curves.}
+\label{sec:unequal-curve-polar-time}
+Let $z$ be a local parameter at a complex pole of a reduced
+phase curve, and let $D$ be its physical-time derivation.
+If $J$ is a phase function of pole order $N>0$ and a rescaled
+solution with $t=z^a\tau$, $a\ge0$, has a polynomial limit for
+$z^N J$ in $\tau$, then that polynomial is constant and
+$\operatorname{ord}_z D z>1-a$. Indeed the first derivative
+of the rescaled polar function requires
+$\operatorname{ord}_z D z\ge1-a$. In the equality case the
+leading coefficient of its $j$th derivative contains the
+nonzero product $\prod_{i=0}^{j-1}(-N-ia)$ for every $j$.
+This is impossible for a polynomial. With strict inequality
+all its positive-order limiting derivatives vanish. In that
+case $z^a Df/f$ tends to zero for every nonzero meromorphic
+phase function $f$. A local orientation section then has
+only its frame rotation as a possible source of a nonzero
+leading scaled relative velocity.
+
+This test excludes a pole of an orbit curve with one finite
+nonzero signed length and five other signed lengths of the
+same pole order $n$, for every positive mass vector. Use the
+three-center coordinates for the bounded binary and the two
+other bodies as in Section~\ref{sec:no-single-bounded-infinity-surface}.
+The two internal circular components have orders summing to
+zero and each at least $-n$ in the symmetric frame. Scale
+them by their respective orders, and scale the cluster
+positions by $z^n$. Choose $a\ge0$ to bound all these initial
+scaled velocities. The external force in the binary has
+strictly positive order after rescaling, since its unscaled
+order is at least $2n$. The cluster motion is affine at
+leading order. The leading null inertia, momentum and
+kinetic identities again give scalar affine factors $F,G$
+in the two circular cluster directions. The squared distance
+between the two exterior bodies gives a polar function whose
+leading rescaled value is proportional to $FG$. By the
+polar derivative test both factors are constant.
+
+The finite binary length has constant leading value from the
+potential identity. If $a>0$, its leading components are affine
+with constant product, so all leading velocities vanish,
+contrary to the choice of $a$. Thus $a=0$. The cluster circular
+velocities vanish in the leading scale. There is a nonzero
+large cluster component, so comparison with the meromorphic
+orientation section and $Df/f=o(1)$ makes the frame rotation
+rate $o(1)$ as well. Then both leading internal velocities of
+the bounded binary must vanish. Its leading constant-radius
+Kepler equations instead require nonzero opposite exponential
+frequencies. This proves the exclusion, whether the bounded
+edge has one or two vanishing normalized circular differences.
+
+The same test excludes a curve pole with four common crossing
+poles and the two complementary internal edges consisting of
+one finite nonzero length and a weaker pole $m$, $0<m<n$.
+Scale each binary and center circular component by its own
+order. The inertia equation gives a nonzero leading center
+product at order $-2m$. The weaker binary has affine leading
+components because its internal force has a factor $z^{3m}$,
+and the centers are affine because they feel only crossing
+forces. These statements hold with any $a\ge0$: each order
+of an internal or center circular component is at least $-n$,
+and its partner's order is determined by the corresponding
+square. Thus the scaled external force always has a positive
+order. The weaker squared distance is polar with a polynomial
+profile. Its leading product is constant by the derivative test,
+and so is the center product. Hence all their leading components
+are constant. The bounded length again has a constant leading
+value. If $a>0$ this would leave no nonzero scaled velocity, so
+$a=0$. The same comparison of a nonzero center coordinate
+with the orientation section forces the frame rate to vanish
+at leading order. The bounded binary contradiction follows.
+
+If both complementary internal edges vanish and the four
+crossing distances have the same pole order $n$, the potential
+gives a common internal vanishing order $e>0$ and opposite
+weighted leading reciprocals. Scale the internal components
+by their orders, whose sums for each pair are $2e$, and take
+minimum time exponent $a=3e/2$. The two center components
+have orders summing to zero, since their product tends to
+the nonzero inertia contribution. Their leading affine
+components are constant. The external forces enter the
+internal scaled equations above order zero: the largest
+internal component order is at most $n+2e$, so the external
+exponent is at least $2a+n-2e>0$. At $a=3e/2$ the two
+third derivative identities for the scaled binary squares,
+together with leading reciprocal cancellation, make both
+scaled lengths constant, as in the vanishing complementary
+calculation. Since the physical squared length has nonzero
+order $2e$, its constant leading profile gives
+$\operatorname{ord}D z>1-a$. The constant center velocities
+then force the scaled frame rate to vanish, contradicting
+the two leading Kepler equations. If $a>3e/2$, all the scaled
+components are affine at leading order, and a crossing
+squared distance gives a polar function with polynomial
+profile. Thus $\operatorname{ord}D z>1-a$ again. Both rescaled
+internal squares are constant, so the affine components of
+each binary are constant. This contradicts the choice of
+$a>3e/2$ and excludes two simultaneous vanishing complementary
+lengths with the four common crossing poles.
+
+Finally the adjacent infinity exclusion also applies to
+curves, without any assumption on a varying divisor projection.
+At the minimum rescalings in that proof, the large components
+are affine and any crossing square has a polynomial rescaled
+profile. The polar derivative test makes it constant, so
+$\operatorname{ord}D z>1-a$. Each scaled internal square has
+constant leading value as well, for bounded, vanishing, or
+weaker-pole lengths. The affine circular factors $F,G$ are
+constant since their product is constant. Thus both small
+leading components are constant. At each minimum time scale
+one has a nonzero crossing force in a small-component equation,
+which contradicts that constancy. Above the minimum there
+would be no nonzero leading velocity. This eliminates the
+adjacent two-edge reduction of the maximal pole support for
+every positive mass vector.
+
 \paragraph{The two circular projections of an orbit surface.}
 \label{sec:orbit-surface-circular-projections}
 For every positive mass vector, a two-dimensional squared-distance
