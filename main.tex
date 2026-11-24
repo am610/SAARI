@@ -2947,6 +2947,39 @@ fixed unequal masses one must allow every reference pair. The diameter
 state can have spatial symmetry, so the strict asymmetry inequalities
 of the preceding section are unnecessary for this test.
 
+\paragraph{Taylor coefficient equations of bounded degree.}
+The derivative feasibility system can also be written without
+expanding the higher Lie derivatives. Let \(q_{i,n}\) be the ordinary
+Taylor coefficients of the relative positions with respect to body four
+in physical time at the normalized initial state, and set
+\(S_{ij,n}=[t^n]|q_i-q_j|^2\), \(r_{ij,n}=[t^n]|q_i-q_j|^{-1}\).
+Use auxiliary series for the square and cube of the reciprocal,
+with \(C_{ij,n}=[t^n](|q_i-q_j|^{-1})^3\) obtained by two quadratic
+convolutions. Then the reciprocal equation is triangular and quadratic.
+For \(n\ge1\) it is
+\[
+ 2n r_{ij,n}+\sum_{k=1}^{n}kS_{ij,k}C_{ij,n-k}=0.
+\]
+Newton's equation obtains \(q_{i,n+2}\) by the convolution of
+\(q_i-q_j\) with the same inverse cube coefficients and by
+subtracting the acceleration of body four. Each higher position
+coefficient is uniquely determined from earlier coefficients.
+The initial constraints are \(S_{ij,0}r_{ij,0}^2=1\) and
+\(r_{ij,0}>0\). The diameter chart sets the reference pair's
+initial distance to one and its radial velocity to zero directly.
+
+The inertia equations use the first and second conditions as before,
+followed by \(\sum_{i<j}r_{ij,n}=0\) through \(n=N-2\). The curvature
+inequality is \(S_{34,2}\le0\). At unit reference distance and zero
+radial speed, the coefficient \(S_{34,2}\) equals the physical radial
+acceleration. Thus the lifted system is equivalent to the original
+order-\(N\) real diameter feasibility problem. It uses quadratic
+auxiliary definitions and cubic initial distance equations. The
+script \path{diameter_taylor.py} exports the declarations and compares
+the derivatives and inequalities with an independent Cartesian Taylor
+calculation. This representation keeps the high-order equations
+small at the cost of auxiliary variables.
+
 \paragraph{Isolation and tangency.}
 Fix the masses. At a nonrigid constant-inertia state the normalized
 position derivative is nonzero. If it were zero then \(i_1=0\) would
