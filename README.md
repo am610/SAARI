@@ -56,7 +56,11 @@ Two adjacent double poles force either an incompatible external force on a bound
 
 For four equal masses, if all distance zeros are finite and no three distances vanish together, the infinity divisor needs at least four conjugate pairs, each of multiplicity at least two. A simple infinity point makes the complementary sums trace a conic on which the Gram determinant forces a square with a simple zero. The pole supports exclude curves with only two or three infinity pairs. In particular, every hypothetical squared-distance curve below degree thirty-two must have a finite coincidence of at least three distances or a distance zero at infinity.
 
+For four equal masses at degree sixteen with a reduced infinity divisor and all zeros finite, there must be four, six, or eight triangular points. The zeros of the complementary partial potentials exclude two triangles, and the zeros of the complementary distance sums exclude ten. Eight triangles cannot coexist with a star of poles. Four stars require exactly four real triangles, one for each omitted body.
+
 For any positive masses, if the signed-distance infinity divisor has degree twice `d`, the multiplicity of an infinity pair plus the maximal vanishing order there is at most `d−1`. Equality forces genus at most `d−1`. At squared-distance degree sixteen this bounds the genus by three for a double zero at a simple infinity pair, a zero at a double pair, or a triple infinity pair.
+
+For four equal masses, zeros at a simple infinity pair form a triangle opposite a star of poles. The triangle's leading force cancels, and simple zeros there force `L²/(IU)=1/9`. At degree sixteen the divisor and force conditions exclude double zeros at simple pairs in every genus. With a reduced infinity divisor there can be at most two simple infinity pairs supporting zeros.
 
 At every real collision-free shape with positive masses, the homogenized inertia equations through order 59 exclude all nonzero complex velocity directions with zero kinetic quadratic form. This makes the complex velocity fiber finite, including at rank loss. The [affine-line verifier](affine_line_potential.py) checks the Wronskian degree bound used in the proof.
 

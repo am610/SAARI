@@ -477,6 +477,19 @@ def verify_repeated_pair_genus_two():
             "a changing star and its corresponding double zeros exceed the pole bound")
 
 
+def verify_infinity_zero_time_orders():
+    pole_order, zero_order = symbols("n s", positive=True, integer=True)
+    plus_exponent = -2*pole_order
+    minus_exponent = 2*pole_order+2*zero_order
+    plus_acceleration = plus_exponent*(plus_exponent-3*zero_order/2)
+    minus_acceleration = minus_exponent*(minus_exponent-3*zero_order/2)
+    require(expand(minus_acceleration-plus_acceleration-zero_order*(zero_order+2*pole_order)) == 0,
+            "a scalar triangle force conflicts with the two inertial exponents")
+    kinetic_coefficient = (plus_exponent*minus_exponent).subs(zero_order, 1)-1
+    require(expand(kinetic_coefficient+(2*pole_order+1)**2) == 0,
+            "the two kinetic contributions give the normalized angular momentum")
+
+
 def verify_complementary_pole_invariants():
     ratio, inertia = symbols("x K")
     product_of_ratios = ratio*(1-ratio)
@@ -572,6 +585,53 @@ def verify_finite_multiple_zero_on_reduced_divisor():
             "the zero and four levels cannot both be tangent")
 
 
+def verify_degree_sixteen_simple_counts():
+    edges = tuple(combinations(range(4), 2))
+    groups = tuple((edge, tuple(body for body in range(4) if body not in edge))
+                   for edge in edges if 0 in edge)
+    supports = [frozenset(edge for edge in edges if body in edge) for body in range(4)]
+    supports.extend(frozenset(edge for group in selection for edge in group)
+                    for size in (1, 2) for selection in combinations(groups, size))
+    possible_counts = set()
+    four_star_counts = set()
+    for selected in combinations_with_replacement(supports, 4):
+        pole_counts = tuple(map(len, selected))
+        two, three, four = (pole_counts.count(size) for size in (2, 3, 4))
+        if three and 2*four > 3*three+two:
+            continue
+        pole_degrees = {edge: 2*sum(edge in support for support in selected) for edge in edges}
+        if any(degree and degree < 2*sum(len(support) == 3 and edge not in support
+                                        for support in selected)
+               for edge, degree in pole_degrees.items()):
+            continue
+        for count in range(2, 11, 2):
+            if count == 2 and (three > 1 or two+2*four > 3):
+                continue
+            if any(pole_degrees[left]+pole_degrees[right] < count
+                   for left, right in groups):
+                continue
+            if three and any(
+                sum(len(support) == 4 and left in support for support in selected)
+                + (pole_degrees[left]+pole_degrees[right]-count)//2
+                > three+sum(len(support) == 2 and left in support for support in selected)
+                for left, right in groups
+            ):
+                continue
+            if three == 4 and sum(pole_degrees.values()) == 3*count:
+                continue  # Common product divisors contradict the pole phases at each star.
+            for omitted in combinations_with_replacement(range(4), count):
+                extra_zeros = {edge: degree-sum(body not in edge for body in omitted)
+                               for edge, degree in pole_degrees.items()}
+                if any(extra_zeros[left] < 0 or extra_zeros[left] != extra_zeros[right]
+                       for left, right in groups):
+                    continue
+                possible_counts.add(count)
+                if three == 4:
+                    four_star_counts.add(count)
+    require(possible_counts == {4, 6, 8}, "there is no two- or ten-triangle simple-pole support")
+    require(four_star_counts == {4}, "four simple stars require four triangles")
+
+
 if __name__ == "__main__":
     verify_quadratic_pairing()
     verify_partner_count()
@@ -595,9 +655,11 @@ if __name__ == "__main__":
     verify_four_triangular_points()
     verify_two_complementary_poles()
     verify_infinity_zero_profiles()
+    verify_infinity_zero_time_orders()
     verify_rational_six_with_repeated_pair()
     verify_repeated_pair_genus_two()
     verify_complementary_pole_invariants()
     verify_elliptic_repeated_pair_counts()
     verify_finite_multiple_zero_on_reduced_divisor()
+    verify_degree_sixteen_simple_counts()
     print("Verified the pole and zero restrictions, planar identities, and finite coincidence counts.")

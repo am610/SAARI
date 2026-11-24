@@ -7223,20 +7223,21 @@ infinity divisor.
 \section{Simple infinity pairs supporting distance zeros}
 \label{sec:equal-mass-infinity-zeros}
 
-For four equal masses at degree twelve, an infinity
-point supporting a distance zero must have three
-simple poles forming a star, with simple zeros on
-the other three edges. Such a point is impossible
-for four equal masses at degree twelve.
+For four equal masses, a simple infinity point
+supporting a distance zero has three poles forming
+a star and three zeros of the same order on the
+opposite triangle. This local restriction holds
+in any degree. At degree twelve it leads to a
+contradiction, as shown below.
 
 \paragraph{Leading acceleration at a mixed pole and zero.}
-By Section~\ref{sec:degree-twelve-infinity}, the
-infinity point and each distance zero there are
-simple. There must be at least two zero distances
+Let $s\ge1$ be the largest vanishing order at the
+simple infinity point. There must be at least two
+order-$s$ zero distances
 to cancel the leading pole of the potential, and
 at least two pole distances to cancel leading
 inertia. Thus there are two, three or four poles.
-Write $a_{ij}=\lim r_{ij}/z$ on each zero edge,
+Write $a_{ij}=\lim r_{ij}/z^s$ on each order-$s$ edge,
 where $z$ is a local parameter. Set the common
 mass to one.
 
@@ -7256,14 +7257,15 @@ coordinate is its coefficient in $P$ or $M$ times
  \frac{\lambda_\pm(\lambda_\pm+k-1)}{T^2},
  \qquad \lambda_\pm=-1\pm i\Theta ,
 \]
-at order $2k-3$. A zero edge with a nonzero leading
-position difference contributes force at order
-$-4$ in the corresponding component. If some such
-force coefficient is nonzero after summing, then
-$k=-1/2$. Indeed $k>-1/2$ makes the acceleration
-less singular. If $k<-1/2$, both leading multipliers
-must vanish, since each circular vector is nonzero
-and no force is more singular than order $-4$.
+at order $2k-3$. An order-$s$ zero edge with a
+nonzero leading position difference contributes force
+at order $-1-3s$ in the corresponding component.
+If some such force coefficient is nonzero after
+summing, then $k=1-3s/2$. Any larger $k$ makes
+the acceleration less singular. For smaller $k$,
+both leading multipliers must vanish, since each
+circular vector is nonzero and no force is more
+singular than order $-1-3s$.
 This would put both $\lambda_\pm$ in $\{0,1-k\}$,
 although their sum is $-2$.
 
@@ -7277,21 +7279,21 @@ bounded lengths on the four nonpolar edges.
 
 For complementary poles $12,34$, the leading plus
 force comes only from $14,23$ and the minus force
-only from $13,24$. At least one of these four zero-edge
-terms is nonzero at order $-4$. Each body can receive
+only from $13,24$. At least one of these four terms
+is nonzero at order $-1-3s$. Each body can receive
 only one such contribution in each circular component.
 Since both leading vectors have nonzero entries at
 every body, the acceleration multipliers require
-every zero to be accompanied by a zero on its
-complementary edge, with equal cubes of the two
-leading signed distances. A single zero group would
+every order-$s$ zero to be accompanied by one on
+its complementary edge, with equal cubes of the two
+leading coefficients. A single maximal zero group would
 instead have opposite signed coefficients by the
-potential. If both groups vanish, the finite edge
-squares are $O(z^2)$. The small circular differences
-on the four edges are therefore $O(z^3)$. By centering,
+potential. If both groups vanish to order $s$, the
+finite edge squares are $O(z^{2s})$. The small circular
+differences are therefore $O(z^{2s+1})$. By centering,
 the plus and minus coordinate vectors are respectively
-scalar multiples of $P,M$, up to $O(z^3)$.
-Since $P\cdot M=0$, the angular form is $O(z)$.
+scalar multiples of $P,M$, up to $O(z^{2s+1})$.
+Since $P\cdot M=0$, the angular form is $O(z^{2s-1})$.
 Thus $\Theta=0$, and the two acceleration multipliers
 agree. All four coefficients $a_{ij}$ have the same
 cube. Their reciprocals cannot sum to zero: the
@@ -7300,9 +7302,9 @@ multiplicity, but there are four terms.
 
 For adjacent poles $12,13$, the leading vectors
 are $P=(0,p,-p,0)$ and $M=(-3w,w,w,w)$. The only
-potential leading minus force is from $14$. If
-that edge vanishes the order $-4$ force is
-nonzero. Otherwise the zero edges are in $234$.
+potential order-$(-1-3s)$ minus force is from $14$.
+If that edge vanishes to order $s$, the force is
+nonzero. Otherwise the order-$s$ edges are in $234$.
 Two such edges give a nonzero leading plus force
 at a leaf. If all three gave zero leading force,
 the equations at $2,3$ would give
@@ -7311,15 +7313,16 @@ The ratios $u=a_{23}/a_{24}$ and $v=a_{23}/a_{34}$
 would satisfy $u^3=v^3=-2$, $u+v=-1$ by the
 potential. The cube of the sum is $-16$ when
 $u=v$ and $2$ when they differ, a contradiction.
-Thus $k=-1/2$ in every case. The minus equations
+Thus $k=1-3s/2$ in every case. The minus equations
 at $2,3$ now force their common multiplier to
-vanish, so $14$ cannot vanish. The plus equation
-at $4$ requires that $24,34$ either both vanish,
-with equal coefficient cubes, or neither vanish.
-At least two distances vanish, so both do. If
-$23$ is bounded nonzero, their opposite signed
-coefficients from the potential contradict equal
-cubes. If all three vanish, the difference
+vanish, so $14$ cannot have maximal vanishing order.
+The plus equation at $4$ requires that $24,34$
+either both have order $s$, with equal coefficient
+cubes, or neither does. At least two distances have
+order $s$, so both do. If $23$ has smaller order,
+their opposite signed coefficients from the potential
+contradict equal cubes. If all three have order $s$,
+the difference
 identity for the small minus components gives
 \[
  a_{23}^{2}=2(a_{24}^{2}+a_{34}^{2}).
@@ -7332,7 +7335,8 @@ potential and $a_{24}^{3}=a_{34}^{3}$. Their squares
 sum to zero, which also violates the identity.
 
 \paragraph{Four poles.}
-The two nonpolar edges now both vanish. If they
+The two nonpolar edges now both vanish to order $s$.
+If they
 are adjacent, their leading differences are
 nonzero null vectors of opposite circular types,
 because the edge between their other endpoints
@@ -7343,7 +7347,7 @@ pole edge. Its force is $O(z^2)$, so the angular
 form cannot have a double pole: as in the star
 calculation, this would give nonzero limiting
 angular speed and an uncanceled leading
-acceleration. Thus $k=-1/2$. The leading force
+acceleration. Thus $k=1-3s/2$. The leading force
 in each circular direction is nonzero and vanishes
 at the fourth body, so both leading components of
 that body must vanish, a contradiction.
@@ -7357,8 +7361,8 @@ If $W$ has nonzero leading term, its weak crossing
 force again excludes a double pole of the angular
 form. Otherwise $W$ is holomorphic, while each
 internal angular form is a squared length of order
-two times a circular logarithmic derivative.
-So in both cases $k=-1/2$, since at least one
+$2s$ times a circular logarithmic derivative.
+So in both cases $k=1-3s/2$, since at least one
 internal leading force is nonzero. The two leading
 zero coefficients are opposite by the potential.
 
@@ -7371,29 +7375,31 @@ require equal coefficient cubes, impossible.
 
 When the scaled leading $W$ is nonzero, choose
 its leading component to be minus. Its weak
-force requires $\lambda_-\in\{0,3/2\}$. Thus the
+force requires $\lambda_-\in\{0,3s/2\}$. Thus the
 leading minus forces on both binaries must vanish,
 and the nonzero relative leading vectors are plus.
 If both are nonzero their plus equations give
 equal cubes, again impossible. If just one is
 nonzero, write $m_\pm\ge0$ for the integral frame
 orders of the other binary's relative coordinates.
-Their sum is two since the squared distance has
-order two. The inertial exponents
+Their sum is $2s$ since the squared distance has
+order $2s$. The inertial exponents
 $e_\pm=m_\pm\pm i\Theta$ satisfy
 \[
- e_+(e_+-3/2)=e_-(e_--3/2)=-2T^2/a^3,
+ e_+(e_+-3s/2)=e_-(e_--3s/2)=-2T^2/a^3,
 \]
 where $a$ is that binary's zero coefficient.
 The crossing force is $O(z^2)$ in the moving frame
-and does not enter these coefficients. Since
-$e_++e_-=2$, this gives $e_+=e_-=1$.
-It follows that $i\Theta$ is one of $-1,0,1$,
-and $\lambda_-\in\{0,3/2\}$ forces $i\Theta=-1$.
-Then $\lambda_+=-2$ gives multiplier $7/T^2$
-for the other binary, whereas this binary has
-multiplier $-1/(2T^2)$. Opposite zero coefficients
-would require opposite multipliers, a contradiction.
+and does not enter these coefficients, whose frame
+orders are at most $-s$. Since $e_++e_-=2s$, this
+gives $e_+=e_-=s$. It follows that $i\Theta$ is in
+$[-s,s]$, so $\lambda_-=-1-i\Theta<3s/2$ and
+must be zero. Thus $i\Theta=-1$ and $\lambda_+=-2$.
+The multipliers without their common factor $T^{-2}$
+are $4+3s$ for the leading binary and $-s^2/2$
+for the other. Opposite zero coefficients require
+opposite multipliers, which gives $(s-3)^2=17$,
+impossible for integral $s$.
 
 \paragraph{Three poles.}
 The leading planar Gram condition forces the
@@ -7408,57 +7414,209 @@ coordinates $x_1,x_2,x_3$ are nonzero because
 each star edge has a pole. The angular form has
 no double pole by the weak force on $W$.
 
-If exactly two internal edges vanish, their
+If exactly two internal edges vanish to order $s$, their
 graph is connected. If both have nonzero leading
 differences, their small minus differences are
-$O(z^3)$, which would make the third distance
-vanish as well. Otherwise just one leading
+$O(z^{2s+1})$, which would give the third distance
+order at least $s$ as well. Otherwise just one leading
 difference on these two edges is nonzero.
-Its order $-4$ force gives $k=-1/2$, but the
+Its order $-1-3s$ force gives $k=1-3s/2$, but the
 third body's nonzero leading plus coordinate
-receives no order $-4$ force. This contradicts
+receives no force at that order. This contradicts
 the common acceleration multiplier. Thus all
-three distances vanish. The $x_i$ must be
+three distances vanish to order $s$. The $x_i$ must be
 distinct: if two coincide, the two edges to
-the other body give minus differences $O(z^3)$,
+the other body give minus differences $O(z^{2s+1})$,
 and the repeated pair would have squared distance
-$O(z^3)$, incompatible with a simple distance zero.
+$O(z^{2s+1})$, incompatible with a zero of order $s$.
 
-\paragraph{Real ratios at a star with three zeros.}
-Suppose the three zero coefficients are real after
-a common scaling. The order $-4$ plus force then
-cannot vanish on the centered internal vector.
-Indeed, for the real scaled reciprocals $u,v,w$
-of the three coefficients, $u+v+w=0$. The
-determinant of the weighted Laplacian on the
-centered subspace is $3(u^3v^3+u^3w^3+v^3w^3)$.
-After an overall sign and relabeling, $u,v>0$ and
-$w=-(u+v)$, so this determinant is nonzero.
-Hence $k=-1/2$.
+\paragraph{The leading coefficients at the star.}
+For any $k\le1$, the product $W^+W^-$ has a
+nonzero limit by inertia, since the three internal
+squared lengths vanish. The two inertial exponents
+of $W$ are therefore opposite. Its weak force
+requires each exponent to be either zero or $1-k$,
+so both are zero. In fact its frame force is
+$O(z^2)$ and its frame components have orders
+$1,-1$, giving force ratios of strictly positive
+order. Thus the rotation multiplies the plus and
+minus components by $z^{-1}$ and $z$ times local
+units. The crossing forces on inertial $W^+,W^-$
+are respectively $O(z)$ and $O(z^3)$.
 
-The product $W^+W^-$ has a nonzero limit by inertia,
-since the internal squared lengths tend to zero.
-The two inertial exponents of $W$ are therefore
-opposite. Its weak force requires each exponent
-to be either zero or $3/2$, so both are zero.
-In particular the rotation factor makes the
-crossing force on inertial $W^+,W^-$ respectively
-$O(z)$ and $O(z^3)$. With $t-t_0$ of order $z^{3/2}$,
-integrating gives a constant and a term linear in
-$t-t_0$ in each component, with remainders
-$O(z^4)$ and $O(z^6)$ respectively. Their product
-therefore has no order $z^2$ contribution once
-constancy of inertia has removed the linear
-term, whose order would be $z^{3/2}$. The order
-$z^2$ internal inertia must vanish, requiring
-$\sum a_{ij}^2=0$ over the three internal edges.
-This is impossible for three nonzero coefficients
-with real ratios. In positive genus the real-value
-argument of Section~\ref{sec:degree-twelve-infinity}
-gives exactly these real ratios. Thus positive
-genus cannot support a distance zero at infinity.
+Suppose first that the force of order $-1-3s$ does not
+vanish on the centered internal plus vector. Then
+$k=1-3s/2$. With $t-t_0$ of order $z^{3s/2}$,
+integrating the exterior force gives
+a constant and a term linear in $t-t_0$ in each
+component, with remainders $O(z^{3s+1})$ and
+$O(z^{3s+3})$ respectively. Constancy of inertia
+removes the linear term in their product because
+it would have order $3s/2<2s$. The product then has
+no term of order $2s$, so the internal inertia
+requires $\sum a_{ij}^2=0$.
+The potential gives $\sum 1/a_{ij}=0$, so the
+second elementary symmetric function of the
+three $a_{ij}$ is zero. Their squares sum to zero,
+so their first elementary symmetric function is
+zero too. Thus the three coefficients have the
+same cube. The resulting leading force matrix is
+scalar on the centered triangle. The inertial
+internal plus and minus vectors have respective
+orders $-2$ and $2s+2$: the leading plus differences
+are nonzero, and their products with the minus
+differences have order $2s$. The external force
+orders in these two equations are at least one and
+three, whereas the internal orders are $-2-3s$ and
+$2-s$. The two leading acceleration multipliers
+would therefore coincide. Yet for exponents
+$-2,2s+2$ the multipliers $e(e-3s/2)$ differ by
+$s(s+2)\ne0$.
 
-\paragraph{The rational curve with reduced infinity divisor.}
+Consequently the force of order $-1-3s$ vanishes and
+the weighted Laplacian on the centered subspace
+has determinant zero. With $u,v,w$ the leading
+reciprocals, its determinant is
+$3(u^3v^3+u^3w^3+v^3w^3)$. Since $u+v+w=0$,
+the force cancellation requires
+$\sigma_2^3=-3\sigma_3^2$, where $\sigma_2,\sigma_3$
+are the second and third elementary symmetric
+functions. This is impossible if $u,v,w$ are real
+after common scaling: after an overall sign and
+a permutation, $u,v>0$ and $w=-(u+v)$, so the sum
+of the products of their cubes is strictly negative.
+Since the leading force vanishes, we also have
+$k>1-3s/2$: at or below that order both leading
+acceleration multipliers would have to vanish,
+contrary to $\lambda_++\lambda_-=-2$.
+
+\paragraph{The angular momentum at a simple zero.}
+Let $s=1$. The half-integral time order now leaves
+$k=0,1/2,1$. The internal inertial coordinates have
+orders $-2,4$, so their contribution to twice the
+kinetic energy is $O(z^{2k})$. If $k=1$, the bounded
+exterior position and logarithmic time make its
+velocity tend to zero too, contrary to the virial
+identity $2K=U$, with $K$ the kinetic energy.
+If $k=1/2$, put $\tau=t-t_0$, so $z=O(\tau^2)$
+and the internal inertia is $O(\tau^4)$. Bounded
+exterior positions and their force estimates give
+$W=W_0+V\tau+O(\tau^4)$. The first two coefficients
+of the inertia give $W_0\cdot V=V^2=0$, so $V=0$
+since $W_0^2\ne0$ in the two-dimensional plane.
+Again the kinetic energy would tend to zero.
+
+Therefore $k=0$ and $\tau=Tz+O(z^2)$. Write
+$I_{\rm tri}=Bz^2+O(z^3)$ and
+$W=W_0+V\tau+O(\tau^3)$. Constancy of inertia
+gives $W_0\cdot V=0$ and
+$\mu V^2=-B/T^2$, with $\mu=3/4$ the exterior
+reduced mass. The orders $-2,4$ of the internal
+circular components give their leading doubled
+kinetic energy $-8B/T^2$. Thus
+\[
+ U=-9B/T^2,\qquad L^2=I\mu V^2=-IB/T^2 .
+\]
+Here the internal angular momentum tends to zero,
+and the exterior identity follows by squaring the
+area form of $W_0,V$ with $W_0\cdot V=0$.
+In particular $L^2/(IU)=1/9$.
+
+\paragraph{Complementary products at a simple zero.}
+At a simple infinity point with a star of poles,
+write $p_i$ for the three leading pole coefficients
+and $a_i$ for the leading coefficients of their
+complementary zeros. Put $q_i=p_i a_i$.
+The ratios of the three nonzero $q_i$ cannot all
+be real. Indeed, if they were, scale the $q_i$ to
+be real and let $u_i=1/a_i$. Leading inertia gives
+$\sum_i q_i^2 u_i^2=0$. The leading force cancellation
+gives $\sum_i u_i=0$ and $\sigma_2^3=-3\sigma_3^2$.
+As in Section~\ref{sec:degree-eight-coincidence},
+after a common scaling the reciprocals are
+$a,b,\bar b$ with $a$ real nonzero, $b+\bar b=-a$,
+and $|b|^2<a^2/2$. The imaginary part of the
+inertia identity makes the weights for $b,\bar b$
+equal, since $\operatorname{Im}(b^2)\ne0$. Then
+that identity has a strictly positive left side:
+the real root contributes a positive square, and
+$b^2+\bar b^2=a^2-2|b|^2>0$.
+
+\paragraph{Extremal zeros at a simple infinity point.}
+At degree twelve the only possible order is $s=1$.
+At degree sixteen a zero of order two is extremal
+as well, in the sense of
+Section~\ref{sec:extremal-infinity-zero-orders}.
+In positive genus the degree-two quotient at an
+extremal zero has a real value at the infinity pair.
+This gives real ratios of the three zero coefficients,
+which were just excluded. Thus in positive genus
+no simple pair supports an infinity zero at degree
+twelve, and none supports a double zero at degree
+sixteen.
+
+In genus zero at degree sixteen, let $A$ be the
+quadratic of a simple infinity pair with $s=2$.
+Write its triangle distances as $A^2 R_i/G$,
+with $G$ the degree-six product for the remaining
+pole divisor. Each $R_i$ is a positive real quadratic
+by positivity on the real locus. At the two roots
+of $A$ the triangle potential is holomorphic, because
+the other three distances have poles. Thus
+$\sum_{i<j}R_iR_j$ is divisible by $A^2$ and is a
+constant multiple of it. This is the same quadratic
+identity as in the high-order attached triangle of
+Section~\ref{sec:degree-eight-coincidence}. In
+coordinates $A=z^2+1$, write $c_i$ for the
+positive constant term of $R_i/A$ on the real
+unit circle parameter. The polarized first
+harmonic identity from that calculation is
+$\sum_{i<j}(c_i R_j(i)+c_j R_i(i))=0$.
+Since $R_i(i)$ are common multiples of the
+reciprocals of $u,v,w$, the same conjugate-root
+calculation excludes $\sigma_2^3=-3\sigma_3^2$.
+The leading force cancellation is therefore
+impossible in genus zero as well. This excludes
+double zeros at simple infinity pairs at degree
+sixteen in every genus.
+
+\paragraph{At most two simple zero pairs at degree sixteen.}
+Assume the infinity divisor at degree sixteen is
+reduced. Two different zero pairs cannot have
+the same star center: each of the three zero
+distances would then have four zeros at those
+pairs and four poles at the remaining pairs.
+Their identical divisors would make them positive
+multiples, incompatible with reciprocal cancellation.
+
+Suppose three zero pairs $A_1,A_2,A_3$ have centers
+$1,2,3$, and write $P$ for the fourth infinity pair.
+Each $i4$ vanishes at the other two zero pairs and
+poles at $A_i$. It must also pole at $P$ to have
+degree four. Thus at $P$ there are at least the
+three poles of the star centered at $4$. If $P$
+is a zero pair, it has precisely this star. If it
+is not, four poles would form a cycle, which cannot
+contain all three star edges. So $P$ is a star in
+either case.
+
+If $P$ supports zeros, every edge $ij$ has poles
+at the two stars centered at $i,j$ and zeros at
+the other two. The complementary products are
+then all positive constants. Otherwise the three
+edges of the triangle $123$ each have one zero
+pair at infinity and two simple finite zeros.
+Their companions $i4$ have no finite zeros, so
+the three edges in $123$ must vanish together at
+the same two finite points, with divisor $T$.
+In each group the complementary product then
+has divisor $T-P$. The three products are positive
+scalar multiples of one another. In either case
+their leading product coefficients at a zero
+pair have real ratios, contrary to the preceding
+calculation. This excludes three or four zero pairs.
+
+\paragraph{The rational degree-twelve curve with reduced infinity divisor.}
 Assume there is a zero at a conjugate infinity
 pair $A$ and the remaining pairs $B,C$ are
 simple. Neither can support a zero. Otherwise
@@ -8623,6 +8781,172 @@ point. Four conjugate pairs of multiplicity at
 least two give signed-distance degree at least
 sixteen, hence squared-distance degree at least
 thirty-two.
+
+\section{Counting triangles at degree sixteen with a reduced infinity divisor}
+\label{sec:degree-sixteen-simple-counts}
+
+For four equal masses at squared-distance degree
+sixteen, suppose all distance zeros are finite and
+the infinity divisor is reduced. Then there must be
+four, six, or eight finite triangular points.
+Eight triangular points require every infinity
+pair to have two or four poles. Four stars of
+poles require exactly four triangular points.
+
+\paragraph{Zeros of complementary sums at four-pole pairs.}
+The following count applies in any degree if all
+zeros are finite and the infinity divisor is
+reduced, for unit masses. Let $t,s,f$ count the
+conjugate infinity pairs with two, three, and
+four poles, respectively. The leading force and
+Gram conditions make each support a complementary
+pair, a star, or a cycle, respectively. Suppose
+$s>0$. A star then gives $UL^2=9$ by
+Section~\ref{sec:simple-star-poles}. At each
+four-pole pair the scaled binary centers must
+therefore agree, since otherwise $UL^2<21/5$.
+The rotation coefficient $\Theta$ there is
+nonzero, since the identical-center case with
+$\Theta=0$ has $UL^2$ equal to zero or $3/2$.
+By the weak center equation the center separation
+is $O(z)$ in the moving frame. As in the
+mixed four-pole calculation of
+Section~\ref{sec:degree-twelve-four-poles}, each
+of the two polar complementary sums vanishes
+at that pair.
+
+Each complementary sum has poles at the $s$
+stars and at most at the two-pole pairs where
+that group is polar. Each two-pole pair
+contributes to only one such group. None of
+the sums is identically zero, by positivity on
+the real arc. Counting zeros and poles across
+all three sums, with one representative per
+conjugate pair, gives
+\[
+ 2f\le 3s+t .
+\]
+
+\paragraph{The possible numbers of triangular points.}
+Now assume squared-distance degree sixteen. There
+are four infinity pairs, with at most four simple
+poles each, so the total pole degree is at most
+thirty-two. There is at least one finite triangle
+by Section~\ref{sec:finite-multiple-zero-reduced-infinity}.
+Each finite distance zero is simple, and there
+are only complementary double zeros and triangles
+by Section~\ref{sec:degree-eight-coincidence}.
+Counting zeros in each complementary group shows
+that the number $N$ of triangles is even: each
+triangle contributes one zero, each double zero
+of the group contributes two, and the pole degrees
+are even. Thus $2\le N\le10$.
+
+\paragraph{Excluding two triangular points.}
+If $N=2$, the partial potential $H_j=1/r_j+1/b_j$
+in each complementary group has simple poles
+at exactly the two triangular points. Shared
+double-zero points contribute no pole to $H_j$
+by constancy of the full potential.
+At every infinity pair where both members of
+a group have poles, that group's $H_j$ has a
+zero at each conjugate point. Each $H_j$ can
+support at most one such pair, so $t+2f\le3$.
+At a star, all three $H_j$ have value $U/3$
+by the finite limits in
+Section~\ref{sec:simple-star-poles}.
+Each $H_j-U/3$ still has pole degree two and
+has zeros at every star pair, so $s\le1$.
+Since $t+s+f=4$, these inequalities force
+$s=1$, $t=3$, and $f=0$.
+
+The three two-pole pairs then belong to three
+distinct complementary groups. In each group
+the member polar at the star has degree four
+and its companion has degree two. The triangle
+zero counts must differ by two, since all
+double zeros are shared. Hence both triangles
+contain the polar member of each group at the
+star. These three edges form a star and cannot
+constitute a triangle.
+
+\paragraph{Excluding ten triangular points.}
+If $N=10$, the total pole degree is
+$30+2D$, where $D$ is the number of double-zero
+points, so $D=0$ or $1$. For $D=0$ the pole
+counts across the four infinity pairs must be
+$(3,4,4,4)$. This violates $2f\le3s+t$.
+For $D=1$ all four pairs have four poles, so
+the two members of every complementary pair
+have identical pole divisors. Their total
+pole degree is then a multiple of four. In
+each group the total zero degree is $10+2d_j$,
+where $d_j$ counts double-zero points for that
+group. Thus each $d_j$ is odd, which is
+impossible with $\sum_j d_j=1$.
+
+\paragraph{Eight triangular points cannot coexist with a star.}
+For $N=8$ the pole incidences at representatives
+of the infinity pairs total $12+D$.
+In each complementary group that count is $4+d_j$,
+with parity equal to the number $s$ of star pairs.
+If $s$ is odd then every $d_j$ is odd, so $D\ge3$.
+The only odd-star pattern with at least fifteen
+pole incidences is $(3,4,4,4)$, which has already
+been ruled out by $2f\le3s+t$. Hence $s$ is even.
+
+If $s=2$, the other two pairs must have pole
+counts $(2,4)$ or $(4,4)$. In the second case
+$D=2$ and exactly one complementary group has
+two double-zero points, since each $d_j$ is
+even. Its pole count is six, so it is polar
+at both four-pole pairs. Its pair sum has
+pole divisor of degree four at the stars and
+vanishes at the four points of the four-pole
+pairs. It also vanishes to order at least two
+at each shared double zero, since
+$r+b=rb(1/r+1/b)$ and the partial potential
+is regular there. This exceeds its pole degree.
+
+If the other pairs have counts $(2,4)$, then
+$D=0$ and every group is polar at exactly one
+nonstar pair. The two stars share an edge,
+whose companion is bounded with value $3/U$
+at both star pairs. The companion has only
+two poles, at the nonstar pair, so this value
+cannot occur at four points.
+
+If $s=4$, then $D=0$. The two distances in
+each group have a product with zero divisor
+equal to the eight triangular points and pole
+divisor equal to the full infinity divisor.
+The three products are therefore proportional
+with positive real ratios. At each star the
+bounded member of each group has value $3/U$,
+so the ratios of the leading polar coefficients
+are positive real. This contradicts the
+distinct cube-root phases at a star.
+
+\paragraph{Four stars.}
+If every infinity pair is a star, let $c_i$
+count the stars centered at body $i$ and $n_i$
+count triangles omitting it. For each edge
+$ij$ the pole degree is $2(c_i+c_j)$ and the
+number of triangular zeros is $N-n_i-n_j$.
+The difference between this pole degree and
+the corresponding one for the complementary
+edge equals the difference of triangular
+zero counts, since the double zeros are shared.
+Using $\sum_i c_i=4$, this gives
+$n_i+n_j+2(c_i+c_j)=(N+8)/2$ for every edge.
+Therefore $n_i+2c_i=(N+8)/4$ for each body.
+Since eight triangles have been excluded in
+the presence of a star, integrality forces
+$N=4$. Then $c_i=1$ and $n_i=1$ for every
+body, since $\sum_i c_i=4$ and each $c_i$
+is at most one. In particular the four
+triangular points are real, each having a
+distinct label.
 
 \section{Bounds on the orders of distance zeros at infinity}
 \label{sec:extremal-infinity-zero-orders}
