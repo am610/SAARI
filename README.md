@@ -44,7 +44,9 @@ At a simple star of poles with nonzero finite limits for the other three distanc
 
 At an infinity point with no distance zero, at most four distances can have maximal pole order, for every positive mass vector. If exactly four diverge at that order and the other two are finite, those two edges must be complementary. For four equal masses at degree twelve with all zeros finite, the resulting count leaves four, six, or eight triangular points.
 
-For four equal masses, a four-pole point with simple poles and two bounded nonzero distances gives either `UL²<21/5` for unit masses or opposite signed pole coefficients within the complementary cross groups. Together with the star theorem this excludes six triangular points on a rational degree-twelve normalization with all zeros finite and a reduced infinity divisor.
+For four unit masses, a simple four-pole point with two bounded nonzero distances gives either `UL² = 1 + β + 5β²/8` with `β = 4^(1/3)`, or opposite signed pole coefficients within both complementary cross groups, according to whether the scaled binary centers differ or agree. Together with the star theorem this excludes six triangular points on a rational degree-twelve normalization with all zeros finite and a reduced infinity divisor.
+
+At eight triangular points with all zeros finite and a reduced infinity divisor, at least two of the three infinity pairs must have different scaled binary centers. The only positive-genus case still possible is elliptic with exactly two such pairs. The two types of pole then fix both `UL²` and `U²I`, and the divisor class of the third pair differs from that of either of the first two by nonzero two-torsion.
 
 At every real collision-free shape with positive masses, the homogenized inertia equations through order 59 exclude all nonzero complex velocity directions with zero kinetic quadratic form. This makes the complex velocity fiber finite, including at rank loss. The [affine-line verifier](affine_line_potential.py) checks the Wronskian degree bound used in the proof.
 

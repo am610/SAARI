@@ -1,7 +1,7 @@
-"""Verify the positive-quadratic obstruction for a small distance curve.
+"""Check exact algebra used to restrict small signed-distance curves.
 
-Use symbolic real quadratic forms to check the determinant pairing, its
-invariance under real affine changes, and the incompatible pole conditions.
+Verify quadratic pairings, pole and zero counts, and local force and
+angular momentum identities for the degree-twelve analysis.
 """
 
 from itertools import combinations, combinations_with_replacement, product
@@ -279,6 +279,30 @@ def verify_binary_infinity():
     sum_condition = (2*n-1)*(other**2-1)+(2*other-1)*(n**2-1)
     require(expand(sum_condition+6*(n-1)**2) == 0,
             "the two binary recurrences force zero reciprocal sum at coincident leading centers")
+
+    eta, first_spin, second_spin, scale = symbols("eta v1 v2 scale")
+    require(rem((eta+1)*(1-eta**2)**2-3*eta, eta**2+eta+1, eta) == 0,
+            "opposite circular components with equal binary exponents give zero or 3/2")
+    spin_relation = (2*(first_spin-second_spin)**2-2*first_spin**2-2*second_spin**2)**2
+    require(expand(spin_relation-16*first_spin**2*second_spin**2) == 0,
+            "eliminating the signs of the limiting binary angular momenta")
+    for sign in (-1, 1):
+        product = (scale+sign)**2
+        require(expand((scale**2-1-product)**2-4*product) == 0,
+                "the two products of the normalized bounded radii")
+
+    lower = Rational(19, 12)
+    upper = Rational(8, 5)
+    require(lower**3 < 4 < upper**3
+            and 4 < 1+lower+5*lower**2/8 < 1+upper+5*upper**2/8 == Rational(21, 5),
+            "bounds on the normalized angular momentum for distinct centers")
+    require(Rational(31, 10)**2 > 1+2*Rational(21, 5)
+            and (Rational(31, 10)-1)**2 < 5 and (Rational(31, 10)+1)**2 < 17
+            and Rational(25, 2) < 54 and Rational(289, 2) < 145,
+            "physical inertia selects the larger product")
+    require(Rational(3, 2)**3 < 4 and 2+upper+Rational(2, 3) == Rational(64, 15)
+            and 4/Rational(64, 15) == Rational(15, 16) and 16**2 > 145,
+            "the constant complementary sum is incompatible with the mixed invariants")
 
 
 if __name__ == "__main__":

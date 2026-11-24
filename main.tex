@@ -51,7 +51,9 @@ twelve. At degree twelve and for any positive masses, at least three
 distances must vanish together at a finite complex point of the
 normalized curve. For four equal masses at degree twelve, if all
 distance zeros are finite then there are at least four such triangular
-points. For four unit masses,
+points. With simple poles and eight triangles, the only surviving
+positive-genus case is elliptic at one algebraic pair of normalized
+invariants. For four unit masses,
 a three-dimensional algebraic closure of the squared distances requires
 one of finitely many algebraic pairs of normalized potential and
 angular momentum.
@@ -6195,7 +6197,8 @@ are complementary by Section~\ref{sec:count-poles-infinity}.
 In a frame oriented by a diverging distance, scale the
 positions by a local parameter $z$. If the two pair
 centers have different leading positions in this scaled
-frame, then $UL^2<21/5$. If their leading positions agree,
+frame, then $UL^2=1+\beta+5\beta^2/8$ for $\beta=4^{1/3}$.
+If their leading positions agree,
 the signed pole coefficients within each complementary
 group of cross distances are opposites.
 
@@ -6309,6 +6312,14 @@ where the last identity uses $\beta^3=4$.
 The nonreal two choices for $\beta$ give nonreal
 values because $4^{1/3}<8/5$. Reality of $U,L$
 therefore gives $\beta=4^{1/3}$ and $UL^2<21/5$.
+The leading cross squares depend only on the sign
+of the endpoint in the binary with index two,
+since only that binary has nonzero scaled internal
+motion and $W^-$ has nonzero limit. Interchanging
+both endpoints with their complementary partners
+reverses that sign. Thus within each complementary
+cross group the leading signed pole ratio is $i$
+or $-i$.
 
 \paragraph{Identical leading centers.}
 Now suppose the leading Laurent vector of $W$ is zero.
@@ -6451,6 +6462,201 @@ nonzero, forcing $D$ even. Hence all distances
 are even, contrary to generation of the rational
 normalization's function field. This excludes
 six triangular points on the stated branch.
+
+\paragraph{Invariants when both types of four-pole point occur.}
+Put $J=UL^2$ and $K=U^2 I$. Suppose the signed-distance curve
+has a simple four-pole point of each type, with finite
+nonzero limits for both complementary bounded distances.
+At the point with different leading centers,
+$J=1+\beta+5\beta^2/8$ with $\beta=4^{1/3}$. In particular
+$4<J<21/5$, using $19/12<\beta<8/5$. At the point
+with identical leading centers, the exterior
+contribution to the limiting angular
+momentum is zero. If $\Theta\ne0$, both moving-frame
+components of $W$ vanish at zero by the center equation.
+The angular form of $W$ in physical time then vanishes
+in the limit, since $\dot\theta$ is bounded and
+$(dz/dt)W_z=O(z)$. If $\Theta=0$, the frame and inertial center
+separations are holomorphic and the inertial time
+derivative vanishes at zero.
+
+Let $r_1,r_2$ be the bounded signed limiting distances
+at this point and set $v_j=i n_j r_j^2/(2T)$.
+The two large components have opposite circular
+signs, so the limiting angular momentum is
+$v_1-v_2$, up to an overall sign. The binary
+equations give $v_j^2=r_j/2$, hence
+\[
+ (2L^2-r_1-r_2)^2=4r_1r_2.
+\]
+For $\Theta=0$ we have $n_1=n_2=1$ and
+$r_1^3=r_2^3$. If the distances agree, $L=0$.
+Otherwise put $\eta=r_2/r_1$, a nonreal cube
+root of unity. Using $U=r_1^{-1}+r_2^{-1}$
+and $T^2=-r_1^3/2$ gives
+\[
+ J=\frac{(1+\eta^{-1})(1-\eta^2)^2}{2}=\frac32 .
+\]
+Both values contradict $J>4$. Thus $\Theta\ne0$ and
+the exterior inertia also vanishes in the limit,
+giving $I=(r_1^2+r_2^2)/2$. With
+$p=U(r_1+r_2)=U^2 r_1r_2$, the two invariant
+equations become
+\[
+ K=\frac{p^2-2p}{2},\qquad (2J-p)^2=4p .
+\]
+On the real physical arc, $\sum_{i<j}r_{ij}^2=4I$.
+The harmonic mean of the six distances is at most
+their quadratic mean, giving $K\ge54$. The two
+values of $p$ are $(\sqrt{1+2J}\pm1)^2$. The smaller
+one is below $5$ since $J<21/5$, and would give
+$K<25/2$. Thus the only possible pair of invariants
+is
+\[
+ J=1+\beta+\frac58\beta^2,\qquad
+ K=\frac{p^2-2p}{2},\qquad
+ p=(\sqrt{1+2J}+1)^2 .
+\]
+In particular $4<p<17$ and $K<145$. The values
+$Ur_1,Ur_2$ are the distinct positive real roots of
+$w^2-pw+p$, since their sum and product both equal
+$p>4$.
+
+\paragraph{Eight triangular points with simple poles.}
+Suppose a degree-twelve squared-distance curve has
+eight triangular points, all distance zeros finite,
+and reduced infinity divisor. The pole count from
+Section~\ref{sec:count-poles-infinity} gives four poles
+at each point at infinity. Each complementary group
+has two members of degree four with the same pole
+divisor. Thus the group is finite at exactly one
+conjugate infinity pair. Write $h$ for the sum of
+the two signed distances within a group. At an
+infinity point with identical leading centers where
+the group has poles, those poles cancel in $h$.
+Complex conjugation preserves this cancellation
+and the type of each four-pole point.
+
+If the leading centers agree at every infinity pair,
+then the three group sums are constants $h_1,h_2,h_3$,
+positive on the real physical arc. At a triangular
+point one member of every group vanishes. The
+inertia identity there gives $4I=\sum_j h_j^2$.
+On the physical arc the sum of the six distance
+squares is strictly less than $\sum_j h_j^2$ because
+both terms in each sum $h_j$ are positive. This
+contradicts constancy of $I$.
+
+Now suppose exactly one infinity pair has different
+leading centers. The group bounded there again has
+constant sum $h$, because its poles at the other two
+pairs cancel. Evaluating at the different-center
+point gives $Uh=2+\beta+\beta^{-1}<64/15$, using
+$3/2<\beta<8/5$. On the real arc the two members of
+that group contribute at least $4/h>15U/16$ to the
+potential. Each of the other four distances then
+exceeds $16/U$, so $K>256$. This contradicts the
+bound $K<145$ for a curve with both types of four-pole
+point. Consequently at least two of the three
+infinity pairs have different leading centers.
+
+\paragraph{Genus on the eight-triangle branch.}
+Suppose the normalization has positive genus. Label
+the infinity pairs $A,B,C$ and choose $A$ to have
+different leading centers. Its bounded group has
+distances $r,b$ with limiting values $\alpha,\delta$,
+both positive real by the different-center formula.
+They have pole divisor $B+C$. The real functions
+$r-\alpha,b-\delta$ belong to $L(B+C-A)$ and are
+independent, since their leading ratio is $i$ or $-i$
+at any different-center point of $B$ or $C$.
+The pole bound as sections is two, and a degree-one
+map would make the normalization rational. Thus
+their ratio $f_A$ gives a degree-two map. Its fibers
+are linearly equivalent to $B+C-A$, since attaining
+degree two leaves no common zero divisor in these
+two sections.
+
+If exactly two infinity pairs have different leading
+centers, label the other such pair $B$. The group sum
+$r+b$ is holomorphic at $C$ by cancellation and has a
+simple pole at each point of $B$, since the leading
+ratio is $i$ or $-i$. It defines a degree-two map
+with $B$ as a fiber. In genus at least two any two
+degree-two maps have the same fibers. Indeed, if
+they generate different rational subfields, the
+joint map is birational onto its image in
+$\mathbb P^1\times\mathbb P^1$. That image has
+bidegree $(2,2)$ and arithmetic genus one.
+Thus in genus at least two $B$ would be a fiber
+of $f_A$. But its conjugate points take the distinct
+values $i,-i$ under $f_A$.
+
+If all three pairs have different leading centers,
+then the four points of $B+C$ exhaust the two
+fibers of $f_A$ over $i,-i$. Since its fiber class
+is $B+C-A$, this implies $A\sim B+C-A$.
+Thus $A$ itself is a fiber: the space of functions
+bounded by a degree-two fiber has dimension two in
+positive genus, so its complete linear system is the
+fiber pencil. Applying this argument at $B$ makes
+$B$ a fiber of the analogous map $f_B$. In genus at
+least two the two maps would have the same fibers.
+Again $f_A$ takes distinct values at the two points of
+$B$. This proves that the eight-triangle case with
+reduced infinity divisor and all zeros finite has
+normalization of genus at most one.
+
+\paragraph{An elliptic obstruction from the triangle divisor.}
+At an infinity pair where the two bounded distances
+have real limiting values $\alpha,\delta$, suppose
+both other infinity pairs have different leading
+centers. With $X=r-\alpha$ and $Y=b-\delta$ as above,
+the function $X^2+Y^2$ belongs to $L(B+C-A)$.
+Indeed, the ratios $\pm i$ cancel the double poles
+at $B,C$, and the function vanishes at $A$.
+In positive genus the space has dimension two,
+with basis $X,Y$. Consequently
+$X^2+Y^2=kX+\ell Y$ for real constants $k,\ell$.
+With $f_A=X/Y$ this gives
+\[
+ Y=\frac{k f_A+\ell}{f_A^2+1},\qquad X=f_A Y .
+\]
+Thus both distances are invariant under the
+involution of $f_A$. The same is true of the
+divisor of the eight triangular points, because it
+is exactly the sum of the zero divisors of the two
+distances in this group.
+
+If all three infinity pairs have different leading
+centers in genus one, this applies at every pair.
+The fiber classes are $A,B,C$, with
+$B+C\sim2A$, $C+A\sim2B$, and $A+B\sim2C$.
+The classes of $A,B$ are distinct because $B$
+is not a fiber of $f_A$. Identify the elliptic
+curve with its degree-zero Picard group using
+any origin. If $a,b$ are the group sums of
+the points in $A,B$, the involutions act by
+$P\mapsto a-P$ and $P\mapsto b-P$, since the
+sum of the points in any fiber is fixed.
+Their composition translates by $a-b$, which has
+order three from $3A\sim3B$ and $A\not\sim B$.
+This translation is free and preserves the
+triangular divisor. Its degree must then be
+divisible by three, contrary to degree eight.
+
+Thus a positive-genus curve in this eight-triangle
+case must be elliptic with exactly two infinity
+pairs having different leading centers. With those
+pairs labeled $A,B$, the group bounded at $C$ has
+real limiting distances by the mixed invariant
+formula. The degree-two argument for that group
+gives $A+B\sim 2C$. Also $A\sim B$, since they
+are fibers of the degree-two group sum bounded
+at $A$ with its pole divisor at $B$. The classes
+of $C$ and $A$ are distinct because $f_C$ takes
+the two different values $i,-i$ at $A$. Their
+difference is therefore nonzero two-torsion.
 
 \section{Two fixed distances between disjoint pairs}
 \label{sec:fixed-disjoint-pairs}
