@@ -300,9 +300,19 @@ def verify_binary_infinity():
             and (Rational(31, 10)-1)**2 < 5 and (Rational(31, 10)+1)**2 < 17
             and Rational(25, 2) < 54 and Rational(289, 2) < 145,
             "physical inertia selects the larger product")
-    require(Rational(3, 2)**3 < 4 and 2+upper+Rational(2, 3) == Rational(64, 15)
-            and 4/Rational(64, 15) == Rational(15, 16) and 16**2 > 145,
-            "the constant complementary sum is incompatible with the mixed invariants")
+
+
+def verify_eight_triangular_points():
+    a, b, c, even_sum, odd_sum, odd_product, k_a, k_b, k_c, potential = symbols(
+        "A B C K_e K_o Pi_o k_A k_B k_C U", nonzero=True
+    )
+    weighted_squares = k_a*a**2+k_b*b**2+k_c*c**2
+    inertia_numerator = c**2*(even_sum+odd_sum)**2 - 2*odd_product*weighted_squares
+    reflected = inertia_numerator.subs({odd_sum: -odd_sum, odd_product: -odd_product})
+    odd_part = (inertia_numerator-reflected)/2
+    reduced = cancel(odd_part.subs(odd_product, a*b*odd_sum/(potential*k_c))/(2*odd_sum))
+    require(cancel(reduced.subs(c, 0)+a*b*(k_a*a**2+k_b*b**2)/(potential*k_c)) == 0,
+            "the potential and inertia odd parts leave a nonzero term at C")
 
 
 if __name__ == "__main__":
@@ -323,4 +333,5 @@ if __name__ == "__main__":
     verify_star_applications()
     verify_pole_counts()
     verify_binary_infinity()
+    verify_eight_triangular_points()
     print("Verified the degree-twelve pole and zero restrictions, planar identities, and triangle counts.")

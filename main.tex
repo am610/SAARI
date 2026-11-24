@@ -6537,28 +6537,20 @@ the group has poles, those poles cancel in $h$.
 Complex conjugation preserves this cancellation
 and the type of each four-pole point.
 
-If the leading centers agree at every infinity pair,
-then the three group sums are constants $h_1,h_2,h_3$,
-positive on the real physical arc. At a triangular
-point one member of every group vanishes. The
-inertia identity there gives $4I=\sum_j h_j^2$.
-On the physical arc the sum of the six distance
-squares is strictly less than $\sum_j h_j^2$ because
-both terms in each sum $h_j$ are positive. This
-contradicts constancy of $I$.
-
-Now suppose exactly one infinity pair has different
-leading centers. The group bounded there again has
-constant sum $h$, because its poles at the other two
-pairs cancel. Evaluating at the different-center
-point gives $Uh=2+\beta+\beta^{-1}<64/15$, using
-$3/2<\beta<8/5$. On the real arc the two members of
-that group contribute at least $4/h>15U/16$ to the
-potential. Each of the other four distances then
-exceeds $16/U$, so $K>256$. This contradicts the
-bound $K<145$ for a curve with both types of four-pole
-point. Consequently at least two of the three
-infinity pairs have different leading centers.
+Write the groups as $(r_j,b_j)$, with sums $h_j$.
+The function
+\[
+ \sum_j h_j^2-4I=2\sum_j r_jb_j
+\]
+is positive on the physical arc and vanishes at each
+of the eight triangular points, since one distance
+in each group vanishes there. The group sums are
+holomorphic at every point where the leading centers
+agree. If at most one conjugate infinity pair has
+different leading centers, the function has at most
+four poles counted with multiplicity, a contradiction.
+Consequently at least two of the three infinity
+pairs have different leading centers.
 
 \paragraph{Genus on the eight-triangle branch.}
 Suppose the normalization has positive genus. Label
@@ -6577,86 +6569,146 @@ are linearly equivalent to $B+C-A$, since attaining
 degree two leaves no common zero divisor in these
 two sections.
 
-If exactly two infinity pairs have different leading
-centers, label the other such pair $B$. The group sum
-$r+b$ is holomorphic at $C$ by cancellation and has a
-simple pole at each point of $B$, since the leading
-ratio is $i$ or $-i$. It defines a degree-two map
-with $B$ as a fiber. In genus at least two any two
-degree-two maps have the same fibers. Indeed, if
-they generate different rational subfields, the
-joint map is birational onto its image in
-$\mathbb P^1\times\mathbb P^1$. That image has
-bidegree $(2,2)$ and arithmetic genus one.
-Thus in genus at least two $B$ would be a fiber
-of $f_A$. But its conjugate points take the distinct
-values $i,-i$ under $f_A$.
+If all three pairs have different leading centers,
+the four points of $B+C$ exhaust the two fibers of
+$f_A$ over $i,-i$. Thus $B+C\sim2(B+C-A)$, giving
+$A+B+C\sim3A$. Permuting the pairs also gives
+$A+B+C\sim3B$. Let $\mathcal T$ be the sum of the
+eight triangular points. The product in the group
+bounded at $A$ has divisor $\mathcal T-2(B+C)$.
+Each triangle contains exactly one edge from the
+group, and the degree count uses all its zeros.
+The product in the group bounded at $B$ similarly
+has divisor $\mathcal T-2(A+C)$. Comparing gives
+$2(A-B)\sim0$, which together with $3(A-B)\sim0$
+gives $A\sim B$. Since $A\sim B+C-A$, this makes
+$B$ a fiber of $f_A$: in positive genus the complete
+linear system of a degree-two fiber is its pencil,
+by Riemann--Roch in genus one and Clifford's theorem
+in higher genus. But the two points of $B$ take
+distinct values $i,-i$ under $f_A$.
+
+\paragraph{Exactly two pairs with different leading centers.}
+Suppose exactly two infinity pairs, $A,B$, have different
+leading centers. At $C$ both moving-frame components of
+$W$ are $O(z)$ by the mixed invariant calculation. The
+difference of the squared distances in either polar
+complementary group at $C$ is, up to sign, $2W\cdot(u+v)$
+or $2W\cdot(u-v)$. This is bounded since $u,v$ have at
+most simple poles. The difference of the signed distances
+has a simple pole because their leading coefficients are
+opposites. Dividing the difference of squares by this
+difference shows that the sum vanishes at both points of $C$.
+
+The group sum bounded at $A$ thus has zero divisor $C$
+and pole divisor $B$, the latter because the leading
+ratios at $B$ are $\pm i$. Likewise the group sum bounded
+at $B$ has zero divisor $C$ and pole divisor $A$. Hence
+$A\sim B\sim C$. In positive genus this makes $B$ a fiber
+of $f_A$: its class is $B+C-A$, whose degree-two linear
+system is exactly the fiber pencil. But the two points of
+$B$ take distinct values $i,-i$ under $f_A$. With the
+preceding exclusion for three such pairs, this
+finishes positive genus.
+
+\paragraph{Rational normalization on the eight-triangle branch.}
+Suppose the normalization is rational. Write $A,B,C$
+also for the positive real quadratics representing the
+three conjugate infinity pairs, and let $\Pi$ be the
+product of the four real quadratics of the triangular
+pairs. For a pair $P$ among $A,B,C$ use $r_P,b_P$ for its
+bounded complementary group and $h_P=r_P+b_P$. If $Q,R$
+are the two other pairs, then
+\[
+ r_P b_P=\frac{\kappa_P\Pi}{Q^2R^2},\qquad
+ h_P=\frac{S_P}{QR}.
+\]
+Indeed, the product vanishes once at each triangular
+point, since a triangle contains one edge from each
+group, and the degree count uses all its zeros.
+Here $\kappa_P>0$ follows from physical positivity,
+and $S_P$ is a real quartic in homogeneous coordinates.
+The bounded distances at their own infinity pair have
+distinct positive real values. For different leading
+centers this follows from their ratio $4^{1/3}$ after
+ordering. For identical leading centers it follows
+from the mixed invariant calculation.
+
+If exactly two pairs, $A,B$, have different leading
+centers, the preceding vanishing at $C$ gives $h_A$ a
+positive multiple of $C/B$ and $h_B$ a positive multiple
+of $C/A$. Since $h_A$ is real at the roots of $A$, the
+ratio $C/B$ is real there, so $C$ lies in the real span
+of $A,B$. Simultaneous real diagonalization makes
+$A,B,C$ even in an affine coordinate, as well as
+$h_A,h_B$. Write $h_C=K_0/(AB)$ and use subscripts
+$e,o$ for the even and odd parts. In the potential
+identity $U=\sum_P h_P/(r_Pb_P)$, multiply by $\Pi$
+and take the odd part to obtain
+\[
+ U\Pi_o=AB(K_0)_o/\kappa_C.
+\]
+In the inertia identity $\sum_P h_P^2-4I=2\sum_P r_P b_P$,
+multiply by $(ABC)^2$ and take the odd part to obtain
+\[
+ C^2(K_0)_e(K_0)_o
+ =\Pi_o(\kappa_A A^2+\kappa_B B^2+\kappa_C C^2).
+\]
+If $(K_0)_o$ is nonzero, substitute the potential
+identity and divide by $(K_0)_o$. At a root of $C$, the
+left side vanishes, while the right side is
+$AB(\kappa_A A^2+\kappa_B B^2)/(U\kappa_C)$.
+This is nonzero because $A,B$ are real and nonzero
+at the imaginary roots of $C$. Thus $(K_0)_o$ and
+$\Pi_o$ both vanish.
 
 If all three pairs have different leading centers,
-then the four points of $B+C$ exhaust the two
-fibers of $f_A$ over $i,-i$. Since its fiber class
-is $B+C-A$, this implies $A\sim B+C-A$.
-Thus $A$ itself is a fiber: the space of functions
-bounded by a degree-two fiber has dimension two in
-positive genus, so its complete linear system is the
-fiber pencil. Applying this argument at $B$ makes
-$B$ a fiber of the analogous map $f_B$. In genus at
-least two the two maps would have the same fibers.
-Again $f_A$ takes distinct values at the two points of
-$B$. This proves that the eight-triangle case with
-reduced infinity divisor and all zeros finite has
-normalization of genus at most one.
+the four leading squares at a root of $A$ are two
+copies of each of a pair of opposite values, with
+one of each in both polar groups. The two leading
+products have ratio $1$ or $-1$. The product formulas
+then make $B/C$ either real or purely imaginary at
+the root of $A$, and the same holds cyclically.
+These ratios cannot all be purely imaginary. Choose
+coordinates with $A=z^2+1$ and $B$ even. If $B/C$
+is purely imaginary at $i$, then $C=c(z^2+1)+d z$
+for real $c>0,d\ne0$. At a root $i y$ of $B$ we have
+$y^2\ne1$, and $C/A$ there has real part $c$. Hence
+some ratio is real, putting the three quadratics in
+a two-dimensional real span. They can all be made even.
 
-\paragraph{An elliptic obstruction from the triangle divisor.}
-At an infinity pair where the two bounded distances
-have real limiting values $\alpha,\delta$, suppose
-both other infinity pairs have different leading
-centers. With $X=r-\alpha$ and $Y=b-\delta$ as above,
-the function $X^2+Y^2$ belongs to $L(B+C-A)$.
-Indeed, the ratios $\pm i$ cancel the double poles
-at $B,C$, and the function vanishes at $A$.
-In positive genus the space has dimension two,
-with basis $X,Y$. Consequently
-$X^2+Y^2=kX+\ell Y$ for real constants $k,\ell$.
-With $f_A=X/Y$ this gives
-\[
- Y=\frac{k f_A+\ell}{f_A^2+1},\qquad X=f_A Y .
-\]
-Thus both distances are invariant under the
-involution of $f_A$. The same is true of the
-divisor of the eight triangular points, because it
-is exactly the sum of the zero divisors of the two
-distances in this group.
+At a root of $P$, the finite product $r_P b_P$ is
+positive real, so $\Pi$ is positive real there because
+the other quadratics have real nonzero values. Using
+$P$ as local parameter, each of the other two groups
+therefore has positive real leading product. Within
+each polar group the leading ratio is $i$ or $-i$.
+A positive product and this ratio make the two leading
+coefficients conjugates, with real sum. It follows that
+$S_Q$ takes real values at the four imaginary roots
+of its two pole factors. Its odd part vanishes there
+and has degree at most three, so $S_Q$ is even. This
+holds for all three sums, and $U\Pi=\sum_P S_PQR/\kappa_P$,
+with $Q,R$ the pairs other than $P$ in each summand,
+makes $\Pi$ even as well.
 
-If all three infinity pairs have different leading
-centers in genus one, this applies at every pair.
-The fiber classes are $A,B,C$, with
-$B+C\sim2A$, $C+A\sim2B$, and $A+B\sim2C$.
-The classes of $A,B$ are distinct because $B$
-is not a fiber of $f_A$. Identify the elliptic
-curve with its degree-zero Picard group using
-any origin. If $a,b$ are the group sums of
-the points in $A,B$, the involutions act by
-$P\mapsto a-P$ and $P\mapsto b-P$, since the
-sum of the points in any fiber is fixed.
-Their composition translates by $a-b$, which has
-order three from $3A\sim3B$ and $A\not\sim B$.
-This translation is free and preserves the
-triangular divisor. Its degree must then be
-divisible by three, contrary to degree eight.
+In both cases every complementary group has even
+sum and product. Reflection $z\mapsto-z$ must either
+fix the two distances of a group or interchange them,
+since they are the two roots of the quadratic
+determined by that sum and product. At the pair where
+the group is bounded, reflection exchanges conjugate
+parameter values. Each distance has the same real
+value at those conjugate points, and the two values
+are distinct. Reflection therefore fixes all six
+distances, contradicting generation of the rational
+normalization's function field.
 
-Thus a positive-genus curve in this eight-triangle
-case must be elliptic with exactly two infinity
-pairs having different leading centers. With those
-pairs labeled $A,B$, the group bounded at $C$ has
-real limiting distances by the mixed invariant
-formula. The degree-two argument for that group
-gives $A+B\sim 2C$. Also $A\sim B$, since they
-are fibers of the degree-two group sum bounded
-at $A$ with its pole divisor at $B$. The classes
-of $C$ and $A$ are distinct because $f_C$ takes
-the two different values $i,-i$ at $A$. Their
-difference is therefore nonzero two-torsion.
+This excludes eight triangular points for every genus
+under the stated assumptions. For four equal masses,
+all distance zeros finite, and reduced infinity divisor,
+the rational degree-twelve case consequently requires
+exactly four triangular points.
 
 \section{Two fixed distances between disjoint pairs}
 \label{sec:fixed-disjoint-pairs}
