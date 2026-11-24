@@ -83,6 +83,35 @@ def verify_adjacent_boundary():
             "stationary boundary third derivative")
 
 
+def verify_potential_level_connections():
+    """Check the local connections from the disjoint line and the scale line."""
+    epsilon, scale, u, v, a, b = symbols("epsilon scale u v a b", nonzero=True)
+    disjoint = scale*(v-u)*(b-a)
+    adjacent = scale*u*a
+    third = scale*v*b
+    require(cancel(third-b*disjoint/(b-a)-b*adjacent/a) == 0, "scaled triangle relation")
+
+    w, eta, f, k, w0, w1, w2, w3, regular, target = symbols("w eta F K w0 w1 w2 w3 h U", nonzero=True)
+    potential = w0/(epsilon*a)+w1/(epsilon*f)+w2/w+w3/(w*k)+regular
+    collar = cancel((epsilon*(potential-target)).subs(epsilon, w*eta))
+    require(expand(collar-w0/a-w1/f-eta*(w2+w3/k)-w*eta*(regular-target)) == 0,
+            "disjoint-line junction")
+    at_node = {w: 0, eta: 0, f: -w1*a/w0}
+    require(collar.subs(at_node) == 0 and diff(collar, f).subs(at_node) == -w0**2/(w1*a**2),
+            "disjoint-line implicit derivative")
+
+    sigma, nu, amplitude, n = symbols("sigma nu A N", nonzero=True)
+    potential = sigma*(a/epsilon+b/nu+regular)
+    from_scale = cancel((potential-target).subs({sigma: w*eta*amplitude, nu: w, epsilon: w*eta}, simultaneous=True))
+    from_adjacent = cancel((eta*(potential-target)).subs({sigma: w, nu: w*eta*n, epsilon: w*eta}, simultaneous=True))
+    require(expand(from_scale-amplitude*(a+eta*b+w*eta*regular)+target) == 0, "scale-line junction")
+    require(expand(from_adjacent-a-b/n-w*eta*regular+eta*target) == 0, "adjacent-line junction")
+    connecting_curve = target-amplitude*(a+b/n)
+    require(cancel(connecting_curve.subs(amplitude, 1/eta)+from_adjacent.subs(w, 0)/eta) == 0 and
+            cancel(connecting_curve.subs(n, 1/eta)+from_scale.subs(w, 0)) == 0,
+            "common rational connecting curve")
+
+
 def verify_equal_mass_triple():
     for root in (1, -1, I, -I):
         require(root == 1 or expand((root-1)**2) not in (1, -1), "no signed collinear zero-force triple")
@@ -173,7 +202,8 @@ if __name__ == "__main__":
     verify_local_exponents()
     verify_triangle_forces()
     verify_adjacent_boundary()
+    verify_potential_level_connections()
     verify_equal_mass_triple()
     verify_path_balances()
     verify_nontrue_zeros()
-    print("Verified the finite complex pair, triangle, and path balances and the rescaled adjacent boundary.")
+    print("Verified the finite complex balances, the rescaled adjacent boundary, and the potential-level junctions.")

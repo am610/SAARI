@@ -18,8 +18,10 @@ moment of inertia is a relative equilibrium whenever the squared distances
 have complex algebraic closure of dimension at most one. In the curve
 case, all degrees are excluded by a fourth-order force coefficient at a
 required complex pole. The binary equation and the conservation laws give
-opposite signs for the same length correction. A nonrigid equal-mass
-counterexample must have a two- or three-dimensional squared-distance
+opposite signs for the same length correction. For every positive mass
+vector, a rescaled Newton balance and a degeneration of the signed
+potential level exclude algebraic dimension three. A nonrigid equal-mass
+counterexample must therefore have a two-dimensional squared-distance
 closure. Direct real derivative tests also cover equal-mass rectangles
 and rhombi. At a nonsquare shape in
 either family, no centered
@@ -63,10 +65,9 @@ fix the normalized potential and angular momentum at a single algebraic
 pair. The final
 degree-sixteen exclusion uses a conic involution, and the degree-twenty
 exclusion uses conic identities and the signs of real divisor ratios.
-For four unit masses,
-a three-dimensional algebraic closure of the squared distances requires
-one of finitely many algebraic pairs of normalized potential and
-angular momentum.
+In the two-dimensional case the reduced phase surface is isotropic.
+Its projected velocity covector has exterior derivative given by the
+rotational curvature and the conserved angular momentum.
 The first six inertia derivatives also force rigid rotation throughout
 an open neighborhood of the square, including every shape sufficiently
 close to the minimum of the scale-invariant potential.
@@ -2498,10 +2499,13 @@ affine three-dimensional span, an additional quadratic equation
 that cuts the Gram surface properly gives degree at most six,
 again too low to support a nonconstant squared-distance curve.
 
-\paragraph{Possible dimension three at equal masses.}
-Take the common mass as the unit of mass. The third algebraic dimension is possible only at
-finitely many algebraic values of the scale-invariant potential
-$\sqrt I U$.
+\paragraph{A preliminary dimension-three restriction at equal masses.}
+The determinant also gives a preliminary restriction on algebraic
+dimension three. The complete exclusion for arbitrary positive masses
+is given in Section~\ref{sec:no-dimension-three} below. Take the
+common mass as the unit of mass. A three-dimensional orbit component
+would require one of finitely many algebraic values of the
+scale-invariant potential $\sqrt I U$.
 To see this, consider the normalized Cartesians of
 Section~\ref{sec:generic-shape-exclusion} and adjoin the positive
 normalized distances. Their complex Zariski closure is irreducible
@@ -2545,10 +2549,8 @@ scaling give the two rational invariants on the phase locus
 \]
 on the orbit. These rational functions must both be constant on its
 component. Consequently only finitely many algebraic pairs of
-$\sqrt I U$ and $L/I^{1/4}$ can occur for a dimension-three equal-mass
-orbit. This restricts the highest-dimensional branch to finitely many
-conserved levels and leaves the lower-dimensional branches to be
-analyzed separately.
+$\sqrt I U$ and $L/I^{1/4}$ would be eligible for a dimension-three
+equal-mass orbit under the determinant and finite-fiber tests.
 
 \paragraph{The symplectic constraint in dimensions two and three.}
 At a smooth point of a nonrigid phase
@@ -2914,8 +2916,177 @@ $D_0$ is geometrically integral over $\mathbb C$. It follows
 that $\mathbb C(U)$ is relatively algebraically closed in the
 shape function field. In characteristic zero this is the
 geometric irreducibility criterion for the generic fiber.
-The possible dimension-three levels are thus among the special
-reducible fibers of an explicit potential map.
+This restricts a dimension-three candidate to special reducible
+fibers. An argument that reaches every component of those fibers
+follows below.
+
+\paragraph{Exclusion of algebraic dimension three for positive masses.}
+\label{sec:no-dimension-three}
+In fact every three-dimensional component of a nonzero potential
+level reaches a generic adjacent boundary. We show this by varying
+one circular shape, keeping track of the signed roots when two
+limiting branches meet. Together with
+Section~\ref{sec:higher-dimensional-adjacent-boundary}, this proves
+that the squared distances of a nonrigid constant-inertia orbit in
+the planar four-body problem have algebraic closure of dimension at
+most two, for every positive mass vector.
+
+Write $l_i(p),l_i(q)$ for the edge difference in each circular
+projective plane, using the edge itself as the index $i$. Put
+$P(p,q)=\sum_jm_jp_jq_j$ and $w_{jk}=m_jm_k$. We keep $I\ne0$
+fixed, so $r_i^2=I l_i(p)l_i(q)/P(p,q)$. Fix a finite nonzero
+potential $U_*$. Let $Z$ be a three-dimensional irreducible
+component of its level in the signed cover. Compactify the cover
+by normalizing the product of the projective planes in its function
+field. This gives a finite map to the product, and the closure
+of $Z$ maps properly to the second plane.
+
+The projection of $Z$ to the $q$ plane is dominant. For $q$ with
+all edge differences nonzero and with the line $P(\cdot,q)=0$
+distinct from the six edge lines, the six square classes over the
+$p$ plane are independent by their orders on the edge lines.
+On that irreducible cover the potential is nonconstant because
+it has a pole along any individual edge line. Its level in that
+fiber has dimension at most one. The open collision-free shape
+space already removes $l_i(q)=0$. Among the other $q$ the only
+exceptions occur at the finitely many points where $P(\cdot,q)$
+is proportional to an edge difference. The projection to a point
+has fibers of dimension at most two, so neither a curve nor a
+point can be the image closure of $Z$.
+
+Take $e=12$ and let $q_0$ be a generic point of $l_e(q)=0$.
+In a neighborhood use $l_e(q)=\epsilon^2$, a finite base change,
+and a second coordinate along the line. The proper fiber of the
+closure of $Z$ over generic $q_0$ has dimension one: the inverse
+image of the $q$ line is a proper divisor in the closure of $Z$,
+and its components dominating that line have dimension two.
+By finiteness of the compactified cover, a fiber curve projects to a curve in the $p$
+plane. The image can only lie on $P=0$ or an edge line
+$l_f(p)=0$ for $f\ne e$. At a generic point of any other line,
+including $l_e(p)=0$, only $r_e$ tends to zero while all other
+lengths remain finite and nonzero, so the potential cannot be
+finite. At a generic point of $l_f(p)=0$ with $f\ne e$ and
+$P\ne0$, the leading equation is $r_f/r_e=-w_f/w_e$.
+For $f$ adjacent to $e$ this is the required boundary.
+It suffices to connect the remaining types of limiting curves,
+$f=34$ and $P=0$, to an adjacent line.
+
+The local charts used below have the following implication for
+components. Along the open part of any limiting line, after the
+base change the simple leading cancellation is solved by the
+implicit function theorem using a finite nonzero scaled root.
+For each choice of signs of the nonzero roots this gives a smooth
+family over the line coordinate and $\epsilon$. It can be followed
+along the line away from finitely many exceptional points by
+analytic continuation of the roots. At an intersection of limiting
+branches, we exhibit a smooth chart with coordinates $w,\eta$ and
+$\epsilon=w\eta$. One axis is the limiting line branch and the
+other belongs to a connecting curve in the scaled variables.
+The smooth germ is irreducible, so a component containing the
+line branch also contains the connecting branch. More explicitly,
+at a generic limiting line point the smooth charts exhaust the
+nearby level, since the scaled cancellation fixes the only
+unknown root with a simple equation. The closure of $Z$ meets
+one of these sheets in full dimension. Its defining equations,
+pulled back with the coordinate along the $q$ line retained,
+then vanish throughout that sheet by the identity principle.
+The same argument propagates through overlapping
+smooth charts along the connecting curve. Thus if a smooth
+connected part of a connecting curve leads to an adjacent line,
+that adjacent boundary is in the closure of the original $Z$.
+
+For the disjoint line $f=34$, use the point $p_1=p_3=p_4$
+where the lines $f,g=13,h=14$ meet. Use projective representatives
+relative to body $1$ with $p_2=1$. At $q_0$ we have $q_2=0$,
+so after centering $P=-m_2(m_3q_3+m_4q_4)/M$ there and is
+generically nonzero. Precisely these three plus differences vanish
+at the point, and the other two length roots apart from $r_e$
+are holomorphic units. Here $r_e=\epsilon a(p,q)$ with $a$ a
+holomorphic unit.
+The three small roots satisfy an exact relation
+\[
+ r_h^2=\lambda_f(q)r_f^2+\lambda_g(q)r_g^2
+\]
+with both coefficients nonzero, by linear dependence of their
+edge differences and the common scale $I/P$. The coordinates
+$r_f^2,r_g^2$ determine $p$ analytically near the intersection
+for each nearby $q$. Write $(r_f,r_g,r_h)=\epsilon(F,G,H_1)$
+and multiply the potential by $\epsilon$. At $\epsilon=0$ the
+connecting curve is
+\[
+ H_1^2=\lambda_f(q_0) F^2+\lambda_g(q_0) G^2,
+ \qquad \frac{w_f}{F}+\frac{w_g}{G}+\frac{w_h}{H_1}
+             =-\frac{w_e}{a(p_*,q_0)},
+\]
+where $p_*$ is the intersection. Its open part with the three
+coordinates nonzero is smooth and irreducible. The projective
+directions form a smooth conic, and the nonzero right side of
+the reciprocal equation determines the scale uniquely wherever
+the sum in that direction is nonzero. The scale derivative of
+that equation is nonzero, so the same charts deform smoothly
+for $\epsilon\ne0$.
+
+To meet the outer $f$ branch, use $r_g=w$, $\epsilon=w\eta$,
+$r_f=\epsilon F$, $r_h=w K$. The chart equations are
+\[
+ K^2=\lambda_f(q)\eta^2 F^2+\lambda_g(q),\qquad
+ \frac{w_e}{a}+\frac{w_f}{F}
+   +\eta\left(w_g+\frac{w_h}{K}\right)
+   +w\eta\,(H_2-U_*)=0,
+\]
+where $H_2$ is the remaining two-edge potential and is regular.
+At $w=\eta=0$, $K$ is either nonzero root of $\lambda_g(q_0)$
+and $F=-w_f a(p_*,q_0)/w_e$. The equations solve regularly for
+$K,F$, with nonzero derivatives $2K,-w_f/F^2$. The axis
+$\eta=0$ is the outer $f$ branch, and $w=0$ continues into the
+conic curve with $G=1/\eta$ and $H_1=K/\eta$. Interchanging
+$f,g$ constructs the same kind of junction to the outer $g$
+branch. Both choices of $K$ connect to the same open conic, so
+the correspondence holds for every set of signs of the roots.
+In particular a component reaching the disjoint line also
+reaches an adjacent line.
+
+For the other limiting type, choose $f=13$ and the intersection
+of $P(\cdot,q_0)=0$ with $l_f(p)=0$. Generically this is a
+transverse intersection with no third line. Indeed the common
+base point of the pencil $P(\cdot,q_0)=0$ for $l_e(q_0)=0$
+is the mass-metric normal of the $12$ difference. Its relative
+components have values $1/m_1,-1/m_2,0,0$, so it is not on the
+$13$ line. The other intersections on that line are finite and
+can be avoided by the choice of $q_0$. Use $\sigma^2=P$,
+$\nu^2=l_f(p)$ as local root coordinates, choosing signs on the
+other roots. The exact potential equation is
+\[
+ U_* = \sigma\left(\frac{a_1}{\epsilon}+\frac{a_2}{\nu}+h_0\right),
+\]
+where $a_1,a_2$ are holomorphic units and $h_0$ is holomorphic
+in the unscaled shape variables. The connecting curve has
+coordinates $A_1=\sigma/\epsilon$, $N=\nu/\epsilon$ and equation
+$A_1(a_{1,*}+a_{2,*}/N)=U_*$, with the coefficients evaluated
+at the intersection. This is a smooth open rational curve,
+since $U_*\ne0$ and the equation determines $A_1$ from $N$.
+
+Near the $P=0$ outer branch put $\nu=w$, $\epsilon=w\eta$,
+$\sigma=\epsilon A_1$. The potential equation becomes
+$U_*=A_1(a_1+\eta a_2+w\eta h_0)$, which solves for $A_1$
+near $w=\eta=0$. The axis $w=0$ joins the connecting curve
+with $N=1/\eta$. Near the $f$ outer branch put $\sigma=w$,
+$\epsilon=w\eta$, $\nu=\epsilon N$. The equation becomes
+$U_*\eta=a_1+a_2/N+w\eta h_0$, which solves for $N$ near
+$w=\eta=0$ with $N=-a_{2,*}/a_{1,*}$. The axis $w=0$ here joins
+the same rational curve with $A_1=1/\eta$. The charts work for
+every choice of the signs of the nonsingular roots; their
+coefficients $a_{1,*},a_{2,*}$ remain nonzero. This connects
+every $P=0$ limiting branch to an adjacent branch.
+
+We have exhausted the possible one-dimensional fibers over a
+generic $q_0$ on the $12$ line. Every three-dimensional level
+component therefore approaches the forbidden boundary. An
+orbit of algebraic dimension three would dominate a level
+component on the oriented signed cover. It fixes a positive
+real $U_*$, and the complex phase arcs over that component
+would violate Section~\ref{sec:higher-dimensional-adjacent-boundary}.
+This proves the exclusion for arbitrary positive masses.
 
 \paragraph{Relative periodicity in algebraic dimension one.}
 For any positive masses, a nonrigid constant-inertia orbit with a
