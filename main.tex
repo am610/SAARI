@@ -3147,17 +3147,17 @@ edge hyperplanes in $p$ and the six in $Bp$. Again a point on
 that conic off the edge lines forces all six reciprocals to
 vanish in the limit, contradicting positivity of $U$.
 
-\paragraph{Rigidity with one fixed separation at equal masses.}
+\paragraph{One fixed separation excludes orbit surfaces.}
 \label{sec:one-fixed-equal-distance}
-For four equal masses, a constant-inertia orbit with even one
-fixed pair separation is a relative equilibrium. Take unit
-masses and let the fixed edge be $a=12$, with its length $R>0$.
-Write $\kappa=I/R^2>1/2$. The inequality follows by centering
-the pair and retaining its internal inertia $R^2/2$; equality
-would place both other bodies at the same point. By the
-dimension-three and curve exclusions, a nonrigid orbit has a
-two-dimensional closure. It dominates the $q$ plane by the
-previous circular projection argument.
+For any positive masses, a fixed pair separation excludes a
+two-dimensional closure of the squared distances. Together with
+the curve and dimension-three exclusions, this gives rigidity with
+one fixed separation at equal masses. Let the fixed edge be $a=12$,
+with length $R>0$. Put $\kappa=I/R^2$. Centering the pair shows
+$\kappa>m_1m_2/(m_1+m_2)$, since equality would place both other
+bodies at the pair center. A hypothetical two-dimensional orbit
+surface dominates the $q$ plane by the previous circular projection
+argument.
 
 On the oriented signed cover the fixed distance gives the
 extra equation
@@ -3165,10 +3165,10 @@ extra equation
  P(p,q)=\kappa l_a(p)l_a(q).
 \]
 For fixed $q$ this is a line in the $p$ plane. The map from
-$q$ to this line in the dual plane is invertible: in the mass
+$q$ to this line in the dual plane is invertible. In the mass
 metric it is the identity minus $\kappa$ times the outer
-product of the $12$ difference normal, which has square norm
-two. For generic $q$ the line therefore meets each of the
+product of the $12$ difference normal, whose square norm is
+$1/m_1+1/m_2$. For generic $q$ the line therefore meets each of the
 other edge lines in a point away from all other edge lines
 and from $P=0$. The potential is nonconstant on every signed
 cover of this line, since it has an individual reciprocal pole
@@ -3176,15 +3176,30 @@ at such an intersection. Thus every component of the two-level
 locus dominating $q$ has dimension two, and the signed orbit
 closure is such a component.
 
-Set $e=13$ and use representatives $q=(0,1,\epsilon^2,s)$
-and $p=(0,x,y,z)$ relative to body 1, with centering understood.
+Use $e=13$, allowing interchange of the two endpoints of $a$
+or of the other two bodies in order to have
+\[
+ s_*=(M\kappa/m_1-m_2)/m_4\ne1.
+\]
+Such a choice always exists. Equality would require
+$M\kappa=m_1(m_2+m_4)$, and interchanging bodies 3 and 4
+would change the right side unless their masses agree. If
+they agree, interchanging bodies 1 and 2 changes it unless
+those masses also agree. With both pairs equal it would
+put $\kappa$ at the excluded lower bound. Also $s_*>0$ by
+that bound. Use representatives $q=(0,1,\epsilon^2,s)$ and
+$p=(0,x,y,z)$ relative to body 1 with centering understood.
 At $\epsilon=0$ the fixed-distance line is
 \[
- (3-s-4\kappa)x-(1+s)y+(3s-1)z=0 .
+ [m_2(M-m_2-m_4s)-M\kappa]x
+   -m_3(m_2+m_4s)y+m_4[(M-m_4)s-m_2]z=0 .
 \]
-Its pencil as $s$ varies has base point
-$[1:2-3\kappa:1-\kappa]$. For $\kappa>1/2$ this point lies
-on at most one of the six edge lines. The generic fiber of the
+Its pencil as $s$ varies has base point with $x=1$,
+$z=1-\kappa/m_2$, $y=((M-m_4)z-m_2)/m_3$. The physical
+bound on $\kappa$ rules out $y=1$, $z=1$ and $y=z$. The
+two remaining coincidences $y=0$ and $z=0$ cannot occur
+together. Thus the base point lies on at most one edge line.
+The generic fiber of the
 proper surface closure over this $q$ line consists of points.
 For generic $s$ each such $p$ lies on either $P=0$, which here
 is $x=0$ on the fixed-distance line, or one edge line $f\ne a,e$.
@@ -3196,12 +3211,12 @@ disjoint line $f=24$ and the $P=0$ limit connect to these
 adjacent limits with the fixed-distance constraint retained.
 
 For the disjoint limit $f=24$, use the triple intersection
-$p_2=p_3=p_4$ with $g=23$ and $h=34$. It occurs at
-$s=4\kappa-1>1$, where the $q$ coordinates have just the one
-vanishing difference $e$. Here $P=\kappa x\ne0$. The fixed
+$p_2=p_3=p_4$ with $g=23$ and $h=34$. It occurs at $s=s_*$,
+where the $q$ coordinates have just the one vanishing difference
+$e$. Here $P=\kappa x\ne0$. The fixed
 distance equation solves for $s$ analytically near the point:
 in the chart $x=1$ its derivative in $s$ at the intersection
-is $1/4$. The two squared lengths $r_f^2,r_g^2$ are regular
+is $m_1m_4/M$. The two squared lengths $r_f^2,r_g^2$ are regular
 local coordinates in the other two plus variables, and
 $r_h^2=\lambda_f r_f^2+\lambda_g r_g^2$ with nonzero
 coefficients. The rescaling and conic connection of
@@ -3217,20 +3232,20 @@ smooth charts keeps the continuation in the original surface
 component, as in the dimension-three argument.
 
 For the $P=0$ limit, follow the fixed-distance intersection
-$x=0$ to $p_1=p_2=p_4$, where $s=-1$ and $p_3\ne0$. In the
-chart $y=1$ the fixed-distance equation again solves for $s$,
-now with derivative $-1/4$ there. Set $f=14$, $h=24$, and use
+$x=0$ to $p_1=p_2=p_4$, where $s=-m_2/m_4$ and $p_3\ne0$.
+In the chart $y=1$ the fixed-distance equation again solves for
+$s$, now with derivative $-m_3m_4/M$ there. Set $f=14$, $h=24$, and use
 root coordinates $\sigma^2=P=\kappa x$, $\nu^2=z$,
 $\lambda^2=z-x$. The exact relation is
 $\lambda^2=\nu^2-\sigma^2/\kappa$. After removing the fixed
-edge contribution, let $U_0=U-1/R>0$. The potential equation
+edge contribution, let $U_0=U-m_1m_2/R>0$. The potential equation
 is
 \[
  U_0=\sigma\left(\frac{a_1}{\epsilon}+\frac{a_2}{\nu}
                        +\frac{a_3}{\lambda}+h_0\right),
 \]
 where the three coefficients are holomorphic units and $h_0$
-is holomorphic. Indeed $q$ has only $e$ vanishing at $s=-1$,
+is holomorphic. Indeed $q$ has only $e$ vanishing at $s=-m_2/m_4$,
 the roots for $f,h$ use the indicated two small plus differences,
 and the remaining two nonfixed products are nonzero before
 division by $P$.
@@ -3267,37 +3282,71 @@ For completeness, the adjacent boundaries reached above
 satisfy the hypotheses of the rescaled exclusion. In the $A,B,C,D$
 notation of Section~\ref{sec:higher-dimensional-adjacent-boundary},
 relabel with the common vertex as body 1 and $f$ as the plus
-zero. The sufficient conditions at unit masses are
-$3D-A\ne0$, $3C-B\ne0$, and $H_0\ne U$ at the boundary
-point, with the four spectator squares nonzero. If the plus
-linear drift has $C'=0$, the pole at $B=C$ used in that
-section still applies. In the other case the two residues at
-$C=0$ cannot cancel since $A\ne0$.
+zero, using $m_i$ for the masses in these new labels. The
+coefficient conditions are $(M-m_4)D-m_2 A\ne0$ and
+$(M-m_4)C-m_3 B\ne0$, apart from $H_0\ne U$ and the
+nonvanishing spectator squares. For either orientation of the
+drift we also need the spectator pole. Its two coefficients
+at $C=0$ can cancel only at the single ratio
+$A/D=1-(m_2/m_1)^2$. If $m_2 A+m_4D=0$, the argument uses
+the pole at $B=C$ instead. The exchanged conditions have
+$A,D,m_2$ replaced by $B,C,m_3$.
 
 For $f=23$, the fixed edge is between the other endpoints of
-$e,f$, so $AB=-R^2$. Set $A=1$, $B=-R^2$. Then
-$C=(4I-R^2-R^2D)/(3D-1)$ is nonconstant, and the spectator
-potential has a pole at $C=0$, where $D=4\kappa-1>1$.
+$e,f$, so $AB=-R^2$. Set $A=1$, $B=-R^2$. The inertia equation
+gives
+\[
+ C=\frac{MI-m_3R^2(m_2+m_4D)}{m_4((M-m_4)D-m_2)}.
+\]
+This is nonconstant, since constancy would give
+$\kappa=m_2m_3/(M-m_4)$, below the lower bound from the
+fixed pair. The required coefficient and residue conditions
+hold generically because $D,C$ vary. The exterior potential
+has a pole where $C=B$. At that point
+\[
+ D=\frac{m_2(m_3+m_4)-M\kappa}{m_4(m_1+m_2)}\ne1,
+\]
+since $D=1$ would put $\kappa$ below the lower bound. If $D\ne0$,
+only the spectator square $(C-B)D$ vanishes. If $D=0$,
+that square vanishes to order two, whereas $CD$ vanishes to
+order one. In both cases the leading pole cannot cancel.
+
 For $f=14$, the fixed square is $CD$; set $D=1$, $C=R^2$.
-Then $B=(R^2(3-A)-4I)/(A+1)$. At $A=0$ only the spectator
-square $-AB$ tends to zero, since $C-B=4I-2R^2>0$ there.
-This proves nonconstancy. At the special value $\kappa=1$,
-the outgoing $14$ branch at the conic connection can instead
-have $A=-1$ fixed and $B$ varying. Indeed the fixed-distance
-pencil at $s=-1$ becomes the $14$ edge line. Here $C=R^2$,
-$D=1$, and the exterior potential has a pole at $B=0$ with the
-other spectator squares nonzero. The remaining conditions hold
-generically on this branch as well. For $f=34$ the fixed
-square is $(C-B)D$. Set $D=1$, $C=B+R^2$. Then
-$B=(4I-R^2(3-A))/(2(1-A))$ is nonconstant. At $A=0$ only
-$-AB$ tends to zero, since $C=(4I-R^2)/2>0$. The two
-coefficient inequalities also hold on the generic point of
-each of these branches.
+Then
+\[
+ B=\frac{m_4R^2((M-m_4)-m_2 A)-MI}{m_3(m_2 A+m_4)} .
+\]
+It is nonconstant except at $\kappa=m_4$, when
+$m_3 B+m_4 C=0$ and the exchanged spectator argument uses
+the alternative pole. At $A=0$, the square $-AB$ tends to
+zero. If also $C=B$ there, the leading square ratio of
+$-AB$ to $(C-B)D$ is $-m_3m_4/[m_2(m_3+m_4)]<0$, so their
+weighted signed reciprocals cannot cancel. This gives a pole
+for every mass vector. At $\kappa=m_4$ the outgoing $14$
+branch at the conic connection can instead have
+$A=-m_4/m_2$ fixed and $B$ varying, since the pencil then
+contains the $14$ edge line. Here the spectator potential
+has a pole at $B=0$ with the other squares nonzero. The first
+orientation uses the alternative spectator pole and the
+exchanged conditions hold generically.
+
+For $f=34$ the fixed square is $(C-B)D$. Set $D=1$,
+$C=B+R^2$. Then
+\[
+ B=\frac{MI-m_4R^2((M-m_4)-m_2 A)}
+         {m_4(m_1+m_2)-m_2(m_3+m_4)A} .
+\]
+It is nonconstant since constancy would force $\kappa$ to the
+lower bound of the fixed pair. At $A=0$, only $-AB$ tends to
+zero, since $C=R^2(M\kappa-m_3m_4)/(m_4(m_1+m_2))>0$ there.
+Again the coefficient and residue conditions hold generically
+because $A$ and $B/C$ are nonconstant.
 
 Each limiting type therefore reaches an adjacent boundary where
 the rescaled Newton equations are inconsistent. This excludes
-the two-dimensional closure with a fixed separation, proving
-rigidity for four equal masses in this case.
+the two-dimensional closure with a fixed separation for all
+positive masses. At equal masses, where algebraic dimension
+one is already excluded, this proves rigidity.
 
 \paragraph{Exclusion of a degree-sixteen squared-distance surface.}
 \label{sec:no-degree-sixteen-surface}

@@ -115,13 +115,33 @@ def verify_potential_level_connections():
 def verify_fixed_distance_connections():
     """Check the fixed-pair pencil and the conic junction at its scale boundary."""
     x, y, z, s, kappa = symbols("x y z s kappa")
-    pencil = (3-s-4*kappa)*x-(1+s)*y+(3*s-1)*z
-    require(expand(pencil.subs({x: 1, y: 2-3*kappa, z: 1-kappa})) == 0, "fixed-pair pencil base point")
-    triple = pencil.subs({x: 1, y: 1, z: 1})/4
-    spectator = pencil.subs({x: 0, y: 1, z: 0})/4
-    require(solve(triple, s) == [4*kappa-1] and diff(triple, s) == Rational(1, 4), "disjoint junction parameter")
-    require(solve(spectator, s) == [-1] and diff(spectator, s) == Rational(-1, 4), "scale junction parameter")
-    require(pencil.subs({s: -1, kappa: 1}) == -4*z, "exceptional outgoing pencil line")
+    m1, m2, m3, m4 = symbols("m1:5", positive=True)
+    total_mass = m1+m2+m3+m4
+    pencil = (m2*(total_mass-m2-m4*s)-total_mass*kappa)*x-m3*(m2+m4*s)*y+m4*((total_mass-m4)*s-m2)*z
+    pairing = m2*x+m4*z*s-(m2*x+m3*y+m4*z)*(m2+m4*s)/total_mass
+    require(cancel(pencil-total_mass*(pairing-kappa*x)) == 0, "fixed-pair distance line")
+    base_z = 1-kappa/m2
+    base_y = ((total_mass-m4)*base_z-m2)/m3
+    require(cancel(pencil.subs({x: 1, y: base_y, z: base_z})) == 0, "fixed-pair pencil base point")
+    triple = pencil.subs({x: 1, y: 1, z: 1})/total_mass
+    spectator = pencil.subs({x: 0, y: 1, z: 0})/total_mass
+    triple_s = (total_mass*kappa/m1-m2)/m4
+    require(cancel(triple.subs(s, triple_s)) == 0 and cancel(diff(triple, s)-m1*m4/total_mass) == 0,
+            "disjoint junction parameter")
+    require(cancel(spectator.subs(s, -m2/m4)) == 0 and cancel(diff(spectator, s)+m3*m4/total_mass) == 0,
+            "scale junction parameter")
+    require(expand(pencil.subs({s: -m2/m4, kappa: m2})+total_mass*m2*z) == 0, "exceptional outgoing pencil line")
+
+    a0, b0, c0, d0, inertia, radius = symbols("A0 B0 C0 D0 I R", nonzero=True)
+    boundary = m4*c0*((total_mass-m4)*d0-m2*a0)-m3*b0*(m2*a0+m4*d0)-total_mass*inertia
+    fixed_third_edge = boundary.subs({a0: 1, b0: -radius**2})
+    at_pole = (m2*(m3+m4)-total_mass*inertia/radius**2)/(m4*(m1+m2))
+    require(cancel(fixed_third_edge.subs({c0: -radius**2, d0: at_pole})) == 0, "fixed third edge exterior pole")
+    fixed_spectator = boundary.subs({c0: radius**2, d0: 1})
+    at_shared_pole = m4*(m1+m2)*radius**2/total_mass
+    moving_b, = solve(fixed_spectator.subs(inertia, at_shared_pole), b0)
+    square_ratio = cancel(-a0*moving_b/(radius**2-moving_b)).subs(a0, 0)
+    require(cancel(square_ratio+m3*m4/(m2*(m3+m4))) == 0, "opposite square phases at a shared pole")
 
     w, eta, a, b, c, regular, target = symbols("w eta a b c h U", nonzero=True)
     sigma, epsilon, nu, root, amplitude, n, k = symbols("sigma epsilon nu lambda A N K", nonzero=True)

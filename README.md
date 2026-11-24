@@ -22,7 +22,7 @@ If the squared distances of a nonrigid orbit have complex algebraic closure of d
 
 **The equal-mass conjecture holds for the entire one-dimensional closure case.** A coincident-center pole is necessary in every degree. There the first bounded-distance correction has opposite signs in the direct binary equation and the conservation laws. A nonrigid equal-mass counterexample would therefore need a two-dimensional squared-distance closure.
 
-**For four equal masses, one fixed pair separation forces rigidity.** The fixed distance adds a pencil of lines to the circular projection. The remaining surface components still reach an adjacent complex boundary excluded by the Newton equations. The [finite-end verifier](finite_complex_limits.py) checks the pencil and its rescaled junctions.
+**One fixed pair separation excludes algebraic dimension two for every positive mass vector and forces rigidity at equal masses.** The fixed distance adds a pencil of lines to the circular projection. The remaining surface components still reach an adjacent complex boundary excluded by the Newton equations. The [finite-end verifier](finite_complex_limits.py) checks the pencil and its rescaled junctions.
 
 The two-dimensional phase closure would have vanishing restricted symplectic form. Its projected velocity one-form must satisfy `dα = −L dA`, where `A` is the angular connection, and the projected normal acceleration satisfies a second-fundamental-form equation. A separate shape Hessian test in [the diameter verifier](diameter_velocity.py) excludes every real velocity through order four throughout a rational asymmetric shape box, with no angular momentum parameter in the certificate.
 
