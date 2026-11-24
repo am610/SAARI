@@ -69,8 +69,31 @@ def verify_collinear():
             "The collinear shape frequencies or pairings do not verify")
 
 
+def verify_two_binary_multipoles():
+    a, b, z = sp.symbols("a b z")
+
+    def opposite_spin_term(degree):
+        legendre = sp.Poly(sp.legendre(degree, z), z)
+        expanded = sp.expand(sum(coefficient*(a+b)**power*(4*a*b)**((degree-power)//2)
+                                 for (power,), coefficient in legendre.terms()))
+        return (expanded+expanded.subs(a, -a))/2
+
+    same_spin_fourth = ((a+b)**4+(a-b)**4)/2
+    require(sp.expand(same_spin_fourth-(a**4+6*a*a*b*b+b**4)) == 0,
+            "Unexpected fourth harmonic for the same spin signs")
+    fourth = 35*a**4+18*a*a*b*b+35*b**4
+    sixth = (a*a+b*b)*(11*a**4-6*a*a*b*b+11*b**4)
+    require(sp.expand(8*opposite_spin_term(4)-fourth) == 0
+            and sp.expand(sp.Rational(16, 21)*opposite_spin_term(6)-sixth) == 0,
+            "The two opposite-spin harmonic polynomials did not verify")
+    first = sp.Poly(35*z*z+18*z+35, z)
+    second = sp.Poly((z+1)*(11*z*z-6*z+11), z)
+    require(sp.gcd(first, second).degree() == 0, "The fourth and sixth harmonics could vanish together")
+
+
 if __name__ == "__main__":
     verify_equilateral()
     verify_collinear()
     verify_radial_coefficients()
-    print("Verified the inner triple Hessians, tidal harmonics, and collinear spectral exclusions")
+    verify_two_binary_multipoles()
+    print("Verified the inner triple spectra and the binary and triple tidal harmonics")

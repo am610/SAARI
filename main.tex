@@ -53,6 +53,9 @@ At a triple collision limit the three internal distances must be
 comparable, with a three-body relative equilibrium on the fast scale.
 Both fast shapes can be excluded when the three internal masses are
 equal, leaving only a synchronized two-pair limit for four equal masses.
+The fourth and sixth exterior harmonics exclude that limit as well.
+Consequently the set of four-equal-mass constant-inertia states at
+unit inertia has a uniform positive lower bound on pair distances.
 In the unrestricted problem, certified changing-shape states pass the
 first ten inertia tests at an asymmetric equal-mass configuration and
 the first thirteen at an asymmetric unequal-mass configuration. We give
@@ -2500,6 +2503,231 @@ binary radii are one and the limiting speeds are \(\sqrt2\).
 Using \(dU\to2\) gives the displayed correction. In particular a
 collision sequence at fixed \(|L|=2\) must have opposite internal
 spins.
+
+\section{Exclusion of the equal-frequency two-binary limit}
+\label{sec:resonant-binary-limit}
+
+For four equal masses there is no two-binary collision limit. Use unit
+masses. Sections~\ref{sec:two-binary-limits} and \ref{sec:binary-hierarchy}
+leave only two shrinking pairs with equal limiting sizes. Write their
+relative positions as \(x_i\), put \(d=|x_1(0)|\), and use the fast time
+\(\tau=t/d^{3/2}\), with \(X_i=x_i/d\) and \(s_i=|X_i|^2\). Along a
+subsequence the fast motion tends to two unit circles of frequency
+\(\omega=\sqrt2\), allowing either spin sign for each. The center
+separation tends to a nonzero constant vector on fixed fast intervals.
+The proof bounds the eccentricities at the tidal scale and then uses
+two higher exterior harmonics.
+
+\paragraph{The eccentricity bound.}
+Let \(A_i\) and \(e_i\) be the dimensionless semimajor axis and eccentricity
+vector of the isolated Kepler orbit with the scaled initial data of
+binary \(i\). Then \(A_i\to1\) and \(e_i\to0\). We claim
+\(\max_i|e_i|=O(d^{3/2})\). Put
+\[
+ J=(s_1+s_2)/2,\qquad V=s_1^{-1/2}+s_2^{-1/2}=d(U-W),\qquad
+ \mathcal V=\sqrt J\,V.
+\]
+Here \(W\) is the exterior crossing potential. The expansions of
+\(J_d,V_d\) through order \(d^3\) in
+Section~\ref{sec:two-binary-limits} hold before any use of the inverse
+map for the squared radii. In particular both \(J\) and \(\mathcal V\)
+are polynomials of bounded degree in \(\tau\) up to \(O(d^3)\) on a fixed
+fast interval. For \(\mathcal V\), use the degree-six Taylor expansion
+of the square root of the polynomial part of \(J\), since that part
+varies by \(O(d^{1/2})\).
+
+If \(E=\max_i|e_i|\) were much larger than \(d^{3/2}\) along a
+subsequence, the comparison to the two isolated Kepler orbits gives
+\[
+ s_i=A_i^2-2 A_i^2 e_i\cdot u_i(\tau)+O(E^2+d^3),
+\]
+where \(u_i(\tau)\) is the unit circular direction of angular speed
+\(\pm\sqrt{2/A_i^3}\) starting in the direction of \(X_i(0)\). This
+follows from the Kepler radius formula, since the true longitude
+differs from the circular longitude by \(O(E)\) on fixed fast
+intervals, and the exterior force in scaled coordinates is \(O(d^3)\).
+After division by \(E\), the two leading sinusoids must cancel in
+\(J\), because their sum would otherwise be a nonconstant sinusoid
+in the closed space of polynomials of bounded degree. At least one
+sinusoid has nonzero amplitude in the limit, so their difference
+has nonzero amplitude.
+
+Write \(u=(s_1-s_2)/2\), \(m=(A_1^2-A_2^2)/2\), and
+\(j_0=(A_1^2+A_2^2)/2\). Then \((u-m)/E\) tends to a nonzero first
+harmonic, and \(J-j_0=O(E)\). The exact expression for \(\mathcal V\) is
+\[
+ \mathcal V=f(u/J),\qquad f(z)=(1+z)^{-1/2}+(1-z)^{-1/2}.
+\]
+If \(m/E\) is bounded, a subsequence of \((\mathcal V-2)/E^2\) tends to
+\(3/4\) times the square of a constant plus a nonzero first harmonic.
+Its second harmonic is nonzero. If \(|m|/E\to\infty\), subtract
+\(f(m/j_0)\) and divide by \(mE\). Since \(f'(z)=3z/2+O(z^3)\), the
+limit is a nonzero first harmonic. In both cases the polynomial
+approximation to \(\mathcal V\) gives a polynomial limit, because
+the normalization is large compared with \(d^3\). This contradiction
+establishes the eccentricity bound.
+
+\paragraph{Taylor orders and harmonics.}
+Set \(\varepsilon=\sqrt d\). We use the Taylor expansion of the fast
+flow in \(\varepsilon\) on a fixed fast interval. Its parameters are
+the initial directions, the spin signs, the axes \(A_i\), the vectors
+\(e_i/\varepsilon^3\), and the initial center positions and physical
+velocities. All are bounded in compact sets with \(A_i\to1\). The
+initial Kepler data are analytic in the eccentricity vector near a
+circle. Explicitly, if \(u_i\) is the initial unit direction and
+\(h_i\) the signed specific angular momentum, then
+\[
+ |X_i(0)|=\frac{A_i(1-|e_i|^2)}{1+e_i\cdot u_i},\qquad
+ h_i=\pm\sqrt{2 A_i(1-|e_i|^2)}.
+\]
+The transverse speed is \(h_i/|X_i(0)|\) and the radial speed is
+\(-2(e_i\cdot J_2u_i)/h_i\), where \(J_2\) is right-angle rotation.
+Thus the expansion can treat \(A_i\) and the scaled eccentricities
+as independent bounded parameters.
+
+Here are the frequency bounds for the Taylor coefficients. Write
+\(\omega_i=\sqrt{2/A_i^3}\) and rotate the coordinates of each \(X_i\)
+at its reference circular rate \(\pm\omega_i\). In these frames the
+order-zero inner positions are constant, and the autonomous linear
+Kepler equations at a circle have exponents \(0,0,\pm i\omega_i\).
+For example their characteristic polynomial is
+\(s^2(s^2+\omega_i^2)\), from the diagonal centrifugal and force
+linearization with entries \((3\omega_i^2,0)\) and the Coriolis term.
+The order-zero center positions and physical velocities are constant
+in fast time as well. An index \(m=(m_1,m_2)\in\mathbb Z^2\) means a
+term with exponential \(e^{i(m_1\omega_1+m_2\omega_2)\tau}\), times a
+polynomial in \(\tau\). Its length is \(|m_1|+|m_2|\).
+
+The crossing potential has only even degrees in the displacements
+of the equal binary pairs. Its degree-\(2k\) term, written
+\(d^{2k} W_{2k}(Q,X_1,X_2)\), produces a term of order
+\(\varepsilon^{4k+2}\) in the rotating inner acceleration and order
+\(\varepsilon^{4k+3}\) in the fast derivative of the physical center
+velocity. Its explicit index length is at most \(2k\). In the inner
+equation there are \(2k-1\) position factors and one inverse rotation
+on the force, giving this bound. In the center equation there are
+\(2k\) position factors and the monopole term has weight
+\(\varepsilon^3\) with index zero. Center position derivatives carry
+another factor \(\varepsilon^3\). All these expansions are analytic
+uniformly on bounded fast intervals, since the reference scaled
+binary distances and the center gap are positive. Taylor remainders
+through order fourteen can be taken uniform in \(C^2\).
+
+The recursive Taylor equations now give the following bounds for
+the rotating inner coordinates and the center variables.
+\begin{itemize}
+\item A positive-order term has order at least three. A term of
+index length one has order at least three. A term of index length
+\(h\ge2\) has order at least \(2h+2\).
+\item For \(h=4\) or \(6\), a term of length \(h\) at order \(2h+2\)
+can come only from the direct inner force of the exterior term
+\(W_h\) evaluated on the reference circles. Its component whose
+frequency tends to \(\pm h\omega\) is a pure exponential with bounded
+coefficient. The center variables have no terms in this group.
+\end{itemize}
+To verify the bounds, solve the linear equations for each Taylor
+coefficient using the lower orders as forcing. The solution preserves
+the forcing indices and adds only the homogeneous indices of length
+zero or one, with polynomial factors in time at a resonance. Initial
+eccentricities enter at order three. Analytic products add orders and
+their index lengths can only add or decrease. Each positive-order
+factor with positive index length uses at least twice that length
+plus one order, with the smaller margin of one possible only for
+length one at order three. Thus a product with total length at
+least three has a larger margin than two, since two factors of
+margin one can only reach length two. An index-zero correction
+also increases order. The explicit tidal terms above have margin
+at least two in the inner equation and three in the velocity
+equation for the centers. Any positive-order correction to such
+a term increases the margin, unless it has smaller resulting
+index length, which increases it further. This proves the bounds
+by induction. For the selected component of the direct inner term,
+its limiting frequency has magnitude greater than \(\omega\), so it
+is uniformly separated from the homogeneous Kepler frequencies.
+The coefficient of that exponential is therefore bounded and
+converges on a subsequence of the parameters.
+
+When taking limits, lower frequency terms can have coefficients
+that depend on the two frequencies approaching one another.
+Their separation from a higher frequency still holds. Indeed any
+such collection of exponential polynomials with bounded polynomial
+degrees is killed by a fixed-order constant-coefficient operator
+whose roots are the finitely many frequencies used, with sufficiently
+large multiplicities. These operators converge as \(\omega_i\to\omega\).
+The companion-system argument of Section~\ref{sec:binary-hierarchy}
+then shows that a uniform limit of the lower collections has only
+their limiting frequencies, allowing polynomial factors. This also
+applies after multiplying the collections by arbitrary constants.
+
+\paragraph{The fourth and sixth harmonics.}
+Take \(h=4\) or \(6\) and divide the exact identities by
+\(\varepsilon^{2h+2}=d^{h+1}\). In the limit retain the frequencies
+\(\pm h\omega\). By the bounds just proved, these come from order
+\(2h+2\) and indices of length \(h\) with \(|m_1+m_2|=h\). All other
+terms have lower limiting frequencies, or vanish from the Taylor
+remainder. The lower terms cannot contribute by the preceding
+operator argument. Write \(Y_h\) for this harmonic of \(W_h\) on the
+limiting circles, and \(J_h\) for the corresponding harmonic of the
+selected Taylor coefficient of \(J\).
+
+The identity \(J''=-d I_{\rm out}''\) gives
+\[
+ J_h''=2(h+1)Y_h.
+\]
+Indeed the degree-\(h\) term of the exterior potential has center
+homogeneity \(-(h+1)\). The term \(-2d(\|\dot Q\|_M^2-W_0)\) in
+\(J''\) has no contribution at this order and frequency, because
+the center variables carry the higher orders above. Lower exterior
+terms with corrections cannot reach the selected order and index.
+The same reasoning in \(V=d(U-W)\) gives the harmonic \(-Y_h\).
+
+Now compare the two expressions for \(\mathcal V\). In
+\(\sqrt J\,d(U-W)\), the high harmonic is \(J_h-Y_h\), from
+linearization at \((J,V)=(1,2)\). In
+\(\sqrt{(s_1+s_2)/2}(s_1^{-1/2}+s_2^{-1/2})\), it is zero because
+the gradient in the squared radii vanishes at \((1,1)\). In both
+cases analytic products of positive-order corrections cannot
+contribute to a term of length \(h\) at this order by the bounds
+above. Thus \(J_h=Y_h\), and \(Y_h''=-(h\omega)^2Y_h\) implies
+\(Y_h=0\). This proves that both the fourth and sixth exterior
+harmonics must vanish.
+
+Choose the limiting center separation as horizontal. For the two
+unit circles, write the positive-frequency vectors as
+\((a,\pm ia)\) and \((b,\pm ib)\), with \(|a|=|b|\ne0\). The highest
+harmonic of the degree-\(h\) potential is the homogeneous multipole
+evaluated on these two vectors. Sum over the four choices of signs
+of their relative displacements. If spins agree, their complex
+bilinear squared norms and pairing vanish. The fourth harmonic
+is then a nonzero constant times \(a^4+6a^2b^2+b^4\). It cannot
+vanish since \(a^2/b^2\) has modulus one.
+
+If spins are opposite, the sum vector's bilinear squared norm is
+\(4ab\) and its horizontal component is \(a+b\). Substituting these
+into the homogeneous Legendre terms and retaining the even powers
+in each displacement gives, up to nonzero constants,
+\[
+ Y_4\ \propto\ 35a^4+18a^2b^2+35b^4,\qquad
+ Y_6\ \propto\ (a^2+b^2)(11a^4-6a^2b^2+11b^4),
+\]
+where the expressions denote the positive-frequency coefficients.
+The direct multipole computations are checked in
+\path{cluster_harmonics.py}. For \(\zeta=a^2/b^2\), the first
+polynomial vanishes only if \(\zeta+\zeta^{-1}=-18/35\); the second
+vanishes only if \(\zeta=-1\) or \(\zeta+\zeta^{-1}=6/11\).
+They cannot both vanish. This completes the exclusion.
+
+\paragraph{Uniform collision separation for equal masses.}
+Every sequence of centered configurations with unit inertia has a
+convergent subsequence. If its shortest distances on constant-inertia
+solutions tended to zero, the limit would have exactly one coincident
+pair, two coincident pairs, or a coincident triple. These three limits
+have all been excluded for equal masses. Thus the shortest distance
+has a uniform positive lower bound on the set of equal-mass constant
+inertia states at unit inertia. The same bounds give a uniform upper
+bound for \(U\), and hence for the velocities. This reduces the remaining
+equal-mass trajectory problem to a compact region separated from
+collisions.
 
 \section{Polynomial flow for the remaining configurations}
 \label{sec:gram-flow}
