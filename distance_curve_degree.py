@@ -1,7 +1,7 @@
 """Check exact algebra used to restrict small signed-distance curves.
 
 Verify quadratic pairings, pole and zero counts, and local force and
-angular momentum identities for the degree-twelve analysis.
+angular momentum identities for the small-degree and simple-pole analyses.
 """
 
 from itertools import combinations, combinations_with_replacement, product
@@ -544,6 +544,34 @@ def verify_elliptic_repeated_pair_counts():
             "the repeated elliptic supports reduce to complete complementary groups")
 
 
+def verify_finite_multiple_zero_on_reduced_divisor():
+    h1, h2, h3, e1, e2, e3 = symbols("h1 h2 h3 e1 e2 e3")
+    s12, s34 = (h1+e1)/2, (h1-e1)/2
+    s13, s24 = (h2+e2)/2, (h2-e2)/2
+    s14, s23 = (h3+e3)/2, (h3-e3)/2
+    gram = Matrix([
+        [s14, (s14+s24-s12)/2, (s14+s34-s13)/2],
+        [(s14+s24-s12)/2, s24, (s24+s34-s23)/2],
+        [(s14+s34-s13)/2, (s24+s34-s23)/2, s34],
+    ])
+    determinant = expand(gram.det())
+    require(expand(determinant-determinant.subs(e1, -e1)-e1*e2*e3/4) == 0,
+            "the term odd in the three complementary square differences")
+
+    u, v, w = symbols("u v w", positive=True)
+    total = 12+u+v+w
+    squared_sum = (4+u)**2+(4+v)**2+(4+w)**2
+    bound = (total-8)**2+32
+    require(expand(bound-squared_sum-2*(u*v+u*w+v*w)) == 0,
+            "the physical sums force disjoint zero and four levels across the conic coordinates")
+
+    total, squared_sum = symbols("S Q")
+    zero_discriminant = 2*squared_sum-total**2
+    four_discriminant = 2*(squared_sum-16)-(total-4)**2
+    require(expand(four_discriminant-zero_discriminant-8*(total-6)) == 0,
+            "the zero and four levels cannot both be tangent")
+
+
 if __name__ == "__main__":
     verify_quadratic_pairing()
     verify_partner_count()
@@ -571,4 +599,5 @@ if __name__ == "__main__":
     verify_repeated_pair_genus_two()
     verify_complementary_pole_invariants()
     verify_elliptic_repeated_pair_counts()
-    print("Verified the degree-twelve pole and zero restrictions, planar identities, and triangle counts.")
+    verify_finite_multiple_zero_on_reduced_divisor()
+    print("Verified the pole and zero restrictions, planar identities, and finite coincidence counts.")

@@ -49,7 +49,10 @@ orbit has degree divisible by four and at least eight. For four equal
 masses the degrees eight and twelve are both excluded, so the lower
 bound is sixteen. At degree twelve and for any positive masses, at
 least three distances must vanish together at a finite complex point
-of the normalized curve.
+of the normalized curve. For four equal masses the same finite
+coincidence is necessary in any degree if there is a simple infinity
+point, every infinity multiplicity is at most two, and no distance
+vanishes at infinity.
 For four unit masses,
 a three-dimensional algebraic closure of the squared distances requires
 one of finitely many algebraic pairs of normalized potential and
@@ -8317,6 +8320,318 @@ double star is at least $3N/2+5-s$. For $N=4$ or
 $6$ and $s\le1$, this exceeds $2N$. A triangle
 can contain at most two edges of a star.
 This completes the genus-one exclusion.
+
+\section{A finite multiple zero with infinity multiplicities at most two}
+\label{sec:finite-multiple-zero-reduced-infinity}
+
+Assume four equal masses and a nonrigid constant-inertia
+orbit whose squared distances have a one-dimensional
+algebraic closure. Suppose no distance vanishes at
+infinity, at least one point of the signed-distance
+infinity divisor is simple, and each multiplicity
+is at most two. Then at least three distances must
+vanish together at some finite point. The argument
+does not use a bound on the degree. Set the masses
+to one.
+
+\paragraph{The three complementary distance sums.}
+Suppose instead that every finite zero is paired
+with just its complementary distance. These are
+the only possible finite zeros if fewer than three
+distances vanish together, by
+Section~\ref{sec:finite-complex-limits}. Let $r_j,b_j$
+be the distances in complementary group $j$.
+Its partial potential $C_j=1/r_j+1/b_j$ is constant,
+as it has no poles at finite points or at infinity.
+It is positive on the physical arc. A companion of
+a constant distance is constant, and two fixed
+distances imply rigidity. Thus all six distances
+are nonconstant. Two distances in the same group
+cannot have a common pole, since $C_j$ could not
+then be positive.
+
+At each infinity point there are at least two
+maximal poles, by the inertia identity, and at
+most three poles in total, one from each group.
+At a simple point two poles must be complementary
+by Section~\ref{sec:four-triangle-poles}, which
+is impossible for a group with constant partial
+potential. Thus there are three simple poles
+forming a star. The three finite limiting
+distances are $3/U$ by
+Section~\ref{sec:simple-star-poles}. As they are
+the three bounded group members, all $C_j$ equal
+$C=U/3$. The three leading pole coefficients have
+the distinct cube-root phases and hence sum to zero.
+
+\paragraph{Cancellation at the double points.}
+At a double point, two maximal poles would be
+adjacent, since complementary poles cannot occur
+together. The local force analysis in
+Section~\ref{sec:rational-repeated-exclusion}
+allows only a single bounded edge or a full
+bounded triangle. The first alternative would
+give five polar edges, and the second is locally
+impossible. There are therefore three maximal
+poles forming a star, with all other distances
+finite and tending to $r_0=1/C$. Constancy of
+each partial potential also makes those three
+bounded distances $r_0+O(z^2)$ in a local
+parameter $z$.
+
+The rank-two leading star gives Laurent frame
+coordinates as before. Let $W$ be the exterior
+body relative to the triple center. The weak
+center equation bounds its force-to-position
+ratio by $O(z^6)$ in a leading nonzero component.
+It follows that the angular speed is bounded
+and tends to zero if the time pole order $k$
+exceeds one, by the leading acceleration
+comparison of
+Section~\ref{sec:elliptic-degree-twelve-exclusion}.
+The leading internal force on the triple is a
+nonzero scalar times each centered coordinate,
+since its limiting signed lengths are all $r_0$.
+Thus $k>1$ cannot balance the internal force
+on a leading component. Bounded inverse cubes
+give $k\ge1$, so $dt/dz=T/z+O(1)$.
+The weak center equation then cancels the
+order-two pole of $W$ in the inertial minus
+component. The rotation factors have powers
+$z^{-2}$ in plus and $z^2$ in minus, up to
+interchanging signs.
+
+In the inertial frame the center equation now
+gives $W^+=W_0^++O(z^2)$ and
+$W^-=w_0+O(z^6)$ with $w_0\ne0$, since
+the plus and minus forces are $O(z^2)$ and
+$O(z^6)$, respectively. In the triple center
+the positions have the form
+$q_i^+=z^{-4}X_i(z)$ and $q_i^-=z^4Y_i(z)$.
+Indeed the bounded internal squares give the
+minus order along each edge whose leading plus
+coefficient is nonzero. Such edges are
+connected, since the centered leading plus
+vector is nonconstant. If two leading plus
+coordinates agreed, the corresponding
+bounded length would then vanish. Thus all
+three leading plus coordinates are distinct.
+
+Write the three pole distances as
+$r_{i4}=a_i/z^2+O(z^{-1})$ and put
+$S_0=\sum_i 1/a_i$. The leading plus
+center force, paired with the limiting
+minus center, gives the coefficient
+$-(T^2/4)S_0$ of $z^2$ in the exterior
+inertia. Here the factor $4/T^2$ comes
+from applying two time derivatives to
+$z^2$, and the signed-square relation is
+$a_i^2=-w_0 X_i(0)$ as in the simple
+star. The triple inertia therefore has
+coefficient $(T^2/4)S_0$. At order $z^2$,
+the triple potential coefficient is
+$-3/(2r_0^3)$ times the triple inertia
+coefficient, by linearizing the inverse
+lengths as functions of their squares.
+The leading internal force equation gives
+$16/T^2=-3/r_0^3$, so this potential
+coefficient is $2S_0$. The exterior
+potential has coefficient $S_0$ and the
+total is constant. Hence $S_0=0$.
+Together with $\sum_i a_i^2=0$ this gives
+the three distinct cube-root phases, in
+particular $\sum_i a_i=0$.
+
+The coefficients of $z^{-1}$ in the three
+pole distances sum to zero as well.
+Write $d/dt=(z/T)(1+\gamma z+O(z^2))d/dz$
+and $X_i(z)=p_i+p_{i,1}z+O(z^2)$.
+The coefficient at order $z^{-3}$ of the
+internal plus equation is
+$9p_{i,1}+28\gamma p_i=16p_{i,1}$,
+since the internal force matrix is its
+constant scalar value up to $O(z^2)$
+and the crossing forces are $O(z^2)$.
+Thus $p_{i,1}=4\gamma p_i$. The pole
+squares consequently have the common
+relative linear correction $4\gamma z$,
+using $W^-=w_0+O(z^6)$. Their signed
+square roots have principal parts
+$a_i(z^{-2}+2\gamma z^{-1})$.
+The sum has no pole at the double point.
+It follows that $C\sum_j(r_j+b_j)$ has
+no pole anywhere and is constant.
+
+\paragraph{The conic of group sums.}
+
+Set $z_j=C(r_j+b_j)$, so $C^2r_jb_j=z_j$.
+The potential and inertia identities give
+\[
+ z_1+z_2+z_3=S,\qquad z_1^2+z_2^2+z_3^2=Q
+\]
+for real constants $S,Q$. Positivity and
+$1/r_j+1/b_j=C$ imply $z_j\ge4$ on the real
+physical arc, and $S>12$ since the sums have
+poles. Also $Q>S^2/3$: equality on the real
+arc would force all three sums constant.
+Hence the two equations define a smooth conic,
+and the nonconstant group sums map the
+normalization onto it. At its points at infinity
+all three coordinates have poles, since a
+nonzero isotropic vector of zero coordinate sum
+cannot have a zero entry. In particular each
+$z_j$ has degree two on the conic.
+
+\paragraph{The square forced by the planar Gram identity.}
+Define $\delta_j=C(r_j-b_j)$. Its square is
+$z_j(z_j-4)$. Let $e_j=r_j^2-b_j^2$ be the
+difference of squares in the same group, so
+$e_j=z_j\delta_j/C^2$. In the determinant of
+the planar Gram matrix, use the three group
+sums of squares and the three differences $e_j$
+as variables. A double transposition of the
+four bodies changes the signs of exactly two
+differences and leaves the sums of squares
+unchanged. Thus every monomial in the
+determinant is even in all the differences
+or odd in all three. The determinant is cubic,
+and the coefficient of $e_1e_2e_3$ is $1/8$,
+with group representatives $12,13,14$.
+The other terms are rational functions of the
+$z_j$, since the sums of squares and $e_j^2$
+are in their field. Vanishing of the
+determinant makes $\delta_1\delta_2\delta_3$
+a rational function on the conic. Consequently
+$\prod_j z_j(z_j-4)$ is a square in its
+function field.
+
+Choose a physical point with all three $z_j>4$.
+Equality $z_j=4$ means $r_j=b_j$ and cannot
+persist, as two equal distances with constant
+partial potential would be fixed. At that point
+put $u_j=z_j-4>0$. Then $\sum u_j=S-12$ and
+$\sum u_j^2<(\sum u_j)^2$, so
+\[
+ Q<(S-8)^2+32.
+\]
+No point on the conic can have two coordinates
+in $\{0,4\}$: its squared sum would then be
+$S^2$, $16+(S-4)^2$, or $32+(S-8)^2$.
+The last is smallest for $S>12$. Thus the
+finite zeros of $z_j(z_j-4)$ are disjoint from
+the zeros of the other two factors.
+
+For either level $z_j=c$, the other coordinates
+have sum $S-c$ and squared sum $Q-c^2$.
+The two points at that level are distinct unless
+$2(Q-c^2)=(S-c)^2$. This equality cannot hold
+at both $c=0$ and $c=4$, since their discriminants
+differ by $8S-48\ne0$. Thus $z_j(z_j-4)$ has a
+simple zero where the other two factors are
+nonzero. The product has odd order there, so it
+cannot be a square on the conic. This contradicts
+the Gram identity, proving the claim.
+
+\paragraph{The nonreduced infinity divisor at degree sixteen.}
+At squared-distance degree sixteen the signed-distance
+infinity divisor has degree eight. A finite coincidence
+of at least three distances or a distance zero at
+infinity is still necessary. To see this when the
+divisor is nonreduced, assume neither type of zero
+occurs. As above all three partial potentials are
+constant and every distance is nonconstant. In a
+complementary pair the two zero divisors agree
+and the pole supports are disjoint. The degrees
+are equal and even, hence two or four, since
+the two pole divisors together fit in the
+degree-eight infinity divisor.
+
+At a repeated pair at least two pole orders attain
+the multiplicity of the pair, by leading inertia.
+That multiplicity must be two, and at least two
+complementary groups must have degree four. In each
+such group the two pole divisors partition the whole
+infinity divisor, so precisely one member has a
+double pole at the repeated pair and its companion
+is bounded. If there are only two degree-four
+groups, the double poles are adjacent, say $12,13$,
+and both $24,34$ are finite. The adjacent double-pole
+force calculation in
+Section~\ref{sec:rational-repeated-exclusion} forces
+$234$ to be finite and then excludes that finite
+triangle. This local contradiction is independent
+of the other infinity pairs.
+
+If all three groups have degree four, exactly three
+distances have maximal poles at each infinity point.
+At the repeated pair these form a star. Their pole
+degree is exhausted there. At any other infinity
+pair, the three maximal poles are therefore on the
+complementary edges, which form a triangle. This
+contradicts the leading Gram condition for three
+maximal poles. This completes the degree-sixteen
+claim.
+
+\section{Bounds on the orders of distance zeros at infinity}
+\label{sec:extremal-infinity-zero-orders}
+
+For arbitrary positive masses, suppose an irreducible
+signed-distance curve has infinity divisor of degree
+$2d$. At a conjugate pair $A$ of multiplicity $j$,
+if any distance vanishes and $k$ is the largest
+vanishing order, then $j+k\le d-1$. In the extremal
+case $j+k=d-1$, a positive-genus normalization has
+a real degree-two map whose fiber $A$ satisfies
+$D_\infty\sim d A$. In particular its genus is at
+most $d-1$.
+
+Indeed, the distances vanishing to order $k$ lie
+in $L(D_\infty-(j+k)A)$. If that divisor has
+nonpositive degree, its space has dimension at most
+one. Then all these distances are positive multiples
+of one, by evaluation on the physical arc, and their
+leading reciprocals cannot cancel. Thus the divisor
+has positive degree, giving the bound on $j+k$.
+
+If $j+k=d-1$, that divisor has degree two. In
+positive genus its space has dimension at most two,
+and the leading cancellation requires two independent
+distances. Their quotient gives a real degree-two
+function $x$: its pole bound has degree two, and
+a degree-one function would force genus zero.
+Dividing every maximal-order vanishing distance by
+one of these two expresses it as a real affine function
+of $x$. The positive coefficients in the reciprocal
+cancellation force $x$ to take a real value at $A$
+by the imaginary-part argument of
+Section~\ref{sec:degree-twelve-infinity}. Hence $A$
+is a fiber, and the pole bound of $x$ is exhausted.
+Equating the degree-two divisor classes gives
+$D_\infty-(j+k)A\sim A$, as claimed.
+
+For the genus bound, multiply all distance coordinates
+and the constant coordinate by a meromorphic function
+with divisor $D_\infty-d A$. The resulting functions
+belong to $L(d A)$. At least one has a nonzero part
+that changes sign under the involution of the
+degree-two map, since otherwise all coordinate ratios
+would be invariant and could not generate the
+normalization's function field. That part has pole
+degree at most $2d$ and vanishes at the $2g+2$
+ramification points, all outside the unramified
+fiber $A$. Thus $g\le d-1$.
+
+In particular at squared-distance degree sixteen
+($d=4$), zeros have order at most two at simple
+infinity pairs, at most one at double pairs, and
+cannot occur at triple pairs. A double zero at a
+simple pair or a simple zero at a double pair
+forces genus at most three. A triple infinity pair
+also forces this genus bound: if $D_\infty=3A+B$,
+the finite distances at $A$ have pole bound $B$.
+In positive genus the real-fiber argument from
+Section~\ref{sec:small-degree-curves} gives $A\sim B$.
+The same ramification count using $L(4B)$ then applies.
 
 \section{Two fixed distances between disjoint pairs}
 \label{sec:fixed-disjoint-pairs}
