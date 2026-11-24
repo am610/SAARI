@@ -8,6 +8,8 @@ The square, the rectangle with sides 6 and 8, the 11 shape survey, the continuou
 
 The search inside the exceptional set also settles four equal masses at an equilateral triangle and its center. Every centered real velocity satisfying the first eight conditions is a rigid rotation. Exact nonrigid controls satisfy the first seven conditions and fail the eighth, so the cutoff is sharp for that geometry. Completed exact Singular runs and their mathematical inputs are saved for replay.
 
+For four equal masses at **every central configuration**, including the collinear one, the first nine inertia derivatives force rigid rotation. The remaining two configurations are settled by the [equal-mass rank certificate](central_equal_mass_certificate.json).
+
 ## Run on a laptop
 
 The calculations use Python, SymPy and NumPy on the CPU. From this directory, with the dependencies in requirements.txt installed, run
@@ -107,11 +109,14 @@ The [general configuration pilot](configuration_pilot.py) starts with six indepe
 
 The [base witness](configuration_pilot_certificate.json) excludes a skew equal mass shape through order seven. The [general analytic certificate](configuration_generic_certificate.json) verifies every continued generator at that base and specifies a fixed homogeneous minor. The pivot times this minor is a nonzero real analytic function on a connected chart of general four body shapes and positive masses. Its nonzero set is open and dense. The same base proves an open dense result separately for equal mass shapes. This joint generic result does not establish the assertion for every fixed unequal mass vector.
 
+The [projective certificate](configuration_projective_certificate.json) uses the kinetic energy condition to reduce the base matrix from 1820 to 364 rows. On a complete rank-two velocity chart, the resulting four forms characterize the real velocity directions satisfying the seven derivative conditions. The complex projective resultant supplies a condition independent of the velocity basis for studying the noncentral exceptional configurations.
+
 A separate nonparallelogram geometry has [an equal mass exclusion](configuration_circle_certificate.json) through order eight and [an unequal mass exclusion](configuration_unequal_certificate.json) for masses 1, 2, 3, and 4 through order eight. Both include every centered real planar velocity. The equal mass example needs prime 103 because the chosen velocity basis loses rank modulo 101. That deficient reduction is retained in the certificate.
 
 ~~~sh
 python3 configuration_pilot.py
 python3 configuration_generic.py
+python3 configuration_generic.py --energy-projective
 python3 configuration_pilot.py --geometry circle --order 8 --matrix-degree 9 --output configuration_circle_certificate.json
 python3 configuration_pilot.py --geometry circle --masses 1 2 3 4 --order 8 --matrix-degree 9 --output configuration_unequal_certificate.json
 python3 -m unittest -v test_dynamics test_rectangles test_parallelograms test_configurations test_exceptional_triangle test_slice
@@ -190,9 +195,24 @@ python3 central_triangle_mass_elimination.py --run
 python3 central_triangle_frame.py --equations central_triangle_symbolic_order_ten.json --order 10 --polynomial-mass --run --timeout 900 --script audit/central_triangle_frame_mass_order_ten_exact.sing --output central_triangle_frame_mass_order_ten_exact.json
 ~~~
 
-The exact polynomial mass elimination remains unresolved. The direct exact order ten run reached its 900 second limit without a basis. The generic real frame calculation and an attempt to construct an explicit identity using `nfmodSyz` each reached 300 seconds without a result. Earlier generic parameter and direct saturation attempts also reached their time limits or were superseded. Their JSON files record those final outcomes; no calculation is left marked as running at this checkpoint. They supply no additional exclusions.
+The direct exact order ten run reached its 900 second limit without a basis. The generic real frame calculation and an early attempt to construct an explicit identity using `nfmodSyz` each reached 300 seconds without a result. The associated JSON files record those outcomes.
 
-The portable input [audit/central_triangle_mass_syzygy.sing](audit/central_triangle_mass_syzygy.sing) targets the explicit identity `(mu+3)*(3*mu+sqrt(3)) = sum(U_j*F_j)`. Every returned multiplier must be checked in characteristic zero before this can establish exclusion. The next calculation is a longer identity construction or exact elimination using these saved inputs, retaining all positive masses and every real velocity branch.
+The portable input [audit/central_triangle_mass_syzygy.sing](audit/central_triangle_mass_syzygy.sing) targets the explicit identity `(mu+3)*(3*mu+sqrt(3)) = sum(U_j*F_j)`. Every returned multiplier must be checked in characteristic zero before this can establish exclusion.
+
+The [velocity reduction](central_triangle_frame_reduce.py) and [exact projection verifier](central_triangle_frame_projection.py) settle the full family. For every positive central mass, the first ten inertia derivatives force circular rigid rotation. On `Y*b != 0`, set `u=Y*c/b`. Orders two, four and five determine `b^2`, `Y^2` and `Y*w/b`, respectively. The remaining equations are in `X,u,mu`. The sixth-order polynomial is quadratic in `u` and its resultants with orders seven through nine give three necessary equations in `X,mu`. The verifier computes two further resultants in `X` using split primes. A Sylvester determinant bound makes the Chinese remainder reconstruction exact over `Q(sqrt(3))`. The rational norm gcd leaves one candidate mass above the fourth-order threshold, near `2.604239931`. At that mass the common roots in `X` force `Y=0`.
+
+The other three nonzero mean branches are excluded in characteristic zero. For `Y=0, b!=0`, the only possible positive mass through order five lies near `2.604239931`. A rational interval check makes the sixth-order quadratic form positive definite there. For `b=0, Y!=0`, resultants through order eight leave only `mu=sqrt(3)/3` among positive masses. The specialized saturated ideal is the unit ideal at that mass. For `b=Y=0`, resultants from orders four, six, eight and ten have no common positive mass.
+
+~~~sh
+python3 central_triangle_frame_projection.py
+python3 central_triangle_frame_reduce.py y-zero
+python3 central_triangle_frame_reduce.py b-zero --resultants --output /tmp/saari-b-zero.sing
+Singular -q /tmp/saari-b-zero.sing
+python3 central_triangle_frame_reduce.py axis --resultants --output /tmp/saari-axis.sing
+Singular -q /tmp/saari-axis.sing
+python3 central_triangle_frame_reduce.py main --output /tmp/saari-main.sing
+python3 central_triangle_frame_reduce.py main --resultants --output /tmp/saari-main-resultants.sing
+~~~
 
 ## Symbolic slice checkpoint
 
@@ -210,11 +230,19 @@ To discover a new interval certificate, install `requirements-discovery.txt` and
 
 ## Continue the calculation
 
-The next target is an exact order ten mass eliminator or multiplier identity for the real central triangle frame. The modular continuation suggests the factors `mu+3` and `3*mu+sqrt(3)`; verifying such an identity in characteristic zero would exclude every positive mass without sampling. Until then, only `0<mu<=mu_star` and `mu=1` are settled here. The equal mass central triangle has a sharp order eight exclusion and an independently checked multiplier witness, with exact nonrigid controls through order seven. The rectangle and rhombus families have complete computational certificates. The general shape calculation proves an open dense exclusion but does not classify its complement. Literature review accompanies this continuing calculation.
+The full equilateral triangle and center family has an exact order ten exclusion for all positive central masses. The equal mass member has a sharp order eight exclusion and an independently checked multiplier witness, with exact nonrigid controls through order seven. The rectangle and rhombus families have complete computational certificates. The general shape calculation proves an open dense exclusion, and classification of the rest of its exceptional set remains open. The global multiplier identity with target `(mu+3)*(3*mu+sqrt(3))` remains a separate calculation.
+
+The [equal-mass central configuration verifier](central_equal_mass.py) covers the concave isosceles and collinear configurations through order nine. Linearization at rigid rotation eliminates constant and linear shape-velocity terms. The number of independent quadratic terms gives characteristic-zero rank bounds, with two additional symmetry constraints in the collinear case. The degree-11 ranks modulo 107 and 101 attain the respective bounds. The rank lift gives every eleventh power of a shape velocity in the homogeneous ideal, so the full real velocity space is covered. Together with the square and equilateral calculations, this removes every equal-mass central configuration from the search for nonrigid trajectories. The remaining candidates in the general shape chart must stay in the noncentral part of the exceptional set.
+
+~~~sh
+python3 -m pip install -r requirements-audit.txt
+python3 central_equal_mass.py
+python3 plot_central_equal_mass.py
+~~~
 
 The square remains a separate case where the initial linear constraints change rank. Keep all six centered velocity components free until derivative constraints are applied in any extension to another family.
 
-A surviving velocity is a candidate for the next derivative test. A counterexample requires a solution that preserves inertia throughout an interval while changing shape. Use the laptop for the next symbolic reduction. Perlmutter CPU nodes become useful if a measured elimination exceeds local memory or requires many independent exact calculations.
+A surviving velocity is a candidate for the next derivative test. A counterexample requires a solution that preserves inertia throughout an interval while changing shape.
 
 ## Figures
 
@@ -230,12 +258,17 @@ The continuation figure distinguishes complete family exclusions, exact sampled 
 
 ![Scope of continuation calculations](figures/continuation_scope.png)
 
-All three figures are also saved as vector PDFs in `figures`. Regenerate them from the exact JSON certificates with
+The central configuration figure compares the exact quotient dimensions with the characteristic-zero bounds used for the rank lift. Both fixed configurations reach their respective bounds at order nine.
+
+![Degree-11 ranks at the remaining equal-mass central configurations](figures/equal_mass_central_ranks.png)
+
+The figures are also saved as vector PDFs in `figures`. Regenerate them from the exact JSON certificates with
 
 ~~~sh
 python3 -m pip install -r requirements-plots.txt
 python3 plot_rectangles.py
 python3 plot_continuation.py
+python3 plot_central_equal_mass.py
 ~~~
 
 ## Literature and scope

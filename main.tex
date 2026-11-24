@@ -27,10 +27,13 @@ also excludes an open dense set of general equal mass shapes through
 derivative seven, and an open dense set in the joint space of shapes and
 positive masses. The exceptional analytic zero set remains unclassified.
 These results do not decide the conjecture for every four body shape
-or for every fixed unequal mass vector. A separate exact computation
-settles the equal mass equilateral triangle with a fourth mass at its
-center. Eight derivative conditions force rigid rotation there, and
-explicit nonrigid controls show that seven are insufficient.
+or for every fixed unequal mass vector. An exact computation also settles
+the equilateral triangle of three equal masses with an arbitrary positive
+mass at its center. Ten derivative conditions force rigid rotation for
+this family. When all four masses are equal, eight conditions suffice,
+and explicit nonrigid controls show that seven are insufficient.
+For four equal masses at any central configuration, including the
+collinear one, the first nine inertia derivatives force rigid rotation.
 
 \section{The derivative test}
 
@@ -771,6 +774,26 @@ so the open dense conclusion holds separately on that slice.
 The construction and base specialization are verified in
 \texttt{configuration\_generic.py}.
 
+\paragraph{A projective test at noncentral configurations.}
+The kinetic energy constraint gives an equivalent test with four
+homogeneous velocity variables. For the velocity \(v=Kx\) in any
+complete rank-two chart, put \(B=\sum_i m_i|v_i|^2/U(q)\). In each
+derivative equation of order \(n=4,5,6,7\), multiply the piece of
+velocity degree \(j\) by \(B^{(n-2-j)/2}\). Time reversal and the
+degree bound make every exponent a nonnegative integer. The resulting
+four forms have degrees \(2,3,4,5\). Any common real projective direction
+has \(B>0\), so rescaling it by \(1/\sqrt B\) recovers all seven inertia
+conditions. Conversely any velocity satisfying those conditions gives
+such a direction. The resultant of the four forms vanishes precisely
+where there is a complex common projective direction. Its vanishing is
+independent of the basis of the velocity kernel.
+
+At the same exact base point, the degree-11 Macaulay matrix for these
+forms has 364 rows and 589 columns. The verifier reconstructs a full
+row minor of determinant 7 modulo 101. This gives an explicit smaller
+matrix for the open dense argument and a projective system in which to
+study the surviving real directions on the exceptional set.
+
 This proves an open dense result in the joint mass and shape space,
 not a result for every fixed unequal mass vector. The complete zero
 set \(\Phi=0\) remains unclassified. Separate fixed shape calculations
@@ -984,16 +1007,178 @@ reduces the possible mass factor to
  (\mu+3)(\mu+34h),\qquad h^2=3\quad\hbox{in characteristic }101.
 \]
 Here \(34=1/3\) in the finite coefficient field. A direct calculation
-modulo 103 returns the same factor, with \(1/3=-34\). This suggests a
-specific exact elimination target, but does not establish an identity
-in characteristic zero or exclude any further positive mass in this
-note. The completed continuation and its inputs are recorded in
+modulo 103 returns the same factor, with \(1/3=-34\). This suggests an
+exact multiplier identity. The modular continuation and its inputs are recorded in
 \path{central_triangle_mass_elimination.json}.
 
-This settles the equal mass triangle and center configuration inside
-\(\Phi=0\), as well as the earlier stated interval of central mass ratios.
-Other central mass ratios above \(\mu_*\), and the global
-classification of \(\Phi=0\), remain open in this note.
+\paragraph{Exact exclusion for every positive central mass.}
+Write \(h=\sqrt3\). On \(Yb\ne0\), set \(u=Yc/b\). Orders two, four,
+and five determine \(b^2,Y^2,Y\omega/b\) in terms of \(X,u,\mu\),
+with nonvanishing denominators on the real chart. The reduced order-six
+condition is quadratic in \(u\). Its resultants with the reduced
+conditions of orders seven through nine give polynomials \(P_7,P_8,P_9\)
+in \(X,\mu\) after removal of factors that are nonzero on this chart.
+Put \(E_j=\operatorname{Res}_X(P_7,P_j)\) for \(j=8,9\). The verifier
+reconstructs these polynomials over \(\mathbb Z[h]/(h^2-3)\) from split
+primes. A bound from the Sylvester determinant fixes every integer
+coefficient once the Chinese remainder modulus exceeds twice the bound.
+
+Let \(M(\mu)\) be the primitive rational norm of the mass polynomial
+obtained from orders four and five on \(Y=0,b\ne0\). The primitive
+gcd of the rational norms of \(E_8,E_9\) is
+\[
+ \mu^{296}(3\mu^2-1)^{231}
+ (2359296\mu^4-1843200\mu^2+390625)M(\mu)^6.
+\]
+The quartic is strictly positive, and \(\mu=h/3\) lies below the
+fourth-order threshold \(\mu_*\). The sole positive root of \(M\) is
+near \(2.604239931\). Specializing at this algebraic mass gives a gcd of
+\(P_7,P_8\) in \(X\) that divides the numerator of \(Y^2\). This
+excludes the main chart.
+
+On \(Y=0,b\ne0\), rational bounds at the same mass certify a positive
+definite sixth-order form after use of order two. On \(b=0,Y\ne0\),
+orders six through eight project to \(\mu=h/3\) among positive masses,
+where the specialized saturated ideal is the unit ideal. On
+\(b=Y=0\), the resultants from orders four, six, eight and ten have
+no common positive mass. The scripts \path{central_triangle_frame_reduce.py}
+and \path{central_triangle_frame_projection.py} replay these checks.
+
+For zero mean velocity, the fourth condition forces \(a=t=0\) since
+\(A>0\), and the second gives \(\omega^2=\mu+1/\sqrt3\). Thus every
+centered real planar velocity satisfying the first ten inertia conditions
+gives circular rigid rotation at this geometry, for every \(\mu>0\).
+The global classification of \(\Phi=0\) remains open.
+
+\section{Rigidity at every equal-mass central configuration}
+\label{sec:equal-central}
+
+For four equal positive masses at any planar central configuration, the
+first nine inertia derivatives force a relative equilibrium. The square
+and the equilateral triangle with a central mass are handled above. We
+give exact certificates for the remaining concave isosceles configuration
+in Albouy's classification and for the collinear configuration~\cite{albouy}.
+All the velocity calculations use unit masses, which is equivalent to
+rescaling time for a common positive mass.
+
+\paragraph{Homogeneous velocity equations.}
+Write \(q=(q_i)\) for the centered central configuration, so
+\(\nabla U(q)=-\lambda q\) and \(U(q)=\lambda I(q)\). Let \(J\) be rotation
+through \(\pi/2\) on each planar vector. The constraint \(I'=0\) makes
+the centered velocity perpendicular to \(q\). The third derivative
+is then redundant since \(I'''=-\lambda I'\). Write
+\(v=\omega Jq+\eta\), with \(\eta\) in the four-dimensional centered
+subspace orthogonal to \(q,Jq\). Let \(F_{n,j}\) be the homogeneous part of
+velocity degree \(j\) in the ordinary Taylor coefficient of order \(n-2\)
+of \(U(q(\tau))\). The force recurrence gives \(j\le n-2\) and
+\(j\equiv n\pmod 2\). The constraint \(I''=0\) is \(B=1\), where
+\(B=\sum_i|v_i|^2/U(q)\). The homogeneous equations are
+\[
+ H_n(\eta,\omega)=\sum_j F_{n,j}(\eta,\omega)B^{(n-2-j)/2},
+ \qquad 4\le n\le 9.
+\]
+On \(B=1\), these are the inertia equations divided by \(2(n-2)!\).
+
+Every \(H_n\) has shape-velocity degree at least two. To see this,
+linearize about the circular solution of angular speed
+\(\omega_0=\sqrt\lambda\). If \(y\) is the position variation in its
+rotating frame, then
+\[
+ \ddot y+2\omega_0 J\dot y-\omega_0^2 y=D^2U(q)y.
+\]
+Euler homogeneity and rotational equivariance give
+\(D^2U(q)q=2\lambda q\) and \(D^2U(q)Jq=-\lambda Jq\), respectively.
+Both \(J\) and the symmetric Hessian preserve the orthogonal complement
+of \(q,Jq\). Initial variation \((y,\dot y)=(0,\eta)\) therefore gives
+zero first variation of inertia at all times. At \(\omega=\omega_0\),
+the change in \(B\) is quadratic in \(\eta\), so homogenization also
+preserves the vanishing constant and linear terms. Homogeneity extends
+this conclusion to all \(\omega\).
+
+\paragraph{Geometry and residue fields.}
+For the isosceles configuration use the centered points
+\[
+ ((t-2)/4,0),\quad ((t+2)/4,0),\quad (-t/4,z/2),\quad (-t/4,-z/2).
+\]
+Albouy's equations reduce to \(R(z,t)=R(z,-t)=0\), where
+\[
+ R(z,t)=\big[(t-2)(t+1)+(2+t)z^3\big]^2
+          \big[z^2+(1-t)^2\big]^3-64z^6t^4.
+\]
+The resultant of the even part and the odd part divided by \(t\),
+viewed as polynomials in \(t^2\), gives an irreducible factor of degree
+37 for \(z\). Its physical root is in \((1.714000,1.714001)\). The linear
+subresultant determines \(t^2\) in \(\mathbb Q(z)\). Rational root
+isolation gives \(t\in(2.114748,2.114750)\) and verifies the signs of both
+inverse cubes recovered from the squared equations. At the simple
+residue root \(z=94\pmod{103}\), \(t^2\) reduces to the nonsquare 40.
+Hensel lifting into \(\mathbb Q_{103}\) then proves that adjoining
+\(t\) doubles the coefficient-field degree. The matrix calculation uses
+the separate residue \((z,t)=(33,45)\pmod{107}\). All denominators in the
+force law, velocity basis, and energy ratio are units at that residue.
+
+For the collinear configuration use \((-1,-s,s,1)\) on the horizontal
+axis. At fixed \(\lambda>0\), the function \(U+\lambda I/2\) is strictly
+convex on the ordered collinear chamber. Rescaling any central
+configuration to the same \(\lambda\) proves uniqueness, and reflection
+with label reversal proves the displayed symmetry. Equating the
+outer and inner force ratios gives
+\[
+ s^7+6s^5-s^4+25s^3+2s^2-1=0,\qquad 37/117<s<31/98.
+\]
+The polynomial is irreducible, and \(s=30\pmod{101}\) is a simple root
+where all necessary denominators are units.
+
+\paragraph{Characteristic-zero rank lift.}
+Use the degree-11 matrix of monomial multiples of \(H_4,\ldots,H_9\).
+Its 1365 rows are the monomials in the four shape-velocity coordinates
+and \(\omega\). Every column has zero projection to shape degrees zero
+and one, a space of dimension five. At the isosceles configuration the
+ten quadratic shape terms receive contributions from at most six
+quadratic forms, one per equation multiplied by a power of \(\omega\).
+The span therefore has codimension at least \(5+10-6=9\).
+
+For the collinear shape basis take the two horizontal vectors
+\((s,-1,1,-s)\), \((1,-1,-1,1)\) and their rotations by \(J\), with
+coordinates \((a,b,c,d)\) in that order. Central inversion with label
+reversal changes the sign of \(b,d\) and fixes \(a,c,\omega\).
+Reflection across the line changes the sign of \(c,d,\omega\).
+Consequently the quadratic shapes accompanying odd inertia orders
+are in the span of \(ac,bd\). The three even orders supply at most
+three further quadratics. The degree-11 span has codimension at least
+\(5+10-5=10\).
+
+The exact finite-field ranks are
+\[
+\begin{array}{lrrrr}
+\text{Configuration} & \text{Prime} & \text{Rows} & \text{Rank} &
+    \text{Codimension}\\
+\hline
+\text{Concave isosceles} & 107 & 1365 & 1356 & 9\\
+\text{Collinear} & 101 & 1365 & 1355 & 10
+\end{array}
+\]
+The residue maps act on the subrings generated by the algebraic
+coordinates and the required inverses. A nonzero minor in a residue
+field is a nonzero minor in characteristic zero, so the ranks meet
+the characteristic-zero upper bounds as well. In each case the column
+space is contained in a subspace of the indicated codimension that
+contains every monomial of shape degree at least three. Equality of
+dimensions makes this containment an equality. In particular each
+eleventh power of a shape coordinate belongs to the homogeneous ideal.
+Their vanishing forces \(\eta=0\), and \(B=1\) gives
+\(\omega^2=\lambda\). The verifier \path{central_equal_mass.py}
+reconstructs the geometry, checks the potential and inertia jets via
+their Taylor recurrences, and computes the finite-field ranks.
+
+By uniqueness of Newtonian evolution, a constant-inertia solution
+through any of these central configurations is a relative equilibrium.
+At any point of the general shape chart, a hypothetical nonrigid
+constant-inertia solution of four equal masses must therefore lie in
+the noncentral part of the exceptional set. The two initial velocity
+constraints pair the centered velocity with position and acceleration in
+the mass inner product. They are independent precisely at the noncentral
+configurations.
 
 \newpage
 \section{Figures}
@@ -1020,6 +1205,43 @@ The rectangle and rhombus boundaries have complete family exclusions.
 Interior marks are exact fixed shape certificates. The generic
 analytic conclusion has an unclassified exceptional set, whose
 location is not inferred from this sampling.\normalsize
+
+\newpage
+\begin{center}
+\includegraphics[width=\linewidth]{figures/equal_mass_central_ranks.pdf}
+\end{center}
+\noindent\small Figure 4. Degree-11 quotient dimensions for the concave
+isosceles and collinear central configurations over \(\mathbb F_{107}\)
+and \(\mathbb F_{101}\), respectively. The dimensions are divided by the
+proved order-nine characteristic-zero lower bounds of nine and ten.
+At order nine both ratios reach one, giving the rank lift in
+Section~\ref{sec:equal-central}.\normalsize
+
+\section{Applications and outlook}\label{sec:applications}
+
+Spacecraft formation flying raises a related question about which
+geometries can be maintained during unpowered flight. NASA's
+Magnetospheric Multiscale mission tracks the six pairwise separations
+of its four spacecraft and uses predicted formation quality to plan
+maintenance maneuvers~\cite{mmsformation}.
+
+Distributed orbital computing gives a recent example in which both the
+choice of orbit and the geometry within a cluster matter. Google's
+Project Suncatcher considers a dawn--dusk Sun-synchronous orbit to
+limit time in Earth's shadow. Its illustrative design places 81
+solar-powered satellites in a compact formation at a mean altitude of
+\(650\,\mathrm{km}\), with short distances between neighbors to support
+high-bandwidth optical links. P\'enot and Balakrishnan study planar and
+three-dimensional cluster layouts subject to minimum separation,
+mutual shading, and inter-satellite line-of-sight
+constraints~\cite{suncatcher,penotclusters}.
+
+One possible extension of the derivative method is to compute
+derivatives of the squared pairwise distances in Earth-centered
+relative-motion equations. With rigorous bounds on Taylor remainders,
+orbital perturbations, and initial-state uncertainty, these calculations
+could be used to certify minimum separations and maximum ranges for
+selected optical links throughout a prescribed coast interval.
 
 \newpage
 \appendix
@@ -1062,7 +1284,7 @@ The exact coefficient lists, in descending powers, are also stored in
 \texttt{rectangle\_certificate.json} and regenerated from Newton's
 equations by the pilot script.
 
-\begin{thebibliography}{2}
+\begin{thebibliography}{6}
 \bibitem{moeckel}
 R. Moeckel, \emph{A proof of Saari's conjecture for the three body
 problem in \(\mathbb{R}^d\)}, Discrete and Continuous Dynamical Systems S
@@ -1073,5 +1295,24 @@ T. Schmah and C. Stoica, \emph{Saari's conjecture is true for generic
 vector fields}, Transactions of the American Mathematical Society
 359 (2007), pages 4429 to 4448.
 \href{https://www.cs.toronto.edu/~schmah/pubs/SchSt07_Saari.pdf}{Author copy}.
+\bibitem{albouy}
+A. Albouy, \emph{The symmetric central configurations of four equal
+masses}, Contemporary Mathematics 198 (1996), pages 131 to 135.
+\href{https://perso.imcce.fr/alain-albouy/Albouy_Zygeng_ams4.pdf}{Author copy}.
+\bibitem{mmsformation}
+T. Williams, E. Palmer, N. Ottenstein, and V. Santhosh,
+\emph{Magnetospheric Multiscale Mission formation flight dynamics results:
+tetrahedron and string of pearls formations}, SpaceOps (2025), paper 250.
+\href{https://ntrs.nasa.gov/citations/20250002439}{NASA technical report}.
+\bibitem{suncatcher}
+B. Ag\"uera y Arcas et al.,
+\emph{Toward a future space-based, highly scalable AI infrastructure
+system design}, Joule (2026), article 102678.
+\href{https://doi.org/10.1016/j.joule.2026.102678}{Published article}.
+\bibitem{penotclusters}
+J. P\'enot and H. Balakrishnan,
+\emph{Designing dense satellite clusters for distributed space-based
+datacenters}, arXiv:2605.15335 (2026).
+\href{https://arxiv.org/abs/2605.15335}{Preprint}.
 \end{thebibliography}
 \end{document}

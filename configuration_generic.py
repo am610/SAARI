@@ -12,14 +12,15 @@ from pathlib import Path
 import sympy as sp
 
 from configuration_pilot import VARIABLES, geometry
-from macaulay_certificate import verify_saved
+from macaulay_certificate import certify_with_primes, verify_saved
 from rectangle_pilot import require
 from square_pilot import inertia_derivatives
 from taylor_dynamics import inertia_derivatives_from_taylor, position_taylor_coefficients
 
 
 def build_certificate(input_path):
-    data = json.loads(input_path.read_text())
+    source = input_path.read_bytes()
+    data = json.loads(source)
     require(data["status"] == "excluded", "A complete exact base exclusion is required")
     verify_saved(data["algebraic_certificate"])
     masses, points, positions, _ = geometry(data["masses"], data["input_positions"])
@@ -78,7 +79,7 @@ def build_certificate(input_path):
         "every_fixed_unequal_mass_vector_proved": False,
         "criterion": "Phi=M*Delta is nonzero, with M the fixed velocity pivot and Delta the fixed homogeneous matrix minor",
         "exceptional_set": "Phi=0; its full classification remains uncomputed",
-        "base_certificate": {"path": input_path.name, "sha256": hashlib.sha256(input_path.read_bytes()).hexdigest()},
+        "base_certificate": {"path": input_path.name, "sha256": hashlib.sha256(source).hexdigest()},
         "base_masses": data["masses"], "base_positions": data["input_positions"],
         "velocity_basis_definition": {
             "first_row": "L[0,2*i+axis]=2*m_i*(P_i-P4)[axis] for i=1,2,3",
@@ -107,15 +108,83 @@ def build_certificate(input_path):
     }
 
 
+def projective_certificate(input_path, continuation):
+    """Use positive kinetic energy to give a four-variable degree-11 witness."""
+    raw = input_path.read_bytes()
+    require(hashlib.sha256(raw).hexdigest() == continuation["base_certificate"]["sha256"],
+            "The projective input must match the verified base certificate")
+    source = json.loads(raw)
+    records = source["algebraic_certificate"]["generators"]
+    orders = [record["inertia_derivative_order"] for record in records]
+    require(orders == [2, 4, 5, 6, 7], "The projective witness requires the order-seven base")
+    polynomials = [sp.Poly.from_dict({tuple(term["powers"]): sp.Integer(term["coefficient"])
+                                    for term in record["terms"]}, VARIABLES, domain=sp.QQ)
+                   for record in records]
+    second = polynomials[0]
+    constant = second.coeff_monomial(1)
+    require(constant != 0 and all(sum(powers) in (0, 2) for powers, _ in second.terms()),
+            "The second derivative must be quadratic kinetic energy minus a nonzero potential")
+    energy_ratio = 1 - second.as_expr() / constant
+
+    generators, scales = [], []
+    for order, polynomial, multiplier in zip(orders[1:], polynomials[1:],
+                                              source["fixed_derivative_multipliers"][1:], strict=True):
+        degree = order - 2
+        terms = []
+        for powers, coefficient in polynomial.terms():
+            difference = degree - sum(powers)
+            require(difference >= 0 and difference % 2 == 0,
+                    "The velocity-degree bound or time reversal parity failed")
+            monomial = sp.prod(variable**power for variable, power in zip(VARIABLES, powers, strict=True))
+            terms.append(coefficient * monomial * energy_ratio**(difference//2))
+        homogeneous = sp.Poly(sum(terms), *VARIABLES, domain=sp.QQ)
+        require(all(sum(powers) == degree for powers, _ in homogeneous.terms()),
+                "The kinetic energy substitution did not give a homogeneous equation")
+        chart = sp.Poly(homogeneous.as_expr().subs(VARIABLES[-1], 1), *VARIABLES[:-1], domain=sp.QQ)
+        denominator, integral = chart.clear_denoms()
+        content, primitive = integral.primitive()
+        generators.append((primitive, degree, order))
+        scales.append(str(sp.Rational(multiplier) * denominator / content))
+
+    algebraic, trials = certify_with_primes(generators, VARIABLES[:-1], degree=11)
+    require(algebraic["status"] == "excluded" and algebraic["matrix_shape"][0] == 364,
+            "The energy-homogeneous base requires full rank on 364 rows")
+    verify_saved(algebraic)
+    algebraic["homogenizing_variable"] = str(VARIABLES[-1])
+    return {
+        "schema": 1,
+        "scope": continuation["scope"],
+        "base_certificate": continuation["base_certificate"],
+        "base_masses": continuation["base_masses"],
+        "base_positions": continuation["base_positions"],
+        "velocity_basis_definition": continuation["velocity_basis_definition"],
+        "homogeneous_velocity_variables": list(map(str, VARIABLES)),
+        "substitution": "Replace each missing pair of degrees by sum(m_i*|v_i|^2)/U(q)",
+        "fixed_derivative_multipliers": scales,
+        "algebraic_certificate": algebraic,
+        "modular_trials": trials,
+        "exceptional_set": "Real projective common directions of orders four through seven at rank-two geometries",
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--base", type=Path, default=Path("configuration_pilot_certificate.json"))
-    parser.add_argument("--output", type=Path, default=Path("configuration_generic_certificate.json"))
+    parser.add_argument("--output", type=Path)
+    parser.add_argument("--energy-projective", action="store_true",
+                        help="Use the kinetic energy constraint to produce the smaller projective matrix")
     args = parser.parse_args()
     certificate = build_certificate(args.base)
-    args.output.write_text(json.dumps(certificate, indent=2) + "\n")
-    print(f"PASS  General shape analytic continuation through derivative {certificate['derivatives_checked_through']}")
-    print(f"Saved {args.output}")
+    order = certificate["derivatives_checked_through"]
+    output = args.output
+    if args.energy_projective:
+        certificate = projective_certificate(args.base, certificate)
+        output = output or Path("configuration_projective_certificate.json")
+    else:
+        output = output or Path("configuration_generic_certificate.json")
+    output.write_text(json.dumps(certificate, indent=2) + "\n")
+    print(f"PASS  General shape analytic continuation through derivative {order}")
+    print(f"Saved {output}")
 
 
 if __name__ == "__main__":

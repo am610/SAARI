@@ -1,0 +1,161 @@
+{
+  "schema": 1,
+  "scope": "All centered real planar velocities at the equal-mass isosceles and collinear central configurations",
+  "isosceles": {
+    "geometry": {
+      "base_degree": 37,
+      "field_degree": 74,
+      "base_polynomial_coefficients_descending": [
+        1,
+        0,
+        0,
+        -61,
+        336,
+        -240,
+        2052,
+        -12120,
+        8400,
+        -30456,
+        175113,
+        -88548,
+        241040,
+        -1364385,
+        338994,
+        -1081984,
+        6241506,
+        642162,
+        2319507,
+        -15790278,
+        -12287376,
+        1386909,
+        11212992,
+        55894536,
+        -19889496,
+        53738964,
+        -128353329,
+        44215308,
+        -172452240,
+        160917273,
+        -42764598,
+        217615248,
+        -115440795,
+        17124210,
+        -139060395,
+        39858075,
+        0,
+        39858075
+      ],
+      "base_root_interval": [
+        "857/500",
+        "1714001/1000000"
+      ],
+      "positive_axis_parameter_interval": [
+        "528687/250000",
+        "8459/4000"
+      ],
+      "nonsquare_residue": {
+        "prime": 103,
+        "z": 94,
+        "t_squared": 40
+      },
+      "matrix_residue": {
+        "prime": 107,
+        "z": 33,
+        "t": 45
+      }
+    },
+    "inertia_derivative_order": 9,
+    "homogeneous_degree": 11,
+    "matrix_shape": [
+      1365,
+      1946
+    ],
+    "matrix_rank_mod_prime": 1356,
+    "characteristic_zero_quotient_lower_bound": 9,
+    "residue_quotient_dimension_by_order": [
+      {
+        "order": 4,
+        "quotient_dimension": 650
+      },
+      {
+        "order": 5,
+        "quotient_dimension": 365
+      },
+      {
+        "order": 6,
+        "quotient_dimension": 216
+      },
+      {
+        "order": 7,
+        "quotient_dimension": 120
+      },
+      {
+        "order": 8,
+        "quotient_dimension": 49
+      },
+      {
+        "order": 9,
+        "quotient_dimension": 9
+      }
+    ],
+    "disposition": "Rigid rotation follows from the characteristic-zero span and the second derivative"
+  },
+  "collinear": {
+    "geometry": {
+      "field_degree": 7,
+      "base_polynomial_coefficients_descending": [
+        1,
+        0,
+        6,
+        -1,
+        25,
+        2,
+        0,
+        -1
+      ],
+      "inner_radius_interval": [
+        "37/117",
+        "31/98"
+      ],
+      "matrix_residue": {
+        "prime": 101,
+        "s": 30
+      }
+    },
+    "inertia_derivative_order": 9,
+    "homogeneous_degree": 11,
+    "matrix_shape": [
+      1365,
+      1946
+    ],
+    "matrix_rank_mod_prime": 1355,
+    "characteristic_zero_quotient_lower_bound": 10,
+    "residue_quotient_dimension_by_order": [
+      {
+        "order": 4,
+        "quotient_dimension": 650
+      },
+      {
+        "order": 5,
+        "quotient_dimension": 365
+      },
+      {
+        "order": 6,
+        "quotient_dimension": 216
+      },
+      {
+        "order": 7,
+        "quotient_dimension": 120
+      },
+      {
+        "order": 8,
+        "quotient_dimension": 49
+      },
+      {
+        "order": 9,
+        "quotient_dimension": 10
+      }
+    ],
+    "disposition": "Rigid rotation follows from the characteristic-zero span and the second derivative"
+  }
+}
