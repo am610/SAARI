@@ -254,6 +254,21 @@ The square remains a separate case where the initial linear constraints change r
 
 A surviving velocity is a candidate for the next derivative test. A counterexample requires a solution that preserves inertia throughout an interval while changing shape.
 
+## Orbit diameter and limits of the derivative tests
+
+The [unit-distance flow](normalized_flow.py) uses ten phase coordinates and five reciprocal distances. Its diameter conditions apply at a state that maximizes pair distance on the compact closure of a hypothetical nonrigid constant-inertia orbit. At this state, a longest pair has zero radial speed and nonpositive radial acceleration. The other normalized distances are at most one. Imposing zero radial speed leaves nine phase coordinates. Equal masses require one reference pair by relabeling. A fixed unequal mass vector requires all choices of reference pair.
+
+The [interval verifier](inertia_jet_witness.py) certifies real changing-shape states that pass through order ten for an asymmetric equal-mass geometry, order eleven for an equal-mass reflection with time reversal, and order thirteen for an asymmetric unequal-mass geometry. In each case the next derivative is strictly nonzero. Every longest pair in each example has nonzero radial speed, so all three examples are excluded by the diameter condition.
+
+~~~sh
+python3 -m pip install -r requirements-audit.txt
+python3 inertia_jet_witness.py
+python3 normalized_flow.py --order 7 --singular /tmp/saari-normalized.sing
+Singular -q /tmp/saari-normalized.sing
+~~~
+
+The remaining orbit problem is to exclude real nonrigid states in the diameter system or show that surviving states cannot lie on invariant trajectories. A regular zero of all ten derivative equations for fixed masses is isolated in the unit-distance chart and cannot sustain changing shape.
+
 ## Figures
 
 The coverage figure shows the full nonsquare rectangle exclusion and the separate square rigid rotation result. The survey and algebraic parameter checks remain visible as verification stages.

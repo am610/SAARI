@@ -36,6 +36,11 @@ For four equal masses at any central configuration, including the
 collinear one, the first nine inertia derivatives force rigid rotation.
 A constant-inertia trajectory of four equal masses with a spatial
 symmetry at every time in an interval is a relative equilibrium.
+In the unrestricted problem, certified changing-shape states pass the
+first ten inertia tests at an asymmetric equal-mass configuration and
+the first thirteen at an asymmetric unequal-mass configuration. We give
+a separate necessary condition for whole trajectories at their largest
+pair separation.
 
 \section{The derivative test}
 
@@ -1496,6 +1501,133 @@ equations are invariant. At such a stabilization order the physical
 real zero set is invariant under the flow. This gives a finite exact
 test in principle, with the stabilization order and real exclusion
 still to be determined in the unrestricted problem.
+
+\section{A unit-distance chart and an orbit extremum condition}
+\label{sec:diameter-condition}
+
+Use the separation \(\rho=|q_3-q_4|>0\) as the length unit and let \(R\)
+send \(e_x\) to \((q_3-q_4)/\rho\). Define the dimensionless positions and
+velocities by \(z_i=R^{\mathsf T}(q_i-q_4)/\rho\) and
+\(w_i=\rho^{1/2}R^{\mathsf T}(v_i-v_4)\). Thus \(z_3=e_x\) and
+\(z_4=w_4=0\). Write \(w_3=(\sigma,\gamma)\) and use the time variable
+\(d\tau=\rho^{-3/2}dt\). Then \(\rho^{-1}d\rho/d\tau=\sigma\), and the
+angle of \(R\) has derivative \(\gamma\) in \(\tau\). With \(F_i(z)\) the
+Newtonian acceleration at the normalized positions, the chart satisfies
+\[
+ \frac{dz_i}{d\tau}=w_i-\sigma z_i-\gamma Jz_i,\qquad
+ \frac{dw_i}{d\tau}=F_i(z)-F_4(z)+\tfrac12\sigma w_i-\gamma Jw_i.
+\]
+Adjoin the five remaining reciprocal distances \(r_{ij}\) with
+\(r_{ij}^2|z_i-z_j|^2=1\) and \(r_{ij}>0\). Their rates are
+\(\sigma r_{ij}-r_{ij}^3(z_i-z_j)\cdot(w_i-w_j)\), which preserve the
+distance equations. There are ten phase coordinates and five reciprocal
+distances. The chart includes collinear states.
+
+Write \(i_n(z,w)\) for the physical-time inertia derivative evaluated
+with initial data \((z,w)\), using the center of mass to define inertia.
+Newtonian scaling gives \(I^{(n)}=\rho^{2-3n/2}i_n\) at the original
+state. For the derivative \(\mathcal D\) along the chart flow, this yields
+\[
+ i_{n+1}=\mathcal D i_n+(2-3n/2)\sigma i_n.
+\]
+The file \path{normalized_flow.py} checks the flow identities with
+symbolic masses and exports the equal-mass equations. The export uses
+the potential derivative recurrence for orders three and above.
+
+\paragraph{The diameter on an orbit closure.}
+On a constant-inertia orbit, the complete centered phase trajectory
+has compact invariant closure. The bounds in
+Section~\ref{sec:persistent-symmetry} keep its closure collision-free.
+The quantity \(IU-L^2\) is constant and positive for a nonrigid orbit.
+Indeed equality would give a pure rotation velocity, and the fourth
+derivative condition would force a central configuration by the
+strictly positive spin coefficient at every noncentral shape. The
+virial constraint then gives the circular speed and uniqueness gives
+the relative equilibrium. In particular every state in the closure
+of a nonrigid orbit has a positive shape-motion term.
+
+Choose a phase state and a pair attaining the largest of the six
+distances over the entire closure. Label the pair \(3,4\). The complete
+trajectory through that state stays in the closure, so that pair's
+distance has zero first derivative and nonpositive second derivative.
+In the normalized chart these conditions give
+\[
+ \sigma=0,\qquad |z_i-z_j|^2\le 1\ (i<j),\qquad
+ (F_3-F_4)_x+\gamma^2\le 0.
+\]
+The last expression is \(\rho^2\,d^2\rho/dt^2\). This selects a
+feasibility problem with nine free phase coordinates, five positive
+reciprocals, and the inertia derivative constraints. In the equal-mass
+case a single choice of reference pair suffices by relabeling. With
+fixed unequal masses one must allow every reference pair. The diameter
+state can have spatial symmetry, so the strict asymmetry inequalities
+of the preceding section are unnecessary for this test.
+
+\paragraph{Isolation and tangency.}
+Fix the masses. At a nonrigid constant-inertia state the normalized
+position derivative is nonzero. If it were zero then \(i_1=0\) would
+force \(\sigma=0\), leaving a pure rotation velocity. Hence a genuine
+nonrigid trajectory cannot pass through an isolated zero of a finite
+inertia system in the ten-dimensional chart. In particular the
+Jacobian of \((i_1,\ldots,i_{10})\) is singular along every such
+trajectory. At a nonrigid state with \(i_1=\cdots=i_{10}=0\) and with
+the first nine rows independent, the Jacobian is singular exactly when
+\(i_{11}=0\). The first nine rows annihilate the nonzero flow vector
+by the derivative recurrence, and the tenth applied to it equals
+\(i_{11}\).
+
+\section{Certified states passing high-order inertia tests}
+\label{sec:high-order-witnesses}
+
+There are real initial conditions with changing mutual distances and
+many vanishing inertia derivatives. The following three examples are
+in the unit-distance chart. The two asymmetric examples have six
+distinct mutual distances. In the middle example the reflection in
+the horizontal axis interchanges bodies 1 and 2, fixes bodies 3 and 4,
+and negates the velocity after the same interchange. By uniqueness,
+reflection with time reversal preserves the trajectory through that
+state. Its inertia is even in time.
+\[
+\begin{array}{lcc}
+\hline
+\text{Masses and geometry} & \text{Last consecutive zero order} &
+  \text{Sign at next order}\\
+\hline
+\text{Equal, asymmetric} & 10 & +\\
+\text{Equal, reflection with time reversal} & 11 & -\\
+\text{Unequal, asymmetric} & 13 & -\\
+\hline
+\end{array}
+\]
+For the third example, set \(m_4=1\). The three masses solved together
+with the phase coordinates are near \((0.862017,0.731492,1.191994)\).
+The exact box centers are the rational decimals embedded in the
+verifier \path{inertia_jet_witness.py}.
+
+The verification uses Taylor coefficients of \(MI\) and the Newtonian
+pair forces. Each nonreversing example has one equation per variable.
+In the reversing case five even derivative equations are solved in five
+variables. Let \(B\) be the input box of radius \(r=10^{-11}\) in the
+maximum norm centered at \(c\), let \(G\) denote the selected Taylor
+coefficients, and choose a constant approximate inverse \(C\) of
+\(DG(c)\). Arb enclosures verify
+\[
+ \sup_{x\in B}\|1-CDG(x)\|_\infty<\tfrac14,
+ \qquad \|CG(c)\|_\infty/r<\tfrac14.
+\]
+Thus \(x\mapsto x-CG(x)\) is a contraction mapping the box into its
+interior. The derivative bound makes \(C\) invertible, so its unique
+fixed point is an exact zero of \(G\). The same box certifies positive
+masses, noncollinearity, a changing mutual distance and the indicated
+sign of the first failed derivative. It also certifies a nonzero radial
+velocity for every longest pair, so all three examples are excluded
+from the diameter feasibility problem.
+
+Consequently a universal pointwise test through order ten fails even
+on asymmetric equal-mass states. Through order eleven it fails if
+symmetric instants are admitted in the equal-mass test. Through order
+thirteen it fails on the joint space of positive masses and asymmetric
+shapes. These obstructions concern finite tests at a single instant.
 
 \newpage
 \section{Figures}
