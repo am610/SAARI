@@ -122,6 +122,10 @@ At a pole cycle of common order `n` with different leading binary centers, the f
 
 **The finite zero graphs are fully classified for four equal masses.** Only two complementary edges or the three edges of a triangle can vanish at a finite point. Each zero is simple and comes from a nonzero complex separation. In particular no additional edge can vanish at a triangle.
 
+**Degree forty-four is reduced to three cycle patterns.** The complementary group multiplicities must be `(7,7,8)`. There can be one coincident-center cycle with twenty-four triangles, two bounding different groups with twenty-eight triangles, or three with twenty-eight triangles.
+
+**A coincident-center cycle induces a global label symmetry.** Swapping both bounded binaries preserves the signed-distance curve. If coincident-center cycles bound several groups, each occupied group must be bounded an even number of times. This leaves one degree-forty-four pattern, with one coincident-center cycle and twenty-four finite triangles.
+
 At every real collision-free shape with positive masses, the homogenized inertia equations through order 59 exclude all nonzero complex velocity directions with zero kinetic quadratic form. This makes the complex velocity fiber finite, including at rank loss. The [affine-line verifier](affine_line_potential.py) checks the Wronskian degree bound used in the proof.
 
 For any positive masses, **any two fixed pair distances** force a constant-inertia trajectory to be rigid. For disjoint pairs the proof uses the fixed distance between the pair centers and the complex limits of the relative angles. For pairs that share a body it uses the radial equations of the two fixed rods to rule out angular poles and cancellation of the potential at complex infinity. The [disjoint-pair verifier](fixed_disjoint_pairs.py) and [adjacent-pair verifier](fixed_adjacent_pairs.py) check the respective coordinates and force identities.

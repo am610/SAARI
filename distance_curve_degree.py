@@ -1113,6 +1113,42 @@ def verify_ten_cycle_divisor_identities():
             "the second arrangement of ten cycles gives a constant divisor ratio")
 
 
+def verify_eleven_cycle_profiles():
+    pair_count = 11
+    surviving = set()
+    for multiplicities in combinations_with_replacement(range(1, pair_count+1), 3):
+        if sum(multiplicities) != 2*pair_count:
+            continue
+        for coincident_poles in product(range(3), repeat=3):
+            incidence = sum(coincident_poles)
+            if incidence == 0 or incidence % 2 != 0:
+                continue
+            coincident_count = incidence//2
+            for triangles in range(4, 4*min(multiplicities)+1, 4):
+                for total, coincident in zip(multiplicities, coincident_poles):
+                    different = total-coincident
+                    bounded = coincident_count-coincident
+                    if bounded < 0 or different < 0 or different > pair_count-coincident_count:
+                        break
+                    if triangles < 2*different+8*coincident:
+                        break
+                    if bounded and (total+coincident < 8 or different < 4*bounded):
+                        break
+                    if coincident and 4*(pair_count-coincident_count-different) > 2*different+4*coincident:
+                        break
+                else:
+                    # The manuscript separately excludes these saturated divisor cases.
+                    if coincident_count == 1 and triangles != 24:
+                        continue
+                    if coincident_count == 2 and 0 in coincident_poles:
+                        continue
+                    if coincident_count == 3 and min(multiplicities) == 6:
+                        continue
+                    surviving.add((multiplicities, coincident_count, triangles))
+    require(surviving == {((7, 7, 8), 1, 24), ((7, 7, 8), 2, 28), ((7, 7, 8), 3, 28)},
+            "the eleven-cycle divisor inequalities leave exactly three count profiles")
+
+
 def verify_cycle_index_ratio():
     pole, ratio = symbols("pole ratio", nonzero=True)
     slow_index = ratio*pole
@@ -1277,6 +1313,7 @@ if __name__ == "__main__":
     verify_adjacent_maximal_force_orders()
     verify_simple_coincident_center_phase()
     verify_ten_cycle_divisor_identities()
+    verify_eleven_cycle_profiles()
     verify_cycle_index_ratio()
     verify_normalization_pole_obstructions()
     verify_second_cycle_correction()

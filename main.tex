@@ -16163,6 +16163,249 @@ equal-mass orbit with a one-dimensional
 squared-distance closure has degree at
 least forty-four.
 
+\section{The remaining cycle patterns at degree forty-four}
+\label{sec:degree-forty-four-patterns}
+
+There are eleven simple cycles, of both
+types. Let $q$ count the coincident-center
+cycles, and for each group let $m=p+e$
+count its polar cycles, with $p$ different
+and $e$ coincident. The only finite zero
+graphs are shared complementary zeros
+and simple triangles. Let $N$ be the
+number of triangles and $Z_i$ the divisor
+of shared zeros in group $i$. Equal degrees
+of the companions imply equal triangle
+counts for the four labels, so $4$ divides
+$N$. For each group,
+\[
+ \deg Z_i=2m-N/2,\qquad
+ 2p\ge4e+2\deg Z_i,
+ \qquad 2p+8e\le N\le4m.
+\]
+The second inequality counts zeros of
+$h_i$ at the shared zeros and the polar
+coincident-center cycles. Since some
+$m\le7$, we have $N\le28$ and $e\le2$
+in every group. Thus $1\le q\le3$.
+
+\paragraph{One coincident-center cycle.}
+Its bounded group has $m\ge8$, while
+each other group has $m\ge7$ from
+$4(11-m)\le2m+2$ for its corrected
+square sum. Equality of the total
+multiplicity with twenty-two forces
+$m=8$ for the bounded group and seven
+for the other two. Both polar groups
+have $p=6$, $e=1$ and $N\ge20$.
+Let $C$ be the coincident-center pair,
+$\mathcal D$ the different-center
+divisor and $B_i$ the four bounded
+different-center pairs of a polar group.
+Its $F_i$ has exact divisor
+$3B_i-\mathcal D-2C$, since its sixteen
+required zeros exhaust its pole degree.
+
+If $N=28$, both polar groups have no
+shared zeros. Their distance products
+have divisors $\mathcal T-2\mathcal D+2B_i-2C$,
+with $\mathcal T$ the triangle divisor.
+Thus $(F_i/F_j)^2/(Q_i/Q_j)^3$ is a constant.
+At $C$ both ratios tend to $-1$ by the
+opposite leading squares, so the constant
+is $-1$. On the physical arc it is positive.
+
+If $N=20$, both polar groups have four
+shared zeros. Their sums have exact
+divisors $2Z_i+B_i-\mathcal D+2C$,
+because their shared and coincident-center
+zeros exhaust the degree twelve. Thus
+\[
+ \operatorname{div}(Q_i/h_i)=\mathcal T+B_i-\mathcal D-4C.
+\]
+The ratio of $F_i/F_j$ to the cube of
+$(Q_i/h_i)/(Q_j/h_j)$ is constant. At
+$C$ it tends to $(H_i/H_j)^3$, using
+$F_i/F_j\to-1$ and $Q_i/Q_j\to-1$.
+That cube is nonreal by the phase calculation
+in Section~\ref{sec:no-repeated-equal-mass-infinity}.
+Thus this case requires $N=24$.
+
+\paragraph{Two cycles cannot bound the same group.}
+If both coincident-center cycles bound
+the same group, its multiplicity is at
+least eight by the bound $4(q-e)\le p$.
+Each of the other groups has $e=2$ and
+$m\ge7$ from $4(11-m)\le2m+4$ for $F_i$.
+Consequently their multiplicities are
+seven and the bounded group's is eight.
+The two polar groups have $p=5$ and
+give $N\ge26$, hence $N=28$ and neither
+has shared zeros. Let $\mathcal C$ be
+the two coincident-center pairs and
+$\mathcal D$ the other nine pairs.
+Each polar group has four bounded
+different-center pairs, with divisor $B_i$.
+Here
+\[
+ \operatorname{div}(F_i)=3B_i-\mathcal D-2\mathcal C+X_i,
+ \qquad \deg X_i=2,
+\]
+with $X_i$ effective. The required zeros
+account for sixteen of the pole bound
+eighteen, and any cancellation of poles
+also contributes to $X_i$. Its product
+has divisor $\mathcal T-2\mathcal D+2B_i-2\mathcal C$.
+Therefore $\Phi=(F_i/F_j)^2/(Q_i/Q_j)^3$
+has divisor $2(X_i-X_j)$ and pole degree
+at most four.
+
+At both coincident-center cycles the
+sums $F_i+F_j$ and $Q_i+Q_j$ are
+holomorphic, whereas both pairs of terms
+have double poles. In the first case
+this follows from constant inertia and
+the vanishing $h_i,h_j$. In the second,
+$2Q_i=h_i^2-G_i$ gives the same conclusion.
+Thus $\Phi+1=O(z^2)$ at the four points
+of $\mathcal C$, giving at least eight
+zeros. This would make $\Phi=-1$ despite
+its positive physical value.
+
+If two coincident-center cycles bound
+different groups, each of those groups
+has $m\ge7$ by $m+e\ge8$. The third
+has $m\ge7$ by its corrected square sum
+as above. Thus the multiplicities are
+seven, seven and eight, and the third
+group with $e=2$ gives $N\ge26$, hence
+$N=28$.
+
+\paragraph{Three coincident-center cycles.}
+Each group has $e=2$ and is bounded at
+one of the three. If a group has $m=6$,
+it has four polar different-center pairs.
+The degree-four ratio of
+Section~\ref{sec:degree-thirty-six-supports}
+then forces $S=0$ at its bounded
+different-center pairs. There are four
+such pairs among the eight. The total
+distance sum has pole degree at most
+eight, while its difference from the
+coincident-center limit has at least
+twelve zeros at the three pairs. This
+forces a constant sum and contradicts
+the physical potential. Hence every
+group has $m\ge7$, giving seven, seven
+and eight. Now $N\ge26$ and $N=28$.
+
+The remaining cases are one coincident-center
+pair with twenty-four triangles, two that
+bound different groups with twenty-eight
+triangles, and three with twenty-eight
+triangles. In every case the complementary
+multiplicities are seven, seven and eight.
+
+\section{Coincident-center cycles induce a label symmetry}
+\label{sec:coincident-cycle-label-symmetry}
+
+At any coincident-center cycle of an equal-mass
+orbit curve, swapping the two members of each
+of its bounded binaries preserves the signed-distance
+curve. It fixes both points of the cycle on
+the normalization and acts by $z\mapsto-z$
+in logarithmic time. In particular, if cycles
+with coincident leading centers bound more
+than one complementary group, the number
+bounding each occupied group is even.
+
+Indeed all infinity pairs are simple cycles,
+and the common invariant is $J_d<9/2$ by a
+different-center pair. At the coincident-center
+cycle, the indices $\nu_1,\nu_2=1\mp\theta$
+are in $(0,2)$ and neither is one, by
+Section~\ref{sec:no-repeated-equal-mass-infinity}.
+The holomorphic center separation has $W(0)=0$.
+In the rotation gauge with circular factors
+$z^{\pm\theta}$, use logarithmic time
+$dt=T\,dz/z$. The two large circular
+components have pole order one and the
+two small components have order one of
+vanishing. Normalize each by its leading
+power of $z$.
+
+The local equations have unique Laurent
+series once the leading coefficients of
+these four normalized components and the
+signed leading lengths are fixed. To see
+this, take the first relative order $k\ge1$
+where two normalized series differ. Any
+order-$k$ difference in the holomorphic
+center separation is governed by
+$(k\pm\theta)^2$, since the crossing force
+starts at order two and such a correction
+enters that force only at higher order.
+Thus the two center corrections agree.
+In the binary equations a relative
+order-$k$ difference of the normalized
+components enters the exterior force
+ratios only beyond order $k$, since
+the ratios start at positive order.
+The homogeneous internal matrix then
+has determinant $k^2(k^2-\nu_i^2)$ for
+each binary, as in the normalization
+argument of Section~\ref{sec:pole-normalization}.
+None of these multipliers vanishes for
+positive integral $k$, proving uniqueness.
+
+Let $\sigma$ exchange the members of both
+bounded binaries. Apply $\sigma$ and replace
+$z$ by $-z$ in the normalized solution.
+The logarithmic derivative $z\,d/dz$
+is unchanged, so these series still solve
+the Newton equations. The two relative
+vectors become $-u(-z),-v(-z)$ and the
+center separation becomes $W(-z)$.
+Each leading power of the relative
+components is odd, so their leading
+coefficients are preserved. In each
+polar group $\sigma$ interchanges the
+two signed leading coefficients, which
+are opposites. The change $z\mapsto-z$
+restores them. The two bounded distances
+are fixed by $\sigma$ and keep their
+limits. The transformed series therefore
+has the same leading data, and uniqueness
+gives $r_e(-z)=r_{\sigma(e)}(z)$ for every
+edge $e$.
+
+This equality of local germs makes $\sigma$
+an automorphism of the whole irreducible
+signed-distance curve: every defining
+polynomial after relabeling vanishes on
+the same open germ. Its action lifts to
+the normalization and commutes with
+conjugation. At a cycle where a different
+group is bounded, $\sigma$ exchanges the
+two bounded distances in that group.
+Their limiting values are real and distinct.
+Thus $\sigma$ must carry the cycle pair
+to a different pair bounding the same
+group. If more than one group is occupied,
+use a symmetry from a different group
+for each occupied group. The pairs in
+that group must then occur in orbits of
+size two.
+
+At degree forty-four the two-cycle case
+bounding different groups and the three-cycle
+case both have only one pair bounding an
+occupied group. The label symmetry excludes
+both. The only remaining degree-forty-four
+case has one coincident-center cycle,
+twenty-four triangles and complementary
+multiplicities seven, seven and eight.
+
 \section{Bounds on the orders of distance zeros at infinity}
 \label{sec:extremal-infinity-zero-orders}
 
