@@ -956,6 +956,48 @@ def verify_normalization_pole_obstructions():
             "integral angle residue gives a bounded length ratio below three at a double cycle")
 
 
+def verify_second_cycle_correction():
+    reciprocal, crossing, beta = symbols("reciprocal crossing beta")
+    fast_plus = 8*reciprocal
+    fast_minus = -4*reciprocal
+    first_square = fast_plus+fast_minus
+    common = -Rational(3, 2)*fast_plus*fast_minus+Rational(15, 8)*first_square**2
+    large_force = 4*(common-Rational(3, 2)*fast_plus*first_square)
+    small_force = 4*(common-Rational(3, 2)*fast_minus*first_square)
+    require(expand(large_force-120*reciprocal**2) == 0
+            and expand(small_force-408*reciprocal**2) == 0,
+            "the fast internal forces at the second-order resonance")
+
+    exterior_potential = -4*reciprocal**2-crossing/6
+    square_sum = 4*reciprocal**2+Rational(2, 3)*crossing
+    fast_second = 2*beta*reciprocal**2-crossing/3
+    slow_second = -4*reciprocal**2+2*crossing/(3*beta)
+    inertia_balance = 2*(fast_second+beta*slow_second)+(4+beta**4)*reciprocal**2-square_sum
+    potential_balance = (-fast_second-slow_second/beta**2
+                         +(4+beta)*reciprocal**2+exterior_potential)
+    lam = 4/(beta**2-2)
+    second_coefficient = square_sum-lam*(fast_second+slow_second)
+    expected = lam*((beta-1)**2+1)*reciprocal**2
+    for balance in (inertia_balance, potential_balance, second_coefficient-expected):
+        numerator = cancel(balance).as_numer_denom()[0]
+        require(rem(numerator, beta**3-4, beta) == 0,
+                "the second bounded correction is proportional to the squared reciprocal sum")
+
+    spectator, total, bounded_sum, slope, offset, separation, inertia = symbols(
+        "spectator total bounded_sum slope offset separation inertia"
+    )
+    quartic = ((spectator**2-slope*spectator-offset)
+               *((total-bounded_sum-2*spectator)**2-separation**2))
+    coefficients = expand(quartic).as_poly(spectator)
+    require(expand(coefficients.nth(3)+4*(total-bounded_sum+slope)) == 0,
+            "the fourth root of the spectator quartic")
+    pair_sum = 2*total**2-8*inertia+4*(slope-bounded_sum)*total
+    expected_balance = (-(total-bounded_sum)**2+8*inertia+2*bounded_sum**2
+                        -separation**2-4*(slope*bounded_sum+offset))
+    require(expand(coefficients.nth(2)-pair_sum-expected_balance) == 0,
+            "the spectator quartic fixes the total distance sum at every triangle")
+
+
 def verify_degree_sixteen_infinity_zero_supports():
     x = symbols("x")
     product_of_ratios = x*(1-x)
@@ -1030,5 +1072,6 @@ if __name__ == "__main__":
     verify_quadruple_pair_exclusions()
     verify_cycle_index_ratio()
     verify_normalization_pole_obstructions()
+    verify_second_cycle_correction()
     verify_degree_sixteen_infinity_zero_supports()
     print("Verified the pole and zero restrictions, planar identities, and finite coincidence counts.")

@@ -46,8 +46,8 @@ parallelogram result permits any
 positive masses that match across each opposite pair.
 Any irreducible algebraic curve carrying a nonconstant squared-distance
 orbit has degree divisible by four and at least eight. For four equal
-masses the degrees eight, twelve, sixteen and twenty are excluded, so
-the lower bound is twenty-four. At degree twelve every positive mass
+masses the degrees eight, twelve, sixteen, twenty and twenty-four are
+excluded, so the lower bound is twenty-eight. At degree twelve every positive mass
 vector requires at least three distances to vanish together at a finite complex point
 of the normalized curve. For four equal masses the same finite
 coincidence is necessary in any degree if there is a simple infinity
@@ -13822,6 +13822,346 @@ But $N=16$ also exceeds the total
 degree of that group. Thus all three
 group multiplicities are four, and
 $N=12$ or $16$.
+
+\section{Second-order constraints at the remaining pole cycles}
+\label{sec:cycle-second-order}
+
+We compute another coefficient at a simple
+cycle with different leading centers, then
+apply it to degree twenty-four. Measure
+lengths in units of the fast bounded limit,
+so $\delta=1$, $\alpha=\beta=4^{1/3}$ and
+$T^2=-2$. Continue to use $dt=T\,dz/z$.
+Write $p,q$ for the leading fast and slow
+plus coefficients, $w$ for the exterior
+minus limit, and $V=\beta^2/q$ for the
+leading slow minus coefficient. On a crossing
+edge, let $\sigma,\varepsilon$ be the fast
+and slow endpoint signs, and $a_{\sigma\varepsilon}$
+its leading signed length. Then
+$a_{\sigma\varepsilon}^2=-\sigma p w/2$.
+Define the three reciprocal sums
+\[
+ S=\sum\frac1{a_{\sigma\varepsilon}},\qquad
+ R=\sum\frac{\varepsilon}{a_{\sigma\varepsilon}},\qquad
+ R_\sigma=\sum\frac{\sigma\varepsilon}{a_{\sigma\varepsilon}}.
+\]
+
+\paragraph{The second bounded coefficient.}
+The first normalized fast corrections in plus
+and minus are $P=8S$ and $Q=-4S$ from the
+binary matrix. The relative first correction
+of a crossing squared length is
+\[
+ d_{\sigma\varepsilon}=P-\frac{\varepsilon q}{\sigma p}
+                         +\frac{\varepsilon V}{2w}.
+\]
+The fast small-component force at normalized
+order two has coefficient
+\[
+ -2\sum\frac1{a_{\sigma\varepsilon}}
+     \left(\frac{\varepsilon V}{2w}
+                   -\frac32d_{\sigma\varepsilon}\right).
+\]
+This uses $w\sigma/a_{\sigma\varepsilon}^3=-2/(p a_{\sigma\varepsilon})$.
+The fast large-component crossing force has
+no term at this order. In the second-order
+fast equations the linear matrix has rows
+$(2,6)$ and $(6,18)$, and the quadratic
+terms from the internal force are $120S^2$
+and $408S^2$. After multiplying the small
+crossing force by $T^2=-2$, the second
+right-hand side must be three times the
+first. This requires
+\[
+ 6(q/p)R_\sigma=(V/w)R.
+\]
+In particular if exactly one fast endpoint
+has opposite signs on its two crossing
+coefficients, then $R\ne0$ and
+$V^2=6w\beta^2 R_\sigma/(pR)$.
+
+Let $S_2$ be the order-two exterior potential
+coefficient. From the crossing squares and
+the solvability condition it is
+$S_2=-4S^2-VR/(6w)$. The exterior plus
+force divides each reciprocal by the
+minus difference, and thus its order-two
+coefficient is $-(S_2-VR/(2w))/w$.
+The exterior minus coordinate has no
+correction at this order. Constancy of
+inertia therefore gives the bounded
+square-sum coefficient
+$G_2=4S^2+2VR/(3w)$.
+Using the potential at order two and
+$\delta_1=2S,\alpha_1=-\beta^2S$ gives
+\[
+ h_2=(2\beta-4)S^2+\frac{2-\beta}{3\beta}\frac{VR}{w}.
+\]
+Consequently for $F=G-\lambda h-\kappa$
+as in Section~\ref{sec:degree-twenty-exclusion},
+\[
+ F_2=C_0 S^2,\qquad
+ C_0=\lambda\bigl((\beta-1)^2+1\bigr)>0.
+\]
+The $VR/w$ terms cancel using $\beta^3=4$.
+The computations are checked in
+\path{distance_curve_degree.py}.
+
+\paragraph{Phases of the two polar groups.}
+Normalize the local parameter and the
+circular coordinates so that $p=2,w=1$.
+The crossing coefficients at the two fast
+endpoints are then respectively in
+$\{i,-i\}$ and $\{1,-1\}$. Let $a,b$
+be the leading coefficients of the two
+polar group sums. Each is a sum of one
+coefficient from each fast endpoint, so
+$b/a\in\{1,-1,i,-i\}$. Put $y$ for the
+ratio of the leading square-sum coefficient
+to $a$ in the first polar group. The two
+square-sum coefficients are opposite and
+equal to $V,-V$ in some order.
+
+If $b/a$ is $i$ or $-i$, the crossing
+signs are opposite in one fast row and
+the same in the other. If the opposite
+row has imaginary coefficients, $b=\bar a$
+and $R_\sigma=R$, so $V$ is real. If it
+has real coefficients, $b=-\bar a$ and
+$R_\sigma=-R$, so $V$ is purely imaginary.
+In both cases the second polar group has
+square-sum to sum ratio $-\bar y$. The
+number $y$ has nonzero real and imaginary
+parts, since $a$ has both parts of equal
+magnitude and the square-sum coefficient
+is real or imaginary.
+
+\paragraph{Six different-center cycles cannot have sixteen triangles.}
+Use the remaining support from
+Section~\ref{sec:degree-twenty-four-pole-cycles}.
+Let $E_i$ be the two bounded pairs of
+group $i$ and $D_\infty$ the full infinity
+divisor. Define $F_i$ as above and $Q_i$
+as its distance product. If $F_i$ is not
+identically zero, the double zeros at
+$E_i$ use its entire pole degree eight,
+so its divisor is $3E_i-D_\infty$.
+With sixteen triangles there are no
+shared zeros, so the divisor of $Q_i$
+is $\mathcal T-2D_\infty+2E_i$.
+
+All three $F_i$ cannot vanish identically.
+Otherwise the sum of all distances is
+real constant by inertia and the three
+conic identities. At a triangle, each
+of the three sums is one of the same
+two complex conjugate roots of
+$t^2-\lambda t-\kappa=0$. An odd number
+of these nonreal roots cannot sum to
+a real number. If two $F_i$ vanish
+identically, consider an infinity pair
+where both their groups are polar.
+Their square sums have opposite leading
+coefficients, and each is $\lambda$
+times its respective sum to leading
+order. Thus the sums have opposite
+coefficients and $S=0$ for the bounded
+group. Its $F_2$ coefficient vanishes
+there, forcing its $F$ to be identically
+zero by its degree bound. Hence at most
+one $F_i$ can vanish identically.
+
+If exactly one does, call the other two
+groups $i,j$. The ratio
+$(F_i/F_j)^2/(Q_i/Q_j)^3$ is constant
+by its divisor. At a pair where both
+are polar, $S=0$ because the bounded
+group has $F=0$. Their sums and square
+sums have opposite leading coefficients.
+Thus $F_i/F_j\to-1$ and $Q_i/Q_j\to1$,
+and the constant is one. With
+$f=(F_i/F_j)/(Q_i/Q_j)$ we have
+$f^2=Q_i/Q_j$ and $f^3=F_i/F_j$.
+
+At a pair where $i$ is bounded, the
+zero-$F$ group is polar and has
+square-sum to sum ratio $\lambda$.
+The phase calculation excludes $b/a=\pm i$,
+and $b/a=-1$ would give $S=0$, contrary
+to the nonzero bounded $F_i$. Thus the
+two polar sums have the same coefficient
+$a$. The leading coefficient of the
+polar $F_j$ is then $-2\lambda a$.
+Since $S=4/a$ and $Q_i$ tends to $\beta$,
+the leading coefficients in $f^2$ and
+$f^3$ give respectively $2\beta/a^2$
+and $-8C_0/(\lambda a^3)$. Compatibility
+would require $(8C_0/\lambda)^2=(2\beta)^3$.
+The left is at least sixty-four, while
+the right is thirty-two.
+
+Finally suppose all $F_i$ are nonzero.
+Their product is a nonzero real constant
+$\mu$ by the divisors. At any pole pair
+the bounded group's $S$ is nonzero, so
+$b/a\ne-1$. If $b/a=\pm i$, the product
+has limiting value
+$8C_0(y-\lambda)(-\bar y-\lambda)$.
+Here $S^2ab=8$ and the imaginary part
+is nonzero. This contradicts reality.
+Hence $b=a$ at every pair. The product
+then gives $\mu=16C_0(\lambda^2-y^2)$,
+so $y^2$ is the same at every pair.
+
+For two groups $i,j$, the positive real
+constant $(F_i/F_j)^2/(Q_i/Q_j)^3$ can
+be evaluated at their common polar pairs.
+The product ratio there is one, and
+the $F$ ratio is $(y-\lambda)/(-y-\lambda)$.
+This ratio must be real, hence $y$ is
+real. Its absolute value is fixed and
+nonzero, and cannot equal $\lambda$
+because neither polar coefficient of
+$F$ vanishes. Thus these constants take
+one of two reciprocal values $v,1/v$
+with $v>1$. The three constants for
+$(i,j)=(1,2),(2,3),(3,1)$ must multiply
+to one. Three factors in $\{v,1/v\}$
+cannot do so. This excludes sixteen
+triangles when all centers differ.
+
+\paragraph{The twelve-triangle case.}
+For twelve triangles every label occurs
+three times, so there are real triangular
+points. A conic $F_i=0$ would preclude
+each of them by its negative discriminant.
+Thus all $F_i$ are nonzero and their
+product $\mu$ is again constant by the
+divisors, and positive at a real triangle.
+The same phase calculation gives equal
+leading coefficients of the two polar
+sums at every cycle, and makes $y^2$
+one fixed nonzero real number.
+
+Put $H_i=h_j+h_k-h_i$ for distinct
+$i,j,k$, and write $s_0=1+\beta$.
+Each $H_i$ has poles exactly at $E_i$,
+with degree four, since at a pair in
+$E_j$ or $E_k$ the two polar leading
+coefficients cancel. At a pair in $E_i$
+the difference of the two polar sums
+has limit $y+\beta^2/(2y)$, ordering
+them so that the first has square-sum
+coefficient $-pV/2$. Indeed, their
+constant-term difference from the
+crossing squares is
+\[
+ -a q/p+(a_+-a_-)V/(2w),
+\]
+where $a=a_++a_-$ and $a_+,a_-$ are
+the signed coefficients at the two
+fast endpoints. Since $a_+^2-a_-^2=-wp$
+and $y=-pV/(2a)$, this is $y+\beta^2/(2y)$.
+
+Write $D^2=(y+\beta^2/(2y))^2$, the
+same number at all pairs. It cannot
+be zero, since otherwise $H_i-s_0$
+would have eight zeros and pole
+degree four. At every pair outside
+$E_i$, $H_i-s_0$ is one of the two
+values with square $D^2$. Thus
+$(H_i-s_0)^2-D^2$ has exactly the
+opposite divisor to $F_i$. At a pair
+of $E_i$, their product has leading
+value $64C_0$ because $H_i$ has
+coefficient $2a$ and $S=4/a$. Hence
+\[
+ F_i\bigl((H_i-s_0)^2-D^2\bigr)=64C_0
+\]
+for all three groups.
+
+At a finite triangle let $B_0=\sum_i h_i$.
+The three $h_i$ are its nonzero spectator
+distances, with distinct squared values:
+the external body's transverse coordinate
+is nonzero and the three null-line
+positions are distinct. They are thus
+three distinct roots of
+\[
+ (t^2-\lambda t-\kappa)
+ \bigl((B_0-s_0-2t)^2-D^2\bigr)-64C_0=0.
+\]
+The fourth root is $\lambda-s_0$ by
+the cubic coefficient. At this root
+the first factor equals $2\beta$.
+Consequently every triangular point has
+\[
+ (B_0+s_0-2\lambda)^2=D^2+32C_0/\beta.
+\]
+The second coefficient of the same quartic
+and $\sum h_i^2=4I$ at the triangle give
+\[
+ (B_0-s_0)^2=8I+2s_0^2-D^2-4G_0,
+ \qquad G_0=1+\beta^2.
+\]
+Subtracting the two quadratics yields a linear
+equation in $B_0$ with coefficient
+$4(\lambda-s_0)\ne0$. Thus the total
+distance sum takes one common value $B_0$
+at all twelve triangles.
+
+Let $L_0=\sum_i h_i$ as a function on the
+curve. Its polar coefficient at each
+infinity point is $2a$ since the two
+polar sums have equal leading coefficients.
+Thus $L_0-B_0$ has divisor $\mathcal T-D_\infty$.
+For a group $i$, the function
+$(L_0-B_0)h_i/Q_i$ has no pole at any
+triangle because the zero cancels the
+simple partial potential pole. It has
+poles only at its bounded pairs $E_i$,
+where the partial potential tends to $U$.
+At every other infinity point,
+$h_i/Q_i$ has first coefficient $2/a$,
+so the function tends to four. Subtracting
+four gives eight zeros and pole degree
+four. The function would have to be
+constant despite its poles at $E_i$.
+This excludes twelve triangles.
+
+\paragraph{A single cycle with coincident leading centers.}
+It remains to consider one coincident-center
+cycle among the six. At that cycle $J>4$,
+so $W(0)=0$ and $W=O(z^2)$ in the frame.
+The two polar sums vanish to order at least
+two, and their partial potentials to order
+at least four. For the two bounded lengths
+$r,b$, the quantities $r^2+b^2$ and
+$1/r+1/b$ therefore differ from their
+limits by $O(z^4)$, the first by inertia
+and the second by constant potential.
+Their two limiting lengths are real,
+positive and distinct, so the Jacobian of
+these two quantities in $r,b$ is nonsingular.
+Both lengths differ from their limits by
+$O(z^4)$.
+
+The two distances have degree eight, by
+Section~\ref{sec:degree-twenty-four-pole-cycles}.
+After subtracting their real limits, their
+fourth-order zeros at the coincident pair
+use the full degree. The two subtracted
+functions have the same pole divisor and
+the same zero divisor, so their ratio is
+a real constant. At a different-center
+pair where they are polar their leading
+ratio is $i$ or $-i$. This is impossible.
+
+Thus degree twenty-four is excluded.
+Any nonrigid orbit of four equal masses
+with one-dimensional squared-distance
+closure has degree at least twenty-eight.
 
 \section{Bounds on the orders of distance zeros at infinity}
 \label{sec:extremal-infinity-zero-orders}

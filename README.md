@@ -92,7 +92,7 @@ At a pole cycle of common order `n` with different leading binary centers, the f
 
 **The degree-twenty-four infinity divisor must be reduced.** For the remaining divisors with one or two double pairs, the zero triangles force incompatible finite incidence counts or constant-product corrections. The only degree-twenty-four possibility has six simple infinity pairs.
 
-**The remaining degree-twenty-four case has six pole cycles and no distance zeros at infinity.** Each complementary group is polar at four pairs. The finite zeros are simple and give twelve or sixteen triangles. At most one cycle has coincident leading centers, and in that case there are sixteen triangles.
+**Degree twenty-four is excluded for four equal masses.** The second-order force balance fixes the phase relations of the remaining simple cycles. Their divisor identities and a quartic for the three spectator distances exclude the last triangle patterns. A hypothetical nonrigid equal-mass orbit with one-dimensional squared-distance closure must have degree at least twenty-eight.
 
 At every real collision-free shape with positive masses, the homogenized inertia equations through order 59 exclude all nonzero complex velocity directions with zero kinetic quadratic form. This makes the complex velocity fiber finite, including at rank loss. The [affine-line verifier](affine_line_potential.py) checks the Wronskian degree bound used in the proof.
 
