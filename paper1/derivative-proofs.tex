@@ -1,0 +1,2086 @@
+\subsection{Exclusion at a rectangle with sides 6 and 8}
+
+\paragraph{Result.}
+For four unit masses at
+\[
+ q_1=(3,4),\quad q_2=(-3,4),\quad q_3=(-3,-4),\quad q_4=(3,-4),
+\]
+there is no centered real planar velocity for which
+\(I'=I''=\cdots=I^{(8)}=0\). Consequently, no solution with constant
+inertia on an interval can pass through this geometry. Similarity gives
+the same exclusion for equal positive masses at any rectangle with this
+aspect ratio. The proof below uses exact polynomial calculations.
+
+\paragraph{All centered velocities.}
+For a corner \((x,y)\), put \(\sigma=xy/12\) and write
+\[
+ v(x,y)=(ax+by+p\sigma,\;cx+dy+q\sigma).
+\]
+The three scalar patterns \(x,y,\sigma\) are independent and span the
+centered functions on the four vertices. Thus these six parameters
+describe every centered velocity, including velocities that break the
+rectangle's symmetry immediately. Direct differentiation gives
+\[
+ I'=8(9a+16d),\qquad I'''=-\frac{608a+567d}{750}.
+\]
+Setting both to zero forces \(a=d=0\). For the remaining four parameters,
+define \(N_2=30I''\) and \(N_4=129600000I^{(4)}\). Then
+\begin{align*}
+ N_2={}&3840b^2+2160c^2+240p^2+240q^2-47,\\
+ N_4={}&-62145792b^2+71663616bc-69230592c^2\\
+       &+15150000p^2-1500000q^2+1761605,\\
+ I^{(5)}={}&\frac{pq(27b+64c)}{48}.
+\end{align*}
+The first four derivatives agree between the direct pair calculation
+and the Taylor recurrence described in Section~\ref{sec:verification}.
+
+\paragraph{A bound on the velocity ratio.}
+First, \(b\ne0\) whenever \(N_2=N_4=0\), since at \(b=0\)
+\[
+ N_4+\frac{160256}{5}N_2
+ =\frac{1275993}{5}+22842288p^2+6192288q^2>0.
+\]
+Set \(t=c/b\) and define
+\begin{align*}
+ G(t)&=11483937t^2+70170624t+80077312,\\
+ D_p(t)&=1027902960t^2-358318080t+1522728960,\\
+ D_q(t)&=278652960t^2-358318080t+190728960.
+\end{align*}
+Eliminating \(b^2\) between \(N_2=N_4=0\) gives
+\[
+ G(t)+D_p(t)p^2+D_q(t)q^2=0.
+\]
+Both \(D_p\) and \(D_q\) have positive leading coefficient and negative
+discriminant. Therefore \(G(t)\le0\). Its two roots lie inside
+\[
+ (L,R)=\left(-\frac{23}{5},-\frac{759}{500}\right),
+\]
+as follows from \(G(L)>0\), \(G(-3)<0\), and \(G(R)>0\).
+Also \(G(-27/64)=215113621753/4096>0\). The factor
+\(27b+64c\) in \(I^{(5)}\) cannot vanish for a feasible velocity.
+Hence only the branches \(p=0\) and \(q=0\) remain.
+
+\paragraph{The branch \(p=0\).}
+Let \(K(t)=580527t^2-746496t+397352\). Solving the two even
+constraints gives
+\[
+ b^2=\frac{489285}{32K(t)},\qquad
+ q^2=-\frac{G(t)}{480K(t)},\qquad
+ I^{(6)}=-\frac{A(t)}{829440000000K(t)^2}.
+\]
+The polynomial \(K\) is strictly positive. The quartic \(A\) is recorded
+in Appendix~\ref{sec:polynomials}. Its exact Sturm sign variations at
+\(L\) and \(R\) are both 3. Thus it has no root in the feasible interval,
+and no velocity on this branch survives the sixth derivative.
+
+\paragraph{The branch \(q=0\).}
+Put \(M(t)=4282929t^2-1492992t+6344704\). Here
+\[
+ b^2=\frac{98510}{M(t)},\qquad p^2=-\frac{G(t)}{240M(t)},
+\]
+and the next even derivatives reduce to
+\[
+ I^{(6)}=\frac{B(t)}{116640000000M(t)^2},\qquad
+ I^{(8)}=-\frac{C(t)}{20155392000000000M(t)^3}.
+\]
+Again \(M\) is strictly positive. All odd inertia derivatives on this
+branch vanish: reflection across the horizontal axis reverses the
+initial velocity, and Newtonian uniqueness makes \(I(t)\) an even
+function of time about the initial state. The quartic \(B\) has two
+feasible roots, isolated by the rational intervals
+\[
+ \left(-\frac{659}{349},-\frac{980}{519}\right),\qquad
+ \left(-\frac{691}{441},-\frac{937}{598}\right).
+\]
+These roots give real velocities passing every derivative through
+order seven. However, \(B\) and the sextic \(C\) are coprime.
+A short certificate reduces them modulo 101:
+\begin{align*}
+ \overline B&=-23t^4+3t^3+40t^2-5t-26,\\
+ \overline C&=18t^6-29t^5-3t^4-7t^3-41t^2+29.
+\end{align*}
+Their degrees are preserved, and in \(\mathbb F_{101}[t]\),
+\[
+ S\overline B+T\overline C=1,
+\]
+where
+\begin{align*}
+ S&=-25t^5-47t^4+39t^3+25t^2-45t+20,\\
+ T&=41t^3+27t^2-16t+11.
+\end{align*}
+It follows that \(B\) and \(C\) have no common root over
+\(\mathbb C\), so this branch fails by order eight. Both branches
+are excluded, proving the stated result.
+
+\paragraph{An explicit lower order false lead.}
+Set \(q=0\), \(c=-3b\), and take the positive square roots in
+\[
+ b^2=\frac{98510}{49370041},\qquad
+ p^2=\frac{27079127}{11848809840}.
+\]
+Then the first five inertia derivatives vanish, but
+\[
+ I^{(6)}=\frac{61380737164782664711487}{284298446614573671840000000}>0.
+\]
+The first horizontal distance has derivative \(r_{12}'=2p>0\), so the
+shape is changing. This provides a control beyond the square's
+stretching example.
+
+\subsection{A continuous family of rectangles}\label{sec:family}
+
+\paragraph{Interval result.}
+Let four identical positive masses form a rectangle at an instant, and
+let \(\rho\) be its short side divided by its long side. If
+\[
+ \frac{7399}{10200}\le\rho\le\frac{7599}{9800},
+ \qquad\text{approximately }0.7254\le\rho\le0.7754,
+\]
+no centered real planar velocity makes all eight inertia derivatives
+vanish. Thus a solution with constant inertia cannot pass through any
+rectangle in this interval. This is a calculation with the aspect ratio
+kept symbolic. It covers every real ratio in the interval, including
+irrational ratios.
+
+\paragraph{Parameter and linear reduction.}
+Take half sides \(x=1-u^2\) and \(y=2u\), where \(0<u<1\).
+The half diagonal is \(1+u^2\). For a corner \((X,Y)\), all centered
+velocities again have the form
+\[
+ v(X,Y)=(aX+bY+p\sigma,\;cX+dY+q\sigma),\qquad
+ \sigma=\frac{XY}{xy}.
+\]
+Summing the horizontal, vertical, and diagonal pairs gives
+\[
+ I'=8(x^2a+y^2d),\qquad
+ I'''=-2\left(\frac ax+\frac dy+
+                    \frac{x^2a+y^2d}{(x^2+y^2)^{3/2}}\right).
+\]
+Under \(I'=0\), the two linear conditions have determinant
+\((x^3-y^3)/(xy)\). Hence a nonsquare rectangle requires \(a=d=0\).
+The symbolic force expansion then gives
+\[
+ I^{(5)}=36pq\left(\frac{b}{y^3}+\frac{c}{x^3}\right).
+\]
+All three branches must be retained for a general rectangle. The
+interval proof uses
+\[
+ J=\left[\frac{49}{100},\frac{51}{100}\right]
+\]
+for \(u\). The decreasing function \((1-u^2)/(2u)\) maps \(J\)
+onto the stated interval for \(\rho\).
+
+\paragraph{The branches \(p=0\) and \(q=0\).}
+When \(b\ne0\), set \(t=c/b\) and solve \(I''=I^{(4)}=0\) for
+\(b^2\) and the remaining squared mode. Cramer's numerator for \(b^2\)
+is independent of \(t\) and is nonzero on \(J\). A zero determinant
+therefore makes those original equations inconsistent, rather than
+creating an omitted velocity. Away from that determinant, substitute
+the squared modes into \(I^{(6)}\) and \(I^{(8)}\). Their normalized
+numerators have degrees 4 and 6 in \(t\). The resultants in \(t\) are
+nonzero throughout \(J\). The computation also checks that every
+normalization divisor stays nonzero throughout \(J\).
+
+The two resultants have the following sizes. The interval certificate
+records the large coefficients and isolates their real parameter roots.
+\begin{center}
+\begin{tabular}{c r r}
+\hline
+Branch&Resultant degree in \(u\)&Largest factor degree\\
+\hline
+\(p=0\)&714&347\\
+\(q=0\)&706&347\\
+\hline
+\end{tabular}
+\end{center}
+For \(b=0\), the program separately solves the two initial even
+constraints for \(c^2\) and the remaining squared mode. The determinant
+and the resulting sixth derivative are nonzero on \(J\), excluding
+this case as well.
+
+\paragraph{The mixed branch.}
+Suppose \(pq\ne0\). The fifth derivative forces
+\(c=-x^3b/y^3\). If \(b\ne0\), the seventh derivative factors as
+\(pqb\) times a linear expression in \(b^2,p^2,q^2\). Together with
+\(I''=I^{(4)}=0\), this gives a nonsingular linear system on \(J\).
+Its unique value of \(p^2\) is strictly negative throughout \(J\),
+contradicting real velocities. If \(b=0\), then \(c=0\). Solving the
+first two even constraints for \(p^2,q^2\) gives a nonzero sixth
+derivative on \(J\). This exhausts the mixed branch.
+
+\paragraph{Exact interval verification.}
+Every required sign is certified by integer polynomial arithmetic.
+For a polynomial \(f\) of degree \(n\), the substitution
+\[
+ u=\frac{51z+49}{100(z+1)},\qquad z>0,
+\]
+maps the positive real axis onto the interior of \(J\). The polynomial
+\[
+ [100(z+1)]^n f\left(\frac{51z+49}{100(z+1)}\right)
+\]
+has zero coefficient sign changes for every factor used in the proof.
+Descartes' rule excludes positive roots. Direct checks exclude roots
+at both endpoints of \(J\). Applying this to each numerator and
+denominator fixes the sign of the corresponding rational function.
+In particular, both resultants are nonzero at every real \(u\in J\).
+No sampling argument or floating point estimate is used in this
+interval exclusion.
+
+\paragraph{Exact survey beyond the interval.}
+The general script also checks the following individual geometries.
+The counts list feasible real roots of the sixth derivative after the
+first two even constraints on the chart \(b\ne0\). Zero velocity
+cases and the mixed branch are checked separately. The last column
+is a certified upper bound, not a claim that the listed order is
+minimal.
+\begin{center}
+\begin{tabular}{r r r r}
+\hline
+Side ratio&\(p=0\) roots&\(q=0\) roots&Exclusion by order\\
+\hline
+\(119:120\)&0&0&7\\
+\(20:21\)&0&0&7\\
+\(207:224\)&0&0&7\\
+\(3:4\)&0&2&8\\
+\(8:15\)&0&2&8\\
+\(5:12\)&3&1&8\\
+\(7:24\)&4&0&8\\
+\(9:40\)&4&0&8\\
+\(19:180\)&4&0&8\\
+\(39:760\)&4&0&8\\
+\(199:19800\)&4&0&8\\
+\hline
+\end{tabular}
+\end{center}
+These calculations supply exact controls for the global argument in
+Section~\ref{sec:global}. The symbolic resultants have real zeros
+elsewhere in \(0<u<1\). Those zeros require the separate algebraic
+case analysis developed below. They do not establish counterexamples.
+
+\subsection{Resolving the large algebraic exceptions}\label{sec:exceptions}
+
+Each zero mode resultant has one factor of degree 347 in \(u\).
+Each such factor has 11 real roots in \(0<u<1\), isolated by the
+earlier certificate. At every one of these 22 parameter values, no
+centered real planar velocity makes the first ten inertia derivatives
+vanish. Exchanging the rectangle axes can give two parameter
+descriptions of one shape, so these are not counted as 22 distinct
+aspect ratios.
+
+\paragraph{The tenth derivative test.}
+Let \(H_p\) and \(H_q\) denote the two factors. On the corresponding
+zero mode branch, retain \(t=c/b\) for \(b\ne0\). After solving the
+first two even constraints, clear the common Cramer denominator in
+\(I^{(6)}\) and \(I^{(10)}\). This gives integer polynomials
+\(F_6(u,t)\) and \(F_{10}(u,t)\) of degrees 4 and 8 in \(t\).
+Parameter factors are retained. Set
+\(R_{6,10}(u)=\operatorname{Res}_t(F_6,F_{10})\).
+Exact computations modulo 101 give
+\[
+ \gcd(\overline H_p,\overline R_{6,10,p})=1,\qquad
+ \gcd(\overline H_q,\overline R_{6,10,q})=1.
+\]
+All relevant velocity degrees and the degree 347 parameter factors
+are preserved by reduction. The modular resultants have degrees
+958 and 944 in \(u\), respectively. Explicit Bezout identities are
+stored in the exception certificate. Modular coprimality and
+preservation of the parameter degree imply coprimality over
+\(\mathbb Q\). Hence a root of either \(H\) cannot support a common
+zero of the corresponding sixth and tenth derivative numerators.
+
+\paragraph{Every other velocity case.}
+Before excluding a complete geometry, the calculation checks
+Cramer's constant numerator, all zero velocity determinants, and
+their sixth derivative remainders at every root of the selected
+factor. These are all nonzero. For the other zero mode branch,
+every factor of its earlier resultant is coprime to the selected
+degree 347 factor, and its normalization functions are nonzero
+there. That branch is excluded by order eight.
+
+For the mixed branch with \(b\ne0\), each isolating interval has a
+nonzero linear system determinant and a strictly negative value of
+either \(p^2\) or \(q^2\). Exact polynomial sign certificates on
+those rational intervals exclude real velocities. The mixed case
+\(b=c=0\) has a nonzero sixth derivative remainder, verified by
+polynomial coprimality. Thus every branch is excluded at each of
+the 22 parameter roots.
+
+\paragraph{Completion of the family.}
+The two degree 347 factors are resolved by this calculation. The
+smaller factors and the mixed branch over the rest of the physical
+parameter domain are treated in the following global argument.
+
+\subsection{Every nonsquare rectangle is excluded}\label{sec:global}
+
+\paragraph{Result.}
+For four unit masses at the corners of any nonsquare rectangle,
+there is no centered real planar velocity satisfying
+\[
+ I'=I''=\cdots=I^{(10)}=0.
+\]
+Together with the square result, this proves that a solution with
+constant inertia passing through a rectangular configuration of
+four identical positive masses is a circular rigidly rotating square.
+Scaling the positions, mass, and time transfers the unit calculation
+to every size and identical positive mass.
+
+Every positive rectangle aspect ratio is represented, up to scale,
+by \(x=1-u^2\), \(y=2u\), with real \(0<u<1\). The square is the
+single physical root of
+\[
+ S(u)=u^2+2u-1.
+\]
+Write also
+\[
+ K(u)=u^4-2u^3+2u^2+2u+1
+     =(u^2-u)^2+(u+1)^2>0.
+\]
+The earlier linear constraints force \(a=d=0\) off the square, and
+the fifth derivative splits all velocities into the same three branches.
+
+\paragraph{The mixed branch globally.}
+For \(pq\ne0\), set \(c=-x^3b/y^3\). If \(b\ne0\), the equations
+\(I''=I^{(4)}=I^{(7)}=0\) form a linear system in \(b^2,p^2,q^2\).
+At a singular determinant, the original Cramer numerator is nonzero:
+their numerator polynomials are coprime. Thus the singular system is
+inconsistent. At a nonsingular determinant, substitute its unique
+solution into the sixth and eighth derivatives. Their numerator gcd is
+\[
+ S(u)^2K(u)^2.
+\]
+It has no nonsquare physical root, so those derivatives cannot both
+vanish. If \(b=0\), then \(c=0\). The two initial even constraints
+give a nonsingular system away from the square, and the resulting
+sixth and eighth derivative numerators are coprime. This excludes
+the entire mixed branch by order eight.
+
+\paragraph{The two zero mode branches globally.}
+For \(p=0\) or \(q=0\), consider first \(b=0\). If the squared mode
+system is singular, its determinant numerator and a Cramer numerator
+are coprime, so it is inconsistent. Otherwise, the sixth and eighth
+derivative remainders have coprime numerators. Thus this case is
+excluded throughout the nonsquare physical domain.
+
+For \(b\ne0\), retain \(t=c/b\) and \(X=b^2\). The raw sixth and
+eighth derivative numerators agree with the earlier normalized
+polynomials up to nonzero rational constants. Those constants are
+\((-15,-345)\) for \(p=0\) and \((7,35)\) for \(q=0\).
+Hence their earlier normalization introduces no parameter exceptions.
+The exact resultant factorizations have no physical nonsquare roots
+except the degree 12 and degree 347 factors. All other factors have
+zero coefficient sign changes under \(u=z/(1+z)\), \(z>0\), or are
+the square factor \(S\). The degree 347 factors are excluded by the
+tenth derivative calculation of Section~\ref{sec:exceptions}.
+
+\paragraph{The degree 12 cases without invalid division.}
+At a root of a degree 12 factor \(H\), Cramer's numerator for \(X\)
+vanishes. Instead of dividing by that numerator, use the original
+second derivative to express the remaining squared mode in terms
+of \(X\) and \(t\). Its coefficient is the constant 8. The fourth
+derivative then requires
+\[
+ X D(u,t)=0.
+\]
+Since \(b\ne0\), one has \(X\ne0\), so the quadratic
+\(D=At^2+Bt+C\) must vanish. The sixth and eighth derivatives give
+two polynomial equations in \(X\), of degrees 2 and 3. Their
+resultant in \(X\), denoted \(R(u,t)\), has degree at most 24 in
+\(t\). A fixed sequence of 23 pseudodivision steps gives
+\[
+ A^{23}R(u,t)\equiv L(u)t+M(u)\pmod{D(u,t)}.
+\]
+Any common state must therefore satisfy the necessary condition
+\[
+ N(u)=C L^2-BLM+AM^2=0.
+\]
+The leading coefficient \(A\) is nonzero at all roots of \(H\).
+The computation verifies, modulo 101 with the relevant degrees
+preserved,
+\[
+ \gcd(\overline H,\overline N)=1
+\]
+for both degree 12 factors. The fixed operation sequence ensures
+that reduction modulo 101 commutes with this elimination. Thus
+\(H\) and \(N\) are coprime over \(\mathbb Q\), and no critical
+parameter supports the required velocity. These cases are excluded
+already by order eight.
+
+This exhausts the three velocity branches, including singular and
+zero velocity cases. All rational function denominators are checked
+against the positive pair distances and the explicitly treated
+determinants. The physical domain excludes \(u=0,1\), which would
+give a zero rectangle side. The computation covers every real
+parameter in the open domain, not only rational samples.
+
+\paragraph{Certificate dependencies.}
+The global script reconstructs the raw derivative polynomials and
+checks their constant relation to the base resultant definitions.
+It uses the exact factorization supplied by
+\texttt{rectangle\_symbolic.py}, records the base file's SHA256 hash,
+and performs the remaining eliminations independently. Its optional
+\texttt{-{}-recompute-base-resultants} flag repeats that base
+calculation. This is an exact computational certificate; no
+priority over the literature is asserted.
+The complete output is \texttt{rectangle\_global\_certificate.json}.
+
+\subsection{Reproduction and independent checks}\label{sec:verification}
+
+The script \texttt{rectangle\_pilot.py} constructs the full velocity
+space, performs the reductions, verifies every positivity statement,
+counts roots exactly, and checks both rational coprimality and the
+modular certificate. Its optional \texttt{-{}-certificate}
+argument writes the polynomial coefficients and rational intervals to
+\texttt{rectangle\_certificate.json}. No numerical integration or
+floating point root search enters the exclusion.
+
+The separate module \texttt{taylor\_dynamics.py} expands Newton's
+equations directly. Write
+\(q_i(t)=\sum_n Q_{i,n}t^n\), and let \(S(t)=|q_i(t)-q_j(t)|^2\).
+If \(F(t)=S(t)^\alpha\), its coefficients obey
+\[
+ F_0=S_0^\alpha,\qquad
+ F_n=\frac{1}{nS_0}\sum_{k=1}^{n}
+       ((\alpha+1)k-n)S_kF_{n-k}.
+\]
+Use \(\alpha=-3/2\) for the force. Its coefficient at order \(n\)
+determines \(Q_{i,n+2}\) after division by \((n+1)(n+2)\).
+Inertia derivatives are computed by multiplying the position series.
+Independently expanding the positive potential with \(\alpha=-1/2\)
+checks \(I^{(n)}=2U^{(n-2)}\) for every computed \(n\ge3\).
+
+The script \texttt{rectangle\_family.py} accepts rational half sides
+with rational half diagonal, or rational values of \(u\), and checks
+all three velocity branches. It records both ratio and zero velocity
+cases. Its default survey produces \texttt{rectangle\_survey.json}.
+The script \texttt{rectangle\_symbolic.py} retains \(u\) symbolically,
+computes the resultants, and verifies the continuous interval
+certificate. Its polynomial ring calculation is compared with the
+independent position series implementation at two exact shapes
+through order eight.
+The script \texttt{rectangle\_exceptions.py} computes the derivatives
+through order ten, verifies the modular resultant certificates,
+and checks every velocity case at the isolated roots of the two
+large factors.
+The script \texttt{rectangle\_global.py} completes the rectangle
+classification by treating every remaining parameter and velocity case.
+
+The test suite compares all position coefficients with a known circular
+binary through order eight, compares the first four inertia derivatives
+with the original pair formulas at a rational rectangle state, and
+checks energy conservation through order six at that state. The
+original unequal mass triangle and square controls also remain valid.
+Additional tests check exchange of the rectangle axes, completeness of
+the velocity branches, and rejection of interval certificates containing
+an interior or endpoint root. Both zero mode calculations are also
+compared with independent Newtonian series through order ten. A
+control rejects a genuine common parameter in the modular
+resultant test. Additional controls compare fixed pseudodivision
+with an independent field remainder and reject an unhandled physical
+parameter factor. Fourteen tests pass.
+
+The continuation controls additionally verify the full parallelogram and
+general mass velocity kernels, the rhombus series through order ten,
+the oblique metric at an irrational Cartesian height, and the modular
+rank lifting safeguards. The exceptional configuration controls also
+check the mass transition, critical endpoint, longer surviving
+velocities, and the completed exact CAS basis. Symbolic mass
+specializations agree with separate fixed mass dynamics, and the real
+mean velocity frame includes every angular direction. The complete
+suite has 52 passing tests.
+
+\subsection{Continuation beyond rectangles}
+
+\subsubsection{A homogeneous exclusion certificate}
+
+At a fixed exact geometry, the necessary linear constraints \(I'=I'''=0\)
+usually reduce six centered velocity components to four variables
+\(z=(z_0,z_1,z_2,z_3)\). Let \(F_n(z)\) be a fixed nonzero rational
+multiple of \(I^{(n)}(0)\), with integer coefficients. Homogenize \(F_2\)
+at degree two and \(F_n\), for \(n\ge4\), at degree \(n-2\), using a fifth
+variable \(h\). These are fixed physical degree bounds, even if a leading
+coefficient vanishes upon reduction modulo a prime.
+
+For a chosen degree \(D\), form a matrix whose rows are all monomials
+of degree \(D\) in \((z,h)\). Each column is the coefficient vector of a
+monomial multiple of one homogenized generator, also of degree \(D\).
+If the matrix has full row rank, every degree \(D\) monomial lies in
+the homogeneous ideal. A common projective zero would then have every
+coordinate equal to zero, a contradiction. Thus full row rank excludes
+all complex affine zeros and, in particular, every real initial velocity.
+
+The implementation exhibits a square minor nonzero modulo a prime.
+Because the matrix has integer entries, this minor is nonzero over
+the rationals as well. The saved generators and selected columns allow
+the minor to be reconstructed and checked. This reasoning requires a
+full homogeneous rank witness. An affine unit ideal modulo a prime
+alone is insufficient: \(101x-1\) becomes a unit modulo 101 but has
+the genuine rational root \(1/101\). A test retains this counterexample.
+A deficient modular rank is therefore recorded as unresolved, with
+additional primes tested before drawing any conclusion.
+
+\subsubsection{All nonsquare rhombi}
+
+Set \(x=1-u^2\), \(y=2u\), \(r=1+u^2\), with \(0<u<1\), and take
+\[
+ q_1=(x,0),\quad q_2=(-x,0),\quad q_3=(0,y),\quad q_4=(0,-y).
+\]
+Every centered velocity has the representation used at the square,
+\(v_i=Aq_i+\epsilon_i(p,q)\). The first and third derivatives are
+\[
+ I'=4(x^2a+y^2d),\qquad
+ I'''=-\frac{a}{x}-\frac{d}{y}
+         -\frac{8(x^2a+y^2d)}{r^3}.
+\]
+Their vanishing forces \(a=d=0\) whenever \(x\ne y\). The remaining
+fifth derivative factors as
+\[
+ I^{(5)}=\frac{576pq}{r^7}(L_b b+L_c c),\qquad
+ L_b=y^2(y^2-4x^2),\quad L_c=x^2(x^2-4y^2).
+\]
+Each coefficient can vanish individually at a physical shape, but
+they never vanish together. For \(pq\ne0\), use
+\(b=L_c z\), \(c=-L_b z\), avoiding division by either coefficient.
+For \(z\ne0\), the second, fourth and seventh derivatives give a
+linear system in \(z^2,p^2,q^2\). Its singular case is excluded by
+coprimality of the determinant with an original Cramer numerator.
+After substitution, the sixth and eighth derivative numerators have
+only the square factor in common. The \(z=0\) case is checked directly.
+
+On \(p=0\), eliminate the squared modes with \(t=c/b\) in the chart
+\(b\ne0\). The sixth and eighth numerator resultant has degree 668
+in \(u\). Besides endpoint, square and strictly positive factors, it
+contains a degree 20 factor at which a Cramer numerator vanishes and
+a degree 320 ordinary factor. At the degree 20 factor, retain the
+original equations in \(X=b^2\). Fixed pseudodivision gives a necessary
+polynomial coprime to that factor modulo 101. At the degree 320 factor,
+the sixth and tenth resultant is coprime to it modulo 101. Both
+identities have saved polynomial Bezout witnesses. The \(b=0\) chart
+is checked independently.
+
+Rotation and exchange of the diagonal axes send
+\[
+ u\longmapsto\frac{1-u}{1+u},\qquad
+ (b,c,p,q)\longmapsto(-c,-b,q,-p).
+\]
+The length scale is \(2/(1+u)^2\). Ninety three exact coefficient
+identities through order eight verify this transformation, and
+Newtonian rotation and relabeling equivariance apply at every order.
+The \(q=0\) branch consequently follows from \(p=0\), including its
+tenth derivative test. The file
+\texttt{rhombus\_global\_certificate.json} records every branch and
+parameter factor. Hence every nonsquare equal mass rhombus is excluded
+by the first ten inertia conditions. The square has its separate
+rigid rotation result.
+
+\subsubsection{Constant-inertia parallelogram trajectories}
+\label{sec:parallelogram-orbits}
+
+Suppose the four equal masses are at \(u,-u,v,-v\) with the corresponding
+velocities \(\dot u,-\dot u,\dot v,-\dot v\) at one instant. Central
+inversion with reversal of each opposite pair is a symmetry of the
+equations, so this relation persists. We show that constant inertia in
+this invariant family forces a relative equilibrium. Take each mass to
+be one and put \(s=|u|^2+|v|^2=I/2\).
+
+Use shape sphere coordinates for the parallelogram problem~\cite{jackman-melendez},
+\[
+ X=\frac{|u|^2-|v|^2}{s},\qquad
+ Y=\frac{2u\cdot v}{s},\qquad Z=\frac{2u\times v}{s}.
+\]
+They satisfy \(X^2+Y^2+Z^2=1\) and are unchanged by a common rotation.
+The noncolliding shapes with \(X=0\) are rectangles, since their
+diagonals have equal lengths. The noncolliding shapes with \(Y=0\)
+are rhombi, since their diagonals are perpendicular. Collinear shapes
+lie on \(Z=0\). The potential satisfies
+\[
+ \sqrt{s}\,U=
+ \frac{1}{\sqrt2}\left(\frac1{\sqrt{1+X}}+\frac1{\sqrt{1-X}}\right)
+ +2\left(\frac1{\sqrt{1+Y}}+\frac1{\sqrt{1-Y}}\right).
+\]
+The four omitted collision points on the sphere have \(|X|=1\) or
+\(|Y|=1\).
+
+Constant \(I\) gives \(2T=U\) by the Lagrange--Jacobi identity, so energy
+conservation makes both \(T\) and \(U\) constant. The shape sphere speed
+is also constant. Indeed, if \(L=2(u\times\dot u+v\times\dot v)\), direct
+differentiation of the shape coordinates at constant \(s\) gives
+\[
+ \dot X^2+\dot Y^2+\dot Z^2
+ =\frac{4\left(s(|\dot u|^2+|\dot v|^2)
+              -(u\times\dot u+v\times\dot v)^2\right)}{s^2}
+ =\frac{4(IU-L^2)}{I^2}.
+\]
+At zero shape speed, equality in the angular momentum bound gives
+\(\dot q_i=(L/I)Jq_i\) for every body, hence uniform rotation. It remains
+to treat positive shape speed. The motion extends for all time under
+the constant-inertia hypothesis. The constant positive potential bounds
+each pair distance below by \(1/U\), and constant \(I,T\) bound positions
+and velocities. If the hypothesis holds on an open interval, analyticity
+extends it along the maximal collision-free solution and these bounds
+give completeness in both time directions.
+
+\paragraph{A level arc reaches a rectangle or rhombus.}
+Put \(a=X^2\) and \(b=Y^2\). Write the constant normalized potential as
+\(c=F(a)+G(b)\), with \(F,G\) the first and second even expressions
+above, evaluated at \(X=\sqrt a\) and \(Y=\sqrt b\). The power series of
+\((1+x)^{-1/2}+(1-x)^{-1/2}\) has positive coefficients in powers of
+\(x^2\). Thus \(F',G',F'',G''\) are strictly positive on \([0,1)\),
+and \(F,G\) diverge at one. The minimum level \(F(0)+G(0)\) gives a fixed
+square shape. For a higher level, the positive-quadrant level curve is
+\(b=b(a)\) for \(0\le a\le a_\ast<1\), from \(b(0)\in(0,1)\)
+to \(b(a_\ast)=0\). Implicit differentiation gives
+\[
+ b'=-F'/G'<0,\qquad b''=-\frac{F''+G''(b')^2}{G'}<0.
+\]
+The function \(w(a)=1-a-b(a)\) is strictly convex and positive at both
+endpoints. Its nonpositive set is an interval or is empty. Consequently
+every component with \(w>0\) reaches at least one axis endpoint. This
+is exactly the part of the level curve with \(Z\ne0\).
+
+Suppose a positive-speed orbit avoids both axes. The signs of \(X,Y\)
+are fixed. It must have a point with \(Z\ne0\), because \(w=0\) has at
+most two roots and the collinear points at that level are isolated in
+the sign quadrant. From an interior point of a component of \(w>0\),
+choose the time direction with \(a\) moving toward its axis endpoint.
+While on that branch, \(a\) is a local parameter and its velocity cannot
+vanish at positive shape speed. The arc to the endpoint has finite
+length. Along it, \(\sqrt a\) and \(\sqrt{b(a)}\) are monotone and
+\(\sqrt{w(a)}\) has at most two monotone pieces. Their total variations
+bound the length of the lifted arc on the sphere. The constant positive
+speed therefore reaches the endpoint in finite time, where \(w>0\) and
+one of \(X,Y\) is zero. The rectangle and rhombus exclusions then force
+the relative equilibrium. This contradiction proves Saari's assertion
+for the complete invariant parallelogram family.
+
+\subsubsection{Parallelograms with arbitrary opposite-pair masses}
+\label{sec:opposite-mass-parallelogram}
+
+Consider antipodal pairs $u,-u$ and $v,-v$ of masses $m,m$ and
+$n,n$, respectively, with antipodal velocities within each pair.
+Constant inertia forces a relative equilibrium for every $m,n>0$.
+The proof uses the reduced shape equations on a complex continuation
+of the potential level.
+
+\paragraph{The reduced equation on a potential level.}
+Normalize $I=1$ and put $z_1=\sqrt{2m}\,u$, $z_2=\sqrt{2n}\,v$,
+viewed as complex coordinates. Define the unit shape vector $w=(x,y,z)$
+by $x=|z_1|^2-|z_2|^2$ and $y+iz=2\overline{z_1}z_2$.
+Write $U_0$ for the constant potential and $S=4(U_0-L^2)$ for the
+squared shape speed. The equality $S=0$ forces uniform rotation, so
+assume $S>0$. The potential depends on $x,y$ alone and is
+\[
+ \begin{aligned}
+ U(x,y)&=F(x)+V(x,y),\qquad
+ F(x)=\frac{m^{5/2}}{\sqrt{1+x}}+\frac{n^{5/2}}{\sqrt{1-x}},\\
+ V(x,y)&=2mn\left((f(x)+d y)^{-1/2}+(f(x)-d y)^{-1/2}\right),
+ \end{aligned}
+\]
+where $f(x)=(1+x)/(4m)+(1-x)/(4n)$ and $d=1/(2\sqrt{mn})$.
+In coordinates $x,\phi$ with $y+iz=\sqrt{1-x^2}\,e^{i\phi}$,
+let $\alpha$ be the argument of $z_1$. Direct differentiation gives
+$L=\dot\alpha+(1-x)\dot\phi/2$ and
+$T=L^2/2+|\dot w|^2/8$. Eliminating $\dot\alpha$ in
+$T+U-L\dot\alpha$ at fixed $L$ gives, up to a constant, the reduced
+Lagrangian $|\dot w|^2/8+U+L(1-x)\dot\phi/2$.
+The last term has exterior derivative $-L\,dx\wedge d\phi/2$,
+which is $L/2$ times the oriented area form on the unit sphere.
+Thus the tangential force is four times the sphere gradient of $U$
+plus a magnetic term $b\, w\times\dot w$ with $b^2=4L^2$.
+Its first component gives
+\[
+ \ddot x+Sx-4(1-x^2)U_x+4xyU_y=b(w\times\dot w)_x.       \tag{C}
+\]
+For any local parameter $p$ of the potential level with shape lift $w(p)$,
+set $D=w_p\cdot w_p$, using the bilinear dot product after complexification.
+With $\dot p^2=S/D$, the squared version of (C) is
+\[
+ R^2=4L^2 S M,
+ \quad R=S\left(\frac{x_{pp}}{D}-\frac{x_p D_p}{2D^2}\right)
+              +Sx-4(1-x^2)U_x+4xyU_y,
+ \quad M=\frac{(w\times w_p)_x^2}{D}.                    \tag{D}
+\]
+
+\paragraph{Continuation to imaginary $y$.}
+On the real convex domain $-1<x<1$, $|y|<f(x)/d$, all four
+arguments of inverse square roots are positive. The potential is strictly
+convex there and diverges at the boundary. The $x$ derivatives of $F$
+and the $y$ derivatives of $V$ give a positive definite Hessian because
+each term is a convex function of an affine argument and the arguments
+span both directions. The minimum is unique and lies on $y=0$ by the
+symmetry of $V$. Since the orbit has a changing shape, its level lies
+above the minimum. The level is one connected nonsingular analytic oval,
+as can be seen by following each ray from the minimum to its unique
+intersection with the level. The orbit has a noncollinear open arc by
+Section~\ref{sec:persistent-symmetry}. Its projection to $(x,y)$ there
+is locally a regular parameterized arc of the oval.
+
+Equation (D) holds along the whole oval after clearing denominators.
+Indeed the projected tangent can be taken as $(U_y,-U_x)$, and the lift
+has third component $-(xU_y-yU_x)/z$. Then $D$ and $M$ depend on $z$
+only through $z^2=1-x^2-y^2$, as does the expression for $R$. The
+cleared identity is analytic across $z=0$ and extends from the orbit
+arc along the level. It also extends along any complex continuation
+from that level on the same branches of the potential.
+
+Let $x_a$ be the right intersection of $U(x,0)=U_0$ and let $x_b$
+be the right root of $F(x)=U_0$. The latter exists since $V>0$ on
+the real domain, and $x_a<x_b<1$. In particular $F'(x_b)>0$.
+For each $x\in(x_a,x_b)$ the equation $F(x)+V(x,iY)=U_0$ has a unique
+solution $Y>0$. To see this, use the conjugate principal branches,
+so $V(x,iY)=4mn\,\Re(f(x)+idY)^{-1/2}$ is positive and tends to zero
+as $Y$ tends to infinity. It is strictly decreasing for $Y>0$ since
+$0<\arg(f(x)+idY)<\pi/2$ gives a positive real part for
+$i(f(x)+idY)^{-3/2}$. At $Y=0$ the potential is greater than $U_0$ by
+strict convexity along the real axis and $x>x_a$. At $Y=\infty$ it is
+less than $U_0$, since $x_a$ is between the two roots of $F=U_0$.
+This curve tends to $(x_a,0)$ at one end and to $x=x_b$, $Y=\infty$
+at the other. The derivative with respect to $Y$ is nonzero on the
+open curve. At $x_a$ the real level has $U_x\ne0$, so the curve agrees
+locally with the analytic graph $x(y)$ continued from the real oval.
+Therefore (D) holds on this continuation wherever its denominators
+are nonzero.
+
+\paragraph{The first two coefficients at infinity.}
+Use $Y$ as parameter near infinity and put $t=Y^{-1/2}$.
+The following expansions are analytic in $t$ after the displayed
+powers are extracted. The complex side potential is
+$V(x,iY)=C t+O(t^3)$, with $C=4mn/\sqrt{2d}>0$ independent of $x$.
+The equation $F+V=U_0$ gives
+\[
+ x=x_b+e t+O(t^2),\qquad e=-C/F'(x_b)\ne0.
+\]
+It also gives $U_x=F'(x)+O(t^3)$ and $yU_y=-C t/2+O(t^3)$ by
+partial differentiation at fixed $Y$ or fixed $x$, respectively.
+Write $h(x)=1-x^2$ and $h_b=h(x_b)>0$. Since $z^2=Y^2+h(x)$,
+\[
+ D=\frac{(1+Y^2)x_Y^2-2xYx_Y-h(x)}{Y^2+h(x)},\qquad
+ M=h(x)-\frac{(Y^2+h(x))x_Y^2}{(1+Y^2)x_Y^2-2xYx_Y-h(x)}.
+\]
+These follow by differentiating $w=(x,iY,z)$. Consequently
+$D=-h_bY^{-2}(1+O(t))$, and the first term in $R$ in (D) is
+$-S e t/(4h_b)+O(t^2)$ using $x_Y=-eY^{-3/2}/2+O(Y^{-2})$.
+Also $M=h_b-2x_b e t+O(t^2)$. Abbreviate $X=x_b$ and $P=F'(X)$,
+and write $R=R_0+e R_1 t+O(t^2)$. Then
+\[
+ R_0=SX-4h_b P,\qquad
+ R_1=S-\frac{S}{4h_b}-3U_0-2XP.
+\]
+Here the coefficient before simplification is
+$S-S/(4h_b)-4h_b F''(X)+10XP$, and
+$4h_b F''(X)=3U_0+12XP$ by the two inverse square roots in $F$.
+The constant and linear coefficients in (D) now give
+\[
+ R_0^2=4L^2 S h_b,\qquad h_bR_1=-X R_0.
+\]
+For $L\ne0$ the second equation follows by dividing the linear
+coefficient by $2eR_0$. For $L=0$, identity (D) gives $R=0$ and both
+equations still hold.
+
+Set $A=m^{5/2}/\sqrt{1+X}$, $B=n^{5/2}/\sqrt{1-X}$,
+$\nu=(B-A)/U_0$ and $r=L^2/U_0$. Substitution of $R_0,R_1$ into
+$h_b R_1=-X R_0$ gives $S/4-U_0 h_b-2Xh_b P=0$.
+Using $2h_bP=U_0(X+\nu)$ and $S=4U_0(1-r)$ gives $X\nu=-r$.
+The constant coefficient of (D) reads
+\[
+ \big((1-2r)X-\nu\big)^2=4r(1-r)(1-X^2).
+\]
+Together these identities imply $X^2+\nu^2=2r$ and hence
+$(X+\nu)^2=0$. This forces $P=0$, contradicting $F'(x_b)>0$.
+Therefore the shape speed vanishes, as asserted.
+The expansions and coefficient reductions are checked exactly in
+\path{parallelogram_infinity.py}.
+
+\subsubsection{Skew parallelograms and a rational shape chart}
+
+Write the corners as \(q_{\xi,\eta}=\xi U+\eta V\), with
+\(U=(1,0)\), \(V=(s,t)\), \(t>0\), and \(\xi,\eta\in\{1,-1\}\).
+Every centered velocity is
+\[
+ v_{\xi,\eta}=\xi\alpha+\eta\beta+\xi\eta w.
+\]
+Thus all six components are retained. The first and third derivatives
+constrain only the four components of \((\alpha,\beta)\). Off the
+square, the two constraint rows are independent. Indeed, dependence
+would give a central configuration. Resolving its accelerations along
+the independent side vectors forces equal side lengths and equal
+diagonal lengths, hence orthogonal equal sides. The square is the
+only such parallelogram.
+
+One kernel vector is rotation,
+\(R=(0,1,-t,s)\). A second vector is the signed cofactor vector of
+the three rows consisting of the first derivative row, the third
+derivative row and \(R^{\mathsf T}\). It is orthogonal to \(R\) and
+nonzero off the square. Thus \((\alpha,\beta)=\omega R+\sigma T\),
+with the two components of \(w\) unrestricted, is a complete reduction.
+At \((s,t)=(2/7,15/28)\), tests through order seven give full row rank
+1820 at homogeneous degree 12. The selected integer minor is 75
+modulo 101. Eight exact skew shapes are excluded through order eight.
+
+To avoid irrational Cartesian heights, an additional chart uses a
+fixed oblique basis. Let \(S\in(-1,1)\), \(k>1+|S|\), and put
+\[
+ R_0=\frac{k+(1-S^2)/k}{2},\quad
+ b_0=\frac{k-(1-S^2)/k}{2},\quad
+ g=R_0S,\qquad
+ G=\begin{pmatrix}1&g\\g&b_0^2\end{pmatrix}.
+\]
+The pair half lengths are \(1,b_0,R_0+S,R_0-S\), and
+\(\det G=(R_0^2-1)(1-S^2)>0\). Every nondegenerate parallelogram is
+covered up to similarity: from its diagonal half lengths \(d_+,d_-\),
+take \(S=(d_+-d_-)/2\), \(R_0=(d_++d_-)/2\), \(k=R_0+b_0\).
+For rational \((S,k)\), all force and inertia coefficients are
+rational, even when the Cartesian height \(\sqrt{\det G}\) is irrational.
+The basis is fixed in inertial space, and every scalar product uses
+\(G\). Twelve further skew shapes have exact order eight certificates.
+An independent Cartesian Taylor calculation verifies the oblique
+implementation at an irrational height through order six.
+
+\subsubsection{An open dense exclusion for general shapes}
+\label{sec:generic-shape-exclusion}
+
+The fixed degree homogeneous witness extends beyond parallelograms.
+Use the connected normalized shape chart
+\[
+ P_4=(0,0),\quad P_3=(1,0),\quad P_2=(s,t),\quad
+ P_1=(r,v),\qquad t>0,
+\]
+with all points distinct, and let every mass be positive. Center the
+positions. Take the first three body velocities as six free components
+and set \(v_4=-\sum_{i=1}^3m_i v_i/m_4\). The two linear constraint
+rows, indexed by \(i=1,2,3\) and coordinate \(a\), are
+\[
+ L_{0,ia}=2m_i(P_i-P_4)_a,\qquad
+ L_{1,ia}=2m_i(\ddot q_i-\ddot q_4)_a.
+\]
+Fix two pivot columns and write the corresponding blocks as
+\(L=(A\ B)\), after a fixed column permutation. A kernel matrix is
+\[
+ K=\begin{pmatrix}-\operatorname{adj}(A)B\\
+                 \det(A)\,\operatorname{Id}_4\end{pmatrix}.
+\]
+It obeys \(LK=0\) without division by the pivot
+\(M=\det(A)\). Whenever \(M\ne0\), it has rank four and spans every
+velocity satisfying the necessary linear constraints.
+
+At the equal mass base
+\[
+ (P_1,P_2,P_3,P_4)=
+ ((9/7,15/28),(2/7,15/28),(1,0),(0,0)),
+\]
+the order seven degree 12 matrix has full row rank 1820. Its selected
+integer minor is 20 modulo 101. Fix these columns, the column scales
+of \(K\), and the rational derivative multipliers at this base. Reuse
+these constants throughout the shape and mass chart. The resulting
+minor \(\Delta\) is real analytic everywhere in the chart because
+pair distances and positive mass denominators never vanish. The
+division free definition of \(K\) also remains analytic where \(M=0\).
+
+The product \(\Phi=M\Delta\) is nonzero at the base. The chart is
+connected: its collision subsets have real codimension two. The real
+analytic identity principle therefore makes \(\Phi\ne0\) an open dense
+set. At every such point the complete velocity reduction is valid and
+the homogeneous witness excludes every centered real velocity through
+order seven. The same base belongs to the connected equal mass slice,
+so the open dense conclusion holds separately on that slice.
+The construction and base specialization are verified in
+\texttt{configuration\_generic.py}.
+
+\paragraph{A projective test at noncentral configurations.}
+The kinetic energy constraint gives an equivalent test with four
+homogeneous velocity variables. For the velocity \(v=Kx\) in any
+complete rank-two chart, put \(B=\sum_i m_i|v_i|^2/U(q)\). In each
+derivative equation of order \(n=4,5,6,7\), multiply the piece of
+velocity degree \(j\) by \(B^{(n-2-j)/2}\). Time reversal and the
+degree bound make every exponent a nonnegative integer. The resulting
+four forms have degrees \(2,3,4,5\). Any common real projective direction
+has \(B>0\), so rescaling it by \(1/\sqrt B\) recovers all seven inertia
+conditions. Conversely any velocity satisfying those conditions gives
+such a direction. The resultant of the four forms vanishes precisely
+where there is a complex common projective direction. Its vanishing is
+independent of the basis of the velocity kernel.
+
+At the same exact base point, the degree-11 Macaulay matrix for these
+forms has 364 rows and 589 columns. The verifier reconstructs a full
+row minor of determinant 7 modulo 101. This gives an explicit smaller
+matrix for the open dense argument and a projective system in which to
+study the surviving real directions on the exceptional set.
+
+\paragraph{A uniform bound for the zero-kinetic complex directions.}
+At any real collision-free configuration with positive masses, a
+nonzero complex centered velocity with $B=0$ fails the homogenized
+inertia conditions by order 59. Thus a homogeneous elimination
+through that order has only complex directions that can be rescaled
+to the original kinetic constraint. In particular the velocity fiber
+is finite at every such geometry. The argument uses the separation of
+the homogeneous pieces by velocity degree.
+
+Write $p_e(t)=|(q_i-q_j)+t(v_i-v_j)|^2$ for an edge $e=ij$, using
+the bilinear square over the complex numbers. Each $p_e$ has degree
+at most two and is positive at $t=0$. Let $f_e=p_e^{-1/2}$ be the
+branch positive there. The degree-$k$ velocity part of $I^{(k+2)}$
+is twice the $k$th derivative of $U(q+tv)$ at zero for $k\ge1$.
+In fact $I^{(k+2)}=2(d/dt)^k U$ along Newton's equations. In taking
+each derivative the free advection $v\cdot\partial_q$ raises the
+velocity degree by one, while $F(q)\cdot\partial_v$ lowers it by one.
+At $B=0$ only the top velocity degree survives homogenization.
+
+The analytic germ $g(t)=\sum_e m_i m_j(f_e(t)-f_e(0))$ is a linear
+combination of $1$ and the six $f_e$. Choose a basis of their span
+consisting of $1$ and $\ell\le6$ of the $f_e$. If $g$ is nonzero,
+its zero order is at most $(3\ell^2+\ell)/2$. To see this, write
+$f_e^{(j)}=f_e P_{e,j}/p_e^j$. The recurrence
+\[
+ P_{e,0}=1,\qquad P_{e,j+1}=p_e P_{e,j}'-(j+\tfrac12)p_e'P_{e,j}
+\]
+gives $\deg P_{e,j}\le j$. In the Wronskian expand along the constant
+column. From each remaining column factor out $f_e/p_e^\ell$.
+The polynomial determinant left over has row $j$ of degree at most
+$2\ell-j$ for $1\le j\le\ell$. Its degree is at most
+$(3\ell^2-\ell)/2$. The Wronskian is nonzero: a constant change
+of basis makes the leading Taylor orders distinct, and the leading
+coefficient of the resulting determinant is a nonzero Vandermonde
+determinant times the leading coefficients. All prefactors are
+regular and nonzero at the base. On the other hand, changing the
+basis to contain $g$ shows that the Wronskian vanishes to order
+at least $\operatorname{ord}_0 g-\ell$, because it takes at most
+$\ell$ derivatives in that column. Combining the bounds gives
+$\operatorname{ord}_0 g\le57$. The recurrence and degree counts
+are checked in \path{affine_line_potential.py}.
+
+If the inertia tests through order 59 all vanish at $B=0$, then
+the derivatives through order 57 of $g$ vanish, so the potential
+is constant on the complex affine line. The square-class property
+of Section~\ref{sec:persistent-rank-one} applied to $\mathbb C(t)$
+makes every $p_e$ a square there. Its square root is a polynomial
+of degree at most one, since a reduced denominator of a rational
+square root of a polynomial is constant. Taking $t$ to infinity
+in the potential identity removes all nonconstant-distance terms.
+Positivity at zero then forces every distance to be constant.
+Each $v_i-v_j$ is thus bilinearly orthogonal to the nonzero real
+vector $q_i-q_j$ and has zero square. The orthogonal complement
+of a nonzero real planar vector contains no nonzero complex
+vector of zero square. Hence all relative velocities vanish,
+and centering makes $v=0$, a contradiction.
+
+The projective velocity fiber is closed in the projectivization of
+the centered complex velocity space, using the first and third
+equations as homogeneous linear constraints. Every positive-dimensional
+projective component would meet the hypersurface $B=0$. Since that
+intersection is empty, the fiber is zero-dimensional or empty, and
+therefore finite. For $B\ne0$, each direction gives at most two complex
+velocities after imposing the original kinetic equation $B=1$. This
+argument uses the full centered space and works at rank loss as well.
+It also works over a Zariski open part of the algebraic shape chart
+containing all its real positive-distance shapes. Indeed the projection
+of the projective equations with $B=0$ is closed after restricting
+to the open chart where the coefficients are regular, and that closed
+set misses all the real physical shapes.
+
+The order-seven determinant gives an open dense exclusion in the
+joint mass and shape space. The complete zero set \(\Phi=0\) remains
+unclassified. Separate fixed shape calculations
+exclude a nonparallelogram equal mass example through order eight and
+the same geometry with masses \((1,2,3,4)\) through order eight. All
+these statements concern initial configurations and retain every
+centered real planar velocity.
+
+\paragraph{Continuing calculation.}
+The remaining mathematical target is the exceptional shape set of the
+explicit analytic minors. The rectangle and rhombus subfamilies are
+settled by their separate exact calculations. The complete calculation
+should also receive an independent algebraic audit and a complete
+literature review. The general four body conjecture remains unresolved
+by this note.
+
+\paragraph{Literature and priority.}
+Derivative constraints and algebraic elimination already occur in
+Moeckel's three body proof~\cite{moeckel}. Schmah and Stoica study
+related constraints through generic vector fields and potentials
+using jet transversality~\cite{schmah}. Their genericity statements do
+not by themselves certify this fixed Newtonian rectangle calculation.
+The present computations make no claim of priority. A focused source
+search is not a complete literature review.
+
+\subsection{A structural search inside the exceptional set}
+
+A zero of the chosen analytic minor is not by itself a physical
+candidate. It can arise from a singular pivot, a particular selection
+of columns, or a genuine surviving derivative constraint. We now
+investigate a family for which the initial linear constraints genuinely
+lose rank, independently of the choice of pivot.
+
+Place three unit masses at the equilateral triangle
+\[
+ q_1=(1,0),\quad q_2=(-1/2,\sqrt3/2),\quad
+ q_3=(-1/2,-\sqrt3/2),
+\]
+and put a mass \(\mu>0\) at \(q_4=0\). This is a central
+configuration with \(\ddot q_i=-\lambda q_i\),
+\(\lambda=\mu+1/\sqrt3\). Before reducing velocities,
+\(I'''=-\lambda I'\), so the constraint matrix has rank one and
+every two column pivot vanishes. Thus this entire family lies in
+\(\Phi=0\).
+
+Every centered velocity consists of a linear map on the three outer
+positions plus a common mean. The condition \(I'=0\) removes its
+trace, leaving all five remaining components in
+\[
+ v_i=\begin{pmatrix}a&t-\omega\\t+\omega&-a\end{pmatrix}q_i+(p,q),
+ \quad i=1,2,3,\qquad
+ v_4=-\frac3\mu(p,q).
+\]
+The second derivative is
+\[
+ I''=6\left[a^2+t^2+\omega^2+
+             \left(1+\frac3\mu\right)(p^2+q^2)-\lambda\right].
+\]
+Exact pair differentiation gives
+\[
+ I^{(4)}+\lambda I''=
+ A(a^2+t^2)+B(p^2+q^2)+2C(ap-tq),
+\]
+where
+\[
+ A=3(3\mu+\sqrt3),\quad
+ B=\frac{(\mu+3)(9\mu+9+2\sqrt3)}\mu,\quad C=9(\mu+3).
+\]
+In particular,
+\[
+ AB-C^2=(162-45\sqrt3)\frac{\mu+3}{\mu}(\mu_* -\mu),
+ \qquad \mu_* =\frac{81+64\sqrt3}{249}.
+\]
+Completing two squares shows that for \(0<\mu<\mu_*\), the first
+four inertia conditions force \(a=t=p=q=0\) and
+\(\omega^2=\lambda\). These data determine circular rigid rotation.
+The assertion permits every centered initial planar velocity.
+
+At \(\mu=\mu_*\), the fourth derivative form is semidefinite.
+Its kernel is \(a=-Cp/A\), \(t=Cq/A\). Within this kernel the
+fifth derivative is a nonzero constant times
+\(p(p^2-3q^2)\). A triangle rotation sends each remaining nonzero
+mean velocity direction to \(p=0\), \(q\ne0\). Set
+\(r=\omega/q\) and use the second derivative to solve for \(q^2\).
+The sixth derivative then requires a real zero of a monic quadratic
+whose discriminant is
+\[
+ \frac{71827454494}{22667121}
+ -\frac{13857675767\sqrt3}{7555707}<0.
+\]
+The rational bounds \(433/250<\sqrt3<1733/1000\) certify this sign.
+Consequently the first six conditions force rigid rotation throughout
+the closed mass range \(0<\mu\le\mu_*\), approximately
+\(0<\mu\le0.7705\). The exact identities and all endpoint cases
+are recorded in \path{central_triangle_exception_certificate.json}.
+
+\paragraph{Equal masses and longer surviving velocities.}
+Four equal masses have \(\mu=1>\mu_*\); the fourth derivative form
+then has both signs. The unrestricted calculation retains five velocity
+variables through order ten. Rigid rotations remain exact controls at
+every computed order. The unrestricted exact exclusion below is
+complete through order eight.
+
+There is a useful reversing symmetry sector \(a=p=0\). All odd
+inertia derivatives through order nine vanish identically in this
+sector. If \(q=0\), the fourth condition forces \(t=0\), leaving rigid
+rotation. Otherwise put \(\kappa=t/q\), \(r=\omega/q\). The second
+and fourth conditions become
+\[
+ q^2=\frac{1+1/\sqrt3}{r^2+\kappa^2+4},\qquad
+ (9+3\sqrt3)\kappa^2-72\kappa+72+8\sqrt3=0.
+\]
+After substitution, the sixth, eighth and tenth numerator degrees in
+\(r\) are two, four and six. The sixth and eighth resultant has
+degree six in \(\kappa\) and is coprime to the fourth condition over
+\(\mathbb Q(\sqrt3)\). A saved exact polynomial Bezout identity
+therefore excludes every nonrigid velocity in this sector by order eight.
+
+This exclusion has exact lower order controls. At
+\(\kappa=10-14\sqrt3/3\), the sixth numerator has two real roots in
+\(r\). They define real nonrigid velocities satisfying every condition
+through order seven. Choosing the positive value of \(q\) gives
+\begin{center}
+\begin{tabular}{rrrr}
+\(t\)&\(\omega\)&\(q\)&\(I^{(8)}\)\\\hline
+0.538066&$-0.986276$&0.280667&11604.5\\
+0.805959&$-0.469909$&0.420406&22790.5
+\end{tabular}
+\end{center}
+These decimal values illustrate exact algebraic constructions in
+\path{central_triangle_reversing_certificate.json}. The eighth
+condition excludes both controls. They are finite derivative survivors,
+not constant inertia motions.
+
+\paragraph{Unrestricted exact exclusion.}
+The source \texttt{central\_triangle\_search.py} exports the exact
+unrestricted ideal to Singular. A nonrigid real velocity must have
+\((p,q)\ne0\), because the fourth identity is positive in \(a,t\)
+when \(p=q=0\). A triangle rotation can make \(p\ne0\). Substitute
+\(a=up\), \(t=vp\), \(q=rp\), reduce the higher derivatives by the
+second condition, and divide them by \(p^2\). The resulting system
+also retains the boundary \(p=0\). Two exact standard basis algorithms
+in Singular, applied through order eight over
+\(\mathbb Q(\sqrt3)\), returned the same basis
+\begin{gather*}
+ p,\qquad 3\omega^2-3-\sqrt3,\qquad r^2+1,\\
+ vr-u,\qquad ur+v,\qquad u^2+v^2.
+\end{gather*}
+The positive polynomial \(r^2+1\) excludes every real zero of the
+transformed ideal. Hence every centered real velocity satisfying the
+first eight inertia conditions at this equal mass geometry is a
+circular rigid rotation. A separate exact computation through order
+ten returned the same basis. The real controls through order seven
+show that the order eight cutoff is sharp for this geometry.
+
+The completed exact inputs and outputs are saved in \path{audit/}.
+The source \path{central_triangle_global.py} checks their provenance,
+independent polynomial consistency, and rigid controls. It supports
+full exact replay with \texttt{--recompute}. The result uses exact
+characteristic zero basis computations with reproducible inputs.
+
+\paragraph{A real mean velocity frame and an explicit witness.}
+For a nonzero real mean velocity write
+\(p=\rho\cos\theta\), \(q=\rho\sin\theta\), with \(\rho>0\), and set
+\[
+ a=\rho(X\cos\theta+Y\sin\theta),\qquad
+ t=\rho(Y\cos\theta-X\sin\theta),
+ \qquad b=\rho\cos3\theta,\quad c=\rho\sin3\theta.
+\]
+The triangle symmetry permits exact Fourier reduction to polynomials
+in \(X,Y,b,c,\omega,\mu\), with \(b^2+c^2=\rho^2\).
+The fourth condition becomes
+\[
+ A(X^2+Y^2)+2CX+B=0.
+\]
+Reduction by the second condition and division of the higher
+conditions only by \(\rho^2>0\) give six polynomial generators
+\(F_2,F_4,F_5,F_6,F_7,F_8\). Every real nonrigid velocity maps to
+a zero of these generators. This includes vertical mean velocities;
+there is no division by \(p\). The zero mean case is already rigid.
+
+At \(\mu=1\), a separate exact calculation gives the unit ideal in
+this frame. Six explicit multiplier polynomials \(U_j\) are saved in
+\path{audit/central_triangle_frame_mu_one_identity.json.gz}, satisfying
+\[
+ U_2F_2+U_4F_4+U_5F_5+U_6F_6+U_7F_7+U_8F_8=1
+ \quad\hbox{over }\mathbb Q(\sqrt3).
+\]
+The verifier \path{central_triangle_frame_audit.py} reconstructs the
+generators and checks this identity by rational polynomial arithmetic,
+reducing only by \(h^2=3\). It does not invoke Singular. This supplies
+an explicit arithmetic witness for the equal mass case. It has not
+been formalized in Lean.
+
+\paragraph{Symbolic mass diagnostics.}
+Exact equations over \(\mathbb Q(\sqrt3)(\mu)\) are now generated
+through order ten. The polynomial exporter clears only powers of
+\(\mu\) and nonzero constants. Thus no positive mass is discarded
+in preparing the symbolic input. Independent specialization checks
+use \(\mu=4/5,3/2,2\).
+
+A modular sweep at twelve rational mass ratios above \(\mu_*\)
+finds the order eight \(r^2+1\) obstruction in every sampled case.
+These computations are diagnostic only. In the real frame, a completed
+calculation modulo 101 with \(\mu\) retained as a polynomial variable
+gives a mass eliminator of degree 185 at order eight. Reducing the
+ninth and tenth conditions by this basis and continuing incrementally
+reduces the possible mass factor to
+\[
+ (\mu+3)(\mu+34h),\qquad h^2=3\quad\hbox{in characteristic }101.
+\]
+Here \(34=1/3\) in the finite coefficient field. A direct calculation
+modulo 103 returns the same factor, with \(1/3=-34\). This suggests an
+exact multiplier identity. The modular continuation and its inputs are recorded in
+\path{central_triangle_mass_elimination.json}.
+
+\paragraph{Exact exclusion for every positive central mass.}
+Write \(h=\sqrt3\). On \(Yb\ne0\), set \(u=Yc/b\). Orders two, four,
+and five determine \(b^2,Y^2,Y\omega/b\) in terms of \(X,u,\mu\),
+with nonvanishing denominators on the real chart. The reduced order-six
+condition is quadratic in \(u\). Its resultants with the reduced
+conditions of orders seven through nine give polynomials \(P_7,P_8,P_9\)
+in \(X,\mu\) after removal of factors that are nonzero on this chart.
+Put \(E_j=\operatorname{Res}_X(P_7,P_j)\) for \(j=8,9\). The verifier
+reconstructs these polynomials over \(\mathbb Z[h]/(h^2-3)\) from split
+primes. A bound from the Sylvester determinant fixes every integer
+coefficient once the Chinese remainder modulus exceeds twice the bound.
+
+Let \(M(\mu)\) be the primitive rational norm of the mass polynomial
+obtained from orders four and five on \(Y=0,b\ne0\). The primitive
+gcd of the rational norms of \(E_8,E_9\) is
+\[
+ \mu^{296}(3\mu^2-1)^{231}
+ (2359296\mu^4-1843200\mu^2+390625)M(\mu)^6.
+\]
+The quartic is strictly positive, and \(\mu=h/3\) lies below the
+fourth-order threshold \(\mu_*\). The sole positive root of \(M\) is
+near \(2.604239931\). Specializing at this algebraic mass gives a gcd of
+\(P_7,P_8\) in \(X\) that divides the numerator of \(Y^2\). This
+excludes the main chart.
+
+On \(Y=0,b\ne0\), rational bounds at the same mass certify a positive
+definite sixth-order form after use of order two. On \(b=0,Y\ne0\),
+orders six through eight project to \(\mu=h/3\) among positive masses,
+where the specialized saturated ideal is the unit ideal. On
+\(b=Y=0\), the resultants from orders four, six, eight and ten have
+no common positive mass. The scripts \path{central_triangle_frame_reduce.py}
+and \path{central_triangle_frame_projection.py} replay these checks.
+
+For zero mean velocity, the fourth condition forces \(a=t=0\) since
+\(A>0\), and the second gives \(\omega^2=\mu+1/\sqrt3\). Thus every
+centered real planar velocity satisfying the first ten inertia conditions
+gives circular rigid rotation at this geometry, for every \(\mu>0\).
+The global classification of \(\Phi=0\) remains open.
+
+\subsection{Trajectories with persistent spatial symmetry}
+\label{sec:persistent-symmetry}
+
+We first give a crossing bound that uses only the constant-inertia
+hypothesis and positive masses. A constant-inertia solution is
+complete in both time directions. Indeed \(U\) and \(T\) are constant,
+the pair distances satisfy \(r_{ij}\ge m_i m_j/U\), and \(I,T\) bound
+positions and velocities. Analyticity extends constant inertia from any
+open time interval along the maximal collision-free solution.
+
+\paragraph{A fixed half-plane cannot retain the same bodies.}
+In the center of mass frame, let \(y_i\) be projection onto a fixed unit
+normal. Suppose a nonempty group \(A\) satisfies \(y_i>0\) for \(i\in A\)
+and \(y_j\le0\) for \(j\notin A\) throughout an interval. Write
+\(B=\sum_{i\in A}m_i y_i>0\) and \(M=\sum_i m_i\). The center of mass
+condition gives \(\sum_{j\notin A}m_jy_j=-B\). Internal forces cancel,
+so with \(R\) an upper bound for all pair distances,
+\[
+ \ddot B=-\sum_{i\in A,\,j\notin A}\frac{m_i m_j(y_i-y_j)}{r_{ij}^3}
+ \le -\frac{M}{R^3}B.
+\]
+For example, one may take \(R^2=I\max_{i<j}(m_i^{-1}+m_j^{-1})\).
+Put \(\kappa=M/R^3\). The derivative of
+\(\arctan(\dot B/(\sqrt\kappa B))\) is at most \(-\sqrt\kappa\).
+Since the arctangent takes values in \((-\pi/2,\pi/2)\), such an interval
+has length at most \(\pi\sqrt{R^3/M}\).
+
+\paragraph{Reflection symmetry for arbitrary positive masses.}
+Suppose a trajectory retains a mass-preserving reflection about a
+possibly moving line over an interval. First let its label permutation
+be fixed. The line passes through the center of
+mass. Its angle \(\theta(t)\) can be chosen smoothly using the normal
+through a reflected pair, or using a pair along the line if the bodies
+are collinear. Write \(q_i=R_{\theta}x_i\) so the reflection acts in a
+fixed line on the \(x_i\). The reflected pairs cancel the angular
+momentum of the \(x_i,\dot x_i\) system. Hence \(L=I\dot\theta\), and
+\(\omega=\dot\theta\) is constant when \(I\) is constant. The rotating
+frame equations are
+\[
+ \ddot x_i+2\omega J\dot x_i-\omega^2 x_i
+   =\frac{1}{m_i}\nabla_i U(x).
+\]
+Among these terms, only \(J\dot x_i\) changes sign under the combined
+reflection and label permutation. Thus \(\omega\dot x_i=0\) for every
+body. At \(\omega\ne0\) the shape is fixed in the rotating frame,
+giving a relative equilibrium.
+
+At \(\omega=0\) the reflection line is fixed. The phase state at any
+interior instant is reflection-invariant, so uniqueness preserves the
+same symmetry for the complete solution. Each off-axis body must stay
+on its original side since reaching the axis would collide with its
+reflected partner. This contradicts the half-plane crossing bound.
+If all bodies lie on the fixed axis, the rightmost body stays rightmost
+and has strictly negative axial acceleration bounded away from zero
+by the upper distance bound \(R\). This contradicts bounded motion.
+If the reflection permutation is initially allowed to vary, the
+finitely many closed time sets specifying the permutation cover the
+interval. One has nonempty interior, where the same argument applies.
+
+\paragraph{Consequence for four equal masses.}
+A nonidentity rotational symmetry of a four-body shape has order two,
+three, or four. These are the antipodal parallelogram, centered equilateral
+triangle, and square cases. A persistent symmetry of order two keeps
+both opposite positions and opposite velocities antipodal, so
+Section~\ref{sec:parallelogram-orbits} applies. The other two are central
+configurations covered by Section~\ref{sec:equal-central}. Together
+with the reflection argument this proves that a four-equal-mass
+constant-inertia trajectory with persistent symmetry is rigid.
+
+In fact a nonrigid candidate can have symmetric or collinear instants
+only at isolated times. If such instants accumulate in a collision-free
+interval, either the signed areas of all triangles of bodies vanish
+identically, or a fixed nonidentity permutation preserves all six squared
+pair distances identically. This follows from analyticity and finiteness
+of the permutations. At a noncollinear point the permutation determines
+a unique orthogonal symmetry and its orientation type is locally
+constant. The preceding arguments then force rigid rotation.
+
+\subsection{Rigidity under persistent rank loss}
+\label{sec:persistent-rank-one}
+
+\paragraph{Square classes for the positive potential.}
+Let $F$ be a subfield of the meromorphic germs at a real time $t_0$
+containing $\mathbb C$ and all the squared-distance germs $P_{ij}$.
+Assume the $P_{ij}$ are regular and positive at $t_0$ and use their
+positive analytic square roots. If the Newtonian potential of positive
+masses is constant, every $P_{ij}$ is a square in $F$.
+
+Group the $P_{ij}$ by their classes in $F^\times/F^{\times 2}$, and in
+each class take one representative $P$. For that group the positive
+analytic roots satisfy $\sqrt{P_{ij}}=s_{ij}\sqrt P$ with $s_{ij}\in F$,
+choosing the sign of the square root of $P_{ij}/P$ to be positive at
+$t_0$. The $s_{ij}$ are regular and nonzero there. The group's sum is
+therefore $1/\sqrt P$ times an element of $F$ whose value at $t_0$ is
+the strictly positive sum $\sum m_i m_j/s_{ij}(t_0)$.
+
+Reciprocals of roots from distinct square classes are linearly
+independent over $F$, counting $1$ as the representative for the
+trivial class. Indeed, choose an independent basis of the classes
+generated by the $P_{ij}$ and adjoin their roots in order. Inductively,
+the root monomials form a basis of the extension so far, and its
+automorphisms flip the signs of the generators independently. Any
+square root of a base-field element in this extension is a simultaneous
+eigenvector of the sign flips, since every automorphism must send that
+root to itself or its negative. The monomials have distinct sign
+characters, so the root is a scalar multiple of one monomial. Its square
+class lies in the span of the generators already adjoined. The next
+independent class therefore doubles the degree, and its root adds an
+independent sign flip. This proves the induction and the independence
+claim. The constant potential identity now forces every class to be
+trivial, because each group coefficient is nonzero.
+
+\paragraph{Constant potential for paths with finitely many frequencies.}
+Suppose each Cartesian coordinate of each body is a finite sum of
+exponentials $e^{i\omega t}$ with real frequencies $\omega$. If the
+Newtonian potential is constant on a collision-free interval, then
+every mutual distance is constant. This holds for any number of bodies.
+Choose an integer basis $\Omega_1,\ldots,\Omega_d$ of the free abelian
+group generated by the frequencies. If $d=0$ the paths are constant.
+Otherwise set $Z_\ell=e^{i\Omega_\ell t}$. The squared distances are
+evaluations of Laurent polynomials $P_{ij}(Z)$ obtained by summing
+squares of the Cartesian coordinate differences. Distinct Laurent
+monomials evaluate to distinct frequencies. These exponentials are
+linearly independent by the Vandermonde determinant of their derivatives.
+Thus evaluation embeds $F=\mathbb C(Z_1,\ldots,Z_d)$ into the field of
+meromorphic germs. The square-class argument makes every $P_{ij}$ a
+square in $F$. Consequently every distance is the evaluation of a Laurent polynomial
+$D_{ij}$ with $D_{ij}^2=P_{ij}$. A square root in $F$ lies in the
+Laurent ring because that ring is a unique factorization domain and
+a reduced denominator of the root must be a unit. Choose the positive
+branch at $t_0$. Reality of the evaluated distances and independence of
+the exponentials imply that the coefficients of $Z^k$ and $Z^{-k}$ in
+each $D_{ij}$ are complex conjugates. Choose $\rho\in\mathbb R^d$
+so that different exponents in the support of each $D_{ij}$ have
+different dot products with $\rho$. Along $Z_\ell=e^{s\rho_\ell}$,
+every nonconstant $D_{ij}$ grows in modulus as $s\to+\infty$. Its unique
+highest exponent in $s$ is positive by the symmetry of its support.
+The rational identity $\sum_{i<j}m_i m_j/D_{ij}=U$ then gives $U$ as
+the sum over the constant $D_{ij}$ alone. At $t_0$ every summand has
+positive value. Hence all $D_{ij}$ must be constant, proving the claim.
+
+\paragraph{Application to the four-body force.}
+Let four arbitrary positive masses move in the plane with constant
+inertia. Suppose on an open interval two fixed bodies have
+accelerations $F_1=\lambda q_1$ and $F_2=\lambda q_2$ for a common
+real scalar $\lambda$, in centered coordinates. Then the trajectory
+is a relative equilibrium. The scalar is analytic there, as is seen
+by taking the sum of the corresponding mass-weighted inner products
+with $q_1$ and $q_2$ and dividing by $m_1|q_1|^2+m_2|q_2|^2>0$.
+
+Set $\ell=q_3-q_4$, $r=|\ell|$ and $\beta=m_3^{-1}+m_4^{-1}$.
+Total force and torque vanish, so the two remaining mass-weighted
+residual forces are opposite and parallel to $\ell$. Write them as
+\[
+ m_3(F_3-\lambda q_3)=p\ell,
+ \qquad m_4(F_4-\lambda q_4)=-p\ell.
+\]
+Euler's identity for the potential, differentiation of $U$, and the
+relative equation give
+\[
+ -U=\lambda I+p r^2,
+ \qquad 0=U'=\tfrac12\lambda I'+p\ell\cdot\dot\ell,
+ \qquad \ddot\ell=(\lambda+\beta p)\ell .
+\]
+If $p$ vanishes throughout the interval, then $\lambda=-U/I<0$ is
+constant and all four bodies satisfy the same linear oscillator
+equation. Otherwise restrict to an open subinterval where $p\ne0$.
+There $r$ is constant by the middle identity. The relative equation
+conserves $\ell\wedge\dot\ell$, so $\ell$ rotates uniformly with some
+constant angular speed $\omega$, with $\omega=0$ allowed. Hence
+$\lambda+\beta p=-\omega^2$ on this subinterval. The two linear equations
+for $\lambda,p$ have determinant $\beta I-r^2>0$. Indeed, the
+contribution of bodies 3 and 4 to $I$ is $r^2/\beta$ plus the
+nonnegative inertia of their center of mass, and bodies 1 and 2
+contribute strictly positive inertia.
+
+The linear equations for $q_1,q_2$ and $\ell$ with these constant
+coefficients extend by analyticity to the complete trajectory, using
+the completeness argument in Section~\ref{sec:persistent-symmetry}.
+All positions stay bounded. If $\lambda>0$, the only two-sided bounded
+solutions for $q_1,q_2$ would be identically zero, contradicting
+collision avoidance. If $\lambda=0$ both positions are constant, and
+if $\lambda<0$ they are harmonic. The positions of bodies 3 and 4
+follow from $\ell$ and $m_3q_3+m_4q_4=-m_1q_1-m_2q_2$.
+In every case the coordinates are finite sums of exponentials with
+real frequencies. The constant potential result fixes all mutual
+distances. Centering and the planar distances determine the positions
+locally up to a common rotation on the continuous branch, with
+constant angular speed by $L=I\dot\theta$. This also holds for a
+collinear configuration by choosing an orientation from a pair of
+distinct bodies. Therefore the orbit is a relative equilibrium.
+
+For any given reference pair, the stationary-pair rows in
+Section~\ref{sec:diameter-condition} are proportional precisely when the
+other two bodies satisfy the common-scalar force relation above.
+This equivalence also holds for unequal masses, since the same
+positive mass factors multiply the position and force entries in
+both rows. If a nonrigid constant-inertia orbit exists, the analytic
+minors for each reference pair include a function that is not
+identically zero. Its zero set has no accumulation in finite time.
+The union over the six choices of pair is still locally discrete.
+This conclusion allows isolated rank loss at a pair-distance extremum.
+
+\subsection{Persistent affine dependence and distance motion}
+\label{sec:affine-dependence}
+
+Suppose a constant-inertia planar four-body trajectory of positive
+masses has a fixed nonzero vector $\Delta$ with
+$\sum_i\Delta_i=0$ and $\sum_i\Delta_i q_i=0$ on an open interval.
+Then the motion is a relative equilibrium. We first show that any
+nonrigid candidate forms a parallelogram whose opposite masses match
+throughout the interval. Section~\ref{sec:opposite-mass-parallelogram}
+excludes those motions as well.
+
+\paragraph{An affine model of the motion.}
+The persistent collinear case is covered by
+Section~\ref{sec:persistent-symmetry}. Otherwise choose a noncollinear
+subinterval and take the positions centered. In label space
+$\mathbb R^4$, choose an orthonormal basis of the plane perpendicular
+to $(\sqrt{m_i})_i$ and $(\Delta_i/\sqrt{m_i})_i$. Use the basis
+vectors as the rows of a matrix and divide its $i$th column by
+$\sqrt{m_i}$ to obtain a fixed point $p_i\in\mathbb R^2$. This gives
+\[
+ q_i=A p_i,\qquad \sum_i m_i p_i=0,\qquad
+ \sum_i m_i p_i p_i^{\mathsf T}=\mathrm{Id}_2,\qquad
+ G=A^{\mathsf T}A,\quad \operatorname{tr}G=I .
+\]
+Here $A$ is an invertible real matrix on the subinterval.
+Let $d_{ij}=p_j-p_i$, $s_{ij}=d_{ij}^{\mathsf T}Gd_{ij}$, and
+$c_{ij}=\Delta_i m_j-\Delta_j m_i$. Differentiating the fixed
+relation twice and using Newton's equation gives
+\[
+ \sum_{i<j}c_{ij}d_{ij}s_{ij}^{-3/2}=0.                 \tag{A}
+\]
+The potential is constant by energy conservation and the virial
+identity. If $G$ is constant, all pair distances are constant and
+angular momentum gives uniform rotation. Assume henceforth that $G$
+is nonconstant.
+
+On every nontrivial affine line of positive definite matrices
+with trace $I$, the potential is strictly convex as a function
+of the line parameter. Its second derivative is
+$\tfrac34\sum_{i<j}m_i m_j (s_{ij}')^2 s_{ij}^{-5/2}$.
+The squared-distance map on symmetric matrices is injective.
+In a noncollinear triangle, the two independent edge
+vectors and their difference determine all entries of its
+quadratic form. Thus a nonconstant trajectory $G(t)$ cannot
+lie in an affine line.
+
+\paragraph{Force cancellation at complex infinity.}
+The two coordinates of the trace-$I$ plane satisfy an algebraic
+curve equation. Indeed the potential minus its fixed value is
+a nonzero element of the extension of the plane's rational
+function field obtained by adjoining the square roots of the
+six affine functions $s_{ij}$. It is nonzero by strict convexity.
+Its field norm is a nonzero rational function, and clearing
+denominators gives a polynomial vanishing on the motion.
+Choose an irreducible complex curve factor containing the
+nonconstant real analytic arc. Its function field embeds into
+the meromorphic time germs by evaluation, since distinct
+irreducible plane curves can meet at only finitely many points.
+The square-class property of Section~\ref{sec:persistent-rank-one}
+makes each $s_{ij}$ a square in this field. The potential and
+(A) are therefore rational identities on the curve with the
+branches specified by the positive real distances.
+
+Take an unbounded complex sequence on the affine curve,
+avoiding the finitely many exceptional points of those
+functions. Such a sequence exists by projecting the irreducible
+curve to a nonconstant coordinate and taking roots in the
+other coordinate for arbitrarily large values of the first.
+Pass to a subsequence on which each $s_{ij}$ either diverges
+in modulus or has a finite limit. At least one pair stays
+bounded, since otherwise all terms in the potential would
+tend to zero. Take its direction for the first orthonormal
+axis in the model plane. Its bounded distance square keeps
+$G_{11}$ bounded, the trace bounds $G_{22}$, and consequently
+$|G_{12}|\to\infty$. The bounded edges are precisely the edges
+parallel to one of these two axes. In each direction their
+distance squares divided by $|d_{ij}|^2$ are the same diagonal
+entry of $G$. Their normalized square roots coincide as
+functions because they agree on the positive real arc. A
+diagonal entry for a bounded edge group cannot tend to zero,
+since its positive total coefficient in the potential would
+then give a pole, and the other diagonal entry differs from
+its negative by the nonzero constant $I$. Thus the bounded
+groups have finite nonzero limiting distances. Equation (A)
+at the limit separates the two perpendicular directions.
+For each bounded group of parallel edges it gives
+\[
+ \sum_{ij\ \mathrm{in\ the\ group}}
+          c_{ij}\frac{d_{ij}}{|d_{ij}|^3}=0.            \tag{B}
+\]
+A group satisfying (B) has zero contribution to (A) at
+every real shape of the affine model.
+
+\paragraph{A group containing a collinear triple.}
+If a bounded parallel group contains a collinear triple, its
+three edges comprise the whole group, and the fourth entry
+of $\Delta$ is zero. Write the real triple positions as
+$q_i=q_0+\xi_i u$ and $q_4=q_0+v$ with $u,v$ independent.
+The three $\xi_i$ are distinct. The internal terms of (A)
+vanish by (B), so the cross terms force
+$\sum_i\Delta_i s_{i4}^{-3/2}=\sum_i\xi_i\Delta_i s_{i4}^{-3/2}=0$.
+The kernel of these two rows is the line of the three
+entries of $\Delta$, all nonzero. Hence the three distances
+to $q_4$ agree. Their squares are values of the strictly
+quadratic polynomial $|v-\xi u|^2$ at three distinct
+arguments, which cannot all agree.
+
+\paragraph{A group of two disjoint parallel edges.}
+Label the two edges $12,34$ and place them in the model on
+different horizontal rows. Let the positive lengths be
+$a,b$, with $p_1,p_3$ the right endpoints and $k=a/b$.
+The affine relation is proportional to $(1,-1,-k,k)$.
+Writing $M_A=m_1+m_2$ and $M_B=m_3+m_4$, condition (B) gives
+$M_A=k^3M_B$. The whitening conditions on the $p_i$ make
+each row's barycenter have horizontal coordinate zero.
+Indeed the total first moment in $x$ and the mixed second
+moment in $x,y$ make both row first moments vanish.
+The horizontal coordinates are thus
+$A_1,-A_2,B_1,-B_2$, with
+\[
+ A_1=a m_2/M_A,\quad A_2=a m_1/M_A,\qquad
+ B_1=b m_4/M_B,\quad B_2=b m_3/M_B .
+\]
+Let $h$ be the difference of row heights. Orient the four
+crossing edge vectors consistently between rows and write
+them as $(t_{ij},h)$, where
+\[
+ (t_{13},t_{14},t_{23},t_{24})
+ = (A_1-B_1,A_1+B_2,-A_2-B_1,B_2-A_2).
+\]
+The crossing force coefficients, in the same order, are
+\[
+ m_3+k m_1,\qquad m_4-k m_1,\qquad -m_3+k m_2,\qquad -m_4-k m_2 .
+\]
+A common reversal of the edge vectors has no effect on the
+vanishing force equation.
+
+Only $13$ and $24$ can be vertical. A single vertical edge
+has nonzero force coefficient, contradicting (B) for that
+perpendicular group. If both are vertical then $a=b$ and
+$M_A=M_B$, and the row coordinates give $m_1=m_3$ and
+$m_2=m_4$. Equation (B) on the vertical edges gives $m_1=m_2$.
+This is an equal-mass parallelogram.
+
+With no vertical edge, all four crossing distances diverge.
+Their squares have respective leading terms $2h t_{ij}G_{12}$.
+Divide their inverse cubes by one of them and pass to a
+subsequence. Ratios for equal signs of $t$ tend to nonzero
+real numbers, and ratios for opposite signs tend to nonzero
+purely imaginary numbers. This follows by squaring the ratios
+and using the leading terms. Since the internal group
+cancels identically, the limiting crossing force equation
+separates the positive and negative groups by real and
+imaginary parts.
+
+In a two-and-two split each group consists of two distinct
+directions and includes $13$ or $24$, whose coefficients
+are nonzero. Such a split cannot cancel. In a one-and-three
+split the singleton is $14$ or $23$, so its coefficient must
+vanish. If the other off-diagonal coefficient is nonzero,
+the three remaining crossing vectors span two dimensions
+because at least two with a common endpoint have distinct
+horizontal components and the same vertical component.
+Then (A) forces the three inverse cubes to lie on a fixed
+line through the origin. In particular two nonparallel
+crossing edges have a fixed positive ratio of squared
+distances. The resulting relation is nontrivial on the trace plane.
+Indeed, for nonparallel $d,e$ and $\lambda>0$, the affine function
+$d^{\mathsf T}Gd-\lambda e^{\mathsf T}Ge$ could vanish identically
+only if $dd^{\mathsf T}-\lambda ee^{\mathsf T}$ were a scalar matrix
+with zero scalar, since $I>0$. This is impossible for nonparallel
+edges. The ratio thus confines $G$ to a line, contradicting strict
+convexity.
+Consequently both off-diagonal coefficients vanish.
+They give $m_4=k m_1$, $m_3=k m_2$. Together with
+$M_A=k^3M_B$ this forces $k=1$. The equal parallel edges
+give a parallelogram, and its opposite masses agree.
+
+\paragraph{A group consisting of one edge.}
+For a singleton, (B) gives $\Delta_i/m_i=\Delta_j/m_j$.
+In the mass-normalized label model, the vector
+$e_i/\sqrt{m_i}-e_j/\sqrt{m_j}$ already lies in the
+two-dimensional label plane. It is orthogonal to the
+opposite label-edge vector, hence also to the latter's
+projection, the opposite model edge. The opposite edge
+therefore belongs to the bounded perpendicular group.
+If that group has several edges, the preceding two cases
+apply. If it is a singleton as well, the ratios
+$\Delta_i/m_i$ are constant within each of the two pairs.
+The affine dependence and center-of-mass constraint then
+make both pair barycenters zero.
+
+Relabel these pairs $12,34$ and write the model points as
+$a e_x,-b e_x,c e_y,-d e_y$ for positive $a,b,c,d$, with
+$a/b=m_2/m_1$, $c/d=m_4/m_3$. Only crossing terms remain
+in (A). After removing their common nonzero affine
+multiplier, the two component equations are
+\[
+ \begin{split}
+ m_3(k_{13}-k_{23})+m_4(k_{14}-k_{24})&=0,\\
+ m_1(k_{13}-k_{14})+m_2(k_{23}-k_{24})&=0,
+ \end{split}\qquad k_{ij}=s_{ij}^{-3/2}.
+\]
+At the chosen infinity the internal squares are bounded
+and $|G_{12}|\to\infty$. Dividing by $k_{13}$, the ratios
+for $14,23$ tend to purely imaginary numbers, while the
+ratio for $24$ tends to a nonzero real number $\kappa$
+of modulus $(ac/(bd))^{3/2}$. Taking real parts gives
+$\kappa=m_3/m_4=m_1/m_2>0$. The modulus formula now
+gives $\kappa=\kappa^{-3}$, so both pairs have equal
+internal masses. The model and hence the motion is an
+opposite-mass parallelogram. This exhausts the possible
+parallel groups of four distinct noncollinear model points
+and proves the stated reduction. The finite force and sign
+identities can be replayed with \path{affine_dependence.py}.
+
+\paragraph{Degree of the algebraic squared-distance closure.}
+Let $V$ be the complex Zariski closure of the squared distances
+of a nonrigid constant-inertia trajectory, and let $d=\dim V>0$.
+The closure is irreducible because the trajectory is analytic.
+Its function field embeds in the time germs. The square-class
+property puts the positive distances in this field. Their closure
+$V'$ in distance coordinates maps birationally to $V$ by squaring.
+The projective map given by squaring all homogeneous coordinates
+is finite and agrees with this map on the affine chart. A general
+codimension-$d$ linear section of $V$ consists of $\deg V$ points
+and avoids the exceptional images and infinity. Its preimage is
+the intersection of $V'$ with $d$ quadrics and has the same points
+counted with multiplicity. B\'ezout gives
+$\deg V=2^d\deg V'$~\cite{gathmann}.
+
+The lifted projective closure is preserved by conjugation, since
+the real distance arc is Zariski dense in it. It lies in the
+quadric
+\[
+ \sum_{i<j}m_i m_j r_{ij}^2=MI r_0^2,
+\]
+where $r_0$ is the homogenizing coordinate and $M$ is the total mass.
+At infinity, $r_0=0$, this quadric has no real projective point.
+Intersect $V'$ with that hyperplane and with $d-1$ generic real
+hyperplanes. The resulting section has degree $\deg V'$ and consists
+of conjugate pairs with equal multiplicities, so $\deg V'$ is even.
+
+If $\deg V'=2$, its projective span has dimension at most $d+1$
+by the degree bound in the linear span~\cite[Theorem 1.4]{minimal-degree}.
+It cannot have dimension $d$, since the inertia quadric contains
+no entire real affine line. Thus $V'$ is the section of the inertia
+quadric by its real linear span. In the affine span the real section
+is an ellipsoid of positive radius, since it contains the physical
+distance arc. Choose a real two-plane through one physical point and
+the ellipsoid center. On the resulting ellipse every distance has
+the form $c+bZ+\overline b/Z$ with $Z=e^{i\theta}$. The potential
+identity is then rational in $Z$. Taking $|Z|\to\infty$ makes every
+nonconstant-distance term vanish. The constant terms cannot give
+the full potential, since at the physical point the omitted terms
+are positive. Thus $\deg V'\ge4$. In particular $\deg V$ is divisible
+by $2^{d+1}$ and at least $2^{d+2}$. For $d=1$ this says that an
+irreducible squared-distance curve has degree at least eight and
+divisible by four.
+
+\paragraph{Affine dimension of squared-distance motion.}
+For any positive masses let $s$ be the affine dimension of the
+squared-distance orbit, and retain $d$ for the dimension of its
+complex Zariski closure. The determinant of the relative position
+Gram matrix is a polynomial of degree at most three on this affine
+span. If it vanishes identically, then near a noncollinear point
+all the matrices in the span have two positive eigenvalues and
+one zero eigenvalue. They share a kernel, because the midpoint of
+two such matrices with different kernels would be positive definite.
+The common kernel gives a fixed affine dependence and hence rigidity.
+Persistent collinearity already implies rigidity.
+
+Otherwise the determinant gives a nonzero cubic constraint in the
+span, so $s\ge d+1$. If $s=d+1$, $V$ is a hypersurface component of
+that constraint and has degree at most three, contrary to the degree
+bound. Thus any nonrigid orbit must have $s\ge d+2$. The inertia
+identity gives $s\le5$, so $d\le3$, and $d=3$ requires the full
+affine inertia hyperplane. In particular an orbit with one fixed
+pair distance has $d\le2$, and three fixed pair distances force
+rigidity because they leave at most two affine dimensions. In an
+affine three-dimensional span, an additional quadratic equation
+that cuts the Gram surface properly gives degree at most six,
+again too low to support a nonconstant squared-distance curve.
+
+\paragraph{Possible dimension three at equal masses.}
+Take the common mass as the unit of mass. The third algebraic dimension is possible only at
+finitely many algebraic values of the scale-invariant potential
+$\sqrt I U$.
+To see this, consider the normalized Cartesians of
+Section~\ref{sec:generic-shape-exclusion} and adjoin the positive
+normalized distances. Their complex Zariski closure is irreducible
+and has dimension four. Indeed the open real Cartesian chart is
+connected, the positive roots are analytic there, and the distance
+coordinates are algebraic over the four Cartesians. All nonrigid
+states satisfy the determinant equation $\Phi=0$ from that section.
+Clearing the collision-free denominators gives an algebraic zero set
+of dimension at most three, since the exact base makes $\Phi$ nonzero.
+The chart closure is a component of the four-Cartesian distance-root
+equations, whose projection to the Cartesians is finite. These equations
+and the cleared determinant have rational coefficients, so their
+components are defined over the algebraic numbers.
+
+For any nonrigid orbit relabel the equal masses so the Cartesian
+triple used in the chart is noncollinear on an open time interval.
+On that interval its squared distances are algebraically equivalent
+to the normalized data. The data are algebraic over the squared
+distances, and the original scale is recovered from the fixed inertia.
+Thus the orbit closure has dimension $d$ in this chart as well. If
+$d=3$, it is a component of the zero set above. The rational function
+$I(z)U(z)^2$ on that component takes the constant value $IU^2$ of
+the orbit, since the orbit is dense in its closure. There are only
+finitely many three-dimensional components, so this gives only
+finitely many eligible values, all algebraic. Their classification
+requires identifying the components on which the function is constant.
+
+The finite velocity fibers through order 59 of
+Section~\ref{sec:generic-shape-exclusion} also bound the dimension
+of the lifted phase locus. Over the open chart with finite fibers,
+take the projective velocity equations and add $\Phi=0$ on the base.
+The resulting locus has dimension at most three. A nonrigid orbit
+with $d=3$ is Zariski dense in a three-dimensional component of this
+locus, because its projection already has dimension three. In the
+unit-distance chart let $L_z(v)$ be the angular momentum form at
+a centered velocity representative $v$. Homogenization and Newtonian
+scaling give the two rational invariants on the phase locus
+\[
+ I(z)U(z)^2=IU^2,
+ \qquad \frac{L_z(v)^4}{B(v)^2 I(z)}=\frac{L^4}{I}
+\]
+on the orbit. These rational functions must both be constant on its
+component. Consequently only finitely many algebraic pairs of
+$\sqrt I U$ and $L/I^{1/4}$ can occur for a dimension-three equal-mass
+orbit. This restricts the highest-dimensional branch to finitely many
+conserved levels and leaves the lower-dimensional branches to be
+analyzed separately.
+
+\paragraph{Relative periodicity in algebraic dimension one.}
+For any positive masses, a nonrigid constant-inertia orbit with a
+one-dimensional squared-distance closure is periodic up to common
+rotation. Use the unit-distance phase chart of
+Section~\ref{sec:diameter-condition}, retaining the geometry, the
+scaled relative velocities, and the normalized reciprocal distances.
+The Cartesians are algebraic over the original squared distances,
+since the relative Gram matrix in the unit-separation frame determines
+them up to reflection. The normalized reciprocals are algebraic as
+well, so the geometric projection has algebraic dimension one. At each real
+geometry the finite-fiber result of
+Section~\ref{sec:generic-shape-exclusion} allows only finitely many
+centered scaled velocities satisfying the first 59 inertia conditions.
+The corresponding algebraic phase equations have finite fibers over
+the open set containing the real chart, including after the kinetic
+equation fixes the scale of each velocity direction. Hence the complex
+closure of the normalized phase orbit is an irreducible curve.
+
+The closure of the real normalized trajectory in phase space is
+compact. The positive constant potential bounds all physical pair
+distances away from zero, while the fixed inertia and kinetic energy
+bound positions and velocities. The normalization by one pair distance
+therefore preserves boundedness and collision avoidance. The real
+closure is invariant under the reduced flow by continuous dependence.
+It has no stationary states. A stationary reduced state on a
+constant-inertia orbit gives fixed distances and uniform rotation.
+Such a state has $L^2=IU$, whereas the conserved quantities of the
+nonrigid orbit satisfy $L^2<IU$ by the angular momentum bound.
+
+The ideal of the phase curve is preserved by the reduced vector
+field. Indeed the derivative of each polynomial vanishing on the
+orbit also vanishes there, and the orbit is Zariski dense in the
+phase curve. For a finite generating set of the ideal, the generator
+values along the local flow solve a homogeneous linear system. Thus
+the flow and its inverse preserve the curve near physical points.
+Its singular set is finite
+and preserved by these local isomorphisms, so every singular point
+in the real orbit closure would be stationary. Thus the real closure
+lies in the smooth real locus of a curve, where the vector field is
+nonzero. The flow through each of its points contains an open arc,
+so the compact connected closure is a one-dimensional manifold
+without boundary. It is a circle, and the nonvanishing flow on it
+is periodic in the reduced time.
+
+The reference distance is a positive periodic function of the
+reduced shape, since its scale is recovered from the fixed inertia.
+Converting the reduced period to physical time gives a fixed positive
+time shift. The reference frame advances by the same rotation over
+each such shift. Consequently the physical positions and velocities
+repeat up to that common rotation.
+
+\subsection{Polynomial flow for the remaining configurations}
+\label{sec:gram-flow}
+
+Let \(X,V\) have columns \(q_b-q_4,v_b-v_4\) for \(b=1,2,3\). Use the
+Gram blocks \(G=X^{\mathsf T}X\), \(C=X^{\mathsf T}V\), and
+\(K=V^{\mathsf T}V\). Set \(e_{ij}=e_i-e_j\) for the coordinate basis
+\(e_1,e_2,e_3\) and \(e_4=0\), so \(q_i-q_j=Xe_{ij}\). Adjoin one variable
+\(r_{ij}=1/|q_i-q_j|\) per pair. Define the matrix \(A\) by
+\[
+ A_{\cdot b} = \sum_{i<j} r_{ij}^3 e_{ij}
+ \left[m_i(\delta_{jb}-\delta_{j4})-m_j\delta_{ib}\right],
+ \qquad b=1,2,3.
+\]
+The Newtonian equation for the relative columns is \(\dot V=XA\). Thus
+the shape and velocity products satisfy the polynomial equations
+\[
+ \begin{split}
+ \dot G &= C+C^{\mathsf T},\qquad \dot C=K+GA,\\
+ \dot K &= A^{\mathsf T}C+C^{\mathsf T}A,\qquad
+ \dot r_{ij}=-r_{ij}^3 e_{ij}^{\mathsf T}C e_{ij}.
+ \end{split}
+\]
+Require \(r_{ij}>0\), \(r_{ij}^2 e_{ij}^{\mathsf T}G e_{ij}=1\), and
+\[
+ \Gamma=\begin{pmatrix}G&C\\C^{\mathsf T}&K\end{pmatrix}\succeq0,
+ \qquad \operatorname{rank}\Gamma\le2.
+\]
+The Gram factorization gives exactly real planar positions and
+velocities modulo a common orthogonal transformation. The rank and
+positivity constraints can be imposed by the \(3\times3\) minors and
+the principal minors of sizes one and two. If
+\(B=\left(\begin{smallmatrix}0&A\\1_3&0\end{smallmatrix}\right)\), then
+\(\dot\Gamma=B^{\mathsf T}\Gamma+\Gamma B\), which preserves rank and
+positive semidefiniteness by congruence. The reciprocal-distance
+constraints are invariant under the displayed polynomial flow as well.
+
+For \(M=\sum_i m_i\), put
+\(W=M\operatorname{diag}(m_1,m_2,m_3)-mm^{\mathsf T}\) with
+\(m=(m_1,m_2,m_3)^{\mathsf T}\). Centering gives
+\(MI=\operatorname{tr}(WG)\) and \(2MT=\operatorname{tr}(WK)\). The
+two-dimensional scalar product identity for cross products gives
+\[
+ M^2 L^2=\operatorname{tr}(GWKW)-\operatorname{tr}(CWCW).
+\]
+Writing \(D\) for the derivative along the polynomial vector field, the
+virial identity on the physical constraints gives
+\[
+ D^2(MI)=2\bigl(\operatorname{tr}(WK)-MU\bigr),\qquad
+ D^n(MI)=2M D^{n-2}U\quad(n\ge3),\qquad
+ U=\sum_{i<j}m_i m_j r_{ij}.
+\]
+The verifier \path{gram_flow.py} checks these identities and conservation
+of energy and \(L^2\) with symbolic masses. It also reproduces every
+coefficient of the saved inertia equations at the equal-mass skew base
+through order seven, at an unequal-mass example through order eight,
+and at the equal-mass central triangle through order eight.
+
+\paragraph{A smaller chart for noncollinear states.}
+If the first two relative positions are independent, take them as the
+columns of a moving basis \(S\). Write \(X=SP\) and \(V=SQ\), where
+\(P=(1_2,\alpha)\) and \(Q=(\beta_1,\beta_2,\beta_3)\). Let
+\(g=S^{\mathsf T}S\) and \(E=(\beta_1,\beta_2)\). The equations become
+\[
+ \dot g=E^{\mathsf T}g+gE,\qquad
+ \dot\alpha=\beta_3-E\alpha,\qquad
+ \dot Q=PA-EQ.
+\]
+The reciprocal equations use \(C=P^{\mathsf T}gQ\). This chart needs
+17 state variables, comprising three coefficients of \(g\), two of
+\(\alpha\), six of \(Q\), and six reciprocals. The inequalities
+\(g_{11}>0\) and \(\det g>0\) give exactly the physical planar Gram
+matrices in the chart. Permuting which relative positions form the
+basis covers all noncollinear configurations. The full Gram system also
+covers collinear states. The verifier checks that the chart reproduces
+the full Gram vector field by polynomial substitution with symbolic masses.
+
+\paragraph{Eliminating the common rotation.}
+At a noncentral configuration the first and third derivative constraints
+give a four-dimensional velocity kernel. It contains \(Jq\), the
+infinitesimal common rotation, because \(I,U\) are rotation-invariant.
+Write \(v=\omega Jq+\eta\) with \(\eta\) mass-orthogonal to \(Jq\).
+The shape velocity \(\eta\) has three coordinates. Let \(f_i=\ddot q_i\)
+and \(\|v\|_m^2=\sum_i m_i|v_i|^2\). Using the kinetic energy substitution
+of the projective test, the homogeneous form for \(I^{(4)}/2\) is
+\[
+ H_4(v)=D_q^2U[v,v]+\frac{\|v\|_m^2}{U}\|f\|_m^2.
+\]
+Rotation invariance and homogeneity give \(D_q^2U[Jq,Jq]=-U\).
+Therefore \(H_4=A\omega^2+2B(\eta)\omega+C(\eta)\), where
+\[
+ A=\frac I U\,\big\| f+(U/I)q\big\|_m^2>0
+\]
+at every noncentral configuration. This follows from
+\(\langle q,f\rangle_m=-U\). In particular any nonzero solution of
+the homogeneous equations has \(\eta\ne0\).
+
+Divide each of \(H_5,H_6,H_7\) by \(H_4\) in the spin variable, leaving
+the linear remainders \(P_j(\eta)\omega+Q_j(\eta)\). The division uses
+only powers of the strictly positive \(A\) as denominators. The six
+projected equations are
+\[
+ \begin{split}
+ P_iQ_j-P_jQ_i&=0,\qquad 5\le i<j\le7,\\
+ A Q_j^2-2B P_j Q_j+C P_j^2&=0,\qquad 5\le j\le7.
+ \end{split}
+\]
+If some \(P_j\ne0\), these equations are equivalent to a common root
+with \(\omega=-Q_j/P_j\). If every \(P_j=0\), they force all \(Q_j=0\).
+In that case a complex spin always exists, and a real spin exists
+precisely if \(B^2-AC\ge0\). The projected shape direction is thus on
+\(\mathbb{RP}^2\), with the real discriminant test in the last case.
+
+At the original skew base, the asymmetric co-circular equal-mass
+example, and the same asymmetric shape with masses \((1,2,3,4)\),
+the degree-12 homogeneous matrices for these equations have 91 rows
+and 113 columns. The exact full row minors are respectively \(93,17,35\)
+modulo 101. The verifier \path{spin_projection.py} reconstructs the
+underlying derivatives and spin coefficients. This gives order-seven
+exclusion at all three examples and a smaller projective problem for
+the exceptional shapes.
+
+\paragraph{Finite derivative conditions.}
+Scaling sets \(I=1\) on a constant-inertia orbit. The unresolved
+algebraic feasibility problem is then to impose the Gram and distance
+conditions, \(D^j I=0\) through a finite order, and
+\( (MI)(2MT)-M^2L^2>0\). On \(I''=0\) the last expression is
+\(M^2(IU-L^2)\), the shape-motion term. A real exclusion for this system
+would force rigid rotation for the masses covered by that exclusion.
+
+For four equal masses it suffices to exclude states whose positions are
+noncollinear and have no spatial symmetry. Any nonrigid trajectory has
+such a state by Section~\ref{sec:persistent-symmetry}. Noncollinearity is
+the strict positivity of the sum of the principal \(2\times2\) minors
+of \(G\). For symmetry, write \(s_{ij}=e_{ij}^{\mathsf T}G e_{ij}\) and
+require strict positivity of
+\[
+ A_\sigma=\sum_{i<j}(s_{ij}-s_{\sigma(i)\sigma(j)})^2
+\]
+for every nonidentity label permutation \(\sigma\). It suffices to use
+permutations of prime order, because any nonidentity subgroup of the
+permutation group contains such an element. Inverse permutations give
+the same sum. Thus nine order-two and four order-three tests suffice.
+The Singular export supplies these polynomial inequalities alongside the
+physical constraints.
+
+There is a finite set of derivatives sufficient to characterize
+constant inertia. Adjoin \(MI-M\) and successive derivatives of \(MI\)
+to the ideal of Gram rank and reciprocal equations. The ascending
+chain of ideals stabilizes in the polynomial ring, even with the masses
+retained as variables. Once the next derivative is in the current
+ideal, differentiation preserves the ideal. The Gram-minor equations
+have this property by the block congruence equation, and the reciprocal
+equations are invariant. At such a stabilization order the physical
+real zero set is invariant under the flow. This gives a finite exact
+test in principle, with the stabilization order and real exclusion
+still to be determined in the unrestricted problem.
+
+\subsection{The normalized phase chart and stationary-pair constraints}
+\label{sec:diameter-condition}
+
+Use the separation \(\rho=|q_3-q_4|>0\) as the length unit and let \(R\)
+send \(e_x\) to \((q_3-q_4)/\rho\). Define the dimensionless positions and
+velocities by \(z_i=R^{\mathsf T}(q_i-q_4)/\rho\) and
+\(w_i=\rho^{1/2}R^{\mathsf T}(v_i-v_4)\). Thus \(z_3=e_x\) and
+\(z_4=w_4=0\). Write \(w_3=(\sigma,\gamma)\) and use the time variable
+\(d\tau=\rho^{-3/2}dt\). Then \(\rho^{-1}d\rho/d\tau=\sigma\), and the
+angle of \(R\) has derivative \(\gamma\) in \(\tau\). With \(F_i(z)\) the
+Newtonian acceleration at the normalized positions, the chart satisfies
+\[
+ \frac{dz_i}{d\tau}=w_i-\sigma z_i-\gamma Jz_i,\qquad
+ \frac{dw_i}{d\tau}=F_i(z)-F_4(z)+\tfrac12\sigma w_i-\gamma Jw_i.
+\]
+Adjoin the five remaining reciprocal distances \(r_{ij}\) with
+\(r_{ij}^2|z_i-z_j|^2=1\) and \(r_{ij}>0\). Their rates are
+\(\sigma r_{ij}-r_{ij}^3(z_i-z_j)\cdot(w_i-w_j)\), which preserve the
+distance equations. There are ten phase coordinates and five reciprocal
+distances. The chart includes collinear states.
+
+Write \(i_n(z,w)\) for the physical-time inertia derivative evaluated
+with initial data \((z,w)\), using the center of mass to define inertia.
+Newtonian scaling gives \(I^{(n)}=\rho^{2-3n/2}i_n\) at the original
+state. For the derivative \(\mathcal D\) along the chart flow, this yields
+\[
+ i_{n+1}=\mathcal D i_n+(2-3n/2)\sigma i_n.
+\]
+The file \path{normalized_flow.py} checks the flow identities with
+symbolic masses and exports the equal-mass equations. The export uses
+the potential derivative recurrence for orders three and above.
+
+\paragraph{The diameter on an orbit closure.}
+On a constant-inertia orbit, the complete centered phase trajectory
+has compact invariant closure. The bounds in
+Section~\ref{sec:persistent-symmetry} keep its closure collision-free.
+The quantity \(IU-L^2\) is constant and positive for a nonrigid orbit.
+Indeed equality would give a pure rotation velocity, and the fourth
+derivative condition would force a central configuration by the
+strictly positive spin coefficient at every noncentral shape. The
+virial constraint then gives the circular speed and uniqueness gives
+the relative equilibrium. In particular every state in the closure
+of a nonrigid orbit has a positive shape-motion term.
+
+Choose a phase state and a pair attaining the largest of the six
+distances over the entire closure. Label the pair \(3,4\). The complete
+trajectory through that state stays in the closure, so that pair's
+distance has zero first derivative and nonpositive second derivative.
+In the normalized chart these conditions give
+\[
+ \sigma=0,\qquad |z_i-z_j|^2\le 1\ (i<j),\qquad
+ (F_3-F_4)_x+\gamma^2\le 0.
+\]
+The last expression is \(\rho^2\,d^2\rho/dt^2\). This selects a
+feasibility problem with nine free phase coordinates, five positive
+reciprocals, and the inertia derivative constraints. In the equal-mass
+case a single choice of reference pair suffices by relabeling. With
+fixed unequal masses one must allow every reference pair. The diameter
+state can have spatial symmetry, so the strict asymmetry inequalities
+of the preceding section are unnecessary for this test.
+
+\paragraph{Two shape velocity coordinates on the regular branch.}
+Use unit masses in the unit-distance chart and set \(\sigma=0\). Write
+the relative velocity as \(w_i=\gamma Jz_i+\eta_i\), where
+\(\eta_3=\eta_4=0\). This is a gauge for the shape velocity and does
+not require mass orthogonality to common rotation. The first and
+third inertia constraints annihilate the common rotation. On the
+four components of \((\eta_1,\eta_2)\), their rows, up to factors of
+two, are
+\[
+ (z_1-\bar z,z_2-\bar z),\qquad (F_1,F_2),
+\]
+where \(\bar z\) is the center of mass and the \(F_i\) are the
+accelerations. The first row is nonzero because bodies 1 and 2 are
+distinct. When the rows are independent, any nonzero two-column
+minor gives a complete chart with two free shape velocity coordinates
+\((a,b)\) and the spin \(\gamma\). If the rows are dependent, there
+are three free shape velocity coordinates. The rank-one branch
+can occur only at isolated times on a nonrigid candidate orbit by
+Section~\ref{sec:persistent-rank-one}. A single diameter extremum can
+still lie on this branch.
+
+At fixed geometry put \(K=\sum_i|w_i-\bar w|^2\) and
+\(g=K/U\). Use the Taylor coefficients of the potential for the
+equation \(q''=gF(q)\), holding \(g\) constant during the Taylor
+expansion. Since \(g\) is quadratic in the initial velocities, the
+coefficient of order \(n-2\) is a homogeneous form of degree
+\(n-2\) in velocity. These forms are equivalent to the higher
+inertia constraints in real projective velocity directions.
+Indeed, each nonzero real direction has \(K>0\) and can be rescaled
+to \(K=U\), where \(g=1\) and the virial equation holds. The diameter
+curvature bound in these homogeneous variables is
+\[
+ U\gamma^2+(F_3-F_4)_x K\le0.
+\]
+
+At a noncentral configuration the homogeneous fourth equation has
+the form \(A\gamma^2+M(a,b)\gamma+C(a,b)\), with \(A>0\) by the
+spin coefficient calculation of Section~\ref{sec:gram-flow}. The
+gauge changes only the mixed and shape coefficients. A nonzero
+admissible direction has \((a,b)\ne(0,0)\). Thus on the regular
+branch the entire real velocity search reduces to a single
+projective slope and the two possible roots for spin. Alternatively
+one can reduce the higher forms modulo the fourth equation and
+test the resulting binary polynomial relations, including the
+real discriminant and curvature checks. In the rank-one branch the
+same argument with three shape coordinates gives a projective plane.

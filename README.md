@@ -1,5 +1,7 @@
 # Saari's conjecture for four bodies
 
+This branch prepares Paper 1 from the frozen degree-twelve snapshot. See [the paper build and proof replay instructions](paper1/README.md). The research notes below describe the source calculations retained for reproducibility.
+
 Can four gravitating bodies with positive masses continually change shape while their moment of inertia stays constant? The long term target is the planar Newtonian problem. The complete family calculations now cover **every rectangle and every rhombus with four identical positive masses**, permitting all centered planar velocities.
 
 At every nonsquare shape in either family, no centered real planar velocity satisfies all ten inertia derivative conditions. At the square, the first four derivatives force circular rigid rotation. Consequently, a solution with constant inertia passing through either family must be a uniformly rotating square. A separate explicit analytic determinant excludes an open dense set of general equal mass shapes through order seven, and an open dense set in the joint space of shapes and positive masses. Its exceptional zero set is unclassified. The general four body conjecture remains unresolved, and no priority claim is made.
