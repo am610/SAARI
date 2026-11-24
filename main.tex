@@ -40,8 +40,8 @@ For arbitrary positive masses, persistent rank loss in the
 stationary-pair velocity constraints also forces a relative equilibrium.
 For any positive masses, a constant-inertia orbit is rigid if it has a
 fixed affine dependence or if its squared distances span at most two
-affine dimensions. It is also rigid if two distances between disjoint
-pairs are fixed. The invariant parallelogram result permits any
+affine dimensions. It is also rigid if any two distinct pair
+distances are fixed. The invariant parallelogram result permits any
 positive masses that match across each opposite pair.
 Any irreducible algebraic curve carrying a nonconstant squared-distance
 orbit has degree at least eight and divisible by four.
@@ -2568,6 +2568,172 @@ $|X|^{-1/2}$ in the crossing potential, which the bounded part
 cannot cancel. This contradicts constancy of $U_\times$ and completes
 the proof. The identities in the rod reduction and the force balances
 are checked exactly in \path{fixed_disjoint_pairs.py}.
+
+\section{Two fixed distances with a common endpoint}
+\label{sec:fixed-adjacent-pairs}
+
+Suppose that $|q_2-q_1|=a$ and $|q_3-q_1|=b$ are fixed on a planar
+constant-inertia trajectory of four positive masses. The trajectory
+is a relative equilibrium. Together with
+Section~\ref{sec:fixed-disjoint-pairs}, this settles the case of any
+two fixed pair distances.
+
+\paragraph{Complex shape coordinates.}
+Set $u=q_2-q_1$, $v=q_3-q_1$, $M_T=m_1+m_2+m_3$,
+$\mu=M_Tm_4/(M_T+m_4)$, $\alpha=m_2/M_T$, and $\beta=m_3/M_T$.
+Let $w$ be the vector from the center of mass of the triple to $q_4$.
+In the frame aligned with $u$, use circular components with
+$u^\pm=a$, $v^\pm=bX^{\pm1}$ and $w^+=Y$. Thus $X$ is the exponential
+of $i$ times the angle from $u$ to $v$. In these coordinates,
+\[
+ \begin{aligned}
+ s_{23}&=a^2+b^2-ab(X+X^{-1}),\\
+ w^+w^-&=P(X)=P_0+K(X+X^{-1}),\qquad
+ K=\gamma\alpha\beta ab,\quad \gamma=M_T/\mu>1.
+ \end{aligned}
+\]
+The second identity follows by subtracting the triple's internal
+inertia from the fixed total inertia and dividing by $\mu$.
+If $X$ is constant, $s_{23}$ is constant and the three-distance result
+already forces rigidity. Otherwise $P(X)$ is nonconstant and $Y$
+is nonzero as a germ. Write
+\[
+ \begin{aligned}
+ d_j^+&=Y+\alpha_j a+\beta_j bX,&
+ d_j^-&=P(X)/Y+\alpha_j a+\beta_j b/X,\\
+ (\alpha_1,\alpha_2,\alpha_3)&=(\alpha,\alpha-1,\alpha),&
+ (\beta_1,\beta_2,\beta_3)&=(\beta,\beta,\beta-1).
+ \end{aligned}
+\]
+These are the components of $q_4-q_j$, with $s_{j4}=d_j^+d_j^-$.
+The four variable distances have a fixed positive potential sum
+after subtracting the two fixed contributions. The square-class
+property puts the four roots and inverse cubes in the field generated
+by $X,Y$. If $X,Y$ were algebraically independent, the remaining
+potential identity would hold on the full complex coordinate plane.
+Taking $|X|\to\infty$ with $Y$ of order $X^2$ makes all four squares
+diverge and the sum tend to zero, a contradiction. Thus the shape
+arc is algebraic. Choose a pole of $X$ on the smooth projective
+model of its curve and work in a local parameter there.
+
+Write $Y\sim C X^\eta$, where $C\ne0$ and $\eta$ is rational.
+At least one crossing square is bounded, since $s_{23}$ diverges
+and the variable potential is positive and constant. If $\eta>1$,
+each $d_j^+$ grows with $Y$ and $d_j^-$ has nonzero limit
+$\alpha_j a$. If $\eta<1$, each $d_j^+$ grows with $X$ and each
+$d_j^-$ grows with $P(X)/Y$. So $\eta=1$. Put
+\[
+ p_j=C+\beta_j b,\qquad h_j=K/C+\alpha_j a .
+\]
+These are the limits of $d_j^+/X$ and $d_j^-$. A bounded square
+requires $p_j=0$ or $h_j=0$, so the possibilities are
+\[
+ \begin{array}{c|c|c}
+ C & p_j=0 & h_j=0\\ \hline
+ -\beta b & 1,2 & \\
+ -\gamma\beta b & &1,3\\
+ (1-\beta)b & 3 & \\
+ \gamma\alpha\beta b/(1-\alpha)& &2
+ \end{array}
+\]
+The two positive rows coincide precisely when $m_1m_4=m_2m_3$.
+
+In the first row, boundedness of either entry makes $Y+\beta bX$
+bounded, and the resulting two limiting plus components differ
+by $a$. In the second row, boundedness of either entry makes
+$X(P(X)/Y+\alpha a)$ bounded, and the resulting two scaled minus
+components differ by $b$. In each row the bounded entries thus
+cannot both tend to zero. A single vanishing square is impossible
+in any row, since its inverse root would give an uncanceled pole
+of the potential. The only possible simultaneous vanishing occurs
+in the coincident positive rows.
+
+\paragraph{No pole of the angular velocities.}
+For the two fixed rods let $\omega_u,\omega_v$ be their physical
+angular velocities. Write $A_u^\pm=u''{}^\pm/u^\pm$ and
+$A_v^\pm=v''{}^\pm/v^\pm$, using the same rotating frame for both
+numerators and denominators. With $k=s_{23}^{-3/2}$ and
+$k_j=s_{j4}^{-3/2}$, Newton's equations give
+\begin{align*}
+ a A_u^\pm={}&-(m_1+m_2)/a^2
+     +m_3\big((bX^{\pm1}-a)k-X^{\pm1}/b^2\big)
+     +m_4(d_2^\pm k_2-d_1^\pm k_1),\\
+ bX^{\pm1} A_v^\pm={}&-(m_1+m_3)X^{\pm1}/b^2
+     +m_2\big((a-bX^{\pm1})k-1/a^2\big)
+     +m_4(d_3^\pm k_3-d_1^\pm k_1).
+\end{align*}
+Since the rods have constant lengths,
+$A_u^\pm=-\omega_u^2\pm i\dot\omega_u$ and
+$A_v^\pm=-\omega_v^2\pm i\dot\omega_v$.
+The radial sums make the angular speeds algebraic, so we may take
+their physical branches on a finite cover of the curve. All the
+equations continue there with the time derivative specified by
+$\dot X/X=i(\omega_v-\omega_u)$.
+
+Here is a useful consequence at the pole. If an angular speed
+has a pole, take $d>0$ to be the largest pole exponent in powers
+of $X$ and write $\omega_u=c_u X^d+o(|X|^d)$,
+$\omega_v=c_v X^d+o(|X|^d)$, with at least one nonzero coefficient.
+If $A_u^-$ and $A_v^+$ are both $o(|X|^{2d})$, the leading
+coefficients of the angular equations give
+\[
+ d(c_v-c_u)=c_u\quad(c_u\ne0),\qquad
+ d(c_v-c_u)=-c_v\quad(c_v\ne0).
+\]
+Indeed differentiation of the local Puiseux expansions uses
+$\dot X=iX(\omega_v-\omega_u)$. If both coefficients are nonzero,
+they are negatives of one another and $d=-1/2$. If only one is
+nonzero then $d=-1$. Both contradict $d>0$.
+
+At the coincident positive rows, write $Y=CX+B$. Boundedness of
+$s_{34}$ forces $B$ bounded since $d_3^-=a+o(1)$ and
+$d_3^+=B+\alpha a$. Boundedness of $s_{24}$ has the same consequence
+since $d_2^+\sim bX$ and
+\[
+ P(X)/Y-(1-\alpha)a
+ =\frac{P_0-(1-\alpha)aB+K/X}{CX+B}.
+\]
+Thus both squares are bounded. If both vanish, their inverse roots
+must diverge with the same pole order by the potential identity,
+so $k_2,k_3$ have the same pole order. The two large acceleration
+ratios are then
+$A_u^+\sim m_4 bX k_2/a$ and $A_v^-\sim m_4 aX k_3/b$.
+The opposite ratios $A_u^-,A_v^+$ have lower orders since
+$d_2^-=o(1)$ and $d_3^+=o(1)$. The radial sums would give angular
+poles of the same order and the preceding contradiction applies.
+Hence no crossing square vanishes at this pole. All inverse cubes
+are bounded, so $A_u^-,A_v^+=O(1)$. The same angular argument
+shows both angular velocities are bounded. Their derivatives are
+also bounded, by the time derivation and their Puiseux expansions.
+
+\paragraph{The limiting force and potential.}
+Since $A_u^+,A_v^-=O(1)$, divide the plus $u$ equation by $X$,
+and take the limit of the undivided minus $v$ force. The identities
+are
+\[
+ m_4(p_2 k_2^0-p_1 k_1^0)=m_3/b^2,
+ \qquad m_4(h_3 k_3^0-h_1 k_1^0)=m_2/a^2,
+\]
+where $k_j^0$ is zero whenever the square diverges. The first
+negative row has no contribution to the first equation, and the
+second negative row has none to the second. For the positive rows,
+the first requires entry 2 and the second requires entry 3.
+Thus only coincident positive rows could remain. In that case
+$p_2=b$, $h_3=a$, and the two inverse cube limits are
+$k_2^0=m_3/(m_4 b^3)$ and $k_3^0=m_2/(m_4 a^3)$.
+
+Because $B$ is bounded, $d_2^+/X=b+O(|X|^{-1})$ and
+$d_3^-=a+O(|X|^{-1})$. The two force equations used above, with
+their bounded left sides after division or rescaling, now yield
+$k_2=k_2^0+O(|X|^{-1})$ and $k_3=k_3^0+O(|X|^{-1})$. Here the two
+divergent squares $s_{14},s_{23}$ have leading terms $abX,-abX$,
+so their inverse cubes are $O(|X|^{-3/2})$. The bounded-distance
+potential terms differ from their limits by $O(|X|^{-1})$ as well.
+But the two divergent squares give inverse roots with leading
+coefficients in a nonzero purely imaginary ratio. Their positive
+mass factors give a nonzero term of order $|X|^{-1/2}$ in the
+potential. This contradicts constancy and proves rigidity. The
+coordinate and force identities are verified in \path{fixed_adjacent_pairs.py}.
 
 \section{Exclusion of isolated binary collision limits}
 \label{sec:isolated-binary}

@@ -18,7 +18,7 @@ For **arbitrary positive masses**, a constant-inertia orbit with a fixed affine 
 
 If a nonconstant squared-distance orbit lies on an irreducible algebraic curve, the curve must have degree at least eight and divisible by four. This excludes, for example, curve components cut out by the Gram determinant and an independent quadratic equation in a three-dimensional affine distance subspace.
 
-For any positive masses, two fixed distances between disjoint pairs also force a constant-inertia trajectory to be rigid. The proof uses the fixed distance between the two pair centers and the complex limits of the two relative angles. The [disjoint-pair verifier](fixed_disjoint_pairs.py) checks the rod coordinates and limiting force identities.
+For any positive masses, **any two fixed pair distances** force a constant-inertia trajectory to be rigid. For disjoint pairs the proof uses the fixed distance between the pair centers and the complex limits of the relative angles. For pairs that share a body it uses the radial equations of the two fixed rods to rule out angular poles and cancellation of the potential at complex infinity. The [disjoint-pair verifier](fixed_disjoint_pairs.py) and [adjacent-pair verifier](fixed_adjacent_pairs.py) check the respective coordinates and force identities.
 
 For equal masses, an extremum of the weighted rate of affine dependence selects an asymmetric, noncollinear state on any hypothetical nonrigid orbit closure. The [affine rate verifier](affine_rate_generic.py) gives an exact order-six exclusion for all four label choices on an open dense set of selected geometries. The exceptional locus remains to be resolved.
 
