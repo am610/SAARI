@@ -2,6 +2,7 @@
 
 The diameter endpoints are (1,0) and (0,0). Enclose solutions of
 F_i = lambda (q_i - center) for i=1,2 with q_1.x as a parameter.
+Check velocity exclusions for both orbit selections on the enclosure.
 Run with requirements-audit.txt.
 """
 
@@ -9,7 +10,8 @@ from itertools import combinations
 
 from flint import arb, arb_mat, arb_poly, ctx, fmpq
 
-from diameter_velocity import gravity_ratio, packed_potential_forms, pair_distance_data, spin_roots
+from diameter_velocity import (affine_dependence, gravity_ratio, packed_potential_forms,
+                               pair_distance_data, spin_roots)
 from inertia_jet_witness import Differential, inertia_coefficients
 
 
@@ -129,6 +131,23 @@ def verify_taylor(positions):
             raise ArithmeticError(f"The rank-one order-{order} potential form failed its independent check")
 
 
+def verify_pair_rate_comparison(positions):
+    """Exclude the reference pair by its rate relative to the other five pairs."""
+    affine = affine_dependence(positions)
+    weights = {pair: inverse**3 for pair, (_, inverse) in pair_distance_data(positions).items()}
+    products = {(i, j): affine[i]*affine[j] for i, j in PAIRS}
+    first, second = (0, 1), (0, 2)
+    difference = products[first]-products[second]
+    if difference.contains(0):
+        raise ArithmeticError("The pair-rate comparison needs distinct affine products")
+    nu = (weights[first]-weights[second])/difference
+    mu = weights[first]-nu*products[first]
+    residuals = [abs(weights[pair]-mu-nu*products[pair]) for pair in PAIRS]
+    if not (residuals[-1] > 4 and sum(residuals[:-1]) < arb("0.001")):
+        raise ArithmeticError("The pair-rate comparison did not exclude the reference pair")
+    print("Pair-rate comparison excludes the reference pair throughout the rank-one shape enclosure")
+
+
 def projective_chart(polynomial, degree, fixed):
     """Dehomogenize the chosen shape coordinate while retaining the spin coefficients."""
     axes = tuple(i for i in range(3) if i != fixed)
@@ -186,6 +205,7 @@ if __name__ == "__main__":
         positions, contraction, shift = certify_branch("1e-7", "5e-8")
         print("Certified an asymmetric rank-one branch on 0.31 +/- 1e-7")
         print(f"Contraction bound {contraction}; relative displacement bound {shift}")
+        verify_pair_rate_comparison(positions)
         verify_taylor(positions)
         forms, _, _ = potential_forms(positions)
         counts = tuple(exclude_directions(forms, i) for i in range(3))

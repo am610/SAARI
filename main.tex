@@ -3463,6 +3463,134 @@ point. The selected reference pair need not be a longest pair,
 so the unit upper bounds on the other distances used in the diameter
 test do not apply here.
 
+\paragraph{A position-only bound for the rate extremum.}
+Use centered normalized positions $x_i=z_i-\bar z$ and the mass inner
+product $\langle u,v\rangle_m=\sum_i m_i u_i\cdot v_i$. Let $I,U$ be
+evaluated at the normalized shape. At a noncentral shape put
+\[
+ F_\perp=F+(U/I)x,\qquad H_\perp=\|F_\perp\|_m^2>0,\qquad A=F_3-F_4.
+\]
+Euler's identity makes $F_\perp$ orthogonal to $x$. The first and
+third inertia constraints put the centered velocity in the subspace
+orthogonal to both vectors. Let $\Pi$ be the orthogonal projection onto
+this subspace of centered velocities, and let $E v=v_3-v_4$.
+The adjoint $E^*$ has entries $a/m_3$ and $-a/m_4$ at bodies 3 and 4
+when applied to a vector $a\in\mathbb R^2$, with zero entries elsewhere.
+Thus $EE^*=\beta\,\mathrm{Id}_2$ with $\beta=m_3^{-1}+m_4^{-1}$, so
+\[
+ Q=E\Pi E^*=\beta\,\mathrm{Id}_2-\frac{e_xe_x^{\mathsf T}}{I}
+      -\frac{(A+Ue_x/I)(A+Ue_x/I)^{\mathsf T}}{H_\perp}.
+\]
+The upper bound on $|E v|^2$ at $\|v\|_m^2=U$ is
+$U\lambda_{\max}(Q)$, the squared operator norm of $E\Pi$ times $U$.
+The rate equation $B=0$ requires $|E v|^2=-A_x$. Consequently
+\[
+ 0<-A_x\le U\lambda_{\max}(Q)
+\]
+is necessary at the rate extremum. For an explicit equal-mass box,
+start at $z_1=(1/5,3/10)$ and $z_2=(4/5,-1/5)$. Vary the four
+coordinates independently by at most $10^{-4}$. The script
+\path{diameter_velocity.py} proves positive definiteness of
+$(-A_x/U)\,\mathrm{Id}_2-Q$ throughout this box by its leading
+principal minor and determinant. The box satisfies
+$0<-A_x/U<\beta$, so the unprojected relative speed bound alone
+allows it. The linear rate comparison test below also allows this
+reference pair throughout the box.
+
+\paragraph{A position-only bound from comparing pair rates.}
+For any affine dependence $\Delta$, the identity
+$\sum_{i<j}\Delta_i\Delta_j P_{ij}=0$ follows by expansion, using
+$\sum_i\Delta_i=0$ and $\sum_i\Delta_i z_i=0$. The first and third
+inertia constraints also give
+$\sum_{i<j}m_i m_j P_{ij}=0$ and
+$\sum_{i<j}m_i m_j |z_i-z_j|^{-3}P_{ij}=0$.
+For any real $\mu,\nu$ define the residuals
+\[
+ \varepsilon_{ij}=m_i m_j\bigl(|z_i-z_j|^{-3}-\mu\bigr)
+                     -\nu\Delta_i\Delta_j .
+\]
+Then $\sum_{i<j}\varepsilon_{ij}P_{ij}=0$. If $P_{34}=\sigma>0$
+and $|P_{ij}|\le\sigma$ for every pair, division by $\sigma$
+gives the necessary inequality
+\[
+ |\varepsilon_{34}|\le\sum_{\{i,j\}\ne\{3,4\},\, i<j}|\varepsilon_{ij}|.
+\]
+At a noncollinear, noncentral, equal-mass rank-one shape, choose
+the two multipliers of the rank-one equations. With unit masses
+they give zero residual on the five other edges and a nonzero
+residual on the reference edge. Thus the strict reverse inequality
+also holds in a neighborhood of the shape, by choosing $\Delta$
+continuously there. The file \path{diameter_rank_one.py} proves
+$|\varepsilon_{34}|>4$ and $\sum_{ij\ne34}|\varepsilon_{ij}|<10^{-3}$
+throughout the enclosure of the asymmetric arc above. It computes
+the affine dependence from the signed triangle areas and the
+multipliers from edges 12 and 13. This excludes the reference pair
+throughout that enclosure using the linear rate conditions alone.
+
+At a noncollinear shape the linear rate comparison test can be solved
+exactly in positions. The linear map from centered velocities to the
+six rates has rank five. To see this, put the centered positions and
+velocities in $2\times4$ matrices $X,V$. Vanishing pair rates imply
+$X^{\mathsf T}V+V^{\mathsf T}X=0$ by double centering with the mass
+weights. If $Xa=0$,
+this implies $X^{\mathsf T}Va=0$ and hence $Va=0$ by rank two of $X$.
+It follows that $V=\Omega X$ with $\Omega$ skew, so the kernel consists
+of common rotations. Thus the single affine identity is sufficient
+for a rate vector to come from a velocity. Put
+\[
+ c_{ij}=\bigl(m_i m_j,\ m_i m_j |z_i-z_j|^{-3},\
+                  \Delta_i\Delta_j\bigr)^{\mathsf T}.
+\]
+After fixing $P_{34}=1$, the linear conditions hold for some velocity
+if and only if $-c_{34}$ belongs to the convex polytope
+$\sum_{ij\ne34}[-c_{ij},c_{ij}]$ of allowable sums.
+
+If the five retained columns span three dimensions, membership
+requires at most ten determinant inequalities. In a supporting
+plane with normal $a$, a contributing segment is free precisely
+when $a\cdot c_{ij}=0$; the other segments contribute endpoints.
+Thus each facet normal is perpendicular to two independent
+retained columns $c_p,c_q$. In these directions the supporting
+plane inequalities are
+\[
+ |\det(c_p,c_q,c_{34})|
+    \le \sum_{ij\ne34} |\det(c_p,c_q,c_{ij})|.
+\]
+Together they are sufficient since they include all facets.
+The verifier checks that the five retained columns span three
+dimensions and all ten inequalities hold strictly in the explicit
+box where the projected speed bound fails.
+
+\paragraph{Uniform regularity for the equal-mass selection.}
+Normalize to unit inertia and consider the set of states on all
+hypothetical nonrigid constant-inertia trajectories. It is bounded
+and uniformly separated from collisions by
+Section~\ref{sec:resonant-binary-limit}. It is also closed. At a
+limit state all the inertia derivatives still vanish, so analyticity
+gives constant inertia. The gap in Section~\ref{sec:angular-gap}
+keeps the limiting angular momentum strictly below the rigid
+value. Thus, if nonempty, this set is compact and invariant.
+
+On this set the function
+\[
+ (q,v)\ \longmapsto\
+ \max_{\substack{|t|\le1\\i<j}}\left|\frac{d}{dt}|q_i(t)-q_j(t)|^2\right|
+\]
+is continuous by continuous dependence of the flow. It is positive
+at every state since constant distances on a time interval force a
+relative equilibrium. Therefore it has a positive uniform lower
+bound. The selected maximum over an orbit closure is at least this
+large. All separations are bounded above and below at unit inertia,
+so the corresponding normalized $\sigma$ is bounded uniformly away
+from zero. The normalized two-row minors are continuous in phase
+space. The sum of their squares is positive on the compact set of
+candidate states and reference pairs with $\sigma$ above that lower
+bound, by the rank argument for any state with nonzero $\sigma$.
+It too is bounded uniformly away from zero. Thus the equal-mass
+selection admits a finite collection of regular velocity charts
+with controlled divisions by $\sigma$ and a rank-two pivot. These
+compactness bounds are qualitative.
+
 \section{Certified states passing high-order inertia tests}
 \label{sec:high-order-witnesses}
 

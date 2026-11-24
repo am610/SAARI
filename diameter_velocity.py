@@ -1,13 +1,14 @@
-"""Certify all stationary-reference velocities near the order-eleven shape.
+"""Certify local velocity exclusions for the two orbit extremum tests.
 
 Use the existing reversing witness, build the homogeneous diameter
 equations in a complete regular velocity chart, and enclose both spin
-roots on the two real projective charts. Run with requirements-audit.txt.
+roots on the two real projective charts. Separately, verify a shape-only
+exclusion for the squared-distance rate test. Run with requirements-audit.txt.
 """
 
 from itertools import combinations
 
-from flint import arb, arb_poly, ctx, fmpq
+from flint import arb, arb_mat, arb_poly, ctx, fmpq
 import sympy as sp
 
 from inertia_jet_witness import REVERSING, certify, inertia_coefficients
@@ -46,14 +47,23 @@ def pair_distance_data(points):
     return pair_geometry
 
 
+def affine_dependence(points):
+    """Return the alternating signed triangle areas for four planar points."""
+    affine = []
+    for i in range(4):
+        (ax, ay), (bx, by), (cx, cy) = (point for j, point in enumerate(points) if j != i)
+        affine.append((-1)**i*((bx-ax)*(cy-ay)-(by-ay)*(cx-ax)))
+    return tuple(affine)
+
+
 def gravity_ratio(velocities, pair_geometry):
     potential = sum(inverse for _, inverse in pair_geometry.values())
     norm = sum((velocities[i][k]-velocities[j][k])**2 for i, j in PAIRS for k in range(2))*(arb(1)/4)
     return norm*(1/potential)
 
 
-def complete_velocity_chart(points):
-    """Enclose a full kernel of the two linear velocity constraints on a regular box."""
+def force_geometry(points):
+    """Enclose equal-mass forces, centered positions and distance data."""
     acceleration = [[arb(0), arb(0)] for _ in points]
     pair_geometry = pair_distance_data(points)
     for (i, j), (_, inverse) in pair_geometry.items():
@@ -64,6 +74,53 @@ def complete_velocity_chart(points):
             acceleration[j][k] += force
     center = tuple(sum(point[k] for point in points)/4 for k in range(2))
     centered = tuple(tuple(value-mean for value, mean in zip(point, center, strict=True)) for point in points)
+    return acceleration, centered, pair_geometry
+
+
+def verify_pair_rate_shape_bound():
+    """Exclude the reference pair throughout a rational shape box using orders one to three."""
+    radius = arb("1e-4")
+    points = tuple(tuple(arb(value)+arb(0, radius) for value in point)
+                   for point in (("0.2", "0.3"), ("0.8", "-0.2")))
+    points += ((arb(1), arb(0)), (arb(0), arb(0)))
+    acceleration, centered, pair_geometry = force_geometry(points)
+
+    affine = affine_dependence(points)
+    columns = tuple((arb(1), pair_geometry[i, j][1]**3, affine[i]*affine[j]) for i, j in PAIRS)
+    retained, reference = columns[:-1], columns[-1]
+    if arb_mat(retained[:3]).det().contains(0):
+        raise ArithmeticError("The retained pair-rate columns must span three dimensions")
+    for i, j in combinations(range(len(retained)), 2):
+        first, second = retained[i], retained[j]
+        right = sum(abs(arb_mat((first, second, other)).det()) for k, other in enumerate(retained)
+                    if k not in (i, j))
+        if not abs(arb_mat((first, second, reference)).det()) < right:
+            raise ArithmeticError("The rate comparisons alone must allow the reference pair")
+
+    potential = sum(inverse for _, inverse in pair_geometry.values())
+    inertia = sum(value**2 for point in centered for value in point)
+    force_perp = tuple(tuple(f+potential*x/inertia for f, x in zip(force, point, strict=True))
+                       for force, point in zip(acceleration, centered, strict=True))
+    perp_norm = sum(value**2 for force in force_perp for value in force)
+    if not perp_norm > 0:
+        raise ArithmeticError("The pair-rate box must be noncentral")
+
+    critical_speed = (acceleration[3][0]-acceleration[2][0])/potential
+    if not 0 < critical_speed < 2:
+        raise ArithmeticError("The example must satisfy the unprojected relative speed bound")
+    bx, by = (a-b for a, b in zip(force_perp[2], force_perp[3], strict=True))
+    diagonal_x = critical_speed-2+1/inertia+bx**2/perp_norm
+    diagonal_y = critical_speed-2+by**2/perp_norm
+    off_diagonal = bx*by/perp_norm
+    determinant = diagonal_x*diagonal_y-off_diagonal**2
+    if not (diagonal_x > 0 and determinant > 0):
+        raise ArithmeticError("The pair-rate speed bound did not exclude the reference pair")
+    print(f"Excluded the reference pair by the projected speed bound in a shape box of radius {radius.str(1, radius=False)}")
+
+
+def complete_velocity_chart(points):
+    """Enclose a full kernel of the two linear velocity constraints on a regular box."""
+    acceleration, centered, pair_geometry = force_geometry(points)
 
     # The first and third inertia derivatives annihilate common rotation.
     # In this gauge the two remaining rows use only velocities of bodies 1 and 2.
@@ -206,6 +263,7 @@ def exclude_slopes(forms, swap_coordinates):
 def main():
     verify_collinear_rank_factor()
     with ctx.workprec(320):
+        verify_pair_rate_shape_bound()
         certify(REVERSING, reversing=True)
         a, b = map(arb, REVERSING[:2])
         points = ((a, b), (a, -b), (arb(1), arb(0)), (arb(0), arb(0)))
