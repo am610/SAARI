@@ -9047,6 +9047,102 @@ The verified inequality excludes
 signs. Thus the three inner masses must agree
 at every noncollinear star of common pole order.
 
+\paragraph{Collinear stars with real distance ratios.}
+\label{sec:collinear-star-ratios}
+The limiting triangle of a star of common pole order
+cannot be collinear with real position ratios. More
+generally, at any collinear star with $S\ne0$, the pole
+order is even and the ratio $k$ of the two nontranslation
+eigenvalues of the internal acceleration matrix, taking
+the radial eigenvalue in the denominator, satisfies
+\begin{equation}
+ 512 k^2-272 k-225=0.
+ \label{eq:collinear-star-resonance}
+\end{equation}
+
+For a collinear limit, its line is nonisotropic because
+the three internal signed lengths have nonzero limits.
+Rotate the line to the horizontal axis. Write the
+limiting positions as $(x_i,0)$ with
+$\sum_i m_i x_i^2=I_0>0$. Let $K$ be the weighted
+Laplacian with pair coefficients $r_{ij}(0)^{-3}$,
+acting on centered three-component vectors by
+$(Kf)_i=\sum_j m_j(f_i-f_j)/r_{ij}(0)^3$.
+It is self-adjoint for the complex bilinear mass
+pairing. The central limit gives $Kx=\Omega^2 x$
+with $\Omega^2=U/I_0>0$. Since $x$ is nonisotropic,
+its orthogonal complement in the centered space
+is a nonisotropic line. Write $k\Omega^2$ for the
+eigenvalue on this line.
+
+On the shape plane formed by this line and its
+perpendicular spatial direction, the two diagonal
+entries of the centrifugal Hessian are
+$\Omega^2(1+2k)$ and $\Omega^2(1-k)$. These follow
+from the longitudinal and transverse derivatives
+of each pair acceleration on a line. The rotating
+characteristic polynomial, divided by $\Omega^4$,
+in $u=s^2/\Omega^2$ is
+\[
+ u^2+(2-k)u+1+k-2k^2.
+\]
+As at the noncollinear star, if $S\ne0$ the first
+perturbation occurs at some order $0<j<n$, is a
+shape mode, and has $s=\gamma j$. If $k=0$ the
+only root is $u=-1$, impossible for $j<n$.
+If $k\ne0$, the two diagonal Hessian entries differ.
+Its eigendirections are the nonisotropic coordinate
+axes even over $\mathbb C$. Hence an isotropic
+mode vector cannot solve the rotating equation,
+since $J$ would preserve its span and the Hessian
+would have to preserve that span as well. The
+quadratic perturbation of the scale-invariant
+potential therefore has nonzero coefficient.
+Equation~\eqref{eq:star-normalized-potential} gives
+$2j=n$ and $u=-1/16$, yielding
+\eqref{eq:collinear-star-resonance}. Both possible
+real roots lie between $-1$ and $1$.
+
+Now assume the position ratios are real. The positive
+value of $I_0$ allows real $x_i$ in the horizontal
+frame. None is zero by $a_i^2=-w_0X_i(0)$ and the
+fact that the star lengths all have pole order $n$.
+The positive masses give both signs among the $x_i$.
+After a common nonzero factor, the terms of
+$\sum_i m_i/a_i$ are real on one sign group and
+purely imaginary on the other. One group has only
+one term, so $S\ne0$.
+
+Relabel the real positions in increasing order and
+take their two gaps proportional to $1,t$ with $t>0$.
+After the same positive scale factor is removed from
+all inverse cubes, write $P=\pm1$, $Q=\pm t^{-3}$,
+$R=\pm(1+t)^{-3}$ for the three coefficients on
+edges $12,23,13$. The matrix of $K$ on gap differences
+is proportional to
+\[
+ \begin{pmatrix}
+ (m_1+m_2)P+m_3 R & m_3(R-Q)\\
+ m_1(R-P)&(m_2+m_3)Q+m_1 R
+ \end{pmatrix}.
+\]
+Its positive radial eigenvector is $(1,t)$ and its
+radial eigenvalue is positive. If $P>0$ and $Q<0$,
+the second coordinate of its product with $(1,t)$
+is $(m_2+m_3)Qt+m_1((1+t)R-P)<0$.
+If $P<0$ and $Q>0$, exchange the gaps to obtain
+the same contradiction. If both adjacent coefficients
+are positive, both off-diagonal entries are negative,
+because $|R|<\min(|P|,|Q|)$. The other eigenvalue
+exceeds the radial one by the negative of the sum
+of the off-diagonal entries weighted by $t$ and
+$1/t$, respectively. Thus $k>1$.
+If both adjacent coefficients are negative, then
+$R>0$ because $U>0$. The trace is less than
+$-2m_2 R<0$, so $k<-1$. This rules out
+\eqref{eq:collinear-star-resonance} for all real
+position ratios and signed length branches.
+
 \section{Applying the star calculation to degree twelve}
 \label{sec:degree-twelve-star}
 

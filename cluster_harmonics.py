@@ -142,6 +142,31 @@ def verify_collinear():
             "The collinear shape frequencies or pairings do not verify")
 
 
+def verify_collinear_star_resonance():
+    """Check the gap Laplacian and arbitrary-mass collinear shape resonance."""
+    m1, m2, m3, p, q, r, a, b = sp.symbols("m1 m2 m3 P Q R a b")
+    x = sp.Matrix([0, a, a+b])
+    masses = (m1, m2, m3)
+    pairs = {(0, 1): p, (1, 2): q, (0, 2): r}
+    laplacian = [sum(masses[j]*pairs[tuple(sorted((i, j)))]*(x[i]-x[j])
+                     for j in range(3) if j != i) for i in range(3)]
+    gaps = sp.Matrix([[ (m1+m2)*p+m3*r, m3*(r-q)],
+                      [m1*(r-p), (m2+m3)*q+m1*r]])
+    difference = sp.Matrix([laplacian[1]-laplacian[0], laplacian[2]-laplacian[1]])
+    require((difference-gaps*sp.Matrix([a, b])).applyfunc(sp.expand) == sp.zeros(2, 1),
+            "Weighted gap matrix for the signed collinear triple")
+
+    k, s, u = sp.symbols("k s u")
+    characteristic = u*u+(2-k)*u+1+k-2*k*k
+    gyro = sp.Matrix([[s*s-1-2*k, -2*s], [2*s, s*s-1+k]])
+    require(sp.expand(gyro.det()-characteristic.subs(u, s*s)) == 0,
+            "Collinear shape characteristic polynomial at arbitrary mass")
+    resonance = -256*characteristic.subs(u, -sp.Rational(1, 16))
+    require(sp.expand(resonance-512*k*k+272*k+225) == 0
+            and resonance.subs(k, -1) > 0 and resonance.subs(k, 0) < 0 and resonance.subs(k, 1) > 0,
+            "Both collinear star resonances lie strictly between -1 and 1")
+
+
 def verify_two_binary_multipoles():
     a, b, z = sp.symbols("a b z")
 
@@ -180,6 +205,7 @@ if __name__ == "__main__":
     verify_weighted_equilateral_spectrum()
     verify_equilateral_cubic_formula()
     verify_collinear()
+    verify_collinear_star_resonance()
     verify_radial_coefficients()
     verify_two_binary_multipoles()
     verify_weighted_binary_potential()
