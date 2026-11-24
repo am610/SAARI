@@ -37,6 +37,45 @@ def verify_equilateral():
             "The equilateral cubic does not have the required third harmonic")
 
 
+def verify_weighted_equilateral_spectrum():
+    """Compute the shape characteristic polynomial at arbitrary positive masses."""
+    masses = sp.symbols("m1:4", positive=True)
+    total = sum(masses)
+    points = tuple(sp.Matrix(point) for point in ((0, 0), (1, 0), (sp.S.Half, sp.sqrt(3)/2)))
+    hessian = total*sp.eye(6)
+    for i, j in combinations(range(3), 2):
+        direction = points[i]-points[j]
+        block = 3*direction*direction.T-sp.eye(2)
+        left, right = slice(2*i, 2*i+2), slice(2*j, 2*j+2)
+        hessian[left, left] += masses[j]*block
+        hessian[left, right] -= masses[j]*block
+        hessian[right, right] += masses[i]*block
+        hessian[right, left] -= masses[i]*block
+
+    center = sum((mass*point for mass, point in zip(masses, points, strict=True)), sp.zeros(2, 1))/total
+    rotation = sp.Matrix([[0, -1], [1, 0]])
+    radial = sp.Matrix.vstack(*(point-center for point in points))
+    spin = sp.Matrix.vstack(*(rotation*(point-center) for point in points))
+    for direction, eigenvalue in ((radial, 3*total), (spin, 0)):
+        require((hessian*direction-eigenvalue*direction).applyfunc(sp.simplify) == sp.zeros(6, 1),
+                "Radial and spin eigenvalues at the weighted equilateral triangle")
+    for direction in (sp.Matrix([1, 0]*3), sp.Matrix([0, 1]*3)):
+        require((hessian*direction-total*direction).applyfunc(sp.expand) == sp.zeros(6, 1),
+                "Translation eigenvalues at the weighted equilateral triangle")
+
+    trace = sp.expand(sp.trace(hessian)-5*total)
+    squared_trace = sp.expand(sp.trace(hessian*hessian)-11*total**2)
+    determinant = (trace**2-squared_trace)/2
+    pair_weights = sum(masses[i]*masses[j] for i, j in combinations(range(3), 2))
+    require(sp.expand(trace-3*total) == 0, "Trace of the weighted equilateral shape Hessian")
+    require(sp.expand(determinant-sp.Rational(27, 4)*pair_weights) == 0,
+            "Determinant of the weighted equilateral shape Hessian")
+    beta = sp.Symbol("beta")
+    quarter_frequency = sp.Rational(1, 256)-sp.Rational(1, 16)+sp.Rational(27, 4)*beta
+    require(sp.solve(quarter_frequency, beta) == [sp.Rational(5, 576)],
+            "Mass ratio for the quarter-frequency star resonance")
+
+
 def verify_radial_coefficients():
     t = sp.Symbol("t", real=True)
     frequency_squared = sp.Symbol("a", positive=True)
@@ -104,6 +143,7 @@ def verify_weighted_binary_potential():
 
 if __name__ == "__main__":
     verify_equilateral()
+    verify_weighted_equilateral_spectrum()
     verify_collinear()
     verify_radial_coefficients()
     verify_two_binary_multipoles()

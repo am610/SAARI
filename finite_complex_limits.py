@@ -4,7 +4,7 @@ The checks use rational Puiseux exponents, symbolic masses and edge-force
 coefficients, and the cubic relation at an equal-mass true triple coincidence.
 """
 
-from sympy import I, Function, Matrix, Rational, cancel, diff, expand, factor, prod, rem, solve, sqrt, symbols, symmetrize
+from sympy import I, Function, Matrix, Poly, Rational, cancel, diff, expand, factor, prod, rem, solve, sqrt, symbols, symmetrize
 
 from rectangle_pilot import require
 
@@ -292,6 +292,26 @@ def verify_equal_mass_triple():
     require(-3*mass/(Rational(2, 3)*Rational(-1, 3)) == 27*mass/2, "true triple distance coefficient")
 
 
+def verify_equilateral_star_masses():
+    """Check the positive coefficient certificate for the leading reciprocal sum."""
+    omega = symbols("omega")
+    a, b, c = masses = symbols("a b c", positive=True)
+    vertices = (1, omega, -1-omega)
+    center = sum(mass*vertex for mass, vertex in zip(masses, vertices, strict=True))
+    p = tuple(sum(masses)*vertex-center for vertex in vertices)
+    diagonal = sum(masses[i]**4*p[(i+1)%3]**2*p[(i+2)%3]**2 for i in range(3))
+    mixed = sum(masses[i]**2*masses[j]**2*p[i]*p[j]*p[3-i-j]**2
+                for i in range(3) for j in range(i+1, 3))
+    polynomial = rem(expand(diagonal-2*mixed), omega**2+omega+1, omega)
+    quotient = cancel(polynomial.coeff(omega)/(9*(b-c)*sum(masses)))
+    h, k = symbols("h k", nonnegative=True)
+    sorted_polynomial = Poly(quotient.subs({a: c+k+h, b: c+k}), h, k, c)
+    require(len(sorted_polynomial.terms()) == 28 and all(value > 0 for value in sorted_polynomial.coeffs())
+            and sorted_polynomial.coeff_monomial(c**6) == 36, "Positive expansion for sorted triple masses")
+    remaining = 9*(a-c)*(a+2*c)*(a**6+a**5*c+4*a**4*c**2+6*a**3*c**3+9*a**2*c**4+9*a*c**5+6*c**6)
+    require(expand(polynomial.subs(b, c)-remaining) == 0, "Equilateral star with two equal masses")
+
+
 def verify_path_balances():
     m1, m2, m3, m4, beta1, beta2, beta3, b_minus = symbols("m1 m2 m3 m4 r1 r2 r3 B", nonzero=True)
 
@@ -374,6 +394,7 @@ if __name__ == "__main__":
     verify_surface_orthogonality()
     verify_equal_double_pair_infinity()
     verify_equal_mass_triple()
+    verify_equilateral_star_masses()
     verify_path_balances()
     verify_nontrue_zeros()
     print("Verified the finite complex balances, the rescaled collision boundaries, and the potential-level junctions.")

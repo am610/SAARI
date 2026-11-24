@@ -8595,171 +8595,144 @@ one disjoint group. The resultant and the preceding
 polynomial identities are checked in
 \path{distance_curve_degree.py}.
 
-\section{Newtonian constraints at a simple star of poles}
+\section{Newtonian constraints at a star of poles}
 \label{sec:simple-star-poles}
 
-Consider a point on the signed-distance normalization
-where exactly three distances have simple poles, they
-form a star, and the other three distances have finite
-nonzero limits. For arbitrary positive masses label
-the star center $4$, choose a local parameter $z$, and
-write $r_{i4}=a_i/z+O(1)$, $i=1,2,3$. Then
+Consider a point on the signed-distance normalization where
+exactly three distances have poles of common order $n\ge1$,
+they form a star, and the other three distances have finite
+nonzero limits. For arbitrary positive masses label the star
+center $4$, write $r_{i4}=a_i z^{-n}+O(z^{1-n})$, and set
 \[
- \sum_{i=1}^3\frac{m_i m_4}{a_i}=0.
+ S=\sum_{i=1}^3\frac{m_i m_4}{a_i}.
 \]
-Also the three bodies whose mutual distances have finite
-limits have a limiting complex central configuration
-after a common circular rescaling of their relative
-coordinates. In the equal-mass case the $a_i$ are
-proportional to the three distinct cube-root phases.
-For unit masses, the three bounded signed distances
-all tend to $3/U$ and $UL^2=9$.
+The three bodies whose mutual distances have finite limits
+tend to a complex central configuration after a common
+circular rescaling. At a simple star $S=0$. For unit masses at
+a simple star the $a_i$ have three distinct cube-root phases,
+the bounded lengths all tend to $3/U$, and $UL^2=9$.
 
 \paragraph{The Laurent frame and the time differential.}
-The leading squared-distance vector, obtained by
-multiplying by $z^2$, satisfies the planar Gram
-determinant. Its relative Gram matrix has rank two.
-If the rank were at most one, the leading planar
-configuration would lie on a nonisotropic line, since
-some leading square is nonzero. The three zero
-squares in the triangle would then identify all
-three vertices, and the inertia identity would give
-a positive mass multiple of one nonzero leading
-star square equal to zero.
+The relative Gram matrix of the leading squared-distance vector
+$\lim_{z\to0} z^{2n}(r_{ij}^2)$ has rank two. A matrix of rank
+one with a nonzero square would describe a configuration on a
+nonisotropic line. The three zero squares would identify the
+triangle vertices, and the inertia identity would then give a
+positive mass multiple of a nonzero star square equal to zero.
+The Laurent frame follows by aligning a star edge with an axis.
+The rescaled along-axis coordinates are holomorphic by the
+Gram identities. Rank two gives a nonzero perpendicular
+coordinate at the limit, so its holomorphic square root and
+the Gram products recover all remaining coordinates.
 
-Orient using a star edge of nonzero leading square.
-In the rescaled configuration the along-edge coordinates
-are holomorphic functions of the scaled squares and
-the rescaled reference length. At least one perpendicular
-coordinate has nonzero square at $z=0$ by rank two;
-choose its local holomorphic square root and recover
-the other perpendicular coordinates by Gram products.
-Undoing the scale gives centered coordinates
-$Q(z)=Q_{-1}/z+O(1)$ in the moving frame, meromorphic
-in $z$. The inertia identity gives
-$\langle Q_{-1},Q_{-1}\rangle_m=0$.
+Write $W$ for the exterior position relative to the triangle
+center, and $q_i$ for internal coordinates in the triangle
+center. In this frame the leading triangle shares one
+circular projection, which we take to be the minus projection.
+Indeed its three zero squares and the existence of a nonzero
+triangle difference force all three to lie on the same
+isotropic line. They cannot all coincide by the leading
+inertia identity. The exterior has a different leading minus
+coordinate, since the leading star squares are nonzero.
+Consequently $W^-$ has pole order $n$ in this frame. The
+inertia identity $I=I_{\rm tri}+\mu W^+W^-$, with
+$\mu=m_4(m_1+m_2+m_3)/\sum_i m_i$, gives $W^+=O(z^n)$.
+The three leading internal plus coordinates are distinct. If
+two agreed, the minus differences on both edges to the third
+vertex would be $O(z^n)$ by boundedness of their squares. The
+edge between the first two would then have square tending to
+zero. In internal center coordinates the triangle has the
+form $q_i^+=z^{-n}\widehat X_i(z)$,
+$q_i^-=z^n\widehat Y_i(z)$ in the Laurent frame.
+
 Use the time and angle differentials of
-Section~\ref{sec:finite-complex-limits}, and put
-$\mathcal A=\langle JQ,Q_z\rangle_m$.
-By skew symmetry $\mathcal A$ has pole order at most
-two. Also $\langle Q_z,Q_z\rangle_m$ has pole order
-at most two: its quartic term vanishes by inertia,
-and $Q_z$ has no simple-pole term.
+Section~\ref{sec:finite-complex-limits}. The time differential
+is the square root of a meromorphic function times $dz$.
+Write $dt/dz\sim Tz^{-k}$ with $T\ne0$, allowing a half-integer
+$k$ at this stage. If $k<1$, the absolute time integral
+along a radial segment is finite. On that segment the
+inertial Newton equations form a linear system in position
+and velocity with bounded coefficients, because all signed
+inverse cubes are bounded. A bounded integral of time gives
+bounded positions by the linear-system integral estimate,
+contrary to the divergent distances. Thus $k\ge1$.
 
-If $\mathcal A$ had a double pole, $dt/dz$ would
-have a double pole from
+Let $D=d/dt$ and let $g$ be the logarithmic time derivative
+of the inertial $W^-$. It is meromorphic up to a possible
+square-root lift, since the frame angular rate is a constant
+plus a meromorphic function times $Dz$. The exterior force
+equation gives
 \[
- (dt/dz)^2
-  =\frac{\langle Q_z,Q_z\rangle_m-\mathcal A^2/I}{U-L^2/I}.
+ Dg+g^2=\frac{D^2 W^-}{W^-}=O(z^{3n})
 \]
-The angular velocity would tend to
-$(L\pm i\sqrt{IU-L^2})/I\ne0$. In the moving-frame
-acceleration of body $4$, the term
-$-\dot\theta^2 Q_4$ then has a nonzero simple pole:
-$Q_{4,-1}\ne0$ since the leading triangle shares one
-circular coordinate, different from that of body $4$,
-and the positions are centered. All terms involving
-time derivatives of $Q_4$ or angular acceleration
-have lower order, because $dz/dt=O(z^2)$. Yet the
-moving-frame force on body $4$ is $O(z^2)$, since
-all its distances diverge. This is impossible.
+using the moving-frame orders of $q_i^--W^-$ and $W^-$.
+The derivation $D$ preserves or raises orders for $k\ge1$.
+If $g$ had negative order, $g^2$ would have strictly lower
+order than $Dg$. If $g$ had a nonzero constant term, its
+square would have a nonzero constant term and $Dg$ would
+have none. Hence $g$ has strictly positive order.
 
-Now both $dt/dz$ and $d\theta/dz$ have at most simple
-poles. If $dt/dz$ has no term of order $z^{-1}$, its
-absolute integral to the end is finite on a local
-ray, after taking a square-root branch if needed.
-The Newton equations in the inertial frame are a
-linear system in the position and velocity vectors
-with coefficient matrix bounded along this ray,
-because all signed inverse cubes are bounded.
-The norm of position and velocity along the continued
-solution is then bounded by the integral estimate for
-a linear system along a path of finite time length.
-This contradicts the divergent distances. Thus for
-some $T\ne0$ and some $\Theta$,
+If $k>1$, the logarithmic time derivative of the
+moving-frame $W^-$ has positive order as well. The same
+is therefore true of both circular rotation rates. It
+follows that $z^n$ times every moving-frame internal plus
+acceleration tends to zero. But its force has a nonzero
+leading component. To see this, let $F_i^+$ be the
+internal force per unit mass on $\widehat X_i(0)$ using
+the limiting signed lengths. Its pairing
+$\sum_i m_i\widehat Y_i(0)F_i^+$ is $-U$ by the
+circular product identity. The exterior forces are of
+higher order. Thus $k=1$, and $D=\gamma z\partial_z$
+in an analytic local parameter with $\gamma=1/T\ne0$.
+This parameter absorbs the regular part of $dt/dz$.
+
+\paragraph{The central limit and its first possible perturbation.}
+In the logarithmic parameter, $g$ of positive order gives
+a nonzero holomorphic inertial $W^-$. The rotation factors
+therefore have powers $z^{-n},z^n$ times holomorphic units
+in the plus and minus components. Now use inertial
+coordinates throughout and write
 \[
- dt/dz=T/z+O(1),\qquad d\theta/dz=\Theta/z+O(1).
+ q_i^+=z^{-2n}X_i(z),\qquad q_i^-=z^{2n}Y_i(z).
 \]
-The rotation factors on the circular components are
-$z^{\pm i\Theta}$ times holomorphic units.
-
-\paragraph{The exterior motion and the relative triangle.}
-In any circular component where $Q_{4,-1}$ is nonzero,
-the leading inertial position of body $4$ has power
-$-1\pm i\Theta$ of $z$. In its acceleration the
-coefficient is multiplied by $(-1\pm i\Theta)^2/T^2$.
-But the force in the moving frame is $O(z^2)$,
-so that exponent must vanish. Interchange the circular
-components if necessary so it vanishes in the minus
-component. Thus the minus rotation factor has power $1$
-and the plus factor has power $-1$. The plus component
-of $Q_{4,-1}$ must be zero, since its exponent would
-otherwise be $-2$. Consequently all inertial minus
-coordinates are bounded and the plus coordinates have
-poles of order at most two. The exterior plus
-coordinate has at most a simple pole initially,
-but its acceleration is $O(z)$, which excludes that
-pole as well.
-
-Let $W$ be the exterior position relative to the center
-of the triple, and let $q_i$ now denote positions in the
-triple center, for $i=1,2,3$. Set
-$\mu=m_4(m_1+m_2+m_3)/(m_1+m_2+m_3+m_4)$.
-The exterior force identity is
+The exterior $W^+$ is holomorphic as well, by inertia, and
+$w_0=W^-(0)\ne0$. In the exterior equation
 \[
- \mu \ddot W = \sum_{i=1}^3
-       m_i m_4 (q_i-W)/r_{i4}^3 .
+ \mu D^2 W=\sum_{i=1}^3m_i m_4(q_i-W)/r_{i4}^3,
 \]
-It gives $W^-=w_0+O(z^3)$ with $w_0\ne0$, and
-$W^+=W_0^++W_1^+z+O(z^2)$. Indeed in the exterior
-minus equation the force is $O(z^3)$, so neither
-the linear nor quadratic term can occur. Write
-$p_i$ for the coefficient of $z^{-2}$ in $q_i^+$.
-The three leading star squares satisfy $a_i^2=-w_0 p_i$.
-Also the $p_i$ cannot all coincide because they are
-centered and the star squares are nonzero. For a pair
-with distinct $p_i,p_j$, boundedness of its squared
-distance gives $q_i^- - q_j^-=O(z^2)$. If two $p_i$
-coincide, applying this bound along the two edges to
-the third yields the same bound for the coincident
-pair. Its plus difference would be only $O(z^{-1})$,
-making its square tend to zero, contrary to the
-hypothesis. Thus the $p_i$ are distinct, and in the
-triple center
-\[
- q_i^+=z^{-2}X_i(z),\qquad q_i^-=z^2Y_i(z)
-\]
-with $X_i,Y_i$ holomorphic. The circular products
-of the relative differences are unchanged by these
-rescalings.
+the minus force is $O(z^{3n})$ and the plus force is
+$O(z^n)$. Thus $W^-=w_0+O(z^{3n})$, and $W^+$ has no
+terms at orders $0<j<n$. The leading signed star
+coefficients satisfy $a_i^2=-w_0 X_i(0)$.
 
-Since $d/dt=(z/T+O(z^2))d/dz$, the leading internal
-accelerations in both components have multiplier
-$4/T^2$. The exterior forces are higher order in
-both equations, $O(z)$ and $O(z^3)$ respectively,
-including the subtraction of the triple center force.
-Thus the centered coordinates $(X_i(0),Y_i(0))$ have
-Newtonian accelerations equal to $4/T^2$ times themselves
-with the three limiting signed distances. This is the
-claimed complex central configuration.
+After dividing the two internal equations by their
+respective powers, their exterior terms enter only
+at orders $3n$ in plus and $n$ in minus. Therefore
+$(X_i(0),Y_i(0))$ is a central configuration with
+force multiplier $4n^2\gamma^2$. Its inertia
+$I_0=I_{\rm tri}(0)$ satisfies $4n^2\gamma^2 I_0=-U$.
+The exterior angular momentum tends to zero, so
+the internal exponents give $L^2=U I_0$. In particular
+$I_0>0$ and $2n\gamma$ is purely imaginary.
 
-\paragraph{The reciprocal sum of the leading pole coefficients.}
-Put $S=\sum_i m_i m_4/a_i$. The order $z$ term of the
-exterior plus equation is
+The exterior plus force at order $n$ has coefficient
+$-S/w_0$, as follows by expressing each plus force as
+$1/[r_{i4}(q_i^--W^-)]$ times its mass weight.
+Using inertia and potential conservation gives
 \[
- \frac{\mu W_1^+}{T^2}
-   =\sum_i \frac{m_i m_4 p_i}{a_i^3}
-   =-\frac{S}{w_0}.
+ I_{\rm tri}= I_0 + \frac{S}{n^2\gamma^2}z^n+O(z^{n+1}),
+ \qquad U_{\rm tri}=U-Sz^n+O(z^{n+1}).
 \]
-In the decomposition $I=I_{\rm tri}+\mu W^+W^-$,
-the exterior derivative in $z$ at zero is therefore
-$-T^2S$. This gives $I_{\rm tri}'(0)=T^2 S$.
-In the rescaled triple coordinates the potential has
-gradient $4/T^2$ times the mass-weighted position at
-the limit, giving
-$U_{\rm tri}'(0)=(2/T^2)I_{\rm tri}'(0)=2S$.
-But the exterior potential is $Sz+O(z^2)$, and
-the total potential is constant. Thus $3S=0$.
+The inner scale-invariant potential consequently obeys
+\begin{equation}
+ \sqrt{I_{\rm tri}}U_{\rm tri}
+  =\sqrt{I_0}\,U-3\sqrt{I_0}\,S z^n+O(z^{n+1}).
+ \label{eq:star-normalized-potential}
+\end{equation}
+It is critical at the limiting central configuration
+as a function of $(X,Y)$. At a simple star $(X,Y)$
+can first change at order one, so the potential cannot
+have a linear term. This gives $S=0$ for $n=1$.
 
 \paragraph{The equal-mass phases.}
 For equal masses, $\sum a_i^2=\sum a_i^{-1}=0$.
@@ -8800,6 +8773,133 @@ Then
 using $I_{\rm tri}(0)=\sum_{\rm tri} r_{ij}(0)^2/3$.
 This is impossible. Thus the reciprocals all equal
 $U/3$, and $UL^2=9$ follows.
+
+\paragraph{The mass restriction at noncollinear stars.}
+\label{sec:noncollinear-star-masses}
+At any noncollinear star limit, the three bounded signed
+lengths are equal and positive. Moreover, either the three
+inner masses coincide or the pole order $n$ is even and
+\begin{equation}
+ \frac{m_1m_2+m_1m_3+m_2m_3}{(m_1+m_2+m_3)^2}
+ =\frac{5}{576}.
+ \label{eq:star-mass-resonance}
+\end{equation}
+
+In fact, independence of the two centered circular
+vectors makes the internal acceleration matrix scalar on
+the centered space. Because the matrix kills constants,
+all its off-diagonal inverse cubes agree. Write the three
+reciprocals as $b\eta_{ij}$ with $\eta_{ij}^3=1$, and set
+$A=\sum_{i<j\le3}m_i m_j\eta_{ij}$ and
+$M_{\rm tri}=m_1+m_2+m_3$. Then
+$U=b A$ and $U^2 I_0=A^3/M_{\rm tri}$. The latter is
+positive by the angular momentum identity. By a common
+cube-root rephasing we may take $A>0$. The weights are
+positive, so either all phases are $1$, or both
+nonreal phases occur with equal total weights and phase
+$1$ also occurs. The second possibility uses all three
+phases once. Then the three squared lengths are
+proportional to $1,\omega,\omega^2$ and their Heron
+determinant is zero. This contradicts noncollinearity.
+In the first possibility the common reciprocal is positive
+since their weighted sum is $U>0$.
+
+We next show that $S=0$ forces all three inner masses to
+agree. Write the masses in decreasing order as $a,b,c$.
+Set $\xi=(1,\omega,-1-\omega)$ with
+$\omega^2+\omega+1=0$, and
+$p_i=(a+b+c)\xi_i-\sum_jm_j\xi_j$. Since the limiting
+triangle has equal positive signed lengths, its centered
+plus coordinate is proportional to $(p_i)$, up to
+conjugation. Thus $a_i^2$ is proportional to $p_i$.
+The identity $S=0$ gives $\sum_i m_i/a_i=0$. Squaring
+twice and clearing denominators gives
+\[
+ F=\sum_i m_i^4(p_jp_k)^2
+       -2\sum_{i<j}m_i^2m_j^2 p_i p_j p_k^2=0,
+\]
+where in each summand the implicit indices complete the
+triple. Reduce $F$ modulo $\omega^2+\omega+1$ over the
+real mass field. The coefficient of $\omega$ factors as
+$9(b-c)(a+b+c)G$. After $a=c+k+h$, $b=c+k$, the
+polynomial $G$ has positive coefficients and contains the
+term $36c^6$. The exact expansion is checked in
+\path{finite_complex_limits.py}. Since $c>0$, this
+forces $b=c$. Substituting $b=c$, the remaining
+coefficient of $F$ factors as
+\[
+ 9(a-c)(a+2c)
+ (a^6+a^5c+4a^4c^2+6a^3c^3+9a^2c^4+9ac^5+6c^6).
+\]
+Thus $a=c$.
+
+Suppose now that $S\ne0$ and write
+$\Omega^2=U/I_0>0$. In the inertial triangle equations
+remove the circular factors $z^{-2n},z^{2n}$. These are
+the rotating frame with angular speed $\pm\Omega$.
+The limiting triangle in that frame can be sent to a real
+equilateral triangle by a constant complex rotation,
+choosing the orientation of the real triangle to match
+the frame. The exterior terms in these equations start
+at order $n$. Equation~\eqref{eq:star-normalized-potential}
+has a nonzero term of order $n$ and its constant
+configuration is critical. Hence there is a first
+nonzero change $v z^j$ in the rotating coordinates for
+some $0<j<n$.
+
+The internal inertia has no correction below order $n$,
+so $v$ is mass-orthogonal to the radial direction.
+The internal angular momentum is constant to the same
+order because the exterior angular momentum is
+$O(z^n)$. In the rotating frame, its linear correction
+is the sum of the inertia correction times the frame
+angular speed and $s$ times the spin projection of $v$,
+where $s=\gamma j$. The first term is zero and
+$s\ne0$, so $v$ is also orthogonal to the spin direction.
+Use a real mass-orthonormal basis on the resulting shape
+plane and denote the components by $x$. They satisfy
+\[
+ (s^2\operatorname{Id}+2s\Omega J-H)x=0,
+\]
+with the sign of $J$ chosen to match the angular speed.
+Here $H$ is the Hessian of the potential plus the
+centrifugal term, restricted to the shape plane. Its
+trace and determinant are
+\[
+ \operatorname{tr}H=3\Omega^2,\qquad
+ \det H=\tfrac{27}{4}\beta\Omega^4,\qquad
+ \beta=\frac{\sum_{i<j\le3}m_i m_j}{M_{\rm tri}^2}.
+\]
+For a direct check at side one, the full matrix is
+$M_{\rm tri}\operatorname{Id}$ plus the derivative of
+the pair accelerations. The pair blocks use
+$3d_{ij}d_{ij}^{\mathsf T}-\operatorname{Id}$,
+with $d_{ij}$ the unit side vector. The translation,
+radial and spin eigenvalues are
+$M_{\rm tri},M_{\rm tri},3M_{\rm tri},0$.
+The full trace and squared trace then give the stated
+shape invariants, as checked in \path{cluster_harmonics.py}.
+The characteristic polynomial on the shape plane is
+$s^4+\Omega^2s^2+\tfrac{27}{4}\beta\Omega^4$,
+the classical equilateral characteristic polynomial
+\cite{routh-equilateral}.
+
+The eigenvalue $s$ is purely imaginary and nonzero.
+At equal inner masses, $\beta=1/3$ and the characteristic
+polynomial has no purely imaginary root. At unequal
+masses, $H$ is real symmetric with distinct eigenvalues,
+since $\beta<1/3$. If $x^{\mathsf T}x=0$, then $Jx$
+is proportional to $x$ in the complexified shape plane.
+The shape equation would make $x$ an eigenvector of
+$H$, which is impossible because the two eigendirections
+of $H$ are real. Hence
+$x^{\mathsf T}Hx=s^2 x^{\mathsf T}x\ne0$.
+The Hessian of the scale-invariant potential on the
+shape plane is $\sqrt{I_0}H$. Its first nonconstant
+coefficient therefore occurs at order $2j$.
+By \eqref{eq:star-normalized-potential}, $2j=n$,
+so $s^2=-\Omega^2/16$. Substitution in the characteristic
+polynomial gives \eqref{eq:star-mass-resonance}.
 
 \section{Applying the star calculation to degree twelve}
 \label{sec:degree-twelve-star}
@@ -12752,46 +12852,13 @@ extends the equal-mass part of
 Section~\ref{sec:simple-star-poles}.
 
 \paragraph{The limiting triangle.}
-The rank-two Laurent frame of the simple star
-argument works with scale $z^n$. The weak minus
-equation for the star center gives bounded angular
-speed, with limit zero if the time pole order
-exceeds one. The three vertices of the bounded
-triangle share their leading minus coordinate.
-Their centered leading plus coordinates $X_i$
-are nonzero by the nonzero leading star squares.
-They are distinct: if two coincided, the other two
-edges would have minus differences $O(z^n)$, so
-the squared length on the coincident edge would
-tend to zero. The centered minus vector of the
-triangle can thus be divided by $z^n$ in the
-Laurent frame. Pairing its limit with the leading
-plus forces gives $-U$, using the product of the
-circular differences on each bounded edge. This
-nonzero force requires a simple time pole.
-
-Absorb the regular part of the time differential
-in the local parameter so that $dt=T\,dz/z$.
-The weak minus equation fixes the rotation factors
-to powers $z^{-n},z^n$ times holomorphic units.
-Write the centered inertial triangle in the form
-$q^+=z^{-2n}X(z)$ and $q^-=z^{2n}Y(z)$, with
-$X,Y$ holomorphic. The exterior separation $W$
-of the fourth body relative to the triangle center
-has nonzero limiting minus coordinate $w_0$. The
-external plus forces are $O(z^n)$, by writing each
-as a reciprocal distance divided by a nonzero
-limiting minus difference. The external minus
-forces are $O(z^{3n})$. Hence $W^+$ is bounded,
-$W^-=w_0+O(z^{3n})$, and the exterior angular
-momentum tends to zero. The forces external to the
-triangle are of higher order than its leading
-inertial positions in both circular components.
-The limiting triangle is therefore a complex
-central configuration with multiplier
-$\lambda=4n^2/T^2$. Its inertia $I_{\rm tri}$
-satisfies $\lambda I_{\rm tri}=-U$, and its two
-circular exponents give $J=UL^2=U^2 I_{\rm tri}$.
+Section~\ref{sec:simple-star-poles} gives the Laurent
+inertial triangle with circular powers $z^{-2n},z^{2n}$
+and $dt=T\,dz/z$. Its limiting central configuration
+has force multiplier $4n^2/T^2$ and
+$J=UL^2=U^2 I_{\rm tri}(0)$. The exterior component
+$W^-$ tends to $w_0\ne0$ with error $O(z^{3n})$, and
+$W^+$ has no terms at orders $0<j<n$.
 
 We first exclude a collinear limiting triangle.
 The limiting line is nonisotropic since its signed
@@ -23922,6 +23989,12 @@ The exact coefficient lists, in descending powers, are also stored in
 equations by the pilot script.
 
 \begin{thebibliography}{99}
+\bibitem{routh-equilateral}
+E. J. Routh,
+\emph{On Laplace's three particles, with a supplement on the stability
+of steady motion}, Proceedings of the London Mathematical Society
+6, 86--97.
+\href{https://doi.org/10.1112/plms/s1-6.1.86}{Published article}.
 \bibitem{moeckel}
 R. Moeckel, \emph{A proof of Saari's conjecture for the three body
 problem in \(\mathbb{R}^d\)}, Discrete and Continuous Dynamical Systems S
