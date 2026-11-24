@@ -4,7 +4,7 @@ Use symbolic real quadratic forms to check the determinant pairing, its
 invariance under real affine changes, and the incompatible pole conditions.
 """
 
-from itertools import combinations, combinations_with_replacement
+from itertools import combinations, combinations_with_replacement, product
 
 from sympy import I, Matrix, cancel, conjugate, expand, im, re, rem, symbols
 
@@ -123,6 +123,24 @@ def verify_planar_double_zero():
             "parallel null components give equal complementary squared sums")
 
 
+def verify_sextic_triangle_count():
+    edges = tuple(combinations(range(4), 2))
+    triangles = [tuple(index for index, edge in enumerate(edges) if missing not in edge)
+                 for missing in range(4)]
+    repeated = (2, 1, 1, 0)
+    require(sorted(4-repeated[i]-repeated[j] for i, j in edges) == [1, 1, 2, 2, 3, 3],
+            "a repeated triangular label leaves a distance with one triangular zero")
+    color_count = 0
+    for colors in product(range(3), repeat=len(edges)):
+        if not all(len({colors[index] for index in triangle}) == 3 for triangle in triangles):
+            continue
+        color_count += 1
+        require(all(colors[first] == colors[second] for first, second in combinations(range(len(edges)), 2)
+                    if set(edges[first]).isdisjoint(edges[second])),
+                "three distinct omissions on each triangle give equal omissions on complementary edges")
+    require(color_count == 6, "all proper three-colorings of the edges of four bodies")
+
+
 if __name__ == "__main__":
     verify_quadratic_pairing()
     verify_partner_count()
@@ -132,4 +150,5 @@ if __name__ == "__main__":
     verify_two_infinity_pairs()
     verify_single_matched_pair()
     verify_planar_double_zero()
-    print("Verified the degree-twelve pole and zero restrictions and planar distance identities.")
+    verify_sextic_triangle_count()
+    print("Verified the degree-twelve pole and zero restrictions, planar identities, and triangle counts.")

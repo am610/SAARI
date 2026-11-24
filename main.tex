@@ -4568,6 +4568,123 @@ masses that coincidence has exactly three vanishing
 distances forming a nontrue triangle, by
 Section~\ref{sec:degree-eight-coincidence}.
 
+\section{The genus bound at degree twelve for four equal masses}
+\label{sec:degree-twelve-genus}
+
+For four equal masses, a squared-distance orbit closure of
+degree twelve has signed-distance normalization of genus at
+most two. We prove this using the forced triangular end from
+Section~\ref{sec:degree-twelve-infinity} and the hyperplanes of
+the six distances.
+
+\paragraph{The space curve at higher genus.}
+Suppose the genus $g$ is at least three. The degree-six infinity
+divisor $D_\infty$ has $h^0(D_\infty)\le4$. This is
+Riemann--Roch for a nonspecial divisor and Clifford's inequality
+for a special divisor~\cite[Theorems 18.13 and 18.20]{cutkosky}.
+In particular the signed-distance image spans at most a projective
+three-space. A real line or plane cannot contain this sextic in
+the inertia quadric: the restriction to such a plane is a nonzero
+quadric and the image would have degree at most two. Thus the
+span is a three-space. The restricted inertia quadric is smooth
+and has no real lines, as in the quartic case. It follows that
+the two rulings are conjugate, and the real sextic has bidegree
+$(3,3)$. Its arithmetic genus is four. The curve is smooth if
+$g=4$, and if $g=3$ then it has one singular point of
+$\delta$-invariant one, over which there are at most two
+normalization points. In the latter case the singular point
+is real by conjugation and is finite because the infinity conic
+has no real points.
+
+Either ruling gives a degree-three map from the normalization
+to a projective line. Consequently this normalization has no
+degree-two map. Otherwise the degree-two and degree-three maps
+together would give a birational map to their product, since
+the generic map degree divides both two and three. The image
+would have bidegree $(2,3)$ up to order and arithmetic genus
+two, contrary to $g\ge3$. In particular every nonconstant
+distance has pole degree at least four, since its poles occur
+in conjugate pairs.
+
+\paragraph{The number of triangular ends.}
+At each triangular end the three vanishing distance forms
+are linearly independent by Section~\ref{sec:simple-finite-zeros}.
+Their hyperplanes meet in a single projective point in the
+three-dimensional span. Thus each of the four triangle labels
+occurs at most once in the image, and there are at most five
+triangular points on the normalization, allowing the additional
+point above a singularity. Also $D_\infty$ is reduced with
+three conjugate pairs, and no distance vanishes there, by
+Section~\ref{sec:degree-twelve-infinity} and $g\ge3$.
+
+The number of real triangular points is even. For any pair of
+complementary edges, both signed distances are real without
+real poles. Their zeros are simple, so each has an even
+number of zeros on every real component. The two distances
+together count each real triangular point once, and each real
+complementary double zero either twice or zero times. The
+nonreal triangular points come in conjugate pairs, so the
+total number is even. There is at least one triangular end,
+and hence there are two or four. Every complementary partial
+potential has exactly one simple pole at each triangular
+point and no others: any finite double zero cancels within
+the group, and there are no zeros at infinity. If there
+were only two triangular points, such a partial potential
+would be a degree-two function, already excluded.
+
+\paragraph{Four triangular ends lead to a contradiction.}
+First suppose two of the four points have the same triangle
+label. They must lie over the unique singular image, leaving
+two more distinct labels. The counts indexed by the missing
+body are therefore $(2,1,1,0)$ up to permutation. Some edge
+then vanishes at just one of the triangular points, and its
+companion vanishes at the other three. Their common double
+zeros lie on the intersection of their two distance
+hyperplanes. These hyperplanes are distinct, as their
+triangular zeros differ. The resulting real line meets the
+inertia quadric at no more than two points. All such points
+lie in the smooth locus of the image, because the single
+singular point is triangular. The first distance has at most
+three zeros, all simple, contradicting its pole degree of
+at least four.
+
+Thus the four labels are distinct. Every distance then has
+two triangular zeros. The common finite double zeros of a
+complementary pair again lie on a line meeting the inertia
+quadric at at most two image points. There are at most
+three points of the normalization above these, allowing
+one extra singular branch. Since the pole degree is even
+and all finite zeros are simple, the number of common
+double zeros is even. It must be two, as each distance has
+degree at least four. Therefore every distance has degree
+four. Its pole divisor omits exactly one of the three
+conjugate infinity pairs.
+
+Complementary distances omit different pairs. If they
+omitted the same pair, their pole divisors would agree.
+Subtracting their common double zeros from the linearly
+equivalent zero divisors would make their two distinct
+degree-two triangular divisors linearly equivalent. Their
+ratio would give a degree-two map, which is impossible.
+
+On the other hand, restrict each homogeneous distance form
+to the plane at infinity. Its zero line is the unique line
+through the omitted conjugate pair, since the normalization
+is an isomorphism at all infinity points here. The restriction
+is nonzero because the distance is nonconstant. The six
+restrictions therefore have just three possible directions,
+one for each omitted pair. At any finite triangular point
+the restrictions of the three vanishing forms remain
+independent: a relation at infinity would give a combination
+equal to a multiple of the homogenizing form, and evaluating
+at that finite triangular point makes the multiple zero.
+Each triangle consequently uses each omitted pair exactly
+once. This is a proper coloring of the edges of $K_4$ by
+their three omitted pairs, since any two adjacent edges
+belong to a triangle. Each color must then consist of two
+complementary edges. This contradicts their distinct
+omissions and excludes both genera three and four.
+
 \section{Two fixed distances between disjoint pairs}
 \label{sec:fixed-disjoint-pairs}
 
@@ -8057,6 +8174,11 @@ J. Huisman, \emph{On the geometry of algebraic curves having many real
 components}, Revista Matem\'atica Complutense 14 (2001), pages 83 to 92,
 Corollary 2.3.
 \href{https://doi.org/10.5209/rev_REMA.2001.v14.n1.17041}{Published article}.
+\bibitem{cutkosky}
+S. D. Cutkosky, \emph{Introduction to Algebraic Geometry}, Graduate
+Studies in Mathematics 188, American Mathematical Society (2018),
+Theorems 18.13 and 18.20.
+\href{https://www.ams.org/bookstore/pspdf/gsm-188-prev.pdf}{Chapter excerpt}.
 \bibitem{mmsformation}
 T. Williams, E. Palmer, N. Ottenstein, and V. Santhosh,
 \emph{Magnetospheric Multiscale Mission formation flight dynamics results:
