@@ -87,5 +87,31 @@ def verify_conjugate_shapes():
     print("Verified the conjugate-shape polynomials for both signed collinear resonances.")
 
 
+def verify_cyclic_collinear_reality():
+    """Factor the reality condition for the full cyclic signed branch."""
+    quadratic = T*T-A*T+B
+    q, r = 1/T**3, -1/(1+T)**3
+    first_gap = sp.Matrix([1, 1, (1+T)*r-T*q])
+    second_gap = sp.Matrix([(1+1/T)*r-1/T, q, q])
+    cubic = (first_gap-second_gap).applyfunc(
+        lambda value: sp.cancel(value*T**3*(1+T)**2/(T*T+T+1)))
+    coefficients = [sp.Poly(sp.rem(value, quadratic, T), T) for value in cubic]
+    mass_constant = sp.Matrix([value.nth(0) for value in coefficients])
+    mass_linear = sp.Matrix([value.nth(1) for value in coefficients])
+    m1, m2, m3 = (sp.expand(value) for value in mass_constant.cross(mass_linear))
+    rank_loss = sp.groebner([m1, m2, m3], A, B)
+    require(list(rank_loss) == [A+1, B-1], "The only cyclic rank loss has equal inverse cubes")
+
+    potential = sp.rem(m1*m2*T*(1+T)+m2*m3*(1+T)-m1*m3*T, quadratic, T)
+    inertia = sp.rem(m1*m2+m2*m3*T*T+m1*m3*(1+T)**2, quadratic, T)
+    numerator = sp.Poly(sp.rem(sp.rem(potential**2, quadratic, T)*inertia, quadratic, T), T)
+    denominator = sp.Poly(sp.rem(T*T*(1+T)**2, quadratic, T), T)
+    reality = numerator.nth(1)*denominator.nth(0)-numerator.nth(0)*denominator.nth(1)
+    factors = -m1*m2*m3*B*(A+1)*(A+B)*(A*A-4*B)*(B-1)*(A+B+1)*(A+2*B+2)**3
+    require(sp.expand(reality-factors) == 0, "Factorization of the cyclic collinear reality condition")
+    print("Verified the reality factorization for every cyclic signed collinear limit.")
+
+
 if __name__ == "__main__":
     verify_conjugate_shapes()
+    verify_cyclic_collinear_reality()
