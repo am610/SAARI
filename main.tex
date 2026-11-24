@@ -40,11 +40,9 @@ For arbitrary positive masses, persistent rank loss in the
 stationary-pair velocity constraints also forces a relative equilibrium.
 For any positive masses, a constant-inertia orbit is rigid if it has a
 fixed affine dependence or if its squared distances span at most two
-affine dimensions. It is also rigid if any two distinct pair
-distances are fixed or if two bodies keep fixed distances from the
-center of mass. It is also rigid when a body keeps both a fixed
-center-of-mass radius and a fixed distance to a second body.
-The invariant parallelogram result permits any
+affine dimensions. It is also rigid if any two distinct separations
+among the four bodies and their center of mass are fixed. The invariant
+parallelogram result permits any
 positive masses that match across each opposite pair.
 Any irreducible algebraic curve carrying a nonconstant squared-distance
 orbit has degree at least eight and divisible by four. For four unit masses,
@@ -3234,6 +3232,280 @@ and $s_{23}$ diverges. Only $13$ gives a nonzero limit. Since
 $v^-=b/X$, this contradicts bounded $A_v^-$. This proves the
 claim. The inertia and force identities are checked in
 \path{fixed_incident_center.py}.
+
+\section{A fixed center-of-mass radius and a disjoint pair distance}
+\label{sec:fixed-disjoint-center}
+
+For arbitrary positive masses, suppose a planar constant-inertia orbit
+has $|q_1|=a$ fixed in centered coordinates and $|q_3-q_4|=b$ fixed.
+It is a relative equilibrium. Together with the preceding fixed-distance
+theorems, this proves rigidity whenever any two distinct separations
+among the four bodies and their center of mass stay fixed.
+
+\paragraph{Three fixed Jacobi lengths.}
+Assume $a>0$, since a body fixed at the center gives a fixed affine
+dependence. Let $V=m_3+m_4$, $N=m_2+V$, and $M=m_1+N$. Write
+$u=q_3-q_4$, let $Q_{34}$ be the pair center, and put $w=q_2-Q_{34}$.
+Then
+\[
+ Q_{34}=-\frac{m_1}{N}q_1-\frac{m_2}{N}w,
+ \qquad q_j=Q_{34}+\alpha_j u,\quad
+ (\alpha_3,\alpha_4)=(m_4/V,-m_3/V).
+\]
+The inertia and kinetic energy split in $q_1,u,w$ with positive weights
+$m_1M/N$, $m_3m_4/V$, $m_2 V/N$, respectively. Thus $c=|w|$ is fixed.
+If $c=0$, then $q_2=Q_{34}$ gives a fixed affine dependence. Take
+$c>0$ and use the circular components in the frame of $w$,
+\[
+ w^\pm=c,\qquad q_1^\pm=aX^{\pm1},\qquad u^\pm=bY^{\pm1}.
+\]
+The ratios $X,Y$ are exponentials of the two relative angles. If $X$
+is constant then $s_{12}$ is fixed and Section~\ref{sec:fixed-incident-center}
+applies. If $Y$ is constant then $s_{23},s_{24}$ are fixed, also giving
+rigidity. Suppose both are nonconstant. With $A=M/N$, $B=m_2/N$ and
+$C=V/N=1-B$, the circular components of the five variable edges are
+\[
+ d_{12}^\pm=-AaX^{\pm1}+Cc,
+ \quad d_{1j}^\pm=-AaX^{\pm1}-Bc+\alpha_j bY^{\pm1},
+ \quad d_{2j}^\pm=-c+\alpha_j bY^{\pm1}\quad(j=3,4),
+\]
+where $d_{ij}=q_j-q_i$. Their crossing products are the squared
+distances. The square-class property gives all positive distances as
+rational functions of $X,Y$ on the shape arc. If the two generators
+were independent, taking $X$ of order $Y^2$ at complex infinity would make all
+five variable terms tend to zero, contradicting their constant positive
+sum. Therefore the shape arc is on an algebraic curve.
+
+The inertia weights times $a^2,b^2,c^2$ are positive rotational
+inertias $J_1,J_u,J_w$ of three fixed-length rods. Eliminating the
+common angular speed using $L$ gives a constant positive definite
+kinetic form in the derivatives of the two relative angles, with
+constant positive squared speed on a nonrigid orbit. As in
+Section~\ref{sec:fixed-disjoint-pairs}, on a smooth projective model
+the angular equations continue on a finite cover of the curve.
+At any end where $X$ or $Y$ has a pole, the relative angular speeds
+have limits proportional to the two integer orders of $X,Y$ at the
+end, with a nonzero real proportion. In particular all three
+physical angular speeds have real finite limits and their derivatives
+tend to zero. The logarithmic derivative of a coordinate with nonzero
+order has a nonzero limit. These facts follow by inserting the two
+logarithmic differentials into the constant kinetic form, whose leading
+term is minus a positive number times the inverse square of the local
+parameter.
+
+\paragraph{Ends where both angle coordinates have nonzero orders.}
+If the orders are of opposite signs, the two circular components of
+each edge $1j$ diverge, as do the other variable squares. If the orders
+have the same sign but are unequal, the growing component of each edge
+$1j$ has one dominant term and the other tends to $-Bc\ne0$. Again
+all five diverge. Equal nonzero orders reduce by interchanging the
+components to $X,Y\to\infty$ with the same order. Then at most one
+edge $1j$ can remain bounded, since $\alpha_3,\alpha_4$ have opposite
+signs. Such an edge must exist and its square cannot vanish, since
+the other four terms tend to zero. Its minus component tends to $-Bc$,
+giving a nonzero limiting minus force on $q_1$, while $q_1^-=a/X$.
+The quotient by $q_1^-$ would diverge, contradicting bounded angular
+speed and acceleration. Hence the two coordinates cannot both have
+nonzero orders at an end.
+
+\paragraph{An end where only $Y$ has nonzero order.}
+Take $Y\to\infty$ with $X\to X_0\ne0$ and put
+$h=-Aa/X_0-Bc$. The minus components of $d_{13},d_{14}$ tend to $h$.
+If $h=0$, then $X_0=-Aa/(Bc)$, $d_{12}^-\to c$, and $d_{12}^+$ has
+a positive limit. The two crossing squares $s_{13},s_{14}$ either
+both diverge or both stay bounded. Indeed their plus components grow
+like $\alpha_j bY$ and their scaled minus components differ by $b$.
+If bounded, at most one can vanish, which would contradict constancy
+of potential. Thus the inverse cubes of both are bounded and their
+minus forces vanish. The $23,24$ minus forces also vanish by divergence
+of those squares. Writing $k_{12}^0\ne0$ for the inverse cube limit of
+$12$, the limiting minus equation of $q_1$ gives $\omega_1^2=M k_{12}^0$,
+since $q_1^-\to-m_2 c/M$. The minus equation of $w=q_2-Q_{34}$ gives
+$\omega_w^2=m_1 k_{12}^0$. This is impossible because $X$ has order zero,
+so the limiting angular speeds coincide.
+
+Now take $h\ne0$. All edges except $12,34$ diverge and $s_{12}$
+has a nonzero limit. The limiting angular speeds of $q_1,w$ coincide
+at a real value $\Omega\ne0$, since otherwise the finite nonzero
+force from $12$ could not act on $q_1$. Both components of the force
+on the pair center $Q_{34}$ tend to zero, with orders $O(|Y|^{-1/2})$
+in the plus and $O(|Y|^{-3/2})$ in the minus component. Their kinematic
+limits are $-\Omega^2 Q_{34}^\pm$, so the limits of both center
+components vanish. This forces $X_0=-1$ and $m_1 a=m_2 c$.
+
+Put $\delta=X+1$ and choose a branch of $Y^{-1/2}$. The bounded
+term from $12$ changes quadratically in $\delta$, with nonzero
+coefficient, because
+$s_{12}=A^2a^2+C^2c^2-ACac(X+X^{-1})$.
+If the leading $Y^{-1/2}$ coefficient of the other four terms were
+nonzero, then $\delta$ would have order $Y^{-1/4}$. The two components
+of $Q_{34}$ are both proportional to $\delta$ to first order in the
+frame of $w$. At that order their physical acceleration multipliers
+would be $-(\Omega\mp(\omega_u-\Omega)/4)^2$. The center forces are
+of higher order and so both multipliers would vanish, contradicting
+$\Omega\ne0$. Thus the leading crossing potential cancels.
+
+Let $\lambda=m_1/m_2$ and $\mu=m_3/m_4$. Using $c=\lambda a$, the
+leading squares $s_{13},s_{14},s_{23},s_{24}$ after extracting $Y$
+are proportional to $1,-\mu,-\lambda,\lambda\mu$ with a positive
+real factor. The real and imaginary parts of the leading potential
+must each cancel. Comparing magnitudes in the two groups gives
+$\lambda\mu=1$ and $\lambda=\mu$, respectively. Hence the masses are
+$m,m,n,n$ in the order $1,2,3,4$, and $a=c$. Put $p=m/(m+2n)$.
+In this case the limit of the inverse cube of $12$ is $(2a)^{-3}$,
+since $\Omega$ is real and the limiting equation of $q_1$ gives
+$\Omega^2=2m k_{12}^0$. Thus $\Omega^2=m/(4a^3)$.
+
+At $\delta=0$ the four crossing squares pair as $s_{13}=s_{24}$
+and $s_{14}=s_{23}$. The root branches of each matching pair have
+opposite signs near this complex end, as required by their leading
+cancellation. Write $\gamma_{13},\gamma_{14}$ for the leading inverse
+root coefficients of $13,14$, and $\gamma=\gamma_{13}+\gamma_{14}\ne0$
+because one is real and the other purely imaginary. The crossing
+potential vanishes at $\delta=0$ on these branches and has linear
+coefficient in $\delta$ equal to
+$-mn(1+p)\gamma Y^{-1/2}/2+O(|Y|^{-3/2})$.
+For this coefficient, the scaled squares $s_{13}/Y,s_{14}/Y$
+have relative derivative $1+p$ at the end, while $s_{23}/Y,s_{24}/Y$
+have zero limiting derivative, as $d_{2j}^\pm$ is independent of $X$.
+Meanwhile $s_{12}=4a^2+a^2(1-p^2)\delta^2+O(|\delta|^3)$.
+Since $X$ is nonconstant, dividing the potential change by $\delta$
+shows that
+\[
+ \delta\sim ZY^{-1/2},\qquad Z=-\frac{8an\gamma}{m(1-p)} .
+\]
+The center's minus force is still $O(|Y|^{-3/2})$, so its minus
+kinematic coefficient at $Y^{-1/2}$ gives
+$\Omega+(\omega_u-\Omega)/2=0$. Thus $\omega_u=-\Omega$ at the limit.
+Its plus component in the frame of $w$ is $-pa\delta$. The physical
+acceleration coefficient is then $4pa\Omega^2 Z$. The leading plus
+force on $Q_{34}$ is $-m\gamma/a$ at that same order. Indeed the four
+inverse cube coefficients obey $T_{24}=-T_{13}$ and $T_{23}=-T_{14}$,
+so the weighted plus force coefficient is $-mb(T_{13}-T_{14})/2$,
+and $\gamma=(ab/2)(T_{13}-T_{14})$. Equating the acceleration and
+force gives $Z=-a\gamma/p$. This contradicts the potential value of
+$Z$, since $8n/[m(1-p)]=4/p$. This excludes every end of this type.
+
+\paragraph{An end where only $X$ has nonzero order.}
+Take $X\to\infty$ with $Y\to Y_0\ne0$. The squares $s_{23},s_{24}$
+have finite limits and cannot both vanish. In fact the two possible
+vanishing components at each edge require $Y_0=c/(\alpha_j b)$ or
+$Y_0=\alpha_j b/c$. Both edges cannot satisfy these conditions,
+since $\alpha_3,\alpha_4$ are distinct and $\alpha_3\alpha_4<0$.
+
+The square of $12$ diverges and at most one edge $1j$, $j=3,4$,
+can stay bounded or diverge more slowly than $X$, since that requires
+$-Bc+\alpha_j b/Y_0=0$. If such an edge is bounded with nonzero
+limit, the plus acceleration of $u=q_3-q_4$ diverges due to its force
+from body 1. All other inverse cubes are bounded because no single
+square can vanish. If the exceptional edge vanishes then one of
+$23,24$ must also vanish with the same order by potential cancellation.
+Its force has a bounded separation vector, whereas the plus separation
+of the vanishing edge $1j$ grows as $X$. Thus the latter still dominates
+the acceleration of $u$, which must be bounded because $Y$ has order
+zero. This excludes both bounded cases.
+
+If the exceptional edge diverges at order $X^d$, $0<d<1$, then the
+plus acceleration ratio of $q_1$ is $O(|X|^{-3d/2})$, and its limiting
+angular speed is zero. Since $\dot X/X$ has nonzero limit, the identity
+$A_1^+=-\omega_1^2+i\dot\omega_1$ forces $\omega_1=O(|X|^{-3d/2})$
+by the leading nonzero term of its Puiseux expansion. The minus ratio
+must have the same bound. In reality that exceptional edge gives a
+nonzero minus ratio at order $X^{-d/2}$, which dominates all other
+terms. This contradiction shows that all three squares $s_{1j}$,
+$j=2,3,4$, diverge linearly in $X$. The same plus-ratio estimate then gives
+$\omega_1=O(|X|^{-3/2})$. Its minus ratio at order $X^{-1/2}$ must vanish.
+
+Write $z_j=q_j+(m_1/N)q_1$ for the positions in the center of the
+triple. With $Y\to Y_0$, these have fixed finite limits in the frame
+of $w$ and each $z_j^-$ has nonzero limit. The coefficient of $X$ in
+$s_{1j}$ tends to $-Aa z_j^-$. Thus the vanishing minus ratio just
+proved is equivalent to vanishing of the coefficient of $X^{-1/2}$
+in the external potential $\sum_{j=2}^4 m_1m_j/\sqrt{s_{1j}}$.
+The internal squares of the triple all have nonzero finite limits,
+since a lone zero would give a potential pole. The external forces
+on this triple tend to zero, so its limiting shape in its own center
+is a complex central configuration with real angular speed
+$\Omega=\omega_u=\omega_w\ne0$. Here $Y$ has zero order, while
+$\dot X/X\to-i\Omega$. If the triple is collinear, $Y_0=\pm1$ and
+the three nonzero $z_j^-$ are real of mixed signs because their
+weighted sum is zero. The inverse roots in the external potential
+split into real and imaginary phase groups, one of which is a
+singleton. Thus their leading sum cannot vanish.
+
+For a noncollinear central triple, independence of the two edge
+directions at each body makes the three inverse cubes equal to
+$\Omega^2/N=b^{-3}$. Therefore each of $s_{23},s_{24}$ is $b^2$
+times a cube root of unity. If either square is nonreal, both are
+conjugate and $m_3=m_4=n$ by reality of the internal inertia. But
+then that inertia would be $(n^2-m_2n)b^2/(m_2+2n)<nb^2/2$,
+below the contribution of the pair $34$ alone. Thus the limiting
+triangle is a real equilateral shape with positive internal roots.
+
+\paragraph{The equilateral limit and its next term.}
+Vanishing of the leading external potential at a real equilateral
+triple forces all three of its masses to agree. Here is the exact
+elimination. Let $r,s,1$ be the three masses after dividing by the
+third, and $\omega$ a primitive cube root of unity. Set
+$z_j=(r+s+1)\omega^{j-1}-(r+s\omega+\omega^2)$ for $j=1,2,3$.
+Up to a common factor these are the limiting centered minus components.
+Write $m_j'=(r,s,1)_j$ and $f_j=(m_j')^2/z_j$. A zero sum of the
+three inverse roots weighted by the masses requires
+$\sum f_j^2-2\sum_{i<j}f_i f_j=0$, by two squarings.
+After clearing denominators, reduce by $\omega^2+\omega+1$ and
+divide the two coefficients by $9(r+s+1)$. The resultant in $s$ is
+\[
+ 82944 r^{10}(r-1)^7(r+1)^2(r^2-r+1)^4 P(r)\,r^6P(1/r),
+ \qquad P(r)=r^6+r^5+4r^4+6r^3+9r^2+9r+6 .
+\]
+It forces $r=1$ for positive masses. At $r=1$ the coefficient
+conditions reduce to $(s-1)P(s)=0$, so $s=1$. The verifier below
+reconstructs these polynomials over the rationals.
+
+The three equal cluster masses have centered components $z_j^-$
+of equal modulus in the three cube-root directions. Therefore the
+leading inverse cube coefficients of the external edges, obtained
+after extracting $X^{-3/2}$, have the same square. Their signs must
+all agree, since the leading inverse root coefficients sum to zero
+and are the corresponding inverse cubes times the three leading
+squares in cube-root directions. Denote the common nonzero inverse
+cube coefficient by $T$.
+
+Put $\epsilon=X^{-1/2}$ on the chosen branch. The external potential
+is $\epsilon F(Y)+\epsilon^3 G(Y)+O(|\epsilon|^5)$, analytic in $Y$
+near $Y_0$. We have $F(Y_0)=F'(Y_0)=0$. The first identity is the
+leading cancellation. For the second, differentiation of the
+leading squared distances uses the same inverse cube $T$ on each
+edge and the weighted sum of the $z_j^-$ vanishes identically.
+Let $\psi$ be the relative angle of $u,w$ and $\chi$ that of $q_1,w$,
+using local logarithms. The internal potential $U_{234}(\psi)$ has
+positive second derivative at the equilateral shape with fixed
+$b,c$. It is strictly convex as a function of $\cos\psi$, with
+its minimum there by equality of the inverse cubes, and
+$\sin\psi_0\ne0$. The angular equations give
+\[
+ \ddot\psi=(J_u^{-1}+J_w^{-1})\partial_\psi(U_{234}+U_{\rm ext})
+                 +J_w^{-1}\partial_\chi U_{\rm ext} .
+\]
+The external terms are $O(|\epsilon|\,|\psi-\psi_0|+|\epsilon|^3)$
+by the two zero coefficients of $F$. If $\psi-\psi_0$ had leading
+order $X^{-e}$ with $0<e<3/2$, its second time derivative would have
+multiplier $-e^2\Omega^2$ at that order. The angular equation would
+require a strictly positive multiplier. Thus
+$\psi-\psi_0=O(|X|^{-3/2})$.
+
+At the limiting equilateral triple, $z_j^+z_j^-=b^2/3$ for all three
+bodies. The external squares are
+\[
+ s_{1j}=-Aa z_j^-X+A^2a^2+z_j^+z_j^--Aa z_j^+/X .
+\]
+The coefficient $G(Y_0)$ is therefore
+$-m_1 N T(A^2a^2+b^2/3)/2\ne0$. The internal potential changes
+only at order $|X|^{-3}$, as the equilateral value is stationary
+in $\psi$. It cannot cancel this external term at order $X^{-3/2}$.
+The contradiction excludes the last type of end and proves rigidity.
+The Jacobi identities, singular limits, and equilateral elimination
+are verified in \path{fixed_disjoint_center.py}.
 
 \section{Exclusion of isolated binary collision limits}
 \label{sec:isolated-binary}

@@ -28,6 +28,8 @@ For arbitrary positive masses, **two fixed distances from the center of mass** a
 
 Rigidity also follows if one body keeps both a fixed center-of-mass radius and a fixed distance to a second body. The [mixed-constraint verifier](fixed_incident_center.py) checks the inertia identity and the force limits for this case.
 
+The same holds when the fixed pair is disjoint from the body with fixed radius. Thus **any two of the ten separations among the four bodies and their center of mass force rigidity when fixed**, for every positive mass vector. In the disjoint case the [Jacobi and equilateral verifier](fixed_disjoint_center.py) checks the force corrections and the exact elimination for the limiting triple.
+
 For equal masses, an extremum of the weighted rate of affine dependence selects an asymmetric, noncollinear state on any hypothetical nonrigid orbit closure. The [affine rate verifier](affine_rate_generic.py) gives an exact order-six exclusion for all four label choices on an open dense set of selected geometries. The exceptional locus remains to be resolved.
 
 For any fixed positive masses, a sequence of unit-inertia constant-inertia solutions cannot approach a configuration with one coincident pair and two distinct exterior bodies. The two-pair limit requires comparable scales and equal limiting Kepler frequencies. A triple limit also requires comparable internal scales, and its fast motion is a three-body relative equilibrium. The separated-scale proofs use a polynomial differential equation for the slower three-body background and the nonzero tidal harmonic of the tight binary. The two remaining cluster partitions give only two possible limits of `|L|` for four unit masses at unit inertia, `2` and `sqrt(3 sqrt(3)/2)`.
