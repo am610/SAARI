@@ -991,6 +991,27 @@ def verify_adjacent_quadruple_poles():
             "the order-one even triangle force survives in the body-four equation")
 
 
+def verify_eight_simple_cycle_counts():
+    pair_count = 8
+    for multiplicities in combinations_with_replacement(range(1, pair_count+1), 3):
+        if sum(multiplicities) != 2*pair_count:
+            continue
+        for coincident_poles in product(range(3), repeat=3):
+            coincident_incidence = sum(coincident_poles)
+            if coincident_incidence == 0 or coincident_incidence % 2 != 0:
+                continue
+            coincident_count = coincident_incidence//2
+            for total, coincident in zip(multiplicities, coincident_poles):
+                different = total-coincident
+                bounded = coincident_count-coincident
+                if bounded < 0 or different < 2*coincident or different > pair_count-coincident_count:
+                    break
+                if bounded > 0 and (total+coincident < 8 or different < 4*bounded):
+                    break
+            else:
+                raise AssertionError("a degree-thirty-two cycle profile passed all divisor inequalities")
+
+
 def verify_cycle_index_ratio():
     pole, ratio = symbols("pole ratio", nonzero=True)
     slow_index = ratio*pole
@@ -1149,6 +1170,7 @@ if __name__ == "__main__":
     verify_degree_twenty_eight_quadruple_pair()
     verify_both_mixed_star_force_components()
     verify_adjacent_quadruple_poles()
+    verify_eight_simple_cycle_counts()
     verify_cycle_index_ratio()
     verify_normalization_pole_obstructions()
     verify_second_cycle_correction()

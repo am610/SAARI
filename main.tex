@@ -47,7 +47,8 @@ positive masses that match across each opposite pair.
 Any irreducible algebraic curve carrying a nonconstant squared-distance
 orbit has degree divisible by four and at least eight. For four equal
 masses the degrees eight through twenty-eight divisible by four are
-excluded, so the lower bound is thirty-two. At degree twelve every positive mass
+excluded, as is degree thirty-two. The lower bound is thirty-six.
+At degree twelve every positive mass
 vector requires at least three distances to vanish together at a finite complex point
 of the normalized curve. For four equal masses, no distance can vanish
 at a point of the normalized curve where another distance has a pole.
@@ -14923,6 +14924,83 @@ each cycle is bounded in one group and polar
 in two. This proves the degree-thirty-two
 divisor is reduced, with eight simple cycles
 by Section~\ref{sec:reduced-equal-mass-cycles}.
+
+\section{Excluding degree thirty-two for four equal masses}
+\label{sec:degree-thirty-two-exclusion}
+
+There are eight simple cycles. The number
+$q$ with coincident leading centers is positive,
+since otherwise the number of pairs would be
+divisible by three. Each such cycle has $W(0)=0$
+because the common angular invariant is $J_d>4$.
+For a complementary group write $p,e$ for its
+numbers of polar cycles with different and
+coincident leading centers, and $m=p+e$.
+
+At a coincident-center cycle where the group
+is bounded, let $r_*,b_*$ be its limiting
+lengths. They are real and the differences
+$r-r_*,b-b_*$ each vanish to order at least
+four at both points. Their poles have the
+same divisor of degree $2m$. Thus the ratio
+\[
+ f=\frac{r-r_*}{b-b_*}
+\]
+has degree at most $2m-8$, by canceling
+the common poles and at least eight common
+zeros. At every polar different-center pair
+the ratio takes the values $i,-i$, one at
+each of the conjugate points. If $p>0$, it
+is nonconstant and $f-i$ has at least $p$
+zeros. If $p=0$, we still have $2m\ge8$
+from the subtracted distances. In either
+case
+\[
+ m+e\ge8
+ \qquad\text{in any group bounded at a coincident-center cycle.}
+\]
+This bound holds for any reduced divisor.
+There is also a bound on the number $q-e$
+of coincident-center cycles where a group
+is bounded. Its common limiting sum $h_*$
+at those cycles is determined by $K$, since
+$Uh_*=1+\sqrt{1+2K}$. The function $h-h_*$
+has at least $8(q-e)$ zeros and pole degree
+$2p$. When $q>e$ it is nonconstant: if
+it were constant, then $h=h_*$, with no
+poles at different-center cycles and no
+zeros at polar coincident-center cycles,
+forcing both lengths fixed. Hence
+$4(q-e)\le p$ when $q>e$.
+
+The three group multiplicities sum to
+sixteen, so some $m\le5$. The weighted
+finite count of Section~\ref{sec:degree-twenty-eight-exclusion}
+now gives $W\le20$ and $12e\le W+A_g\le80/3$.
+The true-pair exceptions still cannot occur,
+since their maximal order is at least eighteen
+and every distance has degree at most sixteen.
+Thus $e\le2$ in each group and $q\le3$.
+Also each group has $2p\ge4e$ by the zeros
+of its sum at its polar coincident-center
+cycles, so $m\ge3e$.
+
+If $q=1$, the group bounded at that cycle
+has $e=0$, requiring $m\ge8$ although it
+is polar at no more than seven pairs.
+If $q=2$ and the same group is bounded at
+both, it has $p\ge8$ but only six other
+pairs. If two different groups are bounded,
+each has $e=1$ and $m\ge7$. The third
+has $e=2$ and $m\ge6$, exceeding sixteen
+in total. If $q=3$, all three groups have
+$e=2$ and are each bounded once, giving
+$m\ge6$ in each group, again impossible.
+
+This excludes degree thirty-two. Any nonrigid
+equal-mass orbit whose squared-distance
+closure is one-dimensional must have degree
+at least thirty-six.
 
 \section{Bounds on the orders of distance zeros at infinity}
 \label{sec:extremal-infinity-zero-orders}

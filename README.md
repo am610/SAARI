@@ -108,6 +108,8 @@ At a pole cycle of common order `n` with different leading binary centers, the f
 
 **At degree thirty-two only eight simple cycles remain.** First-order force corrections exclude adjacent maximal poles at every quadruple pair. The complementary square sums and the lower poles of the binary-center separation exclude the other repeated pairs.
 
+**Degree thirty-two is excluded for four equal masses.** Subtracting the bounded lengths at a coincident-center cycle produces a distance ratio with too many preimages of `i` for its degree. The group pole counts exclude every distribution of eight cycles. The lower bound for a one-dimensional squared-distance closure is now thirty-six.
+
 At every real collision-free shape with positive masses, the homogenized inertia equations through order 59 exclude all nonzero complex velocity directions with zero kinetic quadratic form. This makes the complex velocity fiber finite, including at rank loss. The [affine-line verifier](affine_line_potential.py) checks the Wronskian degree bound used in the proof.
 
 For any positive masses, **any two fixed pair distances** force a constant-inertia trajectory to be rigid. For disjoint pairs the proof uses the fixed distance between the pair centers and the complex limits of the relative angles. For pairs that share a body it uses the radial equations of the two fixed rods to rule out angular poles and cancellation of the potential at complex infinity. The [disjoint-pair verifier](fixed_disjoint_pairs.py) and [adjacent-pair verifier](fixed_adjacent_pairs.py) check the respective coordinates and force identities.
