@@ -38,10 +38,10 @@ A constant-inertia trajectory of four equal masses with a spatial
 symmetry at every time in an interval is a relative equilibrium.
 For arbitrary positive masses, persistent rank loss in the
 stationary-pair velocity constraints also forces a relative equilibrium.
-For equal masses, any nonrigid constant-inertia motion must vary its
-affine dependence and span at least three affine dimensions in
-squared-distance space. Three fixed pair distances force rigidity for
-any positive masses.
+For any positive masses, a constant-inertia orbit is rigid if it has a
+fixed affine dependence or if its squared distances span at most two
+affine dimensions. This includes three fixed pair distances and every
+invariant parallelogram with matching opposite masses.
 The first six inertia derivatives also force rigid rotation throughout
 an open neighborhood of the square, including every shape sufficiently
 close to the minimum of the scale-invariant potential.
@@ -909,6 +909,144 @@ speed therefore reaches the endpoint in finite time, where \(w>0\) and
 one of \(X,Y\) is zero. The rectangle and rhombus exclusions then force
 the relative equilibrium. This contradiction proves Saari's assertion
 for the complete invariant parallelogram family.
+
+\subsection{Parallelograms with arbitrary opposite-pair masses}
+\label{sec:opposite-mass-parallelogram}
+
+Consider antipodal pairs $u,-u$ and $v,-v$ of masses $m,m$ and
+$n,n$, respectively, with antipodal velocities within each pair.
+Constant inertia forces a relative equilibrium for every $m,n>0$.
+The proof uses the reduced shape equations on a complex continuation
+of the potential level.
+
+\paragraph{The reduced equation on a potential level.}
+Normalize $I=1$ and put $z_1=\sqrt{2m}\,u$, $z_2=\sqrt{2n}\,v$,
+viewed as complex coordinates. Define the unit shape vector $w=(x,y,z)$
+by $x=|z_1|^2-|z_2|^2$ and $y+iz=2\overline{z_1}z_2$.
+Write $U_0$ for the constant potential and $S=4(U_0-L^2)$ for the
+squared shape speed. The equality $S=0$ forces uniform rotation, so
+assume $S>0$. The potential depends on $x,y$ alone and is
+\[
+ \begin{aligned}
+ U(x,y)&=F(x)+V(x,y),\qquad
+ F(x)=\frac{m^{5/2}}{\sqrt{1+x}}+\frac{n^{5/2}}{\sqrt{1-x}},\\
+ V(x,y)&=2mn\left((f(x)+d y)^{-1/2}+(f(x)-d y)^{-1/2}\right),
+ \end{aligned}
+\]
+where $f(x)=(1+x)/(4m)+(1-x)/(4n)$ and $d=1/(2\sqrt{mn})$.
+In coordinates $x,\phi$ with $y+iz=\sqrt{1-x^2}\,e^{i\phi}$,
+let $\alpha$ be the argument of $z_1$. Direct differentiation gives
+$L=\dot\alpha+(1-x)\dot\phi/2$ and
+$T=L^2/2+|\dot w|^2/8$. Eliminating $\dot\alpha$ in
+$T+U-L\dot\alpha$ at fixed $L$ gives, up to a constant, the reduced
+Lagrangian $|\dot w|^2/8+U+L(1-x)\dot\phi/2$.
+The last term has exterior derivative $-L\,dx\wedge d\phi/2$,
+which is $L/2$ times the oriented area form on the unit sphere.
+Thus the tangential force is four times the sphere gradient of $U$
+plus a magnetic term $b\, w\times\dot w$ with $b^2=4L^2$.
+Its first component gives
+\[
+ \ddot x+Sx-4(1-x^2)U_x+4xyU_y=b(w\times\dot w)_x.       \tag{C}
+\]
+For any local parameter $p$ of the potential level with shape lift $w(p)$,
+set $D=w_p\cdot w_p$, using the bilinear dot product after complexification.
+With $\dot p^2=S/D$, the squared version of (C) is
+\[
+ R^2=4L^2 S M,
+ \quad R=S\left(\frac{x_{pp}}{D}-\frac{x_p D_p}{2D^2}\right)
+              +Sx-4(1-x^2)U_x+4xyU_y,
+ \quad M=\frac{(w\times w_p)_x^2}{D}.                    \tag{D}
+\]
+
+\paragraph{Continuation to imaginary $y$.}
+On the real convex domain $-1<x<1$, $|y|<f(x)/d$, all four
+arguments of inverse square roots are positive. The potential is strictly
+convex there and diverges at the boundary. The $x$ derivatives of $F$
+and the $y$ derivatives of $V$ give a positive definite Hessian because
+each term is a convex function of an affine argument and the arguments
+span both directions. The minimum is unique and lies on $y=0$ by the
+symmetry of $V$. Since the orbit has a changing shape, its level lies
+above the minimum. The level is one connected nonsingular analytic oval,
+as can be seen by following each ray from the minimum to its unique
+intersection with the level. The orbit has a noncollinear open arc by
+Section~\ref{sec:persistent-symmetry}. Its projection to $(x,y)$ there
+is locally a regular parameterized arc of the oval.
+
+Equation (D) holds along the whole oval after clearing denominators.
+Indeed the projected tangent can be taken as $(U_y,-U_x)$, and the lift
+has third component $-(xU_y-yU_x)/z$. Then $D$ and $M$ depend on $z$
+only through $z^2=1-x^2-y^2$, as does the expression for $R$. The
+cleared identity is analytic across $z=0$ and extends from the orbit
+arc along the level. It also extends along any complex continuation
+from that level on the same branches of the potential.
+
+Let $x_a$ be the right intersection of $U(x,0)=U_0$ and let $x_b$
+be the right root of $F(x)=U_0$. The latter exists since $V>0$ on
+the real domain, and $x_a<x_b<1$. In particular $F'(x_b)>0$.
+For each $x\in(x_a,x_b)$ the equation $F(x)+V(x,iY)=U_0$ has a unique
+solution $Y>0$. To see this, use the conjugate principal branches,
+so $V(x,iY)=4mn\,\Re(f(x)+idY)^{-1/2}$ is positive and tends to zero
+as $Y$ tends to infinity. It is strictly decreasing for $Y>0$ since
+$0<\arg(f(x)+idY)<\pi/2$ gives a positive real part for
+$i(f(x)+idY)^{-3/2}$. At $Y=0$ the potential is greater than $U_0$ by
+strict convexity along the real axis and $x>x_a$. At $Y=\infty$ it is
+less than $U_0$, since $x_a$ is between the two roots of $F=U_0$.
+This curve tends to $(x_a,0)$ at one end and to $x=x_b$, $Y=\infty$
+at the other. The derivative with respect to $Y$ is nonzero on the
+open curve. At $x_a$ the real level has $U_x\ne0$, so the curve agrees
+locally with the analytic graph $x(y)$ continued from the real oval.
+Therefore (D) holds on this continuation wherever its denominators
+are nonzero.
+
+\paragraph{The first two coefficients at infinity.}
+Use $Y$ as parameter near infinity and put $t=Y^{-1/2}$.
+The following expansions are analytic in $t$ after the displayed
+powers are extracted. The complex side potential is
+$V(x,iY)=C t+O(t^3)$, with $C=4mn/\sqrt{2d}>0$ independent of $x$.
+The equation $F+V=U_0$ gives
+\[
+ x=x_b+e t+O(t^2),\qquad e=-C/F'(x_b)\ne0.
+\]
+It also gives $U_x=F'(x)+O(t^3)$ and $yU_y=-C t/2+O(t^3)$ by
+partial differentiation at fixed $Y$ or fixed $x$, respectively.
+Write $h(x)=1-x^2$ and $h_b=h(x_b)>0$. Since $z^2=Y^2+h(x)$,
+\[
+ D=\frac{(1+Y^2)x_Y^2-2xYx_Y-h(x)}{Y^2+h(x)},\qquad
+ M=h(x)-\frac{(Y^2+h(x))x_Y^2}{(1+Y^2)x_Y^2-2xYx_Y-h(x)}.
+\]
+These follow by differentiating $w=(x,iY,z)$. Consequently
+$D=-h_bY^{-2}(1+O(t))$, and the first term in $R$ in (D) is
+$-S e t/(4h_b)+O(t^2)$ using $x_Y=-eY^{-3/2}/2+O(Y^{-2})$.
+Also $M=h_b-2x_b e t+O(t^2)$. Abbreviate $X=x_b$ and $P=F'(X)$,
+and write $R=R_0+e R_1 t+O(t^2)$. Then
+\[
+ R_0=SX-4h_b P,\qquad
+ R_1=S-\frac{S}{4h_b}-3U_0-2XP.
+\]
+Here the coefficient before simplification is
+$S-S/(4h_b)-4h_b F''(X)+10XP$, and
+$4h_b F''(X)=3U_0+12XP$ by the two inverse square roots in $F$.
+The constant and linear coefficients in (D) now give
+\[
+ R_0^2=4L^2 S h_b,\qquad h_bR_1=-X R_0.
+\]
+For $L\ne0$ the second equation follows by dividing the linear
+coefficient by $2eR_0$. For $L=0$, identity (D) gives $R=0$ and both
+equations still hold.
+
+Set $A=m^{5/2}/\sqrt{1+X}$, $B=n^{5/2}/\sqrt{1-X}$,
+$\nu=(B-A)/U_0$ and $r=L^2/U_0$. Substitution of $R_0,R_1$ into
+$h_b R_1=-X R_0$ gives $S/4-U_0 h_b-2Xh_b P=0$.
+Using $2h_bP=U_0(X+\nu)$ and $S=4U_0(1-r)$ gives $X\nu=-r$.
+The constant coefficient of (D) reads
+\[
+ \big((1-2r)X-\nu\big)^2=4r(1-r)(1-X^2).
+\]
+Together these identities imply $X^2+\nu^2=2r$ and hence
+$(X+\nu)^2=0$. This forces $P=0$, contradicting $F'(x_b)>0$.
+Therefore the shape speed vanishes, as asserted.
+The expansions and coefficient reductions are checked exactly in
+\path{parallelogram_infinity.py}.
 
 \subsection{Skew parallelograms and a rational shape chart}
 
@@ -1985,10 +2123,10 @@ This conclusion allows isolated rank loss at a pair-distance extremum.
 Suppose a constant-inertia planar four-body trajectory of positive
 masses has a fixed nonzero vector $\Delta$ with
 $\sum_i\Delta_i=0$ and $\sum_i\Delta_i q_i=0$ on an open interval.
-Then the motion is a relative equilibrium, or the positions form a
-parallelogram whose opposite masses match throughout the interval.
-In particular a fixed affine dependence forces rigidity for equal
-masses by Section~\ref{sec:parallelogram-orbits}.
+Then the motion is a relative equilibrium. We first show that any
+nonrigid candidate forms a parallelogram whose opposite masses match
+throughout the interval. Section~\ref{sec:opposite-mass-parallelogram}
+excludes those motions as well.
 
 \paragraph{An affine model of the motion.}
 The persistent collinear case is covered by
@@ -2227,23 +2365,12 @@ terms alone cannot give the potential, because every omitted
 term is positive on the real arc. This excludes the plane-curve
 case.
 
-Consequently any nonrigid equal-mass orbit varies its affine
-dependence and spans at least three affine dimensions in
-squared-distance space. For arbitrary masses, a nonrigid
-orbit spanning at most two affine dimensions must be an
-opposite-mass parallelogram. In particular three fixed pair
-distances together with constant inertia force rigidity for
-any four positive masses. Indeed they leave at most two
-affine dimensions. In the remaining parallelogram case,
-the two diagonal squares have fixed mass-weighted sum, and
-the sum of the two side squares is half the sum of the
-diagonal squares. Among three fixed pair distances, a fixed
-diagonal and a fixed side therefore fix the shape. With no
-fixed diagonal, both side squares are fixed, since each
-occurs twice. Their sum gives the unweighted diagonal sum,
-which fixes the diagonals for unequal opposite-pair masses.
-Equal masses are covered by
-Section~\ref{sec:parallelogram-orbits}.
+Consequently, for any positive masses, every nonrigid constant-inertia
+orbit varies its affine dependence and spans at least three affine
+dimensions in squared-distance space. In particular three fixed pair
+distances together with constant inertia force rigidity, since the
+three distance constraints and the inertia identity leave at most
+two affine dimensions.
 
 \section{Exclusion of isolated binary collision limits}
 \label{sec:isolated-binary}
