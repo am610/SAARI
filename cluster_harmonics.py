@@ -91,9 +91,21 @@ def verify_two_binary_multipoles():
     require(sp.gcd(first, second).degree() == 0, "The fourth and sixth harmonics could vanish together")
 
 
+def verify_weighted_binary_potential():
+    """Check the critical ratio and its curvature for positive weights."""
+    a, b, h = sp.symbols("a b h", positive=True)
+    potential = a**3/sp.sqrt(h) + b**3/sp.sqrt(1-h)
+    ratio = a**2/(a**2+b**2)
+    require(sp.simplify(sp.diff(potential, h).subs(h, ratio)) == 0, "Weighted binary critical ratio")
+    curvature = 3*(a**2+b**2)**sp.Rational(7, 2)/(4*a**2*b**2)
+    require(sp.simplify(sp.diff(potential, h, 2).subs(h, ratio)-curvature) == 0 and curvature.is_positive,
+            "Positive weighted binary curvature")
+
+
 if __name__ == "__main__":
     verify_equilateral()
     verify_collinear()
     verify_radial_coefficients()
     verify_two_binary_multipoles()
+    verify_weighted_binary_potential()
     print("Verified the inner triple spectra and the binary and triple tidal harmonics")
