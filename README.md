@@ -96,6 +96,8 @@ At a pole cycle of common order `n` with different leading binary centers, the f
 
 **Degree twenty-eight has no infinity pair of multiplicity five or six.** The same argument eliminates all divisors `nA+2B` and `nA+B+C` for `n≥4` at any degree. The normalization also classifies double and triple pairs without distance zeros as cycles with a lower pole of their binary-center separation. Their angular invariants distinguish the double and triple cases.
 
+**Degree twenty-eight has no quadruple infinity pair.** Angular invariants and finite zero counts eliminate the quadruple pole stars. For the remaining two-maximal-pole supports, real degree-two maps force an incompatible second derivative or an incompatible ratio of leading poles.
+
 At every real collision-free shape with positive masses, the homogenized inertia equations through order 59 exclude all nonzero complex velocity directions with zero kinetic quadratic form. This makes the complex velocity fiber finite, including at rank loss. The [affine-line verifier](affine_line_potential.py) checks the Wronskian degree bound used in the proof.
 
 For any positive masses, **any two fixed pair distances** force a constant-inertia trajectory to be rigid. For disjoint pairs the proof uses the fixed distance between the pair centers and the complex limits of the relative angles. For pairs that share a body it uses the radial equations of the two fixed rods to rule out angular poles and cancellation of the potential at complex infinity. The [disjoint-pair verifier](fixed_disjoint_pairs.py) and [adjacent-pair verifier](fixed_adjacent_pairs.py) check the respective coordinates and force identities.

@@ -935,6 +935,23 @@ def verify_repeated_mixed_pole_constraints():
                 "the repeated no-zero cycle has a small angular invariant")
 
 
+def verify_degree_twenty_eight_quadruple_pair():
+    radius, distance = symbols("radius distance", positive=True)
+    companion = -distance+4*radius**2/distance-2*radius**3/distance**2
+    squared_sum = distance**2+companion**2
+    require(squared_sum.subs(distance, radius) == 2*radius**2
+            and squared_sum.diff(distance).subs(distance, radius) == 0
+            and squared_sum.diff(distance, 2).subs(distance, radius) == -4,
+            "the real degree-two map violates the squared sum at second order")
+
+    first, second = symbols("first second", nonzero=True)
+    invariants = Matrix([first**2+second**2, 1/first+1/second])
+    determinant = invariants.jacobian((first, second)).det()
+    for sign in (-1, 1):
+        require(cancel(determinant.subs({first: radius, second: 2*sign*radius})) != 0,
+                "the bounded triangle's squared and reciprocal sums separate its other edges")
+
+
 def verify_cycle_index_ratio():
     pole, ratio = symbols("pole ratio", nonzero=True)
     slow_index = ratio*pole
@@ -1090,6 +1107,7 @@ if __name__ == "__main__":
     verify_degree_twenty_zero_pair_exclusions()
     verify_quadruple_pair_exclusions()
     verify_repeated_mixed_pole_constraints()
+    verify_degree_twenty_eight_quadruple_pair()
     verify_cycle_index_ratio()
     verify_normalization_pole_obstructions()
     verify_second_cycle_correction()
