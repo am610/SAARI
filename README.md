@@ -293,6 +293,8 @@ The [rate spin projection](rate_spin_projection.py) eliminates spin from the sta
 
 The [weighted quadratic pencil verifier](weighted_quadratic_pencil.py) gives a position-only order-four exclusion for all six reference pairs on an explicit asymmetric shape box of radius `1e-6`. It proves a positive definite combination of weighted stationarity and the fourth inertia equation throughout the box. The fourth inertia form itself is indefinite there.
 
+The [weighted rate witness](weighted_rate_witness.py) proves that the local weighted maximum conditions admit an order-five velocity at every shape in a box of radius `1e-10` about the asymmetric equal-mass witness center. It certifies a unique fastest pair, a strict local maximum of its weighted rate, and a positive sixth inertia derivative. The order-six interval exclusion covers this entire box.
+
 For each rank-two diameter geometry, the first and third conditions and the fourth-derivative spin quadratic reduce the real velocity search to one projective slope. The [diameter velocity verifier](diameter_velocity.py) excludes every stationary-reference velocity through order twelve in a four-dimensional shape box of radius `1e-10` containing the order-eleven witness geometry. It also replays the exact collinear rank calculation. The manuscript classifies rank loss in that stratum and in the kites whose reflection fixes the diameter endpoints. It gives position-only equations for the general rank-one branch and rules out three collinear bodies in any noncollinear member of that branch.
 
 The nonnegative affine-dependence multiplier on the noncollinear rank-one branch gives only rhombi with shorter diagonal at most `1/sqrt(3)` in the unit-diameter chart. The remaining sign has a normalized affine-dependence chart and a reduced fourth-order equation. The [rank-one verifier](diameter_rank_one.py) certifies a genuinely asymmetric analytic arc for `|z1.x - 0.31| <= 1e-7`, then excludes every stationary-reference velocity through order seven in the arc's shape enclosure.
@@ -310,7 +312,7 @@ python3 normalized_flow.py --order 7 --singular /tmp/saari-normalized.sing
 Singular -q /tmp/saari-normalized.sing
 ~~~
 
-The remaining orbit problem is to exclude real nonrigid states in the diameter system or show that surviving states cannot lie on invariant trajectories. A regular zero of all ten derivative equations for fixed masses is isolated in the unit-distance chart and cannot sustain changing shape.
+The remaining orbit problem is to exclude real nonrigid states under a necessary extremum selection or to rule out the surviving states on invariant trajectories. A regular zero of all ten derivative equations for fixed masses is isolated in the unit-distance chart and cannot sustain changing shape.
 
 ## Figures
 

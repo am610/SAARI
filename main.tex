@@ -4290,6 +4290,39 @@ Through order thirteen it fails on the joint space of positive masses
 and asymmetric shapes. These obstructions concern finite tests at a
 single instant.
 
+\paragraph{A fifth-order control for the weighted selection.}
+Use the rational shape-box center of the asymmetric equal-mass
+example and take the original pair $14$ as reference. After the
+linear constraints and the kinetic substitution, solve weighted
+stationarity and the fourth and fifth inertia equations for the
+two affine rates and the spin. The verifier
+\path{weighted_rate_witness.py} gives a contraction on a box of
+radius $10^{-11}$ about the decimal velocity center in that file.
+The contraction bound is below $6\times10^{-10}$ and the
+displacement divided by the box radius is below $6\times10^{-5}$.
+It also verifies a uniform contraction in a velocity box of
+radius $10^{-5}$ when the four position coordinates vary by at
+most $10^{-10}$ about their rational center. Thus every shape in
+this smaller box admits an exact velocity satisfying the first
+five inertia equations and weighted stationarity.
+
+The reference pair is strictly fastest in absolute rate throughout
+the root enclosure. Independent Cartesian Taylor data give a
+negative second derivative of its weighted rate at the stationary
+point. In detail, let $s_k$ and $d_k$ be the ordinary time Taylor
+coefficients of its squared distance and the weight denominator,
+respectively. The second derivative of $W s'/2$ at stationarity
+has numerator $3d_0s_3-d_2s_1$ and positive denominator $d_0^2$.
+This numerator is negative throughout the verified enclosure.
+By strictness of the pair comparisons, the reference remains
+fastest on a short time interval, so this is a strict local
+weighted maximum over the six pairs. The sixth inertia derivative
+is positive, and is approximately $25705.19$ at the rational
+shape center. The order-six interval exclusion above covers all
+velocities in the larger shape box of radius $10^{-8}$. Hence on
+the smaller box the local weighted selection conditions admit
+velocities through order five, and order six excludes them.
+
 \newpage
 \section{Figures}
 \begin{center}
