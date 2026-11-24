@@ -38,6 +38,8 @@ For equal masses, every physical component of a hypothetical two-dimensional pha
 
 For any positive masses, a nonrigid constant-inertia orbit with one-dimensional algebraic closure must repeat up to a common rotation. Its reduced phase orbit is a smooth circle in the real algebraic locus, with a nonvanishing flow.
 
+At a generic finite equal-mass boundary with two disjoint vanishing distances and nonzero limiting separation vectors, the flow is transverse. The limiting squared-distance speed satisfies `(U − H₀) d₀² = −16/3`, where `H₀` is the potential from the four crossing edges at the boundary. When the phase divisor has a shape image of the same dimension, the signed distance zeros are simple and the canonical momentum one-form extends across the divisor.
+
 At a finite complex end of such an orbit, exactly two vanishing distances can occur only on disjoint edges whose limiting separations are nonzero complex vectors of zero bilinear square. A vanishing triangle with one true coincidence is excluded. When an equal-mass triple truly coincides, its leading distances must vanish with order `2/3` and cube-root phases, and the leading triple has null inertia. For four equal masses, exact checks through order 18 in the cube root of complex time exclude this true triple branch for every exterior sign pattern. The [finite-end verifier](finite_complex_limits.py) and the [triple-series verifier](true_triple_puiseux.py) reproduce the balances and eliminations.
 
 Any finite point with exactly three vanishing distances must have those edges form a triangle. When all three separations are nonzero complex vectors and their masses agree, their distances vanish with order `1/2`. A cycle of exactly four vanishing edges is impossible for four equal masses.

@@ -4,7 +4,7 @@ The checks use rational Puiseux exponents, symbolic masses and edge-force
 coefficients, and the cubic relation at an equal-mass true triple coincidence.
 """
 
-from sympy import I, Matrix, Rational, cancel, diff, expand, factor, prod, rem, solve, sqrt, symbols, symmetrize
+from sympy import I, Function, Matrix, Rational, cancel, diff, expand, factor, prod, rem, solve, sqrt, symbols, symmetrize
 
 from rectangle_pilot import require
 
@@ -159,6 +159,32 @@ def verify_fixed_distance_connections():
             "fixed-pair adjacent potential")
 
 
+def verify_disjoint_transverse():
+    """Check the binary correction elimination and the transverse slope."""
+    time, frequency, gravity, offset, slope, exterior = symbols("tau omega gamma S d W", nonzero=True)
+    p, q, force = (Function(name)(time) for name in ("p", "q", "f"))
+    p_acceleration = -2*frequency*diff(p, time)-Rational(3, 2)*frequency**2*(p+q)
+    q_acceleration = 2*frequency*diff(q, time)-Rational(3, 2)*frequency**2*(p+q)+force
+    accelerations = {diff(p, time, 2): p_acceleration, diff(q, time, 2): q_acceleration}
+    sum_jerk = diff(p_acceleration+q_acceleration, time).subs(accelerations)
+    require(expand(sum_jerk-frequency**2*diff(p+q, time)-diff(force, time)-2*frequency*force) == 0,
+            "linearized binary radius equation")
+    square = offset+slope*time
+    balance = 2*exterior*diff(square**Rational(3, 2), time, 3)-4*gravity*diff(sqrt(square), time)/square
+    require((4*square**Rational(3, 2)*balance+slope*(3*exterior*slope**2+8*gravity)).simplify() == 0,
+            "transverse disjoint-pair slope")
+
+    radius = symbols("r", nonzero=True)
+    component, speed, radial_rate = (Function(name)(radius) for name in ("A", "P", "d"))
+    small_velocity = radial_rate/component-radius*speed/component**2
+    derivatives = {diff(component, radius): 2*speed/radial_rate,
+                   diff(speed, radius): (speed-2*gravity*component/radial_rate)/radius}
+    force_balance = diff(small_velocity, radius).subs(derivatives)+2*gravity/(radial_rate*component)
+    expected = (4*speed/component-4*gravity/radial_rate-4*radius*speed**2/(radial_rate*component**2))
+    require(cancel(component*force_balance-diff(radial_rate, radius)+expected) == 0,
+            "regularized disjoint-pair radial equation")
+
+
 def verify_equal_mass_triple():
     for root in (1, -1, I, -I):
         require(root == 1 or expand((root-1)**2) not in (1, -1), "no signed collinear zero-force triple")
@@ -251,7 +277,8 @@ if __name__ == "__main__":
     verify_adjacent_boundary()
     verify_potential_level_connections()
     verify_fixed_distance_connections()
+    verify_disjoint_transverse()
     verify_equal_mass_triple()
     verify_path_balances()
     verify_nontrue_zeros()
-    print("Verified the finite complex balances, the rescaled adjacent boundary, and the potential-level junctions.")
+    print("Verified the finite complex balances, the rescaled collision boundaries, and the potential-level junctions.")

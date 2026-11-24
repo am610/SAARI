@@ -2923,6 +2923,271 @@ Thus the norm has order at least that of the original germ,
 which is a contradiction. This proves the finite-order version
 of the boundary exclusion.
 
+\paragraph{Transverse flow at a disjoint finite collision boundary.}
+\label{sec:disjoint-finite-transverse}
+For four unit masses, suppose a finite complex phase end has exactly
+two vanishing edges, $12$ and $34$, and both are nontrue coincidences.
+The four crossing squares are nonzero. Let $H_0$ be the crossing
+potential at the limit and assume $H_0\ne U$. Then the physical derivative of
+$r_{12}^2$ has a finite nonzero limit $d_0$, with
+\[
+ (U-H_0)d_0^2=-16/3 .
+\]
+Every centered Cartesian velocity has pole order less than
+$2e$ on an arc where the signed distance has order $e$.
+The conclusion applies to arcs of phase closures of any dimension.
+
+Use an algebraic arc with signed $r=r_{12}$ of order $e>0$,
+and put $b=r_{34}$. First take opposite circular types, with
+$u^+=v^-=0$ in the limit, where $u=q_2-q_1$ and $v=q_4-q_3$.
+The potential gives $b=-r/(1-(U-H)r)$,
+where $H$ is the crossing potential. Rescale physical time as
+$t=z^a\tau$, with $a$ the maximum of $3e/2$, the pole orders
+of the initial centered velocities, and
+$2e-\operatorname{ord}_z(d(r^2)/dt)$ at the initial state.
+Write $k=2a-3e\ge0$, and put
+\[
+ A=u^-,\quad X=u^+/z^{2e},\qquad
+ B=v^+,\quad Y=v^-/z^{2e},\qquad
+ \widehat r=r/z^e,\quad \widehat b=b/z^e .
+\]
+These coordinates and the pair centers have bounded initial
+velocities in $\tau$. In particular the differentiated potential
+identity bounds the initial scaled derivative of $Y$. The scaled
+Newton equations are regular near the initial state. Through
+the indicated orders, using primes for $\tau$ derivatives, they
+have the form
+\[
+ \begin{aligned}
+ A''&=-\gamma z^k A/\widehat r^3+O(z^{k+3e}),&
+ X''&=-\gamma z^k X/\widehat r^3+z^{k+e}E_u,\\
+ B''&=-\gamma z^k B/\widehat b^3+O(z^{k+3e}),&
+ Y''&=-\gamma z^k Y/\widehat b^3+z^{k+e}E_v,
+ \end{aligned}
+\]
+where $\gamma=2$ and $E_u,E_v$ are the crossing relative
+forces in the small circular components. Consequently $S=AX$
+and $T=BY$ satisfy
+\[
+ (T-S)'''=2\gamma z^k\bigl((1/\widehat b)'-(1/\widehat r)'\bigr)
+                           +O(z^{k+e}).
+\]
+Here the product rule gives $S'''=2\gamma z^k(1/\widehat r)'$
+up to the crossing contribution, and the same for $T$.
+The exact potential identities are
+\[
+ T-S=2(U-H)z^e\widehat r^3+O(z^{2e}),\qquad
+ 1/\widehat b+1/\widehat r=z^e(U-H).
+\]
+All comparisons use convergent local series after a finite
+base change as at the adjacent boundary.
+
+Let $W$ be the difference of the two pair centers. Its leading
+motion in $\tau$ is affine because the internal forces cancel
+and the crossing forces are regular at the initial boundary.
+The identity $I=W^+W^-+(r^2+b^2)/2$ makes the leading square
+$W^+W^-=I\ne0$ constant. An affine line of constant nonzero
+square in the complex plane is constant: its direction must
+have zero square and be orthogonal to the nonisotropic initial
+vector. Thus $W$ is constant to leading order.
+
+If $k=0$, the two identities for $T-S$ show
+$(1/\widehat r)'=O(z^e)$. Through orders below $e$ the scaled
+lengths are therefore constants in $\tau$, of opposite signs.
+The leading $A,X$ are opposite exponentials of frequency
+$\lambda$, with $\lambda^2=-\gamma/R^3$, where $R$ is the
+leading $\widehat r$. Indeed $AX=R^2$ and the two acceleration
+equations give $(A'/A)^2=\lambda^2$. Likewise $B,Y$ are opposite
+exponentials of frequency $\xi$, with $\xi^2=\gamma/R^3$.
+The same relations hold to orders below $e$ with
+$R(z)=\widehat r(z,0)$ and its corresponding frequencies.
+Thus we may divide each component by its exponential built
+from $R(z)$ and the initial amplitudes before taking the first
+relative corrections at order $e$.
+
+Write $S_1,T_1$ for the sums of those two relative component
+corrections in each binary. The potential gives
+$T_1-S_1=2R(U-H_0)$ as a function of $\tau$.
+For the first pair, if its two component corrections are $p,q$,
+their linearized equations are
+\[
+ p''+2\lambda p'=-\tfrac32\lambda^2(p+q),\qquad
+ q''-2\lambda q'=-\tfrac32\lambda^2(p+q)+f,
+ \qquad f=E_{u,0}/X_0.
+\]
+Here subscripts zero denote the leading components or forces.
+Adding, subtracting and eliminating $p-q$ gives
+$(\partial_\tau^3-\lambda^2\partial_\tau)S_1
+=(\partial_\tau+2\lambda)f$. There is the identical equation
+for $T_1$ with $\xi$ and $g=E_{v,0}/Y_0$. Apply both commuting
+third-order operators to the potential identity. Its right
+side then involves at most four derivatives of $f,g$.
+
+The crossing squares on the leading path are
+$(W^+\pm B/2)(W^-\pm A/2)$, with the four independent sign
+choices. Choose a time where $A=2W^-$ and $B\ne\pm 2W^+$.
+This is possible on the continued exponential path: the
+infinitely many occurrences of that $A$ value give distinct
+$B$ values because $\xi/\lambda=\pm i$. The two crossing
+reciprocals with vanishing square there cannot cancel, since
+their other factors differ and $B\ne0$. The sixth derivative
+of $H_0$ has a pole of order $13/2$. Each of $f,g$ has order
+at worst $-3/2$ there, because the crossing forces use inverse
+cubes and the leading amplitudes never vanish. After four
+derivatives their poles have order at most $11/2$. This
+contradicts the potential identity and rules out $k=0$.
+
+For $k>0$, all four binary components in the scaled equations
+are affine to leading order and satisfy $AX=BY=R^2$. The function
+$R^2$ is nonconstant. Otherwise the product identity would make
+all four leading components constant, contrary to how $a$ can
+exceed $3e/2$. At order $k$, the third derivative of $T-S$ has
+coefficient $4\gamma R'/R^2$. Thus $k<e$ is impossible.
+For $k=e$ this coefficient must be the third derivative of
+$2(U-H_0)R^3$, and for $k>e$ the latter derivative must vanish.
+
+If either $A$ or $B$ varies, interchange the roles so that
+$A$ varies. At one of the two values $A=\pm2W^-$ the functions
+$R^2$ and $B$ are both nonzero. To see this, if $B$ is constant
+then $X$ must be constant by the affine product identity. If
+$A,B$ have different zeros then $X$ is proportional to $B$,
+so at most one of the two values is excluded by a zero of $B$.
+If $A,B$ are proportional, only the one possible zero of $X$
+can exclude a value. At the selected time the crossing potential
+has a pole. When $B=\pm2W^+$ the unique crossing square with
+both factors vanishing gives the dominant pole. Otherwise
+the two reciprocal poles with the same $A$ factor cannot
+cancel as above. In either case the third derivative of
+$2(U-H_0)R^3$ is singular where $4\gamma R'/R^2$ is regular.
+This excludes every varying $A$ or $B$ at leading order.
+
+It follows that the leading tangential motion is zero and
+$R^2$ is nonconstant affine, say $R(0)^2+d_0\tau$. Here $H_0$
+is constant. Since $U-H_0\ne0$, the third derivative identity
+requires $k=e$, so $a=2e$. Substitution gives
+$(U-H_0)d_0^2=-8\gamma/3$. Finally $a=2e$ converts the
+initial derivative of the scaled square back to the same
+physical limiting derivative $d_0$. The vanishing leading
+tangential velocities give their strictly lower pole orders.
+
+For the same circular types, interchange the two circular
+coordinates of the second binary in the definitions of $B,Y$.
+The two internal equations, the inertia identity and the
+linearized radius equations are unchanged. At $k=0$ the crossing
+squares now have the form $W^+(W^-\pm A/2\pm B/2)$. Again take
+times with $A=2W^-$. On one of the two tails of this sequence,
+$B$ tends to zero without ever vanishing, since $\xi/\lambda=\pm i$.
+Near each time on that tail, $W^- - A/2+B/2$ has a simple zero
+by the implicit function theorem, applied to the local
+exponentials with the initial $B$ as a small parameter. The
+other three crossing factors are nonzero there. This supplies
+the same pole-order contradiction.
+
+At $k>0$ with varying $A$ or $B$, the four factors
+$W^-\pm A/2\pm B/2$ are affine. A zero of one of the nonconstant
+factors gives a pole of $H_0$. A coincident zero is shared by at
+most two factors. The two cannot give cancellation unless
+their slopes agree, since their signed weights have equal
+magnitude. Agreement of slopes and zeros would make them
+identical, which would force $A$ or $B$ identically zero or
+$W^-=0$. If all four factors are nonconstant, there are at
+least three distinct zeros. Two distinct coincidences would
+need one time with $A=0$ and another with $B=0$, since each
+nonconstant affine component has only one zero and neither
+component is identically zero. But the two coincident pairs
+would share an edge, forcing that affine factor to have two
+zeros. Thus some pole occurs away from the at most two zeros
+of $R^2$. If two factors are constant, then $A'=\pm B'\ne0$
+at leading order. The remaining two factors have distinct
+zeros. If $A,B$ are not proportional, $R^2$ is proportional
+to $AB$, and neither zero can have $A=0$ or $B=0$, because a
+constant crossing factor would then vanish. If $A,B$ are
+proportional, $R^2=AX$ and $A$ is nonzero at both zeros, so at
+most one is excluded by $X$. This again supplies a pole away
+from $R^2=0$, and the rest of the conclusion follows.
+
+There is also a divisorial version that does not assume
+$H_0\ne U$ in advance. Take a generic smooth point of a phase
+divisor whose shape image has the same dimension as the
+divisor. Use a local uniformizer $z$ with $r=z^e$, after an
+analytic choice of a unit root, and choose the remaining local
+coordinates from the bounded shape variables on the divisor.
+The argument above excluding $k=0$ and then excluding leading
+tangential motion uses only the relevant spectator poles, so
+it still applies. The radial derivative has order $2e-a$,
+and the tangential derivatives have orders strictly greater
+than $-a$. The time derivative of the uniformizer has order
+$1-a$. If $2e-a\ne0$, the derivative of the small relative
+circular velocity has leading order $2e-2a$, since the normal
+derivative of its nonzero Laurent power dominates every
+tangential derivative. This local calculation can use any
+regular oriented frame. Its angular rate has order greater
+than $-a$, so the frame term has higher order as well. But
+the small relative Newton force has order $-e$, greater than
+$2e-2a$ because $a>3e/2$. Therefore $a=2e$. The limiting
+relation $(U-H_0)d_0^2=-16/3$ follows and proves $H_0\ne U$.
+Multiplying the reduced Newton field by $z^{2e-1}$ now makes
+it holomorphic and transverse to the divisor. In particular
+the local complex solutions reach the divisor in finite
+physical time with signed lengths of time order $1/2$.
+
+At such a divisor the center velocity is bounded and the two
+large relative circular velocities have pole order $e$.
+For the center, choose a frame aligned with the nonisotropic
+$W$. If $\dot W$ had pole order $m>0$, then $m<2e$ and its
+normal derivative would have order $-m-2e$. The frame term
+has order at least $-2m$, and the center force is bounded,
+which is impossible. Thus the frame rate is bounded as well.
+For each large relative component its force has order $-3e$.
+Normal differentiation of its velocity gives this order only
+if the velocity has a pole of order $e$. This also shows that
+the canonical momentum one-form extends holomorphically along
+the divisor. In the pairing with a large velocity, the
+differential of the small coordinate has order at least
+$2e-1$.
+
+In fact $e=1$ on the normalization of the phase variety.
+To prove this, follow the regularized transverse flow locally,
+using $r$ as its time coordinate on a Puiseux cover. Temporarily
+use the inertial frame with its initial orientation chosen at the
+divisor. Put $d=\frac{d}{dt}r^2$, $P_A=r\dot A$, $P_B=r\dot B$,
+and retain $W$ and its physical velocity. All these variables are
+bounded with nonzero $d,A,B$ at the divisor. In either circular
+type the small relative components are $r^2/A$ and $b^2/B$.
+The potential relation solves analytically for $b/r$ in terms
+of $r,A,B,W$, since the crossing squares are nonzero and the
+implicit derivative in $b/r$ at $r=0$ is one.
+
+The equations with independent variable $r$ now have
+\[
+ \begin{aligned}
+ A_r&=2P_A/d,& r(P_A)_r&=P_A-2\gamma A/d+O(r^3),\\
+ B_r&=2P_B/d,& r(P_B)_r&=P_B-(2\gamma B/d)(r/b)^3+O(r^3),\\
+ d_r&=4P_A/A-4\gamma/d-4rP_A^2/(dA^2)+O(r).
+ \end{aligned}
+\]
+The equation for $d_r$ follows by differentiating the small
+velocity $d/A-rP_A/A^2$ and equating its physical derivative
+to $-\gamma/(Ar)$ plus a regular external force. The equations
+for $W,\dot W$ are regular in $r$ because the center force
+is bounded and $dt/dr=2r/d$. The error terms here are analytic
+functions of the indicated state variables. In the system
+$r Z_r=F(r,Z)$ the linearization in $Z$ at $r=0$ has eigenvalues
+zero and one: the only nonzero rows are those of $P_A,P_B$,
+and their diagonal entries are one. A first noninteger Puiseux
+power $r^\nu$ would give an eigenvector with eigenvalue $\nu$
+by comparison of coefficients. Therefore all these functions
+have integer Laurent powers of $r$. The normalized phase
+positions, velocities and signed lengths do as well, since
+the orientation can be recovered analytically from the
+nonisotropic reference vector. Take the other local coordinates
+constant along the regularized flow. For a generic choice of
+these coordinates every rational phase function has valuation
+divisible by $e$ in the original uniformizer. The full phase
+function field has value group $\mathbb Z$ at its normal divisor,
+so $e=1$. Thus both signed distance zeros are simple on every
+such divisor, in addition to their physical-time order $1/2$.
+
 \paragraph{A reducibility condition for dimension three.}
 At fixed $I\ne0$, use the complex oriented shape space with
 all six signed distances adjoined. Its circular shape coordinates
