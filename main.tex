@@ -8802,103 +8802,98 @@ least two give signed-distance degree at least
 sixteen, hence squared-distance degree at least
 thirty-two.
 
-\section{Excluding zeros at double infinity pairs at degree sixteen}
+\section{Zeros at repeated infinity pairs}
 \label{sec:degree-sixteen-double-infinity-zeros}
 
-For four equal masses, no zero at squared-distance
-degree sixteen lies at a double infinity pair.
-The order bound of
-Section~\ref{sec:extremal-infinity-zero-orders}
-makes any such zero simple. We first show that
-the same star and opposite triangle are necessary
-as at a simple pair, with all three poles now
-double. Take the masses to be one.
+Set the four masses to one. At a pair of multiplicity
+$n\ge2$ with distance zeros of maximal order
+$s\in\{1,2\}$, the polar edges form a star of
+order $n$ and the other three distances vanish
+to order $s$. We then apply this local result to
+exclude zeros at a double infinity pair at
+squared-distance degree sixteen.
 
-\paragraph{The angular differential at the double pair.}
-There are at least two double poles by leading
+\paragraph{The angular differential at the repeated pair.}
+There are at least two maximal poles by leading
 inertia, and at most four because at least two
 distances vanish. The leading scaled shapes used
-for simple poles apply to the double poles, with
+for simple poles apply to the maximal poles, with
 all smaller pole orders giving zero scaled squares.
 They have rank two, so the rotating frame is Laurent.
-The squared frame derivative is $O(z^{-4})$, since
-the coefficients of orders $-4,-3$ in the inertia
+The squared frame derivative is $O(z^{-2n})$, since
+the coefficients of orders $-2n,-2n+1$ in the inertia
 vanish. Let $k$ be the order of the time pole,
 allowing negative and half-integral values.
 
-Suppose a frame component with a pole has a force
-ratio tending to zero. An angular form of order
-greater than two would give time of that same
-pole order and a nonzero limiting angular speed,
-incompatible with that ratio. Thus $k\le2$.
-If the angular differential had a double pole,
-the angular speed squared would have order
-$2k-4\le0$. It would dominate the other terms in
-the acceleration ratio because a frame logarithmic
-derivative in time has order at least $k-1$.
-This is again incompatible with the weak force.
-Hence the angular differential is at most simple.
+Suppose a frame component with a pole has force
+ratio $O(z^{2n-2})$. An angular form of order
+greater than $n$ would give a time pole of that
+order and a nonzero limiting angular speed,
+incompatible with the weak force. Thus $k\le n$.
+If the angle differential had pole order $p>1$,
+the angular speed squared would dominate the
+acceleration ratio, since a frame logarithmic time
+derivative has order at least $k-1$. Its order
+$2k-2p<2n-2$ would contradict the force bound.
 
-This argument applies to adjacent double poles
-$12,13$, using the minus component of body $2$.
-Every nonpolar neighbor of $2$ has the same
-leading minus component. If its distance vanishes,
-the leading plus difference is of order $-2$ and
-the minus difference is $O(z^4)$, so the minus
-force ratio still tends to zero. It applies also
-to a double star, using its center relative to
-the other three bodies, and to four double poles
-with adjacent zero edges, using the exterior body.
-For four double poles with complementary zero
+This comparison applies to adjacent maximal
+poles $12,13$, using the minus component of
+body $2$. Every lower-order or finite edge from
+$2$ lies in the triple with a common leading
+minus coordinate. If its distance vanishes at
+order $a\le s$, its plus difference has order
+$-n$ and its minus difference has order $n+2a$.
+This gives a minus force ratio of order $2n-a$.
+For nonvanishing lengths the same quotient estimate
+gives order at least $2n$.
+The comparison also applies to a star, using its
+exterior center equation, and to four maximal
+poles with adjacent zero edges, using the body
+outside the two zero edges. For four maximal poles
+with complementary zero
 edges, the weak component is that of the pair
-center separation $W$ whenever $W$ has a pole.
+center separation $W$ whenever $W$ has a pole,
+since its force is $O(z^{2n})$.
 If $W$ is bounded, its squared derivative is
 bounded and each internal squared derivative is
-bounded, as the squared lengths are $O(z^2)$ and
+bounded, as the squared lengths are $O(z^{2s})$ and
 both circular logarithmic derivatives have
 at most simple poles. The angular form is then
 holomorphic and $k\le0$, so the angular
 differential is holomorphic.
 
-For two complementary double poles, each of
+For two complementary maximal poles, each of
 the four other edges has a nonzero leading
 difference in just one circular direction.
 At each body, at most one of these edges
-contributes to the force of order $-5$ in a
-given component, so that order cannot cancel at
-every body. If $k\ge2$, the angular velocity
-is bounded by the energy formula and the force
-could have no order $-5$ balance. Thus $k<2$
-and the angular differential has order at most
-two, again by the energy formula. If at least
-one side has nonzero distance limit or a pole,
-its force ratio in its leading direction is
-bounded at its endpoints. The other incident
-side has zero leading difference in this
-direction, and even a vanishing distance on
-that edge gives a decaying force ratio. A
-double pole of the angular differential would
-make the squared angular speed dominate all
-other terms and diverge, a contradiction.
+contributes to the force of order $-n-3s$ in a
+given component. Thus some leading force ratio
+diverges. If one side has nonzero distance limit
+or a pole, the force ratio in its leading component
+is bounded at its endpoints, since the other incident
+side has a suppressed difference. If $p>1$ and
+$k<p$, the angular speed squared would dominate
+and diverge in that bounded equation. If $p>1$
+and $k\ge p$, all leading acceleration ratios would
+be bounded, contrary to the divergent force ratio.
 If all four sides vanish, the small circular
-differences are $O(z^4)$, so the frame vectors
-are scalar multiples of their orthogonal
-leading vectors up to $O(z^4)$. The squared
-frame derivative is $O(1)$ and the angular form
-is $O(z)$. Thus the angular differential is
-holomorphic in this case.
+differences are $O(z^{n+2})$, so the frame vectors
+are scalar multiples of their orthogonal leading
+vectors up to $O(z^{n+2})$. Again the squared
+frame derivative is bounded and the angular
+differential is holomorphic.
 
-\paragraph{The double-pole support must be a star.}
+\paragraph{The maximal pole support must be a star.}
 With this angular bound, write the leading
 circular acceleration multipliers as
 $\lambda_\pm(\lambda_\pm+k-1)/T^2$, with
-$\lambda_\pm=-2\pm i\Theta$, at order $2k-4$.
-Whenever the force of order $-5$ does not
-cancel, it gives $k=-1/2$. A smaller $k$ would
+$\lambda_\pm=-n\pm i\Theta$, at order $2k-2-n$.
+Whenever the force of order $-n-3s$ fails to
+cancel, it gives $k=1-3s/2$. A smaller $k$ would
 make both multipliers vanish, contrary to
-their exponents summing to $-4$.
+their exponents summing to $-2n$.
 
-For two complementary double poles, the top
+For two complementary maximal poles, the top
 order force in each sign must occur on both
 edges of its corresponding complementary group
 or on neither. In either vanishing group the
@@ -8912,31 +8907,32 @@ phases cannot sum to zero. This is the same
 force and potential comparison as for the
 complementary simple poles.
 
-For adjacent double poles, the two leading
+For adjacent maximal poles, the two leading
 vectors again have the shapes $P=(0,p,-p,0)$,
-$M=(-3w,w,w,w)$. The order $-5$ forces have
-exactly the algebra of the order $-4$ forces
-for adjacent simple poles. They cannot all
-cancel, by the reciprocal-sum argument there.
+$M=(-3w,w,w,w)$. The order $-n-3s$ forces
+have the same algebra as for adjacent simple
+poles. They cannot all cancel, by the
+reciprocal-sum argument there.
 The minus coefficient of acceleration vanishes,
-so $14$ cannot be zero. The plus equation at
-$4$ forces both $24,34$ to vanish with equal
-cubes. If $23$ does not vanish those two must
-be opposite by the potential. If it does
-vanish, the small minus differences give
+so $14$ cannot vanish at order $s$. The plus
+equation at $4$ forces both $24,34$ to vanish
+at order $s$ with equal cubes. If $23$ has
+lower order or does not vanish, those two
+coefficients must be opposite by the potential.
+If it vanishes at order $s$, the small minus differences give
 $a_{23}^2=2(a_{24}^2+a_{34}^2)$, which is
 incompatible with the same potential and
-cube conditions. There is no two-double-pole
+cube conditions. There is no two-maximal-pole
 support.
 
-For four double poles and adjacent zeros, the
-order $-5$ force is nonzero in both circular
+For four maximal poles and adjacent zeros, the
+force of order $-n-3s$ is nonzero in both circular
 directions, on separate edges. Both angular
 multipliers must therefore be nonzero, but
 the exterior body has no force at that order,
 despite having nonzero leading position.
-For complementary zeros the force at order
-$-5$ is again nonzero, since it acts on
+For complementary zeros the force of order
+$-n-3s$ is again nonzero, since it acts on
 disjoint pairs and at least one has a
 nonzero leading relative vector. The two
 zero coefficients are opposite. If the scaled
@@ -8945,66 +8941,72 @@ vectors are nonzero and opposite in circular
 type. If $W$ has a smaller pole, the weak
 equation of that component makes $i\Theta$
 real; if $W$ is bounded, $\Theta=0$.
-Writing $g(e)=e(e-3/2)$, the two multipliers
+Writing $g(e)=e(e-3s/2)$, the two multipliers
 without their common factor have sum
 \[
- g(-2+i\Theta)+g(-2-i\Theta)
- =2(7+(i\Theta)^2)>0 .
+ g(-n+i\Theta)+g(-n-i\Theta)
+ =2(n(n+3s/2)+(i\Theta)^2)>0 .
 \]
 This contradicts their opposite values
 required by the potential.
 
 If the scaled leading $W$ is nonzero, choose
 it minus. Its weak equation gives
-$\lambda_-\in\{0,3/2\}$, so all nonzero
+$\lambda_-\in\{0,3s/2\}$, so all nonzero
 leading internal relative vectors are plus.
 If both are nonzero, their coefficient cubes
 are equal, a contradiction. If only one is
 nonzero, the other has frame orders
-$m_\pm\ge-1$ with $m_++m_-=2$. Its inertial
+$m_\pm\ge1-n$ with $m_++m_-=2s$. Its inertial
 exponents have the same sum and the same
 value of $g(e)$ from its two force equations.
-Both therefore equal one. The crossing forces
-do not enter, being $O(z^4)$ in the frame
+Both therefore equal $s$. The crossing forces
+do not enter, being $O(z^{2n})$ in the frame
 while the internal leading forces have order
-$m_\pm-3\le0$. Now $i\Theta=1-m_+\in[-2,2]$
-and $\lambda_-\in\{0,3/2\}$ imply $i\Theta=-2$.
-The leading binary has multiplier $g(-4)=22$,
-and the other $g(1)=-1/2$. They are not
-opposite. This excludes all four double poles.
+$m_\pm-3s\le n-s-1$. Now $i\Theta=s-m_+$
+lies in $[1-n-s,n+s-1]$. Together with
+$\lambda_-\in\{0,3s/2\}$ this implies $i\Theta=-n$.
+The leading binary has multiplier $g(-2n)=4n^2+3ns$,
+and the other $g(s)=-s^2/2$. Their sum is positive
+for $n\ge2$, $s\le2$. This excludes four maximal poles.
 
-Thus there are three double poles, forming a
-star. At least two internal distances vanish.
-If two zero edges have nonzero leading plus
-differences, their small minus differences
-are $O(z^4)$ and the third distance must
-vanish as well. Otherwise, with exactly two
-zeros, just one edge contributes at order
-$-5$. This would require $k=-1/2$ and give a
+Thus there are three maximal poles, forming a
+star. At least two internal distances vanish
+at order $s$. If two such edges have nonzero
+leading plus differences, their small minus
+differences are $O(z^{n+2s})$ and the third
+distance must vanish to order $s$ as well.
+Otherwise, with exactly two edges of order $s$,
+just one contributes at force order $-n-3s$.
+This would give a
 nonzero plus multiplier, impossible on the
 third body with nonzero leading plus position
-and no force at that order. Hence all three
-internal distances vanish. Their leading plus
+and no force at that order. Two such edges cannot
+both have zero leading plus difference, as this
+would identify all leading triple plus coordinates.
+Hence all three internal distances vanish at
+order $s$. Their leading plus
 coordinates are distinct, or the two small
 minus differences to the third vertex would
-make the repeated edge vanish to order greater
-than one.
+make the repeated edge vanish to order greater than $s$.
 
 \paragraph{Force cancellation and the rational supports.}
 At this star, the angular differential is
-at most simple and $k\le2$. If $k>1$, the
-kinetic contribution from the internal
-triangle is $O(z^{2k})$ by the orders of its
+at most simple. If $k>1$, the kinetic contribution
+from the internal triangle is $O(z^{2s+2k-2})$ by the orders of its
 circular products and time derivatives.
 That from $W$ is $O(z^{2k-2})$ because its
 squared length is bounded. Thus $2K=U>0$
 forces $k\le1$. The star calculations
 in paragraphs~\ref{par:infinity-zero-star}
-and~\ref{par:infinity-zero-angular} now apply
-with $n=2$, $s=1$. The maximal force must
-cancel, the zero coefficients cannot have
-real ratios, and $L^2/(IU)=1/25$. In
-positive genus the extremal zero bound gives
+and~\ref{par:infinity-zero-angular} now apply.
+The maximal force must cancel, the zero coefficients
+cannot have real ratios, and $L^2/(IU)=s^2/(2n+s)^2$.
+
+At squared-distance degree sixteen, the order bound
+of Section~\ref{sec:extremal-infinity-zero-orders}
+requires $s=1$ if $n=2$. Then $L^2/(IU)=1/25$.
+In positive genus the extremal zero bound gives
 real ratios, a contradiction. Also a curve
 with zeros at this double infinity pair cannot have
 any zero at a simple infinity pair, since
@@ -9705,7 +9707,21 @@ $25/2$ or $9/2$ can occur, and the three
 reciprocals divided by $U$ are either
 $(2/5,2/5,1/5)$ or $(2/3,2/3,-1/3)$.
 
-At most two edges of the triangle can be
+In either real case $r_{24}=r_{34}$ in the limit.
+Since the corresponding plus differences are
+opposite, the centered scaled minus vector is
+proportional to $X$. Its acceleration and its
+internal force therefore have the same leading
+multiplier $\lambda$ in the minus equation.
+If $m$ is the pole order of $14$, that edge adds
+a nonzero minus force at order $3m$ on body $4$
+relative to body $2$. The other crossing forces
+have order $3n$. Hence $3m\le2n$ is impossible,
+including equality, when the internal terms
+already agree. This requires $n\ge4$.
+
+If the infinity divisor is $nA+B$ and the simple
+pair $B$ has no zeros, at most two triangle edges can be
 polar at the simple pair $B$. At least two
 must be polar there, as otherwise two
 distances are constant. Thus $B$ cannot
@@ -11307,6 +11323,103 @@ Section~\ref{sec:degree-sixteen-triple-pair}
 excludes a single remaining simple pair. This
 exhausts the supports at $A$ and rules out
 $4A+B$ at degree twenty.
+
+\paragraph{Triple infinity pairs are impossible at degree twenty.}
+Suppose $A$ has multiplicity three. If it has
+no zeros, the degree bounds of this section
+exclude a star, cycle or pure complementary
+support. Complementary poles with lower poles
+would require $3m>6$ and $m<3$. Both adjacent
+supports require $n\ge4$ by
+Section~\ref{sec:degree-sixteen-triple-pair}.
+Thus $A$ must carry a zero, which can only
+have order one by the extremal order bound.
+The repeated-pair calculation gives a triple
+pole star and a simple zero triangle, with
+$L^2/(IU)=1/49$.
+
+In positive genus the extremal order bound
+gives real leading ratios in the zero triangle,
+which its force condition forbids. The same
+argument excludes order-two zeros at any double
+pair at degree twenty in positive genus.
+We now exclude the rational triple pair.
+
+No other infinity pair can have zeros, since
+a double pair would give the ratio $1/25$ or
+$1/9$ and a simple pair gives at least $1/9$.
+For $D_\infty=3A+2B$, the three zero distances
+have poles only at $B$. At most one has simple
+poles, since two with divisor $A-B$ would be
+proportional and the potential would then force
+all three leading ratios to be real. At least
+two triangle edges therefore have double poles.
+All three cannot be double since no maximal
+pole support at a pair without zeros contains
+a triangle. The third pole is simple. If the
+two adjacent triangle edges were the only
+double poles, then $B$ would be an adjacent
+maximal support, impossible at order two.
+If there are more double poles, they form a
+star or cycle and there can be no lower pole.
+
+For $D_\infty=3A+B+C$, each simple pair can
+support at most two edges of the zero triangle.
+Each zero distance must have a pole, so at least
+two of them have just one polar pair. Two cannot
+have the same sole polar pair, by the same
+proportionality argument. Thus two have degree
+two, with poles at $B$ and $C$ respectively,
+and the third has degree four with poles at both.
+Since the two polar triangle edges at each
+simple pair are adjacent, that pair has either
+a star or a cycle. In the rational parameter
+write $A,B,C$ also for their real quadratics.
+The degree-two distances are proportional to
+$A/B$ and $A/C$. A star at $B$ would give a
+real limit for the distance proportional to
+$A/C$ there. Then $A$ belongs to the real span
+of $B,C$, and $B/C$ is real at $A$. The two
+degree-two distances would have a real leading
+ratio at $A$, which is impossible. Interchanging
+$B,C$ excludes the other star.
+
+All finite zeros on this rational curve are
+nonreal. The finite force exclusions of
+Section~\ref{sec:degree-eight-coincidence}
+apply unchanged to five zeros and to a true
+pair among four zeros. The only order-ratio
+obstruction used in those cases requires a
+vanishing order of at least nine, whereas the
+order is at most five at a nonreal point here.
+For four nontrue zeros the only case needing
+a further degree argument has a triangle of
+distances with zero order three and a fourth
+distance with zero order one. This is the
+ratio $q/p=1/3$ in that section, since order
+at least six is unavailable. Each edge of
+the triangle would have degree at least six.
+Only the three distances polar at $A$ can
+have that degree, and they form a star.
+Thus all finite zeros are simple and the only
+types are complementary pairs and triangles.
+
+The companions of the two degree-two zero
+distances each have degree eight, with triple
+poles at $A$ and simple poles at one cycle.
+They have no shared finite zeros with their
+companions, so all eight zeros of each are
+triangular. The three infinity pairs supply
+total pole degree $34$, and six zeros occur
+at $A$. The remaining $28$ finite incidences
+give at most nine triangles, hence at most
+eight by conjugation. All eight triangles
+must then contain both edges of degree eight.
+Their third edge is the remaining distance
+of degree four in the zero triangle at $A$.
+It has only two finite zeros because it
+vanishes at $A$. This contradiction excludes
+the last degree-twenty triple pair.
 
 \section{Bounds on the orders of distance zeros at infinity}
 \label{sec:extremal-infinity-zero-orders}
