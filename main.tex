@@ -3123,21 +3123,107 @@ The shape then has a reflection, either across the reference segment
 or across its perpendicular bisector. In particular the cross-edge
 formula applies at every asymmetric rank-one diameter shape.
 
-For a concave shape, \(\nu>0\) is impossible. In that sign case
-the retained edges joining vertices of the outer triangle would all
-have lengths below \(\mu^{-1/3}\), and the retained edges from its
-interior body would have lengths above that value. If the reference
-edge belongs to the outer triangle, choose its opposite vertex. Both
-edges from that vertex to the other outer vertices are retained and
-short, so its distance to any interior point is bounded by their
-maximum. If the reference edge joins the interior body to a vertex,
-all three outer edges are retained and the same argument applies
-at either vertex with a retained interior edge. Convexity gives a
-contradiction in both cases. Similarly a convex shape with \(\nu>0\)
-must have a diagonal as its reference edge. Otherwise both diagonals
-would be shorter than every side. The two endpoints nearest the
-intersection, one from each diagonal, are separated by at most
-the mean of the diagonal lengths, contradicting that ordering.
+\paragraph{The sign of the affine-dependence multiplier.}
+Suppose \(\nu\ge0\). The weighted squared-distance sum
+\(\sum_j\Delta_j|z_i-z_j|^2\) is independent of \(i\) by affine
+dependence. Subtract the sums for 1 and 2. The term
+\((\Delta_2-\Delta_1)|z_1-z_2|^2\) has sign opposite to
+\(\Delta_1-\Delta_2\). Each cross term
+\[
+ \Delta_j\bigl[(\mu+\nu\Delta_1\Delta_j)^{-2/3}
+                 -(\mu+\nu\Delta_2\Delta_j)^{-2/3}\bigr],\qquad j=3,4,
+\]
+has the same weak sign, because the power is decreasing on the
+positive half-line. Hence the difference can vanish only if
+\(\Delta_1=\Delta_2\). Subtracting the sums for 3 and 4 gives
+\(\Delta_3=\Delta_4\) by the same argument, using the actual positive
+distance \(|z_3-z_4|\) in the first term. The zero sum then gives
+\(\Delta_1=-\Delta_3\). The two pair midpoints coincide and all
+four cross lengths agree, so the shape is a rhombus. The sign
+\(\nu\ge0\) gives \(|z_1-z_2|\le |z_1-z_3|\), which is equivalent to
+\(|z_1-z_2|^2\le1/3\) since the reference diagonal has length one.
+Conversely those rhombi satisfy the positional equations with
+\(\nu\ge0\). The pointwise rhombus theorem therefore excludes this
+entire sign branch as a source of nonrigid trajectories.
+
+On the remaining branch \(\nu<0\), one retained edge joins two
+components of \(\Delta\) with the same sign. Its positive force
+weight implies \(\mu>0\). Put
+\(A_i=\sqrt{-\nu/\mu}\,\Delta_i\) and \(m=\mu^{2/3}\). The scaled
+squared-distance matrix has diagonal zero and entries
+\[
+ B_{ij}=(1-A_i A_j)^{-2/3}\quad (ij\ne34),\qquad B_{34}=m,
+\]
+with \(1-A_i A_j>0\) for the retained edges. The affine equations
+are \(A_i\ne0\), \(\sum_i A_i=0\), and \(BA\) constant across its
+four entries.
+When \(A_3\ne A_4\), subtracting the last two entries fixes
+\(m\) in terms of \(A\); the remaining two differences are equations
+in the three independent \(A_i\). To recover a physical shape require
+\(m>0\), \(B_{ij}\le m\) on the retained edges, and the doubly centered
+Gram matrix \(-PBP/2\), \(P=1_4-\mathbf1\mathbf1^{\mathsf T}/4\),
+to be positive semidefinite of rank two. Here \(1_4\) is the identity
+matrix. These conditions are sufficient as well. The Gram matrix
+reconstructs the squared distances of the hollow matrix \(B\) and
+has \(A\) in its kernel. Scaling by \(m\) gives unit reference distance
+and the prescribed force weights. This gives a position-only chart
+for the asymmetric rank-one branch in terms of the normalized
+affine dependence.
+
+The fourth derivative has a reduced form on this branch. Define
+\(\epsilon=1-\mu-\nu\Delta_3\Delta_4\), the difference of the
+physical and modified reference weights, and \(\kappa=4\mu+2\epsilon\).
+For the centered positions the physical force Laplacian is
+\(4\mu P-\nu\Delta\Delta^{\mathsf T}+\epsilon ee^{\mathsf T}\), where
+\(e=(0,0,1,-1)^{\mathsf T}\). It gives
+\(U=4\mu I+\epsilon\), \((F_3-F_4)_x=-\kappa\), and
+\(\sum_i|F_i|^2-4\mu U=\epsilon\kappa\).
+Writing a difference as \(z_{ij}=z_i-z_j\) or \(\eta_{ij}=\eta_i-\eta_j\),
+the homogeneous fourth equation, in the normalization of
+Section~\ref{sec:gram-flow}, is
+\[
+ 3\sum_{i<j}\frac{(z_{ij}\cdot\eta_{ij})^2}{|z_{ij}|^5}
+ +\nu\Big|\sum_i \Delta_i\eta_i\Big|^2
+ +\epsilon\bigl(\kappa K/U-\gamma^2\bigr)=0.
+\]
+Indeed the negative term in the pairwise Hessian is the velocity
+Laplacian form. The radial pair terms and the affine-dependence
+term annihilate common rotation. The diameter curvature says
+\(\kappa K/U-\gamma^2\ge0\), so the first two terms must sum to a
+quantity whose product with \(\epsilon\) is nonpositive. The coefficient
+of \(\gamma^2\) itself reduces to \(\epsilon^2(2I-1)/U\). It is strictly
+positive at a noncentral shape, since \(\epsilon=0\) would make the
+shape central and the distinct other two bodies give \(I>1/2\).
+
+\paragraph{An exact asymmetric rank-one arc and its velocity exclusion.}
+Asymmetry occurs on the remaining branch. In the unit-distance chart
+take \(z_{1,x}=0.31\) and look for \((z_{1,y},z_{2,x},z_{2,y},\lambda)\)
+near \((0.4076408193,0.7722660261,0.5146915256,-15.9545411941)\).
+The four equations are \(F_i=\lambda(z_i-\bar z)\), \(i=1,2\).
+The script \path{diameter_rank_one.py} verifies an analytic solution
+arc for \(|z_{1,x}-0.31|\le10^{-7}\). It uses an affine predictor
+from the inverse of the midpoint Jacobian and a correction box
+of radius \(5\times10^{-8}\). A constant approximate inverse gives
+a contraction with norm less than \(0.006\) and relative center
+displacement less than \(0.014\), uniformly in the parameter.
+Thus it maps each correction box into its interior. The Jacobian
+in the four unknowns is invertible there, so the unique roots form
+a real analytic arc. The interval checks certify six distinct
+distances, no collinear triple, and a strictly longest reference
+edge. In particular this is a genuinely asymmetric rank-one arc.
+
+In fact order seven excludes all stationary-reference velocities in
+the shape enclosure used for this arc. The verifier imposes just
+the first linear inertia constraint and retains three shape velocity
+coordinates. It uses the fourth equation to enclose both spins on
+each of the three real projective charts, taking one shape coordinate
+to be one and the two other coordinates to lie in \([-1,1]\).
+The spin coefficient is strictly positive throughout the enclosure,
+and on each box the discriminant or a derivative of order five,
+six or seven excludes every real candidate. Since the third constraint
+was unnecessary for this test, it also covers nearby rank-two shapes
+within the enclosure. This excludes the recorded arc and establishes
+that asymmetry alone does not remove the rank-one geometry.
 
 \paragraph{Taylor coefficient equations of bounded degree.}
 The derivative feasibility system can also be written without

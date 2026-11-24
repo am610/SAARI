@@ -35,17 +35,29 @@ def verify_collinear_rank_factor():
         raise ArithmeticError("The exact collinear rank factor did not verify")
 
 
-def complete_velocity_chart(points):
-    """Enclose a full kernel of the two linear velocity constraints on a regular box."""
-    acceleration = [[arb(0), arb(0)] for _ in points]
+def pair_distance_data(points):
     pair_geometry = {}
     for i, j in PAIRS:
         difference = tuple(a-b for a, b in zip(points[i], points[j], strict=True))
         square = sum(value*value for value in difference)
         if not square > 0:
             raise ArithmeticError("The shape box must be separated from collisions")
-        inverse = 1/square.sqrt()
-        pair_geometry[i, j] = (square, inverse)
+        pair_geometry[i, j] = (square, 1/square.sqrt())
+    return pair_geometry
+
+
+def gravity_ratio(velocities, pair_geometry):
+    potential = sum(inverse for _, inverse in pair_geometry.values())
+    norm = sum((velocities[i][k]-velocities[j][k])**2 for i, j in PAIRS for k in range(2))*(arb(1)/4)
+    return norm*(1/potential)
+
+
+def complete_velocity_chart(points):
+    """Enclose a full kernel of the two linear velocity constraints on a regular box."""
+    acceleration = [[arb(0), arb(0)] for _ in points]
+    pair_geometry = pair_distance_data(points)
+    for (i, j), (_, inverse) in pair_geometry.items():
+        difference = tuple(a-b for a, b in zip(points[i], points[j], strict=True))
         for k, value in enumerate(difference):
             force = inverse**3*value
             acceleration[i][k] -= force
@@ -82,9 +94,7 @@ def complete_velocity_chart(points):
     velocity = ((eta[0]-points[0][1]*spin, eta[1]+points[0][0]*spin),
                 (eta[2]-points[1][1]*spin, eta[3]+points[1][0]*spin),
                 (arb_poly(0), spin), (arb_poly(0), arb_poly(0)))
-    potential = sum(inverse for _, inverse in pair_geometry.values())
-    norm = sum((velocity[i][k]-velocity[j][k])**2 for i, j in PAIRS for k in range(2))*(arb(1)/4)
-    return velocity, pair_geometry, norm*(1/potential), pivot
+    return velocity, pair_geometry, gravity_ratio(velocity, pair_geometry), pivot
 
 
 def unpack(polynomial, degree):
@@ -95,14 +105,14 @@ def unpack(polynomial, degree):
     return tuple(arb_poly([polynomial[j*STRIDE+i] for i in range(degree-j+1)]) for j in range(degree+1))
 
 
-def potential_forms(points):
-    velocities, pair_geometry, gravity, pivot = complete_velocity_chart(points)
+def packed_potential_forms(points, velocities, pair_geometry, gravity, order):
+    """Keep the caller's velocity monomial encoding through the pair Taylor recurrence."""
     series = [[tuple(arb_poly([x]) for x in point), velocity]
               for point, velocity in zip(points, velocities, strict=True)]
     squared = {pair: [] for pair in PAIRS}
     inverse_cube = {pair: [] for pair in PAIRS}
     forms = {}
-    last = ORDER-2
+    last = order-2
     for n in range(last+1):
         forces = [[arb_poly(0), arb_poly(0)] for _ in points]
         potential = arb_poly(0)
@@ -119,11 +129,17 @@ def potential_forms(points):
                     forces[i][a] -= force
                     forces[j][a] += force
         if n >= 2:
-            forms[n+2] = unpack(potential, n)
+            forms[n+2] = potential
         if n+2 <= last:
             for coefficients, force in zip(series, forces, strict=True):
                 coefficients.append(tuple(value*gravity*(arb(1)/((n+1)*(n+2))) for value in force))
-    return forms, velocities, gravity, pivot
+    return forms
+
+
+def potential_forms(points):
+    velocities, pair_geometry, gravity, pivot = complete_velocity_chart(points)
+    packed = packed_potential_forms(points, velocities, pair_geometry, gravity, ORDER)
+    return {order: unpack(value, order-2) for order, value in packed.items()}, velocities, gravity, pivot
 
 
 def cross_check(points):
@@ -145,6 +161,17 @@ def cross_check(points):
             raise ArithmeticError(f"The homogeneous potential form of order {order} failed its independent check")
 
 
+def spin_roots(constant, linear, leading):
+    """Enclose both real quadratic roots, including an unresolved double root."""
+    discriminant = linear**2-4*leading*constant
+    if discriminant < 0:
+        return ()
+    # Evaluate endpoints before taking the union. A discriminant ball
+    # crossing zero can still contain real roots with arbitrarily small separation.
+    radical = discriminant.sqrt() if discriminant > 0 else arb(0).union(discriminant.upper().sqrt())
+    return tuple((-linear+sign*radical)/(2*leading) for sign in (-1, 1))
+
+
 def exclude_slopes(forms, swap_coordinates):
     """Exclude every slope in one of the charts b=1 and a=1."""
     if swap_coordinates:
@@ -163,14 +190,9 @@ def exclude_slopes(forms, swap_coordinates):
         center, radius, depth = pending.pop()
         processed += 1
         slope = arb(arb(center), arb(radius))
-        linear = middle(slope)
-        discriminant = linear**2-4*spin_coefficient*constant(slope)
-        if discriminant < 0:
+        roots = spin_roots(constant(slope), middle(slope), spin_coefficient)
+        if not roots:
             continue
-        # Evaluate endpoints before taking the union. A discriminant ball
-        # crossing zero can still contain real roots with arbitrarily small separation.
-        radical = discriminant.sqrt() if discriminant > 0 else arb(0).union(discriminant.upper().sqrt())
-        roots = tuple((-linear+sign*radical)/(2*spin_coefficient) for sign in (-1, 1))
         polynomials = tuple(arb_poly([coefficient(slope) for coefficient in values]) for values in higher)
         if all(any(not polynomial(root).contains(0) for polynomial in polynomials) for root in roots):
             continue
