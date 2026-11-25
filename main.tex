@@ -8,7 +8,7 @@
 
 \title{Saari's conjecture for four bodies in the plane}
 \author{Working research note}
-\date{November 24, 2026}
+\date{November 25, 2026}
 
 \begin{document}
 \maketitle
@@ -12408,6 +12408,220 @@ The exact checks for all these
 identities with the mass parameters
 symbolic are in
 \path{general_cycle_coefficients.py}.
+
+\paragraph{A single opposite-sign row at a field-valued invariant.}
+Let $K$ be the field generated
+by the normalized masses. If an
+unequal-index cycle has $J\in K$
+and exactly one opposite-sign row,
+the ratio of the two fast masses
+must be three times a square in
+$K$.
+Indeed the cube condition of
+Section~\ref{sec:generic-mass-saari}
+implies $\beta\in K$.
+Label the fast pair so that
+its first row has opposite signs.
+The resonance gives
+$q^2=-\beta^2/3$.
+We can take $q=i\beta/\sqrt3$:
+exchanging the slow endpoints,
+reversing $\epsilon$, and
+conjugating restores the
+normalized first signed roots
+and changes the sign of this
+imaginary $q$.
+
+The third-order inertia equation
+has nonzero coefficient of $C$,
+and $C\in\mathbb R$ by the
+limiting inertia identity.
+Take the imaginary part of
+the constant coefficient times
+the conjugate of the $C$
+coefficient. It must vanish.
+After positive mass and radius
+denominators have been cleared,
+the expression is
+$\lambda P(x,\beta,\eta)+
+\sqrt3 Q(x,\beta,\eta)$,
+where $x=\lambda^2$ and $P,Q$
+have rational coefficients.
+The exact identities below are
+checked by
+\path{cycle_center_arithmetic.py}.
+
+If $\lambda/\sqrt3\notin K$,
+the two summands are linearly
+independent over $K$ unless
+$P=Q=0$. Up to nonzero factors,
+$Q$ is
+\[
+ \bigl(x^2-(2\eta-1)\bigr)
+ \bigl(x^2+(2\eta-1)\bigr)
+ \bigl(\beta^5(1+x)^2\eta(\eta-1)-8x\bigr).
+\]
+The last factor is negative for
+positive masses, so $Q=0$
+gives $\eta=(1\pm x^2)/2$
+and $0<x<1$.
+On either branch $P$, after
+nonzero factors are removed,
+is
+\[
+ xT^2(1+x)^4\beta^{10}
+ +H\beta^6+80x^2(1+x)^2T\beta^5
+ -2xT^2\beta^4+1536x^3,
+\]
+where $T=1-x^4$ and
+\[
+ H=\frac{(1-x)^2(1+x)^4(1+x^2)^3}{480}
+       (35x^2-182x+279).
+\]
+For $0<x<1$ the quadratic in
+$H$ is at least $132$. Hence
+$H\ge (11/40)T^3$. With
+$u=T\beta^2/x>0$, the displayed
+expression is at least
+$x^3(1536-2u^2+(11/40)u^3)$.
+For $u\ge80/11$ the cubic
+dominates the negative term.
+For $0<u<80/11$ that negative
+term has magnitude less than
+$1536$. Thus $P$ cannot vanish.
+This contradiction proves
+$\lambda/\sqrt3\in K$, as claimed.
+
+\paragraph{Two opposite-sign rows at a field-valued invariant.}
+Suppose both rows have opposite
+signs, the slow masses are unequal,
+and $J\in K$. Then
+\[
+ \frac{1+x^3}{1+x^5}\in K^2,
+ \qquad x=\lambda^2.
+\]
+In particular this sign pattern
+cannot occur at a remaining
+counterexample with four distinct
+rational masses.
+
+In the third-order recurrence
+all mass coefficients belong
+to $F=K(i\lambda)$.
+Indeed $\beta\in K$, the mass
+weights and offsets are in $K$,
+and the only nonreal leading
+inverse cubes are multiples
+of $i\lambda^3$. The resonance
+requires
+\[
+ q^2=D=-\frac{\beta^2(1-i\lambda^3)}
+                    {3(1+i\lambda^5)}\in F.
+\]
+The third-order equation has a
+nonzero center coefficient,
+so reducing the Laurent powers
+with $q^2=D$ expresses
+$C=E_0+E_1q$ with $E_0,E_1\in F$.
+The numerator of $E_1$
+comes from the order-three
+$q,q^{-1}$ coefficients.
+The factor check in
+\path{cycle_center_arithmetic.py}
+gives the combined numerator
+explicitly. Its nonconstant
+factors, apart from nonzero
+mass and radius denominators,
+are supported on
+\[
+ \eta-\tfrac12,\quad
+ \lambda\pm i,\quad
+ \lambda^2+i\lambda-1,\quad
+ \lambda^4+i\lambda^3-\lambda^2-i\lambda+1,\quad
+ \beta^5(1+\lambda^2)^2\eta(\eta-1)-8\lambda^2.
+\]
+The two middle complex
+polynomials cannot vanish
+at positive real $\lambda$.
+The last factor is negative.
+Thus $E_1\ne0$.
+
+If $(1+x^3)/(1+x^5)$ were
+not a square in $K$, then
+$D\overline{D}$ would not
+be a square in $F$.
+Indeed its ratio to
+$(1+x^3)/(1+x^5)$ is the
+square $\beta^4/9$.
+A positive element of $K$
+that is a square in $F$
+must be a square in $K$:
+the square of $a+i\lambda b$
+is real only if $ab=0$,
+and $a=0$ gives a negative
+square for $b\ne0$.
+Consequently $D$ and
+$\overline{D}$ would
+define two independent
+quadratic classes over $F$.
+The elements $1,q,\bar q$
+would be linearly independent
+over $F$, contrary to
+$E_0+E_1q=\overline{E_0}+
+\overline{E_1}\bar q$
+and $E_1\ne0$. This proves
+the square restriction.
+
+For positive rational $x$,
+the square restriction has
+only the solution $x=1$.
+Cancel $1+x$ in the fraction
+and write
+\[
+ y^2=(x^2-x+1)(x^4-x^3+x^2-x+1).
+\]
+A rational square of the
+fraction gives a rational
+$y$ here. Put $u=x+1/x$
+and $w=y(x-1)/x^2$.
+Then $w^2=(u-2)(u^3-2u^2+1)$.
+The substitution
+$z=1/(u-1)-1$ and $Y=w/(u-1)^2$
+gives the elliptic curve
+$Y^2=z^3+z^2-z$ with
+$-1<z\le0$.
+
+The standard rational
+$2$-isogeny descent
+\cite[Section~6.2]{gica-elliptic}
+gives rank zero for this curve.
+For the first curve the only
+possible square classes divide
+$-1$, and both are realized.
+For its $2$-isogenous curve
+$Y^2=z(z^2-2z+5)$, the square
+classes divide $5$. Positivity
+of the quadratic factor allows
+only the positive classes,
+and both $1$ and $5$ are
+realized by the identity and
+the rational $2$-torsion point.
+The product of image sizes
+is four, so the rank is zero.
+At the good primes three
+and seven the group has six
+points in each reduction.
+Injectivity of the prime-to-$p$
+torsion under reduction then
+bounds the rational torsion
+by six. The six rational
+points are the identity,
+$(0,0)$, and $(\pm1,\pm1)$.
+Only $(0,0)$ has $-1<z\le0$,
+so $u=2$ and $x=1$.
+This contradicts distinct
+fast masses in the rational
+case.
 
 \paragraph{An exact exclusion and its persistence.}
 At masses $(1,1,4,4)$ the mixed pairing
@@ -28556,6 +28770,10 @@ The exact coefficient lists, in descending powers, are also stored in
 equations by the pilot script.
 
 \begin{thebibliography}{99}
+\bibitem{gica-elliptic}
+A. Gica, \emph{Rational Points on Elliptic Curves},
+lecture notes by M. Fulger (2006), Section~6.2.
+\href{https://imar.ro/~sergium/ens/Rational.pdf}{Lecture notes}.
 \bibitem{routh-equilateral}
 E. J. Routh,
 \emph{On Laplace's three particles, with a supplement on the stability
