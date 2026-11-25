@@ -14179,6 +14179,45 @@ counterexample must
 use unequal-index cycles
 at every infinity point.
 
+\paragraph{The critical equal-index alternative is impossible.}
+It remains here to consider two unequal internal pair ratios
+$r,s\in(0,1)$ with $r\ne s$. Equal or matched ratios were
+handled above. Let $\Delta(r,s)$ be the reduced potential
+discriminant. It is reciprocal in each variable of degree $32$
+and symmetric in the variables. Divide by $r^{16}s^{16}$
+and use the symmetric parameters
+\[
+ X=r+r^{-1},\quad Y=s+s^{-1},\quad
+ u=X+Y,\quad v=XY .
+\]
+The map is locally invertible since $r,s\in(0,1)$ and
+$X\ne Y$. A singular point of $\Delta$ must therefore map
+to a singular point of its transformed polynomial $H(u,v)$.
+
+The verifier \path{critical_equal_index_exclusion.py}
+computes the greatest common divisor of
+$\operatorname{Res}_v(H,H_u)$ and
+$\operatorname{Res}_v(H,H_v)$. Its factor degrees with
+multiplicity are $31$ twice and two quadratics three times
+each. Exact real-root isolation gives exactly one root
+with $u>4$, near $4.360597628148$. At this root the simultaneous
+greatest common divisor of $H,H_u,H_v$ is linear in $v$ over
+the degree-$31$ number field. Solving for $v$ and inverting
+the symmetric coordinates gives, up to pair exchange,
+$r$ near $0.574657687950$ and $s$ near $0.807718592745$.
+
+At this fraction pair, criticality requires a nonreal root
+of both $P$ and $P'$. The verifier encloses all roots of $P'$,
+tests the nonreal ones in $P$, and checks the signed potential
+and its two derivatives for each choice of crossing roots.
+Up to overall sign and conjugation there is one remaining
+root pattern. The identity $CR=15F/7$ in the center calculation
+then fixes the squared limiting radius ratio by its imaginary
+part. With the faster-pair radius set to one, the resulting
+real $C$ lies between $-0.904$ and $-0.902$. This violates
+the physical bound $C\ge0$. Thus the critical alternative
+is excluded for all positive masses.
+
 \section{Triply repeated masses at every positive ratio}
 \label{sec:triple-mass-saari}
 
