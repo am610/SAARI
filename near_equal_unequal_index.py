@@ -111,18 +111,22 @@ def translate_amplitude(coefficients, origin):
             for order in range(len(coefficients))]
 
 
-def uniform_excluded(fourth, fifth):
+def rouche_separated(tested, other, scales=range(10, 55)):
+    """Enclose each root of one polynomial in a disk avoiding the other."""
+    degree = len(tested)-1
+    if tested[-1].contains(0):
+        return False
     # Midpoint roots propose disk centers. All subsequent inequalities use balls.
-    midpoint = acb_poly([coefficient.mid() for coefficient in fifth])
+    midpoint = acb_poly([coefficient.mid() for coefficient in tested])
     try:
-        centers = midpoint.roots(tol=1e-11)
+        centers = midpoint.roots(tol=1e-13, maxprec=512)
     except ValueError:
         return False
     disks = []
     for approximation in centers:
         origin = approximation.mid()
-        f, g = (translate_amplitude(coefficients, origin) for coefficients in (fourth, fifth))
-        for scale in range(10, 55):
+        f, g = (translate_amplitude(coefficients, origin) for coefficients in (other, tested))
+        for scale in scales:
             radius = (abs(origin)*scale/1000).mid()
             fifth_tail = sum(abs(coefficient)*radius**power
                              for power, coefficient in enumerate(g[2:], start=2))
@@ -133,7 +137,7 @@ def uniform_excluded(fourth, fifth):
                 break
         else:
             return False
-    return (len(disks) == 8 and
+    return (len(disks) == degree and
             all(abs(first-second) > r+s for i, (first, r) in enumerate(disks)
                 for second, s in disks[:i]))
 
@@ -200,7 +204,7 @@ def verify_near_equal_unequal_index(sign_patterns=((1, 1), (-1, 1), (1, -1), (-1
                 if uniform:
                     fourth, fifth = [[coefficient.get((j, 0), acb(0)) for j in range(degree+1)]
                                      for coefficient, degree in zip(coefficients, (6, 8), strict=True)]
-                    excluded = uniform_excluded(fourth, fifth)
+                    excluded = rouche_separated(fifth, fourth)
                 else:
                     parameters = tuple(center+offset for center, offset in zip(centers, box, strict=True))
                     excluded = nonuniform_excluded(*coefficients, parameters, signs)

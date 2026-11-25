@@ -26,15 +26,15 @@ finitely many positive normalized mass vectors at which a
 counterexample can occur. At every other mass vector, every
 collision-free planar Newtonian four-body solution with constant
 moment of inertia is a relative equilibrium, for every initial shape.
-The conjecture also holds for every mass vector in the doubly
+The conjecture holds for every positive mass vector with
+four distinct masses. It also holds for every mass vector in the doubly
 repeated family $(a,a,b,b)$ with $a,b>0$.
 It also holds for every triply repeated mass vector $(a,a,a,b)$
 with $a,b>0$.
 There is an open neighborhood of both repeated mass families
 on which the conjecture holds. For masses $(a,a,b,c)$ it holds
-outside finitely many positive pairs of mass ratios.
-Every positive rational mass vector with four distinct masses
-is covered.
+outside finitely many positive pairs of mass ratios. Any
+exception must therefore have exactly one repeated pair.
 
 \medskip
 \noindent The complex algebraic closure of the six squared distances
@@ -15845,6 +15845,133 @@ The single-repetition cases were reduced to a finite set in
 Section~\ref{sec:single-repetition}. Doubly and triply repeated
 masses were excluded altogether. Combining these results proves
 the finite-exception theorem for the planar Newtonian four-body problem.
+
+\section{The remaining distinct-mass tie is impossible}
+\label{sec:distinct-mass-exclusion}
+
+For four distinct masses, only the balanced $ad|bc$ partition
+with $ad$ faster and the lower $ac|bd$ candidate with $bd$ faster
+remain to be compared. Both orientations on $ad|bc$ would be
+necessary, so it suffices to exclude the orientation with $ad$
+faster. The exclusion covers the entire positive balanced tie,
+including the limit in which two masses tend to zero.
+
+Normalize $d=1$ and write
+\[
+ (a,b,c,d)=(\lambda^2,x\lambda^2,1/y,1),
+ \qquad x=b/a>1,\qquad y=d/c>1.
+\]
+In the local recurrence the faster pair is ordered $(d,a)$
+and the slower pair $(c,b)$. Balance and the local parameters give
+\[
+ y^2(1+x\lambda^2 y)=x^3(1+\lambda^2),\qquad
+ \beta=\sqrt[3]{4}\,x/y,\qquad
+ \eta=\frac{\sigma\lambda^2}{1+\sigma\lambda^2},
+ \qquad \sigma=xy .
+\]
+If $\lambda\ge0.997$, the overall mass spread is below $1.0063$,
+already excluded. Otherwise the ordered masses give
+$x\lambda^2<1/y<1$. The balance polynomial at $y=x$
+lies below its target, and at $y=x^{3/2}$ it lies above.
+Thus $x<y<x^{3/2}$, and $xy<1.0063$ gives $x<1.0032$.
+With $w=\sqrt{k_{bd}/k_{ac}}$, we have $w>1.0017$
+and $w^2<xy<x^{5/2}$, so $x>1.0013$. These bounds give
+$1.584\le\beta\le1.588$ and $1\le\sigma\le1.0063$.
+
+\paragraph{Enclosing the tie along the mass parameter.}
+Put $l=\lambda^2$ and define
+\[
+ w^6=x^3y^2\frac{1+ly}{1+lx},\qquad
+ \delta=\frac{(x-1)l(y-1)}{(1+l)(1+xly)} .
+\]
+Here $\delta=(P_0-Q_0)/P_0$ in the notation of
+Section~\ref{sec:three-partition-tie}. The invariant tie is
+equivalent to
+\[
+ T(x,l)=
+ \bigl(A+(w+1+w^{-1})^2\bigr)(w-1)-(B-A)
+ +\frac{w\Gamma(1)\delta}{(w-1)(1+\sqrt{1-\delta})}=0 .
+\]
+This follows by factoring $\Gamma(w)-\Gamma(1)$ and
+rationalizing $1-\sqrt{1-\delta}$.
+Implicit differentiation of the balance equation shows that
+$y$ increases with $x$ and decreases with $l$. Indeed the
+derivative of the left minus right side in $y$ is positive,
+its derivative in $x$ is negative on the indicated box, and
+its derivative in $l$ has sign of $y^3-x^2>0$.
+It follows that $w$ and $\delta$ increase with $x$.
+For $w$ this follows directly from its logarithmic derivative.
+For $\delta$, the logarithmic derivative of $1+xly$ is
+less than $1/x+y_x/y$, which is less than the
+logarithmic derivative of $(x-1)(y-1)$.
+
+The last term of $T$ is less than $3(w-1)$ on this box
+because $\delta\le(w^3-1)^2/16$, $w<1.005$,
+$\Gamma(1)<8.4$, and $\sqrt{1-\delta}>0.99$.
+Its derivative in $x$ is bounded below by minus that term
+times $w_x/(w-1)$, since its other factors increase.
+The derivative of the first term of $T$ is at least
+$(A+9)w_x$. Thus $T$ strictly increases in $x$.
+The inequality for $\delta$ follows as in
+Section~\ref{sec:three-partition-tie}, using
+$k_{bd}/k_{ac}>(xy)^{2/3}$. It applies throughout the box.
+
+The verifier \path{balanced_tie_exclusion.py} encloses
+the positive balance root by opposite signs at two endpoints.
+The monotonicity in $x$ and $l$ then bounds $y$ on a box by two
+point solves. For each interval in $\lambda$ it brackets any
+zero of $T$, retaining the appropriate endpoint whenever a
+strict interval sign is proved. This gives interval
+enclosures for $\beta$ and $\sigma$ on the invariant tie.
+
+\paragraph{The endpoint and compact exclusions.}
+Substitute the displayed formula for $\eta$ into the exact
+uniform amplitude polynomials of degrees six and eight used
+in Section~\ref{sec:finite-exception-saari}. For
+$0<\lambda\le1/20$, use circles
+\[
+ |q|=\frac7{25}\lambda^{31/12},\qquad
+ |q|=12\lambda^{-31/12}.
+\]
+After clearing the slow fraction denominator, factor each
+amplitude coefficient by its lowest power of $\lambda$.
+The verifier bounds the normalized coefficients on
+$[0,1/20]\times[1.584,1.588]\times[1,1.0063]$ in
+$(\lambda,\beta,\sigma)$. On both circles the order-four
+polynomial is dominated by its degree-three term.
+On the smaller circle the order-five polynomial is dominated
+by its constant term and on the larger circle by its
+degree-eight term. The bounds use the strictly positive
+differences of powers after setting $\lambda=t^{12}$,
+so each ratio of other terms to the dominant coefficient
+is bounded uniformly by its power factor at
+$\lambda=1/20$. Rouch\'{e}'s theorem puts all eight roots
+of the fifth equation in the annulus, which contains
+no root of the fourth equation.
+
+For the nonuniform signs the second-order resonance fixes
+the amplitude up to sign. Scale the center by $\lambda^4$
+and, when only the second row has opposite signs, use
+$\lambda q$ as the amplitude. After removing common powers
+of $\lambda$, the third and fourth inertia equations are
+affine in the scaled center. The same parameter box bounds
+their two-by-two center determinant away from zero for
+each sign and phase. These calculations cover
+$0<\lambda\le1/20$ without dividing by a parameter interval
+containing zero.
+
+On the compact interval $[1/20,0.997]$ the verifier bisects
+until each box on the tie passes the same nonuniform
+determinant test or the uniform root separation test.
+For uniform signs it encloses the roots of either
+amplitude polynomial in disjoint disks and excludes
+zeros of the other polynomial in those disks. The
+coefficient enclosures use translation in $\beta,\sigma$
+and the derivative bound on each real $\lambda$ interval.
+All determinant signs and disk inequalities are certified
+by ball arithmetic. This excludes the last required
+orientation and proves the conjecture for four distinct
+positive masses.
 
 \section{The indices at coinciding-center cycles}
 \label{sec:coinciding-center-indices}
