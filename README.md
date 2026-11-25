@@ -4,7 +4,7 @@
 
 Can four gravitating bodies keep the same moment of inertia while changing shape? The working manuscript gives a proof that a collision-free planar Newtonian four-body solution with constant center-of-mass inertia must rotate uniformly as a fixed configuration. The result covers every positive choice of the four masses.
 
-[Read the manuscript](manuscript/main.tex) · [Watch the animation](animations/media/saari_equal_mass.mp4) · [Replay the certificates](verification/README.md)
+[Full manuscript](manuscript/main.tex) · [Short equal-mass article](manuscript/equal_mass_planar.tex) · [Watch the animation](animations/media/saari_equal_mass.mp4) · [Replay the certificates](verification/README.md)
 
 [![The same equilateral-triangle-and-center configuration evolves into uniform rotation or a deforming motion. A graph shows the inertia drift of the deforming trajectory.](animations/media/saari_equal_mass_poster.png)](animations/media/saari_equal_mass.mp4)
 
@@ -14,7 +14,7 @@ Can four gravitating bodies keep the same moment of inertia while changing shape
 
 In center-of-mass coordinates, the moment of inertia is $I(t)=\sum_i m_i|q_i(t)|^2$. It measures the overall spread of the bodies. A relative equilibrium keeps every pair distance fixed and rotates that configuration at constant angular speed. Saari asked whether Newton’s equations make the converse true when only the aggregate quantity $I$ is held fixed.
 
-Donald Saari traces the conjecture to 1969 in his account of the forces and geometry that motivated it. Diacu, Pérez-Chavela, and Santoprete established the persistently collinear case, and Richard Moeckel proved the three-body case in any Euclidean dimension. The four-body setting adds new ways for the individual separations to vary while preserving the same inertia and potential. [Saari’s reflections](https://www.aimsciences.org/article/doi/10.3934/dcdss.2008.1.653) · [Collinear theorem](https://scholars.wlu.ca/math_faculty/47/) · [Moeckel’s three-body proof](https://www.aimsciences.org/article/doi/10.3934/dcdss.2008.1.631)
+Donald Saari traces the conjecture to 1969, and his paper on bounded Newtonian solutions appeared in 1970. Diacu, Pérez-Chavela, and Santoprete established the persistently collinear case, and Richard Moeckel proved the three-body case in any Euclidean dimension. The four-body setting adds new ways for the individual separations to vary while preserving the same inertia and potential. [Saari’s original paper](https://doi.org/10.1007/978-94-010-3323-7_7) · [Saari’s reflections](https://www.aimsciences.org/article/doi/10.3934/dcdss.2008.1.653) · [Collinear theorem](https://scholars.wlu.ca/math_faculty/47/) · [Moeckel’s three-body proof](https://www.aimsciences.org/article/doi/10.3934/dcdss.2008.1.631)
 
 This project began with exact inertia derivative tests at squares, rectangles, and rhombi. Those tests gave finite-order rigidity results and examples of how long a changing shape can evade detection. The argument grew to cover general shapes by following their pair distances to complex boundary configurations. The detailed computations and intermediate results are kept in the [research notes](verification/research-notes.md).
 
@@ -47,7 +47,7 @@ The manuscript also proves that some uniform finite number of vanishing inertia 
 
 | Directory | Start here |
 | --- | --- |
-| [**Manuscript**](manuscript/) | TeX source, vector figures, and [build instructions](manuscript/README.md). |
+| [**Manuscripts**](manuscript/) | The full all-mass manuscript, short equal-mass article, and its matching supplement. See the [build instructions](manuscript/README.md). |
 | [**Verification**](verification/) | Exact Python and Singular checks, input certificates, and the [detailed research record](verification/research-notes.md). |
 | [**Animations**](animations/) | The equal-mass film, a static browser player, and the interactive proof dependency graph. |
 

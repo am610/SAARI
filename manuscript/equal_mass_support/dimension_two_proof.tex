@@ -1,0 +1,2293 @@
+\section{Exclusion of algebraic dimension two}
+\label{sec:d2-exclusion}
+
+\subsection{Finite transverse divisors on a phase surface.}
+\label{sec:d2-transverse-divisor}
+The local exclusions also constrain a complex phase surface
+at a divisor reached transversely in finite physical time.
+At a smooth point on a local model of the surface, write
+the divisor as $z=0$ and the physical-time lifted vector
+field as $z^{-m}Y$, where $m\ge0$ and $Y$ is holomorphic
+and transverse to $z=0$. Suppose the six signed distances
+are holomorphic there, at least one vanishes, and at least
+one is nonzero. Use a nonzero reference separation and,
+if needed, ramify the transverse arc to make the circular
+coordinates single-valued. For $z=u^e$ the order of the
+time differential changes from $m$ to $e(m+1)-1$,
+so finite physical time persists. The moving frame gives
+holomorphic centered coordinates $Q_i$. Their longitudinal components
+follow from the squared distances, and the transverse
+components have finite squares. A holomorphic branch on
+the chosen cover consequently stays bounded.
+
+An integral curve of $Y$ through the divisor is
+holomorphic and parametrized locally by $z$. Physical time
+on it satisfies $dt=z^m dz/Y(z)$, so $t-t_*$ has order
+$m+1$. In reconstructing the inertial positions the rotation
+angle satisfies
+\[
+ d\theta=\frac{L}{I}\,dt-\frac1I\sum_i Q_i\wedge dQ_i .
+\]
+The right-hand side is holomorphic along this curve.
+Consequently its physical positions are bounded and admit
+convergent Puiseux expansions in $t-t_*$. The conserved
+pair is the physical one of the parent orbit, with $K\ge54$
+and $0\le J<K$. The local finite-time exclusion in
+Section~\supportref{sec:local-finite-collision} therefore
+leaves only a pair of disjoint nontrue zeros. Its two signed lengths
+vanish to the same order $(m+1)/2$ in $z$, so $m$ is
+odd. With unit masses, if $\beta$ is the first length
+coefficient in $\sqrt{t-t_*}$, constancy of potential
+gives leading coefficients $\beta,-\beta$ for the pair.
+The second length coefficients recorded above give
+\[
+ \lim\left(\frac1{r_e}+\frac1{r_f}\right)
+     =-\frac{16}{3\beta^4}.
+\]
+This follows by dividing the term $16(t-t_*)/(3\beta^2)$
+in the sum of the lengths by their leading product
+$-\beta^2(t-t_*)$. In particular the regular exterior
+contribution to the potential fixes $\beta^4$ at such
+points.
+
+On a birational model of the reduced phase field, the vanishing
+orders are both one and $m=1$. To see this, use a nonzero reference
+edge to compute the reduced coordinates along the transverse arc.
+The analyticity argument of Section~\supportref{sec:simple-finite-zeros}
+makes the inertial positions and signed distances analytic in
+$\tau=\sqrt{t-t_*}$. Its local proof uses the Newtonian equations
+for the two pairs and their centers. Thus the velocities are
+meromorphic in $\tau$, and the reduced state coordinates are
+meromorphic as well, using the reference edge's nonzero limit.
+Every rational function of the reduced phase field is then
+meromorphic in $\tau$ along a generic transverse arc on which
+its denominator is not identically zero. Choose such an arc
+at a generic point of the divisor for a rational uniformizer
+of its valuation. Its restriction has order one in $z$ and
+positive integer order in $\tau$. Since $\tau$ has order
+$(m+1)/2$ in $z$, this forces $(m+1)/2=1$. This order statement
+uses a birational model, so the uniformizer belongs to the
+phase field before any additional ramified cover. These
+arguments apply to transverse divisors with the displayed
+finite physical-time integral.
+
+\ifresearchnotes
+\subsection{Disjoint binary limits at a fixed conserved pair.}
+\label{sec:d2-binary-norms}
+There is a proper real algebraic subset of the $(K,J)$ plane
+containing the conserved pairs of all physical phase surfaces
+that have a finite transverse divisor of the preceding kind.
+The same two computations apply to the two possible circular
+orientations of the binary zeros.
+
+To prove this, normalize the physical inertia to one and write
+the two centered binary differences as $d_1,d_2$ in circular
+coordinates. Their nonvanishing components start at $h,k$,
+respectively. Their other components start with
+$\beta^2\tau^2/h,\beta^2\tau^2/k$, where the signed lengths
+start with $\beta\tau,-\beta\tau$ and $\tau=\sqrt{t-t_*}$.
+Let $W$ be the difference between the two pair centers. Since
+\[
+ I=W^+W^-+\tfrac12(d_1^+d_1^-+d_2^+d_2^-)=1,
+\]
+a constant complex rotation makes $W(0)=(1,1)$. Label the
+first large component plus and put $\ell=2\mathrm iL$. If
+$W=(1,1)+(v_+,v_-)\tau^2+O(\tau^4)$, inertia and angular
+momentum give
+\[
+ v_++v_-=-\beta^2,\qquad
+ v_+-v_-=\ell+\begin{cases}\beta^2&\text{same axis},\\0&\text{opposite axes}.\end{cases}
+\]
+The center accelerations are holomorphic in $\tau$ because
+the internal forces cancel in each pair. For the second
+coefficients of the two large components write $hc,kd$.
+The coefficient of $\tau^4$ in inertia has coefficients
+$\beta^2/2,\beta^2/2$ in $(c,d)$, and the coefficient of
+$\tau$ in the total potential has coefficients
+$-1/(2\beta),1/(2\beta)$. These two linear equations uniquely
+determine $(c,d)$. The constant potential equation is
+\[
+ \beta^4=\frac{16}{3(\sum_{i=1}^4 p_i-U)},
+\]
+where $p_1,\ldots,p_4$ are the four signed exterior reciprocals
+in endpoint sign order $(--,-+,+-,++)$.
+
+The coefficient recursion in
+\path{dimension_two_binary_boundary.py} derives the next
+potential coefficients $P_2,P_3$ in time $\tau$ after solving
+for $c,d$. To specify the recursion, write the exterior
+separation as $W+s d_1/2-t d_2/2$, for the two signs $s,t$.
+The inverse-cube series of this separation uses its assigned
+initial reciprocal. It contributes to the two relative
+accelerations and the center difference acceleration with
+weights $-s,t,-1$, respectively. Internally each relative
+acceleration is $-2d_j/r_j^3$. Divide each small component
+by $\tau^2$ before expanding. The second physical-time
+derivative sends $\tau^j$ to $j(j-2)\tau^{j-4}/4$. These rules also
+determine the expansions to every higher order. In the
+large components the only positive-order resonance is at
+$j=2$, which was fixed by $c,d$. In the divided small
+components the positive-order coefficient is $j(j+2)/4$.
+In the centers the only free coefficient after the initial
+position is the prescribed $\tau^2$ velocity. Hence the
+specified endpoint data determine at most one analytic
+phase germ, up to the finite coordinate choices.
+
+For the same-axis case write the exterior signed lengths
+as $(a,c,d,b)$ with $a^2+b^2=c^2+d^2=2$. Then
+$h=d^2-a^2$ and $k=a^2-c^2$. For opposite axes choose
+$a^2+b^2=c^2+d^2=2$ and put the signed exterior lengths
+in the form $(ac,ad,bc,\eta bd)$, $\eta\in\{1,-1\}$.
+Indeed the squared lengths separate into the product of
+two nonzero circular factors. The signs of $a,b,c,d$ can
+match the first three signed lengths, leaving the sign
+$\eta$ on the fourth. In this case $h=b^2-a^2$ and
+$k=c^2-d^2$. Parameterize each conic by
+\[
+ (a,b)=\left(\frac{1+2x-x^2}{1+x^2},
+             \frac{1-2x-x^2}{1+x^2}\right)
+\]
+and the same formula in $y$ for $(c,d)$. One also uses the
+negated pair for each conic in the same-axis case to cover
+the finite point omitted by the first map. In the opposite
+axis case the omitted point has $h=0$ or $k=0$.
+
+The verifier \path{dimension_two_binary_norms.py} works over
+$\mathbb Q[x,y,U,\ell]$. Each $\beta^jP_j$ for $j=2,3$ has even
+powers of $\beta$. With $q=\beta^2$ reduce it to a linear
+polynomial in $q$ using the equation for $q^2$. Take its
+quadratic norm and clear the denominators in the conic
+charts. The exact polynomial divisions remove factors only
+from the conic denominators, the four nonzero exterior
+lengths, $h,k$, and $\sum p_i-U$. All these factors are
+nonzero in the local model. The resulting two polynomials
+are necessary equalities for every endpoint in the chart.
+
+The exact degrees in either slope are $(84,106)$ for all
+four choices of same-axis conic maps, and $(60,72)$ and
+$(64,76)$ for the two opposite-axis signs. For each pair in
+each slope the verifier specializes the other slope to $3$,
+$U$ to $8$, and $\ell$ to $3$. The images modulo $101$
+have those same degrees and have greatest common divisor
+one. Thus the exact resultants specialized at the other
+slope $3$ are nonzero polynomials in $U,\ell$. Outside the
+zero set of their product, each fixed-invariant endpoint
+locus is finite. Any curve would have a nonconstant
+projection on one slope and force the corresponding
+resultant to vanish identically in that slope's parameters.
+The condition can be expressed by a nonzero polynomial in
+$K,J$: take the products over both signs of $\ell$ and of
+$U$, using $\ell^2=-4J/U$ and $U^2=K$ and clearing powers
+of $U$. This gives the stated proper algebraic subset.
+
+A transverse open part of a divisor is locally filled by
+distinct transverse flow germs. Finitely many endpoint
+data give at most finitely many such germs by the recursion.
+The passage from a phase germ to its lift on a birational
+model is unique on the open set where the birational
+identification holds. Thus outside the exceptional subset
+no divisor of this kind can occur, even when its image in
+the distance variables could contract to a point. The
+argument does not require a physical orbit to reach the
+divisor in real time. The existence of a divisor of this
+kind for an arbitrary hypothetical surface, and the
+exceptional invariant pairs are outside the scope of this
+transverse calculation. The proof below uses a tangential
+divisor forced at every physical conserved pair.
+
+\fi
+
+\subsection{Continuation of divided coefficients.}
+\label{sec:d2-coefficient-continuation}
+In a tangential flow box take $D=\partial_\xi$ and $D(z)=0$.
+Let $q=\sum_{j\ge0}z^j q_j(\xi)$ be the vector of position
+components after division by their known powers of $z$.
+Suppose the equations through order $N$ have the form
+\[
+ \partial_\xi^2q=F(z,\xi,q)+O(z^{N+1}),
+\]
+where the force coefficients of $F$ are holomorphic near the
+continued leading solution $q_0$ on the chosen branches of
+the nonzero leading lengths. In particular any omitted
+exterior terms must enter strictly above order $N$.
+For $1\le j\le N$ the coefficient equation is
+\[
+ q_j''=\partial_qF(0,\xi,q_0)\,q_j+f_j(\xi),
+\]
+where $f_j$ depends on coefficients of lower order. This
+follows by Taylor expansion since each $q_j$ with $j>0$
+first occurs at $z^j$. These linear equations continue the
+coefficients along any path on which $q_0$, the force
+coefficients, and the internal length branches are regular.
+When the forces start at positive order, the matrix term
+vanishes and each step is two integrations of a known source.
+The identity theorem carries identities of the germs along
+every common continuation. In particular a potential
+identity holds on a punctured neighborhood of a target
+where its exterior term has a pole, while the continued
+interior coefficients are holomorphic at the target.
+
+The first exterior reciprocal coefficient after removing
+its known power of $z$ depends only on the leading exterior
+square. When two such reciprocals have opposite signs and
+their squares agree through order $e-1$, their order-$e$
+sum is, up to sign, the order-$e$ difference of the squares
+times $-1/(2P_0^{3/2})$, with $P_0$ their common leading
+square. This is the derivative of $P^{-1/2}$ at $P_0$.
+Thus a common position correction does not enter that
+first difference.
+
+\subsection{Noncontracted finite binary divisors are transverse.}
+\label{sec:d2-tangent-binaries}
+Suppose that at a generic point of an algebraic divisor on a
+phase surface the distances are finite, the only zeros are
+two disjoint nontrue binary distances, and the signed-distance
+image of the divisor is a curve. Then the physical-time vector
+field, with its pole removed, is transverse at a generic point.
+The hypothesis on the image means that at least one limiting
+exterior distance varies. This statement holds at every
+physical conserved pair.
+
+Use a smooth model and suppose that the pole-removed field is
+tangent. At a generic point it is holomorphic and nonzero.
+A holomorphic flow box has a local coordinate $z$ with the
+divisor at $z=0$ and $z$ constant along that field. The physical
+derivative has the form $X=z^{-m}D$, where $D=a(z,w)\partial_w$
+and $a(0,w)\ne0$. The field $X$ must have a pole: if it were
+holomorphic, reconstruction of the rotation using $I=1$
+would give bounded inertial derivatives of the bounded shape,
+while the unique binary force in a nonvanishing circular
+component diverges. Thus $m>0$. The rotation reconstructed
+for $D$ has holomorphic coefficients, since its angular
+equation is $D\theta=z^mL-\sum_i Q_i\wedge DQ_i$ in the
+moving frame. Solving in the flow box gives holomorphic
+inertial circular components. Here one can choose a nonzero
+exterior reference edge throughout a neighborhood.
+
+The signed binary distances are $z^n b_1,z^n b_2$ for an
+integer $n>0$. In fact the potential poles must cancel, so
+the orders agree and $b_2=-b_1$ on the divisor. Write
+$\beta=b_1(0,w)\ne0$ and $S_j=b_j^2$. For each binary the
+large relative circular component is holomorphic and
+nonzero at $z=0$. Divide the small component by $z^{2n}$.
+Denote the resulting two holomorphic components by $H_j,G_j$,
+so $H_jG_j=S_j$.
+
+Since $D(z)=0$, the inertial equations for $D^2$ are Newton's
+equations multiplied by $z^{2m}$. The common internal force
+multiplier for $H_j,G_j$ is
+\[
+ A_j=-2z^{\delta}b_j^{-3},\qquad \delta=2m-3n.
+\]
+The errors from exterior forces have order at least
+$2m-2n=\delta+n$, even in the divided small component.
+The large equation first gives $\delta\ge0$, because its
+nonzero large component could not otherwise balance the
+unique divergent internal term. The center separation $W$
+has $D^2W=O(z^{2m})$. At $z=0$, in a time coordinate $\xi$
+for $D|_{z=0}$, its components are affine and have product
+one by inertia. They are both constant. A constant rotation
+normalizes them to $(1,1)$. Let $h,k$ be the limiting large
+components at that rotation. They are algebraic functions
+on the normalization of the divisor, up to passing to a
+finite cover. Indeed their values are the ratios of the
+large components to the corresponding component of $W$ in
+any algebraic reference frame. They cannot both be constant,
+as all four finite exterior distances are fixed by their
+values and their local signs.
+
+For a product of two functions satisfying $D^2 f=A_j f$,
+$D^2 g=A_j g$, the third derivative of the product is
+$4A_jD(fg)+2(DA_j)fg$. With the exterior-force errors above
+and $S_j=b_j^2$, this gives
+\[
+ D^3 S_j=A_j D S_j+O(z^{\delta+n}).
+\]
+The identity uses $DA_j=-(3/2)A_j DS_j/S_j$ and remains
+valid to the indicated order because $D$ preserves powers
+of $z$. The potential equation gives $S_1-S_2=O(z^n)$.
+Consequently, writing $B=S_1(0,w)=S_2(0,w)=\beta^2$,
+\[
+ D^3(S_1-S_2)=-4z^{\delta}\beta^{-3}\partial_\xi B
+                   +O(z^{\delta+1}).
+\]
+In particular $\delta<n$ would give $\partial_\xi B=0$.
+
+If $\delta=0$, at the divisor each pair of large and divided
+small components has the common nonzero product $B$ and
+satisfies the oscillator equations with respective
+multipliers $-2\beta^{-3}$ and $2\beta^{-3}$. For a pair
+$(h,B/h)$ with constant $B$, adding their second logarithmic
+derivative identities gives $(\partial_\xi\log h)^2=-2\beta^{-3}$.
+The other pair gives $(\partial_\xi\log k)^2=2\beta^{-3}$.
+Thus $dk/k=\pm\mathrm i\,dh/h$. These meromorphic forms
+extend on the complete normalization of a finite cover of
+the divisor. Each nonconstant meromorphic function has a
+zero or pole, where the residue of its logarithmic derivative
+is a nonzero integer. An imaginary ratio of these residues
+is impossible. This eliminates $\delta=0$.
+
+If $\delta>0$, all four limiting large and divided small
+components are affine in $\xi$. Their common product $B$ is
+a polynomial of degree at most two. A constant nonzero
+product of affine factors makes all the factors constant.
+Since $h,k$ cannot both be constant, this eliminates
+$0<\delta<n$. For $\delta\ge n$, let $U_{\rm ext}$ be the
+limiting exterior potential. The potential equation gives
+\[
+ \left.z^{-n}(S_1-S_2)\right|_{z=0}=-2\beta^3(U-U_{\rm ext}).
+\]
+Its third $\xi$ derivative is $-4\beta^{-3}\partial_\xi B$
+if $\delta=n$ and zero if $\delta>n$. In either case the
+right-hand side is holomorphic on every local branch at
+each finite $\xi$ with $B(\xi)\ne0$. In particular an
+uncanceled pole of $U_{\rm ext}$ at such a point is impossible.
+These are identities in the chosen flow-box coordinate.
+At least one of $h,k$ is nonconstant affine in $\xi$ and
+is algebraic on the divisor in the frame of $W$.
+Solving for $\xi$ makes it algebraic there as well. The
+divided product $B$ is polynomial in this gauge and the
+limiting exterior lengths are square roots of polynomials.
+
+For the same-axis orientation the exterior squares are the
+four linear functions $1\pm(h+k)/2,1\pm(h-k)/2$. If both
+$h+k$ and $h-k$ vary, the two preimages of $\{2,-2\}$ for
+each cannot all lie among the at most two roots of $B$.
+Equality of those pairs of preimages would give
+$h+k=\pm(h-k)$, making one large component identically zero.
+If one of $h+k,h-k$ is constant $c\ne0$, the roots of $h,k$
+are distinct, and $B$ is proportional to $hk$. The variable
+sum or difference takes the values $\pm c$ at those roots,
+whereas $c\ne\pm2$ since no exterior square is identically
+zero. If the constant is zero, the common root of $h,k$
+is a root of $B$ and the variable sum or difference is
+zero there, leaving at most one other root of $B$.
+In all cases some exterior square vanishes at a finite
+point with $B\ne0$. Two distinct exterior squares can vanish
+at the same point only if $h=0$ or $k=0$, where $B=0$.
+Thus the reciprocal pole at the chosen point is uncanceled.
+
+For opposite axes, the exterior squares are
+$(1\pm h/2)(1\pm k/2)$. If $h,k$ both vary and have distinct
+roots, $B$ is proportional to $hk$, and at least one of the
+two points $h=\pm2$ is not a root of $B$. If $h,k$ have a
+common root, at most one of those two points can be the
+additional root of $B$. If just one large component varies,
+$B$ is proportional to it, so either value $\pm2$ of that
+component is permitted for this argument. At the chosen
+point neither large component vanishes. If both a plus and
+a minus circular factor vanish, the only exterior product
+having two zero factors gives the strongest reciprocal pole.
+If only one factor vanishes, the two leading reciprocal
+coefficients cannot cancel: the two nonzero factors from
+the other component have distinct values. All opposite-axis
+cases give an uncanceled pole away from $B=0$, again a
+contradiction. Therefore a finite disjoint nontrue binary
+divisor with a curve as its distance image is transverse.
+
+\subsection{A tangential disjoint binary divisor with one true pair.}
+\label{sec:d2-tangent-mixed}
+Suppose exactly two disjoint distances vanish at a finite
+tangential divisor, one at a true coincidence and one at a
+nontrue coincidence, and its distance image is a curve.
+We show this is impossible by comparing the first nonzero
+exterior potential after cancellation of its limit.
+
+The force and product identities of
+Section~\ref{sec:d2-tangent-binaries} apply with the following
+change to the true pair. Divide its two circular components
+by their respective orders, say $z^a$ and $z^{2n-a}$ with
+$0<a<2n$. Their divided product is again $S_j$, and the
+exterior-force errors have order at least $\delta+n$.
+The inertial center difference at the divisor is still
+constant with product one. After setting it to $(1,1)$,
+the nonvanishing component $h$ of the nontrue pair varies,
+since the exterior squared distances are $1\pm h/2$,
+each occurring twice. The divided products have the same
+third derivative comparison as before. For $\delta=0$,
+$B$ and $\beta$ are constant in the flow box. The leading
+divided components of either pair are then algebraic on a
+finite cover of the divisor. To see this for a divided
+component of order $a$, take its $n$th power and divide by
+the $a$th power of the leading signed length coefficient.
+This ratio is unchanged under a change of local defining
+function, so it can be computed with a rational uniformizer
+and the algebraic frame normalized by the limiting center
+components. Since $\beta$ is constant, the divided component
+itself is algebraic after a finite extension. The conflicting
+logarithmic residues again eliminate $\delta=0$. For
+$0<\delta<n$ the constant product of affine limits conflicts
+with the variation of $h$. Thus $\delta\ge n$ and all divided
+leading components are affine, with $B$ a nonconstant
+polynomial of degree at most two divisible by $h$.
+
+In this case the limiting exterior potential has the form
+\[
+ U_{\rm ext}=\frac{c_+}{\sqrt{1+h/2}}+\frac{c_-}{\sqrt{1-h/2}},
+ \qquad c_+,c_-\in\{0,2,-2\}.
+\]
+The third derivative identity for $-2\beta^3(U-U_{\rm ext})$
+has its right-hand side in the field generated by $\xi$ and
+$\sqrt B$. The square classes of $1+h/2$ and $1-h/2$ are
+independent over that field. Indeed their simple roots are
+distinct, and if $B$ is not a square its square class cannot
+be a product of these classes: it has a simple root at
+$h=0$. Flipping the two exterior square roots independently
+therefore forces each active term
+$B^{3/2}/\sqrt{1\pm h/2}$ to have third derivative zero.
+Such a term would be a polynomial in $\xi$ of degree at
+most two. Its square has odd order at $h=0$ when that root
+of $B$ is simple. If that root is double, the square has
+a simple pole at the relevant exterior root. Both are
+impossible for the square of a polynomial. Hence $c_+=c_-=0$.
+
+With $U_{\rm ext}=0$, multiply the third derivative equation
+by $\beta^3$ and divide by $\partial_\xi B$. It becomes
+\[
+ -\tfrac38(\partial_\xi B)^2+\tfrac94 B\partial_\xi^2 B
+ =\begin{cases}2/U&\delta=n,\\0&\delta>n.\end{cases}
+\]
+A quadratic $B$ makes the left side quadratic with leading
+coefficient three times the square of its leading coefficient.
+Since $B$ varies, it must be affine with nonzero slope. The
+zero right-hand side is impossible, so $\delta=n$ and the
+pole order is $m=2n$, with $(\partial_\xi B)^2=-16/(3U)$.
+
+To test this candidate, write $e=\min(a,2n-a)$ for the
+smaller true-pair component order. Then $0<e\le n$.
+At the divisor the signed exterior inverse cubes cancel
+pairwise on each nontrue body, since the two true bodies
+coincide. The forces on that body from the true pair are
+therefore $O(z^e)$, as the position differences of the
+true bodies have order at least $e$. For the nontrue
+divided small component this improves the exterior error
+to $O(z^{2n+e})$, using $2m=4n$. For the true pair both
+divided exterior errors already have this order, since
+its larger component order is $2n-e$. As a result,
+\[
+ D^3(S_1-S_2)=-2z^n\bigl(b_1^{-3}D S_1-b_2^{-3}D S_2\bigr)
+                  +O(z^{2n+e}).
+\]
+To obtain the coefficient of $z^{n+e}$ on the right,
+only the divided component coefficients through order $e$
+are needed. At orders below $n$ these are affine in
+$\xi$. At order $n$ their second derivatives are given
+by the leading internal force coefficients. Those are
+holomorphic near both points $h=\pm2$, because the
+nonconstant affine $B$ is proportional to $h$ and is
+nonzero there. Thus every needed coefficient admits a
+holomorphic continuation in a neighborhood of either
+point by the coefficient argument in
+Section~\ref{sec:d2-coefficient-continuation}.
+
+In the potential equation
+\[
+ S_1-S_2=z^n(U-U_{\rm ext}(z,\xi))\,b_1b_2(b_1-b_2)
+\]
+the exterior contribution has order at least $e$.
+Its order-$e$ coefficient must have holomorphic third
+derivative near both points $h=\pm2$: at order $n+e$
+the multiplier of that coefficient is $-2\beta^3$,
+holomorphic and nonzero there, and all other terms use
+the just-analyzed coefficients of $b_1,b_2$.
+Equivalently any pole of the order-$e$ coefficient,
+also after multiplying by $\beta^3$, is impossible.
+
+Take the nontrue large component to be plus. The leading
+separation of either nontrue body from the true pair's
+center is $(D_s,1)$ with $D_s=1+s h/2$, $s=\pm1$.
+The order-$e$ part of the true pair's circular difference
+has components $A,C$, at least one nonzero. Its two
+opposite exterior reciprocals for this nontrue body have
+order-$e$ sum given by a nonzero constant multiple of
+$(A+D_s C)/D_s^{3/2}$. This follows by expanding the
+inverse square root at the two separation vectors
+obtained by adding and subtracting half of the true
+pair difference. If $A$ is present it is nonzero at
+$D_s=0$, since the two leading divided true components
+have product $B\ne0$ there. Thus the sum has a pole of
+order $3/2$ in $D_s$. If only $C$ is present the pole
+has order $1/2$. The other nontrue body has $D_{-s}=2$
+there and gives no pole. This contradicts the product
+equation at order $n+e$ and excludes the mixed profile.
+
+\subsection{Adjacent binary zeros on a tangential divisor.}
+\label{sec:d2-tangent-adjacent}
+Suppose the only two vanishing lengths at a finite tangential
+divisor meet at body one and its distance image is a curve.
+The coincidences are nontrue and of opposite circular types:
+a true coincidence or the same type would make the third
+length vanish as well. We show that this divisor is impossible.
+Use the same tangential flow box and
+write the large components of $q_2-q_1$ and $q_3-q_1$ as $h,k$
+at the divisor. Their small components have order $2n$,
+where the signed lengths have common order $n$ and opposite
+leading coefficients. Put $\delta=2m-3n$ as before.
+
+The force from the other vanishing edge appears in the small
+component equation at order $\delta$ after multiplying the
+Newtonian equations by $z^{2m}$. Its coefficient is nonzero,
+since it uses the large component of that edge. There is no
+other force at that order in the small equation. The small
+component and its $D$ derivatives are divisible by $z^{2n}$,
+so $\delta\ge2n$. All limiting inertial positions are affine
+in leading fast time $\xi$, since every undivided force has
+positive order after the multiplication. In particular $h,k$
+are affine. At $\delta=2n$ the two divided small components
+have limiting equations
+\[
+ (B/h)''=k B^{-3/2},\qquad (B/k)''=-h B^{-3/2},
+\]
+where $B$ is their common divided squared length, the signed
+branch in $B^{-3/2}$ is determined by the first edge, and
+primes are $\xi$ derivatives. These equations follow from
+the shared body's force with opposite signs of the inverse
+cubes. Write $H=h'/h$, $G=k'/k$, and $S=H+G$. Proportional
+$h,k$ would make the left sides proportional compatibly
+with $B$ and the right sides proportional with opposite
+sign. Otherwise $W_0=k'h-h'k\ne0$. Addition and subtraction
+of the two equations after multiplication by $h,k$ give
+\[
+ B''-SB'+(H^2+G^2)B=0,\qquad
+ B'-SB=F B^{-3/2},\qquad F=(hk)^2/W_0.
+\]
+Differentiate the second identity and substitute the first.
+Using $S'=-(H^2+G^2)$ and $F'=2SF$ gives $B'/B=4S/3$.
+Substitution back requires $F=S B^{5/2}/3$. At a simple
+root of $hk$, the orders of the two sides are $2$ and
+$7/3$, respectively. The root exists for two nonproportional
+affine functions, including when one is constant. This
+contradiction gives $\delta>2n$.
+
+Now both divided small components have affine limits, and
+$B$ is a polynomial of degree at most two. Put
+$j=\delta-2n>0$ and $T=hk$. The leading $z^j$ terms of
+the divided small accelerations are $kB^{-3/2},-hB^{-3/2}$.
+The large-component accelerations have higher order.
+Differentiate the two products of large and divided small
+components three times and subtract. The order $j$
+coefficient of the result is
+\[
+ 4 T' B^{-3/2}-3T B^{-5/2} B'.
+\]
+Since the two products differ by $O(z^n)$ by constant
+potential, $j<n$ would give $B^3$ proportional to $T^4$.
+The multiplicity of a finite root of a nonconstant product
+$T$ of affine factors is one or two, both incompatible
+with that identity. Thus $h,k$ are constant in this range.
+The triple has limiting inertia $-hk/3$. Its center
+separation from body four is affine in $\xi$ and has
+constant circular product by total inertia. If that product
+were nonzero, both affine components would be constant,
+contradicting variation of the limiting exterior distances.
+Therefore for $0<j<n$ the separation has zero square and the
+remaining triple length has limiting square $3$.
+
+In fact $0<j<n$ cannot occur. The relation $B^3\propto T^4$
+makes $B$ constant once $h,k$ are constant. Take the flow
+box coordinate so that $D=\partial_\xi$ throughout it, with
+$D(z)=0$. The two undivided large components have affine
+coefficients in $z$ through order $n$, since their scaled
+accelerations are $O(z^\delta)$. The divided small equations
+have right-hand sides at order $z^j$ times analytic functions
+of these four components, with exterior-force contributions
+only at order $\delta+n>n$. Through order $n$ their
+coefficients are therefore polynomial in $\xi$ by induction.
+At each step the contribution from their right-hand sides
+uses only lower-order coefficients and powers of the
+constant nonzero leading root of $B$. The order-$n$ term of
+their product difference is polynomial in $\xi$, so the
+potential equation makes $U_{\rm ext}$ polynomial too.
+But body four moves along a null line relative to the
+fixed limiting triple. With the triple at $(0,0),(h,0),(0,k)$,
+one possible orientation has the fourth body's minus
+coordinate fixed at $k/3$ and its plus coordinate varying.
+At plus coordinate $h$ the edge to body two has an isolated
+zero, giving an uncanceled reciprocal pole. At plus
+coordinate zero the edges to bodies one and three vanish,
+with respective nonzero minus factors $k/3,-2k/3$.
+These factors are distinct, so their signed reciprocal
+coefficients do not cancel. The other orientation is
+obtained by exchanging the circular axes and the two
+noncentral triple bodies. Thus $U_{\rm ext}$ has poles at
+two distinct points, contradicting polynomiality.
+
+It remains to take $j\ge n$. Now
+$(-2\beta^3(U-U_{\rm ext}))'''$ equals the displayed
+leading coefficient if $j=n$, and zero otherwise. The
+right-hand side lies in $\mathbb C(\xi,\sqrt B)$ and has
+no pole at any finite point outside the roots of $B$.
+Hence no uncanceled exterior reciprocal pole can occur
+there. If $h,k$ are both constant, $B=h(B/h)$ is affine
+at most, and the same null line calculation gives two
+uncanceled poles, at least one outside its roots.
+
+For the remaining cases write body four relative to body
+one as $(x,y)$. The four exterior squares and the inertia
+equation are
+\[
+ -hk,\quad xy,\quad (x-h)y,\quad x(y-k),\qquad
+ 3xy-hy-kx-hk=4 .
+\]
+The functions $h,k,x,y$ are affine and the four indicated
+squares are nonzero generically. Every root of a nonconstant
+function among $x,y,x-h,y-k$ must be a root of $B$. In fact,
+at an $x$ root where $B\ne0$, also $h,k\ne0$. The two
+exterior squares with the common $x$ factor have distinct
+other factors $y,y-k$. Their reciprocal terms therefore
+have an uncanceled pole, with a unique double zero if one
+other factor is zero. The same holds at a $y$ root. At an
+$x-h$ root where $B\ne0$, inertia gives $2h(y-k)=4$.
+The only zero square is then $(x-h)y$ unless $y=0$, in
+which case this edge has the unique double zero. The
+$y-k$ root follows by exchanging axes and bodies two and
+three. This proves the root constraint.
+
+Take one of $h,k$ nonconstant, say $h$. Its root is a root
+of $B$. If $B$ had only one distinct root, $x$ and $x-h$
+would each be constant or vanish at that root. They agree
+there and at least one varies, forcing $x=0$ there.
+This makes inertia zero at the root of $h$, a contradiction.
+Thus $B$ has two distinct roots. Normalize them to $0,1$
+in an affine parameter $t$ and write $h=a t$ with $a\ne0$.
+The root condition and inertia at $t=0$ force
+$x=a$ or $x=a(t-1)$: $x$ cannot vanish at zero, and both
+$x$ and $x-a t$ must be constant or have root zero or one.
+The following are the three possibilities for $k$.
+
+\begin{itemize}
+\item For $k=b(t-1)$, the same condition at $t=1$ gives
+  $y=-b$ or $y=b t$. Substituting these with the two
+  values of $x$ into inertia leaves only
+  $(x,y)=(a(t-1),b t)$, with $ab=-4$. The exterior
+  squares are proportional to $t(t-1),t(t-1),t,t-1$.
+\item For $k=b t$, the condition at $t=0$ gives
+  $y=b$ or $y=b(t-1)$. The left side of the inertia
+  equation divided by $ab$ is, in the four cases,
+  $3-2t-t^2$, $-2t^2+3t-3$ twice, and $3-4t$.
+  None is constant.
+\item For $k=b$ constant, $y$ is constant, $bt$, or
+  $b(1-t)$. The quadratic term of inertia forces $y$
+  constant. When $x=a(t-1)$ the linear term would require
+  $y=b$, making an exterior square identically zero. Thus
+  $(x,y)=(a,-b)$ with $ab=-1$. The exterior squares are
+  $t,1,1-t,2$.
+\end{itemize}
+
+In each surviving shape, $B$ is proportional to $t(t-1)$.
+After multiplying $U_{\rm ext}$ by $\beta^3$, the terms
+from the squares proportional to $t,t-1$ are nonzero
+multiples of $t(t-1)^{3/2}$ and $t^{3/2}(t-1)$. Their
+third derivatives, whether taken in $t$ or the affine
+parameter $\xi$, are nonzero and lie in the two distinct
+square-root classes $\sqrt{t-1}$ and $\sqrt t$ over
+$\mathbb C(t)$. Every other term has third derivative
+in either the rational class or the $\sqrt{t(t-1)}$
+class. The required right-hand side lies in
+$\mathbb C(t,\sqrt{t(t-1)})$. Independence of the four
+classes gives the final contradiction. Thus adjacent
+nontrue binary zeros cannot support a tangential divisor
+with varying limiting distances.
+
+In particular, a finite divisor whose image is a curve with
+exactly two zero lengths must have disjoint nontrue collisions
+and be transverse.
+\ifresearchnotes
+Its conserved pair lies in the exceptional algebraic subset above.
+\fi
+Two disjoint true coincidences would
+fix all four exterior squares by the total inertia, so the
+image would be a point. This leaves the contracted divisors,
+higher coincident sets, and the boundary at shape infinity
+to analyze.
+
+\subsection{A tangential distance-zero divisor is necessary.}
+\label{sec:d2-forced-tangency}
+Every hypothetical dimension-two orbit has a tangential
+distance-zero divisor whose projective signed-distance image
+is a curve. At that divisor either the shape is finite with
+at least three vanishing lengths, or the shape is infinite
+with three maximal poles or four maximal poles and adjacent zeros.
+
+Take the projective closure of the signed-distance surface
+in the coordinates $[1:r_{12}:r_{13}:\cdots:r_{34}]$ of the
+physical signed lengths. Normalize it in the reduced phase
+field with these lengths adjoined. This is a finite extension
+of the signed-distance field because the two closures have
+dimension two. The resulting normal projective surface maps
+finitely to the distance closure. In particular every prime
+divisor maps to a curve, and its generic point is smooth.
+This permits working on the generic open part of its prime
+divisors, before introducing any exceptional divisors by
+resolution.
+
+First suppose the pole-removed field is transverse at a
+generic point of a divisor. Its holomorphic integral arc
+has the local divisor parameter $z$ as a coordinate.
+Writing $X=z^{-m}Y$ gives a physical time differential of
+order $m$ on the arc. If the shape is finite and $m<0$,
+the physical-time shape velocities tend to zero. To see
+this, use a reference pair of nonzero limiting length.
+The reduced position coordinates are regular along the arc
+after a finite cover, and their derivatives in physical time
+tend to zero. In fact under $z=u^e$ the order of the time
+differential is $e(m+1)-1\le-1$ in $u$, so the derivative
+of a holomorphic position tends to zero. The inertial
+rotation speed then tends to $L/I$ by angular momentum.
+The limiting doubled kinetic energy is $L^2/I$, using
+the fixed nonzero inertia. The virial equation requires
+$U=L^2/I$, contrary to the strict $J<K$ of the parent
+physical orbit. Hence a transverse finite collision is
+in the finite-time case of Section~\ref{sec:d2-transverse-divisor}
+and must consist of two complementary nontrue zeros.
+
+At shape infinity the signed distances and the moving
+frame on the transverse arc have the Laurent orders used
+in Section~\supportref{sec:equal-mass-infinity-zeros}, passing to a
+local finite cover if needed. In detail, its time differential
+has $k=-m$ in the notation $dt/dz=Tz^{-k}(1+o(1))$.
+The two-, three-, and four-pole arguments in that section
+only use the local Newtonian equations, the three conserved
+quantities and these orders. The shape limits used there
+follow from the planar Gram equation and the leading
+inertia coefficient. Those arguments thus apply to this
+arc and exclude a simultaneous distance zero. No counting
+of points on a distance curve is used in this local step.
+
+Consider the three complementary potentials
+$C_j=1/r_j+1/b_j$. A pole of $C_j$ requires a zero of at
+least one of its two distances. A single vanishing length
+is impossible because its reciprocal would be the only
+pole in the potential. If the only two zeros are
+complementary, their group's $C_j$ is the total potential
+minus the other four regular reciprocals. Thus such a
+pattern supplies no pole of any $C_j$, at finite shape
+or at infinity. We will show that some $C_j$ does have a
+divisorial pole. Otherwise normality extends each $C_j$
+regularly across the surface, and projectivity makes it
+constant. Evaluation on the physical arc makes all three
+constants positive.
+
+Set $s_j=r_j+b_j$. Then $r_jb_j=s_j/C_j$ and the $s_j$
+satisfy the affine quadric equation
+\[
+ \sum_{j=1}^3 (s_j-C_j^{-1})^2=4I+\sum_{j=1}^3 C_j^{-2}.
+\]
+This quadric is smooth and irreducible. Each distance is
+quadratic over the sum coordinates, since each pair is
+the set of roots of $t^2-s_jt+s_j/C_j$. The signed-distance
+closure has dimension two, so its sum coordinates are
+Zariski dense in the quadric. In the planar Gram determinant
+the double transpositions change the signs of two of the
+three complementary differences $r_j^2-b_j^2$, leaving
+all sums of squares unchanged. As in the cubic determinant
+argument of Section~\supportref{sec:finite-multiple-zero-reduced-infinity},
+the only monomial odd in these differences is their product,
+with nonzero coefficient. The even terms are rational in
+the $s_j$. Thus the Gram equation makes $\prod_j(r_j-b_j)$
+rational in the $s_j$, using $r_j^2-b_j^2=s_j(r_j-b_j)$.
+In particular
+\[
+ \prod_{j=1}^3 s_j(s_j-4/C_j)
+\]
+would be a square in the quadric's function field.
+
+The section $s_1=0$ of the quadric is the smooth irreducible
+affine conic given by the other two shifted squares with
+sum $4I+C_2^{-2}+C_3^{-2}>0$. It is a reduced divisor and
+neither $s_2$ nor $s_3$ is constant there. The displayed
+product therefore has order exactly one along it, which
+contradicts its being a square. Choose a prime divisor
+where some $C_j$ has a pole. The local transverse
+exclusions show it must be tangential, because finite
+complementary double zeros yield regular partial potentials.
+At finite shape its distance image is a curve. The only
+two-zero pattern still capable of giving a pole of $C_j$
+is adjacent, and the adjacent tangential exclusion above
+rules it out. Thus at least three distances vanish. At
+infinite shape at least two distances have maximal pole
+order by inertia, and at least two others vanish by potential. In the case
+of two maximal poles, only their two coordinates survive
+in the projective distance image. Their ratio must be
+$\pm\mathrm i$ by the leading inertia equation. This gives
+a finite set of projective distance images, incompatible
+with a divisor of the finite model. Thus there are three
+or four maximal poles. With four, the two zeros must be
+adjacent by the partial-potential selection.
+
+\subsection{Four maximal poles with complementary zeros.}
+\label{sec:d2-tangent-four-poles}
+An infinite tangential divisor with a curve as its projective
+distance image cannot have four maximal pole lengths and
+two complementary zero lengths. Normalize inertia to one.
+Use $n$ for the maximal pole order and $s$ for the common
+zero order, which agrees on the two vanishing signed edges
+by potential. Write $X=z^{-m}D$ in the tangential flow box.
+The separation $W$ between the binary centers has square
+tending to one, by the inertia decomposition. Use a moving
+circular frame in which its two components are equal and
+have nonzero limits, using a local algebraic choice.
+
+Let $d_1,d_2$ be the binary differences. Their projections
+onto $W$ have order at least $-2n$ by taking differences of
+the four crossing squares. The product of the two circular
+components of either $d_j$ has order $2s$, so at most one
+component has a pole. In the frame of $W$, the projection
+onto $W$ is a unit times the sum of the two components.
+Consequently every position has pole order at most $2n$.
+The crossing forces on the center separation and on each
+relative coordinate are $O(z^n)$ before the acceleration
+is multiplied by $z^{2m}$, since the crossing inverse
+cubes have order $3n$.
+
+The rotation rate $D\theta$ in this frame is meromorphic by
+angular momentum. If it had a pole of order $q>0$, its square
+would dominate the acceleration divided by a nonzero frame
+coordinate: the other terms from $D$ preserve orders in
+$z$. Apply this to a binary component having a pole. Its
+internal force dominates the crossing force after division
+by that component. The balance would give
+$-2q=2m-3s$. But for $W$ the crossing force ratio has order
+at least $2m+n>-2q$, contradicting the same angular leading
+term. Thus $D\theta$ is holomorphic. The internal force on
+a polar binary component then gives $\delta=2m-3s\ge0$.
+Integrating the holomorphic rotation equation for $D$
+gives an inertial frame with the same circular orders.
+The leading components of $W$ are affine in its fast time
+$\xi$, because $2m+n>0$, and have product one. As before
+they are constant and can be set to $(1,1)$.
+
+There are two possible leading configurations compatible
+with a curve in the projective distance boundary. In the
+first, both binaries have poles in the same circular
+component and both orders are $-2n$. If their leading
+coefficients are $h,k$, the four leading crossing squares
+are proportional to the four signed sums $\pm h\pm k$.
+The projective image requires a varying ratio $h/k$.
+In the second, one binary has a polar plus component of
+order $-2n$ with coefficient $h$, and the other has a
+finite nonzero minus component with value $k$. The four
+crossing squares then have leading coefficients proportional
+to $\pm h(1\pm k/2)$, and $k$ must vary. These possibilities
+follow by expanding $W\pm d_1/2\pm d_2/2$ in the two
+circular components. With opposite polar types the leading
+squares would be the four signed copies of one product.
+Unequal same-type poles would have only the larger pole
+contributing. A bounded companion of the same type or
+with both components zero likewise leaves only one leading
+coefficient up to sign. In these omitted cases the leading
+signed distance ratios have only finitely many values and
+the projective image cannot be a curve. Signs and circular
+axes may be exchanged in either surviving configuration.
+
+Divide each circular component by its own leading power
+of $z$. The binary products $S_j=b_j^2$ use the signed
+lengths $z^s b_j$, with $b_2=-b_1$ at the divisor and
+$B=b_1(0,\xi)^2=\beta^2$. The internal multipliers of the
+divided components are $-2z^\delta b_j^{-3}$. In both
+surviving configurations, the crossing force in the polar
+axis is $O(z^n)$ and in the other axis is $O(z^{3n})$.
+After dividing by the component powers and multiplying by
+$z^{2m}$ the errors are $O(z^{\delta+n+s})$. For example
+the small component of a polar binary has order $2n+2s$
+in the nonpolar axis, giving order $2m+3n-(2n+2s)=\delta+n+s$.
+In the second configuration the small component of the
+bounded binary has order $2s$ in the polar axis, giving
+the same error bound.
+
+We can therefore use the disjoint-binary identity
+\[
+ D^3(S_1-S_2)=-2z^\delta(b_1^{-3}D S_1-b_2^{-3}D S_2)
+                      +O(z^{\delta+n+s}).
+\]
+The potential sets $S_1-S_2=O(z^s)$. At $\delta=0$
+this gives constant $B$, and the leading normalized
+components in the two binaries have logarithmic derivatives
+in ratio $\pm\mathrm i$, as in
+Section~\ref{sec:d2-tangent-binaries}. These components
+are algebraic along a finite cover once $\beta$ is constant.
+For a component of order $a$, also allowing negative $a$,
+the $s$th power of its leading coefficient divided by
+$\beta^a$ is independent of the choice of defining
+function, and is computed using a rational uniformizer
+and the algebraic frame of $W$. Integer logarithmic
+residues give the same contradiction as before. For
+$0<\delta<s$ the identity gives constant $B$ and constant
+affine factors in both binaries. Their projective distance
+ratios cannot vary. Thus $\delta\ge s$, both divided
+component pairs have affine limits, and $B$ is nonconstant
+of degree at most two.
+
+The exterior potential has order at least $n$, so its
+limit is zero. At order $s$ the product comparison and
+potential equation give
+\[
+ -\tfrac38 (B')^2+\tfrac94 BB''
+ =\begin{cases}2/U&\delta=s,\\0&\delta>s,\end{cases}
+\]
+after multiplying by $\beta^3$ and dividing by $B'$.
+As in the mixed finite case the quadratic coefficient
+forces $B$ affine, with $\delta=s$ and nonzero slope.
+Each leading divided component is either a constant
+or proportional to $B$. In the same-axis pole case,
+varying $h/k$ means one of $h,k$ is constant and the
+other is proportional to $B$. In the other case $k$
+is proportional to $B$ because it varies.
+
+Now compare order $s+n$ in the product identity. Its
+right-hand side uses only the divided components through
+order $n$. The scaled crossing force has order at least
+$n+2s$, and the internal force series starts at order $s$.
+Section~\ref{sec:d2-coefficient-continuation} therefore
+continues these coefficients at every finite point off the
+root of $B$. The same holds for the coefficients of $b_j$ through
+order $n$. But in the potential equation the order-$n$
+exterior potential contributes to order $s+n$ of
+$S_1-S_2$, multiplied by $-2\beta^3$. Hence this first
+exterior coefficient cannot have a pole at $B\ne0$.
+
+In the same-axis case, where one leading large component
+is constant and the other proportional to $B$, a signed
+sum $h\pm k$ vanishes at a finite point off the root of
+$B$. There are two crossing leading squares with this
+factor, with opposite coefficients; their signed
+reciprocals cannot cancel because their ratio is
+$\pm\mathrm i$. The other two have nonzero leading squares
+there. In the bounded-companion case, use one of the
+points $k=\pm2$, where $B$ and $h$ are nonzero. The two
+crossing leading squares with the vanishing factor again
+have opposite coefficients and uncanceled reciprocal
+terms, while the other factor is nonzero. This contradicts
+the product comparison in both configurations.
+
+\subsection{Four maximal poles with adjacent zeros.}
+\label{sec:d2-tangent-four-adjacent}
+The other four-pole case has zeros $12,13$ of common
+order $s$ and four poles of order $n$. We again rule out
+a curve in the projective distance boundary. Rescale the
+centered frame positions by $z^n$. The leading planar
+configuration has opposite nontrue zeros at $12,13$,
+since their third edge has a maximal pole. It has rank two
+and scaled inertia zero. Body four has a nonzero leading
+position: otherwise the remaining triple would be centered
+and have nonzero leading inertia from the lone nonzero
+scaled square of its three edges. A frame from a maximal
+pole edge has holomorphic rescaled coordinates on a local
+cover.
+
+Write $h,k$ for the leading large relative components of
+edges $12,13$ in the rescaled system, with $h$ of plus type.
+The other two components have order $r=2s+2n$ in this
+system. The scaled-time rotation rate is meromorphic.
+A pole of order $q>0$ in that rate would make its square
+the leading acceleration ratio on each component with
+nonzero leading position. The large relative component
+of edge $12$ has a nonzero internal force of relative
+order $\delta=2m-3s$, giving $-2q=\delta$. But body four
+has force ratio of order at least $2m+3n>\delta$,
+contradicting its equation in a nonzero leading component.
+The rotation rate is therefore holomorphic and can be
+integrated in the flow box to use inertial coordinates.
+At the small component of edge $12$, the unsuppressed
+force from edge $13$ has order $\delta$, so $\delta\ge r$.
+In particular all the leading rescaled inertial positions
+are affine in fast time $\xi$.
+
+Divide the small components by $z^r$ and retain the large
+components. Their products are again the squares $S_j=b_j^2$
+of the divided signed lengths, with common limit $B=\beta^2$
+and opposite signed leading coefficients. At $\delta=r$
+the equations for the divided small components are exactly
+$(B/h)''=k B^{-3/2}$ and $(B/k)''=-h B^{-3/2}$.
+The contradiction at a simple zero of $hk$ in
+Section~\ref{sec:d2-tangent-adjacent} uses only these
+equations and affine $h,k$, so $j=\delta-r>0$.
+Now both divided small components have affine limits and
+$B$ is a polynomial of degree at most two. With $T=hk$,
+the leading order $j$ comparison is the same adjacent
+product identity,
+\[
+ \left.z^{-j}D^3(S_1-S_2)\right|_{z=0}
+    =4T' B^{-3/2}-3T B^{-5/2}B'.
+\]
+The leading inertia equation, with $(x,y)$ the rescaled
+position of body four relative to body one, is now
+\[
+ 3xy-hy-kx-hk=0,\qquad (3x-h)(3y-k)=4hk .
+\]
+The four leading pole squares are $-hk,xy,(x-h)y,x(y-k)$.
+If $j<s$, potential gives $B^3\propto T^4$ as in the
+finite adjacent calculation, making $h,k,B$ constant.
+The last inertia identity then forces $x,y$ constant,
+since the product of the two affine factors is nonzero.
+This would make the projective image a point.
+
+For $j\ge s$ a curve in the image requires at least one
+of $h,k$ to vary by the same inertia identity. Thus $B$
+is nonconstant, since it is an affine product divisible
+by both. The exterior potential tends to zero, so at
+order $s$ the third derivative of $-2U B^{3/2}$ equals the
+displayed comparison if $j=s$ and zero if $j>s$. A
+nonconstant polynomial $B$ of degree at most two cannot
+have $B^{3/2}$ quadratic, by its degree at infinity or
+its order at a simple root. Hence $j=s$. Multiplication
+by $B^{5/2}$ gives
+\[
+ -2 U B\left(-\tfrac38(B')^3+\tfrac94 BB'B''\right)
+     =4T' B-3T B'.
+\]
+If $B$ is quadratic, the left side has degree five with
+nonzero leading coefficient and the right side has degree
+at most three. Hence $B$ is affine. An affine factor of
+$B$ is constant or proportional to $B$, so $T$ is a
+nonzero multiple of $B$ or $B^2$. The same equation
+has degree one on the left and excludes $T\propto B^2$.
+We may therefore choose labels and axes so that $h$ varies
+and is proportional to $B$, while $k$ is constant.
+
+The affine factors in $(3x-h)(3y-k)=4hk$ now have one
+constant and one proportional to $h$. If $3x-h$ is
+proportional to $h$, then $x$ is proportional to $h$ and
+$y$ is constant, making the four leading pole squares
+proportional to $h$. Their signed projective ratios are
+constant. The only remaining possibility is
+\[
+ 3x-h=c,\qquad 3y-k=4hk/c,\qquad c\ne0
+\]
+with constant $c$.
+
+Compare order $s+n$ in the product equation. The divided small force
+starts at order $j=s$, with the two cross terms from
+the singular edges. Its coefficients through order $s+n$
+use only the divided position coefficients through order
+$n$. The large accelerations and the internal self terms
+of the divided small components start at order
+$\delta=3s+2n>s+n$. Contributions from the four polar
+edges are also higher: dividing by $z^r$ gives order at
+least $2m+3n-r=j+3s+3n$. Thus through order $n$ the
+position coefficients are holomorphic near finite points
+with $B\ne0$ by Section~\ref{sec:d2-coefficient-continuation}.
+The order-$n$ exterior potential must consequently have
+no pole there.
+
+At the finite point $h=-c$ we have $x=0$, $y=-k$,
+and $y-k=-2k$. The leading squares $xy$ and $x(y-k)$
+vanish with the common linear factor $x$ and distinct
+nonzero other factors, so their signed reciprocal poles
+cannot cancel. The other two squares are nonzero. Since
+$B$ is nonzero there, this contradicts the order-$s+n$
+comparison. This finishes the infinite tangential cases
+with four maximal poles.
+
+\subsection{The critical fast system at a star of poles.}
+\label{sec:d2-tangent-star}
+The remaining infinite tangential case has three maximal
+pole lengths of order $n$. Their support is a star by the
+leading Gram and inertia equations in
+Section~\supportref{sec:three-maximal-poles}. Its opposite triangle has
+three zeros of a common order $s$. On a divisor with a curve
+as its projective distance image, the pole order of the
+physical-time field must satisfy $2m=3s$. The leading
+divided internal triangle then solves a three-body system
+in fast time with zero total signed potential and zero
+doubled kinetic energy.
+
+To see the common zero order, rescale the frame positions
+by $z^n$. In the leading star geometry the triangle shares
+one circular coordinate. The other centered coordinate
+column has three nonzero entries, proportional to the
+three leading star squares. Its entries are generically
+distinct. Two equal entries, with the centered column
+summing to zero, would fix all the leading signed star
+ratios up to finitely many choices. Since potential gives
+at least two zeros of maximal order $s$, their small
+circular differences are $O(z^{2s+n})$ in the original
+frame. Those two edges connect the triangle, so the third
+small difference has the same bound. Its distance also
+vanishes to order at least $s$, hence exactly $s$.
+
+Let $W$ separate the triangle center from body four,
+and let $X_i$ be the centered triangle coordinates. The
+inertia decomposition with exterior reduced mass $3/4$
+gives $W^+W^-\to4/3$ at unit inertia. Choose a frame with
+$W^+=W^-$ a unit. Since the internal squares vanish to
+order $2s$, the centered squares $X_i^+X_i^-$ have order
+at least $2s$. Also the crossing squares give
+$W\cdot X_i=O(z^{-2n})$. At most one component of each
+$X_i$ can have a pole and its order is at most $2n$.
+Poles of both circular types on different vertices would
+create a pole on an internal edge. Take the polar type
+to be plus. A plus pole of maximal order in the triangle
+has two incident internal edges with small minus
+differences; if a second vertex has its same leading
+plus value, the edges from them to the third have these
+small differences instead. Centering gives the same
+bound for all three minus coordinates. Since all three
+crossing edges have pole order $n$, the precise frame
+orders are at least $-2n$ in plus and $2s+2n$ in minus,
+with nonzero leading plus entries. The crossing forces
+on the triangle and on $W$ have component orders at
+least $n,3n$ in plus and minus, respectively.
+
+The scaled rotation satisfies $D\theta=z^m L/I+O(z^{2s})$
+because the centered triangle wedge form has order at
+least $2s$ and the frame center wedge is zero. If this
+rotation had a pole, it would require $m<0$, $L\ne0$, and
+its square would dominate the acceleration ratio on $W$
+at order $2m$. The scaled force ratio on $W$ has order
+at least $2m+n$, a contradiction. Moreover $m<s$ would
+give $U=L^2/I$ by the kinetic equation. The internal
+scaled kinetic term is $O(z^{2s})$ and the frame center
+radial rate is $O(z^{2s})$. At order $2m$ only the center
+rotation term can contribute, with limit $L^2/I$ after
+division by $z^{2m}$. This contradicts $J<K$. Thus $m\ge s$
+and the rotation may be integrated holomorphically in
+fast time. In inertial coordinates the leading $W$ stays
+constant by its scaled force equation and nonzero
+constant leading square.
+
+Write $X_i^+=z^{-2n}P_i$, $X_i^-=z^{2s+2n}M_i$ in the
+inertial frame, and let $b_{ij}=r_{ij}/z^s$ denote the
+interior signed lengths. The leading edge products are
+$\beta_{ij}^2=(P_i-P_j)(M_i-M_j)|_{z=0}$, with
+$\beta_{ij}=b_{ij}|_{z=0}\ne0$. Both divided internal
+equations have a common force matrix scaled by
+$z^\delta$ for $\delta=2m-3s$: the matrix is the centered
+Newtonian matrix with weights $b_{ij}^{-3}$. The exterior
+errors have order at least $\delta+n+s$. At $\delta<0$,
+this matrix at the divisor would annihilate both centered
+columns. It is nonzero on their two-dimensional centered
+space, so the columns would be proportional. Then each
+signed length is a signed multiple of the corresponding
+one-dimensional difference. Put the first two scalar
+positions at $0,1$ by translation and scale and the third
+at $u$. Vanishing of the forces at the first two bodies
+would give $u^2=\pm1$ and $(u-1)^2=\pm1$, impossible with
+distinct positions. Hence $\delta\ge0$.
+
+If $\delta>0$, both leading centered columns are affine in
+$\xi$. Each $\beta_{ij}^2$ is a nonzero polynomial of
+degree at most two. The identity $\sum 1/\beta_{ij}=0$
+forces the three squares into one square class in
+$\mathbb C(\xi)$. Indeed distinct classes are independent
+as characters in the multiquadratic field they generate,
+and a single term in its class cannot vanish. Take the
+common square-free polynomial representative $F$. If
+$\deg F=1$ or $2$, each square is a nonzero constant
+multiple of $F$. With $F$ linear, each oriented plus
+edge difference is a constant or a multiple of $F$.
+With $F$ quadratic, each is proportional to one of its
+two distinct linear factors. The cyclic sum of the three
+differences is zero, so they cannot mix the two linearly
+independent possibilities. Their ratios are then fixed.
+If $F$ is constant, each edge product is a square of an
+affine polynomial or a nonzero constant. Its two affine
+coordinate differences are proportional. Thus each signed
+$\beta_{ij}$ is a constant multiple of the corresponding
+plus difference. If their ratios varied, no two of the
+three cyclic differences would be proportional, since
+their sum is zero. A zero of a nonconstant difference
+would then be an uncanceled pole of the reciprocal sum.
+This is impossible. In all cases $\delta>0$ would fix the
+centered plus ratios and thus the projective distance
+image. Hence $\delta=0$.
+
+At the critical order the leading divided Newtonian
+system has kinetic product $\sum_i P_i'M_i'=0$ and signed
+potential $\sum_{i<j}1/\beta_{ij}=0$, where primes are
+fast-time derivatives at the divisor. The potential
+equation gives the second identity. For the first, the
+scaled kinetic target has order $2m=3s$, the center kinetic
+term has order at least $3s$ by the angular and radial
+bounds, and the internal term has coefficient $\sum_i
+P_i'M_i'$ at order $2s$. The divided system and its varying
+centered plus ratios are the remaining infinite boundary
+case to test.
+
+\subsection{Exclusion of the critical star system.}
+\label{sec:d2-critical-star}
+For a centered planar Newtonian triple of unit masses with
+zero doubled kinetic energy and zero signed potential,
+the three nonzero signed lengths must have constant ratios.
+Here the coordinates may be complex, and the signs may be
+chosen by analytic continuation. This excludes the critical
+system at a three-pole tangential divisor.
+
+Indeed let $Q$ be the triple's inertia and $L_0$ its angular
+momentum. The Lagrange--Jacobi identity makes $Q$ affine in
+fast time $\xi$, and $L_0$ is constant. If $Q\equiv0$, the
+three squares sum to zero and the three reciprocals sum to
+zero. Their first and second elementary symmetric sums
+are then zero, so the ratios are constant cube-root phases.
+Otherwise work where $Q\ne0$. Label the three signed lengths
+as $a,a\lambda,-a\lambda/(1+\lambda)$ by the potential
+equation. Suppose $\lambda$ is nonconstant. In a circular
+frame rotate the first relative vector to $(a,a)$ and
+write the second relative vector from the same body as
+$(aX,aY)$. The shape equations are
+\[
+ XY=\lambda^2,\qquad
+ X+Y=1+\lambda^2-\frac{\lambda^2}{(1+\lambda)^2},\qquad
+ Q=a^2 G(\lambda),\quad
+ G(\lambda)=\frac{1+\lambda^2+\lambda^2/(1+\lambda)^2}{3}.
+\]
+The two choices of $X,Y$ exchange the circular axes.
+
+Center the position with circular relative vectors $(1,1)$
+and $(X,Y)$ and divide its two columns by $\sqrt G$.
+Call the resulting columns $Z^+,Z^-$, so their product
+sum is one. Set
+\[
+ A=\frac{Z^-\cdot\partial_\lambda Z^+
+               -Z^+\cdot\partial_\lambda Z^-}{2\mathrm i},
+ \qquad g=\partial_\lambda Z^+\cdot\partial_\lambda Z^--A^2 .
+\]
+Using inertial columns $\sqrt Q\, e^{\pm\mathrm i\theta}Z^\pm$,
+the angular momentum is $Q(\dot\theta+A\dot\lambda)$,
+where dots denote fast-time derivatives. The doubled
+kinetic product is
+\[
+ \frac{\dot Q^2}{4Q}+\frac{L_0^2}{Q}+Q g\dot\lambda^2 .
+\]
+These formulas follow by differentiating the columns,
+using $Z^+\cdot Z^-=1$ for the scale terms and completing
+the square in $\dot\theta$ for the rotation terms.
+
+Near $\lambda=0$, on the branch with $X\to1,Y\to0$,
+$X=1-\lambda^2+O(\lambda^3)$ and
+$Y=\lambda^2+O(\lambda^3)$. One has
+$g=-12\lambda^2+O(\lambda^3)$. For this leading coefficient,
+use the coefficient of $\lambda^2$ in the unnormalized
+centered positions. It is the centered variation induced
+by $(\Delta X,\Delta Y)=(-1,1)$, whose squared norm is
+$-2/3$ and whose angular pairing with the limiting position
+is zero. The limiting inertia is $1/3$ and its first
+variation is $2/3$, so the squared norm of the normalized
+variation is $-3$. Multiplication by $(2\lambda)^2$ yields
+the claimed coefficient. Reflection gives the same $g$.
+
+As $g$ is nonzero as a function, the constant
+$C=\dot Q^2/4+L_0^2$ cannot vanish on a branch with
+varying $\lambda$. The zero kinetic equation can then be
+written with a local signed square root as
+\[
+ \frac{d\xi}{d\lambda}=Q\frac{\sqrt g}{\sqrt{-C}},\qquad
+ \frac{d\log Q}{d\lambda}=\dot Q\frac{\sqrt g}{\sqrt{-C}},
+ \qquad
+ \frac{d\theta}{d\lambda}=L_0\frac{\sqrt g}{\sqrt{-C}}-A .
+\]
+The shape functions are algebraic in $\lambda$. These
+identities continue the local solution along paths avoiding
+their finite branch and pole set. By uniqueness of analytic
+continuation the Newtonian equations hold on the continued
+germ. At $\lambda=0$ the expressions for $d\log Q/d\lambda$
+and $d\theta/d\lambda$ are holomorphic, so $Q$ and $a$
+have finite nonzero limits and $\theta$ is holomorphic.
+The time differential has a simple zero in $\lambda$.
+
+Consider the minus component of the second relative vector.
+It is $a e^{-\mathrm i\theta}Y$, of order two in $\lambda$.
+Its first fast-time derivative is therefore holomorphic,
+and its second derivative is $O(\lambda^{-1})$, since
+$d\lambda/d\xi$ has just a simple pole. But the third
+edge $23$ has signed length of order one and its minus
+separation has a nonzero limit. It supplies an uncanceled
+term of order $\lambda^{-3}$ in the same relative
+acceleration. The edge $13$ force is suppressed by its
+small minus component, and edge $12$ has nonzero limiting
+length. This is a contradiction and shows that $\lambda$
+cannot vary.
+
+In the star system, constant signed-length ratios make
+$X,Y$ constant by their two shape equations. Thus the
+centered plus ratios are constant too, contradicting the
+curve in the projective distance boundary. This eliminates
+the three-pole case. The necessary tangential divisor of
+Section~\ref{sec:d2-forced-tangency} must therefore be
+finite, have a curve as its distance image, and have at
+least three zero lengths.
+
+\subsection{The finite collision graphs still required.}
+\label{sec:d2-tangent-finite-graphs}
+For such a divisor, partition the four bodies by equality
+of each of the two limiting circular coordinates. Write
+$b_+,b_-$ for the numbers of blocks. The centered coordinate
+columns have dimensions $b_+-1,b_--1$. Nonzero fixed
+inertia cuts their product by one equation, and complex
+rotation removes a further dimension. The rotation action
+is free here because both circular columns are nonzero.
+Consequently the signed-distance stratum has dimension at
+most $b_++b_--4$. The signs of the limiting nonzero lengths
+make only finite choices and do not change this count.
+A curve requires $b_++b_-\ge5$.
+
+There are now only four equality patterns, up to labels
+and exchange of circular axes. A partition into two blocks
+and an unrestricted other axis can give three zeros only
+by a triple on the first axis. That makes a nontrue
+triangle. Two partitions into three blocks have at most two
+zero edges in total. The remaining block counts are two
+and three. The two-block partition may have a triple,
+and the other partition then has either an edge of the
+triple or an attached edge. These give a triangle with one
+true coincidence, or a nontrue triangle with a fourth
+nontrue zero on an attached edge. If the two-block
+partition consists of two pairs, the other edge must join
+different pairs to give at least three zeros. This gives
+a path of three nontrue zero edges, with the outside two
+edges of the same circular type.
+
+Every other higher-zero pattern has block counts $(2,2)$
+and hence zero-dimensional finite distance image. Two
+different matchings give a cycle. A matching and a triple
+give an attached triangle with one true edge. Two triples
+give a true triple if they agree, and five zero edges
+with one true edge if they differ. Identical matchings
+give only two zeros, both true, also with point image.
+
+\subsection{An isolated nontrue triangle cannot be tangential.}
+\label{sec:d2-tangent-finite-triangle}
+Consider the first graph in
+Section~\ref{sec:d2-tangent-finite-graphs}. All three
+interior distances vanish to one common order $s$.
+Indeed their two largest vanishing orders must agree by
+potential, and their large circular differences are all
+nonzero. The two corresponding small differences have
+order $2s$ and connect the triple, which forces the same
+order on the third. Write the centered triple columns
+as $P,z^{2s}M$, and use the frame of the outer separation
+$W$ with $W^+W^-\to4/3$. Its rotation rate and the virial
+condition give $m\ge s$ by the same angular calculation
+as for the star, now with no shape poles. In inertial fast
+time the leading $W$ is constant, since its force has
+scaled order $2m>0$. Choose its two components equal at
+the limit and write their common nonzero value as $w$.
+
+The two divided triple equations have common internal
+force factor $z^\delta$ with $\delta=2m-3s$, and exterior
+errors of orders at least $\delta+3s,\delta+s$ in the
+large and divided small columns. The leading force
+kernel argument of Section~\ref{sec:d2-tangent-star}
+rules out $\delta<0$. For $\delta>0$ the leading columns
+are affine. The square-class argument in that section
+gives constant ratios of the leading divided signed
+lengths and of both columns. Thus write the leading
+columns as $h p,k q$ for constant centered columns $p,q$
+and affine scalars $h,k$. The nonconstant finite shape
+requires $h$ varying because the limiting exterior
+squares are $w(w+h p_i)$, with a choice of orientation
+of $W$. The three $p_i$ are distinct and at least two
+are nonzero. Choose a finite point where one factor
+$w+h p_i$ vanishes and $hk\ne0$. This is possible since
+the targets for $h$ are distinct and nonzero, and $k$
+has at most one root.
+
+The exterior errors have order greater than $s$, while
+the internal factor $z^\delta$ makes each acceleration
+coefficient depend only on earlier coefficients. The
+leading divided lengths are nonzero at the chosen point,
+so Section~\ref{sec:d2-coefficient-continuation} continues
+the divided internal coefficients through order $s$
+holomorphically there.
+The coefficient at order $s$ of the sum of the
+three divided reciprocals is consequently holomorphic.
+But that coefficient is $U-U_{\rm ext}$, where
+$U_{\rm ext}$ is the limiting exterior potential, which
+has an uncanceled pole at the selected point. This
+excludes $\delta>0$.
+
+It remains to take $\delta=0$. As in the star case the
+leading divided triple has zero kinetic and zero signed
+potential. Its signed-length ratios are constant by
+Section~\ref{sec:d2-critical-star}. The two column ratios
+are then constant by the quadratic shape equations
+there. Write the columns as $h p,k q$ with constant
+centered $p,q$ and put $B=hk$. The three leading signed
+lengths are $\sqrt B$ times constants $c_{ij}$. The
+leading Newtonian matrix is $B^{-3/2}$ times a constant
+symmetric matrix with weights $c_{ij}^{-3}$. Both $p,q$
+are eigenvectors. If $p\cdot q\ne0$, zero signed
+potential gives zero for their matrix pairing, so both
+eigenvalues are zero. This is impossible by the earlier
+force kernel argument. Therefore $p\cdot q=0$, the
+three $c_{ij}^2$ sum to zero and the three reciprocals
+sum to zero. The $c_{ij}$ are cube-root phases of one
+nonzero constant. Their Gram determinant is zero, so
+$p,q$ are proportional. In particular $p$ is a nonzero
+centered null column. Up to scale and permutation its
+entries are the cube roots of unity, which are
+nonzero and distinct. The constant internal matrix is
+scalar on the centered space. For a nonzero constant
+$\Lambda$ the leading scalars satisfy
+\[
+ h''=\Lambda B^{-3/2}h,\qquad k''=\Lambda B^{-3/2}k .
+\]
+The exterior squares are still $w(w+h p_i)$.
+
+We need a regular continuation point where one exterior
+square has a simple zero and the divided internal
+lengths are nonzero. The equations for $h,k$ provide
+such a point. They give constants
+$\omega=h k'-h'k$ and $C=h'k'+2\Lambda B^{-1/2}$.
+With $u=\sqrt B$ and $v=B'$, one has
+\[
+ v^2=4C u^2-8\Lambda u+\omega^2,
+ \qquad d\xi=\frac{2u}{v}\,du,\qquad
+ d\log h=\frac{du}{u}-\frac{\omega\,du}{u v}.
+\]
+If $u$ is constant, $h,k$ are reciprocal exponentials
+with nonzero logarithmic derivative. Thus $h$ attains
+any nonzero target at regular finite time. If $u$ varies,
+use the complete normalization of the conic containing
+the germ. The last differential is logarithmic with
+integer residues, so $h$ is meromorphic on this rational
+curve. For clarity, when $\omega\ne0$ at $u=0$ the two
+residues are $0,2$ at $v=\omega,-\omega$, respectively.
+At infinity the second summand is regular and $h$ has
+the poles of $u$. At a double root $u_0\ne0$ of the
+quadratic, on either line component $v=a(u-u_0)$ and
+the residue of the second summand with its displayed
+minus sign is $-\omega/(a u_0)=\pm1$. Thus $h$ has a
+zero or pole there. At a simple root of the quadratic
+$du/v$ is regular and nonzero. When $\omega=0$ the
+last differential is $du/u$, giving $h$ proportional
+to $u$. These exhaust the conic cases because
+$\Lambda\ne0$. On the complete rational curve a
+meromorphic differential with only simple poles and
+integer residues is the logarithmic derivative of a
+rational function, by taking a product of powers of
+linear factors in a rational parameter. This justifies
+the claimed continuation of $h$ and $k=u^2/h$.
+
+Among finite nonzero targets for $h$, at most one can be
+lost by excluding $u=0$ and at most one by excluding
+critical points with $h'=0$. For the first assertion,
+only the residue-zero point above $u=0$ can have such a
+value. For the second, at $u\ne0$ a critical point
+requires $v=\omega$, which implies either $u=0$ or
+$C u=2\Lambda$ and gives at most one remaining point
+on the chosen component. The time differential is
+regular and nonzero at the other finite nonzero $u$,
+except at a double root where $h$ is already zero or
+infinite. The nonconstant meromorphic $h$ attains all
+values on the complete rational curve. Thus at least
+one of the three distinct nonzero values $-w/p_i$
+is attained at regular time with $u\ne0$, $h'\ne0$.
+The local continuation can be taken from the initial
+germ along paths avoiding the other singular points.
+Its exterior potential has an uncanceled square-root
+pole at the selected point.
+
+At this point the internal divided equations' leading
+positions, lengths, and their linearizations are
+holomorphic. The coefficients in $z$ of order less
+than $s$ satisfy linear inhomogeneous equations in
+fast time with holomorphic coefficients and sources
+from earlier orders, since the exterior terms do not
+enter yet. Section~\ref{sec:d2-coefficient-continuation}
+continues them holomorphically there. At
+order $s$ the exterior force enters the divided small
+column with at worst a pole of order $3/2$ in fast
+time, because just one exterior square has a simple
+zero. The position coefficients at that order stay
+bounded. Indeed the variation-of-constants kernel
+from an acceleration source to position has a factor
+$\xi-\eta$ at the source time $\eta$, with the remaining
+kernel holomorphic. Along a radial path to the singular
+point the integral is bounded by the integrability
+of the exponent $-1/2$. All leading divided lengths
+are nonzero there, so the coefficient at order $s$ of
+their reciprocal sum is bounded as well. The potential
+equation makes it equal to $U-U_{\rm ext}$, which has
+the uncanceled pole. This contradiction excludes the
+critical isolated nontrue triangle.
+
+\subsection{A triangle with one true coincidence cannot be tangential.}
+\label{sec:d2-tangent-true-triangle}
+In the second graph of Section~\ref{sec:d2-tangent-finite-graphs},
+take $12$ as the true pair. All three bodies share the
+limiting minus coordinate. Their two nontrue lengths
+cannot have equal order, since then the true length
+would have strictly greater order, giving the sole
+largest potential pole. If the orders differ, the true
+minus difference has the smaller of the two nontrue
+squared orders. The true length is larger in order
+than that smaller length and must tie the other one.
+Thus use common order $s$ for $12,13$, smaller order
+$t$ for $23$, and $a=2(s-t)>0$ for the true plus order.
+The signed leading coefficients of lengths $12,13$
+are $\beta,-\beta$.
+
+Work again in the tangential flow box. The leading
+force of the nontrue $13$ in the relative $12$ plus
+equation shows that $m>0$; otherwise the bounded
+shape and reconstructed rotation would have bounded
+inertial acceleration. Hence the scaled rotation is
+holomorphic and we use inertial coordinates. Write
+the relative separations of body two and body three
+from body one as
+\[
+ (z^a A,z^{2t}B),\qquad (h,z^{2s}C),
+\]
+using $A,B,C,h$ for the divided functions and for their
+limits when evaluated at the divisor. Put $\delta=2m-3s$.
+In the true plus equation the unsuppressed force from
+$13$ has order $\delta$, requiring $\delta\ge a$. In
+the nontrue minus equation the force from the true
+pair has order $\delta+2t$, giving the same inequality.
+These comparisons use the two maximal inverse cubes;
+the inverse cube of $23$ is weaker by $3(s-t)$.
+Since $\delta>0$, the leading undivided positions are
+affine in fast time. The outer center separation has
+nonzero constant limiting square, so its two leading
+components are constant and may be taken equal to $w$.
+The varying distance image requires $h$ nonconstant.
+
+At $\delta=a$, $h,B$ are affine and the two other
+divided acceleration equations are $A''=h\beta^{-3}$,
+$C''=-B\beta^{-3}$. The products have the same limit
+$E=AB=hC=\beta^2$. These are precisely the incompatible
+critical adjacent equations for $(E/B,E/h)$ with affine
+large factors $B,h$ in Section~\ref{sec:d2-tangent-adjacent}.
+Hence $j=\delta-a>0$. Now all four divided leading
+functions are affine, and $E$ is of degree at most two.
+With $T=hB$, the leading coefficient of order $j$ in
+$D^3(S_1-S_2)$, for the divided squares of $12,13$, is
+\[
+ 4T'E^{-3/2}-3TE^{-5/2}E'.
+\]
+It follows from the same two product derivatives,
+since the leading divided cross accelerations are
+$h\beta^{-3},-B\beta^{-3}$ and the two larger divided
+components have higher-order accelerations. The third
+edge has divided square tending to $-T$, by subtracting
+the two relative separations. Its force contributes
+only at orders greater than $j$ after division.
+
+The potential comparison differs from the adjacent
+binary case because the third length also vanishes.
+Writing $\ell=s-t$, the difference $S_1-S_2$ starts
+at order $\ell$, with coefficient $2E^{3/2}/\sqrt{-T}$
+on the signed branches. If $j<\ell$, the third
+derivative comparison gives $E^3\propto T^4$. This
+is impossible since $T=hB$ varies and its finite root
+multiplicities are one or two. At $j=\ell$ the equation
+is
+\[
+ 2(E^{3/2}/\sqrt{-T})'''=4T'E^{-3/2}-3TE^{-5/2}E'.
+\]
+If $T$ is not a square, the two sides are in distinct
+square-root classes over $\mathbb C(\xi)$ and both
+would have to vanish, again impossible. If $T$ is a
+square, it is proportional to $h^2$. At the root of
+$h$, a simple zero of $E$ would give order $-5/2$ on
+the left and at least $-1/2$ on the right. A double
+zero would make $E$ proportional to $T$, with zero
+left side and nonzero right side. Hence $j>\ell$.
+Now $(E^{3/2}/\sqrt{-T})'''=0$, so $E$ and $T$ have
+the same square class. Since both are products of
+affine functions and $E$ is divisible by both $h,B$,
+it follows that $E$ is proportional to $T$. Indeed
+if $h,B$ have distinct roots, both appear in $E$;
+if they have the same root, $E$ must be a square
+with that double root; if $B$ is constant, both
+polynomials must have the single simple root of $h$.
+
+Consider the first exterior coefficient in the potential
+equation. Away from roots of $E$ and $T$, all the needed
+divided internal position coefficients through order $s$
+are holomorphic in fast time. The internal acceleration
+terms have positive powers of $z$ after division, so this
+follows from Section~\ref{sec:d2-coefficient-continuation}. The
+exterior terms cannot yet enter. In fact their orders in
+the four divided equations are at least $2m-a$,
+$2m-2t$, $2m$, and $2m-2s$, each greater than $s$.
+Consequently the coefficient of order zero of the
+potential from the three interior edges is holomorphic
+away from $E T=0$.
+
+The limiting exterior squares are $w(w-h/3)$ twice
+and $w(w+2h/3)$ once. Their zeros occur at the two
+distinct values $h=3w,-3w/2$, both nonzero. The first
+two reciprocal limits either cancel each other or
+give an uncanceled pole at $3w$. At most one of the
+two target values can be a root of $B$. The sole
+remaining possibility is therefore that the true-pair
+exterior reciprocals cancel, and $B$ has its root at
+$h=-3w/2$, the target for the third body.
+
+Now use the other target $h=3w$, where $ET\ne0$. Put
+$e=\min(a,2t)>0$. The exterior-force orders in the
+divided equations are all greater than $s+e$: for
+the smallest one, $2m-2s=j+a+s$, this follows from
+$e\le a$ and $j>0$; also $2m-a=j+3s$ and
+$2m-2t=j+s+4(s-t)$. Thus divided internal coefficients
+through order $s+e$ are holomorphic at this target.
+The center separation coefficients through order $e$
+are also holomorphic, since their acceleration starts
+at $2m>e$. These suffice for all interior potential
+terms at order $e$, including the third length of
+order $t<s$.
+
+At order $e$ the opposite exterior reciprocals of the
+true bodies have an uncanceled pole. Their common
+separation from body four limits to $(D,w)$ with
+$D=w-h/3$ a simple zero. The two first true-pair
+separation coefficients at order $e$ are the entries
+present from $(A,B)$, whose product is nonzero at
+the target. Expanding the opposite reciprocals as in
+Section~\ref{sec:d2-coefficient-continuation}, their
+order-$e$ term is proportional to
+$(w A_e+D B_e)/(D w)^{3/2}$, with the missing entry
+set to zero. It has order $-3/2$ if $A_e$ is present
+and order $-1/2$ otherwise. The exterior term from
+body three is holomorphic here. The order-$e$
+potential condition contradicts this pole. This
+excludes the triangle with a true pair.
+
+\subsection{The critical system for a path of three zeros.}
+\label{sec:d2-tangent-path}
+Label the path by its two complementary end edges $12,34$
+and middle edge $13$. The end edges have the same circular
+type. Write their large minus differences as $p,k$ and
+the middle large plus difference as $h$, taking relative
+vectors $q_2-q_1,q_4-q_3,q_3-q_1$, respectively. At the
+divisor, inertia is $h(k-p)/2=1$. We show that all three
+zero lengths have one common order $s$, and the tangential
+pole order has $2m=5s$.
+
+At least one end edge has maximal zero order $s$. Its
+leaf body's nonzero force of that order implies $m>0$,
+since a holomorphic physical field at finite shape gives
+bounded inertial accelerations. The flow box rotation is
+then holomorphic. The same force gives $\delta=2m-3s\ge0$
+when using inertial fast time. If $\delta>0$, all leading
+undivided positions are affine there. Inertia then implies
+$h$ and $k-p$ are both nonzero constants. As the limiting
+distance image varies, $p,k$ are nonconstant affine functions
+with equal slopes and distinct roots.
+
+First take the middle edge and one end edge of order $s$,
+say $13,12$, with $34$ of smaller order $t$. The critical
+adjacent comparison gives $\delta\ge2s$ from the two small
+equations and excludes equality by the critical oscillator
+identity of Section~\ref{sec:d2-tangent-adjacent}. The force
+from the smaller edge is of strictly higher order for these
+comparisons. Put $j=\delta-2s>0$, $\ell=s-t$, and let $B$
+be the common leading divided squared length of the maximal
+edges. It is the product of two affine functions for each
+edge. Since $h$ is constant and $p$ varies, $B$ is affine
+and proportional to $p$. Let $R$ be the leading divided
+square of the smaller edge. Its divided small component
+has affine limit, since even the middle edge force on it
+has order $\delta-2t>0$. Thus $R$ is $k$ times an affine
+polynomial. The leading $z^j$ product-difference derivative
+is a nonzero constant multiple of $B' B^{-3/2}$, from the
+adjacent comparison with $T=hp$ proportional to $B$.
+Potential makes the difference start at order $\ell$
+with leading coefficient a nonzero constant multiple of
+$B^{3/2}/\sqrt R$.
+
+If $j<\ell$ the nonzero derivative is impossible. If
+$j=\ell$, the third derivative of $B^{3/2}/\sqrt R$ must
+equal the specified multiple of $B' B^{-3/2}$. When $R$
+is not a square the two square-root classes differ. When
+$R$ is a square it is proportional to $k^2$, so the left
+side has a pole at the root of $k$ where the right side
+is holomorphic. Both cases fail. If $j>\ell$, the third
+derivative of $B^{3/2}/\sqrt R$ must vanish, so $B,R$ have
+the same square class. But the polynomial $R$ of degree
+at most two is divisible by $k$, whose root differs from
+the single root of $B\propto p$. It cannot have both an
+even multiplicity at the root of $k$ and the required odd
+multiplicity at the root of $p$. This excludes this
+assignment of orders.
+
+Next take both end edges of maximal order $s$, and the
+middle of smaller order $t$. The two maximal signed
+coefficients are $\beta,-\beta$. The middle small minus
+equation has leading order $\delta$ force proportional
+to $-(p+k)\beta^{-3}$. At $\delta=0$ it would require
+$k=-p$, while the large equations $p''=-2p\beta^{-3}$,
+$k''=2k\beta^{-3}$ are incompatible with that identity.
+Hence $\delta>0$, $p+k$ is nonconstant, and the middle
+small order gives $\delta\ge2t$. Put $j=\delta-2t\ge0$ and
+$\ell=s-t>0$. The divided end small equations have their
+leading self terms at order $\delta$ and the force from
+the middle edge at order $\delta+3\ell-2s=j+\ell$.
+Both orders are positive, so their limits are affine.
+The common leading divided end square $B$ is therefore
+proportional to $pk$, with two simple roots. Again let
+$R$ be the divided middle square. If $j>0$ its limiting
+small component is affine, so $R$ has degree at most one.
+
+For $j>0$, the order-$\ell$ comparison of the end product
+difference involves only the self terms if $\delta\le\ell$,
+since $j+\ell>\ell$. If $\delta<\ell$, the derivative
+at order $\delta$ is $-4\beta^{-3}B'$ by the disjoint
+product equation, contradicting the order-$\ell$ potential
+cancellation. If $\delta=\ell$, the third derivative of
+$B^{3/2}/\sqrt R$ must be a nonzero constant multiple of
+$B'B^{-3/2}$. A nonconstant $R$ is linear, putting the
+two sides in distinct square classes. For constant $R$,
+the equality would make $-3(B')^2/8+9BB''/4$ constant,
+impossible for quadratic $B$ with nonzero leading term.
+If $\delta>\ell$, the two product-derivative sources both
+have higher order, so $B^{3/2}/\sqrt R$ must be polynomial
+of degree at most two. It requires equal square classes
+of $B,R$, impossible with two simple roots of $B$ and
+degree at most one of $R$. Thus $j>0$ is excluded.
+
+At $j=0$, the divided middle equation gives
+$R''$ proportional to $(p+k)B^{-3/2}$ with nonzero constant.
+Since $B\propto pk$ and $p',k'$ are equal and nonzero,
+integration gives $R'=c_1+c_2/\sqrt B$ with $c_2\ne0$.
+But $R$ is algebraic along the divisor. Indeed $R^s/B^t$
+is the leading ratio independent of the choice of local
+defining function. It is computed by a rational
+uniformizer, and $B$ is algebraic since it is proportional
+to $pk$. The variables $p,k$ themselves are algebraic in
+the limiting frame, since $h,k-p$ are constant. Therefore
+$R$ is algebraic in the nonconstant affine parameter $p$.
+At infinity $c_2\,d\xi/\sqrt B$ has nonzero logarithmic
+residue, including after a finite cover, while $c_1\,d\xi$
+is exact. The differential of an algebraic function cannot
+have such a residue. This excludes the two end maxima.
+
+Finally let all three zero orders be $s$. The middle
+force in either end small component implies $\delta\ge2s$.
+If $\delta>2s$, all three divided small components are
+affine, so the three divided squares have degree at most
+two, and the middle square has degree at most one since
+$h$ is constant. Their reciprocal cancellation requires
+one common square class. If its square-free degree is
+one, both end products must be proportional to the same
+linear polynomial, impossible since they contain the
+distinct factors $p,k$. Degree two is impossible for
+the middle square. For the constant class, the end
+squares are proportional to $p^2,k^2$ and the middle
+square constant. The reciprocal sum has uncanceled
+poles at the distinct roots of $p,k$. Thus $\delta=2s$,
+giving the claimed critical order.
+
+In this last case, write the leading divided small
+components of $12,34,13$ as $a,c,d$, respectively. The
+remaining leading equations are
+\[
+\begin{aligned}
+ a''=-h\beta_{13}^{-3},\qquad c''=h\beta_{13}^{-3},\qquad
+ d''=k\beta_{34}^{-3}-p\beta_{12}^{-3},\\
+ \beta_{12}^2=pa,\qquad \beta_{34}^2=kc,\qquad
+ \beta_{13}^2=hd,\qquad \sum\beta_{ij}^{-1}=0.
+\end{aligned}
+\]
+Here $a+c$ is affine, $h$ and $k-p$ are fixed nonzero
+constants, and $p,k$ are nonconstant affine functions
+with equal slopes.
+
+\subsection{Exclusion of the critical path system.}
+\label{sec:d2-critical-path}
+Use $p$ as an affine time parameter and put $k=p+b$,
+$b\ne0$. Let $\kappa=(dp/d\xi)^2\ne0$, so that each
+second fast-time derivative is $\kappa$ times the second
+$p$ derivative. Put $\mathcal A=a+c$, an affine
+polynomial in $p$. We first take $\mathcal A\not\equiv0$.
+The ratio $a/(a+c)$ is algebraic on a finite cover of the
+divisor: the two leading divided plus components have
+the same order, so their ratio can be computed with an
+algebraic frame and a rational uniformizer. The leading
+finite $p$ is algebraic and nonconstant there, using the
+constant $h$ to normalize the axes. Hence $a,c$ are
+algebraic in $p$, and so are all three signed lengths
+and $d$, by the leading equations. Their germs continue
+to Puiseux branches over $p=\infty$.
+
+Call the growth exponent of a nonzero function the
+leading exponent of $p$ on this branch. If one of $a,c$
+has exponent $r>1$, both do and their leading coefficients
+are opposite, by the affine sum. The leading ratio
+$\eta=\beta_{34}/\beta_{12}$ then satisfies $\eta^2=-1$.
+Their reciprocals have nonzero sum at leading order,
+so $\beta_{13}^2$ has exponent $1+r$. Comparing $a''$
+with $-h\beta_{13}^{-3}$ gives $r-2=-3(1+r)/2$, or
+$r=1/5$, a contradiction. Thus their exponents are at
+most one. If both have exponent one, $\beta_{13}^2$
+has exponent at least two, including greater exponent
+if the leading end reciprocals cancel. Its second
+derivative divided by $h$ has exponent at least zero,
+but the right side of the equation for $d''$ is
+$O(p^{-2})$. This excludes two exponents equal to one.
+
+If the two exponents are different, let $r$ be the
+smaller one, and take $c\sim C_0 p^r$ for the smaller
+end component, exchanging the pairs if necessary.
+Then $r<1$ and the corresponding end length
+$\beta_{34}$ has the same exponent as $\beta_{13}$,
+with opposite leading coefficients by potential.
+If $r=0$, the bounded Puiseux series for $c$ has second
+derivative $o(p^{-2})$, whereas the force has order
+$p^{-3/2}$. Otherwise the $c''$ balance again gives
+$r=1/5$. Write $\beta_0$ for the leading coefficient
+of $\beta_{34}$. In the two leading force equations
+for $c''$ and $d''$ one obtains
+\[
+ \kappa C_0 r(r-1)=-h\beta_0^{-3},\qquad
+ \kappa C_0 r(r+1)/h=\beta_0^{-3}.
+\]
+The signs reverse together if $a$ has the smaller
+exponent. Both cases require $r(r+1)=-r(r-1)$,
+which fails for $r=1/5$.
+
+It remains that $\mathcal A$ is a nonzero constant
+and the two exponents are equal. If both are
+$0<r<1$, their leading coefficients are opposite and
+$\eta=\pm\mathrm i$ as above. Put
+$\rho=\beta_{13}/\beta_{12}$ at leading order. Then
+$\rho=-\eta/(1+\eta)$ and $\rho^{-1}=\eta-1$.
+The $a''$ equation forces $r=1/5$. The leading $d''$
+coefficient after cancelling the cube of the end
+coefficient is $-\rho^{-1}(r+1)/(r-1)$, whereas the
+force gives $\eta^{-3}-1$. The first is $3(\eta-1)/2$
+and the second is $\eta-1$, a contradiction.
+
+When the two exponents are zero the end components
+have finite nonzero limits. If the two leading end
+reciprocals do not cancel, again $a''$ is forced at
+order $p^{-3/2}$, impossible for a bounded Puiseux
+series. Thus $a,c$ have the same limit $A_0$, and
+$\beta_{12},\beta_{34}$ have opposite leading
+coefficients $\beta_0,-\beta_0$ with $\beta_0^2=A_0$.
+Now $\beta_{13}^2$ has growth exponent greater than
+one. By the equation for $d''$ it has exponent $3/2$:
+the two end terms sum to $-2\beta_0^{-3}p^{-1/2}$
+at leading order. The $a''$ equation then makes the
+first correction to $a$ be $\alpha p^{-1/4}$ with
+$\alpha\ne0$, and that to $c$ is its negative. The
+constant shift $b$ in $k$ has lower order. Expanding
+the reciprocal sum gives the leading coefficient
+$\gamma=\beta_0^3/\alpha$ of $\beta_{13}$. The equations
+for $a''$ and $d''$ give, respectively,
+\[
+ \frac5{16}\kappa\alpha=-h\gamma^{-3},\qquad
+ \frac34\kappa\gamma^2/h=-2\beta_0^{-3}.
+\]
+But the first makes the second left-hand side equal
+to $-12/(5\beta_0^3)$, a contradiction. The two
+exponents cannot both be negative when their sum is
+the nonzero constant $\mathcal A$. This exhausts
+the algebraic case.
+
+Finally suppose $\mathcal A\equiv0$. Then $c=-a$,
+and the exact length ratios satisfy
+\[
+ \eta^2=-k/p,\qquad \rho=-\eta/(1+\eta),
+ \qquad d=f a,\quad f=p\rho^2/h.
+\]
+Eliminating the common reciprocal cube in the equations
+for $a''$ and $d''$ gives $d''=S a''$, where
+$S=-(k\eta^{-3}-p)\rho^3/h$. Thus in the $p$ variable
+$a$ satisfies the linear differential equation
+\[
+ (f-S)\partial_p^2 a+2(\partial_p f)\partial_p a
+                      +(\partial_p^2 f)a=0 .
+\]
+At infinity $\eta\to\pm\mathrm i$. Its leading values
+give $S\sim-f$, with $f$ asymptotic to a nonzero
+multiple of $p$. The coefficients have convergent
+expansions in $1/p$. After division the equation is
+$a_{pp}+(p^{-1}+O(p^{-2}))a_p+O(p^{-3})a=0$.
+Its regular singular point at infinity has repeated
+indicial exponent zero. Along a ray there,
+$a=O(1+\log|p|)$ and $a_{pp}=O(|p|^{-2}(1+\log|p|))$
+by the Frobenius solutions. The germ can be continued
+along a path avoiding the singular points of the
+linear equation and the algebraic coefficients.
+The squared Newtonian equation
+\[
+ (a_{pp})^2 (p a)^3 = \frac{h^2}{\kappa^2\rho^6}
+\]
+persists by analytic continuation. The left side
+tends to zero along the ray, while the right side
+has a nonzero limit. This excludes the last path
+case.
+
+\subsection{Orders at an attached nontrue triangle.}
+\label{sec:d2-tangent-attached}
+It remains to treat the graph with the nontrue triangle
+$123$ and an attached nontrue zero $14$ of the opposite
+circular type. Write the large plus differences of $12,13$
+as $p,q$ and the large minus difference of $14$ as $w$,
+using relative vectors from body one. At the divisor the
+triangle's minus coordinates agree and the plus coordinate
+of body four equals body one's. If the center separation
+$W$ from the triple to body four has constant limiting
+components, then $w=W^-$ is constant and $p+q=-3W^+$ is a
+nonzero constant, by $W^+W^-=4/3$ at unit inertia. The
+shape varies just when $p/q$ does. We use this observation
+after establishing constancy of $W$ in each case.
+
+There are three order patterns. If at least two triangle
+edges have maximal order $s$, all three do: their large
+differences are nonzero, and the two corresponding small
+differences of order $2s$ connect the triple. The attached
+edge then has that order or a smaller one. Otherwise the
+attached edge and one triangle edge have common order $s$,
+and the other two triangle edges have a common smaller
+order $t$. This follows because the minimum of the three
+triangle small-difference orders must be attained twice.
+
+First suppose the triangle orders are $s$ and the attached
+order is $t<s$. Use the center-aligned frame from the
+isolated triangle. Rotation and the virial condition again
+give $m\ge s$: the internal scaled kinetic term and the
+radial center term contribute nothing after division by
+$z^{2m}$ if $m<s$, even if the rate $D\theta=z^m L/I+O(z^{2s})$
+has a pole. The center rotation term would give $U=L^2/I$.
+Thus we may integrate the holomorphic rotation in the
+flow box and use inertial axes. The attached plus force
+has physical scaled order $2m-t>0$. Its minus force must
+have positive scaled order as well. It acts on body one
+but on neither body two nor body three. In the relative
+minus equations the internal triangle forces have scaled
+order at least $2m-s\ge s>0$, and the left sides have
+positive order. Hence the attached minus order $2m-3t$
+must be positive. The two limiting center components are
+then affine and have constant nonzero product, so are
+constant. In particular $p+q$ is a nonzero constant and
+$p/q$ varies.
+
+Put $\delta=2m-3s$. The divided triangle system has
+internal force order $\delta$. The attached force in the
+large plus column has order $\delta+3s-t$, and in the
+divided small minus column has order $\delta+s-3t$.
+The leading triangle reciprocals sum to zero. We will
+use the following algebraic consequence if the leading
+internal plus force on body one vanishes. Let $u,v$ be
+the leading signed divided reciprocals of edges $12,13$,
+put $f=v/u$, and use $-u-v$ as the reciprocal of edge
+$23$. Vanishing of the force gives $p u^3+q v^3=0$,
+so $p/q=-f^3$. The oriented divided small differences
+sum consistently only if
+\[
+ \frac1{q f^2}-\frac1p=\frac1{(q-p)(1+f)^2}.
+\]
+Substituting the force ratio gives
+$(1+f)^3(1+f^3)=f^3$. Thus $f$ and $p/q$ are constant,
+contradicting the varying shape.
+
+If $\delta<0$, the large triangle equation forces its
+leading internal force to vanish, including at body one,
+so the algebraic argument applies. With $\delta=0$, a
+negative order $s-3t$ of the divided attached force is
+impossible. If $s-3t>0$, the leading divided triangle
+is the zero-potential, zero-kinetic system already
+classified in Section~\ref{sec:d2-critical-star}. The
+kinetic condition follows at order $2s$ as in that
+section, since $2m=3s$ and the center kinetic term has
+order at least $3s$. Constant signed-length ratios make
+the large column ratios constant, so $p/q$ would be
+constant. If $s=3t$, the small plus order $2t$ of edge
+$14$ forces the order-zero internal plus force at body
+one to vanish, giving the algebraic contradiction.
+If $\delta>0$, a negative order $\delta+s-3t$ is again
+impossible. A positive order makes the two leading
+divided columns affine. Their zero reciprocal sum gives
+constant ratios by the square-class argument for the
+star. In the remaining case $\delta+s-3t=0$, we have
+$\delta=3t-s<2t$. The small plus equation of $14$ again
+forces the leading body-one internal plus force to
+vanish. This excludes all smaller attached orders.
+
+Next suppose $14$ and precisely one triangle edge have
+the maximal order $s$, and the other two orders are
+$t<s$. The maximal attached force on body four requires
+$m>0$ and $\delta\ge0$ as in the binary cases. Its
+unsuppressed minus force in the triangle small equations
+gives $\delta\ge2t$ and thus $\delta>0$. Consequently
+all limiting undivided positions are affine in inertial
+fast time, with both center separation components
+constant by inertia. Now $w$ and $p+q$ are constants,
+and $p,q$ vary affinely with opposite slopes. The three
+affine factors $p,q,q-p$ have distinct roots.
+
+If the maximal triangle edge is incident to body one,
+take it to be $12$. The maximal pair $12,14$ is adjacent
+of opposite types, and the critical adjacent comparison
+gives $\delta>2s$. With $j=\delta-2s$ and $\ell=s-t$,
+write $B$ for its common leading divided squared length.
+It is affine and proportional to $p$, since both maximal
+divided small components are affine and $w$ is constant.
+The smaller divided minus differences for $13,23$ have
+the same affine leading coefficient $C$. Equality follows
+from the greater minus order on $12$, and the affine
+claim follows from $\delta>2s>2t$. Their squared lengths
+are $q C,(q-p)C$. At leading order $j$ the third derivative
+of the maximal product difference is a nonzero constant
+multiple of $B'B^{-3/2}$ by the adjacent comparison.
+Potential requires that difference to start at order
+$\ell$ with coefficient a nonzero constant times
+\[
+ \frac{B^{3/2}}{\sqrt{q C}}+\frac{B^{3/2}}{\sqrt{(q-p)C}},
+\]
+where each root has its assigned sign. The sum is
+nonzero because the two terms have different square
+classes. Hence $j\ge\ell$. At order $\ell$, one of those
+distinct classes differs from the class of $\sqrt B$
+as well as the other term. Its third derivative must
+vanish. This would make $q C$ or $(q-p)C$ have the
+same square class as $B$. Each has degree at most two
+and contains a linear factor with root distinct from
+that of $B\propto p$. It cannot have even multiplicity
+at its own root and odd multiplicity at the root of $p$.
+This is impossible.
+
+If the maximal triangle edge is $23$, the maxima are
+complementary. Put $j=\delta-2t\ge0$, $\ell=s-t$, and
+again let $B$ be their common divided squared length.
+The maximal divided small components are affine at the
+divisor. In $23$ the attached force is absent, and its
+weaker internal forces have divided minus order at
+least $\delta+\ell>0$. In the attached small plus
+equation the weaker forces have order $j+\ell>0$.
+The maximal self terms have order $\delta>0$. Hence
+$B$ is affine and proportional to $q-p$. The two
+smaller divided squares are $p C,q C$, since the
+smaller minus differences agree at their leading order.
+The maximal product difference thus starts at order
+$\ell$ with coefficient $2 B^{3/2} C^{-1/2}P$, where
+$P$ is the sum of the two signed reciprocals of $\sqrt p$
+and $\sqrt q$, and the maximal first coefficient for
+$14$ is $\beta=\sqrt B$.
+
+For $j>0$, $C$ is affine. The maximal product difference
+has nonzero self derivative at order $\delta$ and all
+weaker derivative sources above order $\ell$. Thus
+$\delta\ge\ell$ is necessary. The equation at order
+$\ell$ is then impossible by the two distinct square
+classes of the weaker terms, as in the preceding
+incident case, using the three distinct roots of
+$p,q,q-p$.
+
+At $j=0$, the divided smaller minus acceleration has
+the nonzero leading attached force, so
+$C''$ is a nonzero constant times $B^{-3/2}$. Integrating
+with affine $B$ gives $C=c_0+c_1\xi+c_2\sqrt B$ with
+$c_2\ne0$. The self derivative below order $\ell$ would
+still be impossible, so $\delta\ge\ell$. At order
+$\ell$, the only weaker correction to the maximal
+product derivative is from the attached small plus
+equation, with force $-C^{-3/2}P$. The attached large
+factor is $w$, while the weaker terms in $23$ start
+at order $\delta+\ell$. Thus the comparison reads
+\[
+ 2(B^{3/2}C^{-1/2}P)'''=-w(C^{-3/2}P)'
+   +\begin{cases}-4 B^{-3/2}B'&\delta=\ell,\\
+                 0&\delta>\ell.\end{cases}
+\]
+Continue the algebraic identity to a branch over the
+root of $p$, where $B\ne0$ and $C\ne0$. Such a branch
+exists because the two values of $\sqrt B$ are distinct
+there and $c_2\ne0$; adjoining the remaining roots gives
+a finite cover of the $\sqrt B$ curve. There $P$ has a
+pole of order $1/2$. The left side has pole order $7/2$
+and the right side has order at most $3/2$. This excludes
+the case with just one maximal triangle edge.
+
+It remains that all four lengths have order $s$. The
+unsuppressed attached minus force requires $\delta\ge2s$
+in the divided triangle small equations. If $\delta>2s$
+all divided leading small components are affine. Write
+$A,B$ for the divided small differences of $12,13$.
+The leading divided squares of the triangle are then
+$p A,q B,(q-p)(B-A)$, and the attached square is affine,
+since $w$ is constant. In their four-term reciprocal
+cancellation either all terms have the same square
+class, or they cancel in two pairs with equal squares.
+The first possibility is impossible. A common class of
+degree two is incompatible with the affine attached
+square. For degree one the triangle products would all
+be proportional to one linear factor, contrary to the
+distinct roots of $p,q,q-p$. In the constant class the
+three triangle squares are proportional to the squares
+of these distinct factors. Their reciprocals have
+uncanceled poles. In the pairing possibility the
+attached square pairs with one affine triangle square,
+whose corresponding divided small factor is constant.
+The other two triangle squares must be proportional
+to the product of their distinct large factors and
+must be equal to each other. Thus their small factors
+are equal multiples of the two exchanged large factors.
+The cyclic small-difference relation makes the small
+factor of the first triangle edge a nonzero multiple
+of its large affine factor, contradicting constancy.
+This proves $\delta=2s$ and reduces to the critical
+four-edge system.
+
+\subsection{Exclusion of the critical attached triangle.}
+\label{sec:d2-critical-attached}
+Take all four orders equal to $s$ and $\delta=2s$.
+Write $A,B$ for the divided small differences of $12,13$
+and $Z$ for the divided small plus component of $14$.
+The leading fast-time equations are
+\[
+ A''=B''=-w\beta_{14}^{-3},\qquad
+ Z''=-p\beta_{12}^{-3}-q\beta_{13}^{-3},
+\]
+since the only unsuppressed force in the small triangle
+differences is the attached minus force on body one, and
+the attached small plus force is from the triangle at
+that body. The four divided squares are
+\[
+ \beta_{12}^2=pA,\qquad \beta_{13}^2=qB,\qquad
+ \beta_{23}^2=(q-p)(B-A),\qquad \beta_{14}^2=wZ,
+ \qquad \sum \beta_{ij}^{-1}=0.
+\]
+Use $p$ as the affine time coordinate. Then $q=p_0-p$
+with $p_0\ne0$, and fast-time second derivatives are
+$\kappa\partial_p^2$ with $\kappa=(dp/d\xi)^2\ne0$.
+The difference $V=B-A$ is a nonzero affine polynomial,
+since the leading length of $23$ is nonzero. The ratios
+of the two divided differences to $V$ are algebraic
+on the divisor, using a rational defining function and
+the limiting frame. Since $p$ is nonconstant algebraic,
+$A,B$ are algebraic in $p$, and so are the four signed
+lengths and $Z$ by potential. Use any continued Puiseux
+branch at $p=\infty$. In what follows $q\sim-p$ and
+$q-p\sim-2p$.
+
+Let $d$ be the degree of $V$, either zero or one. The
+largest growth exponent of $A,B$ is at least $d$. If
+it is some $r>d$, both components have that exponent
+with the same leading coefficient. The leading ratio
+$\eta=\beta_{13}/\beta_{12}$ is then $\pm\mathrm i$.
+The end reciprocals decay more rapidly than the
+$23$ reciprocal, so the leading coefficient of the
+attached reciprocal is opposite that of $23$, and
+the growth exponent of $\beta_{14}^2$ is $d+1$.
+If $r\ne1$, the $A''$ equation gives
+$r-2=-3(d+1)/2$. Only $d=0,r=1/2$ satisfies $r>d$.
+If $r=1>d$, then also $d=0$. In that case the leading
+terms of the two end reciprocals at order $p^{-1}$
+have nonzero sum. The $23$ reciprocal has order
+$p^{-1/2}$ with its next correction of relative order
+at most $p^{-1}$. Thus $\beta_{14}^2$ has leading
+linear term and a nonzero correction of order
+$p^{1/2}$. This gives $Z''$ at order $p^{-3/2}$,
+while its prescribed force is $O(p^{-2})$.
+
+For $d=0,r=1/2$, write the leading terms of $\beta_{12}$
+and $\beta_{23}$ as $\beta_0 p^{3/4}$ and
+$\sigma_0 p^{1/2}$, respectively. The attached reciprocal
+is opposite the $23$ reciprocal at leading order, and
+the two end terms together give the first correction,
+of order $p^{-3/4}$ with nonzero coefficient. Squaring
+the reciprocal's inverse, one obtains
+\[
+ wZ=\sigma_0^2 p-
+    \frac{2\sigma_0^3(1+\eta^{-1})}{\beta_0}p^{3/4}
+    +o(p^{3/4}).
+\]
+The $A''$ force at order $p^{-3/2}$ gives
+$-\kappa\beta_0^2/4=w\sigma_0^{-3}$. The displayed
+coefficient then gives for $Z''$ at order $p^{-5/4}$
+the constant $-3(1+\eta^{-1})/(2\beta_0^3)$.
+The actual force gives $-(1-\eta^{-3})/\beta_0^3$.
+Since $1+\eta^{-1}=1-\eta^{-3}\ne0$, these constants
+differ. This disposes of growth exponent greater
+than $d$.
+
+Suppose the maximum exponent is $d$ and the two
+exponents differ. The smaller one, say $r<d$, gives
+the end length that dominates the reciprocal sum.
+The attached length has the same exponent as that
+end length and its leading coefficient is opposite.
+If $r=0$, the corresponding bounded component cannot
+have the required acceleration of order $p^{-3/2}$.
+Otherwise balancing its equation gives $r=1/5$.
+Comparing with the attached acceleration gives a
+contradiction exactly at the two leading coefficients.
+For example if the smaller component is
+$A\sim C_0 p^r$ and its leading end signed coefficient
+is $\beta_0$, the equations require
+\[
+ \kappa C_0 r(r-1)=w\beta_0^{-3},\qquad
+ \kappa C_0 r(r+1)/w=-\beta_0^{-3}.
+\]
+For the smaller $B$ the sign of the leading factor
+$q\sim-p$ reverses the second equation on both sides.
+In either case $r(r+1)=-r(r-1)$ fails for $r=1/5$.
+
+There remain two equal exponents $d$. If $d=1$, the
+three triangle squares all have exponent two. The
+attached square has exponent at least two, even when
+some leading triangle reciprocals cancel. Hence
+$Z''$ has exponent at least zero, contradicting the
+$O(p^{-2})$ prescribed force. If $d=0$, write
+$A_0,B_0$ for the nonzero finite limits. The leading
+triangle reciprocals must cancel, since otherwise
+the attached force on $A$ has order $p^{-3/2}$,
+impossible for bounded Puiseux $A$. Write $\beta_0$
+for the leading coefficient of $\beta_{12}$ and
+$\eta\beta_0$ for that of $\beta_{13}$. The leading
+ratio for $23$ forced by the triangle potential is
+$-\eta/(1+\eta)$. Its square from the geometric
+products is $2(1+\eta^2)$. In particular
+$\eta^{-3}\ne1$: substituting $\eta=1$ or a primitive
+cube root into $\eta^2/(1+\eta)^2=2(1+\eta^2)$ fails.
+
+The leading $Z''$ force is therefore
+$-(1-\eta^{-3})\beta_0^{-3}p^{-1/2}$ with nonzero
+coefficient. The attached squared length has exponent
+greater than one by the leading cancellation, so this
+forces exponent $3/2$. The $A''$ equation gives first
+correction $\alpha p^{-1/4}$ with $\alpha\ne0$ in $A$.
+The correction in $B$ is the same, since $B-A$ is
+constant. The $23$ inverse length has no correction
+at this relative order. Using $B_0=-\eta^2 A_0$ and
+$A_0=\beta_0^2$, the expanded reciprocal sum gives
+the leading coefficient $\gamma$ of $\beta_{14}$ as
+\[
+ \gamma=\frac{2\beta_0^3}{\alpha(1-\eta^{-3})}.
+\]
+But the two force equations at the next order require
+\[
+ \frac5{16}\kappa\alpha=-w\gamma^{-3},\qquad
+ \frac34\kappa\gamma^2/w=-(1-\eta^{-3})\beta_0^{-3}.
+\]
+The first makes the second left-hand side
+$-12/(5\alpha\gamma)=-6(1-\eta^{-3})/(5\beta_0^3)$,
+contradicting the second. This exhausts the critical
+attached triangle and eliminates the last finite
+tangential graph.
+
+\ifresearchnotes
+\begin{theorem}[Four equal planar masses]
+\label{thm:equal-planar-four}
+Every collision-free planar Newtonian solution with four
+equal positive masses and constant moment of inertia
+about the center of mass is a relative equilibrium.
+\end{theorem}
+\fi
+
+\begin{proof}[Proof of Theorem~\ref{thm:equal-planar-four}]
+Scale the common mass to one. For a nonrigid solution
+the algebraic phase dimension is positive. Dimensions
+three and one are excluded by Sections~\ref{sec:d3-exclusion}
+and~\ref{sec:d1-exclusion-all-degrees}. In dimension two
+Section~\ref{sec:d2-forced-tangency} forces a tangential
+distance-zero divisor with a curve as its projective
+distance image. The infinite cases are excluded in
+Sections~\ref{sec:d2-tangent-four-adjacent} through
+\ref{sec:d2-critical-star}. In the finite case
+Section~\ref{sec:d2-tangent-finite-graphs} leaves four
+graphs. The isolated nontrue triangle and the triangle
+with a true pair are excluded in
+Sections~\ref{sec:d2-tangent-finite-triangle} and
+\ref{sec:d2-tangent-true-triangle}. The path and attached
+triangle are excluded in Sections~\ref{sec:d2-tangent-path}
+through~\ref{sec:d2-critical-attached}. Thus all pair
+distances are constant. Their planar realization evolves
+by a rotation about the center of mass, and conservation
+of angular momentum makes its angular velocity constant.
+This is a relative equilibrium.
+\end{proof}

@@ -1,0 +1,257 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newif\ifresearchnotes
+\makeatletter
+\def\input@path{{manuscript/}}
+\makeatother
+\input{equal_mass_support/supplement_refs.tex}
+\newcommand{\supportref}[1]{S\ref{supp-#1}}
+
+\title{Saari's conjecture for four equal masses in the plane}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove Saari's conjecture for four equal masses in the
+planar Newtonian problem. A collision-free solution with
+constant moment of inertia about the center of mass is a
+relative equilibrium. For a changing shape, the complex
+algebraic closure of the distance trajectory has dimension
+one, two, or three. The one-dimensional case is excluded
+by finite complex collision expansions and the
+three-dimensional case by exact velocity exclusions on
+real potential levels. In dimension two the planar Gram
+identity forces a tangential distance-zero divisor. The
+local Newtonian equations exclude each possible limiting
+collision graph on that divisor.
+\end{abstract}
+
+\begin{theorem}\label{thm:equal-planar-four}
+Every collision-free planar Newtonian solution with four
+equal positive masses and constant moment of inertia about
+the center of mass is a relative equilibrium.
+\end{theorem}
+
+The computational certificates and the detailed
+one-dimensional collision classifications are in the
+accompanying technical supplement. References preceded by
+\textnormal{S} refer to the supplement. The shared source
+file \path{equal_mass_support/dimension_two_proof.tex}
+contains the full dimension-two argument.
+
+Saari posed the constant-inertia conjecture for the
+Newtonian $n$-body problem~\cite{saari-1970}.
+Moeckel proved Saari's conjecture for the Newtonian
+three-body problem in any dimension~\cite{moeckel}.
+The four-body argument here uses the complex algebraic
+closure of the distance trajectory and its boundary for
+the equal-mass planar case.
+
+\section{Setup and dimension reduction}
+
+Set the common mass and the gravitational constant to one
+and work in the center of mass frame. With $q_i$ the
+positions and $r_{ij}=|q_i-q_j|$, put
+\[
+ I=\sum_i |q_i|^2,\qquad U=\sum_{i<j}r_{ij}^{-1},\qquad
+ L=\sum_i q_i\wedge\dot q_i,\qquad
+ T=\tfrac12\sum_i |\dot q_i|^2.
+\]
+We use the bilinear extensions in complex coordinates.
+The physical angular momentum is signed. Energy and
+Lagrange--Jacobi give that on any constant-inertia orbit
+$2T=U$ and $U$ is constant. Every distance is bounded
+below by $1/U$, and $I,T$ bound positions and velocities.
+Thus the physical orbit is complete. A similarity of
+Newtonian solutions permits $I=1$. Sometimes we retain $I$
+to display scaling. Write $K=IU^2$ and $J=UL^2$.
+By Cauchy--Schwarz, $J\le K$. Equality, together with
+constant $I,U,L$, makes the velocity a constant scalar
+multiple of simultaneous quarter-turn of the positions,
+so the solution is a relative equilibrium. A changing
+shape has $0\le J<K$.
+
+Let $d$ be the dimension of the irreducible complex Zariski
+closure of the squared-distance trajectory. Adjoining the
+signed distances changes the field by a finite extension.
+The physical branch uses positive distances. At finite shape
+with a nonzero distance, a moving axis along that reference
+edge recovers all Cartesian positions algebraically from
+the squared distances, up to reflection. Persistent
+collinearity gives rigidity by the reflection argument in
+Section~\supportref{sec:persistent-symmetry}. Since the central
+shapes form a finite set at fixed inertia, a changing analytic
+shape has a noncollinear, noncentral point. There the Gram
+determinant is smooth by rank two, fixing $I$ is transverse to
+scaling, and fixing $U$ on the inertia level is regular by
+noncentrality. The resulting complex germ has dimension three, and
+$1\le d\le3$ for a changing shape.
+
+For the phase lift, the projective velocity incidence
+through inertia order 59 has finite fibers over the real
+collision-free shape chart. The proof in
+Section~\supportref{sec:generic-shape-exclusion} excludes
+every nonzero projective velocity with zero bilinear kinetic
+norm and uses the fact that a positive-dimensional projective
+fiber meets this quadric. The projective incidence is proper,
+so upper semicontinuity gives finite fibers on a nonempty
+Zariski-open subset of the irreducible distance closure
+through a physical orbit point. The virial relation recovers
+scale up to finite choices. Thus the reduced phase closure
+is generically finite over the distance closure, and both
+have dimension $d$. Its field carries the rational reduced
+Newtonian vector field. Local reconstruction of the physical
+rotation uses $L$, and allows us to impose the Newtonian
+equations along complex leaves of this field. In particular,
+in circular coordinates $q^\pm=q_x\pm\mathrm i q_y$, squared
+length is the product of the two circular differences.
+
+\section{Exclusion of dimension three}\label{sec:d3-exclusion}
+
+At unit inertia the real centered planar shape manifold is
+$\mathbb{CP}^2$ with the collision lines removed. The
+positive potential is proper there. Its critical points are
+the central configurations. Albouy's symmetry theorem and
+classification give the complete Newtonian list~\cite{albouy-symmetry,albouy}.
+Their Morse indices
+are zero for the square, one for the concave kite, and two
+for the centered equilateral triangle and the collinear
+configuration~\cite{huangfu-shen}. The classification and the exact Hessian
+checks are given in Sections~\supportref{sec:equal-central}
+and~\supportref{sec:equal-potential-levels}, with the
+references there.
+
+The label-permutation group acts transitively on the
+components of every regular potential level, including
+the regular part of a critical level. Just above the
+minimum all components are small spheres around permuted
+squares. As the level rises, an index-one or index-two
+critical point attaches along a sphere of codimension
+at least two in the incoming three-manifold. Removing
+disjoint tubular neighborhoods of these spheres leaves
+each incoming component connected. The new pieces meet
+that remainder, so critical crossings can merge components
+and preserve transitivity. On a critical level the regular
+part is obtained by deleting the attaching spheres. The
+same transitivity holds after deleting the regular
+collinear locus, a one-dimensional submanifold of these
+three-dimensional levels.
+
+Every potential value strictly above the square minimum is
+attained by a nonsquare rectangle at unit inertia. In fact
+the ratio $t$ of its half sides gives potential
+$2(\sqrt{1+t^2}(1+t^{-1})+1)$ for $0<t\le1$. It equals
+the minimum at $t=1$ and tends to infinity as $t\to0$.
+Relabeling therefore puts such a rectangle in each
+regular noncollinear component. The exact rectangle
+certificate in Section~\supportref{sec:rectangle-complex}
+excludes every nonzero-kinetic complex projective velocity
+direction there through order ten by restoring the virial
+scale. Order 59 excludes the zero-kinetic directions.
+
+If $d=3$, the orbit closure is an irreducible component
+of the complex fixed-potential level. The smooth germ at
+each regular noncollinear real shape determines a locally
+constant component, so the rectangle in the chosen real
+component lies in the orbit closure. The projective inertia
+incidence has closed projection in each noncollinear chart,
+by properness and the finite Cartesian cover. Orthogonal
+invariance identifies these projections on overlaps. Their
+union is relatively closed, so it contains the orbit closure
+on this open set. The rectangle's empty fiber contradicts $d=3$.
+
+\section{Exclusion of dimension one}\label{sec:d1-exclusion-all-degrees}
+
+On the smooth projective signed-distance curve of a
+nonrigid one-dimensional orbit, a finite triangular zero
+is necessary. Here are the steps in the all-degree
+argument of Section~\supportref{sec:finite-multiple-zero-reduced-infinity}.
+Distance zeros at shape infinity are impossible by
+Section~\supportref{sec:equal-mass-infinity-zeros}. At
+finite shape the two possible patterns are complementary
+nontrue pairs or a nontrue triangle, by
+Sections~\supportref{sec:finite-complex-limits} and
+\supportref{sec:degree-eight-coincidence}. If only the
+pair pattern occurred, each of the three complementary
+potentials would be a positive constant, since it would
+have no poles on the complete curve. The leading
+infinity equations in the all-degree argument then force
+a star at every pole, equality of the three constants,
+and cancellation of principal parts in the sum of the
+six lengths. The three normalized pair sums therefore
+lie on a smooth conic, given by fixed sum and fixed sum
+of squares. The planar Gram determinant would make the
+product of the three pair discriminants a square on that
+conic. The positive branch implies that the finite zeros
+of any one discriminant are disjoint from the other two.
+At least one of its zeros is simple. This contradicts
+the required square and forces a triangle.
+
+At the triangle, the three lengths vanish in the square
+root of physical time. The signed leading profile is
+cubic-root, golden-ratio, or one of the two independent
+profiles, as shown in Section~\supportref{sec:simple-finite-zeros}.
+The cubic-root profile is incompatible with the physical
+kinetic and angular invariants. The other three profiles
+lead to exact resultant exclusions after eliminating the
+free second position coefficients and the exterior
+velocities. The coefficient fields, eliminated variables,
+boundary factors, and characteristic-zero certificate
+replays are specified in Section~\supportref{sec:d1-exclusion-all-degrees}
+of the supplement. The conclusions hold for all
+conserved pairs $K,J$ in the physical range. This
+excludes the one-dimensional orbit without a degree bound.
+
+\input{equal_mass_support/dimension_two_proof.tex}
+
+\section*{AI use declaration}
+
+OpenAI Codex contributed to the mathematical arguments,
+the exact computations, and the drafting of this manuscript.
+It contributed to the finite velocity and potential-level
+reductions in Sections~\ref{sec:d3-exclusion} and
+\ref{sec:d1-exclusion-all-degrees} and to the corresponding
+certificates in the supplement. It developed the tangential
+boundary argument in Section~\ref{sec:d2-exclusion}, including
+the local force balances and exclusions of the limiting
+collision graphs. It also implemented the exact replay and
+symbolic audit code and prepared the proof and supplement
+for independent review.
+
+\begin{thebibliography}{9}
+\bibitem{albouy-symmetry}
+A. Albouy, \emph{Symétrie des configurations centrales de quatre corps},
+C. R. Acad. Sci. Paris Sér. I Math. 320 (1995), 217--220.
+
+\bibitem{albouy}
+A. Albouy, \emph{The symmetric central configurations of four equal
+masses}, Contemporary Mathematics 198 (1996), 131--135.
+
+\bibitem{huangfu-shen}
+X. Huangfu and H. Shen, \emph{Planar central configurations of four equal
+masses: Classification and Morse indices}, arXiv:2611.06465 (2026).
+
+\bibitem{saari-1970}
+D. G. Saari,
+\emph{On bounded solutions of the $n$-body problem},
+in G. E. O. Giacaglia (ed.),
+\emph{Periodic Orbits, Stability and Resonances},
+D. Reidel, Dordrecht (1970), pp.~76--81.
+\href{https://doi.org/10.1007/978-94-010-3323-7_7}{Published chapter}.
+
+\bibitem{moeckel}
+R. Moeckel, \emph{A proof of Saari's conjecture for the three body
+problem in $\mathbb R^d$}, Discrete and Continuous Dynamical Systems S
+1 (2008), 631--646.
+\end{thebibliography}
+
+\end{document}
