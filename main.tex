@@ -20,12 +20,12 @@ The same statement holds throughout an open neighborhood of
 equality in the positive mass space.
 
 \medskip
-\noindent\textbf{Generic-mass theorem.}
-Normalize the positive masses to have sum one. There is a real
-algebraic exceptional subset of dimension at most one in this
-three-dimensional mass space. Outside it every collision-free
-planar Newtonian four-body solution with constant moment of inertia
-is a relative equilibrium, for every initial shape.
+\noindent\textbf{Finite-exception theorem.}
+Normalize the positive masses to have sum one. There are at most
+finitely many positive normalized mass vectors at which a
+counterexample can occur. At every other mass vector, every
+collision-free planar Newtonian four-body solution with constant
+moment of inertia is a relative equilibrium, for every initial shape.
 The conjecture also holds for every mass vector in the doubly
 repeated family $(a,a,b,b)$ with $a,b>0$.
 It also holds for every triply repeated mass vector $(a,a,a,b)$
@@ -53,9 +53,9 @@ poles and two finite nonzero complementary distances. For generic
 masses the angular momentum
 identifies the same bounded pairs at every such point, so both
 distances are constant. Section~\ref{sec:generic-mass-saari} completes
-the proof from the two fixed disjoint distances. The invariant-tie
-hypersurfaces and their local cycle equations give the dimension
-bound on the remaining mass vectors.
+the proof from the two fixed disjoint distances. Divisor constraints,
+invariant ordering and the local binary equations reduce the remaining
+mass vectors to a finite set in Section~\ref{sec:finite-exception-saari}.
 
 \medskip
 \noindent Direct real derivative tests also cover equal-mass rectangles
@@ -15549,6 +15549,147 @@ The last term is less than $2.4e$, by dividing
 $(P_0-Q_0)/P_0$ by $1+\sqrt{Q_0/P_0}$. The first is less than
 $(3.15+9.02)e$. Since $B-A>0.0249$, this yields
 $e>0.0249/14.57>0.0017$.
+
+\section{Finitely many possible four-body Saari exceptions}
+\label{sec:finite-exception-saari}
+
+We first exclude all unequal-index poles when the largest mass
+is at most $1.0063$ times the smallest. Normalize the faster
+pair to $(1,\lambda^2)$ and its limiting radius to one.
+Write $\beta=(4M_B/M_A)^{1/3}$ for the slower limiting radius
+and $\eta$ for its second mass divided by its total. The mass
+bound implies
+\[
+ |\lambda-1|\le0.0032,\qquad
+ |\beta-\sqrt[3]{4}|\le0.0034,\qquad
+ |\eta-1/2|\le0.0016 .
+\]
+The physical center constant obeys $C>16$ in this normalization.
+In fact, by Jensen's inequality applied to the squared mutual
+distances with weights $m_i m_j$,
+\[
+ IU^2\ \ge\ \frac{(\sum_{i<j}m_i m_j)^3}{\sum_i m_i}
+ \ >\ 51 .
+\]
+For the last bound each normalized mass belongs to
+$[1/1.0063,1.0063]$, so the right hand side is at least
+$54/(1.0063)^7$. At the pole $U=m_1m_2+m_3m_4/\beta<1.65$.
+The binary inertias sum to less than $1.85$, and the center
+reduced mass $\mu=M_A M_B/(M_A+M_B)$ is at most $1.0063$.
+The identity $I=I_{A,0}+I_{B,0}+\mu C$ now gives the claim.
+
+Use the exact polynomial recurrence with the two crossing
+row signs, as in Section~\ref{sec:unequal-index-degree}.
+The verifier \path{near_equal_unequal_index.py} subdivides
+the displayed parameter box into $8\cdot8\cdot4$ boxes and
+encloses the exact coefficients with ball arithmetic. For uniform
+signs the third equation determines $C$ and yields amplitude
+polynomials of degrees six and eight from the fourth and fifth
+inertia equations. On each box, eight disjoint disks each contain
+one root of the fifth equation by Rouch\'{e}'s theorem. On the
+same disks the fourth equation has no zeros. In detail, a disk
+of radius $\delta$ uses the Taylor coefficients $g_j$ and $f_j$
+of the fifth and fourth polynomials about its center. The
+verifier proves
+\[
+ |g_1|\delta>|g_0|+\sum_{j\ge2}|g_j|\delta^j,
+ \qquad
+ |f_0|>\sum_{j\ge1}|f_j|\delta^j
+\]
+uniformly on the box. The other sign patterns have a fixed
+amplitude square by the fast resonance. On each box and for
+both phases, the order-three or order-four equation determines
+$C$ by a nonzero linear coefficient. Its enclosure either
+excludes a real center larger than $16$ or makes the other
+equation nonzero. This proves the exclusion throughout the
+mass range. In particular the remaining two-partition case
+with $Q=ab|cd$ is impossible by
+Section~\ref{sec:three-partition-tie}.
+
+\paragraph{The remaining balanced tie is an irreducible plane curve.}
+For the case $Q=ac|bd$ write the ordered masses as
+$(1,x,r,ry)$, with $1<x<r$ and $y>1$. The balanced pair
+values on $P=ad|bc$ give
+\[
+ r=\frac{N}{D},\qquad N=x^3-xy^3,\qquad D=y^3-x^3y .
+\]
+If $D=0$, then $N=x^3(1-xy)\ne0$, so this chart covers every
+admissible tuple. Let $z=\sqrt[3]{2}$,
+$K_0=2+5z/2+2z^2$, and
+\[
+ U_0=D+yN,\qquad M_f=xD+yN,\qquad M_s=D+N,\qquad
+ A_f=(xy)^3M_s,\qquad B_s=M_f .
+\]
+These variables encode the lower orientation of $Q$, with
+$bd$ faster. In the unequal-index invariant formula let
+$\tau=z k_{ac}/k_{bd}$. Then the tie imposes
+\[
+ \begin{aligned}
+ A_f\tau^3-2B_s&=0,\\
+ U_0\bigl(A_f(1+5\tau/2+2\tau^2)+B_s\bigr)
+                    -K_0 y^3 M_fM_s&=0.
+ \end{aligned}
+\]
+Indeed the pair-product cubes on $Q$ after division by $r^3$
+are $(xy)^3$ and $1$, and the pair totals are $M_f/D$ and
+$M_s/D$. The balanced candidate is $K_0(ry)^3/(1+ry)$.
+The resultant of these two polynomials in $\tau$, after
+removing factors supported on
+$xyND U_0M_fM_s\ne0$, is the product of $x-1$, $y-1$,
+and a degree-$28$ factor $V(x,y)$ irreducible over
+$\mathbb Q(z)$. The exact resultant and factorization are
+checked by \path{balanced_unequal_index.py}. Thus every
+admissible balanced tie for this partition lies on $V=0$.
+
+\paragraph{The local cycle equations cut the plane curve in a finite set.}
+The same verifier fixes $r=1.003$ and bounds a positive
+crossing of the balanced and lower $Q$ invariants with
+$x$ near $1.002197781871886875$ and $y$ near
+$1.002199100696822462$. It certifies opposite signs at the
+ends of the interval in $x$, using the continuous simple
+root of the balance equation in $y$. Thus there is a point
+of $V=0$ in the certified box. Consider the required pole
+orientation with $ad$ faster. The uniform-sign verification
+above excludes complex $q,C$ there regardless of the physical
+bound on $C$. For the nonuniform signs, the interval verifier
+also tests both phases at the anchor with complex $C$ allowed.
+It solves the order-three equation if one row has opposite
+signs, and the order-four equation if both rows do. Substitution
+makes the other equation nonzero in each case.
+
+To turn this into an algebraic restriction, take the uniform
+amplitude resultant just described. For each nonuniform pattern,
+take the resultant of the amplitude-square condition and the
+determinant eliminating $C$ between the affine third and fourth
+inertia equations. Each of these four resultants is necessary
+for its sign pattern. The verified root exclusions make all
+four nonzero at the anchor. The normalization of the faster
+pair $(1,ry)$ gives
+\[
+ \lambda^2=ry,\qquad \beta=z^2x/y,\qquad \eta=r/(x+r).
+\]
+Here the explicit positive radius follows from the balanced
+pair values. Changing the sign of $\lambda$ conjugates the
+Gaussian coefficients, since the second row depends on odd
+powers of $\lambda$ only through its imaginary signed root.
+The resultants and their conjugate and square-root choices
+are consequently nonzero at the anchor. Multiply across
+the four patterns and both square-root and conjugate choices,
+substitute $r=N/D$ and clear the nonzero denominators. This
+produces a polynomial in $\mathbb Q(z)[x,y]$ that vanishes
+at any admissible counterexample on $V=0$ and is nonzero
+at the anchor. It has no common factor with $V$ by
+irreducibility over $\mathbb Q(z)$. Their intersection
+over the complex numbers is therefore finite.
+
+This gives finitely many possible mass vectors for the last
+distinct-mass unequal-index case. The equal-index cases
+were reduced to a finite set in Section~\ref{sec:equal-index-cycle},
+and the single-repetition cases to a finite set in
+Section~\ref{sec:single-repetition}. Doubly and triply
+repeated masses were excluded altogether. Combining these
+results proves the finite-exception theorem for the planar
+Newtonian four-body problem.
 
 \section{The indices at coinciding-center cycles}
 \label{sec:coinciding-center-indices}
