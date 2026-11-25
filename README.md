@@ -14,6 +14,8 @@ The [rational mass scan](rational_mass_scan.py) certifies every distinct rationa
 
 Outside finitely many algebraic mass vectors, a counterexample would have four distinct masses and only \(2:1\) cycles at complex infinity. Its signed-distance curve would have degree at most 80, or 64 for rational masses.
 
+Such a curve needs at least three oriented bounded partitions. If it uses all three distinct partitions, the largest mass is less than 1.004 times the smallest.
+
 The [working manuscript](main.tex) gives the proof through algebraic dimension, complex boundary geometry, and the binary Newton equations. The exact calculations below also record the finite-order results. At every nonsquare rectangle or rhombus of equal masses, no centered real planar velocity satisfies the first ten inertia conditions. At the square, the first four conditions force circular rigid rotation. The order-seven analytic determinant excludes an open dense subset of the joint shape and mass space.
 
 The square, the rectangle with sides 6 and 8, the 11 shape survey, the continuous interval, and the isolated algebraic cases remain as independently checkable stages and controls. Some lower order candidates survive through the seventh or eighth derivative. The global argument includes every velocity branch and every singular linear case.
