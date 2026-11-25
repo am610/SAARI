@@ -36,17 +36,17 @@ def inverse_cube(square):
     return coefficients
 
 
-def equal_index_inertia(fraction, leading_ratio, roots, center_constant, fast_sum, maximum):
-    """Construct inertia coefficients as polynomials in the real center."""
-    mass_b = fraction/(1-fraction)
-    masses = ((arb(1), arb(1)), (arb(1), mass_b))
+def equal_index_inertia_for_pairs(masses, amplitudes, roots, center_constant, fast_sum, maximum):
+    """Construct the equal-frequency inertia polynomials for two mass pairs."""
     totals = tuple(map(sum, masses))
     inverse_totals = tuple(acb(1/total) for total in totals)
-    reduced = (acb(arb(1)/2), acb(fraction))
+    reduced = tuple(acb(first*second/total)
+                    for (first, second), total in zip(masses, totals, strict=True))
     center_reduced = acb(totals[0]*totals[1]/sum(totals))
     radius_squared = acb((totals[1]/totals[0]).root(3)**2)
-    offsets = ((acb(arb(1)/2), acb(-arb(1)/2)), (acb(fraction), acb(fraction-1)))
-    p, q = acb(-2), -leading_ratio
+    offsets = tuple((acb(second/total), acb(-first/total))
+                    for (first, second), total in zip(masses, totals, strict=True))
+    p, q = amplitudes
     fast = [[acb_poly([p])], [acb_poly([1/p])]]
     slow = [[acb_poly([q])], [acb_poly([radius_squared/q])]]
     center = [[center_constant], [acb_poly([1])]]
@@ -107,6 +107,19 @@ def equal_index_inertia(fraction, leading_ratio, roots, center_constant, fast_su
     return results
 
 
+def equal_index_inertia(fraction, leading_ratio, roots, center_constant, fast_sum, maximum):
+    masses = ((arb(1), arb(1)), (arb(1), fraction/(1-fraction)))
+    return equal_index_inertia_for_pairs(masses, (acb(-2), -leading_ratio), roots,
+                                        center_constant, fast_sum, maximum)
+
+
+def quadratic_resultant(first, second):
+    """Return the Sylvester determinant for two polynomials of degree at most two."""
+    a, b, c = reversed(first)
+    d, e, f = reversed(second)
+    return (a*f-c*d)**2-(a*e-b*d)*(b*f-c*e)
+
+
 def verify_triply_repeated_equal_index():
     factor, equations, T = verify_one_equal_cycle()
     parameter = factor.gens[0]
@@ -148,9 +161,8 @@ def verify_triply_repeated_equal_index():
             _, _, _, fourth, fifth = equal_index_inertia(fraction, t, roots, center, fast_sum, 5)
             require(fourth.degree() <= 2 and fifth.degree() <= 2,
                     "The two remaining inertia coefficients are at most quadratic")
-            a, b, c = (fourth[i].real for i in (2, 1, 0))
-            d, e, f = (fifth[i].real for i in (2, 1, 0))
-            resultant = (a*f-c*d)**2-(a*e-b*d)*(b*f-c*e)
+            resultant = quadratic_resultant([fourth[i].real for i in range(3)],
+                                            [fifth[i].real for i in range(3)])
             require(not resultant.contains(0), "The two real inertia polynomials have no common root")
             print(f"Excluded the equal-index triple-mass cycle at fraction {float(fraction.mid()):.8f}.", flush=True)
 
