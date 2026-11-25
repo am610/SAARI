@@ -12058,6 +12058,61 @@ at least two distinct bounded
 partitions must occur on a
 nonrigid curve.
 
+\paragraph{A certified range of rational masses.}
+For four distinct rational masses,
+rescale to primitive positive
+integers. The conjecture holds
+when their sum is at most
+$18000$. The arithmetic
+restriction above reduces
+the computation to two
+possibly coincident rational
+invariant values.
+For either bounded partition
+write the requisite cube as
+$cM_A/M_B=(u/v)^3$, with
+$c=1$ or $2$ and coprime
+positive integers $u,v$.
+Then the pair totals are
+positive integer multiples of
+\[
+ \left(\frac{u^3}{g},\frac{c v^3}{g}\right),
+ \qquad g=\gcd(u^3,c v^3).
+\]
+Here $g\le c$, so
+$u^3,v^3<2\cdot18000$ is a
+sufficient enumeration bound.
+The two selected pairs
+from different partitions
+share one body. Its integer
+mass and the two selected
+pair totals determine the
+other three masses.
+
+For pair mass products
+$p_A,p_B$ put $d=v p_A$
+and $n=u p_B$. The
+corresponding rational
+invariant is
+\[
+ J=\frac{(c d+n)(d+n)^2}
+         {M_A c v^3}.
+\]
+The checker
+\path{rational_mass_scan.py}
+compares the two rationals
+by cross multiplication
+for each primitive vector
+with distinct masses.
+The two equal-index choices
+may be omitted by the
+strict ordering already
+proved. The remaining
+$19\,501\,541$ exact
+comparisons contain no tie.
+This supplies the stated
+finite mass range.
+
 \section{A smaller cycle binary with equal masses}
 \label{sec:equal-smaller-cycle-binary}
 
@@ -13024,6 +13079,61 @@ In particular the appropriate
 greatest common divisor must
 have degree at least two since
 its conjugate root is distinct.
+
+\paragraph{Rigidity at genuine ties between invariant candidates.}
+The mass slice $(1,2,x,6)$ contains
+two distinct points near
+$x=2.026275480$ and $x=2.028919488$
+where candidate values from different
+bounded partitions agree.
+At both points the reference
+value $J_0$ corresponds to
+equal indices on $12\mid34$.
+The competing value corresponds
+to unequal indices on $13\mid24$.
+The faster pair switches between
+the two crossings.
+
+The interval verifier
+\path{tied_partition_slice.py}
+certifies a sign change for
+each invariant difference and
+isolates it in a rational
+bracket. It proves that every
+other cross-partition candidate
+comparison is nonzero in that
+bracket. At the equal-index
+reference partition its two
+pair fractions are $2/3$ and
+$6/(6+x)$. Both Sylvester
+determinants for $P,P'$ and
+$P,Q$ are bounded away from
+zero by directed interval
+arithmetic throughout each
+bracket. Thus the equal-index
+cycle cannot occur at either
+tie. The remaining admissible
+invariant values each determine
+one bounded partition. Rigidity
+follows by the fixed-pair
+theorem. The same strict
+determinant and separation
+bounds persist in an open
+mass neighborhood of either
+crossing.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=.94\linewidth]{figures/invariant_ties.pdf}
+\caption{Two invariant candidate crossings on the ordered mass slice
+$(1,2,x,6)$. The reference $J_0$ is the equal-index value for
+$12\mid34$. The two curves are the unequal-index candidates for
+$13\mid24$, shown as relative differences from $J_0$.
+The markers are numerical visualizations of the two rigorously
+bracketed ties. At both ties the equal-index reference cycle is
+excluded by the local Newton equations.}
+\label{fig:invariant-ties}
+\end{figure}
 
 \paragraph{Two binaries with matching internal mass ratios.}
 If the two pairs have the same mass fractions,
