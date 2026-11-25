@@ -15497,6 +15497,59 @@ exceptions to a finite set. In particular, among distinct rational
 mass vectors there are at most finitely many possible exceptions,
 up to overall mass scaling.
 
+\paragraph{Size of the gaps at the remaining unequal-index tie.}
+For a tie between the doubly oriented partition $P=ad|bc$ and
+another partition $Q$, the latter must use its smaller candidate,
+since the maxima decrease strictly along the three partitions.
+Write $x>y$ for its faster and slower pair values and
+$w=\sqrt{x/y}$. If $M_{P,1},M_{P,2}$ and $M_{Q,1},M_{Q,2}$
+are the respective pair totals, put
+$P_0=M_{P,1}M_{P,2}$ and $Q_0=M_{Q,1}M_{Q,2}$.
+The common value $k=k(a,d)=k(b,c)$ satisfies
+$xy/k^2=(P_0/Q_0)^{1/3}>1$. The tie is therefore equivalent to
+\[
+ \Gamma(w)=\Gamma(1)\sqrt{Q_0/P_0}<\Gamma(1),
+ \qquad
+ \Gamma(w)=w^3+w^{-3}+Aw+B/w.
+\]
+Factoring the difference gives
+\[
+ \Gamma(w)-\Gamma(1)
+ =\frac{w-1}{w}\bigl((w-1)(A+(w+1+w^{-1})^2)-(B-A)\bigr).
+\]
+It follows that $0<w-1<(B-A)/(A+9)<0.0021$, and
+$w^3<(1+0.0252/12.14)^3<1.0063$.
+
+The logarithmic derivative of $k$ in either mass exceeds $2/3$.
+Comparing the larger and smaller pair of $Q$ component by
+component consequently gives
+\[
+ \frac{cd}{ab}<1.0063\quad\text{if }Q=ab|cd,
+ \qquad
+ \frac{bd}{ac}<1.0063\quad\text{if }Q=ac|bd.
+\]
+In the first case all masses are within a factor $1.0063$.
+In the second case each of the two adjacent pairs $(a,b)$
+and $(c,d)$ is within that factor.
+
+There is also a lower bound $w-1>0.0017$. In the first case
+$P_0-Q_0=(c-a)(d-b)$ and $P_0\ge4ab$.
+In the second case $P_0-Q_0=(b-a)(d-c)$ and $P_0\ge4ac$.
+In either case the product of the two relative increments
+in the compared masses is at most $(w^3-1)^2/4$ because
+the product of one plus each increment is less than $w^3$.
+Thus $(P_0-Q_0)/P_0\le(w^3-1)^2/16$, and
+$\sqrt{Q_0/P_0}>0.99$. Set $e=w-1$. The factored equation gives
+\[
+ B-A=e\bigl(A+(w+1+w^{-1})^2\bigr)
+      +\frac{w\Gamma(1)}{e}\bigl(1-\sqrt{Q_0/P_0}\bigr).
+\]
+Use $w<1.003$, $w^3-1<3.01e$, and $\Gamma(1)<8.4$.
+The last term is less than $2.4e$, by dividing
+$(P_0-Q_0)/P_0$ by $1+\sqrt{Q_0/P_0}$. The first is less than
+$(3.15+9.02)e$. Since $B-A>0.0249$, this yields
+$e>0.0249/14.57>0.0017$.
+
 \section{The indices at coinciding-center cycles}
 \label{sec:coinciding-center-indices}
 
