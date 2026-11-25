@@ -32,7 +32,7 @@ It also holds for every triply repeated mass vector $(a,a,a,b)$
 with $a,b>0$.
 There is an open neighborhood of both repeated mass families
 on which the conjecture holds. For masses $(a,a,b,c)$ it holds
-outside a proper algebraic subset of that mass family.
+outside finitely many positive pairs of mass ratios.
 
 \medskip
 \noindent The complex algebraic closure of the six squared distances
@@ -12662,6 +12662,22 @@ the slow pair is equal and both rows
 have opposite signs.
 
 If both rows are uniform, the
+third-order inertia has
+amplitude support in
+$\{-2,0,2\}$ and its two
+extreme coefficients are
+\[
+ [q^2]\,I_3=-\frac{7G\mu_B}{48}(1-i\lambda^7),
+ \qquad
+ [q^{-2}]\,I_3=-\frac{31G\mu_B}{240}\beta^4(1-i\lambda^3).
+\]
+They are nonzero for all
+positive masses. With $C$
+fixed the order-three
+inertia equation therefore
+has at most four choices
+of $q\ne0$.
+The
 coefficient of $C$ in fourth-order
 inertia is independent of $q$.
 The two extreme Laurent coefficients
@@ -13075,6 +13091,40 @@ on the two remaining
 parameters, whose zero
 set has dimension at
 most one.
+
+For a mixed partition
+with exactly one repeated
+mass pair, there are
+only finitely many
+mass ratios in this
+two-row case. Both
+fast rows alternate,
+so the repeated
+fast endpoint can be
+chosen first. One
+slow mass must equal
+that fast mass. This
+sets $\eta$ or
+$1-\eta$ equal to
+$4/[\beta^3(1+\lambda^2)]$.
+The verifier checks
+that the two mass
+polynomials remain
+coprime after each
+substitution and
+removal of the
+nonvanishing factors.
+The $\eta=1/2$
+boundary is already
+excluded because
+it would give three
+equal masses.
+Thus both alternating
+sign patterns on mixed
+repeated partitions
+are restricted to
+finite candidate sets
+of mass ratios.
 
 \paragraph{An exact exclusion and its persistence.}
 At masses $(1,1,4,4)$ the mixed pairing
@@ -14387,6 +14437,117 @@ are constant on the compact
 curve. The fixed-pair theorem
 again gives rigidity.
 
+\paragraph{Finitely many possible exceptions with one repeated pair.}
+The preceding result can
+be strengthened to finitely
+many normalized mass vectors
+with exactly one repeated
+pair. Section~\ref{sec:equal-index-cycle}
+already gives a finite
+set for counterexamples
+with any equal-index
+cycle at infinity.
+For every other candidate,
+all infinity points have
+unequal indices. There
+must be at least one
+mixed bounded partition,
+since a single bounded
+partition would give
+rigidity. The two
+alternating-sign cases
+of such a mixed partition
+were reduced to finite sets
+in Section~\ref{sec:doubled-mass-saari}.
+We now prove the same
+for uniform signs.
+
+Normalize the faster and
+slower pairs as
+$(1,\lambda^2)$ and
+$(1,D/4-1)$, where
+$D=\beta^3(1+\lambda^2)$.
+The endpoint of the
+repeated mass is
+first in each pair.
+Uniform row signs
+allow these choices.
+Thus $\eta=1-4/D$
+and $D>4$. The
+case $D=8$ would
+give a second pair
+of equal masses
+sharing the repeated
+mass value, which is
+already excluded by
+the triply repeated
+theorem.
+
+Construct the uniform
+recurrence through
+order five and
+substitute this $\eta$
+into its coefficients.
+The explicit third-order
+coefficient of $C$
+is nonzero for positive
+masses. Solve for $C$
+and substitute into
+the fourth- and
+fifth-order inertia
+equations. Their
+resultant in $q$
+must vanish. The
+parameters $\lambda,\beta$
+are real, so both
+the real and imaginary
+parts must vanish.
+
+The exact verifier
+\path{mixed_repeated_uniform.py}
+computes the resultant
+over the Gaussian integers
+after clearing rational
+denominators. At primes
+congruent to one modulo
+four, use the two
+square roots of minus
+one to evaluate the
+resultant and recover
+both components.
+The product of the
+Sylvester row coefficient
+norms bounds each
+integer component,
+using $\lvert\Re z\rvert
++\lvert\Im z\rvert$
+for Gaussian integers.
+The Chinese remainder
+modulus is grown past
+twice that bound.
+The exact greatest
+common divisor of the
+two reconstructed
+polynomials has no
+factor outside
+\[
+ \lambda\beta(1+\lambda^2)(4+\beta^3)
+    (1+\lambda^{10})(D-4)(D-8),
+\]
+whose factors are
+nonzero on the
+admissible chart.
+Therefore the joint
+mass conditions have
+only finitely many
+solutions there.
+Combining the finite
+sets for all sign cases
+proves rigidity outside
+finitely many mass
+vectors with one
+repeated pair.
+
 \paragraph{An open neighborhood of the doubly repeated family.}
 Fix a doubly repeated vector
 $(a,a,b,b)$ with $a\ne b$.
@@ -14628,6 +14789,229 @@ masses. The signed-distance curve
 would have no poles, giving
 rigidity in an open neighborhood
 of $(a,a,a,b)$.
+
+\section{A small degree bound for unequal-index orbit curves}
+\label{sec:unequal-index-degree}
+
+For four distinct positive
+masses, a nonrigid
+signed-distance curve with
+only unequal-index cycles
+has degree at most $80$.
+For rational masses the
+bound is $64$. The pole
+orders and the exact number
+of possible local Laurent
+series give the bounds.
+
+\paragraph{Simple poles on the signed-distance curve.}
+Use a smooth local phase
+cover with parameter $z$
+and $D=\gamma z\partial_z$
+at a different-center
+cycle of pole order $n$.
+The large circular powers
+of the two binary vectors
+are $z^{-2n},z^{-n}$ in
+the unequal-index case
+and both $z^{-2n}$ in
+the equal-index case.
+Factor these powers and
+the opposite powers of
+the small components out
+of the relative series.
+The crossing inverse-cube
+forces have explicit shifts
+which are integral multiples
+of $n$. The same holds for
+the center equations.
+
+If the normalized series
+had a first coefficient at
+a positive degree not
+divisible by $n$, all
+previous coefficients
+could force only degrees
+divisible by $n$.
+The first such coefficient
+would therefore solve the
+homogeneous binary or
+center equation. The only
+positive binary resonances
+are at the respective
+large indices, and the
+center has no positive
+resonance. All these
+homogeneous equations
+are invertible at a
+nonmultiple of $n$.
+Consequently every
+normalized coefficient
+belongs to the series
+in $\epsilon=z^n$.
+Since the limiting internal
+lengths and the four
+leading crossing coefficients
+are nonzero, the signed
+length series are Laurent
+series in $\epsilon$ too.
+
+The function field of the
+signed-distance curve is
+generated by its six
+lengths. Hence every
+function in that field
+has Laurent order divisible
+by $n$ on the phase cover.
+The ramification degree
+over the smooth
+signed-distance curve
+is therefore a multiple
+of $n$, by pulling back
+a local uniformizer of
+that curve. It also
+divides $n$, since a
+crossing length has
+pole order exactly $n$
+on the cover. The
+ramification degree
+equals $n$ and the
+crossing poles have
+order one on the
+signed-distance curve
+itself.
+
+\paragraph{Finitely many germs from the two conserved scalars.}
+For a prescribed
+unequal-index orientation,
+the positive bounded
+radii have known ratio
+$\beta=(4M_B/M_A)^{1/3}$.
+Their absolute scale is
+set by
+$U=(m_1m_2+m_3m_4/\beta)/r_A$.
+The invariant $I$ at
+the cycle then fixes the
+leading center product.
+Thus, in the Laurent
+normalization with
+$W^-(0)=1$, the value
+of $C$ is fixed by
+the mass vector and
+the conserved invariant
+$IU^2$. This remains
+true if a different
+mass or length scale
+is used in the
+normalized recurrence.
+
+Normalize the first signed
+crossing coefficient to
+$1$. The first signed
+coefficient in the other
+row is $\pm i/\lambda$.
+For each of these two
+phase choices there are
+four within-row sign
+patterns. In the uniform
+case the order-three
+inertia equation gives
+at most four nonzero
+amplitudes $q$, by the
+nonzero coefficient of
+$q^2$ verified in
+\path{general_cycle_coefficients.py}.
+Each of the other three
+patterns gives at most
+two amplitudes, since
+the resonance fixes
+$q^2$.
+
+The numbers $C,q$ and
+the signed leading roots
+then determine a unique
+formal Laurent germ.
+Indeed the only two
+positive resonances
+occur one at a time,
+at orders one and two.
+At each of these the
+other binary equation
+is invertible and
+inertia fixes the sum
+of the two relative
+corrections in the
+resonant binary. One
+matrix row and this
+sum determine both
+corrections. Every
+higher equation is
+invertible. This is
+the same coefficient
+recurrence used in
+Section~\ref{sec:doubled-mass-saari}.
+Two points of the
+normalization with
+the same germ would
+give the same place
+of the signed-distance
+function field and
+thus the same point.
+There are therefore
+at most $2(4+3\cdot2)=20$
+poles for any one
+oriented bounded
+partition.
+
+For a given partition,
+the two unequal-index
+orientations have
+different $J$ unless
+$k_A=k_B$. Indeed
+exchanging the two
+$k$ values in the
+expanded cubic formula
+changes it by a
+nonzero constant times
+$k_Ak_B(k_A-k_B)$.
+For four ordered
+distinct masses, the
+partitions $12\mid34$
+and $13\mid24$
+both have unequal
+$k$ values by strict
+monotonicity in
+each mass. Thus
+at a fixed $J$
+there are at most
+four oriented partitions.
+The simple-pole result
+makes the signed-distance
+degree equal to the
+number of pole points.
+The bound is therefore
+$4\cdot20=80$.
+
+For rational distinct
+masses, two different
+partitions must share
+a rational $J$.
+The arithmetic center
+test then excludes
+two opposite-sign rows.
+There are at most
+$2(4+2\cdot2)=16$
+poles per orientation,
+giving the bound $64$.
+In particular, apart
+from the finite sets
+with any equal-index
+cycle or any repeated
+mass, the remaining
+counterexample search
+can be restricted to
+signed-distance curves
+of degree at most $80$.
 
 \section{The indices at coinciding-center cycles}
 \label{sec:coinciding-center-indices}

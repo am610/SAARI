@@ -74,6 +74,17 @@ def verify_general_cycle_coefficients():
         require(not series.reduce_laurent(term_coefficient(third, 1, 0)-expected_center),
                 "The third-order center coefficient is the signed inverse-cube sum")
         if uniform:
+            require(all((center == 0 and q_power-inverse_power in (-2, 0, 2))
+                        or (center == 1 and q_power == inverse_power)
+                        for center, q_power, inverse_power, *_ in third),
+                    "With uniform signs the third-order inertia is quadratic in the squared amplitude")
+            third_extremes = {
+                2: -sp.Rational(7, 48)*gravity*slow_reduced*(1-imaginary*l**7),
+                -2: -sp.Rational(31, 240)*gravity*slow_reduced*b**4*(1-imaginary*l**3),
+            }
+            for power, expected in third_extremes.items():
+                require(not series.reduce_laurent(term_coefficient(third, 0, power)-expected),
+                        f"The extreme third-order Laurent coefficient q^{power} is exact")
             fourth = equations["inertia 4"]
             require(all((center == 0 and abs(q_power-inverse_power) <= 3)
                         or (center == 1 and q_power == inverse_power)

@@ -87,14 +87,49 @@ if (deg(reality)<=0 || deg(fourth)<=0 || common==0 || deg(common)>0)
   print("Unexpected common factor");
   quit;
 }
+proc restrict_fraction(poly value, poly numvalue, poly denvalue)
+{
+  matrix coefficients=coef(value,e);
+  intvec weights=0,0,1;
+  int top_power=deg(value,weights);
+  int column;
+  int exponent;
+  poly restricted;
+  for (column=1;column<=ncols(coefficients);column++)
+  {
+    exponent=leadexp(coefficients[1,column])[3];
+    restricted=restricted+coefficients[2,column]*numvalue^exponent*denvalue^(top_power-exponent);
+  }
+  return(restricted);
+}
+poly total=b^3*(1+l^2);
+poly repeated_allowed=l*b*(1+l^2)*(4+b^3)*(total-4)*(total-8)*A*B*Ab*Bb;
+list numerators=4,total-4;
+int choice;
+poly repeated_first;
+poly repeated_second;
+for (choice=1;choice<=size(numerators);choice++)
+{
+  repeated_first=strip(restrict_fraction(reality,numerators[choice],total),repeated_allowed);
+  repeated_second=strip(restrict_fraction(fourth,numerators[choice],total),repeated_allowed);
+  common=gcd(repeated_first,repeated_second);
+  if (common==0 || deg(common)>0)
+  {
+    print("Unexpected repeated-pair factor");
+    quit;
+  }
+}
 print("Verified codimension at least two for two alternating rows");
+print("Verified finiteness for mixed repeated pairs with two alternating rows");
 quit;
 """)
     result = subprocess.run([executable, "-q"], input="\n".join(source), text=True,
                             capture_output=True, check=True)
-    require(result.stdout.strip() == "Verified codimension at least two for two alternating rows"
+    expected = ("Verified codimension at least two for two alternating rows\n"
+                "Verified finiteness for mixed repeated pairs with two alternating rows")
+    require(result.stdout.strip() == expected
             and not result.stderr, f"The two mass eliminations failed\n{result.stdout}{result.stderr}")
-    print(result.stdout.strip()+".", flush=True)
+    print(result.stdout, end="", flush=True)
 
 
 if __name__ == "__main__":

@@ -6,11 +6,13 @@ The conjecture also holds for the doubly repeated family `(a,a,b,b)` at every po
 
 The conjecture holds for triply repeated masses `(a,a,a,b)` at every positive ratio. The [equal-index](triple_equal_index_elimination.py) and [unequal-index](triple_mass_elimination.py) verifiers exclude all complex cycles in this family.
 
-Rigidity persists on an open neighborhood of every doubly or triply repeated vector. Within the single-repetition family `(a,a,b,c)`, it holds outside a proper algebraic subset of the two mass ratios.
+Rigidity persists on an open neighborhood of every doubly or triply repeated vector. Within the single-repetition family `(a,a,b,c)`, it holds outside finitely many pairs of positive mass ratios.
 
 For distinct rational masses, any remaining counterexample requires a rational value of the conserved quantity `UL^2` shared by two different bounded partitions. This gives explicit cube conditions on their pair mass totals. The [equal-index verifier](equal_index_polynomials.py) tests the local cycle equations by real polynomial GCDs at specified rational mass fractions.
 
 The [rational mass scan](rational_mass_scan.py) certifies every distinct rational mass vector whose primitive integer representative has total at most 18,000. The [tie verifier](tied_partition_slice.py) certifies rigidity at two genuine crossings of invariant candidates and in nearby mass space. [The paper figure](figures/invariant_ties.pdf) shows the two crossings.
+
+Outside finitely many algebraic mass vectors, a counterexample would have four distinct masses and only \(2:1\) cycles at complex infinity. Its signed-distance curve would have degree at most 80, or 64 for rational masses.
 
 The [working manuscript](main.tex) gives the proof through algebraic dimension, complex boundary geometry, and the binary Newton equations. The exact calculations below also record the finite-order results. At every nonsquare rectangle or rhombus of equal masses, no centered real planar velocity satisfies the first ten inertia conditions. At the square, the first four conditions force circular rigid rotation. The order-seven analytic determinant excludes an open dense subset of the joint shape and mass space.
 
