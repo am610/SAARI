@@ -43,6 +43,10 @@ each possible limiting collision graph.
 
 Saari posed the constant-inertia conjecture in his study of
 bounded Newtonian solutions~\cite{saari-1970}.
+McCord proved the planar equal-mass three-body case~\cite{mccord}.
+For antecedents of the computational approach, see Moeckel's
+planar three-body proof~\cite{moeckel-planar} and Albouy and
+Chenciner's mutual-distance reduction~\cite{albouy-chenciner}.
 The full statement and its dependency chain are in
 Theorem~\ref{thm:equal-planar-four}. The dimension-three
 argument is in Section~\ref{sec:d3-exclusion}. The
@@ -228,7 +232,7 @@ similarity and relabeling, with value \(2+4\sqrt2\). To see this,
 normalize \(I=4\). The potential diverges at collisions, so it attains
 a minimum at a central configuration. The classification used in
 Section~\ref{sec:equal-central} gives three noncollinear types and the
-collinear case~\cite{albouy}. At the centered equilateral triangle
+collinear case~\cite{albouy-symmetry,albouy,moulton}. At the centered equilateral triangle
 \(\mu=3+3\sqrt3>8\). For collinear positions with diameter \(D\), the
 three consecutive gaps contribute at least \(9/D\) to \(U\) and
 the other three pairs at least \(3/D\). Hence \(\mu\ge 12/\sqrt2>8\).
@@ -1657,7 +1661,7 @@ For four equal positive masses at any planar central configuration, the
 first nine inertia derivatives force a relative equilibrium. The square
 and the equilateral triangle with a central mass are handled above. We
 give exact certificates for the remaining concave isosceles configuration
-in Albouy's classification and for the collinear configuration~\cite{albouy}.
+in Albouy's classification and for the collinear configuration~\cite{albouy-symmetry,albouy,moulton}.
 All the velocity calculations use unit masses, which is equivalent to
 rescaling time for a common positive mass.
 
@@ -3614,7 +3618,7 @@ state-and-parameter set. This set has dimension at most two
 if its parameter fibers have dimension at most one, or dimension
 at most one if they have dimension zero. The assertions follow
 from the semialgebraic fiber dimension bound
-~\cite[Theorem 4.1]{coste-semialgebraic}. Equivalently, the total
+~\cite[Theorem 4.1 and Corollary 4.2]{coste-semialgebraic}. Equivalently, the total
 set for \(0<\varepsilon<\delta\) is the graph of \(\varepsilon=-B\)
 over the same rank locus with \(-\delta<B<0\). One can therefore
 seek the corresponding bound of two, or one, on a single
@@ -5902,10 +5906,12 @@ vanishes at infinity. There is a distance with pole divisor
 $A$ and one with pole divisor $B$. Otherwise at one pole pair
 all nonconstant distances would have poles, and the potential
 would tend to the sum of its fixed-distance terms, which is
-strictly below its value on the physical arc. By Harnack's
-bound~\cite{huisman}, there are exactly two real components.
-One contains the positive physical arc and has no zeros.
-All triangular points are on the other component.
+strictly below its value on the physical arc. The real triangular
+points of Section~\ref{sec:rational-quartic-exclusion} lie off the
+positive component. Harnack's inequality allows at most two
+components in genus one~\cite[Corollary 2.3]{huisman}, so there
+are exactly two. The component of the positive physical arc
+has no zeros, and the other contains all triangular points.
 
 Let $b$ be a real distance with pole divisor $B$. Each real
 component has a compact interval as its image under $b$, since
@@ -14404,6 +14410,18 @@ in G. E. O. Giacaglia (ed.),
 \emph{Periodic Orbits, Stability and Resonances},
 D. Reidel, Dordrecht (1970), pp.~76--81.
 \href{https://doi.org/10.1007/978-94-010-3323-7_7}{Published chapter}.
+\bibitem{mccord}
+C. McCord, \emph{Saari's conjecture for the planar three-body problem
+with equal masses}, Celestial Mechanics and Dynamical Astronomy
+89 (2004), 99--118.
+\href{https://doi.org/10.1023/B:CELE.0000034500.64355.f9}{Published article}.
+
+\bibitem{moeckel-planar}
+R. Moeckel, \emph{A computer-assisted proof of Saari's conjecture for the
+planar three-body problem}, Transactions of the American Mathematical
+Society 357 (2005), 3105--3117.
+\href{https://doi.org/10.1090/S0002-9947-04-03527-5}{Published article}.
+
 \bibitem{moeckel}
 R. Moeckel, \emph{A proof of Saari's conjecture for the three body
 problem in \(\mathbb{R}^d\)}, Discrete and Continuous Dynamical Systems S
@@ -14414,10 +14432,20 @@ T. Schmah and C. Stoica, \emph{Saari's conjecture is true for generic
 vector fields}, Transactions of the American Mathematical Society
 359 (2007), pages 4429 to 4448.
 \href{https://www.cs.toronto.edu/~schmah/pubs/SchSt07_Saari.pdf}{Author copy}.
+\bibitem{albouy-chenciner}
+A. Albouy and A. Chenciner, \emph{Le probl\`eme des $n$ corps et les
+distances mutuelles}, Inventiones Mathematicae 131 (1998), 151--184.
+\href{https://doi.org/10.1007/s002220050200}{Published article}.
+
 \bibitem{albouy-symmetry}
 A. Albouy, \emph{Symétrie des configurations centrales de quatre corps},
 C. R. Acad. Sci. Paris Sér. I Math. 320 (1995), pages 217 to 220.
 \href{https://perso.imcce.fr/alain-albouy/Albouy_CRGallica.pdf}{Author copy}.
+\bibitem{moulton}
+F. R. Moulton, \emph{The straight line solutions of the problem of $n$
+bodies}, Annals of Mathematics (2) 12 (1910), 1--17.
+\href{https://doi.org/10.2307/2007159}{Published article}.
+
 \bibitem{albouy}
 A. Albouy, \emph{The symmetric central configurations of four equal
 masses}, Contemporary Mathematics 198 (1996), pages 131 to 135.
@@ -14438,14 +14466,21 @@ Institut de Recherche Math\'ematique de Rennes (2002).
 C. Jackman and J. Mel\'endez, \emph{Hyperbolic shirts fit a \(4\)-body
 problem}, Journal of Geometry and Physics 123 (2018), pages 173 to 183.
 \href{https://doi.org/10.1016/j.geomphys.2017.09.006}{Published article}.
+\bibitem{stacks-normalization}
+The Stacks Project Authors, \emph{The Stacks Project}, Section 10.162,
+``Nagata rings,'' Tag~032E.
+\href{https://stacks.math.columbia.edu/tag/032E}{Reference}.
+
 \bibitem{gathmann}
 A. Gathmann, \emph{Algebraic Geometry}, University of Kaiserslautern
-lecture notes (2002), Theorem 6.2.1.
+lecture notes (2002--2003), Theorem 6.2.1.
 \href{https://agag-gathmann.math.rptu.de/class/alggeom-2002/alggeom-2002.pdf}{Lecture notes}.
 \bibitem{minimal-degree}
 D. Eisenbud, M. Green, K. Hulek, and S. Popescu,
-\emph{Small schemes and varieties of minimal degree}, Theorems 0.1 and 1.4.
-\href{https://arxiv.org/abs/math/0404517}{Preprint}.
+\emph{Small schemes and varieties of minimal degree}, American Journal
+of Mathematics 128 (2006), 1363--1389.
+\href{https://doi.org/10.1353/ajm.2006.0043}{Published article}.
+\href{https://arxiv.org/abs/math/0404517}{Author copy}.
 \bibitem{huisman}
 J. Huisman, \emph{On the geometry of algebraic curves having many real
 components}, Revista Matem\'atica Complutense 14 (2001), pages 83 to 92,
@@ -14455,6 +14490,7 @@ Corollary 2.3.
 S. D. Cutkosky, \emph{Introduction to Algebraic Geometry}, Graduate
 Studies in Mathematics 188, American Mathematical Society (2018),
 Theorems 18.13 and 18.20.
+\href{https://doi.org/10.1090/gsm/188}{Book}.
 \href{https://www.ams.org/bookstore/pspdf/gsm-188-prev.pdf}{Chapter excerpt}.
 \bibitem{mmsformation}
 T. Williams, E. Palmer, N. Ottenstein, and V. Santhosh,
@@ -14469,7 +14505,8 @@ system design}, Joule (2026), article 102678.
 \bibitem{penotclusters}
 J. P\'enot and H. Balakrishnan,
 \emph{Designing dense satellite clusters for distributed space-based
-datacenters}, arXiv:2605.15335 (2026).
-\href{https://arxiv.org/abs/2605.15335}{Preprint}.
+datacenters}, AAS/AIAA Astrodynamics Specialist Conference (2026),
+paper AAS 26-754.
+\href{https://arxiv.org/abs/2605.15335v2}{Author copy}.
 \end{thebibliography}
 \end{document}

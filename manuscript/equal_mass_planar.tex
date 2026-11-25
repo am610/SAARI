@@ -50,11 +50,13 @@ contains the full dimension-two argument.
 
 Saari posed the constant-inertia conjecture for the
 Newtonian $n$-body problem~\cite{saari-1970}.
-Moeckel proved Saari's conjecture for the Newtonian
-three-body problem in any dimension~\cite{moeckel}.
-The four-body argument here uses the complex algebraic
-closure of the distance trajectory and its boundary for
-the equal-mass planar case.
+McCord proved the planar equal-mass three-body case~\cite{mccord}.
+Moeckel gave a computer-assisted proof for arbitrary positive
+masses in the plane and later proved the three-body case in any
+dimension~\cite{moeckel-planar,moeckel}.
+We use mutual distances and their Gram form as in the reduction
+of Albouy and Chenciner~\cite{albouy-chenciner}, and study the complex
+algebraic closure of the distance trajectory.
 
 \section{Setup and dimension reduction}
 
@@ -121,7 +123,8 @@ At unit inertia the real centered planar shape manifold is
 $\mathbb{CP}^2$ with the collision lines removed. The
 positive potential is proper there. Its critical points are
 the central configurations. Albouy's symmetry theorem and
-classification give the complete Newtonian list~\cite{albouy-symmetry,albouy}.
+classification give the noncollinear Newtonian list~\cite{albouy-symmetry,albouy}.
+The collinear class follows from Moulton's theorem~\cite{moulton}.
 Their Morse indices
 are zero for the square, one for the concave kite, and two
 for the centered equilateral triangle and the collinear
@@ -227,18 +230,38 @@ collision graphs. It also implemented the exact replay and
 symbolic audit code and prepared the proof and supplement
 for independent review.
 
-\begin{thebibliography}{9}
+\begingroup
+\small
+\begin{thebibliography}{99}
+\bibitem{albouy-chenciner}
+A. Albouy and A. Chenciner, \emph{Le probl\`eme des $n$ corps et les
+distances mutuelles}, Inventiones Mathematicae 131 (1998), 151--184.
+\href{https://doi.org/10.1007/s002220050200}{Published article}.
+
 \bibitem{albouy-symmetry}
 A. Albouy, \emph{Symétrie des configurations centrales de quatre corps},
 C. R. Acad. Sci. Paris Sér. I Math. 320 (1995), 217--220.
+\href{https://perso.imcce.fr/alain-albouy/Albouy_CRGallica.pdf}{Author copy}.
+
+\bibitem{moulton}
+F. R. Moulton, \emph{The straight line solutions of the problem of $n$
+bodies}, Annals of Mathematics (2) 12 (1910), 1--17.
+\href{https://doi.org/10.2307/2007159}{Published article}.
+
+\bibitem{stacks-normalization}
+The Stacks Project Authors, \emph{The Stacks Project}, Section 10.162,
+``Nagata rings,'' Tag~032E.
+\href{https://stacks.math.columbia.edu/tag/032E}{Reference}.
 
 \bibitem{albouy}
 A. Albouy, \emph{The symmetric central configurations of four equal
 masses}, Contemporary Mathematics 198 (1996), 131--135.
+\href{https://perso.imcce.fr/alain-albouy/Albouy_Zygeng_ams4.pdf}{Author copy}.
 
 \bibitem{huangfu-shen}
 X. Huangfu and H. Shen, \emph{Planar central configurations of four equal
 masses: Classification and Morse indices}, arXiv:2611.06465 (2026).
+\href{https://arxiv.org/abs/2611.06465v1}{Preprint}.
 
 \bibitem{saari-1970}
 D. G. Saari,
@@ -248,10 +271,24 @@ in G. E. O. Giacaglia (ed.),
 D. Reidel, Dordrecht (1970), pp.~76--81.
 \href{https://doi.org/10.1007/978-94-010-3323-7_7}{Published chapter}.
 
+\bibitem{mccord}
+C. McCord, \emph{Saari's conjecture for the planar three-body problem
+with equal masses}, Celestial Mechanics and Dynamical Astronomy
+89 (2004), 99--118.
+\href{https://doi.org/10.1023/B:CELE.0000034500.64355.f9}{Published article}.
+
+\bibitem{moeckel-planar}
+R. Moeckel, \emph{A computer-assisted proof of Saari's conjecture for the
+planar three-body problem}, Transactions of the American Mathematical
+Society 357 (2005), 3105--3117.
+\href{https://doi.org/10.1090/S0002-9947-04-03527-5}{Published article}.
+
 \bibitem{moeckel}
 R. Moeckel, \emph{A proof of Saari's conjecture for the three body
 problem in $\mathbb R^d$}, Discrete and Continuous Dynamical Systems S
 1 (2008), 631--646.
+\href{https://doi.org/10.3934/dcdss.2008.1.631}{Published article}.
 \end{thebibliography}
+\endgroup
 
 \end{document}

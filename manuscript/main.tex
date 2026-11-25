@@ -20,17 +20,25 @@ its center of mass is a relative equilibrium.
 
 \medskip
 \noindent Saari formulated the constant-inertia conjecture for the
-Newtonian $n$-body problem~\cite{saari-1970}. Moeckel proved the three-body case in any
-Euclidean dimension, and Diacu, P\'erez-Chavela, and Santoprete proved
-the case of trajectories that stay collinear for any number of bodies.
-Lawson and Stoica treated a spatial four-body formulation under
+Newtonian $n$-body problem~\cite{saari-1970,saari-reflections}.
+McCord proved the planar equal-mass three-body case~\cite{mccord}.
+Moeckel gave a computer-assisted proof for arbitrary positive
+masses in the plane and later proved the three-body case in any
+Euclidean dimension~\cite{moeckel-planar,moeckel}. Diacu, P\'erez-Chavela, and
+Santoprete proved the case of trajectories that stay collinear for
+any number of bodies~\cite{saari-collinear}. Lawson and Stoica
+treated a spatial four-body formulation under
 constancy of the reduced locked inertia tensor and of the locked
-inertia tensor applied to the initial generator of rotation. The theorem
-here uses only scalar inertia in the planar four-body problem.
-\cite{saari-reflections,moeckel,saari-collinear,lawson-stoica}
+inertia tensor applied to the initial generator of rotation~\cite[\S4.2]{lawson-stoica}.
+The theorem here uses scalar inertia in the planar four-body problem.
+For any fixed positive masses, Hampton and Moeckel proved that
+there are finitely many planar relative equilibria up to
+similarity~\cite{hampton-moeckel}.
 
 \medskip
-\noindent A nonrigid solution would give an algebraic curve of signed
+\noindent The use of mutual distances and their Gram form in Newtonian
+dynamics goes back to the reduction of Albouy and Chenciner~\cite{albouy-chenciner}.
+A nonrigid solution would give an algebraic curve of signed
 distances after the exclusions of algebraic dimensions two and three.
 At every point at infinity four crossing lengths have poles and two
 complementary lengths have finite nonzero limits. If the bounded
@@ -353,7 +361,7 @@ similarity and relabeling, with value \(2+4\sqrt2\). To see this,
 normalize \(I=4\). The potential diverges at collisions, so it attains
 a minimum at a central configuration. The classification used in
 Section~\ref{sec:equal-central} gives three noncollinear types and the
-collinear case~\cite{albouy}. At the centered equilateral triangle
+collinear case~\cite{albouy-symmetry,albouy,moulton}. At the centered equilateral triangle
 \(\mu=3+3\sqrt3>8\). For collinear positions with diameter \(D\), the
 three consecutive gaps contribute at least \(9/D\) to \(U\) and
 the other three pairs at least \(3/D\). Hence \(\mu\ge 12/\sqrt2>8\).
@@ -1617,7 +1625,7 @@ For four equal positive masses at any planar central configuration, the
 first nine inertia derivatives force a relative equilibrium. The square
 and the equilateral triangle with a central mass are handled above. We
 give exact certificates for the remaining concave isosceles configuration
-in Albouy's classification and for the collinear configuration~\cite{albouy}.
+in Albouy's classification and for the collinear configuration~\cite{albouy-symmetry,albouy,moulton}.
 All the velocity calculations use unit masses, which is equivalent to
 rescaling time for a common positive mass.
 
@@ -4064,13 +4072,14 @@ disjoint, and their sum is big and nef. Each part has positive
 intersection with the sum, since its strict transform has
 positive degree for the ample class on $Y$. Hence both parts
 have positive square, contradicting the Hodge index theorem
-for their orthogonal classes.
+for their orthogonal classes~\cite[Theorem V.1.9]{hartshorne}.
 
 On any component of this divisor at least one edge product
 must vanish identically. Otherwise all six physical distances
 diverge and the potential tends to zero. To apply the phase
 arguments to a component, normalize $Y$ in the finite phase
-function field and take a divisor above it. A generic branch
+function field~\cite[Proposition~10.162.16]{stacks-normalization} and take
+a divisor above it. A generic branch
 there has an algebraic expansion in a uniformizer as used
 above. If the projection with a vanishing circular difference
 varies along the component, it dominates that edge line.
@@ -6834,10 +6843,12 @@ vanishes at infinity. There is a distance with pole divisor
 $A$ and one with pole divisor $B$. Otherwise at one pole pair
 all nonconstant distances would have poles, and the potential
 would tend to the sum of its fixed-distance terms, which is
-strictly below its value on the physical arc. By Harnack's
-bound~\cite{huisman}, there are exactly two real components.
-One contains the positive physical arc and has no zeros.
-All triangular points are on the other component.
+strictly below its value on the physical arc. The real triangular
+points of Section~\ref{sec:rational-quartic-exclusion} lie off the
+positive component. Harnack's inequality allows at most two
+components in genus one~\cite[Corollary 2.3]{huisman}, so there
+are exactly two. The component of the positive physical arc
+has no zeros, and the other contains all triangular points.
 
 Let $b$ be a real distance with pole divisor $B$. Each real
 component has a compact interval as its image under $b$, since
@@ -29818,7 +29829,7 @@ If the vector field vanishes at the initial state, the reduced
 solution is constant by uniqueness. Otherwise apply Binyamini's
 multiplicity estimate to the local complex trajectory. For ambient
 dimension $n$, vector field degree at most $\delta$ and polynomial
-degree at most $d>n-1$, a finite order of vanishing is bounded by
+degree at most $d$ with $d\ge n-1$, a finite order of vanishing is bounded by
 $2^{n+1}(d+(n-1)(\delta-1))^n$~\cite[Corollary~1]{binyamini-multiplicity}.
 Here $n=17$, $\delta=5$ and the allowable degree bound $d=17$
 give $2^{18}81^{17}$. If the derivatives vanish through that order,
@@ -31224,12 +31235,12 @@ equations by the pilot script.
 \bibitem{gica-elliptic}
 A. Gica, \emph{Rational Points on Elliptic Curves},
 lecture notes by M. Fulger (2006), Section~6.2.
-\href{https://imar.ro/~sergium/ens/Rational.pdf}{Lecture notes}.
+\href{https://www.imar.ro/~sergium/ens/Rational.pdf}{Lecture notes}.
 \bibitem{routh-equilateral}
 E. J. Routh,
 \emph{On Laplace's three particles, with a supplement on the stability
 of steady motion}, Proceedings of the London Mathematical Society
-6, 86--97.
+6 (1874), 86--97.
 \href{https://doi.org/10.1112/plms/s1-6.1.86}{Published article}.
 \bibitem{saari-1970}
 D. G. Saari,
@@ -31242,6 +31253,18 @@ D. Reidel, Dordrecht (1970), pp.~76--81.
 D. G. Saari, \emph{Reflections on the ``Saari conjecture'' and several
 new ones}, Discrete and Continuous Dynamical Systems S 1 (2008),
 653--665. \href{https://doi.org/10.3934/dcdss.2008.1.653}{Published article}.
+\bibitem{mccord}
+C. McCord, \emph{Saari's conjecture for the planar three-body problem
+with equal masses}, Celestial Mechanics and Dynamical Astronomy
+89 (2004), 99--118.
+\href{https://doi.org/10.1023/B:CELE.0000034500.64355.f9}{Published article}.
+
+\bibitem{moeckel-planar}
+R. Moeckel, \emph{A computer-assisted proof of Saari's conjecture for the
+planar three-body problem}, Transactions of the American Mathematical
+Society 357 (2005), 3105--3117.
+\href{https://doi.org/10.1090/S0002-9947-04-03527-5}{Published article}.
+
 \bibitem{moeckel}
 R. Moeckel, \emph{A proof of Saari's conjecture for the three body
 problem in \(\mathbb{R}^d\)}, Discrete and Continuous Dynamical Systems S
@@ -31269,6 +31292,26 @@ T. Schmah and C. Stoica, \emph{Saari's conjecture is true for generic
 vector fields}, Transactions of the American Mathematical Society
 359 (2007), pages 4429 to 4448.
 \href{https://www.cs.toronto.edu/~schmah/pubs/SchSt07_Saari.pdf}{Author copy}.
+\bibitem{hampton-moeckel}
+M. Hampton and R. Moeckel, \emph{Finiteness of relative equilibria of
+the four-body problem}, Inventiones Mathematicae 163 (2006), 289--312.
+\href{https://doi.org/10.1007/s00222-005-0461-0}{Published article}.
+
+\bibitem{albouy-chenciner}
+A. Albouy and A. Chenciner, \emph{Le probl\`eme des $n$ corps et les
+distances mutuelles}, Inventiones Mathematicae 131 (1998), 151--184.
+\href{https://doi.org/10.1007/s002220050200}{Published article}.
+
+\bibitem{moulton}
+F. R. Moulton, \emph{The straight line solutions of the problem of $n$
+bodies}, Annals of Mathematics (2) 12 (1910), 1--17.
+\href{https://doi.org/10.2307/2007159}{Published article}.
+
+\bibitem{albouy-symmetry}
+A. Albouy, \emph{Symétrie des configurations centrales de quatre corps},
+C. R. Acad. Sci. Paris Sér. I Math. 320 (1995), 217--220.
+\href{https://perso.imcce.fr/alain-albouy/Albouy_CRGallica.pdf}{Author copy}.
+
 \bibitem{albouy}
 A. Albouy, \emph{The symmetric central configurations of four equal
 masses}, Contemporary Mathematics 198 (1996), pages 131 to 135.
@@ -31277,14 +31320,26 @@ masses}, Contemporary Mathematics 198 (1996), pages 131 to 135.
 C. Jackman and J. Mel\'endez, \emph{Hyperbolic shirts fit a \(4\)-body
 problem}, Journal of Geometry and Physics 123 (2018), pages 173 to 183.
 \href{https://doi.org/10.1016/j.geomphys.2017.09.006}{Published article}.
+\bibitem{stacks-normalization}
+The Stacks Project Authors, \emph{The Stacks Project}, Section 10.162,
+``Nagata rings,'' Tag~032E.
+\href{https://stacks.math.columbia.edu/tag/032E}{Reference}.
+
+\bibitem{hartshorne}
+R. Hartshorne, \emph{Algebraic Geometry}, Graduate Texts in Mathematics
+52, Springer-Verlag, New York (1977).
+\href{https://doi.org/10.1007/978-1-4757-3849-0}{Book}.
+
 \bibitem{gathmann}
 A. Gathmann, \emph{Algebraic Geometry}, University of Kaiserslautern
-lecture notes (2002), Theorem 6.2.1.
+lecture notes (2002--2003), Theorem 6.2.1.
 \href{https://agag-gathmann.math.rptu.de/class/alggeom-2002/alggeom-2002.pdf}{Lecture notes}.
 \bibitem{minimal-degree}
 D. Eisenbud, M. Green, K. Hulek, and S. Popescu,
-\emph{Small schemes and varieties of minimal degree}, Theorem 1.4.
-\href{https://arxiv.org/abs/math/0404517}{Preprint}.
+\emph{Small schemes and varieties of minimal degree}, American Journal
+of Mathematics 128 (2006), 1363--1389.
+\href{https://doi.org/10.1353/ajm.2006.0043}{Published article}.
+\href{https://arxiv.org/abs/math/0404517}{Author copy}.
 \bibitem{huisman}
 J. Huisman, \emph{On the geometry of algebraic curves having many real
 components}, Revista Matem\'atica Complutense 14 (2001), pages 83 to 92,
@@ -31294,6 +31349,7 @@ Corollary 2.3.
 S. D. Cutkosky, \emph{Introduction to Algebraic Geometry}, Graduate
 Studies in Mathematics 188, American Mathematical Society (2018),
 Theorems 18.13 and 18.20.
+\href{https://doi.org/10.1090/gsm/188}{Book}.
 \href{https://www.ams.org/bookstore/pspdf/gsm-188-prev.pdf}{Chapter excerpt}.
 \bibitem{mmsformation}
 T. Williams, E. Palmer, N. Ottenstein, and V. Santhosh,
