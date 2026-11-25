@@ -43,8 +43,80 @@ the curve, and invariant ordering restricts the possible mass ties.
 Exact polynomial and interval certificates exclude the remaining
 ties with distinct masses and with one repeated pair.
 
-\medskip
-\noindent Direct real derivative tests also cover equal-mass rectangles
+\section{Proof of the theorem}
+\label{sec:proof-of-main-theorem}
+
+Fix a collision-free planar solution with constant inertia.
+Take the complex algebraic closure of its squared distances.
+The inertia, planar Gram determinant and potential constraints
+give dimension at most three.
+Dimension zero gives fixed distances and a relative equilibrium.
+The \hyperref[sec:no-dimension-three]{adjacent boundary argument}
+excludes dimension three.
+In dimension two the closed momentum form and connected infinity
+divisor \hyperref[sec:surface-forces-equal-masses]{force the masses to be equal}.
+The \hyperref[sec:no-equal-mass-orbit-surface]{two binary equations}
+then exclude the surface.
+
+In dimension one, Section~\ref{sec:equal-mass-no-orbit-curve}
+excludes the equal-mass case.
+Sections~\ref{sec:doubled-mass-saari} and~\ref{sec:triple-mass-saari}
+cover the doubly and triply repeated families.
+For the other mass patterns, every infinity point has two
+bounded complementary distances by
+Section~\ref{sec:generic-mixed-infinity}. One bounded partition at
+all poles implies rigidity by Section~\ref{sec:fixed-disjoint-pairs}.
+Section~\ref{sec:equal-index-cycle} excludes equal-frequency poles
+on any remaining curve. Section~\ref{sec:two-unequal-index-orientations}
+requires at least three $2:1$ orientations. For distinct masses the
+invariant ordering and the exact tie exclusions in
+Sections~\ref{sec:three-partition-tie},
+\ref{sec:finite-exception-saari}, and~\ref{sec:distinct-mass-exclusion}
+rule out this support. Section~\ref{sec:single-repetition-completion}
+does the same when exactly one pair of masses agrees. This
+exhausts the positive mass vectors.
+
+\paragraph{Corollary. A uniform derivative test.}
+There is a least order $N_*$ such that vanishing of $I',\ldots,I^{(N_*)}$
+at one collision-free instant forces a relative equilibrium for all
+positive mass vectors. The order satisfies
+\[
+ 14\le N_*\le 2^{18}81^{17}.
+\]
+The \hyperref[sec:finite-inertia-order]{upper bound} uses a polynomial
+flow and a multiplicity estimate. The unequal-mass witness in
+Section~\ref{sec:high-order-witnesses} proves the lower bound.
+
+\section{Proof outline for the equal-mass theorem}
+
+Fix a collision-free planar solution with constant inertia, and take
+the complex algebraic closure of its squared distances. Dimension
+zero gives fixed distances and rigid rotation. The affine inertia
+hyperplane, the planar Gram determinant and the signed-distance
+degree bound leave only dimensions one, two and three.
+
+In dimension three the projected closure fills a component of the
+signed potential level. Every such component approaches a generic
+adjacent complex collision boundary, which the rescaled Newton
+equations exclude. Section~\ref{sec:no-dimension-three} gives the
+component argument for every positive mass vector.
+
+In dimension two the canonical momentum one-form is closed. The
+local boundary exclusions and connectedness of the pairing divisor
+force the three double-pair points and equality of the masses
+in Section~\ref{sec:surface-forces-equal-masses}. At equal masses
+the last infinity profiles at those points contradict the two
+binary equations in Section~\ref{sec:no-equal-mass-orbit-surface}.
+
+For a one-dimensional equal-mass closure, the normalized curve must
+have a simple coincident-center pole. Its fourth-order bounded-length
+corrections have opposite signs in the conservation laws and the
+relative Newton force. Section~\ref{sec:equal-mass-no-orbit-curve}
+gives the contradiction after the all-degree divisor reductions.
+
+\section{Further results and finite-order tests}
+
+Direct real derivative tests also cover equal-mass rectangles
 and rhombi. At a nonsquare shape in
 either family, no centered
 real planar velocity makes the first ten inertia derivatives all vanish.
@@ -56,7 +128,7 @@ also excludes an open dense set of general equal mass shapes through
 derivative seven, and an open dense set in the joint space of shapes and
 positive masses. The exceptional analytic zero set remains unclassified.
 The finite-order calculations provide additional tests and controls
-for the unrestricted unequal-mass problem. An exact computation also settles
+for auditing the general proof. An exact computation also settles
 the equilateral triangle of three equal masses with an arbitrary positive
 mass at its center. Ten derivative conditions force rigid rotation for
 this family. When all four masses are equal, eight conditions suffice,
@@ -119,63 +191,6 @@ necessary conditions at the largest pair separation and at the fastest
 change in squared separation. The latter selects a rank-two velocity
 chart on any nonrigid equal-mass orbit and excludes two continuous
 collinear families at that selection.
-
-\section{Proof of the theorem}
-\label{sec:proof-of-main-theorem}
-
-Fix a collision-free planar solution with constant inertia.
-Dimension zero of the algebraic closure of its mutual distances
-gives fixed distances and a relative equilibrium.
-Section~\ref{sec:no-dimension-three} excludes dimension three.
-In dimension two the closed momentum form and connected infinity
-divisor force the masses to be equal by
-Section~\ref{sec:surface-forces-equal-masses}. Their binary
-equations then exclude the surface in
-Section~\ref{sec:no-equal-mass-orbit-surface}.
-
-In dimension one, the equal-mass curve theorem applies at equal
-masses. The doubly and triply repeated families are covered in
-Sections~\ref{sec:doubled-mass-saari} and~\ref{sec:triple-mass-saari}.
-For the other mass patterns, every infinity point has two
-bounded complementary distances by
-Section~\ref{sec:generic-mixed-infinity}. One bounded partition at
-all poles implies rigidity by Section~\ref{sec:fixed-disjoint-pairs}.
-Section~\ref{sec:equal-index-cycle} excludes equal-frequency poles
-on any remaining curve. Section~\ref{sec:two-unequal-index-orientations}
-requires at least three $2:1$ orientations. For distinct masses the
-invariant ordering and the exact tie exclusions in
-Sections~\ref{sec:three-partition-tie},
-\ref{sec:finite-exception-saari}, and~\ref{sec:distinct-mass-exclusion}
-rule out this support. Section~\ref{sec:single-repetition-completion}
-does the same when exactly one pair of masses agrees. This
-exhausts the positive mass vectors.
-
-\section{Proof outline for the equal-mass theorem}
-
-Fix a collision-free planar solution with constant inertia, and take
-the complex algebraic closure of its squared distances. Dimension
-zero gives fixed distances and rigid rotation. The affine inertia
-hyperplane, the planar Gram determinant and the signed-distance
-degree bound leave only dimensions one, two and three.
-
-In dimension three the projected closure fills a component of the
-signed potential level. Every such component approaches a generic
-adjacent complex collision boundary, which the rescaled Newton
-equations exclude. Section~\ref{sec:no-dimension-three} gives the
-component argument for every positive mass vector.
-
-In dimension two the canonical momentum one-form is closed. The
-local boundary exclusions and connectedness of the pairing divisor
-force the three double-pair points and equality of the masses
-in Section~\ref{sec:surface-forces-equal-masses}. At equal masses
-the last infinity profiles at those points contradict the two
-binary equations in Section~\ref{sec:no-equal-mass-orbit-surface}.
-
-For a one-dimensional equal-mass closure, the normalized curve must
-have a simple coincident-center pole. Its fourth-order bounded-length
-corrections have opposite signs in the conservation laws and the
-relative Newton force. Section~\ref{sec:equal-mass-no-orbit-curve}
-gives the contradiction after the all-degree divisor reductions.
 
 \section{The derivative test}
 
@@ -29740,12 +29755,14 @@ exclusion at all three examples and a smaller projective problem for
 the exceptional shapes.
 
 \paragraph{Finite derivative conditions.}
-Scaling sets \(I=1\) on a constant-inertia orbit. The unresolved
-algebraic feasibility problem is then to impose the Gram and distance
-conditions, \(D^j I=0\) through a finite order, and
+Scaling sets \(I=1\) on a constant-inertia orbit. To test whether a
+particular derivative order of at least four suffices, impose the Gram
+and distance conditions, \(D^j I=0\) through that order, and
 \( (MI)(2MT)-M^2L^2>0\). On \(I''=0\) the last expression is
-\(M^2(IU-L^2)\), the shape-motion term. A real exclusion for this system
-would force rigid rotation for the masses covered by that exclusion.
+\(M^2(IU-L^2)\), the shape-motion term. If it is zero, the velocity
+is a common infinitesimal rotation by equality in Cauchy--Schwarz.
+The fourth derivative then forces centrality by the preceding
+rotation calculation.
 
 For four equal masses it suffices to exclude states whose positions are
 noncollinear and have no spatial symmetry. Any nonrigid trajectory has
@@ -29763,17 +29780,50 @@ the same sum. Thus nine order-two and four order-three tests suffice.
 The Singular export supplies these polynomial inequalities alongside the
 physical constraints.
 
-There is a finite set of derivatives sufficient to characterize
-constant inertia. Adjoin \(MI-M\) and successive derivatives of \(MI\)
-to the ideal of Gram rank and reciprocal equations. The ascending
-chain of ideals stabilizes in the polynomial ring, even with the masses
-retained as variables. Once the next derivative is in the current
-ideal, differentiation preserves the ideal. The Gram-minor equations
-have this property by the block congruence equation, and the reciprocal
-equations are invariant. At such a stabilization order the physical
-real zero set is invariant under the flow. This gives a finite exact
-test in principle, with the stabilization order and real exclusion
-still to be determined in the unrestricted problem.
+The ascending chain of ideals generated by $D(MI),\ldots,D^j(MI)$
+stabilizes in the polynomial ring, even with the masses retained as
+variables of zero derivative. Once the next derivative is in the
+current ideal, differentiating shows that all higher derivatives
+belong to it. On a physical orbit, analyticity then gives constant
+inertia, and the main theorem gives a relative equilibrium. This
+establishes a uniform order without computing the stabilization.
+
+\paragraph{An explicit upper bound.}\label{sec:finite-inertia-order}
+Fix the masses and work in a rotating orthonormal frame whose first
+axis points from body $4$ to body $1$. Let $x_b,y_b$ be the components
+of $q_b-q_4,v_b-v_4$ in this frame. Set $x_4=y_4=0$ and
+$x_1=(\ell,0)$ with $\ell>0$. The variables are $\ell,x_2,x_3$,
+the six components of $y_1,y_2,y_3$, and the six reciprocals $r_{ij}$.
+They give a polynomial flow in $17$ variables. Its angular rate is
+$\omega=r_{14}(y_1)_2$. With $J$ the quarter turn and $a_i$ the
+Newton acceleration expressed in the frame, the equations are
+\[
+ \dot\ell=(y_1)_1,\qquad
+ \dot x_b=y_b-\omega Jx_b\ (b=2,3),\qquad
+ \dot y_b=a_b-a_4-\omega Jy_b\ (b=1,2,3),
+\]
+\[
+ \dot r_{ij}=-r_{ij}^3(x_i-x_j)\cdot(y_i-y_j).
+\]
+Each $a_i=\sum_{j\ne i}m_j r_{ij}^3(x_j-x_i)$ has degree at
+most four. The reciprocal equations have degree at most five,
+which bounds the degree of the vector field. This chart covers
+collinear states because it uses only one nonzero separation.
+
+At an initial state with inertia $I_0$, the polynomial
+$P=\sum_{i<j}m_im_j|x_i-x_j|^2-MI_0$ has degree two and restricts
+to $M(I(t)-I_0)$ along the flow. Here the squared norm denotes the
+sum of coordinate squares, extended polynomially to complex variables.
+If the vector field vanishes at the initial state, the reduced
+solution is constant by uniqueness. Otherwise apply Binyamini's
+multiplicity estimate to the local complex trajectory. For ambient
+dimension $n$, vector field degree at most $\delta$ and polynomial
+degree at most $d>n-1$, a finite order of vanishing is bounded by
+$2^{n+1}(d+(n-1)(\delta-1))^n$~\cite[Corollary~1]{binyamini-multiplicity}.
+Here $n=17$, $\delta=5$ and the allowable degree bound $d=17$
+give $2^{18}81^{17}$. If the derivatives vanish through that order,
+the order of a nonzero germ would be strictly larger, so the inertia
+is constant. The main theorem proves the stated uniform upper bound.
 
 \section{A unit-distance chart and an orbit extremum condition}
 \label{sec:diameter-condition}
@@ -31202,6 +31252,11 @@ J. K. Lawson and C. Stoica,
 systems with symmetry}, Journal of Geometry and Physics 57 (2007),
 1247--1258.
 \href{https://doi.org/10.1016/j.geomphys.2006.10.003}{Published article}.
+\bibitem{binyamini-multiplicity}
+G. Binyamini, \emph{Multiplicity estimates: A Morse-theoretic approach},
+Duke Mathematical Journal 165 (2016), 95--128.
+\href{https://doi.org/10.1215/00127094-3165220}{Published article}.
+\href{https://arxiv.org/abs/1406.1858}{Author copy}.
 \bibitem{schmah}
 T. Schmah and C. Stoica, \emph{Saari's conjecture is true for generic
 vector fields}, Transactions of the American Mathematical Society
