@@ -66,6 +66,33 @@ def verify_equal_index_second_order():
             "Mixed derivative compatibility at equal indices")
 
 
+def verify_unequal_index_divisor_weights():
+    forcing, fast_inertia, slow_inertia = sp.symbols("GS I_A I_B", nonzero=True)
+    fast_matrix = sp.Matrix([[-3, -6], [-6, -11]])
+    fast_plus, fast_minus = fast_matrix.inv()*sp.Matrix([0, -forcing/fast_inertia])
+    fast_first = fast_inertia*(fast_plus+fast_minus)
+    slow_first = -forcing-fast_first
+    slow_plus = sp.Rational(3, 2)*slow_first/slow_inertia
+    slow_minus = -slow_first/(2*slow_inertia)
+    require(sp.expand(fast_first-forcing) == 0 and sp.expand(slow_first+2*forcing) == 0,
+            "The weighted bounded inertia has zero first derivative in the series")
+    require(sp.expand(slow_plus-slow_minus-fast_plus+forcing*(2/fast_inertia+4/slow_inertia)) == 0,
+            "The first relative corrections give the imaginary-part obstruction")
+
+    slow_crossing = sp.Symbol("GqT3")
+    slow_inverse = -3*slow_crossing
+    center_second = -(forcing*fast_plus+slow_crossing+3*slow_inverse)/8
+    fast_second, slow_second = sp.symbols("I_A2 I_B2")
+    total_inertia = fast_second+slow_second+center_second
+    potential = (-2*fast_second-slow_second/2+sp.Rational(3, 2)*fast_first**2/fast_inertia
+                 +sp.Rational(3, 8)*slow_first**2/slow_inertia
+                 -(forcing*fast_plus+slow_crossing+slow_inverse)/2)
+    solved = sp.solve((total_inertia, potential), (fast_second, slow_second))
+    expected = forcing**2*(1/(2*fast_inertia)+1/slow_inertia)
+    require(sp.expand(2*solved[fast_second]+solved[slow_second]-expected) == 0,
+            "The weighted bounded inertia has the stated second-order coefficient in all sign cases")
+
+
 def verify_matching_pair_mass_ratios():
     x, t = sp.symbols("x t")
     a, b, c, d, e, f = sp.symbols("a b c d e f")
@@ -194,6 +221,7 @@ if __name__ == "__main__":
     verify_complex_radius_phases()
     verify_equal_smaller_binary_responses()
     verify_equal_index_second_order()
+    verify_unequal_index_divisor_weights()
     verify_matching_pair_mass_ratios()
     verify_complementary_hierarchy()
     verify_complementary_projectors()
