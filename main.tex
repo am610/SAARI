@@ -19,6 +19,17 @@ planar Newtonian solution with constant moment of inertia about
 its center of mass is a relative equilibrium.
 
 \medskip
+\noindent Saari formulated the constant-inertia conjecture for the
+Newtonian $n$-body problem. Moeckel proved the three-body case in any
+Euclidean dimension, and Diacu, P\'erez-Chavela, and Santoprete proved
+the case of trajectories that stay collinear for any number of bodies.
+Lawson and Stoica treated a spatial four-body formulation under
+constancy of the reduced locked inertia tensor and of the locked
+inertia tensor applied to the initial generator of rotation. The theorem
+here uses only scalar inertia in the planar four-body problem.
+\cite{saari-reflections,moeckel,saari-collinear,lawson-stoica}
+
+\medskip
 \noindent A nonrigid solution would give an algebraic curve of signed
 distances after the exclusions of algebraic dimensions two and three.
 At every point at infinity four crossing lengths have poles and two
@@ -31088,12 +31099,35 @@ three-dimensional cluster layouts subject to minimum separation,
 mutual shading, and inter-satellite line-of-sight
 constraints~\cite{suncatcher,penotclusters}.
 
-One possible extension of the derivative method is to compute
-derivatives of the squared pairwise distances in Earth-centered
-relative-motion equations. With rigorous bounds on Taylor remainders,
-orbital perturbations, and initial-state uncertainty, these calculations
-could be used to certify minimum separations and maximum ranges for
-selected optical links throughout a prescribed coast interval.
+An orbit model for a spacecraft cluster must include Earth's gravity.
+Write $x_i$ for position in an inertial frame, $\bar x$ for the cluster
+center of mass, and $\rho_i=x_i-\bar x$. If $a_i^{\mathrm{ext}}$ is
+the external acceleration of spacecraft $i$, differentiation gives
+\begin{equation}\label{eq:external-virial}
+ I''=4T-2U+2\sum_i m_i\rho_i\cdot a_i^{\mathrm{ext}},
+ \qquad I=\sum_i m_i|\rho_i|^2,
+ \qquad T=\frac12\sum_i m_i|\dot\rho_i|^2.
+\end{equation}
+The mutual Newtonian potential $U$ is positive here. Internal forces
+contribute $-2U$ by homogeneity, and $\sum_i m_i\rho_i=0$ cancels
+the center-of-mass acceleration. For a smooth Earth gravity field $g$,
+the common acceleration $g(\bar x)$ cancels in the sum too. The first
+external contribution comes from the gravity gradient
+$Dg(\bar x)\rho_i$. The four-body theorem concerns the isolated
+Newtonian model, and the term in \eqref{eq:external-virial} identifies
+where the derivative equations change in the orbital model.
+
+Individual pair distances give more direct mission constraints than
+the cluster inertia. Their evolution starts with the exact identity
+\[
+ \frac{d^2}{dt^2}|x_i-x_j|^2
+ =2|\dot x_i-\dot x_j|^2+2(x_i-x_j)\cdot(\ddot x_i-\ddot x_j).
+\]
+Higher derivatives in an orbital force model, with rigorous bounds on
+Taylor remainders, perturbations, and initial-state uncertainty, could
+certify minimum separations and optical-link ranges over specified
+coast intervals. An orbital layout study would also need Sun and Earth
+line-of-sight geometry to enforce illumination and occultation limits.
 
 \newpage
 \appendix
@@ -31147,11 +31181,27 @@ E. J. Routh,
 of steady motion}, Proceedings of the London Mathematical Society
 6, 86--97.
 \href{https://doi.org/10.1112/plms/s1-6.1.86}{Published article}.
+\bibitem{saari-reflections}
+D. G. Saari, \emph{Reflections on the ``Saari conjecture'' and several
+new ones}, Discrete and Continuous Dynamical Systems S 1 (2008),
+653--665. \href{https://doi.org/10.3934/dcdss.2008.1.653}{Published article}.
 \bibitem{moeckel}
 R. Moeckel, \emph{A proof of Saari's conjecture for the three body
 problem in \(\mathbb{R}^d\)}, Discrete and Continuous Dynamical Systems S
 1 (2008), pages 631 to 646.
 \href{https://doi.org/10.3934/dcdss.2008.1.631}{Published article}.
+\bibitem{saari-collinear}
+F. Diacu, E. P\'erez-Chavela, and M. Santoprete,
+\emph{Saari's conjecture for the collinear $n$-body problem},
+Transactions of the American Mathematical Society 357 (2005),
+4215--4223.
+\href{https://doi.org/10.1090/S0002-9947-04-03606-2}{Published article}.
+\bibitem{lawson-stoica}
+J. K. Lawson and C. Stoica,
+\emph{Constant locked inertia tensor trajectories for simple mechanical
+systems with symmetry}, Journal of Geometry and Physics 57 (2007),
+1247--1258.
+\href{https://doi.org/10.1016/j.geomphys.2006.10.003}{Published article}.
 \bibitem{schmah}
 T. Schmah and C. Stoica, \emph{Saari's conjecture is true for generic
 vector fields}, Transactions of the American Mathematical Society
@@ -31196,7 +31246,8 @@ system design}, Joule (2026), article 102678.
 \bibitem{penotclusters}
 J. P\'enot and H. Balakrishnan,
 \emph{Designing dense satellite clusters for distributed space-based
-datacenters}, arXiv:2605.15335 (2026).
-\href{https://arxiv.org/abs/2605.15335}{Preprint}.
+datacenters}, AAS/AIAA Astrodynamics Specialist Conference (2026),
+paper AAS 26-754.
+\href{https://arxiv.org/abs/2605.15335v2}{Author copy}.
 \end{thebibliography}
 \end{document}
