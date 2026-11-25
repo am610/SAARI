@@ -39,8 +39,10 @@ def reciprocal_polynomials(t, first, second, row_difference, fast_weights, slow_
     second_fifth = (second_sum**2-second_product)*second_denominator+second_sum*second_numerator
     first_weighted_sum = (a+b)*first-a*row_difference
     second_weighted_sum = (a+b)*second-a*row_difference
-    first_difference = first_weighted_sum*first_denominator+difference
-    second_difference = second_weighted_sum*second_denominator+second_numerator
+    # (z+v)(a*z+b*v) = a*z**2+b*v**2+(a+b)*z*v.
+    # The last factor matters when the input weights are mass odds.
+    first_difference = first_weighted_sum*first_denominator+(a+b)*difference
+    second_difference = second_weighted_sum*second_denominator+(a+b)*second_numerator
     fifth = (x*second_product**2*first_fifth*second_difference
              +y*first_product**2*second_fifth*first_difference)
     return potential, fifth, t*first_product*second_product*shift
@@ -70,6 +72,13 @@ def verify_equal_index_polynomials():
     potential, fifth, _ = cycle_polynomials(t, r, s)
     require(potential.degree(t) == 12 and fifth.degree(t) == 17,
             "The two leading fraction equations have the stated degrees")
+
+    _, amplitude = ring("t", sp.QQ)
+    r, s = sp.QQ(2, 3), sp.QQ(3, 5)
+    odds = reciprocal_polynomials(amplitude, r-s*amplitude, r+amplitude, 1+r, (1, r), (1, s))
+    fractions = cycle_polynomials(amplitude*(1+s)/(1+r), r/(1+r), s/(1+s))
+    require(all(first.monic() == second.monic() for first, second in zip(odds, fractions, strict=True)),
+            "Normalizing the mass odds and rescaling the amplitude preserve the equations")
 
     for first, second in ((sp.Rational(1, 3), sp.Rational(1, 4)),
                           (sp.Rational(1, 6), sp.Rational(5, 8)),

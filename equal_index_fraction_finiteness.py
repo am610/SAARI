@@ -58,14 +58,13 @@ def integer_resultant(first, second, context):
                               for monomial, value in coefficients.items() if value})
 
 
-def verify_equal_index_fraction_finiteness():
-    context = fmpz_mpoly_ctx.get(("t", "r", "s"))
+def odds_polynomials(context):
     t, r, s = context.gens()
     first, second = r-s*t, r+t
     first_product, second_product = first*(first-1-r), second*(second-1-r)
     potential, fifth, denominator = reciprocal_polynomials(t, first, second, 1+r, (1, r), (1, s))
     shift = denominator//(t*first_product*second_product)
-    multiplier = s*second_product**2*(2*first-1-r)+first_product**2*(2*second-1-r)
+    multiplier = (1+r)*(s*second_product**2*(2*first-1-r)+first_product**2*(2*second-1-r))
     reduced_fifth = (fifth-multiplier*potential)//shift
     require(fifth == multiplier*potential+shift*reduced_fifth,
             "The smaller fifth polynomial has the same admissible roots with P")
@@ -86,13 +85,25 @@ def verify_equal_index_fraction_finiteness():
 
     supported = (mass_boundaries*(r-s)*(r*s-1)*(r**2-r+1)*(s**2-s+1)
                  *(s**2*cyclotomic(r)+r**2*cyclotomic(s)))
-    for name, other in (("critical", potential.derivative("t")), ("fifth", reduced_fifth)):
+    return potential, reduced_fifth, lead, supported
+
+
+def fraction_eliminants(context, cases=("critical", "fifth")):
+    potential, fifth, lead, supported = odds_polynomials(context)
+    for name in cases:
+        other = potential.derivative("t") if name == "critical" else fifth
         eliminant = integer_resultant(potential, other, context)
         if name == "critical":
             require(eliminant % lead == 0, "The derivative resultant contains the leading coefficient")
             eliminant = eliminant//lead
         reduced = strip_supported_factors(eliminant, supported)
         require(bool(reduced) and not reduced.is_constant(), f"The admissible {name} eliminant is nonconstant")
+        yield name, reduced
+
+
+def verify_equal_index_fraction_finiteness():
+    context = fmpz_mpoly_ctx.get(("t", "r", "s"))
+    for name, reduced in fraction_eliminants(context):
         _, factors = reduced.factor_squarefree()
         require(all(multiplicity == 1 for _, multiplicity in factors),
                 f"The {name} eliminant is square-free at the admissible mass odds")
