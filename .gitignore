@@ -6,3 +6,10 @@ __pycache__/
 /main.out
 /main.pdf
 /main.synctex.gz
+/manuscript/main.aux
+/manuscript/main.fdb_latexmk
+/manuscript/main.fls
+/manuscript/main.log
+/manuscript/main.out
+/manuscript/main.pdf
+/manuscript/main.synctex.gz

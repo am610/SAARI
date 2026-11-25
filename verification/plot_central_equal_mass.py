@@ -56,7 +56,7 @@ def plot(certificate, directory):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--certificate", type=Path, default=ROOT / "central_equal_mass_certificate.json")
-    parser.add_argument("--directory", type=Path, default=ROOT / "figures")
+    parser.add_argument("--directory", type=Path, default=ROOT.parent / "manuscript" / "figures")
     args = parser.parse_args()
     plot(json.loads(args.certificate.read_text()), args.directory)
 

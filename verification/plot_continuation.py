@@ -15,7 +15,7 @@ from plot_rectangles import BLUE, GREEN, INK, ORANGE, save_figure
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output-dir", type=Path, default=Path("figures"))
+    parser.add_argument("--output-dir", type=Path, default=Path(__file__).resolve().parents[1] / "manuscript" / "figures")
     args = parser.parse_args()
     root = Path(__file__).resolve().parent
     load = lambda name: json.loads((root / name).read_text())

@@ -12,6 +12,6 @@ python -m animations.animate_saari --output-dir /path/to/output
 
 The command writes 1920×1080 videos with on-screen captions, a PNG poster, and a JSON record of the numerical accuracy checks. Add `--preview` to render seven representative stills. Use `--ffmpeg /path/to/ffmpeg` to select an encoder from a separate environment.
 
-The rotating configuration is exact. The deforming example integrates the smaller velocity-ratio root in the [reversing-sector certificate](../central_triangle_reversing_certificate.json), scaled to unit initial inertia. Its first seven inertia derivatives vanish, while the eighth is positive. The script checks energy, angular momentum, center-of-mass drift, and numerical agreement under step refinement.
+The rotating configuration is exact. The deforming example integrates the smaller velocity-ratio root in the [reversing-sector certificate](../verification/central_triangle_reversing_certificate.json), scaled to unit initial inertia. Its first seven inertia derivatives vanish, while the eighth is positive. The script checks energy, angular momentum, center-of-mass drift, and numerical agreement under step refinement.
 
 The fixed-potential parallelogram sweep represents a family of shapes. The divisor diagrams label complex distance orders, and the conic is an illustrative real section of the parity argument. The axes use the paper's inward tick convention with reduced type sizes for the 16:9 multi-panel frame.

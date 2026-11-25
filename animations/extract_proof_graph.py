@@ -16,7 +16,7 @@ from collections import deque
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-TEX_PATH = ROOT / "main.tex"
+TEX_PATH = ROOT / "manuscript" / "main.tex"
 OUT_JSON = Path(__file__).resolve().parent / "proof_graph.json"
 OUT_HTML = Path(__file__).resolve().parent / "saari_dependency_graph.html"
 
@@ -96,7 +96,7 @@ def parse_main_tex(tex_path: Path):
             "id": nid,
             "kind": f"tex_{b['kind']}",
             "title": b["title"],
-            "file": "main.tex",
+            "file": tex_path.relative_to(ROOT).as_posix(),
             "start_line": b["start_line"],
             "end_line": b["end_line"],
             "line_count": b["end_line"] - b["start_line"] + 1,
@@ -112,8 +112,9 @@ def parse_main_tex(tex_path: Path):
 # 2. Parse Python scripts and audit files in the repository
 # ---------------------------------------------------------------------------
 def parse_python_and_audit(root: Path):
+    verification = root / "verification"
     py_files = sorted(
-        p for p in root.glob("*.py") if p.is_file() and p.name != "__init__.py"
+        p for p in verification.glob("*.py") if p.is_file() and p.name != "__init__.py"
     )
     py_modules = {p.stem: p for p in py_files}
     nodes = {}
@@ -149,11 +150,11 @@ def parse_python_and_audit(root: Path):
             "kind": "python",
             "title": doc_title,
             "short_label": p.name,
-            "file": p.name,
+            "file": p.relative_to(root).as_posix(),
             "line_count": line_count,
         }
 
-    audit_dir = root / "audit"
+    audit_dir = verification / "audit"
     if audit_dir.is_dir():
         for p in sorted(audit_dir.glob("*.sing")):
             text = p.read_text(encoding="utf-8", errors="replace")
@@ -163,7 +164,7 @@ def parse_python_and_audit(root: Path):
                 "kind": "singular",
                 "title": f"audit/{p.name}",
                 "short_label": p.name,
-                "file": f"audit/{p.name}",
+                "file": p.relative_to(root).as_posix(),
                 "line_count": len(text.splitlines()),
             }
 
@@ -787,7 +788,7 @@ canvas.addEventListener("mousemove", e => {
       `<div class="t-title">${hovered.title}</div>` +
       `<div class="t-meta">tier: ${hovered.tier.toUpperCase()} · type: ${hovered.kind} · ${hovered.line_count} lines</div>` +
       `<div class="t-sub">id: ${hovered.id}<br/>cited by: ${hovered.in_degree} · depends on: ${hovered.out_degree}` +
-      (hovered.start_line ? ` · main.tex:${hovered.start_line}–${hovered.end_line}` : "") +
+      (hovered.start_line ? ` · ${hovered.file}:${hovered.start_line}–${hovered.end_line}` : "") +
       `</div>`;
   } else {
     tooltip.style.display = "none";

@@ -1,8 +1,8 @@
 """Render a scientific animation of the equal-mass planar Saari proof.
 
 Run from the repository root with python -m animations.animate_saari.
-The inputs are central_triangle_reversing_certificate.json and the shape
-potential from plot_parallelogram_levels.py. The script integrates Newton's
+The inputs are the reversing-sector certificate and the shape potential
+in verification/. The script integrates Newton's
 equations, computes the geometric examples, and writes MP4 and WebM
 videos, a poster, and numerical diagnostics to --output-dir.
 --preview renders stills.
@@ -31,7 +31,7 @@ import numpy as np
 from scipy.integrate import solve_ivp
 from scipy.optimize import brentq
 
-from plot_parallelogram_levels import level_curve
+from verification.plot_parallelogram_levels import level_curve
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -77,7 +77,7 @@ def newton(_, state):
 
 
 def integrate_control():
-    certificate_path = ROOT / "central_triangle_reversing_certificate.json"
+    certificate_path = ROOT / "verification" / "central_triangle_reversing_certificate.json"
     controls = json.loads(certificate_path.read_text())["seventh_order_nonrigid_controls"]
     # The smaller r root gives a longer well-separated interval. Read the
     # exact quadratic, then evaluate its ingredients stably in double precision.
