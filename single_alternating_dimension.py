@@ -73,7 +73,34 @@ def verify_single_alternating_dimension():
             and compatibility.gcd(fourth_imaginary).is_constant(),
             "The third- and fourth-order mass conditions have no common hypersurface")
     print("Verified codimension at least two for the single alternating row.", flush=True)
+    return compatibility, fourth_real, fourth_imaginary
+
+
+def verify_single_repetition(equations):
+    context = fmpq_mpoly_ctx.get(("l", "b"))
+    mass, radius = context.gens()
+    denominator = radius**3*(1+3*mass**2)
+
+    def specialize(equation, numerator, supported):
+        degree = equation.degrees()[2]
+        result = sum(coefficient*mass**i*radius**j*numerator**k*denominator**(degree-k)
+                     for (i, j, k), coefficient in equation.to_dict().items())
+        while result:
+            common = result.gcd(supported)
+            if common.is_constant():
+                break
+            result = result//common
+        return result
+
+    for mass_product in (4+0*mass, 12*mass**2):
+        for numerator in (mass_product, denominator-mass_product):
+            supported = (mass*radius*(1+3*mass**2)*(4+radius**3)
+                         *numerator*(denominator-numerator)*(denominator-2*numerator))
+            first, second, third = [specialize(equation, numerator, supported) for equation in equations]
+            require(bool(first) and first.gcd(second).gcd(third).is_constant(),
+                    "A mixed repeated-pair cycle with one alternating row has a finite mass locus")
+    print("Verified finiteness for mixed repeated pairs with one alternating row.", flush=True)
 
 
 if __name__ == "__main__":
-    verify_single_alternating_dimension()
+    verify_single_repetition(verify_single_alternating_dimension())

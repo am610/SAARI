@@ -25,16 +25,15 @@ def strip_supported_factors(value, factors):
     return value
 
 
-def cleared_third_order_coefficients(signs, fix_imaginary_amplitude=False):
-    series = symbolic_unequal_index_series()
-    inertia = series.constraints(signs, 3)["inertia 3"]
-    field = sp.QQ.algebraic_field(sp.I, sp.sqrt(3)) if fix_imaginary_amplitude else series.ring.domain
+def cleared_inertia_coefficients(inertia, fix_imaginary_amplitude=False):
+    source_field = inertia.ring.domain
+    field = sp.QQ.algebraic_field(sp.I, sp.sqrt(3)) if fix_imaginary_amplitude else source_field
     polynomials, mass, radius, fraction = ring("l b e", field)
     phase = field.from_sympy(sp.I/sp.sqrt(3)) if fix_imaginary_amplitude else field.one
     entries = []
     for (center, q, qi, l, li, b, bi, e, ei, fi, ai, ti), coefficient in inertia.items():
         amplitude_power = q-qi
-        scalar = field.convert(coefficient, series.ring.domain)*phase**amplitude_power
+        scalar = field.convert(coefficient, source_field)*phase**amplitude_power
         if fix_imaginary_amplitude:
             b += amplitude_power
             amplitude_power = 0
@@ -57,7 +56,9 @@ def cleared_third_order_coefficients(signs, fix_imaginary_amplitude=False):
 
 
 def cleared_center_equation():
-    equations = cleared_third_order_coefficients((-1, 1), fix_imaginary_amplitude=True)
+    series = symbolic_unequal_index_series()
+    third = series.constraints((-1, 1), 3)["inertia 3"]
+    equations = cleared_inertia_coefficients(third, fix_imaginary_amplitude=True)
     require(set(equations) == {(0, 0), (1, 0)}, "Third-order inertia is affine in the center")
     constant, linear = equations[0, 0], equations[1, 0]
     polynomials = constant.ring
@@ -117,7 +118,8 @@ def verify_center_arithmetic():
 
 
 def verify_two_alternating_rows():
-    coefficients = cleared_third_order_coefficients((-1, -1))
+    series = symbolic_unequal_index_series()
+    coefficients = cleared_inertia_coefficients(series.constraints((-1, -1), 3)["inertia 3"])
     polynomials = coefficients[0, 1].ring
     mass, radius, fraction = polynomials.gens
     imaginary = polynomials.ground_new(polynomials.domain.from_sympy(sp.I))

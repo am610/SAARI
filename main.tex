@@ -12745,6 +12745,41 @@ label choices and algebraic
 change back to the mass
 ratios preserve this bound.
 
+There are only finitely many
+normalized mass vectors
+with exactly one repeated
+mass pair and a mixed
+bounded partition of
+this sign type. One slow
+mass equals one fast
+mass. In the above
+normalization put
+$D=\beta^3(1+3\ell^2)$.
+Then either $\eta$
+or $1-\eta$ equals
+$4/D$ or $12\ell^2/D$,
+according to which fast
+endpoint has the
+repeated mass. Substitute
+the four possibilities
+in the three necessary
+mass polynomials.
+The same verifier shows
+that their common
+divisor in the two
+remaining parameters
+is constant after
+inadmissible factors
+are removed. In
+particular $\eta=1/2$
+would give a triply
+repeated vector and
+is already excluded.
+The common affine
+zero set in two
+variables is therefore
+finite.
+
 \paragraph{A single opposite-sign row at a field-valued invariant.}
 Let $K$ be the field generated
 by the normalized masses. If an
@@ -12958,6 +12993,88 @@ so $u=2$ and $x=1$.
 This contradicts distinct
 fast masses in the rational
 case.
+
+\paragraph{Dimension of the two alternating row locus.}
+For arbitrary positive
+masses, two opposite-sign
+rows also require a mass
+locus of dimension at most
+one in the normalized
+three-dimensional mass
+space.
+
+First take $\eta\ne1/2$.
+Write $q^2=A/B$ for the
+resonance quotient, with
+$A=-\beta^2(1-i\lambda^3)$
+and $B=3(1+i\lambda^5)$.
+The center equation
+determines
+$C=-(U_0+V_0q)/P_0$,
+where $P_0,U_0,V_0$
+are mass polynomials
+after denominators are
+cleared. Put
+\[
+ T=U_0\bar P_0-\bar U_0P_0,
+ \qquad X=V_0\bar P_0,\qquad
+ Y=\bar V_0P_0 .
+\]
+The reality condition
+requires $T+Xq-Y\bar q=0$.
+Squaring twice gives the
+necessary mass polynomial
+\[
+ \big(T^2B\bar B+X^2A\bar B-Y^2\bar A B\big)^2
+             -4T^2X^2AB\bar B^2=0 .
+\]
+After the same center
+substitution, the
+fourth-order inertia
+equation reduces modulo
+$Bq^2-A$ to $M+Nq=0$
+after denominators are
+cleared. It therefore
+requires $BM^2-AN^2=0$.
+The exact check in
+\path{two_alternating_dimension.py}
+shows these two mass
+polynomials to be
+nonconstant and coprime
+after factors with no
+zeros in the admissible
+parameter range are
+removed. Their common
+locus has dimension
+at most one.
+
+For $\eta=1/2$, only
+two mass parameters
+remain. As in the
+alternating case of
+Section~\ref{sec:triple-mass-saari},
+take the resultant in
+$q$ of the second-order
+resonance and fourth-order
+inertia. Its polynomial
+in $C$ must have a root
+in common with its
+coefficient conjugate
+because $C$ is real.
+At the sample with
+masses $(1,1,1,4)$
+and the equal pair slower,
+these two polynomials
+have degree two and
+are coprime, as checked
+in \path{triple_mass_cycles.py}.
+Their resultant in $C$
+is therefore a nonzero
+algebraic mass condition
+on the two remaining
+parameters, whose zero
+set has dimension at
+most one.
 
 \paragraph{An exact exclusion and its persistence.}
 At masses $(1,1,4,4)$ the mixed pairing
@@ -13831,15 +13948,17 @@ It follows that the different-center
 case $(2n,2n)$ also requires a proper
 algebraic mass condition.
 
-\paragraph{Finitely many critical equal-index mass ratios.}
-For the critical alternative,
-there are only finitely many
-positive normalized mass vectors,
-up to relabeling.
-The one-equal-pair and the
-matched-ratio cases have
-already been excluded.
-For the other cases let
+\paragraph{Finitely many equal-index mass ratios at a counterexample.}
+Both equal-index alternatives
+are possible only at finitely
+many pairs of internal mass ratios.
+The matched-ratio cases
+have already been excluded.
+When one pair is equal
+the preceding exact test
+gives two candidate fractions
+for the other pair.
+For the remaining cases let
 $r,s\in(0,1)$ be the smaller
 to larger mass ratios within
 the two pairs, so $r\ne s$.
@@ -13873,26 +13992,37 @@ leading coefficient
 It is strictly positive
 on the admissible chart.
 
-The necessary nonreal
-critical root and its
+For the critical case the
+nonreal root and its
 conjugate are both multiple
-roots of $P$. Hence the
-Sylvester matrix for $P,P'$
-has rank defect at least
-two. Its determinant and
-both mass derivatives
-vanish there, because
-all its cofactors vanish.
-The discriminant of $P$
-has the same vanishing
-and derivative properties
-since the leading
-coefficient is nonzero.
+roots of $P$. For the
+fifth-power case they
+are common roots of $P$
+and $Q$. Subtracting a
+multiple of $P$ from $Q$
+and dividing by the
+numerator of the nonzero
+$k$ reduces the fifth-power
+polynomial's degree in
+$t$ to fourteen without
+changing admissible common
+roots. In each case the
+corresponding Sylvester
+matrix has rank defect
+at least two. Its determinant
+and both mass derivatives
+vanish because every
+cofactor vanishes.
+For the critical case
+we divide the determinant
+by the nonzero leading
+coefficient to use the
+discriminant.
 
 The exact computation
 in \path{equal_index_fraction_finiteness.py}
-checks that the discriminant
-is square-free after
+checks that both eliminants
+are square-free after
 removing factors supported on
 \[
 \begin{aligned}
@@ -13902,15 +14032,27 @@ removing factors supported on
  \qquad \Phi(x)=x^4-x^3+x^2-x+1 .
 \end{aligned}
 \]
+The verifier reconstructs
+the integer determinants
+from reductions modulo
+primes. The product of
+the absolute coefficient
+sums of the Sylvester rows
+bounds each determinant
+coefficient. A modulus
+larger than twice this
+bound determines all
+integer coefficients uniquely.
 The removed factors do
 not vanish at any
 admissible fraction pair.
 In particular
 $\Phi(x)=(x^5+1)/(x+1)>0$
 for $x>0$. Thus each
-critical fraction pair is
-a singular point of a
-reduced plane curve.
+allowed fraction pair
+is a singular point of
+one of two reduced plane
+curves over $\mathbb Q$.
 There are only finitely
 many such points, since
 in characteristic zero
@@ -13918,16 +14060,69 @@ no irreducible factor of
 a square-free polynomial
 can divide both of its
 partial derivatives.
-For each fraction pair
+For the critical alternative
 the polynomial $P$ gives
 finitely many leading
-ratios, and the choices
-of signed roots are finite.
+ratios at each fraction
+pair, and the choices of
+signed roots are finite.
 The real center constraint
 then gives at most one
 positive total mass ratio
 for each of these choices.
-This proves finiteness.
+Thus local critical
+cycles require finitely
+many normalized mass vectors.
+
+For either alternative the
+global counterexample
+condition also gives
+finitely many normalized
+mass vectors.
+Coinciding-center cycles
+would require the already
+settled doubly repeated
+family.
+Fix one of the finitely
+many internal fraction
+pairs and normalize the
+first pair total to one.
+Only the other pair's
+positive total varies.
+The equal-index value
+on the fixed partition
+must agree with the
+invariant candidate at
+some other bounded
+partition. These
+candidate values are
+algebraic functions
+of the varying total.
+As it tends to zero,
+the fixed partition's
+value tends to the
+positive value from
+its first pair, while
+each alternative partition
+has one body from each
+of the two pairs in
+both of its binaries.
+Its two $k$ values and
+hence its candidate
+invariants tend to zero.
+No equality is an
+identity, so each
+comparison can hold at
+only finitely many totals.
+All fractions and totals
+in this finite set are
+algebraic. Consequently,
+outside a finite set
+of algebraic normalized
+mass vectors, any
+counterexample must
+use unequal-index cycles
+at every infinity point.
 
 \section{Triply repeated masses at every positive ratio}
 \label{sec:triple-mass-saari}
