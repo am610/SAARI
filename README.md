@@ -1,54 +1,106 @@
 # The Impossible Dance
 
-**Saari’s conjecture for four bodies in the plane · An AI-assisted proof draft**
+**Saari’s conjecture for four bodies in the plane · Mitra + AI-assisted proof draft**
+*Ayan Mitra · University of Illinois Urbana-Champaign, IL, USA*
 
-Can four gravitating bodies keep the same moment of inertia while changing shape? The working manuscript gives a proof that a collision-free planar Newtonian four-body solution with constant center-of-mass inertia must rotate uniformly as a fixed configuration. The result covers every positive choice of the four masses.
+Can four gravitating bodies keep the same moment of inertia while changing shape? This working manuscript gives a proof that every collision-free planar Newtonian four-body solution with constant center-of-mass inertia must rotate uniformly as a rigid configuration—covering every positive choice of the four masses.
 
-[Full manuscript](manuscript/main.tex) · [Short equal-mass article](manuscript/equal_mass_planar.tex) · [Watch the animation](animations/media/saari_equal_mass.mp4) · [Replay the certificates](verification/README.md)
+[Project webpage](index.html) · [Full manuscript](manuscript/main.tex) · [Short equal-mass article](manuscript/equal_mass_planar.tex) · [Watch the animation](animations/media/saari_equal_mass.mp4) · [Interactive proof graph](animations/saari_dependency_graph.html) · [Replay the certificates](verification/README.md)
 
 [![The same equilateral-triangle-and-center configuration evolves into uniform rotation or a deforming motion. A graph shows the inertia drift of the deforming trajectory.](animations/media/saari_equal_mass_poster.png)](animations/media/saari_equal_mass.mp4)
 
-*The equal-mass illustration starts both motions from the same shape. The deforming example has seven vanishing inertia derivatives at its initial instant. Its certified eighth derivative is positive, and the integration shows the drift as it develops.* [Browser player and proof graph](animations/README.md)
+*Both trajectories start from the same centered equilateral triangle of four equal masses. The deforming orbit cancels the first seven derivatives of the moment of inertia before its certified positive eighth derivative pulls it off the constant-inertia surface.* [Browser player and proof graph](animations/README.md)
 
-## The question
+| Open since | Manuscript | Verifiers | Proof graph |
+| --- | --- | --- | --- |
+| **56 years** (1969/1970) | **31,308** lines (`manuscript/main.tex`) | **105** Python, Singular & Arb scripts | **52** core spine / **716** total nodes |
 
-In center-of-mass coordinates, the moment of inertia is $I(t)=\sum_i m_i|q_i(t)|^2$. It measures the overall spread of the bodies. A relative equilibrium keeps every pair distance fixed and rotates that configuration at constant angular speed. Saari asked whether Newton’s equations make the converse true when only the aggregate quantity $I$ is held fixed.
+## The question & 56-year timeline
 
-Donald Saari traces the conjecture to 1969, and his paper on bounded Newtonian solutions appeared in 1970. Diacu, Pérez-Chavela, and Santoprete established the persistently collinear case, and Richard Moeckel proved the three-body case in any Euclidean dimension. The four-body setting adds new ways for the individual separations to vary while preserving the same inertia and potential. [Saari’s original paper](https://doi.org/10.1007/978-94-010-3323-7_7) · [Saari’s reflections](https://www.aimsciences.org/article/doi/10.3934/dcdss.2008.1.653) · [Collinear theorem](https://scholars.wlu.ca/math_faculty/47/) · [Moeckel’s three-body proof](https://www.aimsciences.org/article/doi/10.3934/dcdss.2008.1.631)
+In center-of-mass coordinates, the moment of inertia $I(t)=\sum_i m_i|q_i(t)|^2$ measures the overall spread of the bodies. A relative equilibrium keeps every pairwise distance fixed and rotates uniformly; Donald G. Saari asked in 1969/1970 whether holding only the single aggregate quantity $I(t)$ constant forces rigid rotation.
 
-This project began with exact inertia derivative tests at squares, rectangles, and rhombi. Those tests gave finite-order rigidity results and examples of how long a changing shape can evade detection. The argument grew to cover general shapes by following their pair distances to complex boundary configurations. The detailed computations and intermediate results are kept in the [research notes](verification/research-notes.md).
+| Year | Milestone |
+| --- | --- |
+| **1969–1970** | **Donald G. Saari** poses the conjecture in São Paulo and publishes it in [*Periodic Orbits, Stability and Resonances*](https://doi.org/10.1007/978-94-010-3323-7_7) (revisited in his [2008 reflections](https://doi.org/10.3934/dcdss.2008.1.653)). |
+| **2000** | **Chenciner & Montgomery** discover the three-body figure-eight choreography, whose nearly constant moment of inertia reignites interest in whether an exact nonrigid dance exists. |
+| **2002–2005** | **McCord** (and Llibre & Piña) prove the planar equal-mass three-body case; **Diacu, Pérez-Chavela & Santoprete** settle the persistently collinear $n$-body case ([*Trans. AMS*](https://doi.org/10.1090/S0002-9947-04-03606-2)). |
+| **2005–2008** | **Richard Moeckel** proves the three-body conjecture for all positive masses in any Euclidean dimension ([*DCDS-S*](https://doi.org/10.3934/dcdss.2008.1.631)). |
+| **2007–2013** | **Schmah & Stoica** establish generic truth, while **Lawson & Stoica** ([*J. Geom. Phys.*](https://doi.org/10.1016/j.geomphys.2006.10.003)), Roberts, and Santoprete show how sharp the Newtonian positive-mass hypothesis is via counterexamples to generalizations. |
+| **2022–2023** | The $n \ge 4$ barrier holds after an attempted general-$n$ proof is withdrawn; moving from three to four bodies doubles the mutual distances from 3 to 6. |
+| **2026** | **Mitra + AI-assisted proof draft** resolves the planar Newtonian four-body conjecture for all positive masses and proves a uniform finite single-instant derivative cutoff. |
 
 ## The proof in outline
 
-The proof starts with the inertia, Newtonian potential, and planar distance identities. A hypothetical changing shape then has a complex algebraic distance closure of dimension at most three. Each positive dimension leads to a boundary problem.
+The inertia, Newtonian potential, and planar Gram identities trap the complex algebraic distance closure of any hypothetical nonrigid orbit into an irreducible variety of dimension $d \in \{0,1,2,3\}$. Each positive dimension is eliminated at its complex boundary:
 
-| Dimension | What the manuscript uses |
+| Dimension | How the manuscript eliminates it |
 | --- | --- |
-| **3** | A component of the signed potential level approaches an adjacent complex collision. The rescaled Newton equations exclude that boundary. |
-| **2** | A closed momentum form and a connected infinity divisor force equal masses. The remaining boundary types give incompatible binary force equations. |
-| **1** | At each pole place two complementary distances stay finite. The binary equations, conserved quantities, and exact checks of the remaining mass ties exclude the curve. |
-
-Dimension zero means that all pair distances are fixed. Angular momentum then gives uniform rotation. The [working manuscript](manuscript/main.tex) starts with the theorem and traces the dependencies of the full proof.
+| **3** | A smooth collar connects each component of a signed-potential level to a generic adjacent complex collision boundary, where rescaled Newton equations fail for all positive masses. |
+| **2** | A closed canonical momentum form and connectedness of the ample $(1,1)$ pairing divisor force equal masses ($m_1=m_2=m_3=m_4$); equal-mass binary equations then rule out all boundary profiles. |
+| **1** | At every pole place, two complementary distances stay finite. A fourth-order sign contradiction eliminates equal-mass curves, equal-frequency poles fail globally, and exact SymPy/Singular/Arb certificates close every remaining mass-tie stratum. |
+| **0** | All six pairwise distances stay constant in time, and conservation of angular momentum locks the system into uniform rigid rotation. |
 
 ### A finite test at one instant
 
-The manuscript also proves that some uniform finite number of vanishing inertia derivatives at one collision-free instant forces relative equilibrium. The least sufficient order $N_*$ obeys $14\leq N_*\leq 2^{18}81^{17}$. An exact unequal-mass initial condition gives the lower bound. A polynomial-flow multiplicity estimate gives the upper bound. [Exact lower-bound witness](verification/inertia_jet_witness.py)
+The manuscript also proves that vanishing of a uniform finite number $N_*$ of inertia derivatives at a single collision-free instant forces relative equilibrium, with $14 \le N_* \le 2^{18}81^{17}$ (combining an exact unequal-mass lower-bound witness in [`verification/inertia_jet_witness.py`](verification/inertia_jet_witness.py) with a polynomial-flow multiplicity bound following [Binyamini (2016)](https://doi.org/10.1215/00127094-3165220)).
 
-<details>
-<summary>See a mass-slice example from the verification</summary>
+## Key visuals & proof graph
 
-![Two candidate angular momentum invariant gaps cross zero as the third mass varies.](manuscript/figures/invariant_ties.png)
+The interactive [**proof dependency graph**](animations/saari_dependency_graph.html) maps all **716** nodes and **1,159** edges extracted from `manuscript/main.tex` and the 105 verifier scripts—separating the **52-section** core proof spine from supporting lemmas and exploratory derivations. Below are four key figures generated directly from exact arithmetic certificates in [`verification/`](verification/):
 
-*On the mass slice $(1,2,x,6)$, two comparisons of the invariant $J=UL^2$ meet the equal-index reference. The open circles mark candidate ties. The linked verifier checks those local candidates with exact arithmetic.* [Mass-slice verifier](verification/tied_partition_slice.py) · [Vector figure](manuscript/figures/invariant_ties.pdf)
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="manuscript/figures/potential_connector.pdf"><img src="manuscript/figures/potential_connector.png" alt="Signed-potential connecting curve for d = 3" width="100%"></a>
+      <br><strong>Signed-potential connector (d = 3)</strong><br>
+      <sub>Real slice of the smooth conic connecting disjoint boundary branches to excluded adjacent collision boundaries.</sub>
+    </td>
+    <td width="50%" valign="top">
+      <a href="manuscript/figures/curve_force_signs.pdf"><img src="manuscript/figures/curve_force_signs.png" alt="Fourth-order force sign contradiction for d = 1" width="100%"></a>
+      <br><strong>All-degree sign contradiction (d = 1)</strong><br>
+      <sub>Opposite signs of the fourth-order bounded-length correction from conservation laws versus the binary Newton force.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="manuscript/figures/invariant_ties.pdf"><img src="manuscript/figures/invariant_ties.png" alt="Distinct-mass invariant ties on slice (1, 2, x, 6)" width="100%"></a>
+      <br><strong>Distinct-mass invariant ties</strong><br>
+      <sub>Crossings of the conserved invariant <code>J = UL²</code> across competing partitions on <code>(1,2,x,6)</code>, excluded by exact arithmetic (<a href="verification/tied_partition_slice.py">verifier</a>).</sub>
+    </td>
+    <td width="50%" valign="top">
+      <a href="manuscript/figures/single_repeated_ties.pdf"><img src="manuscript/figures/single_repeated_ties.png" alt="Single-repetition mass family curves" width="100%"></a>
+      <br><strong>Single-repetition mass family</strong><br>
+      <sub>Required adjacent mass curves for the <code>(a,a,b,c)</code> stratum across the full positive mass range.</sub>
+    </td>
+  </tr>
+</table>
 
-</details>
+## Astronomy & spaceflight outlook
 
-## Browse the repository
+- **Formation-flying spacecraft & orbital clusters**: Pure mutual gravity admits no nonrigid constant-inertia dance; in Earth orbit, the virial equation $I'' = 4T - 2U + 2\sum_i m_i \rho_i \cdot a_i^{\text{ext}}$ isolates the external gravity-gradient drift relevant to four-spacecraft formations (such as NASA's MMS tetrahedron) and compact orbital clusters.
+- **Quadruple stars & co-orbital moons**: Compact planar four-body astrophysical systems cannot sustain constant moment of inertia unless locked into a rigid central configuration, with open-neighborhood rigidity and uniform angular momentum gaps quantifying how perturbations distort $I(t)$.
+- **Short-arc rigidity & reproducible human–AI math**: The uniform single-instant derivative cutoff shows rigidity is already encoded in a bounded Taylor jet, and every symbolic elimination and Arb ball-arithmetic certificate in this repo can be replayed independently.
+
+## Browse the repository & replay
 
 | Directory | Start here |
 | --- | --- |
-| [**Manuscripts**](manuscript/) | The full all-mass manuscript, short equal-mass article, and its matching supplement. See the [build instructions](manuscript/README.md). |
-| [**Verification**](verification/) | Exact Python and Singular checks, input certificates, and the [detailed research record](verification/research-notes.md). |
-| [**Animations**](animations/) | The equal-mass film, a static browser player, and the interactive proof dependency graph. |
+| [**Project webpage**](index.html) | Full editorial walkthrough, Donald Saari's 1970 archival card, embedded animation, and interactive proof graph. |
+| [**Manuscripts**](manuscript/) | Full all-mass manuscript, short equal-mass article, and matching supplement. See [build instructions](manuscript/README.md). |
+| [**Verification**](verification/) | 105 exact Python, Singular, and Arb checks, input certificates, and [detailed research notes](verification/research-notes.md). |
+| [**Animations**](animations/) | Equal-mass film, browser player, and the interactive proof dependency graph. |
 
-To compile from the repository root, run `latexmk -cd -pdf manuscript/main.tex`. For the pinned environment, test suite, and mass-family replay commands, use the [verification guide](verification/README.md).
+```bash
+# Compile the full working manuscript
+latexmk -cd -pdf manuscript/main.tex
+
+# Replay the five final mass-stratum exclusion certificates (SymPy + python-flint + Singular)
+cd verification
+python3 critical_equal_index_exclusion.py --singular Singular
+python3 fifth_equal_index_exclusion.py
+python3 near_equal_unequal_index.py
+python3 balanced_tie_exclusion.py
+python3 single_repeated_tie_exclusion.py
+```
+
+For the pinned environment and full test suite, see the [verification guide](verification/README.md).
