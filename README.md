@@ -1,6 +1,6 @@
 # Saari's conjecture for four bodies
 
-**The manuscript proves the planar Newtonian four-body Saari conjecture for generic positive masses and for all masses in an open neighborhood of equality.** Generic means outside a proper algebraic subset of the mass space. For every mass vector covered by either result, all collision-free solutions with constant moment of inertia are relative equilibria. The remaining cases lie on the exceptional algebraic subset outside the neighborhood of equality.
+**The manuscript proves the planar Newtonian four-body Saari conjecture outside a real algebraic set of dimension at most one in the three-dimensional space of positive mass ratios.** At every covered mass vector, all collision-free solutions with constant moment of inertia are relative equilibria, for every shape.
 
 The conjecture also holds for the doubly repeated family `(a,a,b,b)` at every positive ratio `b/a`. The [ratio verifier](doubled_mass_elimination.py) builds the Laurent coefficients with the ratio symbolic and checks the resulting polynomial eliminations with Singular.
 

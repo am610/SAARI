@@ -21,10 +21,11 @@ equality in the positive mass space.
 
 \medskip
 \noindent\textbf{Generic-mass theorem.}
-There is a proper real algebraic subset of the positive mass space
-outside which every collision-free planar Newtonian four-body solution
-with constant moment of inertia is a relative equilibrium.
-This holds for all shapes at each mass vector outside that subset.
+Normalize the positive masses to have sum one. There is a real
+algebraic exceptional subset of dimension at most one in this
+three-dimensional mass space. Outside it every collision-free
+planar Newtonian four-body solution with constant moment of inertia
+is a relative equilibrium, for every initial shape.
 The conjecture also holds for every mass vector in the doubly
 repeated family $(a,a,b,b)$ with $a,b>0$.
 It also holds for every triply repeated mass vector $(a,a,a,b)$
@@ -52,8 +53,9 @@ poles and two finite nonzero complementary distances. For generic
 masses the angular momentum
 identifies the same bounded pairs at every such point, so both
 distances are constant. Section~\ref{sec:generic-mass-saari} completes
-the proof from the two fixed disjoint distances. The remaining mass
-vectors lie in a proper algebraic subset.
+the proof from the two fixed disjoint distances. The invariant-tie
+hypersurfaces and their local cycle equations give the dimension
+bound on the remaining mass vectors.
 
 \medskip
 \noindent Direct real derivative tests also cover equal-mass rectangles
@@ -12113,6 +12115,225 @@ comparisons contain no tie.
 This supplies the stated
 finite mass range.
 
+\section{The exceptional mass set has codimension at least two}
+\label{sec:exceptional-mass-dimension}
+
+On the three-dimensional
+mass chart $\sum_i m_i=1$,
+all possible counterexample
+mass vectors lie in a real
+algebraic set of dimension
+at most one. We prove this
+by comparing the local cycle
+equations on each hypersurface
+of invariant coincidences.
+
+Start with four distinct
+masses. At least two different
+bounded partitions must occur
+on the curve. Two equal-index
+cycles cannot give this tie
+by the strict ordering of
+their three invariant values.
+Coinciding-center cycles are
+excluded for distinct masses.
+The tie then involves either
+one equal-index and one
+unequal-index cycle or
+two unequal-index cycles.
+
+\paragraph{The two tie polynomials.}
+Select one pair in each of
+the two partitions, selecting
+the faster pair for every
+unequal-index cycle.
+These two selected pairs
+share exactly one body.
+Relabel them as $12$ and $13$.
+Write $c=1$ for an equal-index
+choice and $c=2$ for an
+unequal-index choice, and
+write $d$ for the other choice.
+Define positive parameters
+by
+\[
+ t^3=\frac{cM_{12}}{M_{34}},
+ \qquad
+ u^3=\frac{dM_{13}}{M_{24}} .
+\]
+Set $D_t=t^3+c$, $D_u=u^3+d$,
+$D=D_tD_u$, $A=t^3D_u$ and
+$B=u^3D_t$. The four masses
+are then
+\[
+  \frac1D(x,A-x,B-x,D-A-B+x).
+\]
+If $p,q$ are the products
+of the corresponding mass
+numerators for $12$ and $34$,
+their invariant candidate is
+\[
+ \frac{(cp+tq)(p+tq)^2D_t}{c\,t^3D^6}.
+\]
+The same formula with $d,u$
+and the products for $13,24$
+gives the other value.
+These formulas also follow
+from the expansions in
+Section~\ref{sec:generic-mass-saari}.
+Clearing denominators defines
+a polynomial in $x,t,u$
+for each of $(c,d)=(1,2)$
+and $(2,2)$.
+
+Ignore the factors supported
+on the zero denominators.
+For $(2,2)$ also remove
+the factor $t-u$, since
+equal positive $t,u$
+would force $A=B$ and
+$m_2=m_3$. This leaves
+one polynomial for each
+tie type. The exact verifier
+\path{invariant_tie_hypersurfaces.py}
+checks irreducibility over
+$\mathbb Q$ and a smooth
+rational point on each
+polynomial. These properties
+imply absolute irreducibility:
+the Galois group permutes
+the absolute components
+transitively, so a rational
+point would lie on every
+component if there were
+several. It would then
+be singular. The two
+complex tie hypersurfaces
+are therefore irreducible.
+
+\paragraph{Local exclusion on the mixed tie hypersurface.}
+The two certified crossings
+of Figure~\ref{fig:invariant-ties}
+give positive points on the
+$(1,2)$ hypersurface.
+At either point both
+equal-index Sylvester
+determinants in
+Section~\ref{sec:equal-index-cycle}
+are nonzero for the
+reference partition.
+The necessary algebraic
+locus for that cycle
+therefore misses a
+complex neighborhood of
+the point on the tie
+hypersurface. In particular
+neither determinant vanishes
+identically on the
+irreducible hypersurface.
+Allowing either equal-index
+alternative cuts the
+possible tied mass locus
+to dimension at most one.
+
+\paragraph{Local exclusion on the two-unequal-index tie hypersurface.}
+In the nontrivial $(2,2)$
+polynomial, specialize
+$u=t$ and $x=t^3(t^3+2)/2$.
+This makes $m_1=m_2=m_3$
+and leaves the fourth
+mass free. The specialization
+has a factor with a real
+root in $(1.2603,1.2605)$,
+checked by exact rational
+opposite signs at the
+endpoints. On that interval
+$2<t^3<4$, so this point
+has four positive masses
+and the smaller pair's
+two masses are unequal.
+The other pair, the
+faster one for the first
+invariant, has equal
+masses. Although this
+point satisfies $t=u$,
+it lies on the nontrivial
+irreducible factor as well.
+
+At this triply repeated
+point the fast-equal
+eliminations of
+Section~\ref{sec:triple-mass-saari}
+exclude every complex
+$q,C$ in the first
+cycle's sign cases.
+This exclusion persists
+on a complex neighborhood
+in the mass chart.
+The third-order coefficient
+of $C$ stays nonzero.
+The nonuniform resonance
+bounds $q$ in a compact
+annulus, and in the
+uniform case the two
+extreme fourth-order
+coefficients provide
+the same bound since
+the slower masses
+are unequal. A sequence
+of solutions would then
+give a solution at the
+excluded triply repeated
+point. The two choices
+of the fast mass square
+root give conjugate equations
+at this real point and
+are both excluded nearby.
+
+The existence of a complex
+$q,C$ satisfying the
+necessary finite coefficient
+equations is a constructible
+condition on the tie
+hypersurface. It misses
+the complex neighborhood
+just established. A
+constructible dense subset
+of an irreducible complex
+variety contains a
+Zariski-open subset,
+which meets every nonempty
+complex open subset.
+Thus the constructible
+condition has proper
+algebraic closure within
+the hypersurface.
+Its dimension is at
+most one.
+
+\paragraph{Projection to mass space.}
+The rational change back
+from $x,t,u$ to the
+normalized masses cannot
+increase dimension. The
+finite choices of labels,
+indices and signs therefore
+give an algebraic exceptional
+set of dimension at most
+one for distinct masses.
+On each hyperplane of a
+single repeated pair,
+Section~\ref{sec:single-repetition}
+gives a proper algebraic
+exception within that
+two-dimensional chart.
+The doubly and triply
+repeated families are
+already settled at every
+positive ratio. Combining
+these cases proves the
+codimension bound.
+
 \section{A smaller cycle binary with equal masses}
 \label{sec:equal-smaller-cycle-binary}
 
@@ -12463,6 +12684,66 @@ The exact checks for all these
 identities with the mass parameters
 symbolic are in
 \path{general_cycle_coefficients.py}.
+
+\paragraph{Dimension of the single alternating row locus.}
+For arbitrary positive masses,
+the case of exactly one
+opposite-sign row requires
+two independent polynomial
+conditions on the three
+normalized mass parameters.
+In particular its algebraic
+mass locus has dimension
+at most one.
+
+Label the fast rows so that
+the first has opposite signs.
+The resonance forces
+$q=\pm i\beta/\sqrt3$.
+Neither choice restricts the
+normalization: exchanging
+the slow endpoints, reversing
+$\epsilon$, and conjugating
+changes the sign of $q$
+while restoring the chosen
+leading signed crossing roots.
+Thus take the positive imaginary
+choice and write $\lambda=\sqrt3\,\ell$.
+The normalized Newton
+coefficients then lie in
+$\mathbb Q(i\sqrt3)$ over the
+three real parameters
+$\ell,\beta,\eta$.
+
+The order-three and
+order-four inertia equations
+are affine in $C$.
+The imaginary part of the
+order-three coefficient of
+$C$ is nonzero, by the
+explicit inverse-cube formula.
+Since $C$ is real, solve
+that equation for $C$.
+The remaining third-order
+real equation and the
+two components of fourth-order
+inertia give necessary real
+polynomial equations after
+denominators are cleared.
+The exact check in
+\path{single_alternating_dimension.py}
+shows that the third-order
+equation is coprime to
+each fourth-order component
+after factors supported
+outside the positive
+parameter range are removed.
+The common zero set therefore
+has complex dimension at
+most one. The finite
+label choices and algebraic
+change back to the mass
+ratios preserve this bound.
 
 \paragraph{A single opposite-sign row at a field-valued invariant.}
 Let $K$ be the field generated
@@ -13080,6 +13361,162 @@ greatest common divisor must
 have degree at least two since
 its conjugate root is distinct.
 
+\paragraph{The center at a critical equal-index cycle.}
+The limiting inertias satisfy
+$L^2/U=I_A+I_B$. Since the real
+constant-inertia motion has
+$2T=U$, the angular momentum
+bound $L^2\le I U$ gives
+$C\ge0$ in the normalization
+$W^-(0)=1$, where
+$I=I_A+I_B+\mu C$.
+
+In the critical alternative
+all first-order binary and
+center corrections vanish.
+Use the time normalization
+with both indices two and
+write $a,b$ for the leading
+large coefficients, $r_A,r_B$
+for the limiting radii,
+and $a_{ij}$ for the signed
+leading crossing roots.
+Define
+\[
+ R=\sum_{i,j}m_i m_j a_{ij}^{-3},
+ \qquad
+ F=\sum_{i,j}\frac{m_i m_j}{a_{ij}}
+       \left(\frac{\alpha_i r_A^2}{a}
+                    -\frac{\beta_j r_B^2}{b}\right).
+\]
+The order-three inertia
+and potential impose
+\[
+ C R=\frac{15}{7}F .
+\]
+Indeed the critical derivative
+equations give
+$\sum m_i m_j \alpha_i/a_{ij}^3
+=\sum m_i m_j \beta_j/a_{ij}^3=0$.
+The second crossing square
+correction contains the
+second-order changes of the
+large coefficients, the
+center plus constant, and
+the leading small coefficients.
+Taking its signed inverse-cube
+weighted sum kills the large
+corrections by the critical
+equations and gives $CR-F$.
+The crossing potential
+at order three is
+$G(-CR+F)/2$. The center
+plus force has weighted
+coefficient $G(CR/2-3F/2)/\mu$,
+while the center minus
+force gives $W^-_3=GR/(9\mu)$.
+Thus the center inertia
+at order three is
+$G(CR/18+F/6)$.
+The internal potential
+coefficient is minus twice
+the internal inertia
+coefficient since the
+common squared frequency
+is four. The vanishing
+of both total coefficients
+therefore gives the stated
+identity. In particular
+if $R\ne0$, the complex
+ratio $F/R$ must be real
+and nonnegative.
+
+In fact $R\ne0$, and for each
+critical fraction pair and
+leading ratio the reality of
+$F/R$ determines at most one
+positive ratio of the two
+pair totals. To see this,
+write $t=b/a$ and let
+$\sigma_A,\sigma_B$ be
+the mass-weighted averages
+of $\alpha_i^2,\beta_j^2$
+within their pairs.
+The two critical derivative
+conditions make the inverse
+cube array have the form
+\[
+ a_{ij}^{-3}=c+d\alpha_i\beta_j,
+ \qquad c=\frac{R}{M_A M_B}.
+\]
+Indeed its two weighted row
+averages agree, and likewise
+its two weighted column averages.
+Here $d\ne0$. Otherwise the
+four distinct leading squares
+would all be cube roots of
+the same number, which gives
+at most three possibilities.
+Multiplying each inverse cube
+by its square and using the
+zero weighted means gives
+\[
+ \frac{F}{M_A M_B}
+ =-c(\sigma_A r_A^2+\sigma_B r_B^2)
+  +d\sigma_A\sigma_B
+       \left(r_A^2t+\frac{r_B^2}{t}\right).
+\]
+If $R=0$, the order-three
+identity requires $F=0$, so
+$t^2=-r_B^2/r_A^2$.
+Take $t$ positive imaginary
+by conjugation. In the square
+array $(A,B;A-1,B-1)$, the
+cubes of the ratios
+$A/(A-1)$ and $B/(B-1)$
+are the same positive real
+number, by the inverse cube
+array with $c=0$.
+Their imaginary parts have
+opposite signs, so the ratios
+are conjugate. This forces
+$s=1/2$, because the two
+lower squares have imaginary
+parts $-s\operatorname{Im}t$
+and $(1-s)\operatorname{Im}t$
+and the same real part.
+The critical case with one
+equal pair is excluded below.
+
+When $R\ne0$, the imaginary
+part of $F/R$ is a real
+linear function of the two
+squared radii. If both
+coefficients were zero, then
+$(d/c)t$ and $(d/c)/t$
+would both be real. As $t$ is
+nonreal, $t$ and $d/c$ would
+be purely imaginary. In
+each column the products
+\[
+  |a_{ij}^{\,2}|^3
+    \bigl(1+|d/c|^2\alpha_i^2\beta_j^2\bigr)
+\]
+would be constant in $i$.
+Here $|a_{ij}^{\,2}|^2=
+|a|^2(\alpha_i^2+\beta_j^2|\operatorname{Im}t|^2)$,
+so the product strictly increases
+with $\alpha_i^2$. The two
+absolute fast offsets would
+have to agree, again giving
+an equal pair. Thus the
+imaginary-part equation
+fixes at most one positive
+ratio $r_B^2/r_A^2$, and
+the common Kepler frequency
+fixes the corresponding ratio
+$M_B/M_A$.
+
 \paragraph{Rigidity at genuine ties between invariant candidates.}
 The mass slice $(1,2,x,6)$ contains
 two distinct points near
@@ -13393,6 +13830,104 @@ a Zariski-open set over $\mathbb C$.
 It follows that the different-center
 case $(2n,2n)$ also requires a proper
 algebraic mass condition.
+
+\paragraph{Finitely many critical equal-index mass ratios.}
+For the critical alternative,
+there are only finitely many
+positive normalized mass vectors,
+up to relabeling.
+The one-equal-pair and the
+matched-ratio cases have
+already been excluded.
+For the other cases let
+$r,s\in(0,1)$ be the smaller
+to larger mass ratios within
+the two pairs, so $r\ne s$.
+After a positive change of
+the leading ratio coordinate,
+the square array is
+\[
+ \begin{pmatrix}r-st&r+t\\-1-st&-1+t\end{pmatrix}
+\]
+and the fast and slow weights
+are proportional to $(1,r)$
+and $(1,s)$. The real
+polynomials above can be
+constructed in these mass
+coordinates with row
+difference $1+r$.
+Remove factors supported
+at zero crossing squares,
+zero $t$, or zero $k$,
+as well as mass factors
+that are nonzero on this
+open mass chart.
+The resulting $P$ still
+has degree twelve, with
+leading coefficient
+\[
+ \big((r-1)^2s^3+(r+1)^2\big)
+ \big((r+1)^2s^3+(r-1)^2\big)
+ (s^2-s+1)^2(r-1)^2s^4.
+\]
+It is strictly positive
+on the admissible chart.
+
+The necessary nonreal
+critical root and its
+conjugate are both multiple
+roots of $P$. Hence the
+Sylvester matrix for $P,P'$
+has rank defect at least
+two. Its determinant and
+both mass derivatives
+vanish there, because
+all its cofactors vanish.
+The discriminant of $P$
+has the same vanishing
+and derivative properties
+since the leading
+coefficient is nonzero.
+
+The exact computation
+in \path{equal_index_fraction_finiteness.py}
+checks that the discriminant
+is square-free after
+removing factors supported on
+\[
+\begin{aligned}
+ &rs(r-1)(s-1)(r+1)(s+1)
+   (r-s)(rs-1)(r^2-r+1)(s^2-s+1)\\
+ &\hspace{5em}\cdot\big(s^2\Phi(r)+r^2\Phi(s)\big),
+ \qquad \Phi(x)=x^4-x^3+x^2-x+1 .
+\end{aligned}
+\]
+The removed factors do
+not vanish at any
+admissible fraction pair.
+In particular
+$\Phi(x)=(x^5+1)/(x+1)>0$
+for $x>0$. Thus each
+critical fraction pair is
+a singular point of a
+reduced plane curve.
+There are only finitely
+many such points, since
+in characteristic zero
+no irreducible factor of
+a square-free polynomial
+can divide both of its
+partial derivatives.
+For each fraction pair
+the polynomial $P$ gives
+finitely many leading
+ratios, and the choices
+of signed roots are finite.
+The real center constraint
+then gives at most one
+positive total mass ratio
+for each of these choices.
+This proves finiteness.
 
 \section{Triply repeated masses at every positive ratio}
 \label{sec:triple-mass-saari}

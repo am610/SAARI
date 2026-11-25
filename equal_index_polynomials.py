@@ -14,14 +14,18 @@ from rectangle_pilot import require
 
 def cycle_polynomials(t, r, s):
     """Return squared potential, shared fifth-power, and denominator polynomials."""
-    a, b = 1-r, r
-    x, y = s, 1-s
-    first, second = r-s*t, r+y*t
-    first_product = first*(first-1)
-    second_product = second*(second-1)
+    first, second = r-s*t, r+(1-s)*t
+    return reciprocal_polynomials(t, first, second, 1, (1-r, r), (1-s, s))
+
+
+def reciprocal_polynomials(t, first, second, row_difference, fast_weights, slow_weights):
+    a, b = fast_weights
+    y, x = slow_weights
+    first_product = first*(first-row_difference)
+    second_product = second*(second-row_difference)
     weight_square = a**2+b**2
-    shift = (y**2*second_product*(weight_square*first-a**2)
-             -x**2*first_product*(weight_square*second-a**2))
+    shift = (y**2*second_product*(weight_square*first-a**2*row_difference)
+             -x**2*first_product*(weight_square*second-a**2*row_difference))
     difference = (4*a**2*b**2*first_product*second_product
                   *(x**4*first_product-y**4*second_product)-shift**2)
     potential = (difference**2
@@ -30,11 +34,13 @@ def cycle_polynomials(t, r, s):
     first_denominator = 4*a*b*y**2*shift*second_product
     second_denominator = 4*a*b*x**2*shift*first_product
     second_numerator = difference+2*shift**2
-    first_sum, second_sum = 2*first-1, 2*second-1
+    first_sum, second_sum = 2*first-row_difference, 2*second-row_difference
     first_fifth = (first_sum**2-first_product)*first_denominator+first_sum*difference
     second_fifth = (second_sum**2-second_product)*second_denominator+second_sum*second_numerator
-    first_difference = (first-a)*first_denominator+difference
-    second_difference = (second-a)*second_denominator+second_numerator
+    first_weighted_sum = (a+b)*first-a*row_difference
+    second_weighted_sum = (a+b)*second-a*row_difference
+    first_difference = first_weighted_sum*first_denominator+difference
+    second_difference = second_weighted_sum*second_denominator+second_numerator
     fifth = (x*second_product**2*first_fifth*second_difference
              +y*first_product**2*second_fifth*first_difference)
     return potential, fifth, t*first_product*second_product*shift
