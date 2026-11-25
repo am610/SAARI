@@ -1,18 +1,18 @@
 # Saari's conjecture for four bodies
 
-**The manuscript proves the planar Newtonian four-body Saari conjecture for every positive mass vector with four distinct masses, for every shape.** It also covers the doubly and triply repeated families. Any remaining exception belongs to a finite set of normalized mass vectors with exactly one repeated pair.
+**The manuscript proves the planar Newtonian four-body Saari conjecture for every positive mass vector and every collision-free shape.** Every solution with constant moment of inertia about its center of mass is a relative equilibrium.
 
 The conjecture also holds for the doubly repeated family `(a,a,b,b)` at every positive ratio `b/a`. The [ratio verifier](doubled_mass_elimination.py) builds the Laurent coefficients with the ratio symbolic and checks the resulting polynomial eliminations with Singular.
 
 The conjecture holds for triply repeated masses `(a,a,a,b)` at every positive ratio. The [equal-index](triple_equal_index_elimination.py) and [unequal-index](triple_mass_elimination.py) verifiers exclude all complex cycles in this family.
 
-Rigidity persists on an open neighborhood of every doubly or triply repeated vector. Within the single-repetition family `(a,a,b,c)`, it holds outside finitely many pairs of positive mass ratios.
+The [single-repetition certificate](single_repeated_tie_exclusion.py) covers every `(a,a,b,c)` mass vector. It checks the two necessary ties between invariant candidates and covers the full positive mass range. [The tie figure](figures/single_repeated_ties.pdf) shows the required adjacent mass in both cases.
 
 For distinct rational masses, any remaining counterexample requires a rational value of the conserved quantity `UL^2` shared by two different bounded partitions. This gives explicit cube conditions on their pair mass totals. The [equal-index verifier](equal_index_polynomials.py) tests the local cycle equations by real polynomial GCDs at specified rational mass fractions.
 
 The conjecture holds for all positive rational mass vectors with four distinct masses. The earlier [rational mass scan](rational_mass_scan.py) certifies the finite range with primitive integer mass total at most 18,000. The [tie verifier](tied_partition_slice.py) certifies rigidity at two genuine crossings of invariant candidates and in nearby mass space. [The paper figure](figures/invariant_ties.pdf) shows the two crossings.
 
-Every possible counterexample has only \(2:1\) cycles at complex infinity. With four distinct masses, its signed-distance curve has degree at most 80.
+A hypothetical nonrigid curve can have only \(2:1\) cycles at complex infinity. With four distinct masses, its signed-distance curve would have degree at most 80.
 
 Such a curve can use only two distinct bounded partitions. With the masses ordered as `a < b < c < d`, it must use both orientations on `ad|bc` and one orientation on either `ab|cd` or `ac|bd`. In particular, `ad/(a+d)^(1/3) = bc/(b+c)^(1/3)`.
 
@@ -24,7 +24,17 @@ The [critical equal-index certificate](critical_equal_index_exclusion.py) isolat
 
 The [fifth-power projection](fifth_equal_index_projection.py) isolates one internal mass-odds pair when neither bounded pair has equal masses. The [higher-order certificate](fifth_equal_index_exclusion.py) excludes every compatible total-mass ratio, including the cases with a repeated mass.
 
-The [working manuscript](main.tex) gives the proof through algebraic dimension, complex boundary geometry, and the binary Newton equations. The exact calculations below also record the finite-order results. At every nonsquare rectangle or rhombus of equal masses, no centered real planar velocity satisfies the first ten inertia conditions. At the square, the first four conditions force circular rigid rotation. The order-seven analytic determinant excludes an open dense subset of the joint shape and mass space.
+The [working manuscript](main.tex) gives the proof through algebraic dimension, complex boundary geometry, and the binary Newton equations. The final local exclusions can be replayed with SymPy, python-flint, and Singular.
+
+```bash
+python critical_equal_index_exclusion.py --singular Singular
+python fifth_equal_index_exclusion.py
+python near_equal_unequal_index.py
+python balanced_tie_exclusion.py
+python single_repeated_tie_exclusion.py
+```
+
+The exact calculations below also record the finite-order results. At every nonsquare rectangle or rhombus of equal masses, no centered real planar velocity satisfies the first ten inertia conditions. At the square, the first four conditions force circular rigid rotation. The order-seven analytic determinant excludes an open dense subset of the joint shape and mass space.
 
 The square, the rectangle with sides 6 and 8, the 11 shape survey, the continuous interval, and the isolated algebraic cases remain as independently checkable stages and controls. Some lower order candidates survive through the seventh or eighth derivative. The global argument includes every velocity branch and every singular linear case.
 

@@ -111,7 +111,7 @@ def translate_amplitude(coefficients, origin):
             for order in range(len(coefficients))]
 
 
-def rouche_separated(tested, other, scales=range(10, 55)):
+def rouche_separated(tested, other, scales=range(10, 55), excluded_disk=None):
     """Enclose each root of one polynomial in a disk avoiding the other."""
     degree = len(tested)-1
     if tested[-1].contains(0):
@@ -132,7 +132,9 @@ def rouche_separated(tested, other, scales=range(10, 55)):
                              for power, coefficient in enumerate(g[2:], start=2))
             fourth_tail = sum(abs(coefficient)*radius**power
                               for power, coefficient in enumerate(f[1:], start=1))
-            if abs(g[1])*radius > abs(g[0])+fifth_tail and abs(f[0]) > fourth_tail:
+            if (abs(g[1])*radius > abs(g[0])+fifth_tail
+                    and (abs(f[0]) > fourth_tail or
+                         (excluded_disk is not None and excluded_disk(origin, radius)))):
                 disks.append((origin, radius))
                 break
         else:

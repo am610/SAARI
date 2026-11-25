@@ -13,53 +13,24 @@
 \begin{document}
 \maketitle
 
-\noindent\textbf{Equal-mass theorem.}
-Every collision-free planar Newtonian solution of four equal positive
-masses with constant moment of inertia is a relative equilibrium.
-The same statement holds throughout an open neighborhood of
-equality in the positive mass space.
+\noindent\textbf{Theorem.}
+For every choice of four positive masses, every collision-free
+planar Newtonian solution with constant moment of inertia about
+its center of mass is a relative equilibrium.
 
 \medskip
-\noindent\textbf{Finite-exception theorem.}
-Normalize the positive masses to have sum one. There are at most
-finitely many positive normalized mass vectors at which a
-counterexample can occur. At every other mass vector, every
-collision-free planar Newtonian four-body solution with constant
-moment of inertia is a relative equilibrium, for every initial shape.
-The conjecture holds for every positive mass vector with
-four distinct masses. It also holds for every mass vector in the doubly
-repeated family $(a,a,b,b)$ with $a,b>0$.
-It also holds for every triply repeated mass vector $(a,a,a,b)$
-with $a,b>0$.
-There is an open neighborhood of both repeated mass families
-on which the conjecture holds. For masses $(a,a,b,c)$ it holds
-outside finitely many positive pairs of mass ratios. Any
-exception must therefore have exactly one repeated pair.
-
-\medskip
-\noindent The complex algebraic closure of the six squared distances
-has dimension at most three. A rescaled Newton balance and a
-degeneration of the signed potential level exclude dimension three
-for every positive mass vector. In dimension two the phase surface
-is isotropic. Its closed momentum one-form and the connected infinity
-divisor restrict the boundary to three double-pair types and force
-equality of the masses. The binary force equations exclude each of
-those types at equal masses. In dimension one, a required complex
-pole gives opposite signs for the same fourth-order length correction
-in the binary equation and the conservation laws. This excludes
-the whole equal-mass curve case in every degree. Uniform collision
-estimates and the equal-mass proof give the open neighborhood in
-Section~\ref{sec:near-equal-saari}. For all positive masses, every
-complex infinity point of a remaining curve has four common-order
-poles and two finite nonzero complementary distances. For generic
-masses the angular momentum
-identifies the same bounded pairs at every such point, so both
-distances are constant. Section~\ref{sec:generic-mass-saari} completes
-the proof from the two fixed disjoint distances. Every possible
-counterexample uses only $2:1$ binary frequencies at infinity.
-Divisor constraints, invariant ordering and the local binary equations
-reduce the remaining mass vectors to a finite set in
-Section~\ref{sec:finite-exception-saari}.
+\noindent A nonrigid solution would give an algebraic curve of signed
+distances after the exclusions of algebraic dimensions two and three.
+At every point at infinity four crossing lengths have poles and two
+complementary lengths have finite nonzero limits. If the bounded
+partition stays the same, the two lengths are constant and force
+rigidity. The local Newton equations and conservation laws exclude
+equal-frequency poles on a nonrigid curve. The remaining $2:1$ poles
+must share one value of the angular momentum invariant across
+different partitions. A divisor argument constrains the support of
+the curve, and invariant ordering restricts the possible mass ties.
+Exact polynomial and interval certificates exclude the remaining
+ties with distinct masses and with one repeated pair.
 
 \medskip
 \noindent Direct real derivative tests also cover equal-mass rectangles
@@ -137,6 +108,36 @@ necessary conditions at the largest pair separation and at the fastest
 change in squared separation. The latter selects a rank-two velocity
 chart on any nonrigid equal-mass orbit and excludes two continuous
 collinear families at that selection.
+
+\section{Proof of the theorem}
+\label{sec:proof-of-main-theorem}
+
+Fix a collision-free planar solution with constant inertia.
+Dimension zero of the algebraic closure of its mutual distances
+gives fixed distances and a relative equilibrium.
+Section~\ref{sec:no-dimension-three} excludes dimension three.
+In dimension two the closed momentum form and connected infinity
+divisor force the masses to be equal by
+Section~\ref{sec:surface-forces-equal-masses}. Their binary
+equations then exclude the surface in
+Section~\ref{sec:no-equal-mass-orbit-surface}.
+
+In dimension one, the equal-mass curve theorem applies at equal
+masses. The doubly and triply repeated families are covered in
+Sections~\ref{sec:doubled-mass-saari} and~\ref{sec:triple-mass-saari}.
+For the other mass patterns, every infinity point has two
+bounded complementary distances by
+Section~\ref{sec:generic-mixed-infinity}. One bounded partition at
+all poles implies rigidity by Section~\ref{sec:fixed-disjoint-pairs}.
+Section~\ref{sec:equal-index-cycle} excludes equal-frequency poles
+on any remaining curve. Section~\ref{sec:two-unequal-index-orientations}
+requires at least three $2:1$ orientations. For distinct masses the
+invariant ordering and the exact tie exclusions in
+Sections~\ref{sec:three-partition-tie},
+\ref{sec:finite-exception-saari}, and~\ref{sec:distinct-mass-exclusion}
+rule out this support. Section~\ref{sec:single-repetition-completion}
+does the same when exactly one pair of masses agrees. This
+exhausts the positive mass vectors.
 
 \section{Proof outline for the equal-mass theorem}
 
@@ -15972,6 +15973,188 @@ All determinant signs and disk inequalities are certified
 by ball arithmetic. This excludes the last required
 orientation and proves the conjecture for four distinct
 positive masses.
+
+\section{The single-repetition family}
+\label{sec:single-repetition-completion}
+
+Consider positive masses $(1,1,b,c)$ with $b,c,1$ distinct.
+Every possible pole of a nonrigid orbit curve has unequal
+indices by Section~\ref{sec:equal-index-cycle}. The two mixed
+partitions each have the pair values $k(1,b)$ and $k(1,c)$,
+which are distinct. Each mixed partition therefore allows at
+most one orientation at the fixed invariant value. Since two
+orientations cannot support the curve, the partition containing
+the equal pair must also occur. A mixed partition must occur
+as well, by the fixed-pair theorem.
+
+Label $b$ so that $(1,b)$ is the faster pair at a mixed pole.
+There are two cases, according as the faster pair on the
+partition containing the equal masses is $(b,c)$ or $(1,1)$.
+In the first case $b>1$. In the second case $c<1$.
+To see this, order the masses and use the maximum orientation
+formula of Section~\ref{sec:three-partition-tie}. When the
+equal masses are the smallest or largest two, this maximum is
+strictly greater on the partition containing the equal pair
+than on a mixed partition. The lower orientation must therefore
+be used there. When the two middle masses agree, the maximum
+is strictly greater on the mixed partitions, so their faster
+pair is the one containing the larger of $b,c$. The ordering
+of the maxima follows again from the sums of $k$, the products
+of $k$, and the nested pair-value intervals. The strict
+sum comparisons follow by integrating $k_{12}>0$ between
+each of $b,c$ and $1$.
+
+\paragraph{A one-parameter tie in each case.}
+Write $u=b,r=c$ in the first case and $u=c,r=b$ in the second.
+For each fixed remote mass $r$, the tie places $u$ close to $1$.
+Let
+\[
+ H(u,r)=\frac{k(u,r)-k(u,1)}{r-1},\qquad
+ \rho(u,r)=\frac{H(u,r)}{H(1,r)}.
+\]
+Its continuous value at $r=1$ is $k_2(u,1)$.
+For work on intervals, use the identity
+\[
+ H(u,r)=
+ \frac{u^3\bigl(u(r^2+r+1)+r(r+1)\bigr)}
+ {(u+r)(u+1)\bigl(k(u,r)^2+k(u,r)k(u,1)+k(u,1)^2\bigr)} .
+\]
+This follows by factoring the difference of the cubes of the
+two pair values. The expression is positive and has no
+singularity at $r=1$.
+
+Define $P,Q$ as points in the two pair-value coordinates of
+$F$, with $P$ from the partition containing the equal pair and
+$Q$ from the mixed partition. In the first case they are
+\[
+ P=(k(u,r),k(1,1)),\qquad Q=(k(1,u),k(1,r)).
+\]
+In the second case they are
+\[
+ P=(k(1,1),k(u,r)),\qquad Q=(k(1,r),k(1,u)).
+\]
+Let $\overline{F_x},\overline{F_y}$ be the averages of the two
+partial derivatives along the segment from $P$ to $Q$.
+Using the difference of $F$ along that segment and the
+definition of $H$, the tie imposes $\rho=R$, where
+$R=\overline{F_y}/\overline{F_x}$ in the first case and
+$R=\overline{F_x}/\overline{F_y}$ in the second.
+
+The logarithmic derivative of $k_2(u,t)=u^{2/3}L(t/u)$
+with respect to $u$ lies between $2/3$ and $2$ when multiplied
+by $u$. This follows from $L$ decreasing and
+$-wL'(w)/L(w)<4/3$. Integrating in $t$ between $1$ and $r$,
+in either order, gives $\rho_u\ge 2\rho/(3u)$,
+$\rho\ge u^{2/3}$ for $u\ge1$, and
+$u^2\le\rho\le u^{2/3}$ for $u\le1$.
+The coefficient bound $F_y/F_x\le A/3<1.05$ from
+Section~\ref{sec:three-partition-tie} holds also for the
+averaged derivatives. Therefore $1<u<1.076$ in the
+first case and $1/1.076<u<1$ in the second.
+
+Here $R$ is a weighted average of
+$A/3,B/A,3/B$ in the first case and of their reciprocals
+in the second. The spread in either set is below $0.107$.
+The weights are multiples of the averages of $x^2,xy,y^2$
+on the segment. One coordinate varies with $u$ with
+logarithmic derivative below $1/u$ at both endpoints
+and the other is fixed. The logarithmic derivatives of these
+weights lie in $[0,2/u]$. Hence $|R_u|<0.214/u$.
+This shows that $\rho-R$ strictly increases with $u$.
+Its derivative is greater than $0.42$ in the first case
+and $0.36$ in the second on the preceding intervals.
+
+At $u=1$ the segment interchanges its endpoints' two
+coordinates. With $s=k(1,r)/k(1,1)$, the difference of
+the averaged derivatives after dividing by $k(1,1)^2$
+is $(B-A)s$. Each average is at least $3(s+1)^2$
+in the same units. Therefore
+$|\rho(1,r)-R(1,r)|\le(B-A)/12<0.0021$.
+The derivative bounds shrink the range to
+$1<u<1.006$ in the first case and $0.994<u<1$ in the
+second. For each interval of remote masses, strict
+endpoint signs for $\rho-R$ enclose the adjacent mass
+at any tie.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=.94\linewidth]{figures/single_repeated_ties.pdf}
+\caption{The adjacent mass $u$ required by each single-repetition
+invariant tie as the remote mass $r$ varies, with the repeated mass
+set to one. The legend gives the faster pair on the partition
+containing the repeated pair. The curves solve the normalized
+invariant equation at sample masses, with the continuous divided
+difference used at $r=1$. Shading marks the ranges covered by the
+endpoint estimates. The proof uses interval checks on the full
+positive range. The figure is generated by
+\texttt{plot\_single\_repeated\_ties.py}.}
+\label{fig:single-repeated-ties}
+\end{figure}
+
+\paragraph{Excluding the required pole.}
+In the first case test the faster mixed pair $(1,u)$
+with the slower pair $(1,r)$. In the second case test the
+faster pair $(1,1)$ with the slower pair $(u,r)$.
+Complex conjugation exchanges the two choices of first
+signed root in the second row, so the four within-row sign
+patterns suffice in the real mass parameters.
+Write these as $(1,p)$ and $(q_0,r)$ respectively, so
+$1\le p\le1.006$ and $0.994\le q_0\le1$ in both cases.
+Then $\lambda=\sqrt p$ and
+$\beta^3=4(q_0+r)/(1+p)$.
+In the small remote mass region keep the slower endpoints
+in that order and use $t=\eta=r/(q_0+r)$ with
+$\gamma=\beta$. For $r\le2^{-9}$ this gives $t<0.003$.
+In the large remote mass region exchange the slower
+endpoints and take $t=\eta^{1/3}$ with
+$\eta=q_0/(q_0+r)$ and $\gamma=\beta t$.
+For $r\ge2^{20}$ this gives $t<0.01$.
+Both endpoint parameter boxes satisfy
+$1\le\lambda\le1.003$ and $1.255\le\gamma\le1.263$.
+
+For uniform signs substitute these parameters into the
+degree-six and degree-eight amplitude equations.
+In the small mass region use Rouch\'{e} circles
+$|q|=(3/10)t^{31/24}$ and $|q|=6t^{-31/24}$.
+In the large mass region use
+$|q|=t^{31/16}/4$ and $|q|=10t^{-31/8}$.
+The degree-three term of the order-four equation
+dominates on both circles. The constant and leading
+terms of the order-five equation dominate on the
+smaller and larger circle respectively. Factoring
+each coefficient by its first power of $t$ gives
+strictly positive powers in the other-term ratios.
+The interval bounds at the endpoint thresholds
+prove the inequalities uniformly. The annulus again
+contains all roots of the order-five polynomial
+and no root of the order-four polynomial.
+
+For nonuniform signs the resonance fixes the amplitude
+up to sign. In the small mass region use the scaled
+center $t^2 C$. In the large mass region use $t^6C$ and
+the amplitude $tq$. Factoring common powers of $t$
+leaves the affine center determinant bounded away
+from zero for both phases on each endpoint box.
+
+On the compact interval $[2^{-9},2^{20}]$ use the
+enclosures of the invariant tie above. The exact Newton
+coefficients give the nonuniform determinant tests and
+uniform root disks in each box. When a uniform root disk
+does not separate the two polynomials, the third-order
+equation on that disk determines the center. The disk
+is excluded if $C$ is nonreal or its real enclosure
+forces $I_{A,0}+I_{B,0}+\mu C<0$. These two
+conditions exclude a physical pole with positive real
+moment of inertia. If the center bound leaves a disk,
+the sixth-order inertia coefficient tests its remaining
+possibilities. A nonuniform phase for which the affine
+determinant can vanish is checked at order five after
+solving the third equation for the center. The enclosure and sign checks,
+including the endpoint proofs, are performed by
+\path{single_repeated_tie_exclusion.py}.
+They exclude both cases for every positive remote mass.
+Thus the single-repetition family also has no
+nonrigid constant-inertia orbit.
 
 \section{The indices at coinciding-center cycles}
 \label{sec:coinciding-center-indices}

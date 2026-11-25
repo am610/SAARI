@@ -156,16 +156,16 @@ def enclose_model(model, orders, centers, parameters):
     return {key: value*mass**orders[key] for key, value in result.items()}
 
 
-def dominance(coefficients, orders, target, exponent, scale, endpoint):
-    """Verify monomial dominance on |q|=scale*lambda^(exponent/12)."""
+def dominance(coefficients, orders, target, exponent, scale, endpoint, denominator=12):
+    """Verify monomial dominance on a circle scaled by a parameter power."""
     total = arb(0)
     for (q, c), value in coefficients.items():
         require(c == 0, "The uniform coefficients are independent of the center")
         if q == target:
             continue
-        gap = 12*(orders[q, c]-orders[target, c])+exponent*(q-target)
+        gap = denominator*(orders[q, c]-orders[target, c])+exponent*(q-target)
         require(gap > 0, "The other terms have higher lambda valuation on the circle")
-        total += abs(value).upper()*scale**(q-target)*endpoint.root(12)**gap
+        total += abs(value).upper()*scale**(q-target)*endpoint.root(denominator)**gap
     return total < abs(coefficients[target, 0]).lower()
 
 

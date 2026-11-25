@@ -56,8 +56,14 @@ class BinaryCycleSeries:
     def product_coefficient(self, left, right, order):
         return self.reduce_laurent(sum(left[k]*right[order-k] for k in range(order+1)))
 
+    def normalized_square(self, value):
+        return value == self.ring.one
+
+    def off_diagonal(self, index):
+        return -sp.Rational(3, 2)*index**2
+
     def inverse_cube(self, square):
-        require(square[0] == self.ring.one, "The squared distance has been normalized to one")
+        require(self.normalized_square(square[0]), "The squared distance has been normalized to one")
         coefficients = [self.ring.one]
         for j in range(1, len(square)):
             derivative = sum((2*j+k)*square[k]*coefficients[j-k] for k in range(1, j+1))
@@ -135,7 +141,7 @@ class BinaryCycleSeries:
                 inverse_constants = ((inverse_p, p), (q_inverse, q*self.inverse_radius**2))[pair]
                 f, g = (self.reduce_laurent(force*inverse) for force, inverse
                         in zip(forces[pair], inverse_constants, strict=True))
-                off_diagonal = -sp.Rational(3, 2)*index**2
+                off_diagonal = self.off_diagonal(index)
                 a = -order*(order-2*index)+off_diagonal
                 d = -order*(order+2*index)+off_diagonal
                 if order == index:
