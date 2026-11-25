@@ -15354,14 +15354,14 @@ repeated theorem.
 This proves the
 assertion.
 
-\section{Mass ratios required by a tie across all three partitions}
+\section{No unequal-index invariant tie across all three partitions}
 \label{sec:three-partition-tie}
 
 Let the four masses be distinct, and write them in increasing order
-as $a<b<c<d$. If the same value of $UL^2$ is attained by an
-unequal-index cycle candidate on each of the three bounded
-partitions, then $d/a<1.004$. This bound uses only the invariant
-values and includes both orientations of every partition.
+as $a<b<c<d$. No value of $UL^2$ is attained by an unequal-index
+cycle candidate on each of the three bounded partitions. The proof
+uses only the invariant values and includes both orientations of
+every partition.
 
 Write $k(u,v)=uv/(u+v)^{1/3}$. For an oriented partition with
 fast and slow pair values $x$ and $y$, respectively, its invariant
@@ -15420,6 +15420,82 @@ and $h<1.017$. A second substitution gives $R(h)<1.002601$,
 which implies $\rho<1.004$. All decimal bounds here are
 rational inequalities, obtained by cubing the positive
 quantities when comparing to a cube root.
+
+By homogeneity we can therefore take all four masses in
+$[1,1.004]$. Define the divided difference of two oriented
+candidates by
+\[
+ D(u,v;s,t)=\frac{F(k(u,s),k(v,t))-F(k(u,t),k(v,s))}{s-t}.
+\]
+For $s\ne t$ this is the integral from $0$ to $1$ of
+\[
+ G(u,v,w,z)=F_x(k(u,w),k(v,z))\,k_2(u,w)
+             -F_y(k(u,w),k(v,z))\,k_2(v,z),
+\]
+where $w=t+\theta(s-t)$ and $z=s-\theta(s-t)$. The integral
+defines a smooth extension to $s=t$.
+On the box $[1,1.004]^4$ the partial derivative bounds are
+\[
+ G_u>4,\qquad G_v<-4,\qquad |G_w|<3,\quad |G_z|<3 .
+\]
+To check them, direct differentiation of $k$ gives
+\[
+ \begin{aligned}
+ k_1(u,w)&=\frac{w}{(u+w)^{1/3}}-\frac{k}{3(u+w)},\qquad
+ k_{12}(u,w)=\frac{2}{3(u+w)^{1/3}}+\frac{4k}{9(u+w)^2},\\
+ k_{22}(u,w)&=-\frac{2u}{3(u+w)^{4/3}}+\frac{4k}{9(u+w)^2}.
+ \end{aligned}
+\]
+Using $1.259<(u+w)^{1/3}<1.262$ gives
+$k\in[0.79,0.81]$, $k_1,k_2\in[0.65,0.68]$,
+$k_{12}\in[0.60,0.64]$, and $k_{22}\in[-0.19,-0.16]$.
+For $x=k(u,w)$ and $y=k(v,z)$ the formula for $F$ then gives
+$F_x,F_y\in[7.7,8.3]$ and
+$F_{xx},F_{xy},F_{yy}\in[9.7,10.3]$.
+With $p=k_2(u,w),q=k_2(v,z)$, both
+$F_{xx}p-F_{xy}q$ and $F_{xy}p-F_{yy}q$ have absolute value
+less than $0.7$. For instance
+$G_u=(F_{xx}p-F_{xy}q)k_1(u,w)+F_x k_{12}(u,w)$
+and $G_w=(F_{xx}p-F_{xy}q)p+F_x k_{22}(u,w)$,
+which prove the stated bounds along with the derivatives
+on the other pair. Integrating gives $D_u>4$,
+$D_v<-4$, and $|D_s|,|D_t|<3$.
+
+Equality of the smaller first and second candidates means
+$D(d,a;c,b)=0$. If $k(a,d)\ge k(b,c)$, the difference
+between the smaller second and third candidates is
+$(b-a)D(d,c;b,a)$. In moving from $(d,a;c,b)$ to
+$(d,c;b,a)$ the increase in $v$ equals the sum of the
+decreases in $s,t$. The derivative bounds give
+$D(d,c;b,a)<D(d,a;c,b)=0$.
+If $k(a,d)\le k(b,c)$, the candidate difference is instead
+$(d-c)D(b,a;d,c)$. The decrease in $u$ from the initial
+tuple equals the sum of the increases in $s,t$, so again
+$D(b,a;d,c)<0$. Thus the smaller third candidate exceeds
+the common value of the first two, which proves the exclusion.
+
+Together with Section~\ref{sec:two-unequal-index-orientations},
+this leaves a single arrangement for a counterexample with
+distinct masses and exclusively unequal indices. Its poles use
+two distinct bounded partitions. Both orientations must occur
+on $ad|bc$, and one orientation on one of the other partitions.
+Indeed the invariant can coincide for both orientations of a
+partition only when its two $k$ values agree. The pair values are
+strictly unequal on $ab|cd$ and on $ac|bd$ by monotonicity.
+
+There is an arithmetic consequence. For four distinct masses,
+let $K$ be the field generated over $\mathbb Q$ by their normalized
+ratios. Each candidate at a cross-partition tie belongs to $K$,
+as proved in Section~\ref{sec:generic-mass-saari}.
+At the required doubly oriented partition, $k_A=k_B$, the candidate
+is $k_A^3(2+A+B)$. The factor $k_A^3$ belongs to $K$.
+If $\sqrt[3]{2}\notin K$, its degree over $K$ is three because
+$K\subset\mathbb R$, so $2+A+B\notin K$. Hence every counterexample
+with four distinct masses in such a field requires an equal-index
+cycle. Section~\ref{sec:equal-index-cycle} restricts these
+exceptions to a finite set. In particular, among distinct rational
+mass vectors there are at most finitely many possible exceptions,
+up to overall mass scaling.
 
 \section{The indices at coinciding-center cycles}
 \label{sec:coinciding-center-indices}
