@@ -24,20 +24,21 @@ Ayan Mitra\\[4pt]
 \linenumbers
 
 \begin{abstract}
-Artificial intelligence has aided mathematical discovery by identifying
-patterns and searching for executable constructions\citep{davies2021,romeraparedes2024}.
-A proof of a continuous dynamical statement poses a different validation
-problem because it mixes exact computations with arguments about every
-possible trajectory. Here we document an AI-assisted investigation of
-Saari's constant-inertia conjecture\citep{saari1970} for four equal
-gravitating masses in a plane. We record how a global boundary argument
-replaced an unresolved elimination route, how symbolic computations were
-converted into replayable certificates, and how targeted criticism exposed
-unstated hypotheses in the analytic text. Exact replays recover two
-eliminants of degrees 3,220 and 3,412 and check the divisions that make
-their coprimality meaningful. The case study gives a concrete record of
-the different evidence needed for the mathematical argument, the
-computer-assisted steps and their review.
+In 1970, Donald Saari asked whether gravitating bodies can change shape
+while keeping their moment of inertia about the centre of mass
+constant\citep{saari1970}. Fifty-six years later, we used AI to solve the
+planar four-body case with equal masses. The proof shows that any
+collision-free motion satisfying this condition must be a rigid rotation. In
+one of the main cases, OpenAI Codex developed a geometric argument about
+forces near collision after direct algebraic elimination stalled. It also
+helped turn symbolic computations into exact checks that other researchers
+can replay. The result adds a case from celestial mechanics to recent
+AI-driven advances in combinatorics\citep{romeraparedes2024} and fluid
+dynamics, including a reported proof of finite-time blowup for forced
+Navier--Stokes flow\citep{openai2026}. By tracing how the proof was found,
+challenged and revised, we examine how AI can help resolve long-standing
+mathematical problems and how mathematicians can scrutinize the reasoning it
+produces.
 \end{abstract}
 
 \section*{Main}
@@ -175,10 +176,10 @@ are assembled in a versioned release bundle. The public deposit identifier
 and citation will be inserted after the release is approved.
 
 \begin{thebibliography}{9}
-\bibitem{davies2021}
-Davies, A. \textit{et al.} Advancing mathematics by guiding human
-intuition with AI. \textit{Nature} \textbf{600}, 70--74 (2021).
-\href{https://doi.org/10.1038/s41586-021-04086-x}{doi:10.1038/s41586-021-04086-x}.
+\bibitem{saari1970}
+Saari, D. G. On bounded solutions of the $n$-body problem.
+In \textit{Periodic Orbits, Stability and Resonances}, 76--81 (1970).
+\href{https://doi.org/10.1007/978-94-010-3323-7_7}{doi:10.1007/978-94-010-3323-7\_7}.
 
 \bibitem{romeraparedes2024}
 Romera-Paredes, B. \textit{et al.} Mathematical discoveries from
@@ -186,10 +187,9 @@ program search with large language models. \textit{Nature}
 \textbf{625}, 468--475 (2024).
 \href{https://doi.org/10.1038/s41586-023-06924-6}{doi:10.1038/s41586-023-06924-6}.
 
-\bibitem{saari1970}
-Saari, D. G. On bounded solutions of the $n$-body problem.
-In \textit{Periodic Orbits, Stability and Resonances}, 76--81 (1970).
-\href{https://doi.org/10.1007/978-94-010-3323-7_7}{doi:10.1007/978-94-010-3323-7\_7}.
+\bibitem{openai2026}
+OpenAI. \textit{Finite time blowup for Navier--Stokes} (2026).
+\href{https://cdn.openai.com/pdf/32d9f210-8b73-45e0-91bc-82a30aef8a9a/navier-stokes.pdf}{Research manuscript}.
 
 \bibitem{moeckel2008}
 Moeckel, R. A proof of Saari's conjecture for the three-body problem
