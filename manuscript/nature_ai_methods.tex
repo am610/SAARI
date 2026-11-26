@@ -1,0 +1,200 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage[super,numbers,sort&compress]{natbib}
+\usepackage{booktabs}
+\usepackage{lineno}
+\usepackage[hidelinks]{hyperref}
+
+\title{Tracing and auditing an AI-assisted mathematical proof}
+\author{
+Ayan Mitra\\[4pt]
+\small Center for AstroPhysical Surveys, National Center for Supercomputing Applications,\\
+\small Urbana, IL 61801, USA\\
+\small Department of Astronomy, University of Illinois at Urbana-Champaign,\\
+\small Urbana, IL 61801, USA\\[3pt]
+\small Correspondence: \texttt{ayan@illinois.edu}
+}
+\date{Presubmission draft}
+
+\begin{document}
+\maketitle
+\linenumbers
+
+\begin{abstract}
+Artificial intelligence has aided mathematical discovery by identifying
+patterns and searching for executable constructions\citep{davies2021,romeraparedes2024}.
+A proof of a continuous dynamical statement poses a different validation
+problem because it mixes exact computations with arguments about every
+possible trajectory. Here we document an AI-assisted investigation of
+Saari's constant-inertia conjecture\citep{saari1970} for four equal
+gravitating masses in a plane. We record how a global boundary argument
+replaced an unresolved elimination route, how symbolic computations were
+converted into replayable certificates, and how targeted criticism exposed
+unstated hypotheses in the analytic text. Exact replays recover two
+eliminants of degrees 3,220 and 3,412 and check the divisions that make
+their coprimality meaningful. The case study gives a concrete record of
+the different evidence needed for the mathematical argument, the
+computer-assisted steps and their review.
+\end{abstract}
+
+\section*{Main}
+
+The moment of inertia measures the spread of gravitating bodies about their
+centre of mass. In a uniformly rotating configuration every separation
+stays fixed, so the moment of inertia is constant. Saari asked whether
+constant inertia conversely forces this motion\citep{saari1970}.
+The three-body conjecture is known\citep{moeckel2008}. Our case study is
+the proposed proof for four equal masses in the plane. The mathematical
+article gives the theorem, the argument and its technical appendices.
+Here we examine the route by which the proposed proof became inspectable.
+
+The record follows the geometric case reduction, the exact computations
+and the checks of their hypotheses. A correct symbolic certificate can
+exclude the wrong case. A valid local argument can leave a boundary
+configuration outside the proof.
+
+\subsection*{An unresolved route prompted a change of method}
+
+For a changing shape, take the complex algebraic closure of the six
+squared distances. The proof draft reduces the possibilities to algebraic
+dimensions one, two and three. The two-dimensional case initially led to
+an elimination problem in a velocity projection. The project record
+contains characteristic-zero computations that timed out and modular
+diagnostics with insufficient bounds for a uniform certificate. The
+elimination route left the dimensions of certain real sections unresolved.
+
+The final equal-mass draft uses the complementary reciprocal-distance
+sums to choose a boundary divisor. If all three sums had no pole,
+projectivity would make them constants. The planar Gram identity would
+then force a product of three discriminants to be a square on a quadric.
+A simple zero along one quadric section contradicts that requirement.
+This argument obliges a candidate surface to meet a boundary where the
+local force equations can be applied. The record shows which claim the
+earlier calculations left open and which new geometric statement allowed
+the proof to proceed.
+
+\subsection*{From symbolic computation to a replayable certificate}
+
+The curve case leads to a finite triangular end. For two candidate
+leading profiles the local equations give polynomials in an exterior
+slope, an exterior scale and signed angular momentum. The replay first
+eliminates angular momentum with characteristic-zero resultants. It
+then reconstructs the scale resultants from prime-field images, using an
+integer coefficient-height bound to certify the reconstruction. Fixed-size
+Sylvester determinants check specializations where a leading coefficient
+vanishes.
+
+The two exact scale resultants have degrees 3,220 and 3,412. Each contains
+a common boundary factor of degree 916. The program checks both exact
+divisions and verifies the factors against the excluded denominators.
+Degrees 2,304 and 2,496 are preserved on reduction at the final check prime.
+At that prime the two quotients are coprime. The degree preservation and
+nonvanishing boundary conditions are part of the certificate because they
+connect the computation to the admissible local configurations.
+
+For the separate golden-ratio profile, the replay cross-checks the scale
+determinants with two exact algorithms. The boundary checks establish the
+scope of the exclusion.
+
+\subsection*{Review located obligations between lemmas}
+
+The analytic review examined whether a classification proved along a
+curve could be imported into the transverse arc of a phase surface.
+Tracing the proof isolated the needed hypotheses of bounded positions,
+convergent Puiseux expansions, and fixed invariants. The revised manuscript
+states these as a local finite-time lemma and verifies them for the
+surface arc. The review also identified where continuation of a divided
+position coefficient needed a differential equation with holomorphic
+coefficients.
+
+A subsequent model review identified four local issues in how the
+dimension-two argument was written. For a finite triangle, the force
+comparison used at a pole had to be replaced by an estimate from doubled
+kinetic energy. In the case of four equally ordered vanishing edges, the
+proof had to establish constancy of the outer separation before using it.
+The revisions also identify the full adjacent-zero comparison and give
+an exact coordinate change for the local flow. These findings illustrate
+what the exact replay can establish about selected algebraic identities
+and what still needs to be checked in the analytic proof.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}p{0.24\linewidth}p{0.67\linewidth}@{}}
+\toprule
+Evidence & What was tested \\
+\midrule
+Geometric reassessment & The boundary selection supplies a case split at every
+physical conserved pair covered by the equal-mass surface argument. \\
+Exact reconstruction & Degree bounds, boundary divisions and degree-preserving
+coprimality checks for the local triangular exclusions. \\
+Recorded replay & 65 tests plus the global rectangle and exact triangular
+calculations passed in the integrated repository replay. \\
+Model criticism & The revisions address locality, holomorphic continuation
+and the hypotheses used in two finite collision cases. \\
+\bottomrule
+\end{tabular}
+\caption{Checks recorded for the equal-mass case study. Each row concerns a
+different part of the evidence supporting the proposed proof.}
+\end{table}
+
+The study examines a single project. Its evidence concerns the recorded
+proof attempts, revisions and independent implementations of selected
+calculations. An independent human mathematical assessment of the
+analytic proof is pending.
+
+\section*{Methods}
+
+\paragraph{Provenance.}
+We traced the dimension reductions, the unresolved velocity projection,
+and the switch to a forced boundary divisor through successive manuscript
+revisions and their accompanying verification scripts. We paired each
+reported computational result with the applicable source revision and
+recorded output. In the internal revision record, \texttt{81037c5}
+documents the velocity projection, \texttt{5c2327a} the forced divisor,
+and \texttt{4b28e35} and \texttt{0943aa7} the model review and ensuing
+clarifications. The arithmetic replay used Python 3.12.16, SymPy 1.14,
+python-flint 0.9.0, NumPy 1.26.4 and Singular 4.4.1. The 65 tests and
+extended replay were recorded in Slurm job 61984886.
+
+\paragraph{Use of AI.}
+OpenAI Codex contributed mathematical reductions, local force arguments,
+exact verification code and drafting, as described by section in the
+mathematical article. Claude Code supplied a three-pass review of the
+equal-mass proof, and Gemini supplied a subsequent review identifying the
+four local issues summarized here. OpenAI Codex also assisted in drafting
+this methods account. The reported numerical facts are based on archived
+replays. The author is responsible for the account and its references.
+
+\paragraph{Code and data availability.}
+The equal-mass replay source, exact inputs and environment specifications
+are assembled in a versioned release bundle. The public deposit identifier
+and citation will be inserted after the release is approved.
+
+\begin{thebibliography}{9}
+\bibitem{davies2021}
+Davies, A. \textit{et al.} Advancing mathematics by guiding human
+intuition with AI. \textit{Nature} \textbf{600}, 70--74 (2021).
+\href{https://doi.org/10.1038/s41586-021-04086-x}{doi:10.1038/s41586-021-04086-x}.
+
+\bibitem{romeraparedes2024}
+Romera-Paredes, B. \textit{et al.} Mathematical discoveries from
+program search with large language models. \textit{Nature}
+\textbf{625}, 468--475 (2024).
+\href{https://doi.org/10.1038/s41586-023-06924-6}{doi:10.1038/s41586-023-06924-6}.
+
+\bibitem{saari1970}
+Saari, D. G. On bounded solutions of the $n$-body problem.
+In \textit{Periodic Orbits, Stability and Resonances}, 76--81 (1970).
+\href{https://doi.org/10.1007/978-94-010-3323-7_7}{doi:10.1007/978-94-010-3323-7\_7}.
+
+\bibitem{moeckel2008}
+Moeckel, R. A proof of Saari's conjecture for the three-body problem
+in $\mathbb{R}^d$. \textit{Discrete Contin. Dyn. Syst. S} \textbf{1},
+631--646 (2008). \href{https://doi.org/10.3934/dcdss.2008.1.631}{doi:10.3934/dcdss.2008.1.631}.
+\end{thebibliography}
+
+\end{document}
