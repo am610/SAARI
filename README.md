@@ -5,15 +5,15 @@
 
 Can four gravitating bodies keep the same moment of inertia while changing shape? This working manuscript gives a proof that every collision-free planar Newtonian four-body solution with constant center-of-mass inertia must rotate uniformly as a rigid configuration—covering every positive choice of the four masses.
 
-[Project webpage](index.html) · [Full manuscript](manuscript/main.tex) · [Short equal-mass article](manuscript/equal_mass_planar.tex) · [Watch the animation](animations/media/saari_equal_mass.mp4) · [Interactive proof graph](animations/saari_dependency_graph.html) · [Replay the certificates](verification/README.md)
+[Project webpage](https://am610.github.io/saari/) · [Full manuscript](manuscript/main.tex) · [Short equal-mass article](manuscript/equal_mass_planar.tex) · [Watch the animation](https://am610.github.io/saari/animations/saari_equal_mass.html) · [Interactive proof graph](https://am610.github.io/saari/animations/saari_dependency_graph.html) · [Replay the certificates](verification/README.md)
 
-[![The same equilateral-triangle-and-center configuration evolves into uniform rotation or a deforming motion. A graph shows the inertia drift of the deforming trajectory.](animations/media/saari_equal_mass_poster.png)](animations/media/saari_equal_mass.mp4)
+[![The same equilateral-triangle-and-center configuration evolves into uniform rotation or a deforming motion. A graph shows the inertia drift of the deforming trajectory.](animations/media/saari_equal_mass_poster.png)](https://am610.github.io/saari/animations/saari_equal_mass.html)
 
-*Both trajectories start from the same centered equilateral triangle of four equal masses. The deforming orbit cancels the first seven derivatives of the moment of inertia before its certified positive eighth derivative pulls it off the constant-inertia surface.* [Browser player and proof graph](animations/README.md)
+*Both trajectories start from the same centered equilateral triangle of four equal masses. The deforming orbit cancels the first seven derivatives of the moment of inertia before its certified positive eighth derivative pulls it off the constant-inertia surface.* [Browser player](https://am610.github.io/saari/animations/saari_equal_mass.html)
 
 | Open since | Manuscript | Verifiers | Proof graph |
 | --- | --- | --- | --- |
-| **56 years** (1969/1970) | **31,308** lines (`manuscript/main.tex`) | **105** Python, Singular & Arb scripts | **52** core spine / **716** total nodes |
+| **56 years** (1969/1970) | **31,308** lines (`manuscript/main.tex`) | **105** Python, Singular & Arb scripts | **52** core spine / **724** total nodes |
 
 ## The question & 56-year timeline
 
@@ -46,7 +46,7 @@ The manuscript also proves that vanishing of a uniform finite number $N_*$ of in
 
 ## Key visuals & proof graph
 
-The interactive [**proof dependency graph**](animations/saari_dependency_graph.html) maps all **716** nodes and **1,159** edges extracted from `manuscript/main.tex` and the 105 verifier scripts—separating the **52-section** core proof spine from supporting lemmas and exploratory derivations. Below are four key figures generated directly from exact arithmetic certificates in [`verification/`](verification/):
+The interactive [**proof dependency graph**](https://am610.github.io/saari/animations/saari_dependency_graph.html) maps **724** nodes and **1,181** edges from the full manuscript and verification code. The core proof has **52** sections. Four figures from the exact arithmetic and interval certificates are shown below. [Verification files](verification/)
 
 <table>
   <tr>
@@ -85,10 +85,10 @@ The interactive [**proof dependency graph**](animations/saari_dependency_graph.h
 
 | Directory | Start here |
 | --- | --- |
-| [**Project webpage**](index.html) | Full editorial walkthrough, Donald Saari's 1970 archival card, embedded animation, and interactive proof graph. |
+| [**Project webpage**](https://am610.github.io/saari/) | Full editorial walkthrough, Donald Saari's 1970 archival card, embedded animation, and interactive proof graph. |
 | [**Manuscripts**](manuscript/) | Full all-mass manuscript, short equal-mass article, and matching supplement. See [build instructions](manuscript/README.md). |
 | [**Verification**](verification/) | 105 exact Python, Singular, and Arb checks, input certificates, and [detailed research notes](verification/research-notes.md). |
-| [**Animations**](animations/) | Equal-mass film, browser player, and the interactive proof dependency graph. |
+| [**Animation source**](animations/) | Rendering scripts, video files, and visualization source. |
 
 ```bash
 # Compile the full working manuscript
