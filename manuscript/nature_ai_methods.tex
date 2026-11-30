@@ -29,7 +29,7 @@ while keeping their moment of inertia about the centre of mass
 constant\citep{saari1970}. Fifty-six years later, we used AI to solve the
 planar four-body case with equal masses. The proof shows that any
 collision-free motion satisfying this condition must be a rigid rotation. In
-one of the main cases, OpenAI Codex and google Antigravity developed a geometric argument about
+one of the main cases, OpenAI Codex and Google Antigravity developed a geometric argument about
 forces near collision after direct algebraic elimination stalled. It also
 helped turn symbolic computations into exact checks that other researchers
 can replay. The result adds a case from celestial mechanics to recent
@@ -121,6 +121,36 @@ an exact coordinate change for the local flow. These findings illustrate
 what the exact replay can establish about selected algebraic identities
 and what still needs to be checked in the analytic proof.
 
+\subsection*{Independent audit and Lean 4 formalization}
+
+A subsequent end-to-end audit by Google Antigravity checked both the
+equal-mass article and the full positive-mass manuscript alongside their
+computational certificates. Reconstructing the finite-triangle jet
+recurrence and scale resultants independently with FLINT confirmed the
+exact eliminant degrees $(122,8),(192,14),(214,14)$ and
+$(122,8),(192,14),(216,14)$, the resultant degrees $(3{,}220,3{,}396)$
+and $(3{,}220,3{,}412)$, exact divisibility by the degree-$916$ boundary
+product, and coprimality of the quotients modulo $89$ and $113$. Adding
+an explicit ball-arithmetic pivot check to the central-neighborhood
+verifier certified the symmetric Hessian signatures at the collinear and
+concave-kite shapes directly on their isolated rational intervals, and
+the audit simplified one subcase of the adjacent tangential binary
+argument via an affine degree bound.
+
+To eliminate statement-level ambiguity and mechanically check the
+analytical mechanics and core algebraic obstructions, the audit also
+added a $2{,}881$-line Lean~4 formalization (\texttt{lean/}, built on
+Mathlib~\texttt{v4.33.1} with zero \texttt{sorry}s and zero custom
+axioms). The Lean kernel verifies the isometric equivalence between the
+Euclidean and complex formulations, conservation laws, the
+Lagrange--Jacobi and Sundman inequalities, $J=K$ relative-equilibrium
+rigidity, the sharp invariant bound $K=IU^2\ge54$, dimension-zero
+mutual-distance rigidity for arbitrary positive masses, the planar Gram
+square obstruction, the bipartite conjugation double-cover forcing of
+equal masses in dimension two, the fourth-order curve sign
+contradiction, the finite-triangle clearing identities and cubic-root
+exclusion, and the top-level dimension-stratified proof spine.
+
 \begin{table}[ht]
 \centering
 \small
@@ -132,10 +162,12 @@ Geometric reassessment & The boundary selection supplies a case split at every
 physical conserved pair covered by the equal-mass surface argument. \\
 Exact reconstruction & Degree bounds, boundary divisions and degree-preserving
 coprimality checks for the local triangular exclusions. \\
-Recorded replay & 65 tests plus the global rectangle and exact triangular
-calculations passed in the integrated repository replay. \\
-Model criticism & The revisions address locality, holomorphic continuation
-and the hypotheses used in two finite collision cases. \\
+Recorded replay & 65 tests plus the global rectangle, interval-Hessian and exact
+triangular calculations passed in the integrated repository replay. \\
+Model criticism & The revisions address locality, holomorphic continuation,
+an affine degree bound and the hypotheses used in finite collision cases. \\
+Formal kernel check & 2,881 lines of Lean~4 (\texttt{0 sorry}, no custom axioms)
+verify the mechanics, $d=0$ rigidity, core $d=1,2,3$ obstructions and proof spine. \\
 \bottomrule
 \end{tabular}
 \caption{Checks recorded for the equal-mass case study. Each row concerns a
@@ -157,16 +189,22 @@ reported computational result with the applicable source revision and
 recorded output. In the internal revision record, \texttt{81037c5}
 documents the velocity projection, \texttt{5c2327a} the forced divisor,
 and \texttt{4b28e35} and \texttt{0943aa7} the model review and ensuing
-clarifications. The arithmetic replay used Python 3.12.16, SymPy 1.14,
-python-flint 0.9.0, NumPy 1.26.4 and Singular 4.4.1. The 65 tests and
-extended replay were recorded in Slurm job 61984886.
+clarifications. The arithmetic replay used Python 3.12, SymPy 1.14,
+python-flint 0.9.0, NumPy 1.26.4 and Singular 4.4.1, and the formal
+verification used Lean 4 (\texttt{v4.33.1}) with Mathlib
+(\texttt{v4.33.1}). The 65 tests and
+extended replay were recorded in Slurm job 61984886 and re-verified
+independently alongside the finite-triangle and Lean~4 checks.
 
 \paragraph{Use of AI.}
 OpenAI Codex contributed mathematical reductions, local force arguments,
 exact verification code and drafting, as described by section in the
 mathematical article. Claude Code supplied a three-pass review of the
-equal-mass proof, and Gemini supplied a subsequent review identifying the
-four local issues summarized here. OpenAI Codex also assisted in drafting
+equal-mass proof, Gemini supplied a subsequent review identifying the
+four local issues summarized here, and Google Antigravity performed an
+independent end-to-end audit of both manuscripts, reconstructed the
+modular resultant checks, and authored the Lean~4 formalization suite.
+OpenAI Codex also assisted in drafting
 this methods account. The reported numerical facts are based on archived
 replays. The author is responsible for the account and its references.
 

@@ -30,6 +30,18 @@ python single_repeated_tie_exclusion.py
 
 The calculations use exact coefficients and rigorous ball enclosures for root and sign bounds. Run the near-equal verifier before the single-repetition check. The latter uses the near-equal enclosures in part of its domain.
 
+## Replay the equal-mass finite-triangle and central-Hessian checks
+
+```sh
+python central_neighborhoods.py
+python finite_triangle_jets.py
+python finite_triangle_elimination.py
+python finite_triangle_golden_audit.py
+python finite_triangle_independent_audit.py
+```
+
+For the kernel-verified Lean 4 formalization of the mechanical foundations, dimension-zero rigidity, algebraic pillars, and dimension-stratified proof spine, see [`../lean/README.md`](../lean/README.md).
+
 ## Regenerate figures
 
 Use `requirements-plots.txt` for the plotting dependencies. The plot scripts write PDFs and PNGs to [the manuscript’s figure directory](../manuscript/figures/) by default. Each accepts an alternate output directory.

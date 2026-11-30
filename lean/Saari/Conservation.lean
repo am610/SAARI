@@ -1,0 +1,888 @@
+import Saari.Definitions
+import Mathlib.Analysis.Calculus.MeanValue
+import Mathlib.Analysis.Calculus.Deriv.Inv
+import Mathlib.Analysis.SpecialFunctions.Sqrt
+import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+
+/-!
+# Conservation Laws, Lagrange–Jacobi Identity, Bounds, and `J = K` Rigidity (`0 sorry`)
+
+This file proves the foundational analytical mechanics and first-integral identities used in
+Section 1 of both `manuscript/main.tex` and `saari_equal_mass.tex`, with zero `sorry`s:
+
+1. **Pairwise force antisymmetry & Galilean center-of-mass / unit-gravity reduction:**
+   Any `IsNewtonianSolutionC G m a b z w` reduces to a centered (`∑ mᵢ zᵢ = 0`, `∑ mᵢ wᵢ = 0`),
+   unit-gravity (`G = 1`) Newtonian solution with preserved inertia and relative-equilibrium class.
+2. **Conservation of Angular Momentum:** `dL/dt = 0`, hence `L(t) = L₀` on `(a, b)`.
+3. **Euler Homogeneity & Conservation of Energy:** `∑ mᵢ ⟨zᵢ, Fᵢ⟩ = -U(z)` and `d(T - U)/dt = 0`.
+4. **Lagrange–Jacobi Identity & Constant-Inertia Virial Theorem:**
+   `I''(t) = 4 T(t) - 2 U(t)`; thus constant `I(t) = I₀` forces `2 T(t) = U(t) = U₀ > 0`,
+   `I₀ > 0` (for `n ≥ 2`), and uniform collision lower bounds `‖zⱼ - zᵢ‖ ≥ G mᵢ mⱼ / U₀`.
+5. **Sundman–Cauchy–Schwarz Inequality & `J = K` Relative-Equilibrium Theorem:**
+   `L² ≤ 2 I T` (`J = U L² ≤ I U² = K`), and equality `J = K` on a constant-inertia orbit
+   forces uniform `SO(2)` rigid rotation (`IsRelativeEquilibriumC`).
+6. **Sharp Equal-Mass Invariant Bound:** `K = I U² ≥ 54` for four equal masses (`saari_equal_mass.tex`
+   L246, L4378, L4650).
+-/
+
+namespace Saari
+
+open scoped BigOperators
+open Finset
+open Set (Ioo)
+
+/-! ## Bilinear Planar Pairings on `ℂ` -/
+
+/-- Real Euclidean inner product on `ℂ`: `⟨u, v⟩ = Re u Re v + Im u Im v`. -/
+def dotC (u v : ℂ) : ℝ :=
+  u.re * v.re + u.im * v.im
+
+/-- Signed planar wedge product on `ℂ`: `u ∧ v = Re u Im v - Im u Re v = ⟨i u, v⟩`. -/
+def wedgeC (u v : ℂ) : ℝ :=
+  u.re * v.im - u.im * v.re
+
+lemma dotC_comm (u v : ℂ) : dotC u v = dotC v u := by
+  unfold dotC; ring
+
+lemma dotC_self_eq_norm_sq (u : ℂ) : dotC u u = ‖u‖ ^ 2 := by
+  rw [Complex.sq_norm, Complex.normSq_apply]
+  unfold dotC; ring
+
+lemma dotC_I_mul_self (u : ℂ) : dotC (Complex.I * u) (Complex.I * u) = dotC u u := by
+  unfold dotC; simp; ring
+
+lemma dotC_I_mul_left (u v : ℂ) : dotC (Complex.I * u) v = wedgeC u v := by
+  unfold dotC wedgeC; simp; ring
+
+lemma dotC_sub_self (u v : ℂ) :
+    dotC (u - v) (u - v) = dotC u u - 2 * dotC u v + dotC v v := by
+  unfold dotC; simp; ring
+
+lemma wedgeC_self (u : ℂ) : wedgeC u u = 0 := by
+  unfold wedgeC; ring
+
+lemma wedgeC_add_swap (u v : ℂ) :
+    wedgeC u (v - u) + wedgeC v (u - v) = 0 := by
+  unfold wedgeC; simp; ring
+
+lemma dotC_add_swap (u v : ℂ) :
+    dotC u (v - u) + dotC v (u - v) = -‖v - u‖ ^ 2 := by
+  rw [← dotC_self_eq_norm_sq]
+  unfold dotC; simp; ring
+
+lemma dotC_sum_real_mul {ι : Type*} (s : Finset ι) (u : ℂ) (c : ι → ℝ) (v : ι → ℂ) :
+    dotC u (∑ j ∈ s, (c j : ℂ) * v j) = ∑ j ∈ s, c j * dotC u (v j) := by
+  unfold dotC
+  rw [Complex.re_sum, Complex.im_sum, mul_sum, mul_sum, ← sum_add_distrib]
+  refine sum_congr rfl fun j _ => ?_
+  simp only [Complex.mul_re, Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im]
+  ring
+
+lemma wedgeC_sum_real_mul {ι : Type*} (s : Finset ι) (u : ℂ) (c : ι → ℝ) (v : ι → ℂ) :
+    wedgeC u (∑ j ∈ s, (c j : ℂ) * v j) = ∑ j ∈ s, c j * wedgeC u (v j) := by
+  unfold wedgeC
+  rw [Complex.re_sum, Complex.im_sum, mul_sum, mul_sum, ← sum_sub_distrib]
+  refine sum_congr rfl fun j _ => ?_
+  simp only [Complex.mul_re, Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im]
+  ring
+
+lemma newtonianAccelC_eq_sum {n : ℕ} (G : ℝ) (m : Fin n → ℝ) (z : Fin n → ℂ) (i : Fin n) :
+    newtonianAccelC G m z i =
+      ∑ j ∈ univ.erase i, ((G * m j / ‖z j - z i‖ ^ 3 : ℝ) : ℂ) * (z j - z i) := by
+  unfold newtonianAccelC
+  rw [mul_sum]
+  refine sum_congr rfl fun j _ => ?_
+  push_cast; ring
+
+/-! ## Derivative Lemmas for `ℂ`-Valued Curves -/
+
+lemma hasDerivAt_re {f : ℝ → ℂ} {f' : ℂ} {t : ℝ} (hf : HasDerivAt f f' t) :
+    HasDerivAt (fun s => (f s).re) f'.re t :=
+  Complex.reCLM.hasFDerivAt.comp_hasDerivAt t hf
+
+lemma hasDerivAt_im {f : ℝ → ℂ} {f' : ℂ} {t : ℝ} (hf : HasDerivAt f f' t) :
+    HasDerivAt (fun s => (f s).im) f'.im t :=
+  Complex.imCLM.hasFDerivAt.comp_hasDerivAt t hf
+
+lemma hasDerivAt_dotC {f g : ℝ → ℂ} {f' g' : ℂ} {t : ℝ}
+    (hf : HasDerivAt f f' t) (hg : HasDerivAt g g' t) :
+    HasDerivAt (fun s => dotC (f s) (g s)) (dotC f' (g t) + dotC (f t) g') t := by
+  have h1 := (hasDerivAt_re hf).mul (hasDerivAt_re hg)
+  have h2 := (hasDerivAt_im hf).mul (hasDerivAt_im hg)
+  have h12 : HasDerivAt (fun s => dotC (f s) (g s))
+      ((f'.re * (g t).re + (f t).re * g'.re) + (f'.im * (g t).im + (f t).im * g'.im)) t :=
+    h1.add h2
+  have hd : (f'.re * (g t).re + (f t).re * g'.re) + (f'.im * (g t).im + (f t).im * g'.im) =
+      dotC f' (g t) + dotC (f t) g' := by
+    unfold dotC; ring
+  rw [hd] at h12
+  exact h12
+
+lemma hasDerivAt_wedgeC {f g : ℝ → ℂ} {f' g' : ℂ} {t : ℝ}
+    (hf : HasDerivAt f f' t) (hg : HasDerivAt g g' t) :
+    HasDerivAt (fun s => wedgeC (f s) (g s)) (wedgeC f' (g t) + wedgeC (f t) g') t := by
+  have h1 := (hasDerivAt_re hf).mul (hasDerivAt_im hg)
+  have h2 := (hasDerivAt_im hf).mul (hasDerivAt_re hg)
+  have h12 : HasDerivAt (fun s => wedgeC (f s) (g s))
+      ((f'.re * (g t).im + (f t).re * g'.im) - (f'.im * (g t).re + (f t).im * g'.re)) t :=
+    h1.sub h2
+  have hd : (f'.re * (g t).im + (f t).re * g'.im) - (f'.im * (g t).re + (f t).im * g'.re) =
+      wedgeC f' (g t) + wedgeC (f t) g' := by
+    unfold wedgeC; ring
+  rw [hd] at h12
+  exact h12
+
+lemma hasDerivAt_norm_inv {f : ℝ → ℂ} {f' : ℂ} {t : ℝ}
+    (hf : HasDerivAt f f' t) (hne : f t ≠ 0) :
+    HasDerivAt (fun s => (‖f s‖)⁻¹) (-dotC (f t) f' / ‖f t‖ ^ 3) t := by
+  have hsq : HasDerivAt (fun s => ‖f s‖ ^ 2) (2 * dotC (f t) f') t := by
+    have hd : HasDerivAt (fun s => dotC (f s) (f s)) (dotC f' (f t) + dotC (f t) f') t :=
+      hasDerivAt_dotC hf hf
+    have hfn : (fun s => dotC (f s) (f s)) = fun s => ‖f s‖ ^ 2 :=
+      funext fun s => dotC_self_eq_norm_sq (f s)
+    have hdv : dotC f' (f t) + dotC (f t) f' = 2 * dotC (f t) f' := by
+      rw [dotC_comm f' (f t)]; ring
+    rw [hfn, hdv] at hd
+    exact hd
+  have hpos : 0 < ‖f t‖ := norm_pos_iff.mpr hne
+  have hpos2 : 0 < ‖f t‖ ^ 2 := sq_pos_of_pos hpos
+  have hsqrt : HasDerivAt (fun s => Real.sqrt (‖f s‖ ^ 2))
+      ((2 * dotC (f t) f') / (2 * Real.sqrt (‖f t‖ ^ 2))) t :=
+    hsq.sqrt hpos2.ne'
+  have hnorm : HasDerivAt (fun s => ‖f s‖) (dotC (f t) f' / ‖f t‖) t := by
+    have hnorm_eq : (fun s => Real.sqrt (‖f s‖ ^ 2)) = fun s => ‖f s‖ :=
+      funext fun s => Real.sqrt_sq (norm_nonneg _)
+    have hdv : (2 * dotC (f t) f') / (2 * Real.sqrt (‖f t‖ ^ 2)) = dotC (f t) f' / ‖f t‖ := by
+      rw [Real.sqrt_sq (norm_nonneg (f t))]
+      field_simp [hpos.ne']
+    rw [hnorm_eq, hdv] at hsqrt
+    exact hsqrt
+  have hinv := hnorm.inv hpos.ne'
+  have hdv_inv : -(dotC (f t) f' / ‖f t‖) / ‖f t‖ ^ 2 = -dotC (f t) f' / ‖f t‖ ^ 3 := by
+    field_simp [hpos.ne']
+  rw [hdv_inv] at hinv
+  exact hinv
+
+lemma is_const_of_hasDerivAt_zero {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {a b : ℝ} {f : ℝ → E} (hderiv : ∀ t ∈ Ioo a b, HasDerivAt f 0 t)
+    {t₁ t₂ : ℝ} (ht₁ : t₁ ∈ Ioo a b) (ht₂ : t₂ ∈ Ioo a b) :
+    f t₁ = f t₂ := by
+  have hdiff : DifferentiableOn ℝ f (Ioo a b) := fun t ht =>
+    (hderiv t ht).differentiableAt.differentiableWithinAt
+  exact Convex.is_const_of_fderivWithin_eq_zero (convex_Ioo a b) hdiff
+    (fun t ht => by
+      rw [fderivWithin_eq_fderiv (isOpen_Ioo.uniqueDiffWithinAt ht) (hderiv t ht).differentiableAt]
+      exact ContinuousLinearMap.ext_ring (hderiv t ht).deriv) ht₁ ht₂
+
+/-! ## Mechanical Energies & Angular Momentum in `ℂ` -/
+
+/-- Kinetic energy `T(w) = (1/2) ∑ᵢ mᵢ ‖wᵢ‖²`. -/
+noncomputable def kineticEnergyC {n : ℕ} (m : Fin n → ℝ) (w : Fin n → ℂ) : ℝ :=
+  (1 / 2 : ℝ) * ∑ i, m i * ‖w i‖ ^ 2
+
+/-- Newtonian gravitational potential `U(z) = (1/2) ∑ᵢ ∑_{j ≠ i} G mᵢ mⱼ / ‖zⱼ - zᵢ‖`. -/
+noncomputable def potentialEnergyC {n : ℕ} (G : ℝ) (m : Fin n → ℝ) (z : Fin n → ℂ) : ℝ :=
+  (1 / 2 : ℝ) * ∑ i, ∑ j ∈ univ.erase i, G * m i * m j * (‖z j - z i‖)⁻¹
+
+/-- Total mechanical energy `H = T - U`. -/
+noncomputable def totalEnergyC {n : ℕ} (G : ℝ) (m : Fin n → ℝ) (z w : Fin n → ℂ) : ℝ :=
+  kineticEnergyC m w - potentialEnergyC G m z
+
+/-- Signed planar angular momentum `L = ∑ᵢ mᵢ (zᵢ ∧ wᵢ)`. -/
+def angularMomentumC {n : ℕ} (m : Fin n → ℝ) (z w : Fin n → ℂ) : ℝ :=
+  ∑ i, m i * wedgeC (z i) (w i)
+
+/-! ## Pairwise Sum Symmetrization Helper -/
+
+lemma sum_erase_swap {n : ℕ} {M : Type*} [AddCommMonoid M] (F : Fin n → Fin n → M) :
+    (∑ i : Fin n, ∑ j ∈ univ.erase i, F i j) =
+      ∑ i : Fin n, ∑ j ∈ univ.erase i, F j i := by
+  have herase : ∀ (i : Fin n) (g : Fin n → M),
+      (∑ j ∈ univ.erase i, g j) = ∑ j : Fin n, if j = i then 0 else g j := by
+    intro i g
+    rw [← sum_erase_add univ (fun j => if j = i then 0 else g j) (mem_univ i)]
+    simp only [↓reduceIte, add_zero]
+    exact sum_congr rfl fun j hj => (if_neg (ne_of_mem_erase hj)).symm
+  simp_rw [herase]
+  rw [sum_comm]
+  refine sum_congr rfl fun i _ => sum_congr rfl fun j _ => ?_
+  by_cases h : i = j
+  · subst h; simp
+  · rw [if_neg h, if_neg (Ne.symm h)]
+
+/-- Double sum over `i` and `j ∈ univ.erase i` vanishes whenever `F i j + F j i = 0`. -/
+lemma sum_erase_eq_zero_of_antisymm {n : ℕ} {M : Type*} [AddCommGroup M] [Module ℚ M]
+    (F : Fin n → Fin n → M) (hanti : ∀ i j, i ≠ j → F i j + F j i = 0) :
+    (∑ i : Fin n, ∑ j ∈ univ.erase i, F i j) = 0 := by
+  have hswap := sum_erase_swap F
+  have h2 : (2 : ℚ) • (∑ i : Fin n, ∑ j ∈ univ.erase i, F i j) = 0 := by
+    rw [two_smul]
+    nth_rw 2 [hswap]
+    rw [← sum_add_distrib]
+    apply sum_eq_zero; intro i _
+    rw [← sum_add_distrib]
+    apply sum_eq_zero; intro j hj
+    exact hanti i j (ne_of_mem_erase hj).symm
+  exact (smul_eq_zero.mp h2).resolve_left (by norm_num)
+
+/-- Double sum identity: `∑ᵢ ∑_{j ≠ i} F i j = (1/2) ∑ᵢ ∑_{j ≠ i} (F i j + F j i)`. -/
+lemma sum_erase_symmetrize {n : ℕ} (F : Fin n → Fin n → ℝ) :
+    (∑ i : Fin n, ∑ j ∈ univ.erase i, F i j) =
+      (1 / 2 : ℝ) * ∑ i : Fin n, ∑ j ∈ univ.erase i, (F i j + F j i) := by
+  have hswap := sum_erase_swap F
+  have hsum : (∑ i : Fin n, ∑ j ∈ univ.erase i, (F i j + F j i)) =
+      (∑ i : Fin n, ∑ j ∈ univ.erase i, F i j) +
+      (∑ i : Fin n, ∑ j ∈ univ.erase i, F j i) := by
+    simp only [sum_add_distrib]
+  rw [hsum, ← hswap]
+  ring
+
+/-! ## 1. Force Antisymmetry, Center-of-Mass Frame & `G = 1` Reduction -/
+
+/-- Total internal Newtonian force vanishes identically (`∑ᵢ mᵢ Fᵢ = 0`). -/
+theorem sum_mass_mul_newtonianAccelC {n : ℕ} (G : ℝ) (m : Fin n → ℝ) (z : Fin n → ℂ) :
+    (∑ i, (m i : ℂ) * newtonianAccelC G m z i) = 0 := by
+  unfold newtonianAccelC
+  have h : (∑ i, (m i : ℂ) * ((G : ℂ) * ∑ j ∈ univ.erase i,
+      ((m j / ‖z j - z i‖ ^ 3 : ℝ) : ℂ) * (z j - z i))) =
+      ∑ i, ∑ j ∈ univ.erase i,
+        (G : ℂ) * (m i : ℂ) * (m j : ℂ) * ((‖z j - z i‖ ^ 3 : ℝ) : ℂ)⁻¹ * (z j - z i) := by
+    apply sum_congr rfl; intro i _
+    rw [← mul_assoc, mul_sum]
+    apply sum_congr rfl; intro j _
+    push_cast; ring
+  rw [h]
+  apply sum_erase_eq_zero_of_antisymm
+  intro i j _
+  have hnorm : ‖z i - z j‖ = ‖z j - z i‖ := norm_sub_rev (z i) (z j)
+  rw [hnorm]
+  ring
+
+/-- Absorbing `G > 0` into the masses `m' i = G * m i` reduces `G` to `1` identically. -/
+lemma newtonianAccelC_unit_gravity {n : ℕ} (G : ℝ) (m : Fin n → ℝ) (z : Fin n → ℂ) (i : Fin n) :
+    newtonianAccelC G m z i = newtonianAccelC 1 (fun j => G * m j) z i := by
+  unfold newtonianAccelC
+  rw [Complex.ofReal_one, one_mul, mul_sum]
+  apply sum_congr rfl; intro j _
+  push_cast; ring
+
+/-- Subtracting `centerOfMassC` produces a centered Newtonian solution with `∑ mᵢ z̃ᵢ = 0` and
+`∑ mᵢ w̃ᵢ = 0` while preserving `momentOfInertiaC` and `IsRelativeEquilibriumC`. -/
+theorem center_of_mass_reduction {n : ℕ} [NeZero n] {G : ℝ} {m : Fin n → ℝ} {a b : ℝ}
+    {z w : ℝ → Fin n → ℂ} (hSol : IsNewtonianSolutionC G m a b z w) :
+    let z₀ : ℝ → Fin n → ℂ := fun t i => z t i - centerOfMassC m (z t)
+    let w₀ : ℝ → Fin n → ℂ := fun t i => w t i - centerOfMassC m (w t)
+    IsNewtonianSolutionC G m a b z₀ w₀ ∧
+      (∀ t, centerOfMassC m (z₀ t) = 0) ∧
+      (∀ t, centerOfMassC m (w₀ t) = 0) ∧
+      (∀ t, momentOfInertiaC m (z₀ t) = momentOfInertiaC m (z t)) ∧
+      (IsRelativeEquilibriumC m a b z₀ ↔ IsRelativeEquilibriumC m a b z) := by
+  intro z₀ w₀
+  have hM : totalMass m ≠ 0 := (totalMass_pos hSol.hm).ne'
+  have hM_c : (totalMass m : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr hM
+  have hcm_zero : ∀ f : Fin n → ℂ, centerOfMassC m (fun i => f i - centerOfMassC m f) = 0 := by
+    intro f
+    dsimp only [centerOfMassC]
+    simp only [mul_sub, sum_sub_distrib, ← sum_mul, ← Complex.ofReal_sum]
+    have htm : (∑ i, m i) = totalMass m := rfl
+    rw [htm, mul_inv_cancel_left₀ hM_c, sub_self]
+  have hcm_pos_deriv : ∀ t ∈ Ioo a b,
+      HasDerivAt (fun s => centerOfMassC m (z s)) (centerOfMassC m (w t)) t := by
+    intro t ht
+    unfold centerOfMassC
+    have hs : HasDerivAt (fun s => ∑ i, (m i : ℂ) * z s i) (∑ i, (m i : ℂ) * w t i) t := by
+      have h1 := HasDerivAt.sum fun i (_ : i ∈ univ) =>
+        (hSol.hasDeriv_pos t ht i).const_mul (m i : ℂ)
+      have hfn : (∑ i ∈ univ, fun s => (m i : ℂ) * z s i) =
+          fun s => ∑ i, (m i : ℂ) * z s i := funext fun s => sum_apply s univ _
+      rw [hfn] at h1
+      exact h1
+    exact hs.const_mul (totalMass m : ℂ)⁻¹
+  have hcm_vel_deriv : ∀ t ∈ Ioo a b,
+      HasDerivAt (fun s => centerOfMassC m (w s)) 0 t := by
+    intro t ht
+    unfold centerOfMassC
+    have hs : HasDerivAt (fun s => ∑ i, (m i : ℂ) * w s i)
+        (∑ i, (m i : ℂ) * newtonianAccelC G m (z t) i) t := by
+      have h1 := HasDerivAt.sum fun i (_ : i ∈ univ) =>
+        (hSol.hasDeriv_vel t ht i).const_mul (m i : ℂ)
+      have hfn : (∑ i ∈ univ, fun s => (m i : ℂ) * w s i) =
+          fun s => ∑ i, (m i : ℂ) * w s i := funext fun s => sum_apply s univ _
+      rw [hfn] at h1
+      exact h1
+    have hd := hs.const_mul (totalMass m : ℂ)⁻¹
+    rw [sum_mass_mul_newtonianAccelC, mul_zero] at hd
+    exact hd
+  have hacc_eq : ∀ t i, newtonianAccelC G m (z₀ t) i = newtonianAccelC G m (z t) i := by
+    intro t i
+    unfold newtonianAccelC z₀
+    congr 1; apply sum_congr rfl; intro j _
+    have hdiff : z t j - centerOfMassC m (z t) - (z t i - centerOfMassC m (z t)) = z t j - z t i := by
+      ring
+    rw [hdiff]
+  refine ⟨?_, fun t => hcm_zero (z t), fun t => hcm_zero (w t), ?_, ?_⟩
+  · refine ⟨hSol.hab, hSol.hG, hSol.hm, ?_, ?_, ?_⟩
+    · intro t ht i j hij
+      exact hSol.collisionFree t ht (sub_left_inj.mp hij)
+    · intro t ht i
+      exact (hSol.hasDeriv_pos t ht i).sub (hcm_pos_deriv t ht)
+    · intro t ht i
+      have hd := (hSol.hasDeriv_vel t ht i).sub (hcm_vel_deriv t ht)
+      rw [sub_zero, ← hacc_eq t i] at hd
+      exact hd
+  · intro t
+    change (∑ i, m i * ‖z t i - centerOfMassC m (z t) -
+        centerOfMassC m (fun j => z t j - centerOfMassC m (z t))‖ ^ 2) =
+      ∑ i, m i * ‖z t i - centerOfMassC m (z t)‖ ^ 2
+    rw [hcm_zero (z t)]
+    refine sum_congr rfl fun i _ => ?_
+    rw [sub_zero]
+  · unfold IsRelativeEquilibriumC
+    dsimp only [z₀]
+    simp only [hcm_zero, sub_zero]
+
+/-! ## 2. Conservation of Angular Momentum -/
+
+theorem hasDerivAt_angularMomentumC_zero {n : ℕ} {G : ℝ} {m : Fin n → ℝ} {a b : ℝ}
+    {z w : ℝ → Fin n → ℂ} (hSol : IsNewtonianSolutionC G m a b z w)
+    {t : ℝ} (ht : t ∈ Ioo a b) :
+    HasDerivAt (fun s => angularMomentumC m (z s) (w s)) 0 t := by
+  have hd := HasDerivAt.sum fun i (_ : i ∈ univ) =>
+    (hasDerivAt_wedgeC (hSol.hasDeriv_pos t ht i) (hSol.hasDeriv_vel t ht i)).const_mul (m i)
+  have hfn : (∑ i ∈ univ, fun s => m i * wedgeC (z s i) (w s i)) =
+      fun s => angularMomentumC m (z s) (w s) :=
+    funext fun s => sum_apply s univ _
+  have hdv : (∑ i, m i * (wedgeC (w t i) (w t i) +
+      wedgeC (z t i) (newtonianAccelC G m (z t) i))) = 0 := by
+    simp only [wedgeC_self, zero_add]
+    have hexp : ∀ i, m i * wedgeC (z t i) (newtonianAccelC G m (z t) i) =
+        ∑ j ∈ univ.erase i, G * m i * m j / ‖z t j - z t i‖ ^ 3 *
+          wedgeC (z t i) (z t j - z t i) := by
+      intro i
+      rw [newtonianAccelC_eq_sum, wedgeC_sum_real_mul, mul_sum]
+      refine sum_congr rfl fun j _ => by ring
+    simp_rw [hexp]
+    apply sum_erase_eq_zero_of_antisymm
+    intro i j _
+    have hnorm : ‖z t i - z t j‖ = ‖z t j - z t i‖ := norm_sub_rev _ _
+    rw [hnorm]
+    calc G * m i * m j / ‖z t j - z t i‖ ^ 3 * wedgeC (z t i) (z t j - z t i) +
+         G * m j * m i / ‖z t j - z t i‖ ^ 3 * wedgeC (z t j) (z t i - z t j)
+      _ = G * m i * m j / ‖z t j - z t i‖ ^ 3 *
+          (wedgeC (z t i) (z t j - z t i) + wedgeC (z t j) (z t i - z t j)) := by ring
+      _ = 0 := by rw [wedgeC_add_swap, mul_zero]
+  rw [hfn, hdv] at hd
+  exact hd
+
+theorem angularMomentumC_const {n : ℕ} {G : ℝ} {m : Fin n → ℝ} {a b : ℝ}
+    {z w : ℝ → Fin n → ℂ} (hSol : IsNewtonianSolutionC G m a b z w) :
+    ∀ t₁ ∈ Ioo a b, ∀ t₂ ∈ Ioo a b,
+      angularMomentumC m (z t₁) (w t₁) = angularMomentumC m (z t₂) (w t₂) :=
+  fun _ ht₁ _ ht₂ =>
+    is_const_of_hasDerivAt_zero (fun _ ht => hasDerivAt_angularMomentumC_zero hSol ht) ht₁ ht₂
+
+/-! ## 3. Euler Homogeneity & Conservation of Energy -/
+
+/-- Euler homogeneity of degree `-1` of the Newtonian potential:
+`∑ᵢ mᵢ ⟨zᵢ, Fᵢ(z)⟩ = -U(z)`. -/
+theorem euler_virial_pairing {n : ℕ} (G : ℝ) (m : Fin n → ℝ) (z : Fin n → ℂ)
+    (hcoll : Function.Injective z) :
+    (∑ i, m i * dotC (z i) (newtonianAccelC G m z i)) = -potentialEnergyC G m z := by
+  have hexp : ∀ i, m i * dotC (z i) (newtonianAccelC G m z i) =
+      ∑ j ∈ univ.erase i, G * m i * m j / ‖z j - z i‖ ^ 3 * dotC (z i) (z j - z i) := by
+    intro i
+    rw [newtonianAccelC_eq_sum, dotC_sum_real_mul, mul_sum]
+    refine sum_congr rfl fun j _ => by ring
+  simp_rw [hexp]
+  rw [sum_erase_symmetrize]
+  unfold potentialEnergyC
+  rw [← neg_mul]
+  have hneg : -(1 / 2 : ℝ) * ∑ i, ∑ j ∈ univ.erase i, G * m i * m j * (‖z j - z i‖)⁻¹ =
+      (1 / 2 : ℝ) * ∑ i, ∑ j ∈ univ.erase i, -(G * m i * m j * (‖z j - z i‖)⁻¹) := by
+    simp only [sum_neg_distrib]; ring
+  rw [hneg]
+  congr 1
+  apply sum_congr rfl; intro i _
+  apply sum_congr rfl; intro j hj
+  have hij : j ≠ i := ne_of_mem_erase hj
+  have hpos : 0 < ‖z j - z i‖ := norm_pos_iff.mpr (sub_ne_zero.mpr (hcoll.ne hij))
+  have hnorm : ‖z i - z j‖ = ‖z j - z i‖ := norm_sub_rev _ _
+  rw [hnorm]
+  calc G * m i * m j / ‖z j - z i‖ ^ 3 * dotC (z i) (z j - z i) +
+       G * m j * m i / ‖z j - z i‖ ^ 3 * dotC (z j) (z i - z j)
+    _ = G * m i * m j / ‖z j - z i‖ ^ 3 *
+        (dotC (z i) (z j - z i) + dotC (z j) (z i - z j)) := by ring
+    _ = G * m i * m j / ‖z j - z i‖ ^ 3 * (-‖z j - z i‖ ^ 2) := by rw [dotC_add_swap]
+    _ = -(G * m i * m j * (‖z j - z i‖)⁻¹) := by field_simp [hpos.ne']
+
+theorem hasDerivAt_kineticEnergyC {n : ℕ} {G : ℝ} {m : Fin n → ℝ} {a b : ℝ}
+    {z w : ℝ → Fin n → ℂ} (hSol : IsNewtonianSolutionC G m a b z w)
+    {t : ℝ} (ht : t ∈ Ioo a b) :
+    HasDerivAt (fun s => kineticEnergyC m (w s))
+      (∑ i, m i * dotC (w t i) (newtonianAccelC G m (z t) i)) t := by
+  have hs := (HasDerivAt.sum fun i (_ : i ∈ univ) =>
+    (hasDerivAt_dotC (hSol.hasDeriv_vel t ht i) (hSol.hasDeriv_vel t ht i)).const_mul
+      (m i)).const_mul (1 / 2 : ℝ)
+  have hfn : (fun s => (1 / 2 : ℝ) * (∑ i ∈ univ, fun y => m i * dotC (w y i) (w y i)) s) =
+      fun s => kineticEnergyC m (w s) := by
+    ext s; unfold kineticEnergyC
+    rw [Finset.sum_apply]
+    simp only [dotC_self_eq_norm_sq]
+  have hdv : (1 / 2 : ℝ) * ∑ i, m i *
+      (dotC (newtonianAccelC G m (z t) i) (w t i) +
+        dotC (w t i) (newtonianAccelC G m (z t) i)) =
+      ∑ i, m i * dotC (w t i) (newtonianAccelC G m (z t) i) := by
+    rw [mul_sum]
+    refine sum_congr rfl fun i _ => ?_
+    rw [dotC_comm (newtonianAccelC G m (z t) i) (w t i)]
+    ring
+  rw [hfn, hdv] at hs
+  exact hs
+
+theorem hasDerivAt_potentialEnergyC {n : ℕ} {G : ℝ} {m : Fin n → ℝ} {a b : ℝ}
+    {z w : ℝ → Fin n → ℂ} (hSol : IsNewtonianSolutionC G m a b z w)
+    {t : ℝ} (ht : t ∈ Ioo a b) :
+    HasDerivAt (fun s => potentialEnergyC G m (z s))
+      (∑ i, m i * dotC (w t i) (newtonianAccelC G m (z t) i)) t := by
+  have hd := (HasDerivAt.sum fun i (_ : i ∈ univ) =>
+    HasDerivAt.sum fun j (hj : j ∈ univ.erase i) =>
+      (hasDerivAt_norm_inv
+        ((hSol.hasDeriv_pos t ht j).sub (hSol.hasDeriv_pos t ht i))
+        (sub_ne_zero.mpr ((hSol.collisionFree t ht).ne (ne_of_mem_erase hj)))).const_mul
+        (G * m i * m j)).const_mul (1 / 2 : ℝ)
+  have hfn : (fun s => (1 / 2 : ℝ) * (∑ i ∈ univ, ∑ j ∈ univ.erase i,
+      fun y => G * m i * m j * (‖((fun u => z u j) - fun u => z u i) y‖)⁻¹) s) =
+      fun s => potentialEnergyC G m (z s) := by
+    ext s; unfold potentialEnergyC
+    rw [Finset.sum_apply]
+    congr 1; refine sum_congr rfl fun i _ => ?_
+    rw [Finset.sum_apply]; rfl
+  have hdv : (1 / 2 : ℝ) * ∑ i, ∑ j ∈ univ.erase i,
+      G * m i * m j * (-dotC (z t j - z t i) (w t j - w t i) / ‖z t j - z t i‖ ^ 3) =
+      ∑ i, m i * dotC (w t i) (newtonianAccelC G m (z t) i) := by
+    have hexp : ∀ i, m i * dotC (w t i) (newtonianAccelC G m (z t) i) =
+        ∑ j ∈ univ.erase i, G * m i * m j / ‖z t j - z t i‖ ^ 3 * dotC (w t i) (z t j - z t i) := by
+      intro i
+      rw [newtonianAccelC_eq_sum, dotC_sum_real_mul, mul_sum]
+      refine sum_congr rfl fun j _ => by ring
+    simp_rw [hexp]
+    rw [sum_erase_symmetrize (fun i j =>
+      G * m i * m j / ‖z t j - z t i‖ ^ 3 * dotC (w t i) (z t j - z t i))]
+    congr 1
+    refine sum_congr rfl fun i _ => sum_congr rfl fun j _ => ?_
+    have hnorm : ‖z t i - z t j‖ = ‖z t j - z t i‖ := norm_sub_rev _ _
+    rw [hnorm]
+    unfold dotC
+    simp only [Complex.sub_re, Complex.sub_im]
+    ring
+  change HasDerivAt _ ((1 / 2 : ℝ) * ∑ i, ∑ j ∈ univ.erase i,
+    G * m i * m j * (-dotC (z t j - z t i) (w t j - w t i) / ‖z t j - z t i‖ ^ 3)) t at hd
+  rw [hfn, hdv] at hd
+  exact hd
+
+theorem totalEnergyC_const {n : ℕ} {G : ℝ} {m : Fin n → ℝ} {a b : ℝ}
+    {z w : ℝ → Fin n → ℂ} (hSol : IsNewtonianSolutionC G m a b z w) :
+    ∀ t₁ ∈ Ioo a b, ∀ t₂ ∈ Ioo a b,
+      totalEnergyC G m (z t₁) (w t₁) = totalEnergyC G m (z t₂) (w t₂) := by
+  intro t₁ ht₁ t₂ ht₂
+  refine is_const_of_hasDerivAt_zero (f := fun s => totalEnergyC G m (z s) (w s))
+    (fun t ht => ?_) ht₁ ht₂
+  have hd := (hasDerivAt_kineticEnergyC hSol ht).sub (hasDerivAt_potentialEnergyC hSol ht)
+  rw [sub_self] at hd
+  exact hd
+
+/-! ## 4. Lagrange–Jacobi Identity & Constant-Inertia Virial Consequences -/
+
+/-- Along a centered Newtonian solution (`centerOfMassC m (z t) = 0`),
+`I'(t) = 2 ∑ mᵢ ⟨zᵢ, wᵢ⟩` and `I''(t) = 4 T(t) - 2 U(t)` (Lagrange–Jacobi identity). -/
+theorem lagrange_jacobi {n : ℕ} {G : ℝ} {m : Fin n → ℝ} {a b : ℝ}
+    {z w : ℝ → Fin n → ℂ} (hSol : IsNewtonianSolutionC G m a b z w)
+    (hcent : ∀ t, centerOfMassC m (z t) = 0) :
+    (∀ t ∈ Ioo a b, HasDerivAt (fun s => momentOfInertiaC m (z s))
+      (2 * ∑ i, m i * dotC (z t i) (w t i)) t) ∧
+    (∀ t ∈ Ioo a b, HasDerivAt (fun s => 2 * ∑ i, m i * dotC (z s i) (w s i))
+      (4 * kineticEnergyC m (w t) - 2 * potentialEnergyC G m (z t)) t) := by
+  constructor
+  · intro t ht
+    have hd := HasDerivAt.sum fun i (_ : i ∈ univ) =>
+      (hasDerivAt_dotC (hSol.hasDeriv_pos t ht i) (hSol.hasDeriv_pos t ht i)).const_mul (m i)
+    have hfn : (∑ i ∈ univ, fun s => m i * dotC (z s i) (z s i)) =
+        fun s => momentOfInertiaC m (z s) := by
+      ext s; unfold momentOfInertiaC
+      rw [Finset.sum_apply, hcent s]
+      simp only [sub_zero, dotC_self_eq_norm_sq]
+    have hdv : (∑ i, m i * (dotC (w t i) (z t i) + dotC (z t i) (w t i))) =
+        2 * ∑ i, m i * dotC (z t i) (w t i) := by
+      rw [mul_sum]
+      refine sum_congr rfl fun i _ => ?_
+      rw [dotC_comm (w t i) (z t i)]; ring
+    rw [hfn, hdv] at hd
+    exact hd
+  · intro t ht
+    have hd := (HasDerivAt.sum fun i (_ : i ∈ univ) =>
+      (hasDerivAt_dotC (hSol.hasDeriv_pos t ht i) (hSol.hasDeriv_vel t ht i)).const_mul
+        (m i)).const_mul 2
+    have hfn : (fun s => (2 : ℝ) * (∑ i ∈ univ, fun y => m i * dotC (z y i) (w y i)) s) =
+        fun s => 2 * ∑ i, m i * dotC (z s i) (w s i) := by
+      ext s; rw [Finset.sum_apply]
+    have hdv : (2 : ℝ) * ∑ i, m i * (dotC (w t i) (w t i) +
+        dotC (z t i) (newtonianAccelC G m (z t) i)) =
+        4 * kineticEnergyC m (w t) - 2 * potentialEnergyC G m (z t) := by
+      have heuler := euler_virial_pairing G m (z t) (hSol.collisionFree t ht)
+      unfold kineticEnergyC
+      simp only [← dotC_self_eq_norm_sq]
+      have hsplit : (2 : ℝ) * ∑ i, m i * (dotC (w t i) (w t i) +
+          dotC (z t i) (newtonianAccelC G m (z t) i)) =
+          2 * (∑ i, m i * dotC (w t i) (w t i)) +
+          2 * (∑ i, m i * dotC (z t i) (newtonianAccelC G m (z t) i)) := by
+        simp only [mul_add, sum_add_distrib]
+      rw [hsplit, heuler]
+      ring
+    rw [hfn, hdv] at hd
+    exact hd
+
+/-- Constant moment of inertia on `(a, b)` forces `2 T(t) = U(t)`, constancy of `U(t) = U₀`,
+strict positivity `0 < I₀` and `0 < U₀` (when `n ≥ 2`), and uniform pairwise collision lower bounds
+`‖z t j - z t i‖ ≥ G * m i * m j / U₀`. -/
+theorem constant_inertia_virial_and_bounds {n : ℕ} (hn : 2 ≤ n)
+    {G : ℝ} {m : Fin n → ℝ} {a b : ℝ} {z w : ℝ → Fin n → ℂ}
+    (hSol : IsNewtonianSolutionC G m a b z w)
+    (hcent : ∀ t, centerOfMassC m (z t) = 0)
+    {I₀ : ℝ} (hI : ∀ t ∈ Ioo a b, momentOfInertiaC m (z t) = I₀) :
+    0 < I₀ ∧ ∃ U₀ : ℝ, 0 < U₀ ∧
+      (∀ t ∈ Ioo a b, potentialEnergyC G m (z t) = U₀) ∧
+      (∀ t ∈ Ioo a b, 2 * kineticEnergyC m (w t) = U₀) ∧
+      (∀ t ∈ Ioo a b, ∀ i j, i ≠ j → G * m i * m j / U₀ ≤ ‖z t j - z t i‖) := by
+  have : NeZero n := ⟨by omega⟩
+  rcases exists_between hSol.hab with ⟨t₀, ht₀⟩
+  rcases lagrange_jacobi hSol hcent with ⟨hI', hI''⟩
+  have h_radial_zero : ∀ t ∈ Ioo a b, 2 * ∑ i, m i * dotC (z t i) (w t i) = 0 := by
+    intro t ht
+    have hconst : HasDerivAt (fun _ => I₀) 0 t := hasDerivAt_const t I₀
+    have heq : (fun s => momentOfInertiaC m (z s)) =ᶠ[nhds t] fun _ => I₀ :=
+      Filter.eventuallyEq_iff_exists_mem.mpr ⟨Ioo a b, isOpen_Ioo.mem_nhds ht, hI⟩
+    exact (hI' t ht).unique (hconst.congr_of_eventuallyEq heq)
+  have h_virial : ∀ t ∈ Ioo a b, 2 * kineticEnergyC m (w t) = potentialEnergyC G m (z t) := by
+    intro t ht
+    have hconst : HasDerivAt (fun _ : ℝ => (0 : ℝ)) 0 t := hasDerivAt_const t 0
+    have heq : (fun s => 2 * ∑ i, m i * dotC (z s i) (w s i)) =ᶠ[nhds t] fun _ => 0 :=
+      Filter.eventuallyEq_iff_exists_mem.mpr ⟨Ioo a b, isOpen_Ioo.mem_nhds ht, h_radial_zero⟩
+    have h0 := (hI'' t ht).unique (hconst.congr_of_eventuallyEq heq)
+    linarith
+  let i₀ : Fin n := ⟨0, by omega⟩
+  let i₁ : Fin n := ⟨1, by omega⟩
+  have hi₀₁ : i₀ ≠ i₁ := by simp [i₀, i₁, Fin.ext_iff]
+  have hI₀_pos : 0 < I₀ := by
+    rw [← hI t₀ ht₀]
+    unfold momentOfInertiaC
+    rw [hcent t₀]
+    simp only [sub_zero]
+    have hnotall0 : ∃ i, z t₀ i ≠ 0 := by
+      by_contra hall
+      simp only [not_exists, Decidable.not_not] at hall
+      exact hi₀₁ (hSol.collisionFree t₀ ht₀ (by rw [hall i₀, hall i₁]))
+    rcases hnotall0 with ⟨k, hk⟩
+    exact sum_pos' (fun i _ => mul_nonneg (hSol.hm i).le (sq_nonneg _))
+      ⟨k, mem_univ k, mul_pos (hSol.hm k) (sq_pos_of_pos (norm_pos_iff.mpr hk))⟩
+  let U₀ := potentialEnergyC G m (z t₀)
+  have hU_const : ∀ t ∈ Ioo a b, potentialEnergyC G m (z t) = U₀ := by
+    intro t ht
+    have hE := totalEnergyC_const hSol t ht t₀ ht₀
+    unfold totalEnergyC at hE
+    have hv1 := h_virial t ht
+    have hv0 := h_virial t₀ ht₀
+    linarith
+  have hterm_le : ∀ t ∈ Ioo a b, ∀ i j, i ≠ j →
+      G * m i * m j * (‖z t j - z t i‖)⁻¹ ≤ potentialEnergyC G m (z t) := by
+    intro t ht i j hij
+    unfold potentialEnergyC
+    have hnonneg : ∀ a ∈ univ, ∀ b ∈ univ.erase a,
+        0 ≤ G * m a * m b * (‖z t b - z t a‖)⁻¹ := fun a _ b _ =>
+      mul_nonneg (mul_nonneg (mul_nonneg hSol.hG.le (hSol.hm a).le) (hSol.hm b).le)
+        (inv_nonneg.mpr (norm_nonneg _))
+    have hji : i ∈ univ.erase j := mem_erase.mpr ⟨hij, mem_univ i⟩
+    have hij' : j ∈ univ.erase i := mem_erase.mpr ⟨hij.symm, mem_univ j⟩
+    have h1 : G * m i * m j * (‖z t j - z t i‖)⁻¹ ≤
+        ∑ b ∈ univ.erase i, G * m i * m b * (‖z t b - z t i‖)⁻¹ :=
+      single_le_sum (hnonneg i (mem_univ i)) hij'
+    have h2 : G * m j * m i * (‖z t i - z t j‖)⁻¹ ≤
+        ∑ b ∈ univ.erase j, G * m j * m b * (‖z t b - z t j‖)⁻¹ :=
+      single_le_sum (hnonneg j (mem_univ j)) hji
+    have hpair : (∑ b ∈ univ.erase i, G * m i * m b * (‖z t b - z t i‖)⁻¹) +
+        (∑ b ∈ univ.erase j, G * m j * m b * (‖z t b - z t j‖)⁻¹) ≤
+        ∑ a, ∑ b ∈ univ.erase a, G * m a * m b * (‖z t b - z t a‖)⁻¹ :=
+      add_le_sum (fun a _ => sum_nonneg (hnonneg a (mem_univ a))) (mem_univ i) (mem_univ j) hij
+    have hnorm : ‖z t i - z t j‖ = ‖z t j - z t i‖ := norm_sub_rev _ _
+    rw [hnorm] at h2
+    linarith
+  have hU₀_pos : 0 < U₀ := by
+    have hpos_dist : 0 < ‖z t₀ i₁ - z t₀ i₀‖ :=
+      norm_pos_iff.mpr (sub_ne_zero.mpr ((hSol.collisionFree t₀ ht₀).ne hi₀₁.symm))
+    have hpos_term : 0 < G * m i₀ * m i₁ * (‖z t₀ i₁ - z t₀ i₀‖)⁻¹ :=
+      mul_pos (mul_pos (mul_pos hSol.hG (hSol.hm i₀)) (hSol.hm i₁)) (inv_pos.mpr hpos_dist)
+    exact lt_of_lt_of_le hpos_term (hterm_le t₀ ht₀ i₀ i₁ hi₀₁)
+  refine ⟨hI₀_pos, U₀, hU₀_pos, hU_const, ?_, ?_⟩
+  · intro t ht; rw [h_virial t ht, hU_const t ht]
+  · intro t ht i j hij
+    have hle := hterm_le t ht i j hij
+    rw [hU_const t ht] at hle
+    have hd_pos : 0 < ‖z t j - z t i‖ :=
+      norm_pos_iff.mpr (sub_ne_zero.mpr ((hSol.collisionFree t ht).ne hij.symm))
+    rw [div_le_iff₀ hU₀_pos]
+    have hmul := mul_le_mul_of_nonneg_right hle hd_pos.le
+    calc G * m i * m j = G * m i * m j * (‖z t j - z t i‖)⁻¹ * ‖z t j - z t i‖ := by
+          field_simp [hd_pos.ne']
+      _ ≤ U₀ * ‖z t j - z t i‖ := hmul
+      _ = ‖z t j - z t i‖ * U₀ := mul_comm _ _
+
+/-! ## 5. Sundman Inequality `L² ≤ 2 I T` (`J ≤ K`) & Rigidity at `J = K` -/
+
+/-- Exact rotational kinetic decomposition for centered states (`c(z) = 0`):
+`∑ᵢ mᵢ ‖wᵢ - ω i zᵢ‖² = 2 T - 2 ω L + ω² I`. -/
+theorem rotational_kinetic_identity {n : ℕ} (m : Fin n → ℝ) (z w : Fin n → ℂ)
+    (hcent : centerOfMassC m z = 0) (ω : ℝ) :
+    (∑ i, m i * ‖w i - (ω : ℂ) * Complex.I * z i‖ ^ 2) =
+      2 * kineticEnergyC m w - 2 * ω * angularMomentumC m z w +
+        ω ^ 2 * momentOfInertiaC m z := by
+  unfold kineticEnergyC angularMomentumC momentOfInertiaC
+  rw [hcent]
+  simp only [sub_zero, ← dotC_self_eq_norm_sq]
+  have hterm : ∀ i, dotC (w i - (ω : ℂ) * Complex.I * z i) (w i - (ω : ℂ) * Complex.I * z i) =
+      dotC (w i) (w i) - 2 * ω * wedgeC (z i) (w i) + ω ^ 2 * dotC (z i) (z i) := by
+    intro i
+    unfold dotC wedgeC
+    simp
+    ring
+  simp_rw [hterm]
+  simp only [mul_add, mul_sub, sum_add_distrib, sum_sub_distrib]
+  have hsumL : (∑ x, m x * (2 * ω * wedgeC (z x) (w x))) =
+      2 * ω * ∑ x, m x * wedgeC (z x) (w x) := by
+    rw [mul_sum]; apply sum_congr rfl; intro x _; ring
+  have hsumI : (∑ x, m x * (ω ^ 2 * dotC (z x) (z x))) =
+      ω ^ 2 * ∑ x, m x * dotC (z x) (z x) := by
+    rw [mul_sum]; apply sum_congr rfl; intro x _; ring
+  rw [hsumL, hsumI]
+  ring
+
+/-- **Sundman–Cauchy–Schwarz Inequality:** On any centered state (`c(z) = 0`) with `0 ≤ mᵢ`,
+`L(z, w)² ≤ 2 I(z) T(w)`. -/
+theorem sundman_inequality {n : ℕ} {m : Fin n → ℝ} (hm : ∀ i, 0 ≤ m i)
+    (z w : Fin n → ℂ) (hcent : centerOfMassC m z = 0) :
+    angularMomentumC m z w ^ 2 ≤ 2 * momentOfInertiaC m z * kineticEnergyC m w := by
+  by_cases hI : momentOfInertiaC m z = 0
+  · have hz0 : ∀ i, m i * ‖z i‖ ^ 2 = 0 := by
+      have hsum : ∑ i, m i * ‖z i‖ ^ 2 = 0 := by
+        unfold momentOfInertiaC at hI; simpa [hcent] using hI
+      intro i
+      exact (sum_eq_zero_iff_of_nonneg (fun j _ => mul_nonneg (hm j) (sq_nonneg _))).mp
+        hsum i (mem_univ i)
+    have hL0 : angularMomentumC m z w = 0 := by
+      unfold angularMomentumC
+      apply sum_eq_zero; intro i _
+      rcases mul_eq_zero.mp (hz0 i) with hmi | hzi
+      · simp [hmi]
+      · have hz_eq : z i = 0 := norm_eq_zero.mp (sq_eq_zero_iff.mp hzi)
+        simp [hz_eq, wedgeC]
+    simp [hL0, hI]
+  · have hI_pos : 0 < momentOfInertiaC m z := lt_of_le_of_ne
+      (by unfold momentOfInertiaC; rw [hcent]; exact sum_nonneg fun i _ =>
+        mul_nonneg (hm i) (sq_nonneg _)) (Ne.symm hI)
+    let ω := angularMomentumC m z w / momentOfInertiaC m z
+    have hnonneg : 0 ≤ ∑ i, m i * ‖w i - (ω : ℂ) * Complex.I * z i‖ ^ 2 :=
+      sum_nonneg fun i _ => mul_nonneg (hm i) (sq_nonneg _)
+    rw [rotational_kinetic_identity m z w hcent ω] at hnonneg
+    have hmul := mul_le_mul_of_nonneg_left hnonneg hI_pos.le
+    have hcalc : momentOfInertiaC m z *
+        (2 * kineticEnergyC m w - 2 * ω * angularMomentumC m z w +
+          ω ^ 2 * momentOfInertiaC m z) =
+        2 * momentOfInertiaC m z * kineticEnergyC m w - angularMomentumC m z w ^ 2 := by
+      dsimp [ω]
+      field_simp [hI]
+      ring
+    linarith
+
+/-- **`J = K` Rigidity Theorem (`saari_equal_mass.tex` L75–78):**
+If a collision-free centered constant-inertia orbit (`n ≥ 2`) satisfies `U₀ * L₀² = I₀ * U₀²`
+(`J = K`), then it is a uniform `SO(2)` relative equilibrium. -/
+theorem relativeEquilibrium_of_J_eq_K {n : ℕ} (hn : 2 ≤ n)
+    {G : ℝ} {m : Fin n → ℝ} {a b : ℝ} {z w : ℝ → Fin n → ℂ}
+    (hSol : IsNewtonianSolutionC G m a b z w)
+    (hcent : ∀ t, centerOfMassC m (z t) = 0)
+    {I₀ : ℝ} (hI : ∀ t ∈ Ioo a b, momentOfInertiaC m (z t) = I₀)
+    (hJK : ∀ t ∈ Ioo a b,
+      potentialEnergyC G m (z t) * angularMomentumC m (z t) (w t) ^ 2 =
+        I₀ * potentialEnergyC G m (z t) ^ 2) :
+    IsRelativeEquilibriumC m a b z := by
+  rcases exists_between hSol.hab with ⟨t₀, ht₀⟩
+  rcases constant_inertia_virial_and_bounds hn hSol hcent hI with
+    ⟨hI₀_pos, U₀, hU₀_pos, hU_const, h2T_const, _⟩
+  let L₀ := angularMomentumC m (z t₀) (w t₀)
+  let ω := L₀ / I₀
+  have hL_const : ∀ t ∈ Ioo a b, angularMomentumC m (z t) (w t) = L₀ :=
+    fun t ht => angularMomentumC_const hSol t ht t₀ ht₀
+  have hvel_eq : ∀ t ∈ Ioo a b, ∀ i, w t i = (ω : ℂ) * Complex.I * z t i := by
+    intro t ht i
+    have hJK_t := hJK t ht
+    rw [hU_const t ht, hL_const t ht] at hJK_t
+    have hL2 : L₀ ^ 2 = I₀ * U₀ := mul_left_cancel₀ hU₀_pos.ne' (by linarith)
+    have hrot := rotational_kinetic_identity m (z t) (w t) (hcent t) ω
+    rw [h2T_const t ht, hL_const t ht, hI t ht] at hrot
+    have hrhs0 : U₀ - 2 * ω * L₀ + ω ^ 2 * I₀ = 0 := by
+      dsimp [ω]
+      field_simp [hI₀_pos.ne']
+      linarith
+    rw [hrhs0] at hrot
+    have h_each := (sum_eq_zero_iff_of_nonneg fun j _ =>
+      mul_nonneg (hSol.hm j).le (sq_nonneg _)).mp hrot i (mem_univ i)
+    have hnorm0 : ‖w t i - (ω : ℂ) * Complex.I * z t i‖ ^ 2 = 0 :=
+      (mul_eq_zero.mp h_each).resolve_left (hSol.hm i).ne'
+    exact sub_eq_zero.mp (norm_eq_zero.mp (sq_eq_zero_iff.mp hnorm0))
+  refine ⟨t₀, ht₀, ω, fun t ht i => ?_⟩
+  rw [hcent t, hcent t₀, sub_zero, sub_zero]
+  let g : ℝ → ℂ := fun s => Complex.exp (((-ω * (s - t₀) : ℝ) : ℂ) * Complex.I) * z s i
+  have hg_deriv : ∀ s ∈ Ioo a b, HasDerivAt g 0 s := by
+    intro s hs
+    have h1 : HasDerivAt (fun u : ℝ => -ω * (u - t₀)) (-ω) s := by
+      have hd := ((hasDerivAt_id s).sub_const t₀).const_mul (-ω)
+      rw [mul_one] at hd
+      exact hd
+    have h2 : HasDerivAt (fun u : ℝ => ((-ω * (u - t₀) : ℝ) : ℂ)) ((-ω : ℝ) : ℂ) s :=
+      Complex.ofRealCLM.hasFDerivAt.comp_hasDerivAt s h1
+    have h3 : HasDerivAt (fun u : ℝ => ((-ω * (u - t₀) : ℝ) : ℂ) * Complex.I)
+        (((-ω : ℝ) : ℂ) * Complex.I) s :=
+      h2.mul_const Complex.I
+    have hexp := h3.cexp
+    have hprod : HasDerivAt g
+        (Complex.exp (((-ω * (s - t₀) : ℝ) : ℂ) * Complex.I) * (((-ω : ℝ) : ℂ) * Complex.I) * z s i +
+          Complex.exp (((-ω * (s - t₀) : ℝ) : ℂ) * Complex.I) * w s i) s :=
+      hexp.mul (hSol.hasDeriv_pos s hs i)
+    have hdv0 : Complex.exp (((-ω * (s - t₀) : ℝ) : ℂ) * Complex.I) *
+          (((-ω : ℝ) : ℂ) * Complex.I) * z s i +
+        Complex.exp (((-ω * (s - t₀) : ℝ) : ℂ) * Complex.I) * w s i = 0 := by
+      rw [hvel_eq s hs i]
+      push_cast; ring
+    rw [hdv0] at hprod
+    exact hprod
+  have hg_eq : g t = g t₀ := is_const_of_hasDerivAt_zero hg_deriv ht ht₀
+  have hg_t0 : g t₀ = z t₀ i := by simp [g]
+  rw [hg_t0] at hg_eq
+  calc z t i
+    _ = Complex.exp (((ω * (t - t₀) : ℝ) : ℂ) * Complex.I) * g t := by
+        dsimp [g]
+        rw [← mul_assoc, ← Complex.exp_add]
+        have hexp0 : (((ω * (t - t₀) : ℝ) : ℂ) * Complex.I +
+            ((-ω * (t - t₀) : ℝ) : ℂ) * Complex.I) = 0 := by push_cast; ring
+        rw [hexp0, Complex.exp_zero, one_mul]
+    _ = Complex.exp (((ω * (t - t₀) : ℝ) : ℂ) * Complex.I) * z t₀ i := by rw [hg_eq]
+
+/-! ## 6. Sharp Equal-Mass Invariant Bound `K = I U² ≥ 54` -/
+
+/-- Lagrange identity for unit masses: `∑ᵢ ∑_{j ≠ i} ‖zⱼ - zᵢ‖² = 2 n I(z)` when `c(z) = 0`. -/
+lemma sum_pair_sq_eq_inertia_unit_mass {n : ℕ} (z : Fin n → ℂ)
+    (hsum : ∑ i, z i = 0) :
+    (∑ i : Fin n, ∑ j ∈ univ.erase i, ‖z j - z i‖ ^ 2) =
+      2 * (n : ℝ) * ∑ i, ‖z i‖ ^ 2 := by
+  have hfull : (∑ i : Fin n, ∑ j : Fin n, ‖z j - z i‖ ^ 2) =
+      (∑ i : Fin n, ∑ j ∈ univ.erase i, ‖z j - z i‖ ^ 2) := by
+    apply sum_congr rfl; intro i _
+    rw [← sum_erase_add _ _ (mem_univ i)]
+    simp
+  rw [← hfull]
+  simp only [← dotC_self_eq_norm_sq, dotC_sub_self, sum_add_distrib, sum_sub_distrib]
+  have hcross : (∑ x : Fin n, ∑ y : Fin n, 2 * dotC (z y) (z x)) = 0 := by
+    have h0re : ∑ y : Fin n, (z y).re = 0 := by
+      have := congrArg Complex.re hsum; simpa using this
+    have h0im : ∑ y : Fin n, (z y).im = 0 := by
+      have := congrArg Complex.im hsum; simpa using this
+    unfold dotC
+    have h1 : ∀ x : Fin n, (∑ y : Fin n, 2 * ((z y).re * (z x).re + (z y).im * (z x).im)) =
+        2 * (z x).re * (∑ y : Fin n, (z y).re) + 2 * (z x).im * (∑ y : Fin n, (z y).im) := by
+      intro x
+      simp only [mul_add, sum_add_distrib, ← mul_sum, ← sum_mul]
+      ring
+    simp_rw [h1, h0re, h0im]
+    simp
+  rw [hcross, sub_zero]
+  simp only [sum_const, card_univ, Fintype.card_fin, nsmul_eq_mul, ← mul_sum]
+  ring
+
+/-- **Equal-Mass Physical Bound (`saari_equal_mass.tex` L246, L4378, L4650):**
+For four unit masses (`mᵢ = 1`, `G = 1`) at any collision-free configuration `z : Fin 4 → ℂ`,
+the scale-invariant quantity `K = I(z) * U(z)²` satisfies `54 ≤ K`. -/
+theorem equal_mass_K_ge_54 (z : Fin 4 → ℂ) (hcoll : Function.Injective z) :
+    54 ≤ momentOfInertiaC (fun _ => (1 : ℝ)) z *
+      potentialEnergyC 1 (fun _ => (1 : ℝ)) z ^ 2 := by
+  let c := centerOfMassC (fun _ => (1 : ℝ)) z
+  let z₀ : Fin 4 → ℂ := fun i => z i - c
+  have hsum0 : ∑ i : Fin 4, z₀ i = 0 := by
+    unfold z₀ c centerOfMassC totalMass
+    simp [sum_sub_distrib]
+  have hI_eq : momentOfInertiaC (fun _ => (1 : ℝ)) z = ∑ i : Fin 4, ‖z₀ i‖ ^ 2 := by
+    unfold momentOfInertiaC z₀ c; simp
+  have hU_eq : potentialEnergyC 1 (fun _ => (1 : ℝ)) z =
+      (1 / 2 : ℝ) * ∑ i : Fin 4, ∑ j ∈ univ.erase i, (‖z₀ j - z₀ i‖)⁻¹ := by
+    unfold potentialEnergyC z₀
+    congr 1; apply sum_congr rfl; intro i _
+    apply sum_congr rfl; intro j _
+    have hd : z j - c - (z i - c) = z j - z i := by ring
+    rw [hd]; ring
+  let U := potentialEnergyC 1 (fun _ => (1 : ℝ)) z
+  have hU_pos : 0 < U := by
+    change 0 < potentialEnergyC 1 (fun _ => (1 : ℝ)) z
+    rw [hU_eq]
+    apply mul_pos (by norm_num)
+    apply sum_pos _ univ_nonempty; intro i _
+    have hcard : (univ.erase i).Nonempty := by
+      refine ⟨if i = 0 then 1 else 0, mem_erase.mpr ⟨?_, mem_univ _⟩⟩
+      split_ifs with h
+      · subst h; decide
+      · exact Ne.symm h
+    apply sum_pos _ hcard; intro j hj
+    exact inv_pos.mpr (norm_pos_iff.mpr (sub_ne_zero.mpr (by
+      intro heq; apply (ne_of_mem_erase hj); exact hcoll (sub_left_inj.mp heq))))
+  have hlag := sum_pair_sq_eq_inertia_unit_mass z₀ hsum0
+  -- Elementary AM-GM polynomial inequality on each of the 12 ordered edges:
+  -- For r > 0 and U > 0: 0 ≤ (U*r - 6)^2 * (U*r + 12) / (U^3 * r) = r^2 + 432 / (U^3 * r) - 108 / U^2
+  have hedge : ∀ i : Fin 4, ∀ j ∈ univ.erase i,
+      108 / U ^ 2 ≤ ‖z₀ j - z₀ i‖ ^ 2 + 432 / U ^ 3 * (‖z₀ j - z₀ i‖)⁻¹ := by
+    intro i j hj
+    set r := ‖z₀ j - z₀ i‖
+    have hr : 0 < r := norm_pos_iff.mpr (sub_ne_zero.mpr (by
+      intro heq; apply (ne_of_mem_erase hj); exact hcoll (sub_left_inj.mp heq)))
+    have hnn : 0 ≤ (U * r - 6) ^ 2 * (U * r + 12) / (U ^ 3 * r) :=
+      div_nonneg (mul_nonneg (sq_nonneg _) (by positivity)) (by positivity)
+    have hid : ‖z₀ j - z₀ i‖ ^ 2 + 432 / U ^ 3 * (‖z₀ j - z₀ i‖)⁻¹ - 108 / U ^ 2 =
+        (U * r - 6) ^ 2 * (U * r + 12) / (U ^ 3 * r) := by
+      change r ^ 2 + 432 / U ^ 3 * r⁻¹ - 108 / U ^ 2 = _
+      field_simp [hU_pos.ne', hr.ne']
+      ring
+    linarith
+  have hsum_ineq : (∑ i : Fin 4, ∑ j ∈ univ.erase i, (108 / U ^ 2 : ℝ)) ≤
+      ∑ i : Fin 4, ∑ j ∈ univ.erase i,
+        (‖z₀ j - z₀ i‖ ^ 2 + 432 / U ^ 3 * (‖z₀ j - z₀ i‖)⁻¹) :=
+    sum_le_sum fun i _ => sum_le_sum fun j hj => hedge i j hj
+  have h12 : (∑ i : Fin 4, ∑ j ∈ univ.erase i, (108 / U ^ 2 : ℝ)) = 12 * (108 / U ^ 2) := by
+    have hc : ∀ i : Fin 4, (univ.erase i).card = 3 := fun i => by simp
+    simp [sum_const, hc]
+    ring
+  have hrhs : (∑ i : Fin 4, ∑ j ∈ univ.erase i,
+      (‖z₀ j - z₀ i‖ ^ 2 + 432 / U ^ 3 * (‖z₀ j - z₀ i‖)⁻¹)) =
+      8 * momentOfInertiaC (fun _ => (1 : ℝ)) z + 864 / U ^ 2 := by
+    simp only [sum_add_distrib, ← mul_sum]
+    rw [hlag, ← hI_eq]
+    have hU2 : (∑ x : Fin 4, ∑ x_1 ∈ univ.erase x, (‖z₀ x_1 - z₀ x‖)⁻¹) = 2 * U := by
+      dsimp [U]; rw [hU_eq]; ring
+    rw [hU2]
+    norm_num
+    field_simp [hU_pos.ne']
+    ring
+  rw [h12, hrhs] at hsum_ineq
+  have hmul := mul_le_mul_of_nonneg_right hsum_ineq (sq_nonneg U)
+  have hsimp1 : 12 * (108 / U ^ 2) * U ^ 2 = 1296 := by field_simp [hU_pos.ne']; ring
+  have hsimp2 : (8 * momentOfInertiaC (fun _ => (1 : ℝ)) z + 864 / U ^ 2) * U ^ 2 =
+      8 * (momentOfInertiaC (fun _ => (1 : ℝ)) z * U ^ 2) + 864 := by
+    field_simp [hU_pos.ne']
+  rw [hsimp1, hsimp2] at hmul
+  linarith
+
+end Saari

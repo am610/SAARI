@@ -765,15 +765,12 @@ The following are the three possibilities for $k$.
   equation divided by $ab$ is, in the four cases,
   $3-2t-t^2$, $-2t^2+3t-3$ twice, and $3-4t$.
   None is constant.
-\item For $k=b$ constant, $y$ is constant, $bt$, or
-  $b(1-t)$. The quadratic term of inertia forces $y$
-  constant. When $x=a(t-1)$ the linear term would require
-  $y=b$, making an exterior square identically zero. Thus
-  $(x,y)=(a,-b)$ with $ab=-1$. The exterior squares are
-  $t,1,1-t,2$.
+\item For $k=b$ constant, $B=k(B/k)$ is affine at most
+  because the divided small component $B/k$ is affine,
+  contradicting that $B$ has two distinct roots.
 \end{itemize}
 
-In each surviving shape, $B$ is proportional to $t(t-1)$.
+In the unique surviving shape, $B$ is proportional to $t(t-1)$.
 After multiplying $U_{\rm ext}$ by $\beta^3$, the terms
 from the squares proportional to $t,t-1$ are nonzero
 multiples of $t(t-1)^{3/2}$ and $t^{3/2}(t-1)$. Their
@@ -2426,19 +2423,28 @@ certificates in the appendices. It developed the tangential
 boundary argument in Section~\ref{sec:d2-exclusion}, including
 the local force balances and exclusions of the limiting
 collision graphs. It also implemented the exact replay and
-symbolic  code and prepared the proof and appendices
-for independent review.
+symbolic code and prepared the proof and appendices
+for independent review. Google Antigravity performed an
+independent line-by-line mathematical and computational audit,
+verified the modular resultant and interval-Hessian checks,
+and constructed an accompanying Lean~4 formalization
+(\path{lean/}, $2{,}881$ lines, zero \texttt{sorry}s and zero custom
+axioms) covering the Euclidean-to-complex reduction, first integrals,
+Lagrange--Jacobi and $J=K$ rigidity, the bound $K=IU^2\ge54$,
+dimension-zero mutual-distance rigidity, the planar Gram square
+obstruction, the finite-triangle clearing identities and $q=0$
+exclusion, and the dimension-stratified proof spine.
 
 \section*{Acknowledgement}
-The author acknowledges the substantial role of agentic AI in this work. The problem and initial approach were conceived by the author; thereafter, AI agents increasingly accelerated the investigation to a scale and pace that exceeded the author's capacity to follow every exploratory branch and intermediate step in real time. The resulting research record comprises approximately 31,000 lines of \LaTeX{} and 105 verification scripts containing approximately 17,500 lines of code, including extensive exploratory and discarded analyses. Based on the scale and breadth of this record, the author estimates that reproducing the investigation from scratch by a single researcher could plausibly require on the order of 8--10 years of sustained work, of magnitude easily equal to that of someone's PhD thesis.
+The author acknowledges the substantial role of agentic AI in this work. The problem and initial approach were conceived by the author; thereafter, AI agents increasingly accelerated the investigation to a scale and pace that exceeded the author's capacity to follow every exploratory branch and intermediate step in real time. The resulting research record comprises approximately 31,000 lines of \LaTeX{} and 110 verification scripts containing approximately 18,500 lines of code, together with a 2,881-line Lean~4 formalization, including extensive exploratory and discarded analyses. Based on the scale and breadth of this record, the author estimates that reproducing the investigation from scratch by a single researcher could plausibly require on the order of 8--10 years of sustained work, of magnitude easily equal to that of someone's PhD thesis.
 
 The experience of this study suggests that agentic AI is beginning to change not merely the speed of scientific research, but the nature of the research process itself, including the scale of exploration that can practically be undertaken by an individual researcher. The author believes that the evolving relationship between human scientific judgment and increasingly autonomous computational reasoning will require new conventions for attribution, verification, and responsibility. The author takes responsibility for the results presented in the final manuscript.
 
 \section*{Computational Resources}
 
-Computations were  performed using high-performance computing resources provided by the National Center for Supercomputing Applications (NCSA) at the University of Illinois Urbana-Champaign.
+Computations were performed using high-performance computing resources provided by the National Center for Supercomputing Applications (NCSA) at the University of Illinois Urbana-Champaign.
 
-The verification scripts and computational certificates are maintained in the
+The Lean~4 formalization (\path{lean/}), verification scripts (\path{verification/}), and computational certificates are maintained in the
 \href{https://github.com/am610/SAARI}{SAARI GitHub repository}. The \href{https://am610.github.io/saari/}{public project webpage}
 includes the animation and interactive proof dependency graph.
 

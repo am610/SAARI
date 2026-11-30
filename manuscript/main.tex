@@ -4063,7 +4063,9 @@ one-edge points.
 \paragraph{Two-dimensional closure forces equality of the masses.}
 \label{sec:surface-forces-equal-masses}
 For an orbit surface, let $Y$ again be its image in the product
-of the two circular projective planes. The two projections are
+of the two circular projective planes (established directly from
+the centered circular coordinates in
+Section~\ref{sec:orbit-surface-circular-projections}). The two projections are
 dominant. The homogeneous pairing $P$ cuts a nonempty ample
 divisor on $Y$ of class $(1,1)$. Its support is connected.
 For instance, if it split into disjoint nonempty divisors,
@@ -31189,6 +31191,63 @@ Taylor remainders, perturbations, and initial-state uncertainty, could
 certify minimum separations and optical-link ranges over specified
 coast intervals. An orbital layout study would also need Sun and Earth
 line-of-sight geometry to enforce illumination and occultation limits.
+
+\subsection{Formal verification in Lean 4}\label{sec:lean-formalization}
+
+To complement the symbolic and interval-arithmetic verifiers in
+\path{verification/}, the repository includes a kernel-verified Lean~4
+formalization library in \path{lean/} ($2{,}881$ lines across six
+modules, built on Lean~\texttt{v4.33.1} and Mathlib~\texttt{v4.33.1}
+with zero \texttt{sorry}s and zero custom axioms; every theorem depends
+only on Lean's standard foundational axioms \texttt{propext},
+\texttt{Classical.choice}, and \texttt{Quot.sound}):
+\begin{itemize}
+\item \path{Saari/Definitions.lean} formalizes collision-free planar
+  Newtonian $n$-body trajectories on nonempty open intervals $(a,b)$
+  with explicit \texttt{HasDerivAt} velocity and acceleration
+  hypotheses, center-of-mass moment of inertia, and uniform
+  $\mathrm{SO}(2)$ relative equilibria, and proves via an explicit
+  $\mathbb{R}$-linear isometry $\mathbb{R}^2 \simeq_{\mathbb{R}} \mathbb{C}$
+  that the Euclidean and complex formulations of Saari's conjecture
+  are logically equivalent.
+\item \path{Saari/Conservation.lean} proves internal force cancellation,
+  center-of-mass frame reduction, conservation of angular momentum and
+  mechanical energy, Euler homogeneity of the Newtonian potential, the
+  Lagrange--Jacobi identity $\ddot I = 4T - 2U$, the constant-inertia
+  virial relation $2T = U = U_0 > 0$ and pairwise separation lower
+  bounds, the Sundman inequality $L^2 \le 2IT$ ($J \le K$), the
+  rigidity theorem that $J = K$ forces a uniform $\mathrm{SO}(2)$
+  relative equilibrium, and the sharp four-equal-mass bound
+  $K = IU^2 \ge 54$.
+\item \path{Saari/DimensionZero.lean} proves the single-body and
+  pairwise weighted Lagrange identities and gives a complete,
+  branch-cut-free proof that constant pairwise mutual distances force a
+  relative equilibrium for every $n \ge 2$ and every positive mass
+  vector, covering both noncollinear and collinear configurations.
+\item \path{Saari/AlgebraicPillars.lean} verifies core algebraic,
+  symplectic, and local obstruction lemmas across dimensions one, two,
+  and three: Klein-four invariance, odd-cubic decomposition, and the
+  rational square obstruction of the planar four-body Gram determinant;
+  the exact central-configuration property, fourth-derivative
+  sum-of-squares identity, velocity rigidity, and hyperbolic stretching
+  counterexample at the unit-mass square (Section~\ref{sec:square});
+  vanishing of any two-dimensional alternating bilinear form with a
+  nonzero radical vector, singleton non-orthogonality, and the
+  bipartite conjugation double-cover theorem forcing
+  $m_1=m_2=m_3=m_4$ on a connected pairing divisor
+  (Section~\ref{sec:surface-forces-equal-masses}); the fourth-order
+  sign contradiction $r_4 > 0$ versus $r_4 < 0$ at a coincident-center
+  pole for $\theta \in (3/4,1)$
+  (Section~\ref{sec:equal-mass-no-orbit-curve}); and the
+  finite-triangle polynomial clearing identities together with the
+  analytic norm-triangle exclusion of the cubic-root profile.
+\item \path{Saari/Spine.lean} proves unit-gravity scaling reduction
+  ($G > 0 \to G = 1$) and assembles the top-level dimension-stratified
+  proof reductions for both the equal-mass theorem and the general
+  positive-mass four-body theorem, isolating the remaining
+  positive-dimension complex algebraic-geometric and ball-contraction
+  closures as explicit typed Lean structures.
+\end{itemize}
 
 \newpage
 \appendix

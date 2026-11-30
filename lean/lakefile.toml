@@ -1,0 +1,16 @@
+name = "saari"
+keywords = ["math", "celestial-mechanics", "n-body-problem", "saari-conjecture"]
+defaultTargets = ["Saari"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.33.1"
+
+[[lean_lib]]
+name = "Saari"

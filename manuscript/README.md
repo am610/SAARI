@@ -5,6 +5,8 @@
 | [`main.tex`](main.tex) | Full research manuscript for four positive masses in the plane |
 | [`equal_mass_planar.tex`](equal_mass_planar.tex) | Short proof-first article for four equal masses |
 | [`equal_mass_supplement.tex`](equal_mass_supplement.tex) | Technical supplement for the short article |
+| [`../saari_equal_mass.tex`](../saari_equal_mass.tex) | Self-contained combined equal-mass submission source |
+| [`nature_ai_methods.tex`](nature_ai_methods.tex) | Methods & auditing case study manuscript |
 
 In Overleaf, use **Settings → Compiler → Main document** to switch between the full manuscript and the short article. If you pulled the GitHub repository, select `manuscript/main.tex` or `manuscript/equal_mass_planar.tex`. If uploading the contents of this directory as a standalone project, select `main.tex` or `equal_mass_planar.tex` at the project root. Keep the `figures/` and `equal_mass_support/` directories with the TeX sources.
 

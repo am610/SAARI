@@ -26,7 +26,7 @@ OUT_HTML = Path(__file__).resolve().parent / "saari_dependency_graph.html"
 # ---------------------------------------------------------------------------
 HEADER_RE = re.compile(r"^\\(section|subsection|paragraph)\*?\{([^}]*)\}")
 LABEL_RE = re.compile(r"\\label\{([^}]+)\}")
-REF_RE = re.compile(r"\\(?:eq)?ref\{([^}]+)\}")
+REF_RE = re.compile(r"\\(?:(?:eq)?ref\{([^}]+)\}|hyperref\[([^\]]+)\])")
 FILE_RE = re.compile(
     r"\\(?:path|texttt)\{([^}]*\.(?:py|json|sing|json\.gz))\}"
 )
@@ -73,8 +73,10 @@ def parse_main_tex(tex_path: Path):
 
         for lab in LABEL_RE.findall(line):
             current["labels"].append(lab)
-        for ref in REF_RE.findall(line):
-            current["refs"].add(ref)
+        for ref_pair in REF_RE.findall(line):
+            ref = ref_pair[0] or ref_pair[1]
+            if ref:
+                current["refs"].add(ref)
         for fref in FILE_RE.findall(line):
             cleaned = fref.replace("\\_", "_").strip()
             current["files"].add(cleaned)

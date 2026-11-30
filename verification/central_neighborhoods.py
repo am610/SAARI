@@ -10,7 +10,7 @@ Run with requirements.txt and requirements-audit.txt.
 
 from itertools import combinations, combinations_with_replacement
 
-from flint import nmod_mat
+from flint import arb, arb_mat, ctx as flint_ctx, nmod_mat
 import sympy as sp
 
 from central_equal_mass import (
@@ -19,6 +19,94 @@ from central_equal_mass import (
 )
 from macaulay_certificate import macaulay_matrix
 from rectangle_pilot import require
+
+
+def _arb_interval(bounds_str):
+    lo_r, hi_r = sp.Rational(bounds_str[0]), sp.Rational(bounds_str[1])
+    lo = arb(int(lo_r.p)) / arb(int(lo_r.q))
+    hi = arb(int(hi_r.p)) / arb(int(hi_r.q))
+    return lo.union(hi)
+
+
+def verify_hessian_signatures(collinear_cert, isosceles_cert):
+    """Certify nonzero leading principal minors and Hessian pivot signs on the isolated geometry intervals."""
+    old_prec = flint_ctx.prec
+    flint_ctx.prec = 160
+    try:
+        def pivot_signs(positions, modes):
+            basis = (*modes, *(tuple((-y, x) for x, y in m) for m in modes))
+            inertia = sum(x * x + y * y for x, y in positions)
+            potential = arb(0)
+            pair_data = {}
+            for i, j in combinations(range(4), 2):
+                dx = positions[i][0] - positions[j][0]
+                dy = positions[i][1] - positions[j][1]
+                r2 = dx * dx + dy * dy
+                r = r2.sqrt()
+                pair_data[(i, j)] = (dx, dy, r2, r)
+                potential += 1 / r
+            lam = potential / inertia
+            hess = [[arb(0)] * 4 for _ in range(4)]
+            for a in range(4):
+                for b in range(4):
+                    val = lam * sum(
+                        basis[a][k][0] * basis[b][k][0] + basis[a][k][1] * basis[b][k][1]
+                        for k in range(4)
+                    )
+                    for (i, j), (dx, dy, r2, r) in pair_data.items():
+                        ux = basis[a][i][0] - basis[a][j][0]
+                        uy = basis[a][i][1] - basis[a][j][1]
+                        vx = basis[b][i][0] - basis[b][j][0]
+                        vy = basis[b][i][1] - basis[b][j][1]
+                        du = dx * ux + dy * uy
+                        dv = dx * vx + dy * vy
+                        uv = ux * vx + uy * vy
+                        val += (3 * du * dv / r2 - uv) / (r * r2)
+                    hess[a][b] = val
+            minors = []
+            for k in range(1, 5):
+                det_k = arb_mat([[hess[r][c] for c in range(k)] for r in range(k)]).det()
+                require(not det_k.contains(0), f"Leading principal minor {k} is not bounded away from 0")
+                minors.append(det_k)
+            pivots = [minors[0]] + [minors[k] / minors[k - 1] for k in range(1, 4)]
+            return tuple("+" if p > 0 else "-" for p in pivots)
+
+        s_ball = _arb_interval(collinear_cert["inner_radius_interval"])
+        pos_col = tuple((x, arb(0)) for x in (arb(-1), -s_ball, s_ball, arb(1)))
+        modes_col = tuple(
+            tuple((x, arb(0)) for x in vals)
+            for vals in ((s_ball, arb(-1), arb(1), -s_ball), (arb(1), arb(-1), arb(-1), arb(1)))
+        )
+        col_signs = pivot_signs(pos_col, modes_col)
+        require(col_signs == ("+", "+", "-", "-"), f"Unexpected collinear Hessian pivot signs: {col_signs}")
+
+        z_ball = _arb_interval(isosceles_cert["base_root_interval"])
+        t_ball = _arb_interval(isosceles_cert["positive_axis_parameter_interval"])
+        pos_kite = (
+            ((t_ball - 2) / 4, arb(0)),
+            ((t_ball + 2) / 4, arb(0)),
+            (-t_ball / 4, z_ball / 2),
+            (-t_ball / 4, -z_ball / 2),
+        )
+        modes_kite = (
+            (
+                (arb(1), arb(0)),
+                (arb(0), arb(0)),
+                (arb(-1) / 2, -(t_ball - 1) / (2 * z_ball)),
+                (arb(-1) / 2, (t_ball - 1) / (2 * z_ball)),
+            ),
+            (
+                (arb(0), arb(0)),
+                (arb(1), arb(0)),
+                (arb(-1) / 2, -(t_ball + 1) / (2 * z_ball)),
+                (arb(-1) / 2, (t_ball + 1) / (2 * z_ball)),
+            ),
+        )
+        kite_signs = pivot_signs(pos_kite, modes_kite)
+        require(kite_signs == ("+", "+", "+", "-"), f"Unexpected kite Hessian pivot signs: {kite_signs}")
+        return col_signs, kite_signs
+    finally:
+        flint_ctx.prec = old_prec
 
 
 def quadratic_generators(prime, geometry, count):
@@ -163,8 +251,10 @@ def verify_triangle():
 
 
 def main():
-    collinear_geometry_certificate()
-    isosceles_geometry_certificate()
+    col_cert = collinear_geometry_certificate()
+    kite_cert = isosceles_geometry_certificate()
+    col_signs, kite_signs = verify_hessian_signatures(col_cert, kite_cert)
+    print(f"Hessian pivot signs certified on intervals: collinear {col_signs}, concave kite {kite_signs}")
     for name, prime, geometry, count in (
             ("collinear", COLLINEAR_PRIME, collinear_residue(COLLINEAR_PRIME, COLLINEAR_RESIDUE), 9),
             ("concave kite", ISOSCELES_PRIME, isosceles_residue(ISOSCELES_PRIME, *ISOSCELES_RESIDUE), 10)):

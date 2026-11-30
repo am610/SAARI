@@ -13,3 +13,11 @@ __pycache__/
 /manuscript/*.out
 /manuscript/*.pdf
 /manuscript/*.synctex.gz
+/saari_equal_mass.aux
+/saari_equal_mass.fdb_latexmk
+/saari_equal_mass.fls
+/saari_equal_mass.log
+/saari_equal_mass.out
+/saari_equal_mass.pdf
+/saari_equal_mass.synctex.gz
+/lean/.lake/

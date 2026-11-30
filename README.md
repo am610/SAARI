@@ -5,15 +5,15 @@
 
 Can four gravitating bodies keep the same moment of inertia while changing shape? This working manuscript gives a proof that every collision-free planar Newtonian four-body solution with constant center-of-mass inertia must rotate uniformly as a rigid configuration—covering every positive choice of the four masses.
 
-[Project webpage](https://am610.github.io/saari/) · [Full manuscript](manuscript/main.tex) · [Short equal-mass article](manuscript/equal_mass_planar.tex) · [Watch the animation](https://am610.github.io/saari/animations/saari_equal_mass.html) · [Interactive proof graph](https://am610.github.io/saari/animations/saari_dependency_graph.html) · [Replay the certificates](verification/README.md)
+[Project webpage](https://am610.github.io/saari/) · [Full manuscript](manuscript/main.tex) · [Short equal-mass article](manuscript/equal_mass_planar.tex) · [Lean 4 formalization](lean/README.md) · [Watch the animation](https://am610.github.io/saari/animations/saari_equal_mass.html) · [Interactive proof graph](https://am610.github.io/saari/animations/saari_dependency_graph.html) · [Replay the certificates](verification/README.md)
 
 [![The same equilateral-triangle-and-center configuration evolves into uniform rotation or a deforming motion. A graph shows the inertia drift of the deforming trajectory.](animations/media/saari_equal_mass_poster.png)](https://am610.github.io/saari/animations/saari_equal_mass.html)
 
 *Both trajectories start from the same centered equilateral triangle of four equal masses. The deforming orbit cancels the first seven derivatives of the moment of inertia before its certified positive eighth derivative pulls it off the constant-inertia surface.* [Browser player](https://am610.github.io/saari/animations/saari_equal_mass.html)
 
-| Open since | Manuscript | Verifiers | Proof graph |
-| --- | --- | --- | --- |
-| **56 years** (1969/1970) | **31,308** lines (`manuscript/main.tex`) | **105** Python, Singular & Arb scripts | **52** core spine / **724** total nodes |
+| Open since | Manuscript | Verifiers | Lean 4 Core | Proof graph |
+| --- | --- | --- | --- | --- |
+| **56 years** (1969/1970) | **31,430** lines (`manuscript/main.tex`) | **111** Python, Singular & Arb scripts | **2,881** lines (`0 sorry`, `0` custom axioms) | **56** core spine / **723** total nodes |
 
 ## The question & 56-year timeline
 
@@ -86,21 +86,29 @@ The interactive [**proof dependency graph**](https://am610.github.io/saari/anima
 | Directory | Start here |
 | --- | --- |
 | [**Project webpage**](https://am610.github.io/saari/) | Full editorial walkthrough, Donald Saari's 1970 archival card, embedded animation, and interactive proof graph. |
-| [**Manuscripts**](manuscript/) | Full all-mass manuscript, short equal-mass article, and matching supplement. See [build instructions](manuscript/README.md). |
-| [**Verification**](verification/) | 105 exact Python, Singular, and Arb checks, input certificates, and [detailed research notes](verification/research-notes.md). |
+| [**Manuscripts**](manuscript/) | Full all-mass manuscript, short equal-mass article, combined Overleaf source [`saari_equal_mass.tex`](saari_equal_mass.tex), and supplement. See [build instructions](manuscript/README.md). |
+| [**Lean 4 Formalization**](lean/) | 2,881-line kernel-verified Lean 4 suite (`0 sorry`, Mathlib `v4.33.1`) covering mechanics, $d = 0$ rigidity, algebraic/symplectic pillars, and proof spine. See [`lean/README.md`](lean/README.md) and [`progress.md`](progress.md). |
+| [**Verification**](verification/) | 111 exact Python, Singular, and Arb checks, input certificates, and [detailed research notes](verification/research-notes.md). |
 | [**Animation source**](animations/) | Rendering scripts, video files, and visualization source. |
 
 ```bash
-# Compile the full working manuscript
+# Compile the full working manuscript and combined equal-mass article
 latexmk -cd -pdf manuscript/main.tex
+latexmk -pdf saari_equal_mass.tex
 
-# Replay the five final mass-stratum exclusion certificates (SymPy + python-flint + Singular)
+# Build the Lean 4 formalization suite (0 sorry, 0 custom axioms)
+cd lean && lake build && cd ..
+
+# Replay the mass-stratum and equal-mass finite-triangle exclusion certificates
 cd verification
 python3 critical_equal_index_exclusion.py --singular Singular
 python3 fifth_equal_index_exclusion.py
 python3 near_equal_unequal_index.py
 python3 balanced_tie_exclusion.py
 python3 single_repeated_tie_exclusion.py
+python3 finite_triangle_jets.py
+python3 finite_triangle_golden_audit.py
+python3 finite_triangle_independent_audit.py
 ```
 
 For the pinned environment and full test suite, see the [verification guide](verification/README.md).
