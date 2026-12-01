@@ -1,0 +1,51 @@
+\section*{Formal verification in Lean~4 and acknowledgements}
+
+To complement the $112$ exact symbolic and ball-arithmetic scripts in
+\path{verification/} ($20{,}187$ lines of Python, Singular, and
+FLINT/Arb code), the repository includes a $2{,}881$-line Lean~4
+formalization in \path{lean/} (\texttt{leanprover/lean4:v4.33.1},
+Mathlib~\texttt{v4.33.1}, zero \texttt{sorry}s, zero custom axioms;
+every theorem depends strictly on \texttt{propext},
+\texttt{Classical.choice}, and \texttt{Quot.sound}):
+\begin{enumerate}
+\item \emph{Problem specification (\path{Saari/Definitions.lean}):}
+  Formalizes collision-free planar Newtonian $n$-body solutions in
+  $\mathbb{R}^2$ with explicit \texttt{HasDerivAt} derivatives and proves
+  isometric equivalence with the $\mathbb{C}$ formulation.
+\item \emph{Analytical mechanics and $d=0$ rigidity
+  (\path{Saari/Conservation.lean}, \path{Saari/DimensionZero.lean}):}
+  Unconditionally proves center-of-mass reduction, energy and angular
+  momentum conservation, $\ddot I = 4T - 2U$, Sundman's inequality,
+  $J=K$ rigidity, $K=IU^2\ge54$, and branch-cut-free mutual-distance
+  rigidity ($d=0$) for all $n\ge2$ and all positive masses.
+\item \emph{Algebraic and symplectic pillars
+  (\path{Saari/AlgebraicPillars.lean}):}
+  Unconditionally proves the planar four-body Gram square obstruction,
+  unit-square fourth-order velocity rigidity, $d=2$ bipartite
+  pairing-divisor mass equality ($m_1=m_2=m_3=m_4$), the equal-mass
+  $d=1$ fourth-order pole sign contradiction, and finite-triangle $q=0$
+  exclusion.
+\item \emph{Conditional proof spine (\path{Saari/Spine.lean}):}
+  Proves conditional top-level reductions from the equal-mass and
+  general positive-mass planar four-body conjectures to explicit
+  structures (\texttt{EqualMassPositiveDimClosure} and
+  \texttt{FourBodyPositiveDimClosure}) packaging the remaining
+  $d\in\{1,2,3\}$ complex-boundary and computer-algebra exclusions
+  established in this manuscript.
+\end{enumerate}
+
+\paragraph{AI use declaration and acknowledgements.}
+OpenAI Codex contributed to the mathematical exploration, exact symbolic
+and interval-arithmetic verification scripts, and manuscript drafting.
+Google Antigravity performed an independent mathematical and
+computational audit, implemented characteristic-zero resultant
+reconstructions and interval monotonicity checks, and constructed the
+Lean~4 formalization in \path{lean/}. The author thanks Phuong~M.~Cao
+(National Center for Supercomputing Applications, University of Illinois
+Urbana-Champaign) for collaboration on high-performance computational
+auditing and formal verification infrastructure. Computations were
+performed on NCSA supercomputing resources at UIUC. The author conceived
+the problem and initial approach and takes full responsibility for the
+results presented here. All sources, certificates, and the
+\texttt{Makefile}-automated Lean~4 build are available at
+\href{https://github.com/am610/SAARI}{\texttt{https://github.com/am610/SAARI}}.
