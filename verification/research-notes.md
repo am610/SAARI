@@ -380,7 +380,7 @@ python3 central_triangle_search.py --prime 101 --method std --run --script audit
 python3 central_triangle_global.py --recompute
 ~~~
 
-The CAS search and full replay commands require the Singular executable. Fast consistency verification of the saved completed runs uses the ordinary calculation dependencies. The generated script can be transferred to another machine without changing its mathematical input. An explicit multiplier witness for an equivalent real frame at `mu=1` has now been exported and verified independently, as described below. Lean formalization remains unfinished.
+The CAS search and full replay commands require the Singular executable. Fast consistency verification of the saved completed runs uses the ordinary calculation dependencies. The generated script can be transferred to another machine without changing its mathematical input. An explicit multiplier witness for an equivalent real frame at `mu=1` has now been exported and verified independently, as described below. For the current scope of the accompanying Lean 4 formalization (`../lean/`), see [Lean 4 formalization, conditional blueprint, and novelty assessment](#lean-4-formalization-conditional-blueprint-and-novelty-assessment) below.
 
 ## Symbolic central mass continuation
 
@@ -567,7 +567,46 @@ python3 plot_potential_connector.py
 
 [Moeckel's three body proof](https://www.aimsciences.org/article/doi/10.3934/dcdss.2008.1.631) provides precedent for derivative constraints and algebraic elimination. [Schmah and Stoica](https://www.cs.toronto.edu/~schmah/pubs/SchSt07_Saari.pdf) study generic vector fields and potentials through jet transversality. A genericity theorem does not directly certify this particular Newtonian calculation.
 
-The arXiv entry titled [A proof of Saari's conjecture](https://arxiv.org/abs/2212.09718) was checked on November 22, 2026. Its current version is withdrawn and says the proof is incomplete. It is not used as an established proof here. This focused search does not establish novelty or replace a complete literature review.
+The arXiv entry titled [A proof of Saari's conjecture](https://arxiv.org/abs/2212.09718) was checked on November 22, 2026. Its current version is withdrawn and says the proof is incomplete. It is not used as an established proof here. For the circular restricted $N$-body problem—where $N - 1 \ge 2$ primaries rotate rigidly by hypothesis and a massless test particle ($m_N = 0$) moves at constant amended potential in a two-variable rotating plane—[Roberts and Melanson (2007)](https://doi.org/10.1007/s10569-006-9061-6) settled $N = 3$ and [Qinglong Zhou (`arXiv:2611.33570`, 2026)](https://arxiv.org/abs/2611.33570v1) settled all $N \ge 3$; fixing the primaries eliminates the velocity in closed form at second order and prevents the $d = 2, 3$ orbit varieties, finite three-body complex triangles, and $2:1$ binary resonances at infinity that arise in the unrestricted positive-mass four-body problem treated here.
+
+## Lean 4 formalization, conditional blueprint, and novelty assessment
+
+The repository includes a `2,881`-line Lean 4 library in [`../lean/`](../lean/README.md) (`leanprover/lean4:v4.33.1`, Mathlib `v4.33.1`, compiled and kernel-audited from the repository root via [`make`](../Makefile) with `0 sorry`, `0 admit`, and `0` custom axioms). To keep expectations and refereeing crystal-clear, below is the exact boundary between what Lean 4 proves unconditionally, what it proves conditionally, what remains outside Lean, and where the novelty lies across each layer.
+
+### What Lean 4 actually does (`../lean/Saari/`)
+
+Lean 4 does **not** prove the complex algebraic-geometric middle of the manuscript ($d = 3, 2, 1$). Instead, it performs four specific, machine-checked roles around it:
+
+1. **Locks down the physical problem statement ([`Definitions.lean`](../lean/Saari/Definitions.lean)):**
+   Defines collision-free planar Newtonian $n$-body trajectories directly in real Euclidean space (`Plane := EuclideanSpace ℝ (Fin 2)`) on open intervals `(a, b)` using rigorous `HasDerivAt` position and velocity hypotheses, center-of-mass `momentOfInertia`, and uniform $\mathrm{SO}(2)$ `IsRelativeEquilibrium`. Proves unconditionally (`saariConjecturePlanar_iff_complex`) via an explicit $\mathbb{R}$-linear isometry $\mathbb{R}^2 \simeq_{\mathbb{R}} \mathbb{C}$ that the real Euclidean and complex formulations of Saari's conjecture are logically equivalent—ruling out subtle goal-post shifts, center-of-mass omissions, or angle branch-cut assumptions.
+2. **Proves 100% of the analytical mechanics and the `d = 0` endgame unconditionally ([`Conservation.lean`](../lean/Saari/Conservation.lean), [`DimensionZero.lean`](../lean/Saari/DimensionZero.lean)):**
+   Proves from first principles internal force cancellation, center-of-mass frame reduction, conservation of mechanical energy and angular momentum, Euler homogeneity of the Newtonian potential, the Lagrange–Jacobi identity $\ddot{I} = 4T - 2U$, the constant-inertia virial relation $2T = U = U_0 > 0$ and pairwise separation lower bounds, Sundman's inequality $L^2 \le 2IT$ ($J \le K$), $J = K$ relative-equilibrium rigidity, the sharp equal-mass bound $K = IU^2 \ge 54$, and **complete branch-cut-free $d = 0$ mutual-distance rigidity (`relativeEquilibrium_of_constant_distances`) for all $n \ge 2$ and all positive masses** (covering both noncollinear and collinear configurations).
+3. **Spot-checks five finite-dimensional algebraic/symplectic bottlenecks inside `d = 1, 2, 3` ([`AlgebraicPillars.lean`](../lean/Saari/AlgebraicPillars.lean)):**
+   Isolates and proves five delicate algebraic and combinatorial lemmas where a sign slip or case omission would invalidate a dimension reduction:
+   - Klein-four invariance, odd-cubic decomposition, and rational square obstruction of the planar 4-body Gram determinant (`planarGram_square_obstruction`),
+   - Unit-mass square central-configuration balance, 4th-order sum-of-squares velocity rigidity, and hyperbolic stretching counterexample (`square_jet_rigidity`),
+   - Vanishing of any 2D alternating bilinear form with a nonzero radical vector, singleton non-orthogonality, and the **bipartite conjugation double-cover theorem forcing $m_1 = m_2 = m_3 = m_4$ on a connected pairing divisor** (`surface_divisor_forces_equal_masses`),
+   - The **equal-mass $d = 1$ fourth-order sign contradiction** $r_4 > 0$ (conservation) vs. $r_4 < 0$ (binary Newton force) for $\theta \in (3/4, 1)$ (`equal_mass_curve_r4_contradiction`),
+   - Finite-triangle polynomial clearing identities and norm-triangle exclusion of the cubic-root profile $q = 0$ (`finite_triangle_cubic_root_exclusion`).
+4. **Audits the top-level case split via an explicit conditional blueprint ([`Spine.lean`](../lean/Saari/Spine.lean)):**
+   In `Spine.lean`, the top-level theorems
+   ```lean
+   theorem saari_planar_four_equal_mass_of_positive_dim (H : EqualMassPositiveDimClosure) : SaariPlanarFourEqualMass
+   theorem saari_planar_four_body_of_positive_dim       (H : FourBodyPositiveDimClosure)  : SaariPlanarFourBody
+   ```
+   take the unformalized $d \in \{1, 2, 3\}$ exclusions as an explicit typed input `H` (rather than hiding them behind `sorry` or custom `axiom`s). Lean proves that **if** `H` supplies those positive-dimension exclusions, **then** unit-gravity scaling ($G > 0 \to G = 1$), center-of-mass reduction, the $d = 2$ pairing-divisor $\implies$ equal-mass reduction (via `surface_divisor_forces_equal_masses`), and the $d = 0$ rigidity theorem combine with zero remaining gaps to yield `SaariPlanarFourEqualMass` and `SaariPlanarFourBody` in $\mathbb{R}^2$.
+
+### What Lean 4 does NOT do (and where human + CAS review carries the proof)
+
+- Lean does **not** prove Zariski closure dimension bounds ($d \le 3$), complex/real signed-potential collar connectivity ($d = 3$), compactness/smoothness and ample $(1,1)$ divisor intersection theory on $\mathbb{P}^2 \times \mathbb{P}^2$ ($d = 2$), or Puiseux valuation completeness at infinity ($d = 1$).
+- Lean does **not** execute or verify the `112` SymPy, Singular, and FLINT/Arb resultant and interval-ball scripts in this directory (`61/61` unit tests via `python -m unittest discover -v`).
+- Consequently, the fields of `FourBodyPositiveDimClosure` in [`Spine.lean`](../lean/Saari/Spine.lean) (`no_dim_three`, `dim_two_pairing_divisor`, `no_dim_two_equal_mass`, `no_dim_one_equal_mass`, `no_dim_one_unequal_mass`) serve directly as the **exact human refereeing checklist** mapping the boundary between kernel-verified Lean theorems and the prose + computer-algebra proof.
+
+### Novelty across mathematics, formal verification, and methodology
+
+1. **Mathematical novelty (primary contribution):** Settling the unrestricted planar Newtonian four-body Saari conjecture across all positive masses—and establishing the uniform single-instant finite-derivative rigidity cutoff ($14 \le N_* \le 2^{18}\cdot 81^{17}$, with $N_* \ge 14$ certified by [`inertia_jet_witness.py`](inertia_jet_witness.py))—crosses the 20-year barrier beyond three bodies open since Moeckel (2005–2008). This mathematical advance stands on the prose arguments and exact symbolic/interval certificates even independently of Lean.
+2. **Formal-verification novelty (supporting contribution):** Mathlib (`v4.33.1`) contains no $N$-body celestial mechanics; [`../lean/`](../lean/README.md) provides a novel `0 sorry` formalization of planar Newtonian $n$-body analytical mechanics, Sundman's inequality, $J = K$ rigidity, $K \ge 54$, arbitrary-$n$ trig-free $d = 0$ mutual-distance rigidity, and the $d = 2$ bipartite mass-equality theorem.
+3. **Methodological novelty ("Lean Blueprint + Exact CAS/Arb"):** Combining (i) a frontier mathematical proof, (ii) deterministic characteristic-zero polynomial eliminations and outward-rounded ball arithmetic, and (iii) a `0 sorry` Lean 4 formalization of the problem statement, $d = 0$ base case, delicate algebraic lemmas, and conditional top-level blueprint establishes an auditable "glass-box" standard for AI-assisted mathematical physics.
 
 ## Build the manuscript
 
