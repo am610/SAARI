@@ -18,6 +18,78 @@ from near_equal_unequal_index import polynomial_numerator, rouche_separated, uni
 from rectangle_pilot import require
 
 
+class ArbJet1:
+    """First-order ball jet `val + deriv * eps` over `flint.arb` for derivative sign proofs."""
+
+    __slots__ = ("val", "deriv")
+
+    def __init__(self, val, deriv=0):
+        self.val = val if isinstance(val, arb) else arb(val)
+        self.deriv = deriv if isinstance(deriv, arb) else arb(deriv)
+
+    def __add__(self, other):
+        if isinstance(other, ArbJet1):
+            return ArbJet1(self.val + other.val, self.deriv + other.deriv)
+        return ArbJet1(self.val + other, self.deriv)
+
+    def __radd__(self, other):
+        return self.__add__(other)
+
+    def __neg__(self):
+        return ArbJet1(-self.val, -self.deriv)
+
+    def __sub__(self, other):
+        if isinstance(other, ArbJet1):
+            return ArbJet1(self.val - other.val, self.deriv - other.deriv)
+        return ArbJet1(self.val - other, self.deriv)
+
+    def __rsub__(self, other):
+        return (-self).__add__(other)
+
+    def __mul__(self, other):
+        if isinstance(other, ArbJet1):
+            return ArbJet1(self.val * other.val, self.deriv * other.val + self.val * other.deriv)
+        c = other if isinstance(other, arb) else arb(other)
+        return ArbJet1(self.val * c, self.deriv * c)
+
+    def __rmul__(self, other):
+        return self.__mul__(other)
+
+    def __truediv__(self, other):
+        if isinstance(other, ArbJet1):
+            require(not other.val.contains(0), "Zero denominator in ArbJet1 division")
+            return ArbJet1(
+                self.val / other.val,
+                (self.deriv * other.val - self.val * other.deriv) / (other.val * other.val),
+            )
+        c = other if isinstance(other, arb) else arb(other)
+        require(not c.contains(0), "Zero scalar denominator in ArbJet1 division")
+        return ArbJet1(self.val / c, self.deriv / c)
+
+    def __rtruediv__(self, other):
+        return ArbJet1(other).__truediv__(self)
+
+    def __pow__(self, n):
+        n = int(n)
+        if n == 0:
+            return ArbJet1(1, 0)
+        if n < 0:
+            return ArbJet1(1, 0) / (self ** (-n))
+        vp = self.val ** (n - 1)
+        return ArbJet1(vp * self.val, n * vp * self.deriv)
+
+    def root(self, k):
+        k = int(k)
+        require(self.val > 0, f"Nonpositive ball in {k}-th root jet")
+        r = self.val.root(k)
+        return ArbJet1(r, self.deriv * r / (k * self.val))
+
+    def sqrt(self):
+        require(self.val > 0, "Nonpositive ball in sqrt jet")
+        s = self.val.sqrt()
+        return ArbJet1(s, self.deriv / (2 * s))
+
+
 def balanced_root(x, mass_square):
     """Enclose the positive root in y for point parameters x and lambda squared."""
     y = x
@@ -34,9 +106,81 @@ def balanced_root(x, mass_square):
 
 
 def balanced_range(x, mass_square):
-    # The positive root increases with x and decreases with lambda squared.
-    return balanced_root(x.lower(), mass_square.upper()).union(
+    # Implicit differentiation of y^2 (1 + x m^2 y) - x^3 (1 + m^2) = 0 gives
+    # dy/dx = (3 x^2 (1 + m^2) - m^2 y^3) / (2 y + 3 x m^2 y^2) > 0 and
+    # dy/d(m^2) = -x (y^3 - x^2) / (2 y + 3 x m^2 y^2) <= 0 for x > 1, m^2 >= 0.
+    enclosure = balanced_root(x.lower(), mass_square.upper()).union(
         balanced_root(x.upper(), mass_square.lower()))
+    require(
+        3 * x * x * (1 + mass_square) - mass_square * enclosure**3 > 0
+        and enclosure**3 > x * x,
+        "Implicit monotonicity of balanced_root failed on parameter box",
+    )
+    return enclosure
+
+
+def verify_tie_monotonicity_and_handoffs(cube_root_two, small_box):
+    """Certify `d(tie_value)/dx > 0` on `[1.0013, 1.0032] x [0, 1]` and endpoint box containment."""
+    coefficient_a, coefficient_b = 5 * cube_root_two / 2, 2 * cube_root_two**2
+    x0, x1 = Fraction("1.0013"), Fraction("1.0032")
+    nx, nm = 64, 64
+    for ix in range(nx):
+        xa = arb(str(x0 + (x1 - x0) * Fraction(ix, nx))).union(
+            arb(str(x0 + (x1 - x0) * Fraction(ix + 1, nx)))
+        )
+        for im in range(nm):
+            ma = arb(str(Fraction(im, nm))).union(arb(str(Fraction(im + 1, nm))))
+            msq = ma * ma
+            ya = balanced_range(xa, msq)
+            dydx = (3 * xa**2 * (1 + msq) - msq * ya**3) / (2 * ya + 3 * xa * msq * ya**2)
+            require(dydx > 0, "Nonpositive dy/dx in balanced tie monotonicity check")
+            xj = ArbJet1(xa, 1)
+            yj = ArbJet1(ya, dydx)
+            rt = 1 + msq * (yj - xj) / (1 + xj * msq)
+            wj = (xj**3 * yj**2 * rt).root(6)
+            inc = wj - 1
+            require(inc.val > 0, "Nonpositive w - 1 in balanced tie monotonicity check")
+            rpg = ((xj - 1) * msq * (yj - 1)) / ((1 + msq) * (1 + xj * msq * yj))
+            tv = (
+                (coefficient_a + (wj + 1 + 1 / wj) ** 2) * inc
+                - (coefficient_b - coefficient_a)
+                + wj * (2 + coefficient_a + coefficient_b) * rpg / (inc * (1 + (1 - rpg).sqrt()))
+            )
+            require(tv.deriv > 0, "Strict monotonicity d(tie_value)/dx > 0 failed on [1.0013, 1.0032] x [0, 1]")
+
+    # Certify [0, 1/20] handoff into small_box
+    for i in range(16):
+        m_sub = arb(str(Fraction(i, 320))).union(arb(str(Fraction(i + 1, 320))))
+        tp = tie_parameters(m_sub, cube_root_two)
+        require(tp is not None, "Missing balanced tie root in [0, 1/20]")
+        require(
+            small_box[1].contains(tp[1]) and small_box[2].contains(tp[2]),
+            "Balanced tie in [0, 1/20] escaped certified small_box",
+        )
+
+    # Certify [997/1000, 1] handoff into near_equal_unequal_index's certified 256-box grid
+    near_centers = (arb(1), arb(4).root(3), arb(1) / 2)
+    near_widths = (arb("0.0032"), arb("0.0034"), arb("0.0016"))
+    near_counts = (8, 8, 4)
+    near_bounds = []
+    for c_val, w_val, cnt in zip(near_centers, near_widths, near_counts, strict=True):
+        boxes = [c_val + arb((arb(2 * j + 1) / cnt - 1) * w_val, w_val / cnt) for j in range(cnt)]
+        for b_left, b_right in zip(boxes, boxes[1:]):
+            require(b_left.overlaps(b_right), "Gap in near-equal box partition")
+        near_bounds.append((boxes[0].lower(), boxes[-1].upper()))
+
+    for i in range(8):
+        lo = Fraction(997, 1000) + Fraction(3, 1000) * Fraction(i, 8)
+        hi = Fraction(997, 1000) + Fraction(3, 1000) * Fraction(i + 1, 8)
+        m_sub = arb(str(lo)).union(arb(str(hi)))
+        tp = tie_parameters(m_sub, cube_root_two)
+        require(tp is not None, "Missing balanced tie root in [997/1000, 1]")
+        eta_sub = 1 - 1 / (1 + tp[2] * tp[0] ** 2)
+        for val, (b_lo, b_hi) in zip((tp[0], tp[1], eta_sub), near_bounds, strict=True):
+            require(
+                b_lo <= val.lower() and val.upper() <= b_hi,
+                "Balanced tie in [997/1000, 1] escaped near_equal_unequal_index domain",
+            )
 
 
 def tie_value(x, mass_square, coefficient_a, coefficient_b):
@@ -234,6 +378,7 @@ def verify_balanced_tie_exclusion(sign_patterns=((1, 1), (-1, 1), (1, -1), (-1, 
         centers = arb("1.586"), arb("1.00315")
         endpoint = arb(1)/20
         small_box = (arb(endpoint/2, endpoint/2), arb(centers[0], "0.002"), arb(centers[1], "0.00315"))
+        verify_tie_monotonicity_and_handoffs(cube_root_two, small_box)
         for signs in sign_patterns:
             uniform = signs == (1, 1)
             equations = series.constraints(signs, 5 if uniform else 4)

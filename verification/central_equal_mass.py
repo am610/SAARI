@@ -227,11 +227,44 @@ def modular_velocity_equations(prime, positions, modes, pair_cubes, lam):
 
 
 def rank_certificate(geometry, prime, generators, quotient_bound):
+    """Certify the exact characteristic-zero Macaulay span via upper/lower rank trapping.
+
+    In characteristic zero over the configuration field `K`, every generator has
+    shape degree `>= 2`, so every column of the homogeneous degree-`DEGREE`
+    Macaulay matrix `M_0` vanishes on the `1 + 4 = 5` rows of shape degree `<= 1`
+    (`w^11` and `{a, b, c, d} w^10`) and projects into a subspace of dimension at
+    most `15 - quotient_bound` on the `10` quadratic-shape rows (`shape^2 w^9`).
+    Hence `colspan_K(M_0)` lies inside a subspace `W_allowed` of dimension at most
+    `rows - quotient_bound` containing every monomial of shape degree `>= 3`
+    (in particular `a^11, b^11, c^11, d^11`). Because specialization modulo `prime`
+    cannot increase matrix rank (`rank_K(M_0) >= rank_Fp(M_p)`), verifying
+    `rank_Fp(M_p) == rows - quotient_bound` traps
+    `dim_K(colspan_K(M_0)) == dim_K(W_allowed) == rows - quotient_bound`,
+    forcing `colspan_K(M_0) == W_allowed` and placing `a^11, b^11, c^11, d^11` in
+    the homogeneous ideal over `K` (so `a = b = c = d = 0` for all real velocities).
+    """
     matrix = macaulay_matrix(generators, SHAPE, DEGREE, prime)
     rows, columns = map(int, matrix.shape)
-    require(rows == comb(DEGREE + len(SHAPE), len(SHAPE)), "Unexpected homogeneous row count")
+    row_monomials = homogeneous_monomials(DEGREE, len(SHAPE) + 1)
+    require(rows == len(row_monomials) == comb(DEGREE + len(SHAPE), len(SHAPE)),
+            "Unexpected homogeneous row count")
+    # Verify explicitly that all shape-degree <= 1 rows are identically zero.
+    for row_idx, powers in enumerate(row_monomials):
+        if sum(powers[:-1]) <= 1:
+            require(not matrix[row_idx].any(), "Generator leaked into shape degree <= 1")
     rank = nmod_mat(matrix.tolist(), prime).rank()
     require(rank == rows - quotient_bound, "The residue rank does not certify the required span")
+    # Verify explicitly that all pure shape powers a^11, b^11, c^11, d^11 lie in colspan(M_p).
+    pure_indices = [
+        row_monomials.index(tuple(DEGREE if i == axis else 0 for i in range(len(SHAPE) + 1)))
+        for axis in range(len(SHAPE))
+    ]
+    augmented = [
+        row + [1 if r_idx == p_idx else 0 for p_idx in pure_indices]
+        for r_idx, row in enumerate(matrix.tolist())
+    ]
+    require(nmod_mat(augmented, prime).rank() == rank,
+            "Pure shape powers a^11..d^11 are not in the certified Macaulay column span")
     profile = []
     for stop in range(1, len(generators)):
         prior = macaulay_matrix(generators[:stop], SHAPE, DEGREE, prime)

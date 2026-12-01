@@ -1370,13 +1370,14 @@ the same geometry with masses \((1,2,3,4)\) through order eight. All
 these statements concern initial configurations and retain every
 centered real planar velocity.
 
-\paragraph{Continuing calculation.}
-The remaining mathematical target is the exceptional shape set of the
-explicit analytic minors. The rectangle and rhombus subfamilies are
-settled by their separate exact calculations. The complete calculation
-should also receive an independent algebraic audit and a complete
-literature review. The general four body conjecture remains unresolved
-by this note.
+\paragraph{Scope of the finite-order calculation.}
+At this fixed derivative order, the explicit analytic minors leave the
+exceptional shape locus \(\Phi=0\) unclassified outside the rectangle,
+rhombus, and sampled configurations settled above. The full planar
+four-body argument resolves the conjecture across that locus via the
+complex algebraic distance closure and boundary exclusions summarized in
+Section~\ref{sec:proof-of-main-theorem} and developed in the sections
+that follow.
 
 \paragraph{Literature and priority.}
 Derivative constraints and algebraic elimination already occur in
@@ -31242,12 +31243,24 @@ only on Lean's standard foundational axioms \texttt{propext},
   finite-triangle polynomial clearing identities together with the
   analytic norm-triangle exclusion of the cubic-root profile.
 \item \path{Saari/Spine.lean} proves unit-gravity scaling reduction
-  ($G > 0 \to G = 1$) and assembles the top-level dimension-stratified
-  proof reductions for both the equal-mass theorem and the general
-  positive-mass four-body theorem, isolating the remaining
-  positive-dimension complex algebraic-geometric and ball-contraction
-  closures as explicit typed Lean structures.
+  ($G > 0 \to G = 1$) and establishes conditional top-level
+  dimension-stratified reductions
+  (\texttt{saari\_planar\_four\_equal\_mass\_of\_positive\_dim} and
+  \texttt{saari\_planar\_four\_body\_of\_positive\_dim}) from the
+  equal-mass and general positive-mass four-body conjectures to explicit
+  typed hypothesis structures (\texttt{EqualMassPositiveDimClosure} and
+  \texttt{FourBodyPositiveDimClosure}) packaging the remaining
+  positive-dimension ($d \in \{1,2,3\}$) complex algebraic-geometric and
+  ball-contraction exclusions proved in this manuscript.
 \end{itemize}
+Thus the Euclidean-to-complex equivalence, the analytical mechanics and
+$J=K$ rigidity theorems, the sharp bound $K=IU^2\ge54$, the complete
+dimension-zero mutual-distance rigidity theorem ($d=0$ for all $n\ge2$
+and all positive masses), and the algebraic, symplectic, and local
+obstruction lemmas listed above are proved unconditionally in Lean~4,
+while the global positive-dimension closure remains a prose and
+computational-certificate argument awaiting full formalization and
+independent human peer review.
 
 \newpage
 \appendix

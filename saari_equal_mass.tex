@@ -2425,15 +2425,16 @@ the local force balances and exclusions of the limiting
 collision graphs. It also implemented the exact replay and
 symbolic code and prepared the proof and appendices
 for independent review. Google Antigravity performed an
-independent line-by-line mathematical and computational audit,
-verified the modular resultant and interval-Hessian checks,
-and constructed an accompanying Lean~4 formalization
-(\path{lean/}, $2{,}881$ lines, zero \texttt{sorry}s and zero custom
-axioms) covering the Euclidean-to-complex reduction, first integrals,
-Lagrange--Jacobi and $J=K$ rigidity, the bound $K=IU^2\ge54$,
-dimension-zero mutual-distance rigidity, the planar Gram square
-obstruction, the finite-triangle clearing identities and $q=0$
-exclusion, and the dimension-stratified proof spine.
+independent mathematical and computational audit,
+implemented characteristic-zero resultant reconstructions and
+interval-Hessian checks, and constructed an accompanying Lean~4
+formalization (\path{lean/}, $2{,}881$ lines, zero \texttt{sorry}s and
+zero custom axioms) unconditionally verifying the Euclidean-to-complex
+reduction, first integrals, Lagrange--Jacobi and $J=K$ rigidity, the
+bound $K=IU^2\ge54$, dimension-zero mutual-distance rigidity, the planar
+Gram square obstruction, and the finite-triangle clearing identities and
+$q=0$ exclusion, together with a conditional dimension-stratified proof
+spine modulo explicit positive-dimension closure hypotheses.
 
 \section*{Acknowledgement}
 The author acknowledges the substantial role of agentic AI in this work. The problem and initial approach were conceived by the author; thereafter, AI agents increasingly accelerated the investigation to a scale and pace that exceeded the author's capacity to follow every exploratory branch and intermediate step in real time. The resulting research record comprises approximately 31,000 lines of \LaTeX{} and 110 verification scripts containing approximately 18,500 lines of code, together with a 2,881-line Lean~4 formalization, including extensive exploratory and discarded analyses. Based on the scale and breadth of this record, the author estimates that reproducing the investigation from scratch by a single researcher could plausibly require on the order of 8--10 years of sustained work, of magnitude easily equal to that of someone's PhD thesis.

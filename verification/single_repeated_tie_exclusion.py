@@ -11,9 +11,16 @@ from itertools import product
 from types import SimpleNamespace
 
 from flint import acb, arb, ctx
+import sympy as sp
 from sympy.polys.rings import ring
 
-from balanced_tie_exclusion import coefficient_model, coefficients_and_orders, dominance, enclose_model
+from balanced_tie_exclusion import (
+    ArbJet1,
+    coefficient_model,
+    coefficients_and_orders,
+    dominance,
+    enclose_model,
+)
 from general_cycle_coefficients import symbolic_unequal_index_series
 from matched_binary_cycles import BinaryCycleSeries
 from near_equal_unequal_index import polynomial_numerator, rouche_separated, uniform_polynomials
@@ -52,6 +59,112 @@ def tie_value(adjacent, remote, unequal_fast, constants):
         gap = (B-A)*scale+(3-B)*square_change+2*(B-A)*product_change
         target = 1-gap/(A*xx+2*B*cross+3*yy)
     return ratio-target
+
+
+def tie_value_normalized(adjacent, remote, unequal_fast, constants):
+    """Algebraically equivalent scale-normalized `tie_value` avoiding large-scale ball cancellation."""
+    A, B = constants
+    change = adjacent - 1
+    inv_1_plus_r = 1 / (1 + remote)
+    remote_factor = 1 + change * inv_1_plus_r
+    unit_factor = 1 + change / 2
+    relative_remote = adjacent / remote_factor.root(3)
+    relative_unit = adjacent / unit_factor.root(3)
+    scale = remote * (2 * inv_1_plus_r).root(3)
+    remote_change, unit_change = relative_remote - 1, relative_unit - 1
+
+    if scale.lower() > 1:
+        inv_s = 1 / scale
+        denom_s = 1 + inv_s + inv_s**2
+        w2, w1, w0 = 1 / denom_s, inv_s / denom_s, (inv_s**2) / denom_s
+        secant_weight = 1 / (2 - 1 / (remote**2 + remote + 1))
+    else:
+        denom_s = scale**2 + scale + 1
+        w2, w1, w0 = (scale**2) / denom_s, scale / denom_s, 1 / denom_s
+        first, second = remote**2 + remote + 1, remote * (remote + 1)
+        secant_weight = first / (first + second)
+
+    sq_norm = (
+        remote_change * (2 + remote_change) * w2
+        + (remote_change + unit_change + remote_change * unit_change) * w1
+        + unit_change * (2 + unit_change) * w0
+    )
+    square_sum = 1 + sq_norm
+    ratio = adjacent**3 * (1 + change * secant_weight) / (remote_factor * unit_factor * square_sum)
+
+    bp_norm = (1 + 3 * w1) / 2
+    sc_norm = sq_norm
+    pc_norm = ((2 * w1 + w2) * remote_change + (w0 + 2 * w1) * unit_change) / 2
+    cross_norm = bp_norm + pc_norm
+    gap_norm = 3 * (B - A) * w1 + ((A - 3) if unequal_fast else (3 - B)) * sc_norm + 2 * (B - A) * pc_norm
+    if unequal_fast:
+        target = 1 + gap_norm / (3 * (1 + sc_norm) + 2 * A * cross_norm + B)
+    else:
+        target = 1 - gap_norm / (A + 2 * B * cross_norm + 3 * (1 + sc_norm))
+    return ratio - target
+
+
+def verify_tie_monotonicity_across_compact_domain(constants):
+    """Verify algebraic equivalence of `tie_value_normalized` and `d(tie_value)/d(adjacent) > 0` on `[2^-10, 2^20]`."""
+    adj_s, rem_s, s_sym, rr_s, ru_s, A_s, B_s = sp.symbols("adj rem s rr ru A B")
+    ch_s = adj_s - 1
+    rf_s, uf_s = 1 + ch_s / (1 + rem_s), 1 + ch_s / 2
+    rc_s, uc_s = rr_s - 1, ru_s - 1
+    sq_num_s = rc_s * (2 + rc_s) * s_sym**2 + (rc_s + uc_s + rc_s * uc_s) * s_sym + uc_s * (2 + uc_s)
+    denom_s = s_sym**2 + s_sym + 1
+    first_s, second_s = rem_s**2 + rem_s + 1, rem_s * (rem_s + 1)
+    require(
+        sp.cancel(first_s / (first_s + second_s) - 1 / (2 - 1 / first_s)) == 0,
+        "Secant weight identity failed",
+    )
+    w2_s, w1_s, w0_s = s_sym**2 / denom_s, s_sym / denom_s, 1 / denom_s
+    sq_norm_s = rc_s * (2 + rc_s) * w2_s + (rc_s + uc_s + rc_s * uc_s) * w1_s + uc_s * (2 + uc_s) * w0_s
+    require(sp.cancel(sq_num_s / denom_s - sq_norm_s) == 0, "Normalized square sum identity failed")
+
+    bs_s = denom_s / 3
+    bp_s = (s_sym**2 + 4 * s_sym + 1) / 6
+    sc_s = sq_num_s / 3
+    pc_s = (2 * s_sym * rc_s + s_sym**2 * rc_s + uc_s + 2 * s_sym * uc_s) / 6
+    cr_s = bp_s + pc_s
+    bp_n = (1 + 3 * w1_s) / 2
+    pc_n = ((2 * w1_s + w2_s) * rc_s + (w0_s + 2 * w1_s) * uc_s) / 2
+    cr_n = bp_n + pc_n
+    for uf_flag in (True, False):
+        if uf_flag:
+            t_orig = 1 + ((B_s - A_s) * s_sym + (A_s - 3) * sc_s + 2 * (B_s - A_s) * pc_s) / (
+                3 * (bs_s + sc_s) + 2 * A_s * cr_s + B_s * bs_s
+            )
+            t_norm = 1 + (3 * (B_s - A_s) * w1_s + (A_s - 3) * sq_norm_s + 2 * (B_s - A_s) * pc_n) / (
+                3 * (1 + sq_norm_s) + 2 * A_s * cr_n + B_s
+            )
+        else:
+            t_orig = 1 - ((B_s - A_s) * s_sym + (3 - B_s) * sc_s + 2 * (B_s - A_s) * pc_s) / (
+                A_s * bs_s + 2 * B_s * cr_s + 3 * (bs_s + sc_s)
+            )
+            t_norm = 1 - (3 * (B_s - A_s) * w1_s + (3 - B_s) * sq_norm_s + 2 * (B_s - A_s) * pc_n) / (
+                A_s + 2 * B_s * cr_n + 3 * (1 + sq_norm_s)
+            )
+        require(sp.cancel(t_orig - t_norm) == 0, "Normalized target identity failed")
+
+    for unequal_fast in (True, False):
+        l_frac, r_frac = (Fraction(1), Fraction("1.006")) if unequal_fast else (Fraction("0.994"), Fraction(1))
+        span = r_frac - l_frac
+        adj_subs = [
+            arb(str(l_frac + span * Fraction(i, 8))).union(arb(str(l_frac + span * Fraction(i + 1, 8))))
+            for i in range(8)
+        ]
+        for j in range(-10, 20):
+            base = Fraction(2) ** j
+            for k in range(16):
+                rem = arb(str(base + base * Fraction(k, 16))).union(
+                    arb(str(base + base * Fraction(k + 1, 16)))
+                )
+                for adj_sub in adj_subs:
+                    jet = tie_value_normalized(ArbJet1(adj_sub, 1), rem, unequal_fast, constants)
+                    require(
+                        jet.deriv > 0,
+                        f"Strict monotonicity d(tie_value)/d(adjacent) > 0 failed on j={j}, k={k}",
+                    )
 
 
 def parameters_on_tie(remote, unequal_fast, large, constants):
@@ -203,15 +316,66 @@ def uniform_compact(coefficients, parameters, large):
             or rouche_separated(fourth, fifth, scales, outside_real_inertia))
 
 
-def is_near_equal(parameters, large):
+def near_equal_certified_bounds():
+    """Return the exact closed parameter box covered by `near_equal_unequal_index.py`."""
+    centers = (arb(1), arb(4).root(3), arb(1) / 2)
+    widths = (arb("0.0032"), arb("0.0034"), arb("0.0016"))
+    counts = (8, 8, 4)
+    bounds = []
+    for center, width, count in zip(centers, widths, counts, strict=True):
+        boxes = [center + arb((arb(2 * j + 1) / count - 1) * width, width / count) for j in range(count)]
+        for left_b, right_b in zip(boxes, boxes[1:]):
+            require(left_b.overlaps(right_b), "Gap in near-equal box partition")
+        bounds.append((boxes[0].lower(), boxes[-1].upper()))
+    return tuple(bounds)
+
+
+def verify_near_equal_chart_identification(polynomials, large, nonuniform):
+    """Verify symbolically that `endpoint_terms` matches `near_equal_unequal_index` up to `t^minimum`."""
+    for polynomial in polynomials:
+        transformed = endpoint_terms(polynomial, large, nonuniform)
+        raw_powers = []
+        for (q, c, _, b, e), coeff in polynomial.items():
+            if coeff:
+                exp = 3 * e - b if large else e
+                if nonuniform:
+                    exp -= q + 6 * c if large else 2 * c
+                raw_powers.append(exp)
+        min_pow = min(raw_powers)
+        reconstructed = {}
+        zero = polynomial.ring.domain.zero
+        for (q, c, l, b, e), coeff in polynomial.items():
+            # Substituting e = t^3 (large) or t, b = scale / t (large) or scale,
+            # q_near = q / t^(large and nonuniform), C_near = C / t^(6 if large else 2 if nonuniform else 0),
+            # and multiplying by t^(-min_pow) must reproduce `endpoint_terms` term-by-term.
+            t_exp = (3 * e - b if large else e) - (
+                (q + 6 * c if large else 2 * c) if nonuniform else 0
+            ) - min_pow
+            idx = (q, c, t_exp, l, b)
+            reconstructed[idx] = reconstructed.get(idx, zero) + coeff
+        reconstructed = {k: v for k, v in reconstructed.items() if v}
+        require(
+            transformed == reconstructed,
+            "Chart mismatch between single_repeated_tie_exclusion and near_equal_unequal_index",
+        )
+
+
+def is_near_equal(parameters, large, near_bounds):
     t, mass_root, scale = parameters
+    if not t > 0:
+        return False
     eta = t**3 if large else t
     beta = scale/t if large else scale
     second_total = beta**3*(1+mass_root**2)/4
     masses = (arb(1), mass_root**2, eta*second_total, (1-eta)*second_total)
     lower = min(value.lower() for value in masses)
     upper = max(value.upper() for value in masses)
-    return lower > 0 and upper/lower < arb("1.0063")
+    if not (lower > 0 and upper/lower < arb("1.0063")):
+        return False
+    return all(
+        b_lo <= val.lower() and val.upper() <= b_hi
+        for val, (b_lo, b_hi) in zip((mass_root, beta, eta), near_bounds, strict=True)
+    )
 
 
 def uniform_endpoint(coefficients, orders, large, endpoint):
@@ -249,6 +413,9 @@ def verify_endpoints(polynomials, signs):
 
 def verify_compact(polynomials, signs, constants):
     uniform = signs == (1, 1)
+    near_bounds = near_equal_certified_bounds()
+    for large in (False, True):
+        verify_near_equal_chart_identification(polynomials, large, not uniform)
     centers = [(arb("1.0015"), arb("1.42")), (arb("1.0015"), arb("1.259"))]
     prepared = [prepare_models(polynomials, large, not uniform, centers[large]) for large in (False, True)]
     for unequal_fast in (True, False):
@@ -260,7 +427,7 @@ def verify_compact(polynomials, signs, constants):
             parameters = parameters_on_tie(remote, unequal_fast, large, constants)
             excluded = False
             if parameters is not None:
-                if is_near_equal(parameters, large):
+                if is_near_equal(parameters, large, near_bounds):
                     excluded = True
                 else:
                     models, orders = prepared[large]
@@ -284,6 +451,7 @@ def verify_single_repeated_tie_exclusion(sign_patterns=((1, 1), (-1, 1), (1, -1)
     with ctx.workprec(256):
         cube_root_two = arb(2).root(3)
         constants = 5*cube_root_two/2, 2*cube_root_two**2
+        verify_tie_monotonicity_across_compact_domain(constants)
         for signs in sign_patterns:
             uniform = signs == (1, 1)
             equations = series.constraints(signs, 5 if uniform else 4)

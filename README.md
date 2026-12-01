@@ -13,7 +13,7 @@ Can four gravitating bodies keep the same moment of inertia while changing shape
 
 | Open since | Manuscript | Verifiers | Lean 4 Core | Proof graph |
 | --- | --- | --- | --- | --- |
-| **56 years** (1969/1970) | **31,430** lines (`manuscript/main.tex`) | **111** Python, Singular & Arb scripts | **2,881** lines (`0 sorry`, `0` custom axioms) | **56** core spine / **723** total nodes |
+| **56 years** (1969/1970) | **31,443** lines (`manuscript/main.tex`) | **112** Python, Singular & Arb scripts | **2,881** lines (`0 sorry`, `0` custom axioms) | **56** core spine / **736** total nodes |
 
 ## The question & 56-year timeline
 
@@ -46,7 +46,7 @@ The manuscript also proves that vanishing of a uniform finite number $N_*$ of in
 
 ## Key visuals & proof graph
 
-The interactive [**proof dependency graph**](https://am610.github.io/saari/animations/saari_dependency_graph.html) maps **724** nodes and **1,181** edges from the full manuscript and verification code. The core proof has **52** sections. Four figures from the exact arithmetic and interval certificates are shown below. [Verification files](verification/)
+The interactive [**proof dependency graph**](https://am610.github.io/saari/animations/saari_dependency_graph.html) maps **736** nodes and **1,186** edges from the full manuscript and verification code. The core proof has **56** sections. Four figures from the exact arithmetic and interval certificates are shown below. [Verification files](verification/)
 
 <table>
   <tr>
@@ -87,8 +87,8 @@ The interactive [**proof dependency graph**](https://am610.github.io/saari/anima
 | --- | --- |
 | [**Project webpage**](https://am610.github.io/saari/) | Full editorial walkthrough, Donald Saari's 1970 archival card, embedded animation, and interactive proof graph. |
 | [**Manuscripts**](manuscript/) | Full all-mass manuscript, short equal-mass article, combined Overleaf source [`saari_equal_mass.tex`](saari_equal_mass.tex), and supplement. See [build instructions](manuscript/README.md). |
-| [**Lean 4 Formalization**](lean/) | 2,881-line kernel-verified Lean 4 suite (`0 sorry`, Mathlib `v4.33.1`) covering mechanics, $d = 0$ rigidity, algebraic/symplectic pillars, and proof spine. See [`lean/README.md`](lean/README.md) and [`progress.md`](progress.md). |
-| [**Verification**](verification/) | 111 exact Python, Singular, and Arb checks, input certificates, and [detailed research notes](verification/research-notes.md). |
+| [**Lean 4 Formalization**](lean/) | 2,881-line kernel-verified Lean 4 suite (`0 sorry`, Mathlib `v4.33.1`) unconditionally proving mechanics, $K \ge 54$, $d = 0$ rigidity, and selected $d = 1,2,3$ algebraic/symplectic lemmas, plus a conditional proof spine modulo positive-dimension closure hypotheses. See [`lean/README.md`](lean/README.md) and [`progress.md`](progress.md). |
+| [**Verification**](verification/) | 112 exact Python, Singular, and Arb checks, input certificates, and [detailed research notes](verification/research-notes.md). |
 | [**Animation source**](animations/) | Rendering scripts, video files, and visualization source. |
 
 ```bash

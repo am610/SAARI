@@ -2,6 +2,16 @@
 
 This directory contains a 2,881-line kernel-verified Lean 4 formalization suite (`leanprover/lean4:v4.33.1`, Mathlib `v4.33.1`) for the planar Newtonian four-body Saari problem (`manuscript/main.tex` and `saari_equal_mass.tex`), compiled with **zero `sorry`s, zero compiler warnings, and zero custom axioms**.
 
+## Scope: Unconditional Theorems vs. Conditional Top-Level Reduction
+
+- **Unconditionally proved in Lean 4 (`Definitions.lean`, `Conservation.lean`, `DimensionZero.lean`, `AlgebraicPillars.lean`):**
+  - Isometric equivalence between the Euclidean (`Plane := EuclideanSpace ℝ (Fin 2)`) and complex (`ℂ`) formulations of Saari's conjecture for every $n$,
+  - Center-of-mass reduction, conservation of angular momentum and energy, Euler virial homogeneity, Lagrange–Jacobi identity, constant-inertia virial & separation bounds, Sundman inequality, $J = K$ relative-equilibrium rigidity, and the sharp equal-mass bound $K = I U^2 \ge 54$,
+  - **Complete dimension-zero mutual-distance rigidity (`d = 0`)** for every $n \ge 2$ and every positive mass vector (both noncollinear and collinear configurations), and
+  - Selected algebraic, symplectic, and local obstruction lemmas across $d \in \{1, 2, 3\}$ (`planarGram_square_obstruction`, `square_jet_rigidity`, `surface_divisor_forces_equal_masses`, `equal_mass_curve_r4_contradiction`, `finite_triangle_cubic_root_exclusion`).
+- **Conditional top-level reduction (`Spine.lean`):**
+  - `saari_planar_four_equal_mass_of_positive_dim` and `saari_planar_four_body_of_positive_dim` prove `SaariPlanarFourEqualMass` and `SaariPlanarFourBody` **conditionally** on the explicit typed hypothesis structures `EqualMassPositiveDimClosure` and `FourBodyPositiveDimClosure`, which package the remaining positive-dimension ($d \in \{1, 2, 3\}$) complex algebraic-geometric and ball-contraction exclusions established in the prose manuscripts and computational certificates.
+
 ## Module Structure
 
 | Module | Lines | Summary |

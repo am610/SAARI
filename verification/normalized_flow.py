@@ -252,7 +252,15 @@ def verify_pair_rates_with_taylor(flow):
 
 
 def verify_surface_degree_bound(flow):
-    """Check the phase degrees used for the order-59 surface bound."""
+    """Check the phase degrees and explicit Bézout arithmetic for the order-59 bounds.
+
+    This check verifies the exact polynomial degrees `(4, 4, 4, 4, 4, 4, 5, 2, 2, 5)`
+    of the ten initial normalized equations, degree `5` of the polynomial vector field,
+    degree `4` of the physical squared-distance map `U^2 s_{ij}`, and the resulting
+    closed-form Bézout degree ceilings (`16 * 4^6 * 5^2 * 2^2 * 229^3 = 78702110310400`
+    and `4 * D * (D + 4) = 96781596364303233115750400`) used in the manuscript's
+    multiplicity bound for `N_*` (no external Gröbner elimination is invoked here).
+    """
     def phase_degree(value):
         return max((sum(powers[:15]) for powers in value.monoms()), default=0)
 

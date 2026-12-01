@@ -9,6 +9,7 @@ their conjugates have no common positive root other than one.
 import argparse
 from collections import defaultdict
 from itertools import product
+from pathlib import Path
 import subprocess
 
 import sympy as sp
@@ -165,7 +166,14 @@ def singular_check(equations, signs):
     return "\n".join(source)+"\n"
 
 
-def verify_doubled_mass_elimination(executable):
+def sign_tag(signs):
+    return "".join("p" if s > 0 else "m" for s in signs)
+
+
+def verify_doubled_mass_elimination(executable, audit_dir=None):
+    if audit_dir is not None:
+        audit_dir = Path(audit_dir)
+        audit_dir.mkdir(parents=True, exist_ok=True)
     for signs in product((-1, 1), repeat=2):
         order = 5 if signs == (1, 1) else 4
         equations = inertia_constraints(signs, order)
@@ -173,11 +181,16 @@ def verify_doubled_mass_elimination(executable):
         result = subprocess.run([executable, "-q"], input=source, text=True, capture_output=True, check=True)
         require(result.stdout.strip() == "Verified positive-ratio elimination" and not result.stderr,
                 f"Elimination failed for signs {signs}\n{result.stdout}{result.stderr}")
+        if audit_dir is not None:
+            stem = f"doubled_mass_elimination_{sign_tag(signs)}"
+            (audit_dir / f"{stem}.sing").write_text(source)
+            (audit_dir / f"{stem}.log").write_text(result.stdout)
         print(f"Verified every positive unequal ratio for crossing signs {signs}.", flush=True)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--singular", default="Singular", help="path to the Singular executable")
+    parser.add_argument("--audit-dir", type=Path, help="optional directory to save Singular .sing and .log files")
     args = parser.parse_args()
-    verify_doubled_mass_elimination(args.singular)
+    verify_doubled_mass_elimination(args.singular, args.audit_dir)

@@ -10,6 +10,7 @@ cubic relation before taking the norm to Q(i)[lambda].
 import argparse
 from collections import defaultdict
 from itertools import product
+from pathlib import Path
 import subprocess
 
 import sympy as sp
@@ -212,7 +213,14 @@ def elimination_input(series, substitutions, fast_equal, signs):
     return "\n".join(source)+"\n"
 
 
-def verify_triple_mass_elimination(executable):
+def sign_tag(signs):
+    return "".join("p" if s > 0 else "m" for s in signs)
+
+
+def verify_triple_mass_elimination(executable, audit_dir=None):
+    if audit_dir is not None:
+        audit_dir = Path(audit_dir)
+        audit_dir.mkdir(parents=True, exist_ok=True)
     for fast_equal in (True, False):
         series, substitutions = symbolic_series(fast_equal)
         for signs in product((-1, 1), repeat=2):
@@ -221,11 +229,17 @@ def verify_triple_mass_elimination(executable):
                                     capture_output=True, check=True)
             require(result.stdout.strip() == "Verified all unequal triple-mass ratios" and not result.stderr,
                     f"Elimination failed for fast_equal={fast_equal}, signs={signs}\n{result.stdout}{result.stderr}")
+            if audit_dir is not None:
+                mode_tag = "fast_equal" if fast_equal else "slow_equal"
+                stem = f"triple_mass_elimination_{mode_tag}_{sign_tag(signs)}"
+                (audit_dir / f"{stem}.sing").write_text(source)
+                (audit_dir / f"{stem}.log").write_text(result.stdout)
             print(f"Verified fast_equal={fast_equal}, crossing signs {signs}.", flush=True)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--singular", default="Singular", help="path to the Singular executable")
+    parser.add_argument("--audit-dir", type=Path, help="optional directory to save Singular .sing and .log files")
     args = parser.parse_args()
-    verify_triple_mass_elimination(args.singular)
+    verify_triple_mass_elimination(args.singular, args.audit_dir)

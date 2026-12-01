@@ -141,15 +141,17 @@ To eliminate statement-level ambiguity and mechanically check the
 analytical mechanics and core algebraic obstructions, the audit also
 added a $2{,}881$-line Lean~4 formalization (\texttt{lean/}, built on
 Mathlib~\texttt{v4.33.1} with zero \texttt{sorry}s and zero custom
-axioms). The Lean kernel verifies the isometric equivalence between the
+axioms). The Lean kernel unconditionally verifies the isometric equivalence between the
 Euclidean and complex formulations, conservation laws, the
 Lagrange--Jacobi and Sundman inequalities, $J=K$ relative-equilibrium
 rigidity, the sharp invariant bound $K=IU^2\ge54$, dimension-zero
 mutual-distance rigidity for arbitrary positive masses, the planar Gram
 square obstruction, the bipartite conjugation double-cover forcing of
 equal masses in dimension two, the fourth-order curve sign
-contradiction, the finite-triangle clearing identities and cubic-root
-exclusion, and the top-level dimension-stratified proof spine.
+contradiction, and the finite-triangle clearing identities and cubic-root
+exclusion, while \texttt{Spine.lean} proves a conditional top-level
+dimension-stratified reduction modulo explicit positive-dimension
+closure hypotheses.
 
 \begin{table}[ht]
 \centering
@@ -160,14 +162,15 @@ Evidence & What was tested \\
 \midrule
 Geometric reassessment & The boundary selection supplies a case split at every
 physical conserved pair covered by the equal-mass surface argument. \\
-Exact reconstruction & Degree bounds, boundary divisions and degree-preserving
-coprimality checks for the local triangular exclusions. \\
+Exact reconstruction & Characteristic-zero height bounds, split-prime CRT, boundary
+divisions and degree-preserving coprimality checks for triangular exclusions. \\
 Recorded replay & 65 tests plus the global rectangle, interval-Hessian and exact
 triangular calculations passed in the integrated repository replay. \\
 Model criticism & The revisions address locality, holomorphic continuation,
 an affine degree bound and the hypotheses used in finite collision cases. \\
 Formal kernel check & 2,881 lines of Lean~4 (\texttt{0 sorry}, no custom axioms)
-verify the mechanics, $d=0$ rigidity, core $d=1,2,3$ obstructions and proof spine. \\
+unconditionally verify mechanics, $d=0$ rigidity and selected $d=1,2,3$ lemmas,
+plus a conditional spine reduction. \\
 \bottomrule
 \end{tabular}
 \caption{Checks recorded for the equal-mass case study. Each row concerns a
