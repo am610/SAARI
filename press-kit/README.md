@@ -45,13 +45,27 @@ Welcome to the official open-access media and press kit for ***The Impossible Da
 
 | File | Description | Format & Specs | Size |
 | --- | --- | --- | --- |
-| [`animations/saari_equal_mass.mp4`](animations/saari_equal_mass.mp4) | Scientific animation comparing rigid 4-body equilibrium rotation against a 7th-order "false-equilibrium" orbit whose positive 8th inertia derivative breaks constant spread, followed by the $d = 3, 2, 1$ dimension reductions | H.264 MP4 · `1920 × 1080` · 1m 32s · silent w/ captions | 2.2 MB |
-| [`animations/saari_equal_mass.webm`](animations/saari_equal_mass.webm) | VP9 WebM version of the 1080p scientific animation for web embeds | VP9 WebM · `1920 × 1080` · 1m 32s | 3.0 MB |
-| [`animations/saari_equal_mass_poster.png`](animations/saari_equal_mass_poster.png) | High-resolution 1080p still frame / video poster | PNG · `1920 × 1080` px | 144 KB |
+| [`animations/saari_scifi_proof.mp4`](animations/saari_scifi_proof.mp4) | **Sci-Fi Visual Edition:** 7-chapter pure-math proof animation with live glowing Newtonian potential-well heatmaps, polar grids, 7th-order Taylor breakout, and $d = 3 \to 2 \to 1 \to 0$ reductions (source: [`animate_saari_scifi.py`](animate_saari_scifi.py); player: [`saari_scifi_proof.html`](animations/saari_scifi_proof.html)) | H.264 MP4 · `1920 × 1080` · 1m 14s · silent w/ captions | ~3 MB |
+| [`animations/saari_scifi_proof.webm`](animations/saari_scifi_proof.webm) | VP9 WebM version of the 1080p sci-fi proof animation | VP9 WebM · `1920 × 1080` · 1m 14s | ~3 MB |
+| [`animations/saari_scifi_proof_poster.png`](animations/saari_scifi_proof_poster.png) | 1080p still poster of the sci-fi live-potential proof animation | PNG · `1920 × 1080` px | ~220 KB |
+| [`animations/saari_equal_mass.mp4`](animations/saari_equal_mass.mp4) | **Classic Editorial Edition:** Light-paper scientific animation comparing rigid 4-body equilibrium rotation against the 7th-order deforming orbit and $d = 3, 2, 1$ dimension reductions | H.264 MP4 · `1920 × 1080` · 1m 32s · silent w/ captions | 2.2 MB |
+| [`animations/saari_equal_mass.webm`](animations/saari_equal_mass.webm) | VP9 WebM version of the classic 1080p scientific animation | VP9 WebM · `1920 × 1080` · 1m 32s | 3.0 MB |
+| [`animations/saari_equal_mass_poster.png`](animations/saari_equal_mass_poster.png) | High-resolution 1080p still frame / video poster (classic edition) | PNG · `1920 × 1080` px | 144 KB |
 | [`animations/saari_equal_mass_diagnostics.json`](animations/saari_equal_mass_diagnostics.json) | Numerical conservation & step-refinement certificate for the rendered orbital trajectories | JSON | 775 B |
 | [`animations/saari_dependency_graph.html`](animations/saari_dependency_graph.html) | Interactive bioluminescent proof dependency graph (`736` manuscript & verifier nodes, `56` spine sections, `1,186` edges; includes built-in 4K PNG export button) | Standalone HTML5 Canvas | 390 KB |
 
-### 4. Print & Web Scientific Figures (`figures/`)
+### 4. Sci-Fi & Textbook Pure-Math Proof Illustrations (`figures/`)
+
+Generated reproducibly from exact DOP853 Newtonian 4-body trajectories and manuscript proof geometry (zero synthetic noise) via [`generate_scifi_proof_illustrations.py`](generate_scifi_proof_illustrations.py):
+
+| Illustration | Web PNG (300 DPI) | Print Vector PDF | Pure-Math Content |
+| --- | --- | --- | --- |
+| **3D Newtonian Potential Wells** | [`saari_scifi_potential_wells.png`](figures/saari_scifi_potential_wells.png) | [`saari_scifi_potential_wells.pdf`](figures/saari_scifi_potential_wells.pdf) | Dark sci-fi 3D potential-sheet infographic contrasting **(1)** uniform rigid rotation ($I(t)\equiv 1$) against **(2)** the certified 7th-order deforming trajectory breaking flat inertia at $t^8$ |
+| **Algebraic Dimension Collapse (`d = 3 → 0`)** | [`saari_scifi_dimension_spectrum.png`](figures/saari_scifi_dimension_spectrum.png) | [`saari_scifi_dimension_spectrum.pdf`](figures/saari_scifi_dimension_spectrum.pdf) | Dark sci-fi proof architecture banner mapping how complex boundary obstructions eliminate $d = 3$, $d = 2$, and $d = 1$ to lock $d = 0$ relative equilibrium |
+| **Textbook Snapshots, `r_ij(t)` & Inertia Drift** | [`saari_textbook_deforming_vs_rigid.png`](figures/saari_textbook_deforming_vs_rigid.png) | [`saari_textbook_deforming_vs_rigid.pdf`](figures/saari_textbook_deforming_vs_rigid.pdf) | Clean white-background textbook plate showing 4 exact orbital snapshots, all 6 mutual distances $r_{ij}(t)$, and $I(t)-I(0)$ vs. $\frac{I^{(8)}(0)}{8!}t^8$ |
+| **Three-Regime Potential & Taylor-Jet Atlas** | [`saari_pure_math_jet_atlas.png`](figures/saari_pure_math_jet_atlas.png) | [`saari_pure_math_jet_atlas.pdf`](figures/saari_pure_math_jet_atlas.pdf) | 3-column exact comparison of relative equilibrium ($d=0$), equal-mass 7th-order control ($I^{(8)}(0)>0$), and unequal-mass 13th-order witness ($I^{(14)}(0)<0$) |
+
+### 5. Exact Mathematical Verification Figures (`figures/`)
 
 Every figure is provided in both **high-resolution raster PNG** (for web/slides) and **vector PDF** (for print newspapers, magazines, and journals):
 

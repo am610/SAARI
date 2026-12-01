@@ -329,7 +329,8 @@
       <a class="btn" href="FACT_SHEET_AND_FAQ.md" download>Fact Sheet &amp; FAQ (.md)</a>
       <a class="btn" href="BIOS.md" download>Researcher Bios (.md)</a>
       <a class="btn" href="CAPTIONS_AND_CREDITS.md" download>Captions &amp; Credits (.md)</a>
-      <a class="btn" href="animations/saari_equal_mass.mp4" download>Download 1080p Video (.mp4)</a>
+      <a class="btn" href="animations/saari_scifi_proof.mp4" download>Sci-Fi 1080p Video (.mp4)</a>
+      <a class="btn" href="animations/saari_equal_mass.mp4" download>Classic 1080p Video (.mp4)</a>
       <a class="btn" href="../index.html">Main Project Page →</a>
     </div>
   </div>
@@ -475,6 +476,29 @@
         Full HD (<code>1920 &times; 1080</code>, 1 min 32 sec, silent with burned-in captions). Compares an exact rigid four-body relative equilibrium against a certified 7th-order "false-equilibrium" orbit whose positive 8th inertia derivative breaks constant spread, followed by visual chapters for dimensions <em>d = 3, 2, 1</em>.
       </p>
 
+      <div class="video-layout" style="margin-bottom: 22px; background: #070b16; border-color: #1e293b;">
+        <div class="video-wrap">
+          <video controls playsinline preload="metadata" poster="animations/saari_scifi_proof_poster.png">
+            <source src="animations/saari_scifi_proof.mp4" type="video/mp4" />
+            <source src="animations/saari_scifi_proof.webm" type="video/webm" />
+          </video>
+          <div class="video-bar" style="color: #94a3b8;">
+            <span><strong style="color: #f8fafc;">Sci-Fi Visual Edition (1m 14s):</strong> Live glowing Newtonian potential wells &amp; dimension collapse</span>
+            <div class="dl-row">
+              <a class="btn btn-primary btn-sm" href="animations/saari_scifi_proof.mp4" download>Sci-Fi MP4</a>
+              <a class="btn btn-sm" href="animations/saari_scifi_proof.webm" download>Sci-Fi WebM</a>
+              <a class="btn btn-sm" href="animations/saari_scifi_proof.html">Chapter Player ↗</a>
+            </div>
+          </div>
+        </div>
+        <div class="chapters-box" style="background: #0c1324; border-color: #1e293b; color: #e2e8f0;">
+          <h4 style="color: #38bdf8;">Sci-Fi Edition Highlights</h4>
+          <p style="font-size: 13px; color: #cbd5e1; line-height: 1.55; margin: 6px;">
+            Renders the exact certified DOP853 Newtonian trajectories on a deep-space potential-well heatmap with luminous polar grids, followed by the <em>t<sup>8</sup></em> Taylor breakout and neon <em>d = 3 &rarr; 2 &rarr; 1 &rarr; 0</em> proof chapters. Source: <a href="animate_saari_scifi.py" style="color: #38bdf8;"><code>animate_saari_scifi.py</code></a>.
+          </p>
+        </div>
+      </div>
+
       <div class="video-layout">
         <div class="video-wrap">
           <video id="press-movie" controls playsinline preload="metadata" poster="animations/saari_equal_mass_poster.png">
@@ -503,6 +527,72 @@
             <li><button data-start="86"><time>1:26</time> Conclusion (d = 0 Rigidity)</button></li>
           </ol>
         </nav>
+      </div>
+    </section>
+
+    <!-- Section 3.5: Sci-Fi & Textbook Pure-Math Proof Visuals -->
+    <section class="sec" id="scifi-figures">
+      <h2>Sci-Fi &amp; Textbook Pure-Math Proof Illustrations</h2>
+      <p class="sec-intro">
+        Generated directly from exact DOP853 four-body Newtonian integrations and manuscript proof geometry (zero synthetic noise) via <a href="generate_scifi_proof_illustrations.py"><code>generate_scifi_proof_illustrations.py</code></a>. Supplied in 300 DPI PNG and vector PDF for magazine features, textbooks, and lecture slides.
+      </p>
+
+      <div class="fig-grid" style="grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); margin-bottom: 18px;">
+        <div class="fig-card">
+          <img src="figures/saari_scifi_potential_wells.png" alt="3D Newtonian potential wells comparing rigid rotation against 7th-order deformation" style="height: 280px; background: #03050b; padding: 0; object-fit: cover;" loading="lazy" />
+          <div class="fig-body">
+            <div>
+              <h4>1. 3D Newtonian Potential Wells (Sci-Fi Feature Graphic)</h4>
+              <p>Contrasts uniform rigid rotation (<em>I(t) &equiv; 1</em>) against the certified 7th-order nonrigid launch from the exact same centered equilateral triangle, showing warped potential wells and <em>t<sup>8</sup></em> inertia drift.</p>
+            </div>
+            <div class="dl-row">
+              <a class="btn btn-primary btn-sm" href="figures/saari_scifi_potential_wells.png" download>300 DPI PNG</a>
+              <a class="btn btn-sm" href="figures/saari_scifi_potential_wells.pdf" download>Print Vector PDF</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="fig-card">
+          <img src="figures/saari_scifi_dimension_spectrum.png" alt="Collapsing complex algebraic dimension from d=3 to d=0" style="height: 280px; background: #05060c; padding: 0; object-fit: cover;" loading="lazy" />
+          <div class="fig-body">
+            <div>
+              <h4>2. Algebraic Dimension Collapse (d = 3 &rarr; 2 &rarr; 1 &rarr; 0)</h4>
+              <p>Dark-background proof architecture banner illustrating how complex boundary obstructions eliminate <em>d = 3</em>, <em>d = 2</em>, and <em>d = 1</em> across all positive masses to lock rigid equilibrium.</p>
+            </div>
+            <div class="dl-row">
+              <a class="btn btn-primary btn-sm" href="figures/saari_scifi_dimension_spectrum.png" download>300 DPI PNG</a>
+              <a class="btn btn-sm" href="figures/saari_scifi_dimension_spectrum.pdf" download>Print Vector PDF</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="fig-card">
+          <img src="figures/saari_textbook_deforming_vs_rigid.png" alt="Textbook orbital snapshots, pairwise mutual distances, and 8th-order inertia drift" style="height: 280px;" loading="lazy" />
+          <div class="fig-body">
+            <div>
+              <h4>3. Textbook Orbital Snapshots, Mutual Distances &amp; Inertia Drift</h4>
+              <p>Clean white-background textbook plate showing sequential geometric snapshots, all six pairwise mutual distances <em>r<sub>ij</sub>(t)</em>, and exact <em>I(t) &minus; I(0)</em> departure along <em>I<sup>(8)</sup>(0) t<sup>8</sup> / 8!</em>.</p>
+            </div>
+            <div class="dl-row">
+              <a class="btn btn-primary btn-sm" href="figures/saari_textbook_deforming_vs_rigid.png" download>300 DPI PNG</a>
+              <a class="btn btn-sm" href="figures/saari_textbook_deforming_vs_rigid.pdf" download>Print Vector PDF</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="fig-card">
+          <img src="figures/saari_pure_math_jet_atlas.png" alt="Three-column comparison of relative equilibrium, 7th-order control, and 13th-order unequal-mass witness" style="height: 280px;" loading="lazy" />
+          <div class="fig-body">
+            <div>
+              <h4>4. Three-Regime Potential &amp; High-Order Taylor-Jet Atlas</h4>
+              <p>Side-by-side pure-math comparison of azimuthal potential evolution and exact inertia drift for relative equilibrium, the equal-mass 7th-order control, and the unequal-mass 13th-order witness.</p>
+            </div>
+            <div class="dl-row">
+              <a class="btn btn-primary btn-sm" href="figures/saari_pure_math_jet_atlas.png" download>300 DPI PNG</a>
+              <a class="btn btn-sm" href="figures/saari_pure_math_jet_atlas.pdf" download>Print Vector PDF</a>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 

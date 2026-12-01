@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sci-fi visual edition of the pure-math Newtonian motion and dimension reductions in the planar four-body Saari proof.">
+  <title>The Impossible Dance · Sci-Fi Proof Animation</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --space: #04060e;
+      --panel: #0a1020;
+      --ink: #f8fafc;
+      --muted: #94a3b8;
+      --line: #1e293b;
+      --cyan: #38bdf8;
+      --active: #13203b;
+      font: 16px/1.55 system-ui, -apple-system, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--space); color: var(--ink); }
+    a { color: var(--cyan); text-underline-offset: .2em; }
+    .wrap { width: min(94%, 1320px); margin-inline: auto; }
+    .site-header { border-bottom: 1px solid var(--line); background: rgba(4, 6, 14, 0.9); }
+    .masthead, .site-footer {
+      display: flex; flex-wrap: wrap; justify-content: space-between;
+      align-items: baseline; gap: .7rem 1.6rem; padding-block: .95rem;
+    }
+    .masthead span { font-weight: 700; letter-spacing: .04em; text-transform: uppercase; font-size: .88rem; color: var(--cyan); }
+    .masthead nav, .site-footer nav { display: flex; flex-wrap: wrap; gap: 1em 1.4em; }
+    .intro { padding-block: clamp(1.5rem, 4vw, 3rem) clamp(1.1rem, 2.5vw, 2rem); }
+    h1, h2, p, figure { margin: 0; }
+    h1 {
+      max-width: 26ch;
+      font: 750 clamp(2.1rem, 4.5vw, 3.8rem)/1.05 system-ui, sans-serif;
+      letter-spacing: -.03em;
+    }
+    .intro p { margin-top: .85rem; max-width: 66ch; color: var(--muted); font-size: 1.08rem; }
+    .layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, 290px); gap: 1.35rem; }
+    video {
+      display: block; width: 100%; height: auto; aspect-ratio: 16 / 9;
+      background: #000; border: 1px solid var(--line); border-radius: .7rem;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+    }
+    figcaption {
+      display: flex; justify-content: space-between; flex-wrap: wrap;
+      gap: .3rem 1rem; padding-block: .7rem; color: var(--muted); font-size: .9rem;
+    }
+    .chapters {
+      align-self: start; background: var(--panel); border: 1px solid var(--line);
+      border-radius: .7rem; padding: .9rem .8rem .65rem;
+    }
+    .chapters h2 { font-size: .9rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 0 .45rem .45rem; }
+    .chapters ol { list-style: none; margin: 0; padding: 0; }
+    .chapters button {
+      appearance: none; display: flex; align-items: baseline; gap: .8rem;
+      width: 100%; min-height: 2.55rem; padding: .55rem .5rem; border: 0;
+      border-radius: .35rem; background: transparent; color: var(--ink);
+      cursor: pointer; font: inherit; font-size: .91rem; text-align: left;
+    }
+    .chapters button:hover, .chapters button[aria-current="true"] { background: var(--active); color: var(--cyan); }
+    .chapters button[aria-current="true"] { font-weight: 650; }
+    .chapters time { color: var(--cyan); font-variant-numeric: tabular-nums; min-width: 34px; }
+    .site-footer { margin-top: 2.5rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
+    @media (max-width: 820px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap masthead">
+      <span>The Impossible Dance · Sci-Fi Visual Edition</span>
+      <nav aria-label="Press Kit Links">
+        <a href="../index.html">← Back to Press Kit</a>
+        <a href="saari_dependency_graph.html">Interactive Proof Graph</a>
+        <a href="https://github.com/am610/SAARI">GitHub</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="intro">
+      <h1>Saari’s Conjecture: Live Potential Wells &amp; Dimension Collapse</h1>
+      <p>Exact pure-mathematics trajectory integration and complex algebraic dimension reductions (d = 3 &rarr; 2 &rarr; 1 &rarr; 0) rendered with live Newtonian potential landscapes.</p>
+    </section>
+    <div class="layout">
+      <figure>
+        <video id="movie" controls playsinline preload="metadata" width="1920" height="1080" poster="saari_scifi_proof_poster.png">
+          <source src="saari_scifi_proof.mp4" type="video/mp4">
+          <source src="saari_scifi_proof.webm" type="video/webm">
+        </video>
+        <figcaption>
+          <span>1 min 14 s · 1080p Full HD · Pure Newtonian mathematics (zero synthetic noise)</span>
+          <span>
+            <a href="saari_scifi_proof.mp4" download>Download MP4</a> ·
+            <a href="saari_scifi_proof.webm" download>Download WebM</a>
+          </span>
+        </figcaption>
+      </figure>
+      <nav class="chapters" aria-label="Chapters">
+        <h2>Chapters</h2>
+        <ol id="chapter-list">
+          <li><button data-start="0" aria-current="true"><time>0:00</time> The Theorem</button></li>
+          <li><button data-start="5"><time>0:05</time> Live Potential Wells (Rigid vs. Deforming)</button></li>
+          <li><button data-start="23"><time>0:23</time> 7th-Order Flat Jet &amp; t⁸ Breakout</button></li>
+          <li><button data-start="32"><time>0:32</time> d = 3 · Rectangle on Potential Level</button></li>
+          <li><button data-start="44"><time>0:44</time> d = 2 · Tangential Divisor</button></li>
+          <li><button data-start="56"><time>0:56</time> d = 1 · Conic Parity Obstruction</button></li>
+          <li><button data-start="68"><time>1:08</time> Conclusion (d = 0 Rigidity)</button></li>
+        </ol>
+      </nav>
+    </div>
+  </main>
+  <footer class="wrap site-footer">
+    <span>Ayan Mitra &amp; Phuong M. Cao · NCSA, University of Illinois Urbana-Champaign</span>
+    <nav>
+      <a href="../animate_saari_scifi.py">Animation Python Source</a>
+    </nav>
+  </footer>
+  <script>
+    const video = document.getElementById("movie");
+    const chapters = [...document.querySelectorAll("#chapter-list button")];
+    function markCurrent(active) {
+      for (const c of chapters) {
+        if (c === active) c.setAttribute("aria-current", "true");
+        else c.removeAttribute("aria-current");
+      }
+    }
+    for (const c of chapters) {
+      c.addEventListener("click", () => {
+        const t = Number(c.dataset.start);
+        markCurrent(c);
+        if (video.readyState >= HTMLMediaElement.HAVE_METADATA) {
+          video.currentTime = t;
+          video.play().catch(() => {});
+        } else {
+          video.addEventListener("loadedmetadata", () => {
+            video.currentTime = t;
+            video.play().catch(() => {});
+          }, { once: true });
+          video.preload = "auto";
+        }
+      });
+    }
+    video.addEventListener("timeupdate", () => {
+      const active = chapters.findLast(c => video.currentTime >= Number(c.dataset.start));
+      if (active) markCurrent(active);
+    });
+  </script>
+</body>
+</html>

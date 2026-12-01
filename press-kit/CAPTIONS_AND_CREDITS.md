@@ -47,6 +47,11 @@ All assets listed below are stored locally inside [`press-kit/`](.) for immediat
   - `1:26 – 1:32` (**Conclusion**): Collapse to $d = 0$ mutual-distance constancy and uniform rigid rotation.
 - **Credit:** Ayan Mitra / NCSA, University of Illinois Urbana-Champaign (`github.com/am610/SAARI`).
 
+### [`animations/saari_scifi_proof.mp4`](animations/saari_scifi_proof.mp4) & [`animations/saari_scifi_proof.webm`](animations/saari_scifi_proof.webm) — Sci-Fi Visual Edition (1080p)
+- **Specs:** `1920 × 1080` (1080p Full HD, 16:9) · 1 min 14 sec · Silent with on-screen captions · Poster frame: [`animations/saari_scifi_proof_poster.png`](animations/saari_scifi_proof_poster.png) · Interactive player: [`animations/saari_scifi_proof.html`](animations/saari_scifi_proof.html) · Generator: [`animate_saari_scifi.py`](animate_saari_scifi.py)
+- **Ready-to-Publish Caption:** Bioluminescent sci-fi visual edition of the planar four-body Saari proof, rendering live Newtonian gravitational potential wells $-U(x,y;t)$ beneath exact rotating relative-equilibrium and 7th-order deforming trajectories, followed by the $t^8$ Taylor breakout and the $d = 3 \to 2 \to 1 \to 0$ complex algebraic dimension reductions.
+- **Credit:** Ayan Mitra & Phuong M. Cao / NCSA, University of Illinois Urbana-Champaign.
+
 ### [`animations/saari_dependency_graph.html`](animations/saari_dependency_graph.html) — Interactive Proof Dependency Graph
 - **Specs:** Standalone HTML5 interactive canvas (`736` nodes, `56` spine sections, `1,186` directed edges; built-in 4K PNG export button in top-right toolbar)
 - **Ready-to-Publish Caption:** Interactive dependency map of *The Impossible Dance* generated directly from the LaTeX manuscript and 112 verification scripts. The bright white-magenta trunk traces the 56-section main proof spine; violet filaments represent supporting lemmas and symbolic/interval verifiers; faint gray background nodes show the ~40% of exploratory derivations traversed during human–AI discovery that were ultimately pruned from the final theorem.
@@ -54,7 +59,25 @@ All assets listed below are stored locally inside [`press-kit/`](.) for immediat
 
 ---
 
-## 3. Print & Web Figures (`figures/`)
+## 3. Sci-Fi & Textbook Pure-Math Proof Illustrations (`figures/`)
+
+*(Generated reproducibly from exact Newtonian integrations and manuscript geometry with zero synthetic noise by [`generate_scifi_proof_illustrations.py`](generate_scifi_proof_illustrations.py); supplied in 300 DPI `.png` and print-ready vector `.pdf`.)*
+
+1. **[`saari_scifi_potential_wells.png`](figures/saari_scifi_potential_wells.png) / [`.pdf`](figures/saari_scifi_potential_wells.pdf) — 3D Newtonian Potential Wells (Rigid Rotation vs. 7th-Order Deformation):**
+   Side-by-side 3D rendering of the planar four-body Newtonian potential sheet $-U(q)$ at $t = 0.62$ for two trajectories launched from the exact same centered equilateral triangle ($I(0)=1$): **(1)** uniform rigid rotation ($d = 0$), which preserves every pairwise distance forever, versus **(2)** the certified 7th-order nonrigid trajectory ($I^{(1)}(0)=\dots=I^{(7)}(0)=0$), whose potential wells shear asymmetrically as $I^{(8)}(0) > 0$ drives the system off the constant-inertia surface. *Credit: Ayan Mitra & Phuong M. Cao / NCSA, University of Illinois Urbana-Champaign.*
+
+2. **[`saari_scifi_dimension_spectrum.png`](figures/saari_scifi_dimension_spectrum.png) / [`.pdf`](figures/saari_scifi_dimension_spectrum.pdf) — Collapsing Algebraic Dimension (`d = 3 → 2 → 1 → 0`):**
+   Visual summary of the manuscript's dimension-stratified proof spine across all positive masses: fixed-potential collar continuation rules out threefolds ($d = 3$); closed canonical momentum forms and connectedness of the ample $(1,1)$ pairing divisor force equal masses and eliminate surfaces ($d = 2$); fourth-order pole sign contradictions, conic Gram parity, and exact Singular/Arb mass-tie certificates eliminate curves ($d = 1$); leaving only rigid relative equilibria ($d = 0$). *Credit: Ayan Mitra & Phuong M. Cao / NCSA, University of Illinois Urbana-Champaign.*
+
+3. **[`saari_textbook_deforming_vs_rigid.png`](figures/saari_textbook_deforming_vs_rigid.png) / [`.pdf`](figures/saari_textbook_deforming_vs_rigid.pdf) — Textbook Orbital Snapshots, Mutual Distances & 8th-Order Inertia Drift:**
+   Clean white-background textbook diagram from exact DOP853 integration of four equal unit masses: **(top)** four sequential geometric snapshots comparing the rotating equilibrium triangle (open circles, dashed lines) against the deforming 7th-order trajectory (solid black spheres); **(middle)** exact evolution of all six pairwise mutual distances $r_{ij}(t)$; **(bottom)** exact moment-of-inertia drift $I(t)-I(0)$ peeling off the flat equilibrium baseline along $\frac{I^{(8)}(0)}{8!}t^8$. *Credit: Ayan Mitra & Phuong M. Cao / NCSA, University of Illinois Urbana-Champaign.*
+
+4. **[`saari_pure_math_jet_atlas.png`](figures/saari_pure_math_jet_atlas.png) / [`.pdf`](figures/saari_pure_math_jet_atlas.pdf) — Three-Regime Pairwise Potential & High-Order Taylor-Jet Atlas:**
+   Pure-mathematics comparison of azimuthal Newtonian potential evolution (`viridis` field above) and exact center-of-mass inertia change $I(t)-I(0)$ (curves below) across three certified regimes: **(left)** exact relative equilibrium ($I(t)\equiv 1$); **(center)** equal-mass 7th-order nonrigid control ($I^{(8)}(0) > 0$); **(right)** certified unequal-mass 13th-order witness (`verification/inertia_jet_witness.py`) exhibiting a flat 13-derivative plateau before $I^{(14)}(0) < 0$ pulls $I(t)$ downward. *Credit: Ayan Mitra & Phuong M. Cao / NCSA, University of Illinois Urbana-Champaign.*
+
+---
+
+## 4. Mathematical Proof Verification Figures (`figures/`)
 
 *(Each figure has both a `.png` raster file and a print-ready vector `.pdf` file in [`figures/`](figures/).)*
 
