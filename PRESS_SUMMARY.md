@@ -5,8 +5,10 @@
 *A new open-source working proof—backed by 112 replayable symbolic and interval-arithmetic certificates and a 2,881-line Lean 4 formalization of its mechanical core and proof spine—shows that four gravitating bodies in a plane with any positive masses can never change shape while keeping a constant moment of inertia, crossing the 20-year barrier beyond three bodies.*
 
 - **Author:** Ayan Mitra (University of Illinois Urbana-Champaign, IL, USA)
+- **Collaborating Verification & HPC Lead:** Phuong M. Cao (National Center for Supercomputing Applications, UIUC)
 - **Repository:** <https://github.com/am610/SAARI>
 - **Project Webpage & Visuals:** <https://am610.github.io/saari/>
+- **Full Media & Press Kit (Photos, 1080p Video, Bios, FAQ, Print Figures):** [`press-kit/`](press-kit/) · [`press-kit/index.html`](press-kit/index.html)
 - **Primary Manuscripts:** [`manuscript/main.tex`](manuscript/main.tex) (all positive masses & derivative cutoff) · [`saari_equal_mass.tex`](saari_equal_mass.tex) / [`manuscript/equal_mass_planar.tex`](manuscript/equal_mass_planar.tex) (self-contained equal-mass proof)
 
 ---
