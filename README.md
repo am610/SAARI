@@ -13,7 +13,7 @@ Can four gravitating bodies keep the same moment of inertia while changing shape
 
 | Open since | Manuscript | Verifiers | Lean 4 Core | Proof graph |
 | --- | --- | --- | --- | --- |
-| **56 years** (1969/1970) | **31,443** lines (`manuscript/main.tex`) | **112** Python, Singular & Arb scripts | **2,881** lines (`0 sorry`, `0` custom axioms) | **56** core spine / **736** total nodes |
+| **56 years** (1969/1970) | **31,464** lines (`manuscript/main.tex`) | **112** Python, Singular & Arb scripts | **2,881** lines (`0 sorry`, `0` custom axioms) | **56** core spine / **736** total nodes |
 
 ## The question & 56-year timeline
 
@@ -25,9 +25,9 @@ In center-of-mass coordinates, the moment of inertia $I(t)=\sum_i m_i|q_i(t)|^2$
 | **2000** | **Chenciner & Montgomery** discover the three-body figure-eight choreography, whose nearly constant moment of inertia reignites interest in whether an exact nonrigid dance exists. |
 | **2002–2005** | **McCord** (and Llibre & Piña) prove the planar equal-mass three-body case; **Diacu, Pérez-Chavela & Santoprete** settle the persistently collinear $n$-body case ([*Trans. AMS*](https://doi.org/10.1090/S0002-9947-04-03606-2)). |
 | **2005–2008** | **Richard Moeckel** proves the three-body conjecture for all positive masses in any Euclidean dimension ([*DCDS-S*](https://doi.org/10.3934/dcdss.2008.1.631)). |
-| **2007–2013** | **Schmah & Stoica** establish generic truth, while **Lawson & Stoica** ([*J. Geom. Phys.*](https://doi.org/10.1016/j.geomphys.2006.10.003)), Roberts, and Santoprete show how sharp the Newtonian positive-mass hypothesis is via counterexamples to generalizations. |
-| **2022–2023** | The $n \ge 4$ barrier holds after an attempted general-$n$ proof is withdrawn; moving from three to four bodies doubles the mutual distances from 3 to 6. |
-| **2026** | **Mitra + AI-assisted proof draft** resolves the planar Newtonian four-body conjecture for all positive masses and proves a uniform finite single-instant derivative cutoff. |
+| **2007–2013** | **Schmah & Stoica** establish generic truth, **Roberts & Melanson** ([*Celest. Mech. Dyn. Astron.*](https://doi.org/10.1007/s10569-006-9061-6)) formulate and prove the circular restricted three-body amended-potential analogue, while **Lawson & Stoica** ([*J. Geom. Phys.*](https://doi.org/10.1016/j.geomphys.2006.10.003)), Roberts, and Santoprete show how sharp the Newtonian positive-mass hypothesis is via counterexamples to generalizations. |
+| **2022–2023** | The $n \ge 4$ positive-mass barrier holds after an attempted general-$n$ proof is withdrawn; moving from three to four bodies doubles the mutual distances from 3 to 6. |
+| **2026** | **Qinglong Zhou** ([arXiv:2611.33570](https://arxiv.org/abs/2611.33570v1)) resolves the planar circular restricted $N$-body amended-potential counterpart for all $N \ge 3$; **Mitra + AI-assisted proof draft** resolves the unrestricted planar Newtonian four-body conjecture for all positive masses and proves a uniform finite single-instant derivative cutoff. |
 
 ## The proof in outline
 
