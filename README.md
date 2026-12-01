@@ -5,7 +5,7 @@
 
 Can four gravitating bodies keep the same moment of inertia while changing shape? This working manuscript gives a proof that every collision-free planar Newtonian four-body solution with constant center-of-mass inertia must rotate uniformly as a rigid configuration—covering every positive choice of the four masses.
 
-[Project webpage](https://am610.github.io/saari/) · [Full manuscript](manuscript/main.tex) · [Short equal-mass article](manuscript/equal_mass_planar.tex) · [Lean 4 formalization](lean/README.md) · [Watch the animation](https://am610.github.io/saari/animations/saari_equal_mass.html) · [Interactive proof graph](https://am610.github.io/saari/animations/saari_dependency_graph.html) · [Replay the certificates](verification/README.md)
+[Project webpage](https://am610.github.io/saari/) · [Press summary](PRESS_SUMMARY.md) · [Full manuscript](manuscript/main.tex) · [Short equal-mass article](manuscript/equal_mass_planar.tex) · [Lean 4 formalization](lean/README.md) · [Watch the animation](https://am610.github.io/saari/animations/saari_equal_mass.html) · [Interactive proof graph](https://am610.github.io/saari/animations/saari_dependency_graph.html) · [Replay the certificates](verification/README.md)
 
 [![The same equilateral-triangle-and-center configuration evolves into uniform rotation or a deforming motion. A graph shows the inertia drift of the deforming trajectory.](animations/media/saari_equal_mass_poster.png)](https://am610.github.io/saari/animations/saari_equal_mass.html)
 
