@@ -97,8 +97,8 @@ The interactive [**proof dependency graph**](https://am610.github.io/saari/anima
 latexmk -cd -pdf manuscript/main.tex
 latexmk -pdf saari_equal_mass.tex
 
-# Build the Lean 4 formalization suite (0 sorry, 0 custom axioms)
-cd lean && lake build && cd ..
+# Build and kernel-audit the Lean 4 formalization suite (0 sorry, 0 custom axioms)
+make
 
 # Replay the mass-stratum and equal-mass finite-triangle exclusion certificates
 cd verification

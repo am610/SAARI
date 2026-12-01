@@ -25,7 +25,15 @@ This directory contains a 2,881-line kernel-verified Lean 4 formalization suite 
 
 ## Build & Verify Axioms
 
-With [`elan`](https://github.com/leanprover/elan) installed:
+From the repository root (or inside `lean/`), run `make` to compile the full Lean 4 library, scan all sources for `sorry`/`admit`/custom `axiom`s, and audit the kernel axiom dependencies of all flagship theorems:
+
+```sh
+make              # full build + 0-sorry scan + kernel #print axioms audit
+make lean-rebuild # clean Saari build outputs and re-verify from scratch against Mathlib
+make lean-cache   # optional on a fresh clone: download precompiled Mathlib v4.33.1 oleans
+```
+
+Or invoke [`lake`](https://github.com/leanprover/elan) directly:
 
 ```sh
 cd lean
