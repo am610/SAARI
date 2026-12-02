@@ -5,7 +5,7 @@
 
 Can four gravitating bodies keep the same moment of inertia while changing shape? This working manuscript gives a proof that every collision-free planar Newtonian four-body solution with constant center-of-mass inertia must rotate uniformly as a rigid configuration—covering every positive choice of the four masses.
 
-[Project webpage](https://am610.github.io/saari/) · [Media & press kit](press-kit/) · [Press summary](PRESS_SUMMARY.md) · [Full manuscript](manuscript/main.tex) · [Short equal-mass article](manuscript/equal_mass_planar.tex) · [Lean 4 formalization](lean/README.md) · [Watch the animation](https://am610.github.io/saari/animations/saari_equal_mass.html) · [Interactive proof graph](https://am610.github.io/saari/animations/saari_dependency_graph.html) · [Replay the certificates](verification/README.md)
+[**arXiv:2612.01111**](https://arxiv.org/abs/2612.01111) · [Project webpage](https://am610.github.io/saari/) · [Media & press kit](press-kit/) · [Press summary](PRESS_SUMMARY.md) · [Full manuscript](manuscript/main.tex) · [Short equal-mass article](manuscript/equal_mass_planar.tex) · [Lean 4 formalization](lean/README.md) · [Watch the animation](https://am610.github.io/saari/animations/saari_equal_mass.html) · [Interactive proof graph](https://am610.github.io/saari/animations/saari_dependency_graph.html) · [Replay the certificates](verification/README.md)
 
 [![The same equilateral-triangle-and-center configuration evolves into uniform rotation or a deforming motion. A graph shows the inertia drift of the deforming trajectory.](animations/media/saari_equal_mass_poster.png)](https://am610.github.io/saari/animations/saari_equal_mass.html)
 
@@ -27,7 +27,7 @@ In center-of-mass coordinates, the moment of inertia $I(t)=\sum_i m_i|q_i(t)|^2$
 | **2005–2008** | **Richard Moeckel** proves the three-body conjecture for all positive masses in any Euclidean dimension ([*DCDS-S*](https://doi.org/10.3934/dcdss.2008.1.631)). |
 | **2007–2013** | **Schmah & Stoica** establish generic truth, **Roberts & Melanson** ([*Celest. Mech. Dyn. Astron.*](https://doi.org/10.1007/s10569-006-9061-6)) formulate and prove the circular restricted three-body amended-potential analogue, while **Lawson & Stoica** ([*J. Geom. Phys.*](https://doi.org/10.1016/j.geomphys.2006.10.003)), Roberts, and Santoprete show how sharp the Newtonian positive-mass hypothesis is via counterexamples to generalizations. |
 | **2022–2023** | The $n \ge 4$ positive-mass barrier holds after an attempted general-$n$ proof is withdrawn; moving from three to four bodies doubles the mutual distances from 3 to 6. |
-| **2026** | **Qinglong Zhou** ([arXiv:2611.33570](https://arxiv.org/abs/2611.33570v1)) resolves the planar circular restricted $N$-body amended-potential counterpart for all $N \ge 3$; **Mitra + AI-assisted proof draft** resolves the unrestricted planar Newtonian four-body conjecture for all positive masses and proves a uniform finite single-instant derivative cutoff. |
+| **2026** | **Qinglong Zhou** ([arXiv:2611.33570](https://arxiv.org/abs/2611.33570v1)) resolves the planar circular restricted $N$-body amended-potential counterpart for all $N \ge 3$; **Mitra + AI-assisted proof draft** ([arXiv:2612.01111](https://arxiv.org/abs/2612.01111)) resolves the unrestricted planar Newtonian four-body conjecture for all positive masses and proves a uniform finite single-instant derivative cutoff. |
 
 ## The proof in outline
 
