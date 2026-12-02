@@ -5,11 +5,11 @@
 
 Can four gravitating bodies keep the same moment of inertia while changing shape? This working manuscript gives a proof that every collision-free planar Newtonian four-body solution with constant center-of-mass inertia must rotate uniformly as a rigid configuration—covering every positive choice of the four masses.
 
-[**arXiv:2612.01111**](https://arxiv.org/abs/2612.01111) · [Project webpage](https://am610.github.io/saari/) · [Media & press kit](press-kit/) · [Press summary](PRESS_SUMMARY.md) · [Full manuscript](manuscript/main.tex) · [Short equal-mass article](manuscript/equal_mass_planar.tex) · [Lean 4 formalization](lean/README.md) · [Watch the animation](https://am610.github.io/saari/animations/saari_equal_mass.html) · [Interactive proof graph](https://am610.github.io/saari/animations/saari_dependency_graph.html) · [Replay the certificates](verification/README.md)
+[**arXiv:2612.01111**](https://arxiv.org/abs/2612.01111) · [Project webpage](https://saariproject.web.illinois.edu/) · [Media & press kit](press-kit/) · [Press summary](PRESS_SUMMARY.md) · [Full manuscript](manuscript/main.tex) · [Short equal-mass article](manuscript/equal_mass_planar.tex) · [Lean 4 formalization](lean/README.md) · [Watch the animation](https://saariproject.web.illinois.edu/animations/saari_equal_mass.html) · [Interactive proof graph](https://saariproject.web.illinois.edu/animations/saari_dependency_graph.html) · [Replay the certificates](verification/README.md)
 
-[![The same equilateral-triangle-and-center configuration evolves into uniform rotation or a deforming motion. A graph shows the inertia drift of the deforming trajectory.](animations/media/saari_equal_mass_poster.png)](https://am610.github.io/saari/animations/saari_equal_mass.html)
+[![The same equilateral-triangle-and-center configuration evolves into uniform rotation or a deforming motion. A graph shows the inertia drift of the deforming trajectory.](animations/media/saari_equal_mass_poster.png)](https://saariproject.web.illinois.edu/animations/saari_equal_mass.html)
 
-*Both trajectories start from the same centered equilateral triangle of four equal masses. The deforming orbit cancels the first seven derivatives of the moment of inertia before its certified positive eighth derivative pulls it off the constant-inertia surface.* [Browser player](https://am610.github.io/saari/animations/saari_equal_mass.html)
+*Both trajectories start from the same centered equilateral triangle of four equal masses. The deforming orbit cancels the first seven derivatives of the moment of inertia before its certified positive eighth derivative pulls it off the constant-inertia surface.* [Browser player](https://saariproject.web.illinois.edu/animations/saari_equal_mass.html)
 
 | Open since | Manuscript | Verifiers | Lean 4 Core | Proof graph |
 | --- | --- | --- | --- | --- |
@@ -46,7 +46,7 @@ The manuscript also proves that vanishing of a uniform finite number $N_*$ of in
 
 ## Key visuals & proof graph
 
-The interactive [**proof dependency graph**](https://am610.github.io/saari/animations/saari_dependency_graph.html) maps **736** nodes and **1,186** edges from the full manuscript and verification code. The core proof has **56** sections. Four figures from the exact arithmetic and interval certificates are shown below. [Verification files](verification/)
+The interactive [**proof dependency graph**](https://saariproject.web.illinois.edu/animations/saari_dependency_graph.html) maps **736** nodes and **1,186** edges from the full manuscript and verification code. The core proof has **56** sections. Four figures from the exact arithmetic and interval certificates are shown below. [Verification files](verification/)
 
 <table>
   <tr>
@@ -85,7 +85,7 @@ The interactive [**proof dependency graph**](https://am610.github.io/saari/anima
 
 | Directory | Start here |
 | --- | --- |
-| [**Project webpage**](https://am610.github.io/saari/) | Full editorial walkthrough, Donald Saari's 1970 archival card, embedded animation, and interactive proof graph. |
+| [**Project webpage**](https://saariproject.web.illinois.edu/) | Full editorial walkthrough, Donald Saari's 1970 archival card, embedded animation, and interactive proof graph. |
 | [**Media & Press Kit**](press-kit/) | Full press release ([`PRESS_RELEASE.md`](press-kit/PRESS_RELEASE.md)), FAQ, researcher bios & high-res portraits of Dr. Ayan Mitra and Dr. Phuong M. Cao, 1080p videos, vector figures, and [press portal](press-kit/index.html). |
 | [**Manuscripts**](manuscript/) | Full all-mass manuscript, short equal-mass article, combined Overleaf source [`saari_equal_mass.tex`](saari_equal_mass.tex), and supplement. See [build instructions](manuscript/README.md). |
 | [**Lean 4 Formalization**](lean/) | 2,881-line kernel-verified Lean 4 suite (`0 sorry`, Mathlib `v4.33.1`) unconditionally proving mechanics, $K \ge 54$, $d = 0$ rigidity, and selected $d = 1,2,3$ algebraic/symplectic lemmas, plus a conditional proof spine modulo positive-dimension closure hypotheses. See [`lean/README.md`](lean/README.md) and [`progress.md`](progress.md). |
