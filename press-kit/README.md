@@ -4,9 +4,7 @@
 
 Welcome to the official open-access media and press kit for ***The Impossible Dance***, an open-source mathematical physics research release from the **National Center for Supercomputing Applications (NCSA)** at the **University of Illinois Urbana-Champaign (UIUC)**.
 
-- **Start here, the story in four pages:** [read it on the web](https://saariproject.web.illinois.edu/) · [4-page PDF](story.pdf) (opens here on GitHub) · [page source](../index.html)
-- **Interactive Press Kit Webpage:** [`press-kit/index.html`](index.html) (`https://am610.github.io/saari/press-kit/`)
-- **Project Feature Page:** <https://am610.github.io/saari/>
+- **Interactive Press Kit Webpage:** [`index.html`](../index.html)
 - **Open-Source Repository:** <https://github.com/am610/SAARI>
 - **Primary Manuscripts:**
   - All positive masses & single-instant derivative cutoff: [`../manuscript/main.tex`](../manuscript/main.tex)
