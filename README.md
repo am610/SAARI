@@ -7,7 +7,7 @@ Can four gravitating bodies keep the same moment of inertia while changing shape
 
 [**arXiv:2612.01111**](https://arxiv.org/abs/2612.01111) · [Project webpage](https://saariproject.web.illinois.edu/) · [Media & press kit](press-kit/) · [Press summary](PRESS_SUMMARY.md) · [Full manuscript](manuscript/main.tex) · [Short equal-mass article](manuscript/equal_mass_planar.tex) · [Lean 4 formalization](lean/README.md) · [Watch the animation](https://saariproject.web.illinois.edu/animations/saari_equal_mass.html) · [Interactive orbit simulation](https://saariproject.web.illinois.edu/animations/saari-orbit-animation.html) · [Interactive proof graph](https://saariproject.web.illinois.edu/animations/saari_dependency_graph.html) · [Replay the certificates](verification/README.md)
 
-[![The same equilateral-triangle-and-center configuration evolves into uniform rotation or a deforming motion. A graph shows the inertia drift of the deforming trajectory.](animations/media/saari_equal_mass_poster.png)](https://saariproject.web.illinois.edu/animations/saari_equal_mass.html)
+https://github.com/user-attachments/assets/7ea2a574-f1d5-489e-a216-2fd5a0910bd3
 
 *Both trajectories start from the same centered equilateral triangle of four equal masses. The deforming orbit cancels the first seven derivatives of the moment of inertia before its certified positive eighth derivative pulls it off the constant-inertia surface.* [Browser player](https://saariproject.web.illinois.edu/animations/saari_equal_mass.html)
 
