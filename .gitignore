@@ -12,6 +12,7 @@ __pycache__/
 /manuscript/*.log
 /manuscript/*.out
 /manuscript/*.pdf
+!/manuscript/nature_ai_methods_condensed.pdf
 /manuscript/*.synctex.gz
 /saari_equal_mass.aux
 /saari_equal_mass.fdb_latexmk
