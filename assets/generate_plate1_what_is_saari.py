@@ -78,6 +78,45 @@ class Plate1Config:
     )
 
 
+def plate1_geometry(cfg: Plate1Config):
+    """Return the 3D coordinates shared by the original PNG and its turntable."""
+    radius, theta = np.meshgrid(
+        np.linspace(cfg.r_min, cfg.r_max, cfg.n_radial),
+        np.linspace(0.0, 2.0 * np.pi, cfg.n_azimuthal),
+    )
+
+    def rigid_height(r):
+        return -cfg.rigid_well_depth * np.exp(-0.55 * r**2)
+
+    def deform_height(r, angle):
+        return (-cfg.deform_well_depth * np.exp(-0.5 * r**2)
+                + cfg.ripple_amp * np.sin(3.4 * r - 2.0 * angle) * np.exp(-0.18 * (r - 1.3)**2))
+
+    def polar(r, angle, z):
+        return np.stack(np.broadcast_arrays(r*np.cos(angle), r*np.sin(angle), z), axis=-1)
+
+    ring_r = cfg.ring_radius
+    ring_th = np.linspace(0.0, 2.0 * np.pi, 200)
+    ring_z = rigid_height(ring_r) + 0.05
+    angles = 0.25 + np.arange(3) * 2.0 * np.pi / 3.0
+    rigid_stars = np.vstack((polar(ring_r, angles, ring_z + 0.08), [0, 0, -cfg.rigid_well_depth + 0.14]))
+    warp_r = ring_r * (1.0 + cfg.warp_amp * np.cos(2.0 * ring_th - 0.6))
+    rigid = {
+        "mesh": polar(radius, theta, rigid_height(radius)),
+        "ring": polar(ring_r, ring_th, ring_z),
+        "stars": rigid_stars,
+        "arcs": [polar(ring_r, np.linspace(a - 0.55, a - 0.12, 30), ring_z + 0.08) for a in angles],
+    }
+    deforming = {
+        "mesh": polar(radius, theta, deform_height(radius, theta)),
+        "reference": polar(ring_r, ring_th, -cfg.deform_well_depth * np.exp(-0.5 * ring_r**2) + 0.05),
+        "ring": polar(warp_r, ring_th, deform_height(warp_r, ring_th) + 0.09),
+        "stars": np.array([(1.85, 0.45, 0.15), (-1.82, -0.35, 0.12),
+                           (-0.42, 0.92, -0.35), (0.38, -0.95, -0.35)]),
+    }
+    return rigid, deforming
+
+
 def render_plate1(output_path: Path, cfg: Plate1Config) -> None:
     dark_rc = {
         "font.family": "DejaVu Sans",
@@ -120,24 +159,13 @@ def render_plate1(output_path: Path, cfg: Plate1Config) -> None:
             linespacing=1.4,
         )
 
-        # Step 2: Build shared polar coordinate meshgrid (R, TH) -> Cartesian (X, Y)
-        r = np.linspace(cfg.r_min, cfg.r_max, cfg.n_radial)
-        th = np.linspace(0.0, 2.0 * np.pi, cfg.n_azimuthal)
-        R, TH = np.meshgrid(r, th)
-        X = R * np.cos(TH)
-        Y = R * np.sin(TH)
-
-        ring_th = np.linspace(0.0, 2.0 * np.pi, 200)
-        ring_r = cfg.ring_radius
+        rigid, deforming = plate1_geometry(cfg)
 
         # Step 3: Left 3D panel — 1. Rigid Pinwheel (Relative Equilibrium)
         ax1 = fig.add_axes([0.02, 0.19, 0.46, 0.62], projection="3d")
         ax1.set_facecolor(cfg.bg_black)
-        Z1 = -cfg.rigid_well_depth * np.exp(-0.55 * R**2)
         ax1.plot_surface(
-            X,
-            Y,
-            Z1,
+            *rigid["mesh"].transpose(2, 0, 1),
             color=cfg.surface_face,
             alpha=0.58,
             rstride=3,
@@ -148,16 +176,10 @@ def render_plate1(output_path: Path, cfg: Plate1Config) -> None:
         )
 
         # Dual-stroke glowing constant-inertia ring
-        ring_z = -cfg.rigid_well_depth * np.exp(-0.55 * ring_r**2) + 0.05
-        ax1.plot(ring_r * np.cos(ring_th), ring_r * np.sin(ring_th), ring_z, color=cfg.cyan, lw=2.5, alpha=0.95)
-        ax1.plot(ring_r * np.cos(ring_th), ring_r * np.sin(ring_th), ring_z, color=cfg.cyan, lw=7.0, alpha=0.20)
+        ax1.plot(*rigid["ring"].T, color=cfg.cyan, lw=2.5, alpha=0.95)
+        ax1.plot(*rigid["ring"].T, color=cfg.cyan, lw=7.0, alpha=0.20)
 
-        # 4 bodies in centered equilateral triangle + dashed mutual-distance chords + golden spin arcs
-        angles_rigid = [0.25, 0.25 + 2.0 * np.pi / 3.0, 0.25 + 4.0 * np.pi / 3.0]
-        pts_x = [ring_r * np.cos(a) for a in angles_rigid] + [0.0]
-        pts_y = [ring_r * np.sin(a) for a in angles_rigid] + [0.0]
-        pts_z = [ring_z + 0.08] * 3 + [-cfg.rigid_well_depth + 0.14]
-
+        pts_x, pts_y, pts_z = rigid["stars"].T
         for i in range(3):
             j = (i + 1) % 3
             ax1.plot(
@@ -179,9 +201,8 @@ def render_plate1(output_path: Path, cfg: Plate1Config) -> None:
                 ls=":",
             )
 
-        for a in angles_rigid:
-            arc = np.linspace(a - 0.55, a - 0.12, 30)
-            ax1.plot(ring_r * np.cos(arc), ring_r * np.sin(arc), ring_z + 0.08, color=cfg.gold, lw=3.0, alpha=0.85)
+        for arc in rigid["arcs"]:
+            ax1.plot(*arc.T, color=cfg.gold, lw=3.0, alpha=0.85)
 
         ax1.scatter(pts_x, pts_y, pts_z, s=420, color=cfg.cyan, alpha=0.22, edgecolors="none")
         ax1.scatter(pts_x, pts_y, pts_z, s=150, color="#e6fbff", edgecolors=cfg.cyan, lw=1.5)
@@ -195,13 +216,8 @@ def render_plate1(output_path: Path, cfg: Plate1Config) -> None:
         # Step 4: Right 3D panel — 2. Shape-Shifting Distortion & Spiral Ripple
         ax2 = fig.add_axes([0.50, 0.19, 0.48, 0.62], projection="3d")
         ax2.set_facecolor(cfg.bg_black)
-        Z2 = -cfg.deform_well_depth * np.exp(-0.5 * R**2) + cfg.ripple_amp * np.sin(3.4 * R - 2.0 * TH) * np.exp(
-            -0.18 * (R - 1.3) ** 2
-        )
         ax2.plot_surface(
-            X,
-            Y,
-            Z2,
+            *deforming["mesh"].transpose(2, 0, 1),
             color=cfg.surface_face,
             alpha=0.58,
             rstride=3,
@@ -212,32 +228,12 @@ def render_plate1(output_path: Path, cfg: Plate1Config) -> None:
         )
 
         # Dashed unperturbed ring vs quadrupole-warped coral ring
-        ax2.plot(
-            ring_r * np.cos(ring_th),
-            ring_r * np.sin(ring_th),
-            -cfg.deform_well_depth * np.exp(-0.5 * ring_r**2) + 0.05,
-            color=cfg.text_muted,
-            lw=1.4,
-            ls="--",
-            alpha=0.55,
-        )
-        warp_r = ring_r * (1.0 + cfg.warp_amp * np.cos(2.0 * ring_th - 0.6))
-        warp_z = (
-            -cfg.deform_well_depth * np.exp(-0.5 * warp_r**2)
-            + cfg.ripple_amp * np.sin(3.4 * warp_r - 2.0 * ring_th) * np.exp(-0.18 * (warp_r - 1.3) ** 2)
-            + 0.09
-        )
-        ax2.plot(warp_r * np.cos(ring_th), warp_r * np.sin(ring_th), warp_z, color=cfg.coral, lw=2.6, alpha=0.95)
-        ax2.plot(warp_r * np.cos(ring_th), warp_r * np.sin(ring_th), warp_z, color=cfg.coral, lw=7.0, alpha=0.22)
+        ax2.plot(*deforming["reference"].T, color=cfg.text_muted, lw=1.4, ls="--", alpha=0.55)
+        ax2.plot(*deforming["ring"].T, color=cfg.coral, lw=2.6, alpha=0.95)
+        ax2.plot(*deforming["ring"].T, color=cfg.coral, lw=7.0, alpha=0.22)
 
         # 4 displaced stars with 3-step motion-blur trails
-        s_coords = [
-            (1.85, 0.45, 0.15),
-            (-1.82, -0.35, 0.12),
-            (-0.42, 0.92, -0.35),
-            (0.38, -0.95, -0.35),
-        ]
-        for sx, sy, sz in s_coords:
+        for sx, sy, sz in deforming["stars"]:
             for k, al in enumerate([0.12, 0.24, 0.42], start=1):
                 ax2.scatter(
                     [sx * (1.0 - 0.08 * k)],

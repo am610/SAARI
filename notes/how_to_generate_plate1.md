@@ -28,6 +28,8 @@ python3 assets/generate_plate1_what_is_saari.py \
 
 ---
 
+The [rotating HTML plate](../animations/plate1_quartets.html) reads its two 3D scenes from the same geometry as the PNG. Select a panel to rotate it on its own or to download its looping GIF and three-turn MOV. Select “Play the Newtonian orbits” to see the equal-mass trajectories with a fixed overhead camera. To regenerate the player data and all six exports, run `python -m animations.render_plate1` from the project root with NumPy, SciPy, Matplotlib, Playwright, Chrome or Chromium, and FFmpeg installed.
+
 ## 2. Step-by-Step Breakdown of How Plate 1 Is Built
 
 Plate 1 is constructed purely in **Matplotlib (`mpl_toolkits.mplot3d` + a 2D vector overlay layer)**—there is no external 3D renderer (Blender/Maya) or raster post-processing, which makes every element easy to edit in Python.
@@ -104,4 +106,4 @@ In [`../assets/generate_plate1_what_is_saari.py`](../assets/generate_plate1_what
 | **Mesh density of the blue gridlines** | Edit `n_radial` / `n_azimuthal` in `Plate1Config`, or `rstride` / `cstride` in `plot_surface` |
 | **Switch to a white textbook background** | Change `bg_black="#ffffff"`, `text_white="#111827"`, `text_muted="#475569"`, `surface_face="#dbeafe"` in `Plate1Config` |
 | **Reposition the 4 leader callout pointers** | Adjust `(x0, y0, x1, y1)` in the four `callout(...)` lines (`x0, y0` is the dot tip; `x1, y1` is the text label) |
-| **Use exact DOP853 simulated star positions on Panel 2** | Replace `s_coords` with `q = integrate_false_lead()` coordinates at e.g. `t = 0.65` scaled by `1.45 / (1/np.sqrt(3))` |
+| **Use exact DOP853 simulated star positions on Panel 2** | Replace the deforming panel’s `"stars"` array in `plate1_geometry()` with `q = integrate_false_lead()` coordinates at e.g. `t = 0.65` scaled by `1.45 / (1/np.sqrt(3))` |

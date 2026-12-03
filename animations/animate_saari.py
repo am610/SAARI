@@ -35,23 +35,30 @@ from verification.plot_parallelogram_levels import level_curve
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PAPER = "#F5F6F1"
-WHITE = "#FDFEF9"
-INK = "#14292F"
-MUTED = "#475D64"
-GRID = "#DCE5DF"
-TEAL = "#106D62"
-BLUE = "#245D8A"
-RUST = "#A24029"
-GOLD = "#8D6017"
-BODIES = (BLUE, RUST, TEAL, GOLD)
+PAPER = "#F4F5F7"
+WHITE = "#FFFFFF"
+INK = "#13294B"          # Illinois Blue
+MUTED = "#42464D"
+GRID = "#D4D8DF"
+BLUE = "#1D58A7"         # Industrial Blue
+ORANGE = "#FF5F05"       # Illinois Orange
+ALTGELD = "#C84113"      # Dark orange for legible labels on white
+BODIES = (BLUE, ORANGE, INK, "#007E8E")
 EDGES = tuple(combinations(range(4), 2))
 LEFT, RIGHT = np.array(EDGES).T
 TIME_MAX = 0.78
 SIZE = (16, 9)
 FIG_STYLE = {
-    "font.family": "DejaVu Sans",
-    "mathtext.fontset": "dejavusans",
+    "font.family": "TeX Gyre Heros",
+    "mathtext.fontset": "custom",
+    "mathtext.rm": "TeX Gyre Heros",
+    "mathtext.it": "TeX Gyre Heros:italic",
+    "mathtext.bf": "TeX Gyre Heros:bold",
+    "mathtext.bfit": "TeX Gyre Heros:bold:italic",
+    "mathtext.sf": "TeX Gyre Heros",
+    "mathtext.cal": "TeX Gyre Heros:italic",
+    "mathtext.tt": "TeX Gyre Heros",
+    "mathtext.fallback": "stixsans",
     "axes.labelcolor": INK,
     "text.color": INK,
     "xtick.color": MUTED,
@@ -168,7 +175,7 @@ def figure_text(fig, x, y, text, size=20, color=INK, **kwargs):
 
 def header(fig, title, subtitle):
     figure_text(fig, 0.055, 0.956, "SAARI’S CONJECTURE  /  FOUR EQUAL PLANAR MASSES",
-                12, color=TEAL, weight="bold", va="top")
+                12, color=INK, weight="bold", va="top")
     figure_text(fig, 0.055, 0.911, title, 35, weight="bold", va="top")
     figure_text(fig, 0.057, 0.838, subtitle, 18, color=MUTED, va="top")
 
@@ -233,7 +240,7 @@ def body_artists(ax, positions, edges=EDGES, with_trails=False, size=120):
 
 
 def opening(fig, example):
-    figure_text(fig, 0.068, 0.867, "NEWTONIAN FOUR-BODY PROBLEM", 14, TEAL, weight="bold")
+    figure_text(fig, 0.068, 0.867, "NEWTONIAN FOUR-BODY PROBLEM", 14, INK, weight="bold")
     figure_text(fig, 0.064, 0.764, "Saari’s conjecture", 54, weight="bold")
     figure_text(fig, 0.067, 0.663, "Four equal masses in the plane", 27, MUTED)
     figure_text(fig, 0.069, 0.474, "Constant moment of inertia", 26, weight="bold")
@@ -255,8 +262,8 @@ def motion(fig, example):
     footer(fig, r"$G=1$, $m_i=1$, $I(0)=1$   •   Dots are masses. Trails show recent motion.")
     rigid = physical_axes(fig, (0.074, 0.235, 0.228, 0.44), 1.04)
     deform = physical_axes(fig, (0.341, 0.235, 0.228, 0.44), 1.04)
-    figure_text(fig, 0.188, 0.741, "Uniform rotation", 20, TEAL, ha="center", weight="bold")
-    figure_text(fig, 0.455, 0.741, "Deforming solution", 20, RUST, ha="center", weight="bold")
+    figure_text(fig, 0.188, 0.741, "Uniform rotation", 20, INK, ha="center", weight="bold")
+    figure_text(fig, 0.455, 0.741, "Deforming solution", 20, ALTGELD, ha="center", weight="bold")
     figure_text(fig, 0.188, 0.691, "Exact relative equilibrium", 13, MUTED, ha="center")
     figure_text(fig, 0.455, 0.691, "Numerical Newtonian integration", 13, MUTED, ha="center")
     initial = example["positions"]
@@ -269,9 +276,9 @@ def motion(fig, example):
     ax.yaxis.set_minor_locator(AutoMinorLocator(2))
     ax.set_xlabel("Physical time $t$", fontsize=21, labelpad=7)
     ax.set_ylabel(r"$I(t)-I(0)$", fontsize=21, labelpad=6)
-    ax.axhline(0, color=TEAL, lw=2.1, label="Uniform rotation")
-    curve, = ax.plot([], [], color=RUST, lw=2.8, label="Deforming solution")
-    marker, = ax.plot([], [], "o", ms=6.5, color=RUST)
+    ax.axhline(0, color=INK, lw=2.1, label="Uniform rotation")
+    curve, = ax.plot([], [], color=ORANGE, lw=2.8, label="Deforming solution")
+    marker, = ax.plot([], [], "o", ms=6.5, color=ORANGE)
     ax.legend(loc="upper left", fontsize=13, frameon=False)
     clock = figure_text(fig, 0.465, 0.143, "", 20, ha="center", weight="bold")
 
@@ -307,12 +314,12 @@ def jets(fig, example):
     ax.set_ylabel(r"$I(t)-I(0)$  (log scale)", fontsize=21, labelpad=8)
     ax.plot(times, coefficient * times**8, color=INK, ls=(0, (4, 3)), lw=1.8,
             label=r"Exact leading term $c\,t^8$")
-    dots, = ax.plot([], [], linestyle="none", marker="o", ms=4.3, color=RUST,
+    dots, = ax.plot([], [], linestyle="none", marker="o", ms=4.3, color=ALTGELD,
                     label="Integrated solution")
     ax.legend(loc="upper left", fontsize=14, frameon=False)
-    figure_text(fig, 0.651, 0.654, "Certified at the initial time", 20, TEAL, weight="bold")
-    figure_text(fig, 0.649, 0.547, r"$I^{(1)}(0)=\cdots=I^{(7)}(0)=0$", 24)
-    figure_text(fig, 0.649, 0.442, r"$I^{(8)}(0)>0$", 28, RUST, weight="bold")
+    figure_text(fig, 0.651, 0.654, "Certified at the initial time", 20, INK, weight="bold")
+    figure_text(fig, 0.649, 0.547, r"$I^{(1)}(0)=…=I^{(7)}(0)=0$", 24)
+    figure_text(fig, 0.649, 0.442, r"$I^{(8)}(0)>0$", 28, ALTGELD, weight="bold")
     figure_text(fig, 0.650, 0.324, "The eighth-order term is the first\nchange in inertia.",
                 18, MUTED, linespacing=1.45)
     footer(fig, "Exact derivatives come from the reversing-sector certificate. Dots come from time integration.")
@@ -343,23 +350,23 @@ def potential_level(fig):
     np.testing.assert_allclose(np.sum(1 / separations(shapes), axis=1), target, atol=2e-11, rtol=0)
     ax = setup_axes(fig, (0.110, 0.245, 0.417, 0.487))
     angle = np.linspace(0, np.pi / 2, 201)
-    ax.fill(np.r_[0, np.cos(angle), 0], np.r_[0, np.sin(angle), 0], color="#E4EDE6")
+    ax.fill(np.r_[0, np.cos(angle), 0], np.r_[0, np.sin(angle), 0], color="#E1E7F1")
     ax.plot(np.cos(angle), np.sin(angle), color=MUTED, lw=1.1, ls=(0, (4, 3)))
-    ax.plot(x, y, color=TEAL, lw=3.4)
-    ax.plot(x[-1], y[-1], "o", ms=8, color=WHITE, markeredgecolor=TEAL, markeredgewidth=2)
-    focus, = ax.plot([], [], "o", ms=8, color=RUST, markeredgecolor=WHITE, markeredgewidth=1.2)
+    ax.plot(x, y, color=INK, lw=3.4)
+    ax.plot(x[-1], y[-1], "o", ms=8, color=WHITE, markeredgecolor=INK, markeredgewidth=2)
+    focus, = ax.plot([], [], "o", ms=8, color=ALTGELD, markeredgecolor=WHITE, markeredgewidth=1.2)
     ax.text(0.625, 0.61, "Collinear boundary", rotation=-28, color=MUTED, fontsize=13)
-    ax.text(0.045, 0.54, r"$U=8.5$", fontsize=17, color=TEAL, weight="bold")
+    ax.text(0.045, 0.60, r"$U=8.5$", fontsize=17, color=INK, weight="bold")
     ax.set(xlim=(-0.016, 1.04), ylim=(-0.016, 1.04), xticks=[0, 0.25, 0.5, 0.75, 1],
            yticks=[0, 0.25, 0.5, 0.75, 1])
     ax.set_xlabel(r"$X=(|u|^2-|v|^2)/s$", fontsize=21, labelpad=7)
-    ax.set_ylabel(r"$Y=2u\cdot v/s$", fontsize=21, labelpad=8)
+    ax.set_ylabel(r"$Y=2u\,·\,v/s$", fontsize=21, labelpad=8)
     ax.xaxis.set_minor_locator(AutoMinorLocator(2))
     ax.yaxis.set_minor_locator(AutoMinorLocator(2))
     drawing_ax = physical_axes(fig, (0.648, 0.365, 0.256, 0.361), 0.66, show_scale=False)
     draw_shape = body_artists(drawing_ax, shapes[0], edges=((0, 1), (1, 2), (2, 3), (0, 3)))
     figure_text(fig, 0.778, 0.745, "Unit-inertia parallelograms", 17, ha="center", weight="bold")
-    name = figure_text(fig, 0.778, 0.326, "", 20, RUST, ha="center", weight="bold")
+    name = figure_text(fig, 0.778, 0.326, "", 20, ALTGELD, ha="center", weight="bold")
     figure_text(fig, 0.778, 0.187, "At the rectangle, exact inertia tests\nexclude every complex velocity direction.",
                 15, MUTED, ha="center", linespacing=1.4)
     footer(fig, r"The marker traces a shape family. Here $d$ is the complex algebraic dimension of the distance closure.")
@@ -391,7 +398,7 @@ def boundary_graph(fig, rect, zeros, poles=(), true=()):
         if edge in poles:
             color, width = BLUE, 2.7
         if edge in zeros:
-            color, width, style = RUST, 3.0, (0, (3.0, 1.8))
+            color, width, style = ALTGELD, 3.0, (0, (3.0, 1.8))
         if edge in true:
             style = "-"
         ax.plot(*GRAPH_POINTS[list(edge)].T, color=color, lw=width, ls=style)
@@ -402,10 +409,10 @@ def boundary_graph(fig, rect, zeros, poles=(), true=()):
 def divisor(fig):
     header(fig, r"$d=2$  •  A pole selects a tangential divisor",
            "The boundary of a hypothetical distance surface is tested through complementary edge pairs.")
-    figure_text(fig, 0.065, 0.728, r"$C_j=1/r_j+1/b_j$", 25, TEAL, weight="bold")
+    figure_text(fig, 0.065, 0.728, r"$C_j=1/r_j+1/b_j$", 25, INK, weight="bold")
     figure_text(fig, 0.066, 0.672, r"Some $C_j$ has a pole", 17)
-    figure_text(fig, 0.379, 0.728, r"$\longrightarrow$", 23, MUTED)
-    figure_text(fig, 0.448, 0.728, "Tangential divisor", 23, TEAL, weight="bold")
+    figure_text(fig, 0.379, 0.728, r"$\rightarrow$", 23, MUTED)
+    figure_text(fig, 0.448, 0.728, "Tangential divisor", 23, INK, weight="bold")
     figure_text(fig, 0.448, 0.672, "Transverse approaches are excluded", 17)
     figure_text(fig, 0.064, 0.576, "Shape infinity", 19, weight="bold")
     figure_text(fig, 0.064, 0.333, "Finite shape", 19, weight="bold")
@@ -423,8 +430,8 @@ def divisor(fig):
         label = figure_text(fig, left + 0.056, bottom - 0.024, name, 13.5, ha="center")
         drawings.append((ax, label))
     figure_text(fig, 0.064, 0.121, "Blue  largest pole", 13, BLUE, weight="bold")
-    figure_text(fig, 0.281, 0.121, "Dashed rust  nontrue zero", 13, RUST, weight="bold")
-    figure_text(fig, 0.607, 0.121, "Solid rust  true coincidence", 13, RUST, weight="bold")
+    figure_text(fig, 0.281, 0.121, "Dashed orange  nontrue zero", 13, ALTGELD, weight="bold")
+    figure_text(fig, 0.607, 0.121, "Solid orange  true coincidence", 13, ALTGELD, weight="bold")
     footer(fig, "A nontrue zero has zero bilinear square and nonzero complex separation.")
 
     def update(progress):
@@ -455,19 +462,19 @@ def conic(fig):
     ax = setup_axes(fig, (0.100, 0.207, 0.447, 0.526), aspect="equal")
     ax.set(xlim=(-5.65, 5.8), ylim=(-5.6, 5.6), xticks=[-4, -2, 0, 2, 4],
            yticks=[-4, -2, 0, 2, 4])
-    ax.set_xlabel(r"$(z_2-z_3)/\sqrt{2}$", fontsize=20, labelpad=8)
-    ax.set_ylabel(r"$(2z_1-z_2-z_3)/\sqrt{6}$", fontsize=20, labelpad=8)
+    ax.set_xlabel(r"$(z_2-z_3)/\mathrm{√}2$", fontsize=20, labelpad=8)
+    ax.set_ylabel(r"$(2z_1-z_2-z_3)/\mathrm{√}6$", fontsize=20, labelpad=8)
     ax.plot(x, y, lw=1.8, color=MUTED, label="Illustrative real conic")
     admissible = np.all(sums > 4, axis=1)
-    ax.plot(np.where(admissible, x, np.nan), y, color=TEAL, lw=3.7, label=r"All $z_j>4$")
-    ax.axhline(cut, color=RUST, lw=1.7, ls=(0, (3, 2)))
-    ax.text(-5.3, cut - 0.65, r"$z_1=4$", fontsize=16, color=RUST)
+    ax.plot(np.where(admissible, x, np.nan), y, color=INK, lw=3.7, label=r"All $z_j>4$")
+    ax.axhline(cut, color=ALTGELD, lw=1.7, ls=(0, (3, 2)))
+    ax.text(-5.3, cut - 0.65, r"$z_1=4$", fontsize=16, color=ALTGELD)
     ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.18), ncols=2,
               fontsize=12, frameon=False)
-    point, = ax.plot([], [], "o", color=RUST, mec=WHITE, mew=1.2, ms=9)
-    figure_text(fig, 0.574, 0.666, r"$\prod_{j=1}^3 z_j(z_j-4)$", 31, color=TEAL)
-    figure_text(fig, 0.574, 0.594, "Gram determinant requires a square.", 18)
-    consequence = figure_text(fig, 0.574, 0.472, "A simple zero has odd order.", 18, RUST, weight="bold")
+    point, = ax.plot([], [], "o", color=ALTGELD, mec=WHITE, mew=1.2, ms=9)
+    figure_text(fig, 0.574, 0.666, r"$z_1(z_1-4)\,z_2(z_2-4)\,z_3(z_3-4)$", 25, color=INK)
+    figure_text(fig, 0.574, 0.567, "Gram determinant requires a square.", 18)
+    consequence = figure_text(fig, 0.574, 0.472, "A simple zero has odd order.", 18, ALTGELD, weight="bold")
     triangle = boundary_graph(fig, (0.575, 0.222, 0.124, 0.204),
                               ((0, 1), (0, 2), (1, 2)))
     conclusion = figure_text(fig, 0.710, 0.334, "Forces a finite\nnontrue triangle", 19,
@@ -488,13 +495,13 @@ def conic(fig):
 
 
 def closing(fig, example):
-    figure_text(fig, 0.067, 0.862, "EQUAL-MASS PLANAR THEOREM", 14, TEAL, weight="bold")
+    figure_text(fig, 0.067, 0.862, "EQUAL-MASS PLANAR THEOREM", 14, INK, weight="bold")
     figure_text(fig, 0.064, 0.745, "Constant inertia forces\nrelative equilibrium",
                 43, weight="bold", linespacing=1.26, va="top")
     figure_text(fig, 0.067, 0.454, "Algebraic dimensions of a changing shape", 17, MUTED)
-    figure_text(fig, 0.067, 0.360, r"$d=3$", 23, TEAL, weight="bold")
-    figure_text(fig, 0.067, 0.300, r"$d=2$", 23, TEAL, weight="bold")
-    figure_text(fig, 0.067, 0.240, r"$d=1$", 23, TEAL, weight="bold")
+    figure_text(fig, 0.067, 0.360, r"$d=3$", 23, INK, weight="bold")
+    figure_text(fig, 0.067, 0.300, r"$d=2$", 23, INK, weight="bold")
+    figure_text(fig, 0.067, 0.240, r"$d=1$", 23, INK, weight="bold")
     figure_text(fig, 0.147, 0.360, "Nonsquare rectangle", 18)
     figure_text(fig, 0.147, 0.300, "Tangential divisor", 18)
     figure_text(fig, 0.147, 0.240, "Finite nontrue triangle", 18)
@@ -509,7 +516,15 @@ def closing(fig, example):
 
 
 def scenes(fig, example):
-    return (
+    def branded(setup):
+        def build():
+            fig.add_artist(plt.Line2D([0.055, 0.109], [0.985, 0.985],
+                                      transform=fig.transFigure, color=ORANGE,
+                                      lw=3.5, solid_capstyle="butt"))
+            return setup()
+        return build
+
+    timeline = (
         ("theorem", 6, lambda: opening(fig, example), 0.25),
         ("motion", 22, lambda: motion(fig, example), 0.96),
         ("short_time", 11, lambda: jets(fig, example), 0.90),
@@ -518,6 +533,7 @@ def scenes(fig, example):
         ("conic", 16, lambda: conic(fig), 0.90),
         ("conclusion", 6, lambda: closing(fig, example), 0.55),
     )
+    return [(name, duration, branded(setup), pose) for name, duration, setup, pose in timeline]
 
 
 def render(directory, fps, dpi, preview, ffmpeg):
