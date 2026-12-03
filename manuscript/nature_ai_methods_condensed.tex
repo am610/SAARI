@@ -1,0 +1,353 @@
+\documentclass[10pt]{article}
+\usepackage[margin=1in]{geometry}
+% Google-style sans-serif: Roboto (open-source Google font; Google Sans
+% itself is not distributed with TeX). Compile with XeLaTeX, LuaLaTeX or
+% tectonic.
+\usepackage[sfdefault]{roboto}
+\usepackage{roboto-mono}
+\usepackage{amsmath,amssymb,microtype}
+\usepackage[super,numbers,sort&compress]{natbib}
+\usepackage{booktabs,array}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{lineno}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parskip}{3pt plus 1pt}
+
+\title{\vspace{-1.5em}Saari's conjecture for four bodies:\\[2pt]
+\Large tracing and auditing an AI-assisted proof of a 56-year-old problem}
+\author{
+Ayan Mitra\\[3pt]
+\small Center for AstroPhysical Surveys, National Center for Supercomputing Applications,
+Urbana, IL 61801, USA\\
+\small Department of Astronomy, University of Illinois at Urbana-Champaign,
+Urbana, IL 61801, USA\\
+\small Correspondence: \texttt{ayan@illinois.edu}
+}
+\date{\small Presubmission draft}
+
+\begin{document}
+\maketitle
+\vspace{-1.5em}
+\linenumbers
+
+% ---------------------------------------------------------------------
+% AUTHOR CHECKS (search for "CHECK" in this file):
+%  1. The 65-test count: the public repository has 61 `def test_`
+%     functions in verification/test_*.py.
+%  2. The four commit hashes in Methods are not in the public history.
+%  3. The Navier--Stokes reference could not be verified by the editor
+%     of this condensed version.
+% ---------------------------------------------------------------------
+
+\begin{abstract}
+\noindent
+In 1970, Donald Saari asked whether gravitating bodies can change shape
+while their moment of inertia about the centre of mass stays
+constant\citep{saari1970}. The answer is known to be no for three
+bodies\citep{moeckel2008}; the four-body case has remained open. Here we
+report a proposed proof, developed with AI coding agents, for four equal
+masses moving in a plane: every collision-free motion with constant moment
+of inertia is a rigid rotation. The argument and its supplement run to more
+than 14,000 lines, so we ask what evidence supports it. We trace three
+episodes. An AI agent replaced a stalled algebraic computation with a
+geometric argument. Symbolic calculations were rebuilt as exact certificates
+that anyone can replay. Reviews by other AI models made explicit the
+hypotheses linking one lemma to the next, which computation cannot check. A Lean~4 formalization verifies the
+mechanical foundations and selected steps, and the analytic core still
+awaits assessment by human experts. The record shows which parts of an
+AI-assisted proof can be checked mechanically today and which cannot.
+\end{abstract}
+
+\section*{Main}
+
+AI systems have begun to contribute to research mathematics, from
+combinatorics\citep{romeraparedes2024} to a reported finite-time blowup
+result in fluid dynamics\citep{openai2026}. % CHECK 3
+When an AI agent produces a long argument quickly, the difficulty moves
+from finding a proof to deciding whether to believe it. We describe one
+case in which that question had to be answered in practice.
+
+\subsection*{The problem}
+
+For bodies with masses $m_i$ at positions $q_i$ measured from their centre
+of mass, the moment of inertia $I=\sum_i m_i|q_i|^2$ measures how spread
+out the system is. If the bodies rotate rigidly, like points painted on a
+turning wheel, every separation is fixed and $I$ is constant. Saari
+conjectured the converse: under Newtonian gravity, constant $I$ is
+possible only for such rigid rotations, called relative
+equilibria\citep{saari1970}. Three bodies have three mutual distances and
+the conjecture is proved\citep{moeckel2008}. Four bodies have six
+distances, tied together by one geometric identity, and far more ways to
+move.
+
+\smallskip
+\noindent\textbf{Proposed theorem.} \emph{Every collision-free planar
+Newtonian motion of four equal masses with constant moment of inertia is a
+relative equilibrium.}
+\smallskip
+
+\noindent The mathematical article\citep{mitra2026} gives the proof and
+also treats unequal masses. Here we restrict attention to equal masses and
+to how the proposed proof was made inspectable.
+
+\subsection*{The proof in outline}
+
+Constant inertia forces the gravitational potential energy to be constant
+as well. The six distances therefore satisfy three algebraic relations:
+fixed inertia, fixed potential and the planarity (Gram) identity. Follow
+the path traced by the six distances and take the smallest algebraic set
+that contains it, allowing complex values. This set has a dimension $d$
+between zero and three (Fig.~\ref{fig:map}). If $d=0$ the distances never
+change and the motion is a rigid rotation. The proof must show that
+$d=1$, $2$ and $3$ cannot occur.
+
+The strategy is the same in each case. An algebraic curve or surface
+cannot simply end. Extended through complex values, it must reach
+boundary points where some distances tend to zero or to infinity. Near
+such a point the motion can be expanded as a power series and tested
+against Newton's equations, and each time the test fails. The three
+dimensions differ in how the boundary point is found and in what kind of
+checking the test requires.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  font=\sffamily\scriptsize,
+  box/.style={draw=black!60, rounded corners=2pt, align=left,
+              text width=3.55cm, inner sep=4pt, minimum height=2.75cm,
+              anchor=north west},
+  chk/.style={draw=black!45, fill=black!7, rounded corners=2pt, align=left,
+              text width=3.55cm, inner sep=4pt, minimum height=1.0cm,
+              anchor=north west}]
+\node[draw=black!60, rounded corners=2pt, fill=black!7, align=center,
+      text width=15.55cm, inner sep=4pt] (top) at (7.975,1.45)
+  {\textbf{Hypothetical motion with constant moment of inertia}\\[1pt]
+   Smallest algebraic set containing the path of the six distances,
+   of dimension $d$};
+\foreach \i/\x in {0/0,1/4.0,2/8.0,3/12.0} {
+  \draw[-{Latex[length=1.6mm]}, black!60] (\x+1.97,0.98) -- (\x+1.97,0.72);
+}
+\node[box] at (0,0.7)
+  {\textbf{$d=0$: a point}\\[2pt]
+   All six distances stay fixed.\\[3pt]
+   The motion is a rigid rotation. This is the only case the theorem
+   allows.};
+\node[box] at (4.0,0.7)
+  {\textbf{$d=1$: a curve}\\[2pt]
+   Three distances must vanish together at some complex point.\\[3pt]
+   Four leading profiles are possible there. Each contradicts Newton's
+   equations.};
+\node[box] at (8.0,0.7)
+  {\textbf{$d=2$: a surface}\\[2pt]
+   The Gram identity forces the surface to touch a boundary where
+   distances vanish.\\[3pt]
+   The local force balance excludes every collision pattern.};
+\node[box] at (12.0,0.7)
+  {\textbf{$d=3$: a potential level}\\[2pt]
+   The set must contain a non-square rectangle.\\[3pt]
+   No velocity at a rectangle keeps the inertia constant to high order.};
+\node[chk] at (0,-2.2)
+  {\textbf{Checked by:} Lean~4 kernel, in full};
+\node[chk] at (4.0,-2.2)
+  {\textbf{Checked by:} exact replayable resultant certificates};
+\node[chk] at (8.0,-2.2)
+  {\textbf{Checked by:} written analytic proof and model review};
+\node[chk] at (12.0,-2.2)
+  {\textbf{Checked by:} exact rectangle and interval certificates};
+\end{tikzpicture}
+\caption{\textbf{Structure of the proposed proof and of its evidence.}
+A changing shape would trace an algebraic set of dimension one, two or
+three. Each is excluded by a different mechanism (upper boxes), and each
+mechanism rests mainly on a different kind of check (lower boxes). Every
+positive-dimensional case also contains analytic steps that so far only
+the written proof and AI review support.}
+\label{fig:map}
+\end{figure}
+
+\subsection*{A stalled computation prompted a change of method}
+
+The two-dimensional case was first attacked by brute force: write the
+conditions as polynomial equations in the velocities and eliminate
+variables. The project record contains exact computations that timed out
+and modular computations whose bounds were too weak to certify a result.
+The route left the dimensions of certain real sections unresolved.
+
+The final argument, developed by OpenAI Codex, avoids the elimination.
+Group the six distances into three opposite pairs and form the sum of
+reciprocals in each pair. If none of the three sums became infinite on
+the surface, each would be constant. The Gram identity would then require
+a product of three discriminants to be a perfect square, and a simple zero
+of one factor shows that it is not. Some distance must therefore vanish
+on a boundary of the surface, and there Newton's equations can be applied
+locally to each possible pattern of vanishing distances. The record shows
+which claim the computations had left open and which geometric statement
+replaced them.
+
+\subsection*{From symbolic computation to a replayable certificate}
+
+In the one-dimensional case, three distances vanish at a complex point
+with one of four leading profiles. Conserved quantities exclude one
+profile. The other three reduce to showing that pairs of very large
+polynomials have no admissible common root. For one profile the two
+polynomials have degrees 3,220 and 3,412; each contains a common factor of
+degree 916 that corresponds to excluded boundary configurations, and the
+remaining quotients, of degrees 2,304 and 2,496, are coprime.
+
+An output of ``no common root'' is not yet a proof. The replay
+reconstructs the exact integer polynomials from images modulo primes,
+with a coefficient-height bound certifying the reconstruction. It checks
+that the common factor divides exactly and matches the excluded
+denominators, that degrees do not drop at the check prime, and that
+special cases with vanishing leading coefficients are covered separately.
+These side conditions belong to the certificate because they connect the
+computation to the configurations it is meant to exclude. A correct
+calculation can otherwise exclude the wrong case.
+
+\subsection*{Review tightened the links between lemmas}
+
+Replaying a computation checks the calculation. It does not check the
+reasoning that connects one lemma to the next. For that we used reviews
+by models other than the one that wrote the proof. The reviews did not
+change the theorem or the structure of the proof. They identified places
+where the written argument relied on a hypothesis it had not stated, and
+each is resolved in the current manuscript. One review asked whether a
+classification proved along a curve could be used on an arc of a surface.
+Answering required three hypotheses that had been implicit: bounded
+positions, convergent series expansions and fixed conserved quantities.
+The proof now states them as a lemma and verifies them. A later review by
+Gemini raised four local points about how the two-dimensional argument
+was written. For example, a force comparison at a pole was replaced by an
+energy estimate, and the constancy of one separation is now proved before
+it is used. All four are addressed in the current text. Review therefore
+serves as a separate layer of checking, covering the steps that exact
+replay cannot reach.
+
+\subsection*{Independent audit and formal verification}
+
+Google Antigravity then audited the proof end to end. It reimplemented
+the polynomial computations independently with the FLINT library and
+reproduced every degree, the exact divisions and the
+coprimality. It also wrote a 2,881-line Lean~4 formalization with no
+unproved steps and no added axioms. The Lean kernel verifies the
+conservation laws, the complete $d=0$ case for arbitrary positive masses,
+and selected algebraic steps of the other cases, including the Gram
+square obstruction and the exclusion of one $d=1$ profile. It also proves
+that the theorem follows \emph{if} the positive-dimensional cases are
+excluded. Those exclusions enter Lean as explicit hypotheses and are not
+yet formalized. Table~\ref{tab:evidence} summarizes what each layer of
+evidence does and does not show.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.19\linewidth}
+                >{\raggedright\arraybackslash}p{0.40\linewidth}
+                >{\raggedright\arraybackslash}p{0.34\linewidth}@{}}
+\toprule
+Layer of evidence & What it establishes & What it leaves open \\
+\midrule
+Exact replay &
+The stated polynomial identities, degrees, divisions and coprimality hold
+(65 tests and the rectangle, interval and triangular certificates). & % CHECK 1
+Whether these are the right identities for the case at hand. \\
+Hypothesis checks &
+Boundary factors, degree preservation and non-vanishing conditions tie
+each certificate to the admissible configurations. &
+The analytic steps that produce the local equations. \\
+Independent reimplementation &
+Results do not depend on one program or algorithm. &
+Errors shared through the problem set-up. \\
+Model review &
+Missing hypotheses on locality, continuation and collision cases were
+found and repaired. &
+Completeness: a review can miss a gap. \\
+Lean~4 kernel &
+Mechanics, $d=0$ rigidity, selected lemmas, and the reduction of the
+theorem to explicit hypotheses. &
+The exclusions for $d=1,2,3$ themselves. \\
+Human expert review & Pending. & \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{Layers of evidence for the equal-mass proof.} No single
+layer covers the whole argument.}
+\label{tab:evidence}
+\end{table}
+
+\subsection*{What the case shows}
+
+Three practices carried the weight. Each computation was paired with a
+check that its hypotheses match the mathematical case. Review by a model
+other than the one that wrote the proof found errors of a different kind
+from those that replay finds. Formalizing the statement and the proof
+skeleton made explicit what remains unverified.
+
+This is a single project. Its evidence concerns the recorded proof
+attempts, revisions and independent implementations of selected
+calculations. The proof remains a proposal until mathematicians have
+assessed the analytic argument.
+
+\section*{Methods}
+
+\paragraph{Provenance.}
+We traced the dimension reductions, the unresolved velocity elimination
+and the switch to a forced boundary through successive manuscript
+revisions and their verification scripts, pairing each reported result
+with its source revision and recorded output. In the development history,
+revision \texttt{81037c5} documents the velocity elimination,
+\texttt{5c2327a} the forced boundary, and \texttt{4b28e35} and
+\texttt{0943aa7} the model review and ensuing clarifications. % CHECK 2
+The replay used Python~3.12, SymPy~1.14, python-flint~0.9.0, NumPy~1.26.4
+and Singular~4.4.1; the formalization used Lean~4 and Mathlib
+(both \texttt{v4.33.1}). The tests and extended replay were recorded in
+Slurm job 61984886 and repeated independently with the finite-triangle
+and Lean checks.
+
+\paragraph{Use of AI.}
+OpenAI Codex contributed mathematical reductions, local force arguments,
+exact verification code and drafting. Claude Code supplied a three-pass
+review of the equal-mass proof. Gemini supplied the later review that
+identified four local issues. Google Antigravity performed the end-to-end
+audit, reconstructed the modular resultant checks and wrote the Lean~4
+formalization. OpenAI Codex also assisted in drafting this account. The
+reported numerical facts come from archived replays. The author is
+responsible for the account and its references.
+
+\paragraph{Code and data availability.}
+Manuscripts, verification scripts, certificates and the Lean~4
+formalization are available at \url{https://github.com/am610/SAARI}. A
+versioned archive with a persistent identifier will be deposited on
+acceptance.
+
+\begingroup
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\bibitem{saari1970}
+Saari, D. G. On bounded solutions of the $n$-body problem.
+In \textit{Periodic Orbits, Stability and Resonances}, 76--81 (1970).
+\href{https://doi.org/10.1007/978-94-010-3323-7_7}{doi:10.1007/978-94-010-3323-7\_7}.
+
+\bibitem{moeckel2008}
+Moeckel, R. A proof of Saari's conjecture for the three-body problem
+in $\mathbb{R}^d$. \textit{Discrete Contin. Dyn. Syst. S} \textbf{1},
+631--646 (2008). \href{https://doi.org/10.3934/dcdss.2008.1.631}{doi:10.3934/dcdss.2008.1.631}.
+
+\bibitem{romeraparedes2024}
+Romera-Paredes, B. \textit{et al.} Mathematical discoveries from
+program search with large language models. \textit{Nature}
+\textbf{625}, 468--475 (2024).
+\href{https://doi.org/10.1038/s41586-023-06924-6}{doi:10.1038/s41586-023-06924-6}.
+
+\bibitem{openai2026}
+OpenAI. \textit{Finite time blowup for Navier--Stokes} (2026).
+\href{https://cdn.openai.com/pdf/32d9f210-8b73-45e0-91bc-82a30aef8a9a/navier-stokes.pdf}{Research manuscript}.
+
+\bibitem{mitra2026}
+Mitra, A. Saari's conjecture for four bodies in the plane. Preprint at
+\href{https://arxiv.org/abs/2612.01111}{arXiv:2612.01111} (2026).
+\end{thebibliography}
+\endgroup
+
+\end{document}

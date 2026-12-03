@@ -1,771 +1,439 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>The Impossible Dance — How AI Helped Corner a 56-Year-Old Gravity Mystery</title>
-<meta name="description" content="A visual storytelling feature on the AI-assisted proof draft of the planar four-body Saari conjecture—from Newton's gravity and Saturn's moons to formation-flying spacecraft." />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Impossible Dance: the four-body problem</title>
+<meta name="description" content="A 56-year-old question about gravity, four bodies, and a proposed proof built by researchers and a team of AI agents.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400..600&family=Roboto:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg: #ffffff;
-    --bg-soft: #ffffff;
-    --bg-tint: #f8f9fb;
-    --border: #e2e5ea;
-    --border-strong: #c8cfd8;
-    --ink: #000000;
-    --ink-body: #111111;
-    --muted: #333740;
-    --dim: #555b66;
-    --accent: #0b5ed7;
-    --accent-dark: #084298;
-    --cyan: #0891b2;
-    --amber: #c26a0c;
-    --coral: #c92a3e;
-    --violet: #6d28d9;
-    --mint: #0d8a64;
-  }
+/* Type scale, colours, radii and caption treatment measured from a
+   research.google blog post (December 2026). */
+:root{--ink:#121317;--text:#121317;--soft:#45474d;--muted:#5f6368;--line:#dadce0;--tint:#f8f9fa;
+  --blue:#1a73e8;--red:#d93025;--yellow:#f9ab00;--green:#188038}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--text);
+  font-family:"Google Sans Flex","Google Sans",Roboto,Arial,Helvetica,sans-serif;
+  font-size:17.5px;line-height:25.4px}
+img,video,canvas,iframe{max-width:100%;display:block}
+a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+a:hover{color:var(--blue)}
+.page{max-width:1296px;margin:0 auto;padding:0 28px}
 
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-  body {
-    background: var(--bg);
-    color: var(--ink-body);
-    font-family: Charter, "Iowan Old Style", Georgia, "Times New Roman", serif;
-    font-size: 19px;
-    line-height: 1.78;
-    -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
-  }
+/* top bar */
+.bar{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.94);backdrop-filter:blur(8px)}
+.bar .page{display:flex;align-items:center;gap:30px;height:60px}
+.brand{font-size:17.5px;font-weight:500;text-decoration:none;white-space:nowrap}
+.bar nav{display:flex;gap:26px;flex:1;overflow-x:auto;scrollbar-width:none}
+.bar nav a{font-size:14px;font-weight:500;text-decoration:none;white-space:nowrap}
+.pill{font-size:14px;font-weight:500;border:1px solid var(--line);border-radius:999px;padding:6px 16px;text-decoration:none;white-space:nowrap}
 
-  a { color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(11, 94, 215, 0.25); transition: all 0.16s ease; }
-  a:hover { color: var(--accent-dark); border-bottom-color: var(--accent-dark); }
+/* header */
+.crumbs{font-size:12px;line-height:20px;letter-spacing:.2px;color:var(--soft);margin:56px 0 12px}
+.crumbs span{margin:0 6px}
+h1{font-size:clamp(40px,5.6vw,72px);line-height:1;font-weight:450;margin:0 0 32px;max-width:14.5em;color:var(--ink);text-wrap:balance}
+.meta{font-size:17.5px;line-height:25.4px;margin-bottom:64px}
+.meta .date{color:var(--text)}
 
-  /* Navigation */
-  nav {
-    position: sticky; top: 0; z-index: 60;
-    background: rgba(255, 255, 255, 0.94);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--border);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif;
-  }
-  .nav-inner {
-    max-width: 1180px; margin: 0 auto; padding: 13px 24px;
-    display: flex; align-items: center; justify-content: space-between; gap: 16px;
-  }
-  .brand {
-    font-size: 12.5px; letter-spacing: 0.12em; text-transform: uppercase;
-    font-weight: 800; color: var(--ink);
-  }
-  .brand span { color: var(--accent); }
-  .nav-links { display: flex; gap: 20px; flex-wrap: wrap; align-items: center; font-size: 12.5px; font-weight: 600; letter-spacing: 0.02em; }
-  .nav-links a { color: var(--muted); border: 0; }
-  .nav-links a:hover { color: var(--ink); }
-  .nav-pill {
-    padding: 5px 12px; border-radius: 999px;
-    border: 1px solid var(--border-strong) !important;
-    color: var(--ink) !important;
-    background: var(--bg-soft);
-    font-size: 11.5px;
-  }
-  .nav-pill:hover { background: var(--ink); color: #fff !important; border-color: var(--ink) !important; }
+/* two-column body */
+.cols{display:grid;grid-template-columns:minmax(0,956px) 270px;gap:70px;align-items:start}
+aside{position:sticky;top:84px}
+aside h2{font-size:14px;line-height:20px;font-weight:400;letter-spacing:.4px;text-transform:uppercase;color:var(--soft);margin:0 0 6px}
+aside a{display:flex;align-items:center;gap:14px;padding:13px 0;text-decoration:none;font-size:15.5px}
+aside a svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+aside hr{border:0;border-top:1px solid var(--line);margin:4px 0}
 
-  /* Layout Columns */
-  .story-col { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
-  .cinema-col { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+.lede{font-size:28px;line-height:36px;margin:0 0 40px;text-wrap:pretty}
+p{margin:0 0 15px;text-wrap:pretty}
+main h2{font-size:clamp(34px,4.2vw,54px);line-height:1.04;font-weight:450;color:var(--ink);margin:72px 0 14px;text-wrap:balance;scroll-margin-top:80px}
+main h3{font-size:20px;line-height:25.4px;font-weight:500;margin:0 0 6px}
 
-  /* Act I Hero */
-  header.hero {
-    padding: 72px 0 42px;
-    border-bottom: 1px solid var(--border);
-    background: #ffffff;
-  }
-  .kicker-row {
-    display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif;
-    margin-bottom: 18px;
-  }
-  .kicker {
-    font-size: 11.5px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase;
-    color: var(--accent);
-  }
-  .status-badge {
-    font-size: 11px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;
-    color: var(--amber); background: #fff7ed;
-    border: 1px solid #fed7aa;
-    padding: 3px 10px; border-radius: 999px;
-  }
-  header.hero h1 {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif;
-    font-size: clamp(38px, 6vw, 66px);
-    font-weight: 900; letter-spacing: -0.035em; line-height: 1.04;
-    color: var(--ink);
-    margin-bottom: 20px;
-    text-transform: uppercase;
-  }
-  header.hero h1 .accent-word {
-    color: var(--accent);
-  }
-  .lede {
-    font-size: clamp(20px, 2.2vw, 23px);
-    line-height: 1.52; color: var(--muted);
-    margin-bottom: 26px;
-  }
-  .byline {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif;
-    font-size: 13.5px; color: var(--dim);
-    display: flex; flex-wrap: wrap; gap: 8px 22px; align-items: center;
-    padding-top: 16px; border-top: 1px solid var(--border);
-    margin-bottom: 24px;
-  }
-  .byline strong { color: var(--ink); font-weight: 600; }
+/* media: image straight on the page, 16px corners, centred italic caption */
+figure{margin:40px 0}
+figure img,figure video,figure canvas,figure iframe{width:100%;height:auto;border-radius:16px}
+figure.narrow{max-width:640px;margin-left:auto;margin-right:auto}
+figcaption{font-size:14.5px;line-height:21px;color:var(--muted);font-style:italic;text-align:center;margin:10px auto 0;max-width:820px}
+figcaption b{font-weight:500}
+.printonly{display:none}
 
-  .cta-row {
-    display: flex; gap: 11px; flex-wrap: wrap;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif;
-  }
-  .btn {
-    display: inline-flex; align-items: center; gap: 7px;
-    padding: 10px 18px; border-radius: 8px; font-size: 13.5px; font-weight: 650;
-    border: 1px solid var(--border-strong); color: var(--ink); background: #fff;
-    transition: all 0.16s ease;
-  }
-  .btn:hover { border-color: var(--ink); color: var(--ink); background: var(--bg-soft); }
-  .btn-primary {
-    background: var(--ink); border-color: var(--ink); color: #fff;
-  }
-  .btn-primary:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+/* Saari */
+.saari{display:grid;grid-template-columns:210px 1fr;gap:36px;align-items:center;margin:36px 0}
+.saari img{width:210px;height:232px;object-fit:cover;border-radius:16px}
+.saari blockquote{margin:0;font-size:28px;line-height:36px}
+.saari cite{display:block;font-style:normal;font-size:14.5px;line-height:21px;color:var(--muted);margin-top:14px}
 
-  /* Telemetry Strip */
-  .telemetry-grid {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 14px; margin: 32px 0 8px;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif;
-  }
-  .tele-card {
-    background: var(--bg-soft);
-    border: 1px solid var(--border);
-    border-top: 3px solid var(--cyan);
-    border-radius: 10px; padding: 17px 19px;
-  }
-  .tele-card.gold { border-top-color: var(--amber); }
-  .tele-card.violet { border-top-color: var(--violet); }
-  .tele-card.mint { border-top-color: var(--mint); }
-  .tele-val { font-size: 26px; font-weight: 900; color: var(--ink); letter-spacing: -0.02em; margin-bottom: 4px; }
-  .tele-val span { color: var(--cyan); font-size: 15px; font-weight: 700; }
-  .tele-card.gold .tele-val span { color: var(--amber); }
-  .tele-card.violet .tele-val span { color: var(--violet); }
-  .tele-card.mint .tele-val span { color: var(--mint); }
-  .tele-lbl { font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+.timeline{list-style:none;margin:30px 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0 24px}
+.timeline li{border-top:1px solid var(--line);padding:14px 0 22px;font-size:15.5px;line-height:22px;color:var(--soft)}
+.timeline b{display:block;font-size:28px;line-height:36px;font-weight:450;color:var(--ink);font-variant-numeric:tabular-nums}
+.timeline li.now{border-top:2px solid var(--ink)}
 
-  /* Narrative Acts */
-  main { padding: 36px 0 88px; }
-  section.act {
-    margin: 72px 0;
-    opacity: 0; transform: translateY(18px);
-    transition: opacity 0.6s ease, transform 0.6s ease;
-  }
-  section.act.visible { opacity: 1; transform: translateY(0); }
+.cards{display:grid;gap:16px;margin:32px 0}
+.cards.c2{grid-template-columns:1fr 1fr}
+.cards.c4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--tint);border-radius:16px;padding:24px 22px}
+.card svg{width:150px;height:110px;margin:0 auto 8px;display:block}
+.card p{font-size:14.5px;line-height:21px;color:var(--soft);margin:0}
+.card .tag{display:inline-block;font-size:12px;line-height:20px;font-weight:500;letter-spacing:.2px;border-radius:999px;padding:1px 10px;margin-bottom:12px;color:#fff}
+.c2 .card{text-align:center}
 
-  .act-label {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif;
-    font-size: 11.5px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase;
-    color: var(--accent); margin-bottom: 10px;
-    display: inline-flex; align-items: center; gap: 10px;
-  }
-  .act-label::before {
-    content: ""; width: 24px; height: 2px; background: var(--accent); display: inline-block;
-  }
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin:40px 0}
+.stats div{border-top:1px solid var(--line);padding-top:14px}
+.stats b{display:block;font-size:54px;line-height:56px;font-weight:450;color:var(--ink);font-variant-numeric:tabular-nums}
+.stats span{font-size:14.5px;line-height:21px;color:var(--soft);display:block;margin-top:8px}
 
-  h2 {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif;
-    font-size: clamp(27px, 3.5vw, 39px); font-weight: 850;
-    letter-spacing: -0.025em; line-height: 1.15;
-    color: var(--ink); margin-bottom: 20px;
-  }
-  h3 {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif;
-    font-size: 20px; font-weight: 750; color: var(--ink);
-    margin: 30px 0 12px;
-  }
-  p { margin-bottom: 20px; }
-  strong { color: var(--ink); }
-  code {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 0.84em; background: var(--bg-soft);
-    border: 1px solid var(--border); border-radius: 4px;
-    padding: 1px 6px; color: var(--ink);
-  }
+.pull{margin:48px 0;font-size:28px;line-height:36px}
+.pull cite{display:block;font-size:14.5px;line-height:21px;font-style:normal;color:var(--muted);margin-top:14px}
 
-  /* Newspaper feature drop cap */
-  .dropcap::first-letter {
-    float: left; font-size: 3.6em; line-height: 0.82;
-    padding-right: 10px; padding-top: 6px;
-    font-weight: 800; color: var(--ink);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif;
-  }
+/* proof spine */
+.tiers{display:flex;height:44px;border-radius:999px;overflow:hidden;margin:30px 0 12px}
+.tiers i{display:block}
+.tierkey{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:8px}
+.tierkey b{display:block;font-size:28px;line-height:36px;font-weight:450;font-variant-numeric:tabular-nums}
+.tierkey span{font-size:14.5px;line-height:21px;color:var(--soft)}
+.tierkey em{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px}
+figure iframe{height:560px;border:0;background:#0c0916}
 
-  /* Pull Quote */
-  .pullquote {
-    margin: 34px 0; padding: 22px 26px;
-    border-left: 4px solid var(--accent);
-    background: var(--bg-tint);
-    border-radius: 0 10px 10px 0;
-  }
-  .pullquote p {
-    font-size: clamp(20px, 2.2vw, 23px); font-style: italic;
-    line-height: 1.48; color: var(--ink); margin-bottom: 8px;
-  }
-  .pullquote cite {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif;
-    font-style: normal; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase;
-    color: var(--accent-dark); font-weight: 700;
-  }
+.people{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:32px 0}
+.person{display:grid;grid-template-columns:96px 1fr;gap:18px;align-items:center}
+.person img{width:96px;height:96px;border-radius:50%;object-fit:cover;object-position:50% 18%}
+.person p{font-size:14.5px;line-height:21px;color:var(--soft);margin:0}
 
-  /* High-Contrast Dark Visual Plates Framed on White Editorial Page */
-  .cinema-plate {
-    background: #020409;
-    border: 1px solid #1e293b;
-    border-radius: 14px;
-    overflow: hidden;
-    box-shadow: 0 20px 55px rgba(15, 23, 42, 0.14);
-    margin: 28px 0 36px;
-  }
-  .cinema-plate img, .cinema-plate video {
-    display: block; width: 100%; height: auto; background: #020409;
-  }
-  .cinema-plate img.zoomable { cursor: zoom-in; transition: transform 0.25s ease; }
-  .cinema-plate img.zoomable:hover { transform: scale(1.006); }
-  .plate-bar {
-    background: var(--bg-soft);
-    border-top: 1px solid var(--border);
-    padding: 15px 22px;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif;
-    font-size: 13.5px; line-height: 1.55; color: var(--muted);
-    display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
-  }
-  .plate-bar strong { color: var(--ink); }
+.status{background:var(--tint);border-radius:16px;padding:22px 26px;margin:40px 0}
+.status b{font-weight:500}
+footer{border-top:1px solid var(--line);margin-top:80px;padding:26px 0 56px;font-size:14.5px;line-height:21px;color:var(--soft)}
 
-  /* Archival Saari Card */
-  .saari-card {
-    display: grid; grid-template-columns: 200px 1fr; gap: 24px;
-    background: #ffffff;
-    border: 1px solid var(--border); border-left: 4px solid #111111;
-    border-radius: 12px; padding: 24px; margin: 30px 0;
-    align-items: center;
-    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.04);
-  }
-  .saari-card img {
-    width: 100%; max-width: 200px; height: 220px; object-fit: cover; object-position: top;
-    border-radius: 8px; border: 1px solid #d7cbb8;
-  }
-  .saari-kicker {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
-    color: #7c5e34; font-weight: 700; margin-bottom: 6px;
-  }
-  .saari-quote {
-    font-style: italic; font-size: 17.5px; color: var(--ink);
-    margin: 10px 0 12px; padding-left: 14px; border-left: 2px solid #d7cbb8;
-  }
-
-  /* 4-Plate Observatory Gallery */
-  .obs-grid {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
-    gap: 22px; margin: 28px 0 14px;
-  }
-  .obs-card {
-    background: #fff; border: 1px solid var(--border);
-    border-radius: 14px; overflow: hidden;
-    box-shadow: 0 12px 34px rgba(15, 23, 42, 0.08);
-    display: flex; flex-direction: column;
-  }
-  .obs-card img {
-    width: 100%; height: auto; display: block; background: #020409;
-    cursor: zoom-in; border-bottom: 1px solid var(--border);
-  }
-  .obs-body {
-    padding: 18px 20px;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif;
-  }
-  .obs-tag {
-    font-size: 11px; font-weight: 800; letter-spacing: 0.11em; text-transform: uppercase;
-    color: var(--accent); margin-bottom: 5px;
-  }
-  .obs-body h4 { font-size: 16.5px; font-weight: 750; color: var(--ink); margin-bottom: 6px; }
-  .obs-body p { font-size: 14px; color: var(--muted); line-height: 1.55; margin: 0; }
-
-  /* Interactive Proof Graph */
-  .graph-frame {
-    background: #06060b;
-    border: 1px solid #262236;
-    border-radius: 16px;
-    overflow: hidden;
-    box-shadow: 0 20px 55px rgba(15, 10, 30, 0.16);
-    margin: 24px 0 14px;
-  }
-  .graph-frame iframe { width: 100%; height: 740px; border: 0; display: block; }
-
-  /* Cosmos Cards */
-  .cosmos-grid {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-    gap: 18px; margin: 28px 0;
-  }
-  .cosmos-card {
-    background: var(--bg-soft);
-    border: 1px solid var(--border);
-    border-radius: 14px; padding: 24px;
-  }
-  .cosmos-num {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif;
-    font-size: 11px; font-weight: 800; letter-spacing: 0.13em; text-transform: uppercase;
-    color: var(--mint); margin-bottom: 8px;
-  }
-  .cosmos-card h4 {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif;
-    font-size: 18px; font-weight: 750; color: var(--ink); margin-bottom: 10px;
-  }
-  .cosmos-card p { font-size: 15.5px; color: var(--muted); line-height: 1.62; margin: 0; }
-
-  /* Code block */
-  pre {
-    background: #11131a; color: #e6edf7;
-    border-radius: 10px; padding: 20px 22px; overflow-x: auto;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 13px; line-height: 1.68; margin: 20px 0;
-  }
-
-  /* Lightbox Modal */
-  .lightbox {
-    position: fixed; inset: 0; z-index: 200;
-    background: rgba(6, 10, 18, 0.92); backdrop-filter: blur(8px);
-    display: none; align-items: center; justify-content: center; padding: 24px;
-    cursor: zoom-out;
-  }
-  .lightbox.open { display: flex; }
-  .lightbox img {
-    max-width: 96vw; max-height: 92vh; border-radius: 10px;
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    box-shadow: 0 30px 90px rgba(0, 0, 0, 0.85);
-  }
-
-  footer {
-    border-top: 1px solid var(--border);
-    background: var(--bg-soft);
-    padding: 36px 0 54px;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif;
-    font-size: 13px; color: var(--dim);
-  }
-  .footer-inner {
-    display: flex; justify-content: space-between; align-items: center;
-    gap: 16px; flex-wrap: wrap;
-  }
-  .footer-inner a { color: var(--muted); border: 0; }
-  .footer-inner a:hover { color: var(--ink); }
-
-  @media (max-width: 760px) {
-    .saari-card { grid-template-columns: 1fr; }
-    .obs-grid { grid-template-columns: 1fr; }
-    .graph-frame iframe { height: 520px; }
-  }
+@media (max-width:1080px){
+  .cols{grid-template-columns:minmax(0,1fr)}
+  aside{position:static;order:-1;margin-bottom:36px}
+  .meta{margin-bottom:36px}
+}
+@media (max-width:720px){
+  .page{padding:0 18px}
+  .bar nav{display:none}.bar .page{justify-content:space-between}
+  .lede,.saari blockquote,.pull{font-size:22px;line-height:30px}
+  .cards.c4,.stats,.timeline{grid-template-columns:1fr 1fr}
+  .cards.c2,.people,.saari{grid-template-columns:1fr}
+  .stats b{font-size:38px;line-height:42px}
+  figure iframe{height:420px}
+}
+@media print{
+  @page{size:letter;margin:12mm}
+  body{font-size:9.8pt;line-height:13.6pt}
+  .page{max-width:none;padding:0}
+  .bar,aside,.noprint{display:none}
+  .cols{display:block}
+  .crumbs{margin:0 0 4px}
+  h1{font-size:30pt;margin-bottom:8px;max-width:none}
+  .meta{margin-bottom:10px;font-size:10pt}
+  .lede{font-size:13pt;line-height:17pt;margin-bottom:10px}
+  p{margin-bottom:6px}
+  main h2{font-size:17pt;margin:14px 0 4px;break-after:avoid}
+  main h3{font-size:10.5pt;line-height:13pt}
+  figure,.stats,.status,.cards,.pull,.saari,.people,.timeline,.tiers,.tierkey{break-inside:avoid;margin:9px 0}
+  figure img{max-height:50mm;width:auto !important;margin:0 auto;border-radius:8px}
+  figure canvas{max-height:46mm;width:auto;margin:0 auto;border-radius:8px}
+  figcaption{font-size:8pt;line-height:10.5pt;margin-top:4px}
+  .printonly{display:block}
+  .saari{grid-template-columns:30mm 1fr;gap:14px}
+  .saari img{width:30mm;height:33mm}
+  .saari blockquote,.pull{font-size:13pt;line-height:17pt}
+  .saari cite,.pull cite{font-size:8pt;margin-top:4px}
+  .timeline{gap:0 12px}.timeline li{font-size:8.3pt;line-height:11pt;padding:5px 0 7px}
+  .timeline b{font-size:13pt;line-height:16pt}
+  .card{padding:9px 11px;border-radius:8px}.card svg{height:54px;margin-bottom:2px}
+  .card p{font-size:8.3pt;line-height:11pt}.card .tag{margin-bottom:4px;font-size:7.5pt;line-height:13pt}
+  .stats{gap:12px}.stats div{padding-top:5px}.stats b{font-size:20pt;line-height:22pt}.stats span{font-size:8.3pt;line-height:11pt;margin-top:2px}
+  .tiers{height:16px}.tierkey b{font-size:13pt;line-height:16pt}.tierkey span{font-size:8.3pt;line-height:11pt}
+  .person{grid-template-columns:44px 1fr;gap:10px}.person img{width:44px;height:44px}.person p{font-size:8.3pt;line-height:11pt}
+  .status{padding:8px 12px;border-radius:8px}
+  .card,.status,.card .tag,.tiers i,.tierkey em{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  footer{margin-top:10px;padding:6px 0 0;font-size:8pt;line-height:11pt}
+}
 </style>
 </head>
 <body>
 
-<nav>
-  <div class="nav-inner">
-    <div class="brand">THE IMPOSSIBLE DANCE · <span>SAARI N=4</span></div>
-    <div class="nav-links">
-      <a href="#act-riddle">The Riddle</a>
-      <a href="#act-chirp">The 8th-Order Snap</a>
-      <a href="#act-spectrum">Closing 4 Dimensions</a>
-      <a href="#act-graph">AI Search Map</a>
-      <a href="#act-cosmos">Cosmos &amp; Spaceflight</a>
-      <a href="#act-audit">Verify</a>
-      <a class="nav-pill" href="index_academic_backup.html">← Academic View</a>
-    </div>
+<div class="bar"><div class="page">
+  <a class="brand" href="#top">The Impossible Dance</a>
+  <nav aria-label="Sections">
+    <a href="#question">The question</a><a href="#saari">Saari</a><a href="#four">Three vs four</a><a href="#fakes">Near misses</a><a href="#proof">The proof</a><a href="#spine">Proof map</a><a href="#people">Team</a>
+  </nav>
+  <a class="pill" href="https://arxiv.org/abs/2612.01111">Read the paper</a>
+</div></div>
+
+<div class="page" id="top">
+  <div class="crumbs"><a href="#top">Saari project</a><span>›</span><a href="deep-dive.html">Long read</a><span>›</span></div>
+  <h1>The impossible dance: a proof for the four-body problem after 56 years</h1>
+  <div class="meta"><span class="date">December 2, 2026 ·</span><br>Ayan Mitra and Phuong Cao, National Center for Supercomputing Applications, University of Illinois Urbana-Champaign</div>
+
+  <div class="cols">
+  <main>
+
+<p class="lede">In Netflix's <i>3&nbsp;Body Problem</i>, a civilisation lives under three suns whose motion nobody can predict. The premise rests on real mathematics. Add a fourth star and one question about it stood open for 56 years. Researchers working with AI agents have now released a proposed proof.</p>
+
+<figure style="margin-top:0">
+  <canvas id="sim" width="1640" height="640" role="img"
+    aria-label="Live simulation of two four-body systems. On the left, four equal masses rotate rigidly as a square and their spread stays constant. On the right, the same four masses are launched slightly differently, the square deforms, and the spread drifts."></canvas>
+  <figcaption><b>Live in your browser.</b> Two sets of four equal stars under Newton's gravity. <b>Left:</b> a rigid pinwheel, whose overall spread never changes. <b>Right:</b> the same square with a slightly different push. The shape flexes and the spread meter starts to move. The new result says this always happens.</figcaption>
+</figure>
+
+<p>Since Newton, nobody has found a general formula for three bodies pulling on one another, and none is believed to exist. That is the chaos the series dramatises: calm eras end without warning and the planet burns or freezes.</p>
+
+<p>With a fourth star the mathematics does not get a little harder. It changes character. A question about four bodies that fits in one sentence has resisted proof since 1970.</p>
+
+<h2 id="question">One simple question</h2>
+
+<p>Picture stars pulling on each other in empty space. One number, the <b>moment of inertia</b>, measures how spread out the whole group is. If the stars turn together like horses on a carousel, every distance between them stays fixed, so the spread never changes.</p>
+
+<p>Donald Saari asked whether the reverse is true. If the spread stays perfectly constant, must the stars be turning like a carousel? Or could they slide past one another in a shape-shifting dance, one pair drawing in exactly as another swings out, with the total never changing at all?</p>
+
+<div class="saari" id="saari">
+  <img src="press-kit/photos/donald_saari_historical.png" alt="Archival lecture photograph of mathematician Donald G. Saari holding a marker at a whiteboard.">
+  <blockquote>“In the Newtonian <i>n</i>-body problem, if the moment of inertia is constant, then the corresponding solution is a relative equilibrium.”
+    <cite>The conjecture of Donald G. Saari, posed in São Paulo in 1969 and published in 1970. A relative equilibrium is a rigid rotation. Photo: archival lecture still via UC Irvine OpenCourseWare. Prof. Saari is not affiliated with the 2026 preprint.</cite>
+  </blockquote>
+</div>
+
+<ul class="timeline">
+  <li><b>1969</b>Saari poses the question at a celestial mechanics symposium in São Paulo.</li>
+  <li><b>1970</b>The conjecture appears in print, in <i>Periodic Orbits, Stability and Resonances</i>.</li>
+  <li><b>2000</b>Chenciner and Montgomery find the three-body figure-eight orbit. Its spread is <i>almost</i> constant, and interest surges.</li>
+  <li><b>2005–2008</b>Richard Moeckel proves the conjecture for three bodies with any masses.</li>
+  <li><b>2008</b>Saari publishes his reflections on the conjecture, nearly forty years on.</li>
+  <li><b>2022–2023</b>An attempted proof for any number of bodies is withdrawn. Four bodies remain open.</li>
+  <li class="now"><b>2026</b>A proposed proof for four bodies in a plane, for every choice of positive masses.</li>
+  <li><b>Next</b>Independent review by mathematicians.</li>
+</ul>
+
+<h2 id="four">Why four is so much harder than three</h2>
+
+<div class="cards c2">
+  <div class="card">
+    <svg viewBox="0 0 150 110" aria-hidden="true"><g stroke="#1a73e8" stroke-width="2.5" fill="none"><path d="M75 12 L22 96 L128 96 Z"/></g><g fill="#121317"><circle cx="75" cy="12" r="7"/><circle cx="22" cy="96" r="7"/><circle cx="128" cy="96" r="7"/></g></svg>
+    <h3>3 bodies, 3 distances</h3><p>One triangle. Solved by 2008.</p>
   </div>
-</nav>
+  <div class="card">
+    <svg viewBox="0 0 150 110" aria-hidden="true"><g stroke="#d93025" stroke-width="2.5" fill="none"><path d="M30 14 L124 22 L112 98 L20 86 Z M30 14 L112 98 M124 22 L20 86"/></g><g fill="#121317"><circle cx="30" cy="14" r="7"/><circle cx="124" cy="22" r="7"/><circle cx="112" cy="98" r="7"/><circle cx="20" cy="86" r="7"/></g></svg>
+    <h3>4 bodies, 6 distances</h3><p>A web of six, each pulling on the rest.</p>
+  </div>
+</div>
 
-<!-- ACT I: COLD OPEN -->
-<header class="hero">
-  <div class="story-col">
-    <div class="kicker-row">
-      <span class="kicker">Celestial Mechanics · AI-Assisted Discovery</span>
-      <span class="status-badge">Unrefereed Proof Draft · Open for Verification</span>
-    </div>
-    <h1>THE <span class="accent-word">IMPOSSIBLE</span> DANCE</h1>
-    <p class="lede">
-      For 56 years, mathematicians wondered whether four stars under Newton’s gravity could
-      shape-shift forever without changing their collective size. An AI-assisted proof draft
-      now closes the four-body planar loophole—revealing a hidden rigidity law that echoes from
-      Saturn’s moons to formation-flying spacecraft.
-    </p>
-    <div class="byline">
-      <span>By <strong>Ayan Mitra</strong> (<a href="mailto:ayan@illinois.edu">ayan@illinois.edu</a>) &amp; <strong>Phuong Cao</strong> (<a href="mailto:pcao3@illinois.edu">pcao3@illinois.edu</a>) · NCSA, University of Illinois Urbana-Champaign</span>
-      <span>November 2026</span>
-      <span>Interactive Visual Feature · 7 min read</span>
-    </div>
-    <div class="cta-row">
-      <a class="btn btn-primary" href="https://arxiv.org/abs/2612.01111" target="_blank" rel="noopener">Read Paper on arXiv (2612.01111) ↗</a>
-      <a class="btn" href="#act-chirp">See the 7th-Order Illusion ↓</a>
-      <a class="btn" href="#act-graph">Explore the AI Proof Map</a>
-      <a class="btn" href="manuscript/main.tex">LaTeX Source</a>
-    </div>
+<p>Three bodies form a triangle, and a triangle has three sides. Four bodies have six distances between them, and those six can trade off against one another in far more ways. After the three-body case was settled, the four-body problem stood for nearly two more decades.</p>
+
+<h2 id="fakes">The orbits that almost get away with it</h2>
+
+<p>Gravity allows some very good fakes. Four equal masses can be launched so that the spread stays flat through seven successive rates of change. Only at the eighth does it break away. With unequal masses the proof exhibits a motion that passes thirteen such tests and fails the fourteenth.</p>
+
+<figure>
+  <img src="assets/story_figures/plate2_gravitational_telemetry.png" alt="Six panels in the style of a gravitational-wave detection plot. Top row: heat maps of deformation power by derivative order over time. The rigid pinwheel stays dark. The false lead shows a bright band sweeping upward to order eight. Bottom row: the inertia drift is flat for the pinwheel, and for the false lead stays near zero before rising steeply.">
+  <figcaption><b>The eighth-order snap.</b> Top: where the deformation shows up, by order of derivative, over time. The rigid pinwheel (left) stays silent. The fake (centre) hides through seven orders, then sweeps upward like a chirp. Bottom: its spread sits on zero, then takes off, matching the certified bound (right).</figcaption>
+</figure>
+
+<figure>
+  <img class="printonly" src="press-kit/animations/saari_scifi_proof_poster.png" alt="">
+  <video class="noprint" controls muted loop playsinline preload="metadata" poster="press-kit/animations/saari_scifi_proof_poster.png">
+    <source src="press-kit/animations/saari_scifi_proof.webm" type="video/webm">
+    <source src="press-kit/animations/saari_scifi_proof.mp4" type="video/mp4">
+  </video>
+  <figcaption><b>The proof in 74 seconds.</b> The glowing wells show the pull of gravity around four equal masses. Both motions start from the same triangle-with-a-centre arrangement. One rotates rigidly. The other looks frozen at first, then gravity pulls it away. The film ends with the three escape hatches closing one by one. <span class="noprint">Press play. Silent, 1&nbsp;min 14&nbsp;s.</span></figcaption>
+</figure>
+
+<p>So no finite amount of watching, and no simulation, can settle the matter. Only a proof can.</p>
+
+<h2 id="proof">Sealing the escape hatches</h2>
+
+<p>The proof treats a hypothetical shape-shifting dance as a geometric object. The six distances would trace out a point, a curve, a surface or a three-dimensional region. A point means the distances never change, which is the carousel. The other three are the escape hatches. The proof follows each one to an extreme, where some stars would come arbitrarily close or fly arbitrarily far apart, and shows that Newton's law of gravity breaks the pattern there.</p>
+
+<div class="cards c4">
+  <div class="card"><span class="tag" style="background:#d93025">Ruled out</span><h3>A 3D region</h3><p>Every such region runs into a near-collision where Newton's equations fail.</p></div>
+  <div class="card"><span class="tag" style="background:#d93025">Ruled out</span><h3>A surface</h3><p>Geometry forces all four masses to be equal, and then gravity excludes what is left.</p></div>
+  <div class="card"><span class="tag" style="background:#d93025">Ruled out</span><h3>A curve</h3><p>Conservation laws and gravity demand opposite things. Exact computer checks close the remaining cases.</p></div>
+  <div class="card"><span class="tag" style="background:#188038">The only survivor</span><h3>A point</h3><p>All six distances freeze. The four bodies turn together as a rigid pinwheel.</p></div>
+</div>
+
+<figure class="narrow">
+  <img src="manuscript/figures/curve_force_signs.png" alt="Two curves that never meet. The upper curve, from conservation of inertia and potential, is always positive. The lower curve, from Newton's equation for a close pair, is always negative." loading="lazy">
+  <figcaption><b>The contradiction, drawn.</b> In the curve case, conservation laws need a quantity to be positive (blue) while Newton's gravity needs it negative (red). The curves never meet, so no such motion exists.</figcaption>
+</figure>
+
+<h2 id="spine">The spine of the proof</h2>
+
+<p>The search was not a straight line. The full record holds 736 linked pieces: sections of the manuscript and the scripts that check them, joined by 1,186 dependencies. They fall into three groups.</p>
+
+<div class="tiers" role="img" aria-label="Of 736 nodes, 56 are spine, 367 are branch and 313 are dust.">
+  <i style="flex:56;background:#121317"></i><i style="flex:367;background:#1a73e8"></i><i style="flex:313;background:#dadce0"></i>
+</div>
+<div class="tierkey">
+  <div><b>56</b><span><em style="background:#121317"></em>Spine: the sections the final proof stands on</span></div>
+  <div><b>367</b><span><em style="background:#1a73e8"></em>Branch: supporting results and their verifiers</span></div>
+  <div><b>313</b><span><em style="background:#dadce0"></em>Dust: explored routes that the final proof does not use</span></div>
+</div>
+
+<figure class="noprint">
+  <iframe src="animations/saari_dependency_graph.html" title="Interactive proof dependency graph" loading="lazy"></iframe>
+  <figcaption><b>The whole search, mapped.</b> Drag to pan, scroll to zoom, hover a node to see the manuscript lines or the verification script behind it. <a href="animations/saari_dependency_graph.html">Open full screen</a>.</figcaption>
+</figure>
+
+<h2 id="people">Two researchers, a team of machines</h2>
+
+<p>Ayan Mitra posed the problem and the first line of attack. AI agents then explored at a speed no single person could match. One agent developed a key geometric argument after brute-force algebra stalled. Others wrote exact verification code, reviewed the reasoning and audited the whole proof. Phuong Cao collaborated on formal verification and on auditing the computations on NCSA's supercomputers.</p>
+
+<div class="people">
+  <div class="person"><img src="press-kit/photos/ayan_mitra_ncsa_caps.jpg" alt="Portrait of Ayan Mitra."><div><h3>Ayan Mitra</h3><p>Lead author. CAPS Fellow at NCSA and Pipeline Scientist for the Rubin Observatory LSST Dark Energy Science Collaboration. <a href="mailto:ayan@illinois.edu">ayan@illinois.edu</a></p></div></div>
+  <div class="person"><img src="press-kit/photos/phuong_cao.jpg" alt="Portrait of Phuong Cao."><div><h3>Phuong M. Cao</h3><p>Research Scientist at NCSA, specialising in formal verification and dependable supercomputing. <a href="mailto:pcao3@illinois.edu">pcao3@illinois.edu</a></p></div></div>
+</div>
+
+<div class="stats">
+  <div><b>56</b><span>years the question stood open</span></div>
+  <div><b>31,464</b><span>lines in the full manuscript</span></div>
+  <div><b>112</b><span>verification scripts anyone can re-run</span></div>
+  <div><b>2,881</b><span>lines of machine-checked Lean&nbsp;4</span></div>
+</div>
+
+<blockquote class="pull">“With three bodies, three mutual distances determine one triangle. With four bodies, six distances can trade off against each other in complex algebraic surfaces of dimension one, two, or three.”<cite>Ayan Mitra</cite></blockquote>
+
+<p>A proof this long, written at machine speed, invites an obvious question: why believe it? The project's answer is to show its working. Every heavy computation ships as a script that anyone can run again. The foundations and several key steps are checked by Lean, a program that accepts a proof only if every logical step is valid.</p>
+
+<div class="status"><b>Where it stands.</b> This is a proposed proof, released openly as a preprint. The Lean formalization covers the mechanics, the rigid case and selected steps, not yet the whole argument. Independent assessment by mathematicians is still to come.</div>
+
+<h2 id="matters">Why it matters</h2>
+
+<p>The result sets a hard rule for anything made of four gravitating bodies in a plane, from quadruple star systems to four-spacecraft formations such as NASA's MMS mission. Mutual gravity alone can never let them change formation while keeping the same overall spread. It also offers a worked example of something new: a decades-old problem attacked by people and AI agents together, with the evidence laid out for anyone to check.</p>
+
+  </main>
+
+  <aside>
+    <h2>Quick links</h2>
+    <a href="https://arxiv.org/abs/2612.01111"><svg viewBox="0 0 24 24"><path d="M10 8H7a4 4 0 0 0 0 8h3M14 8h3a4 4 0 0 1 0 8h-3M8.5 12h7"/></svg>Paper</a>
+    <a href="https://github.com/am610/SAARI"><svg viewBox="0 0 24 24"><path d="M10 8H7a4 4 0 0 0 0 8h3M14 8h3a4 4 0 0 1 0 8h-3M8.5 12h7"/></svg>Code and proofs on GitHub</a>
+        <a href="animations/saari_dependency_graph.html"><svg viewBox="0 0 24 24"><path d="M10 8H7a4 4 0 0 0 0 8h3M14 8h3a4 4 0 0 1 0 8h-3M8.5 12h7"/></svg>Interactive proof map</a>
+    <a href="deep-dive.html"><svg viewBox="0 0 24 24"><path d="M10 8H7a4 4 0 0 0 0 8h3M14 8h3a4 4 0 0 1 0 8h-3M8.5 12h7"/></svg>The long read</a>
+    <hr>
+    <a href="press-kit/index.html"><svg viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19h14"/></svg>Full press kit</a>
+  </aside>
   </div>
 
-  <div class="cinema-col" style="margin-top: 38px;">
-    <div class="cinema-plate">
-      <video controls playsinline preload="metadata" poster="animations/media/saari_equal_mass_poster.png">
-        <source src="animations/media/saari_equal_mass.mp4" type="video/mp4" />
-        <source src="animations/media/saari_equal_mass.webm" type="video/webm" />
-      </video>
-      <div class="plate-bar">
-        <span>
-          <strong>Rigid Pinwheel vs. The 7th-Order False Lead:</strong>
-          Both quartets launch from the exact same centered equilateral triangle. One spins rigidly
-          forever; the other fakes a constant-size shape-shift through <em>seven</em> orders of calculus
-          before its certified positive eighth derivative snaps it off the surface.
-        </span>
-        <a href="animations/saari_equal_mass.html">Open Full Animation Player →</a>
-      </div>
-    </div>
-
-    <div class="telemetry-grid">
-      <div class="tele-card">
-        <div class="tele-val">56 <span>YEARS</span></div>
-        <div class="tele-lbl">Open since Donald Saari posed the question in 1969–1970</div>
-      </div>
-      <div class="tele-card gold">
-        <div class="tele-val">8th <span>DERIVATIVE</span></div>
-        <div class="tele-lbl">Order where Newton’s gravity finally breaks the cleverest false lead</div>
-      </div>
-      <div class="tele-card violet">
-        <div class="tele-val">52 <span>/ 716</span></div>
-        <div class="tele-lbl">Surviving core proof sections vs. total AI-explored discovery nodes</div>
-      </div>
-      <div class="tele-card mint">
-        <div class="tele-val">105 <span>SCRIPTS</span></div>
-        <div class="tele-lbl">Exact SymPy, Singular &amp; Arb ball-arithmetic verifiers anyone can replay</div>
-      </div>
-    </div>
-  </div>
-</header>
-
-<main>
-  <!-- ACT II: THE 1970 RIDDLE -->
-  <section class="act" id="act-riddle">
-    <div class="story-col">
-      <div class="act-label">Act I · The 1970 Riddle</div>
-      <h2>A question so simple you can picture it in a coffee cup—yet it trapped mathematicians for half a century</h2>
-      <p class="dropcap">
-        Watch four stars orbiting in a flat plane under Newton’s inverse-square law of gravity.
-        You can summarize how spread out they are with a single number: their polar moment of inertia,
-        <code>I(t) = &Sigma; m<sub>i</sub> |q<sub>i</sub>(t)|<sup>2</sup></code>.
-        If the four stars lock into a rigid triangle or square and spin like a pinwheel, every distance
-        stays fixed, so <em>I(t)</em> obviously never changes.
-      </p>
-      <p>
-        In 1969, mathematician <strong>Donald G. Saari</strong> flipped the question around.
-        Suppose gravity only has to keep that <em>single aggregate number</em> constant—while individual
-        stars are free to dive closer together as long as another pair swings wider to balance the ledger.
-        Could four gravitating bodies perform a perpetual, shape-shifting ballet without ever expanding
-        or shrinking overall?
-      </p>
-    </div>
-
-    <div class="cinema-col">
-      <div class="cinema-plate">
-        <img class="zoomable" src="assets/story_figures/plate1_what_is_saari.png" alt="What is the Impossible Dance — visual explainer of rigid rotation vs shape-shifting distortion" />
-        <div class="plate-bar">
-          <span><strong>Plate 1 · The Geometry of Saari’s Conjecture:</strong> Rigid rotation glides smoothly along the constant-inertia ring; any attempt to flex the quartet ploughs up a gravitational distortion that breaks the ring.</span>
-          <span style="color: var(--accent); font-size: 12px; font-weight: 600;">Click image to inspect fullscreen</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="story-col">
-      <div class="saari-card">
-        <img src="https://ocw.uci.edu/upload/images/saari.png.PNG" alt="Donald G. Saari" onerror="this.style.display='none'" />
-        <div>
-          <div class="saari-kicker">São Paulo, 1969 · Published 1970</div>
-          <div style="font-size: 18px; font-weight: 700; color: var(--ink);">Donald G. Saari · <em>On bounded solutions of the n-body problem</em></div>
-          <div class="saari-quote">
-            “In the Newtonian n-body problem, if the moment of inertia is constant, then the corresponding solution is a relative equilibrium.”
-          </div>
-          <div style="font-size: 14.5px; color: var(--muted);">
-            For thirty years, the conjecture seemed plausible—until 2000, when Alain Chenciner and Richard
-            Montgomery stunned celestial mechanics with the <strong>figure-eight three-body orbit</strong>.
-            Numerical checks showed its moment of inertia was <em>almost</em> constant—varying by only a tiny fraction.
-            If three stars came that tantalizingly close, could four stars—with double the pairwise distances—slip through an exact loophole?
-          </div>
-        </div>
-      </div>
-
-      <p>
-        By 2008, Richard Moeckel closed the three-body case for all masses using algebraic geometry.
-        But moving from three bodies to four doubled the number of mutual distances from three to six,
-        turning elimination into a combinatorial abyss. Even a 2022 general-<em>n</em> claim on arXiv
-        had to be withdrawn as incomplete. The four-body barrier held.
-      </p>
-    </div>
-  </section>
-
-  <!-- ACT III: THE 7TH-ORDER CHIRP -->
-  <section class="act" id="act-chirp">
-    <div class="story-col">
-      <div class="act-label">Act II · The 7th-Order Illusion</div>
-      <h2>How four stars can fake the impossible dance—right up to the eighth derivative</h2>
-      <p>
-        Why was the four-body conjecture so treacherous? Because Newton’s gravity sets a trap for anyone
-        checking only a few instants of motion. Launch four equal-mass stars from a centered equilateral
-        triangle with a finely tuned shearing velocity, and something eerie happens:
-        the first derivative of the moment of inertia vanishes. So does the second. And the third, fourth,
-        fifth, sixth, and seventh.
-      </p>
-
-      <div class="pullquote">
-        <p>“For seven consecutive orders of calculus, the deforming quartet looks indistinguishable from a constant-size orbit—before gravity’s eighth derivative erupts like a chirp and rips it off the surface.”</p>
-        <cite>Exact DOP853 Newtonian Telemetry · Centered Equilateral Triangle</cite>
-      </div>
-    </div>
-
-    <div class="cinema-col">
-      <div class="cinema-plate">
-        <img class="zoomable" src="assets/story_figures/plate2_gravitational_telemetry.png" alt="The 7th-order illusion gravitational telemetry spectrogram and drift waveforms" />
-        <div class="plate-bar">
-          <span><strong>Plate 2 · Gravitational Telemetry of the 7th-Order False Lead:</strong> Left: a rigid pinwheel stays dead-silent. Center: the deforming false lead hides in a quiet zone before sweeping upward into order 8. Right: exact Newton drift matches the certified <code>c<sub>8</sub>t<sup>8</sup></code> bound to machine precision.</span>
-          <span style="color: var(--accent); font-size: 12px; font-weight: 600;">Click to zoom</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="story-col">
-      <p>
-        Even more remarkably, the working manuscript proves a <strong>uniform finite derivative cutoff</strong>
-        <code>14 &le; N<sub>*</sub> &le; 2<sup>18</sup>81<sup>17</sup></code>: you do not have to watch four stars
-        for eternity to know whether they are rigidly locked. Rigidity is already encoded in a finite jet
-        of derivatives at a single collision-free instant.
-      </p>
-    </div>
-  </section>
-
-  <!-- ACT IV: CLOSING THE FOUR DIMENSIONS -->
-  <section class="act" id="act-spectrum">
-    <div class="story-col">
-      <div class="act-label">Act III · Sealing Every Escape Hatch</div>
-      <h2>Collapsing a three-dimensional cloud of possibilities down to zero</h2>
-      <p>
-        If a shape-shifting constant-inertia orbit existed, the classical Lagrange–Jacobi identity would
-        freeze both its kinetic energy <em>T</em> and potential energy <em>U</em>. Combined with a
-        homogenized order-59 velocity-fiber theorem, the complex shadow of the six squared distances is
-        trapped inside an algebraic variety of dimension <strong>d &isin; {3, 2, 1, 0}</strong>.
-      </p>
-      <p>
-        The proof operates like a cosmic airlock—sealing dimension 3, then dimension 2, then dimension 1,
-        until only dimension 0 (frozen distances, rigid rotation) remains.
-      </p>
-    </div>
-
-    <div class="cinema-col">
-      <div class="cinema-plate">
-        <img class="zoomable" src="assets/story_figures/plate3_dimension_spectrum.png" alt="The Four-Body Escape Spectrum" />
-        <div class="plate-bar">
-          <span><strong>Plate 3 · The Four-Body Escape Spectrum:</strong> Moving left to right, each mathematical barrier dampens orbital freedom from a 3D cloud down to the flatline of rigid rotation—mapped against real astronomical and spaceflight systems.</span>
-          <span style="color: var(--accent); font-size: 12px; font-weight: 600;">Click to zoom</span>
-        </div>
-      </div>
-
-      <div class="obs-grid">
-        <div class="obs-card">
-          <img class="zoomable" src="assets/story_figures/plate4_potential_connector.png" alt="Sealing Dimension 3: Potential Connector" />
-          <div class="obs-body">
-            <div class="obs-tag">Dimension d = 3 · Forced Collision</div>
-            <h4>The Collision Highway</h4>
-            <p>Every 3D component of a fixed potential level connects along a smooth conic chart directly to an adjacent two-body collision boundary—where rescaled Newtonian accelerations contradict for every positive mass vector.</p>
-          </div>
-        </div>
-        <div class="obs-card">
-          <img class="zoomable" src="assets/story_figures/plate5_force_contradiction.png" alt="Sealing Dimension 1: Gravity vs Conservation" />
-          <div class="obs-body">
-            <div class="obs-tag">Dimension d = 1 · Sign Contradiction</div>
-            <h4>Gravity Pulls Down, Conservation Pulls Up</h4>
-            <p>At a coincident-center cycle, conservation of inertia and potential demands a positive 4th-order length correction while Newton’s binary law demands a negative one. The gap between them never closes.</p>
-          </div>
-        </div>
-        <div class="obs-card">
-          <img class="zoomable" src="assets/story_figures/plate6_invariant_ties.png" alt="Mass-slice crossings" />
-          <div class="obs-body">
-            <div class="obs-tag">Unequal Masses · Distinct-Mass Slice</div>
-            <h4>Closing the Razor-Thin Ties</h4>
-            <p>On the unequal-mass slice <code>(1, 2, x, 6)</code>, competing binary partitions tie the conserved invariant <code>J = UL<sup>2</sup></code> at just two narrow crossings—both sealed by exact arithmetic certificates.</p>
-          </div>
-        </div>
-        <div class="obs-card">
-          <img class="zoomable" src="assets/story_figures/plate7_repeated_mass_family.png" alt="Single-repetition mass family across 11 orders of magnitude" />
-          <div class="obs-body">
-            <div class="obs-tag">11 Orders of Magnitude · Arb Enclosures</div>
-            <h4>No Hiding Place from Moons to Giant Stars</h4>
-            <p>Across the entire <code>(a, a, b, c)</code> mass family—from tiny satellites (<code>r = 10<sup>&minus;4</sup></code>) to massive stars (<code>r = 10<sup>7</sup></code>)—exact Arb ball-arithmetic enclosures eliminate every tie.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ACT V: INSIDE THE AI SEARCH -->
-  <section class="act" id="act-graph">
-    <div class="story-col">
-      <div class="act-label">Act IV · Inside the Human–AI Hunt</div>
-      <h2>52 sections of crystal spine, surrounded by 294 nodes of exploratory cosmic dust</h2>
-      <p>
-        Like recent AI-assisted breakthroughs in cryptography and pure mathematics, finding this proof
-        was not a single straight shot. To isolate the 52 core sections of the final spine, the human–AI
-        collaboration explored <strong>716 nodes</strong>—testing rectangles, rhombi, and degree-by-degree
-        climbs that turned into ~41% discarded “dust” while revealing the geometry that actually worked.
-      </p>
-      <p>
-        Instead of hiding that messy search behind a polished PDF, the entire dependency graph is
-        extracted live from <code>manuscript/main.tex</code> and all 105 verification scripts below.
-      </p>
-    </div>
-
-    <div class="cinema-col">
-      <div class="graph-frame">
-        <iframe src="animations/saari_dependency_graph.html" title="SAARI Proof Dependency Graph" loading="lazy"></iframe>
-      </div>
-      <p style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif; font-size: 13px; color: var(--dim); text-align: center;">
-        Drag to pan · Scroll to zoom · Hover any glowing node to inspect its LaTeX line range and exact verifier script ·
-        <a href="animations/saari_dependency_graph.html" target="_blank" rel="noopener">Open Fullscreen ↗</a>
-      </p>
-    </div>
-  </section>
-
-  <!-- ACT VI: ASTRONOMY & SPACEFLIGHT -->
-  <section class="act" id="act-cosmos">
-    <div class="story-col">
-      <div class="act-label">Act V · From Pure Math to Real Skies</div>
-      <h2>Why a 1970 gravity theorem matters for quadruple stars, Saturn’s moons, and satellite swarms</h2>
-      <p>
-        Just as theoretical cryptography findings don’t break today’s internet overnight but reshape how
-        engineers trust mathematical foundations, settling the planar four-body Saari conjecture sharpens
-        our understanding of real four-body systems across astronomy and orbital flight.
-      </p>
-    </div>
-
-    <div class="cinema-col">
-      <div class="cosmos-grid">
-        <div class="cosmos-card">
-          <div class="cosmos-num">01 · Spaceflight Engineering</div>
-          <h4>NASA MMS &amp; Orbital Compute Swarms</h4>
-          <p>
-            Four-spacecraft constellations—from NASA’s <strong>Magnetospheric Multiscale (MMS)</strong>
-            tetrahedron to emerging orbital computing clusters like <strong>Project Suncatcher</strong>—depend
-            on tight inter-satellite separations for science geometry and optical laser cross-links.
-            The theorem proves mutual gravity grants no “free” shape-shifting constant-size dance, while
-            the manuscript’s virial equation and high-order ball-arithmetic bounds certify minimum separations
-            during unpowered coast intervals.
-          </p>
-        </div>
-        <div class="cosmos-card">
-          <div class="cosmos-num">02 · Observational Astronomy</div>
-          <h4>Quadruple Stars &amp; Co-Orbital Moons</h4>
-          <p>
-            Compact four-body hierarchies—from quadruple star systems to Saturn’s co-orbital moon family
-            (<strong>Saturn, Tethys, Telesto, and Calypso</strong>)—cannot hold a constant-inertia planar
-            configuration unless locked into a rigid central equilibrium. The proved open-neighborhood
-            rigidity and uniform angular-momentum gap quantify how strongly non-rigid perturbations must
-            distort a system’s spread.
-          </p>
-        </div>
-        <div class="cosmos-card">
-          <div class="cosmos-num">03 · The Future of AI Science</div>
-          <h4>Auditable, Replayable Math Discovery</h4>
-          <p>
-            The biggest lesson may be methodological: every symbolic elimination, Gröbner/Singular basis,
-            and Arb interval enclosure in this 31,308-line draft is packaged as a deterministic script.
-            Nothing has to be taken on AI’s word—any mathematician or skeptic can replay the certificates
-            on a laptop.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ACT VII: AUDIT & REPLAY -->
-  <section class="act" id="act-audit">
-    <div class="story-col">
-      <div class="act-label">Act VI · Open the Black Box</div>
-      <h2>Verify the proof yourself</h2>
-      <p>
-        Independent human review is the gold standard in mathematics—especially for a long, AI-assisted
-        working draft. Clone the repository and replay the manuscript build and the five final mass-stratum
-        exclusion certificates directly:
-      </p>
-<pre># 1. Compile the full working manuscript (31,308 lines of LaTeX)
-latexmk -cd -pdf manuscript/main.tex
-
-# 2. Replay the five final mass-stratum exclusions (SymPy + python-flint + Singular)
-cd verification
-python3 critical_equal_index_exclusion.py --singular Singular
-python3 fifth_equal_index_exclusion.py
-python3 near_equal_unequal_index.py
-python3 balanced_tie_exclusion.py
-python3 single_repeated_tie_exclusion.py
-
-# 3. Regenerate the editorial visual plates from exact equations
-cd ..
-python3 assets/generate_story_figures.py</pre>
-
-      <div class="cta-row" style="margin-top: 26px;">
-        <a class="btn btn-primary" href="https://arxiv.org/abs/2612.01111" target="_blank" rel="noopener">Read on arXiv (2612.01111) ↗</a>
-        <a class="btn" href="https://github.com/am610/SAARI" target="_blank" rel="noopener">View GitHub Repository ↗</a>
-        <a class="btn" href="index_academic_backup.html">Compare with Original Academic Page</a>
-        <a class="btn" href="verification/README.md">Verification Documentation</a>
-      </div>
-    </div>
-  </section>
-</main>
-
-<footer>
-  <div class="cinema-col footer-inner">
-    <div><strong>The Impossible Dance</strong> · Ayan Mitra &amp; Phuong Cao (NCSA, University of Illinois Urbana-Champaign) · AI-Assisted Proof Draft</div>
-    <div>
-      <a href="https://arxiv.org/abs/2612.01111" target="_blank" rel="noopener">arXiv:2612.01111</a> ·
-      <a href="index_academic_backup.html">Academic Page</a> ·
-      <a href="manuscript/main.tex">Manuscript</a> ·
-      <a href="verification/README.md">Verification</a> ·
-      <a href="animations/saari_equal_mass.html">Animations</a>
-    </div>
-  </div>
-</footer>
-
-<!-- Lightbox for fullscreen plate inspection -->
-<div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
-  <img id="lightbox-img" src="" alt="Fullscreen plate view" />
+  <footer>
+    Contact: Ayan Mitra, <a href="mailto:ayan@illinois.edu">ayan@illinois.edu</a>, and Phuong Cao, <a href="mailto:pcao3@illinois.edu">pcao3@illinois.edu</a>. Paper: <a href="https://arxiv.org/abs/2612.01111">arXiv:2612.01111</a>. Code: <a href="https://github.com/am610/SAARI">github.com/am610/SAARI</a>.<br>
+    <i>3 Body Problem</i> is a Netflix series based on the novel by Liu Cixin. It is mentioned for context only and is not affiliated with this research. This page is an independent project page and is not affiliated with Google.
+  </footer>
 </div>
 
 <script>
-  // Smooth documentary scroll reveal
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((e) => {
-      if (e.isIntersecting) e.target.classList.add("visible");
-    });
-  }, { threshold: 0.08 });
-  document.querySelectorAll("section.act").forEach((s) => observer.observe(s));
+(() => {
+  const cv = document.getElementById('sim'), g = cv.getContext('2d');
+  const W = cv.width, H = cv.height, PW = W / 2;
+  const COL = ['#1a73e8', '#d93025', '#f9ab00', '#188038'];
+  const EPS2 = 0.0016, DT = 0.002, SUB = 9, RESET_T = 18;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Click-to-zoom lightbox for all visual plates
-  const lb = document.getElementById("lightbox");
-  const lbImg = document.getElementById("lightbox-img");
-  document.querySelectorAll("img.zoomable").forEach((img) => {
-    img.addEventListener("click", () => {
-      lbImg.src = img.src;
-      lbImg.alt = img.alt;
-      lb.classList.add("open");
+  // Four unit masses on a square of radius 1; w is the exact circular speed.
+  const w = Math.sqrt(Math.SQRT1_2 + 0.25);
+  function init(f) {            // f = speed factors for the two opposite pairs
+    const s = [];
+    for (let k = 0; k < 4; k++) {
+      const a = Math.PI / 4 + k * Math.PI / 2, v = w * f[k % 2];
+      s.push(Math.cos(a), Math.sin(a), -v * Math.sin(a), v * Math.cos(a));
+    }
+    return s;
+  }
+  function deriv(s) {
+    const d = new Array(16).fill(0);
+    for (let i = 0; i < 4; i++) { d[4*i] = s[4*i+2]; d[4*i+1] = s[4*i+3]; }
+    for (let i = 0; i < 4; i++) for (let j = i + 1; j < 4; j++) {
+      const dx = s[4*j] - s[4*i], dy = s[4*j+1] - s[4*i+1];
+      const r2 = dx*dx + dy*dy + EPS2, k = 1 / (r2 * Math.sqrt(r2));
+      d[4*i+2] += k*dx; d[4*i+3] += k*dy; d[4*j+2] -= k*dx; d[4*j+3] -= k*dy;
+    }
+    return d;
+  }
+  function rk4(s) {
+    const add = (a, b, h) => a.map((v, i) => v + h * b[i]);
+    const k1 = deriv(s), k2 = deriv(add(s, k1, DT/2)), k3 = deriv(add(s, k2, DT/2)), k4 = deriv(add(s, k3, DT));
+    return s.map((v, i) => v + DT/6 * (k1[i] + 2*k2[i] + 2*k3[i] + k4[i]));
+  }
+  const step = (p, time) => p.exact ? init(p.f).map((v, i, a) => {
+    const c = Math.cos(w*time), sn = Math.sin(w*time), k = i - i % 2;
+    return i % 2 ? sn*a[k] + c*a[k+1] : c*a[k] - sn*a[k+1];
+  }) : rk4(p.s);
+  const inertia = s => { let I = 0; for (let i = 0; i < 4; i++) I += s[4*i]**2 + s[4*i+1]**2; return I; };
+
+  const panels = [
+    { title: 'RIGID PINWHEEL', sub: 'Shape fixed. Spread constant.', tone: '#188038', f: [1, 1], exact: true },
+    { title: 'SHAPE-SHIFTING', sub: 'Shape flexes. Spread drifts.',  tone: '#d93025', f: [0.9, 1.08] }
+  ];
+  let t;
+  function reset() { t = 0; panels.forEach(p => { p.s = init(p.f); p.I0 = inertia(p.s); p.trail = []; p.hist = []; }); }
+  reset();
+
+  function draw() {
+    g.fillStyle = '#f8f9fa'; g.fillRect(0, 0, W, H);
+    panels.forEach((p, n) => {
+      const ox = n * PW, cx = ox + PW / 2, cy = 262, sc = 84;
+      g.save(); g.beginPath(); g.rect(ox, 0, PW, H); g.clip();
+      // heading
+      g.textAlign = 'left'; g.fillStyle = p.tone; g.font = '700 30px Roboto, system-ui, sans-serif';
+      g.fillText(p.title, ox + 34, 54);
+      g.fillStyle = '#5f6368'; g.font = '400 24px Roboto, system-ui, sans-serif';
+      g.fillText(p.sub, ox + 34, 88);
+      // trails
+      p.trail.forEach((pt, i) => {
+        g.globalAlpha = 0.6 * i / p.trail.length;
+        for (let k = 0; k < 4; k++) { g.fillStyle = COL[k]; g.fillRect(cx + sc*pt[2*k] - 1.5, cy - sc*pt[2*k+1] - 1.5, 3, 3); }
+      });
+      g.globalAlpha = 1;
+      // six connecting distances
+      g.strokeStyle = 'rgba(60,64,67,.32)'; g.lineWidth = 2; g.beginPath();
+      for (let i = 0; i < 4; i++) for (let j = i + 1; j < 4; j++) {
+        g.moveTo(cx + sc*p.s[4*i], cy - sc*p.s[4*i+1]); g.lineTo(cx + sc*p.s[4*j], cy - sc*p.s[4*j+1]);
+      }
+      g.stroke();
+      // bodies
+      for (let k = 0; k < 4; k++) {
+        const x = cx + sc*p.s[4*k], y = cy - sc*p.s[4*k+1];
+        g.fillStyle = COL[k]; g.shadowColor = COL[k]; g.shadowBlur = 0;
+        g.beginPath(); g.arc(x, y, 12, 0, 7); g.fill();
+      }
+      g.shadowBlur = 0;
+      // spread meter
+      const mx = ox + 34, mw = PW - 68, my = 560, mh = 62;
+      g.fillStyle = '#5f6368'; g.font = '500 21px Roboto, system-ui, sans-serif';
+      g.fillText('SPREAD (moment of inertia) over time', mx, my - mh - 12);
+      g.strokeStyle = 'rgba(60,64,67,.35)'; g.lineWidth = 1.5; g.setLineDash([6, 7]);
+      g.beginPath(); g.moveTo(mx, my - 8); g.lineTo(mx + mw, my - 8); g.stroke(); g.setLineDash([]);
+      g.strokeStyle = p.tone; g.lineWidth = 3.5; g.beginPath();
+      p.hist.forEach((v, i) => {
+        const x = mx + mw * i / (RESET_T / (DT * SUB)), y = my - 8 - Math.max(-0.12, Math.min(1, (v - 1) / 2.6)) * (mh - 8);
+        i ? g.lineTo(x, y) : g.moveTo(x, y);
+      });
+      g.stroke();
+      g.restore();
     });
-  });
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") lb.classList.remove("open");
-  });
+    g.fillStyle = '#dadce0'; g.fillRect(PW - 1, 0, 2, H);
+  }
+
+  function frame() {
+    for (let k = 0; k < SUB; k++) { t += DT; panels.forEach(p => { p.s = step(p, t); }); }
+    panels.forEach(p => {
+      p.trail.push([0,1,2,3].flatMap(k => [p.s[4*k], p.s[4*k+1]])); if (p.trail.length > 90) p.trail.shift();
+      p.hist.push(inertia(p.s) / p.I0);
+    });
+    if (t > RESET_T) reset();
+    draw();
+    requestAnimationFrame(frame);
+  }
+
+  if (reduce) {           // one still frame, part-way through the motion
+    for (let k = 0; k < 2600; k++) { t += DT; panels.forEach(p => { p.s = step(p, t); });
+      if (k % SUB === 0) panels.forEach(p => { p.hist.push(inertia(p.s) / p.I0); }); }
+    draw();
+  } else {
+    requestAnimationFrame(frame);
+  }
+})();
 </script>
 </body>
 </html>

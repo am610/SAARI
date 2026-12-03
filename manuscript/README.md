@@ -7,6 +7,7 @@
 | [`equal_mass_supplement.tex`](equal_mass_supplement.tex) | Technical supplement for the short article |
 | [`../saari_equal_mass.tex`](../saari_equal_mass.tex) | Self-contained combined equal-mass submission source |
 | [`nature_ai_methods.tex`](nature_ai_methods.tex) | Methods & auditing case study manuscript |
+| [`nature_ai_methods_condensed.tex`](nature_ai_methods_condensed.tex) | Condensed 4-page version of the case study for general readers (compile with XeLaTeX, LuaLaTeX or tectonic) |
 
 In Overleaf, use **Settings → Compiler → Main document** to switch between the full manuscript and the short article. If you pulled the GitHub repository, select `manuscript/main.tex` or `manuscript/equal_mass_planar.tex`. If uploading the contents of this directory as a standalone project, select `main.tex` or `equal_mass_planar.tex` at the project root. Keep the `figures/` and `equal_mass_support/` directories with the TeX sources.
 
