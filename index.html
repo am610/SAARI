@@ -18,7 +18,7 @@ html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{margin:0;background:#fff;color:var(--text);
   font-family:"Google Sans Flex","Google Sans",Roboto,Arial,Helvetica,sans-serif;
   font-size:17.5px;line-height:25.4px}
-img,video,canvas,iframe{max-width:100%;display:block}
+img,video,iframe{max-width:100%;display:block}
 a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 a:hover{color:var(--blue)}
 .page{max-width:1296px;margin:0 auto;padding:0 28px}
@@ -53,7 +53,8 @@ main h3{font-size:20px;line-height:25.4px;font-weight:500;margin:0 0 6px}
 
 /* media: image straight on the page, 16px corners, centred italic caption */
 figure{margin:40px 0}
-figure img,figure video,figure canvas,figure iframe{width:100%;height:auto;border-radius:16px}
+#animations{margin-top:0;scroll-margin-top:80px}
+figure img,figure video,figure iframe{width:100%;height:auto;border-radius:16px}
 figure.narrow{max-width:640px;margin-left:auto;margin-right:auto}
 figcaption{font-size:14.5px;line-height:21px;color:var(--muted);font-style:italic;text-align:center;margin:10px auto 0;max-width:820px}
 figcaption b{font-weight:500}
@@ -134,7 +135,6 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:26px 0 56px;font
   main h3{font-size:10.5pt;line-height:13pt}
   figure,.stats,.status,.cards,.pull,.saari,.people,.timeline,.tiers,.tierkey{break-inside:avoid;margin:9px 0}
   figure img{max-height:50mm;width:auto !important;margin:0 auto;border-radius:8px}
-  figure canvas{max-height:46mm;width:auto;margin:0 auto;border-radius:8px}
   figcaption{font-size:8pt;line-height:10.5pt;margin-top:4px}
   .printonly{display:block}
   .saari{grid-template-columns:30mm 1fr;gap:14px}
@@ -159,7 +159,7 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:26px 0 56px;font
 <div class="bar"><div class="page">
   <a class="brand" href="#top">The Impossible Dance</a>
   <nav aria-label="Sections">
-    <a href="#question">The question</a><a href="#saari">Saari</a><a href="#four">Three vs four</a><a href="#fakes">Near misses</a><a href="#animations">Animations</a><a href="#proof">The proof</a><a href="#spine">Proof map</a><a href="#people">Team</a>
+    <a href="#animations">Animation</a><a href="#question">The question</a><a href="#saari">Saari</a><a href="#four">Three vs four</a><a href="#fakes">Near misses</a><a href="#proof">The proof</a><a href="#spine">Proof map</a><a href="#people">Team</a>
   </nav>
   <a class="pill" href="https://arxiv.org/abs/2612.01111">Read the paper</a>
 </div></div>
@@ -174,10 +174,13 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:26px 0 56px;font
 
 <p class="lede">In Netflix's <i>3&nbsp;Body Problem</i>, a civilisation lives under three suns whose motion nobody can predict. The premise rests on real mathematics. Add a fourth star and one question about it stood open for 56 years. Researchers working with AI agents have now released a proposed proof.</p>
 
-<figure style="margin-top:0">
-  <canvas id="sim" width="1640" height="640" role="img"
-    aria-label="Live simulation of two four-body systems. On the left, four equal masses rotate rigidly as a square and their spread stays constant. On the right, the same four masses are launched slightly differently, the square deforms, and the spread drifts."></canvas>
-  <figcaption><b>Live in your browser.</b> Two sets of four equal stars under Newton's gravity. <b>Left:</b> a rigid pinwheel, whose overall spread never changes. <b>Right:</b> the same square with a slightly different push. The shape flexes and the spread meter starts to move. The new result says this always happens.</figcaption>
+<figure id="animations">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce), print" srcset="animations/media/crossing_orbits_depth_still.jpg">
+    <img src="animations/media/crossing_orbits_depth.gif" width="1056" height="578"
+      alt="Four stellar trajectories shown from above and plotted against time. Two stars pass through the marked point on separate paths.">
+  </picture>
+  <figcaption><b>Crossing orbits.</b> Star 4 reaches the marked point first. Star 1 passes through it later. Height in the left panel records elapsed time.</figcaption>
 </figure>
 
 <p>Since Newton, nobody has found a general formula for three bodies pulling on one another, and none is believed to exist. That is the chaos the series dramatises: calm eras end without warning and the planet burns or freezes.</p>
@@ -242,17 +245,6 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:26px 0 56px;font
 </figure>
 
 <p>So no finite amount of watching, and no simulation, can settle the matter. Only a proof can.</p>
-
-<section class="noprint" aria-labelledby="animations">
-  <h2 id="animations">Animations</h2>
-  <ul>
-    <li><a href="animations/plate1_quartets.html">Rotate Plate 1</a> to compare the rigid pinwheel and the shape-shifting quartet.</li>
-    <li><a href="animations/crossing_orbits.html">Crossing orbits</a> shows two stars visiting the same point. In the <a href="animations/crossing_orbits_depth.html">time-depth view</a>, their different arrival times appear at different heights.</li>
-    <li><a href="animations/gravity_volume.html">The shape of gravity</a> shows the quartet’s gravitational field above and below the orbital plane.</li>
-    <li>Compare two formations starting from the same positions in the <a href="animations/potential_textbook.html">animated potential sheets</a>.</li>
-    <li><a href="animations/saari_equal_mass.html">The equal-mass proof film</a> covers the argument in seven chapters (1 min 32 s).</li>
-  </ul>
-</section>
 
 <h2 id="proof">Sealing the escape hatches</h2>
 
@@ -333,118 +325,5 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:26px 0 56px;font
   </footer>
 </div>
 
-<script>
-(() => {
-  const cv = document.getElementById('sim'), g = cv.getContext('2d');
-  const W = cv.width, H = cv.height, PW = W / 2;
-  const COL = ['#1a73e8', '#d93025', '#f9ab00', '#188038'];
-  const EPS2 = 0.0016, DT = 0.002, SUB = 9, RESET_T = 18;
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  // Four unit masses on a square of radius 1; w is the exact circular speed.
-  const w = Math.sqrt(Math.SQRT1_2 + 0.25);
-  function init(f) {            // f = speed factors for the two opposite pairs
-    const s = [];
-    for (let k = 0; k < 4; k++) {
-      const a = Math.PI / 4 + k * Math.PI / 2, v = w * f[k % 2];
-      s.push(Math.cos(a), Math.sin(a), -v * Math.sin(a), v * Math.cos(a));
-    }
-    return s;
-  }
-  function deriv(s) {
-    const d = new Array(16).fill(0);
-    for (let i = 0; i < 4; i++) { d[4*i] = s[4*i+2]; d[4*i+1] = s[4*i+3]; }
-    for (let i = 0; i < 4; i++) for (let j = i + 1; j < 4; j++) {
-      const dx = s[4*j] - s[4*i], dy = s[4*j+1] - s[4*i+1];
-      const r2 = dx*dx + dy*dy + EPS2, k = 1 / (r2 * Math.sqrt(r2));
-      d[4*i+2] += k*dx; d[4*i+3] += k*dy; d[4*j+2] -= k*dx; d[4*j+3] -= k*dy;
-    }
-    return d;
-  }
-  function rk4(s) {
-    const add = (a, b, h) => a.map((v, i) => v + h * b[i]);
-    const k1 = deriv(s), k2 = deriv(add(s, k1, DT/2)), k3 = deriv(add(s, k2, DT/2)), k4 = deriv(add(s, k3, DT));
-    return s.map((v, i) => v + DT/6 * (k1[i] + 2*k2[i] + 2*k3[i] + k4[i]));
-  }
-  const step = (p, time) => p.exact ? init(p.f).map((v, i, a) => {
-    const c = Math.cos(w*time), sn = Math.sin(w*time), k = i - i % 2;
-    return i % 2 ? sn*a[k] + c*a[k+1] : c*a[k] - sn*a[k+1];
-  }) : rk4(p.s);
-  const inertia = s => { let I = 0; for (let i = 0; i < 4; i++) I += s[4*i]**2 + s[4*i+1]**2; return I; };
-
-  const panels = [
-    { title: 'RIGID PINWHEEL', sub: 'Shape fixed. Spread constant.', tone: '#188038', f: [1, 1], exact: true },
-    { title: 'SHAPE-SHIFTING', sub: 'Shape flexes. Spread drifts.',  tone: '#d93025', f: [0.9, 1.08] }
-  ];
-  let t;
-  function reset() { t = 0; panels.forEach(p => { p.s = init(p.f); p.I0 = inertia(p.s); p.trail = []; p.hist = []; }); }
-  reset();
-
-  function draw() {
-    g.fillStyle = '#f8f9fa'; g.fillRect(0, 0, W, H);
-    panels.forEach((p, n) => {
-      const ox = n * PW, cx = ox + PW / 2, cy = 262, sc = 84;
-      g.save(); g.beginPath(); g.rect(ox, 0, PW, H); g.clip();
-      // heading
-      g.textAlign = 'left'; g.fillStyle = p.tone; g.font = '700 30px Roboto, system-ui, sans-serif';
-      g.fillText(p.title, ox + 34, 54);
-      g.fillStyle = '#5f6368'; g.font = '400 24px Roboto, system-ui, sans-serif';
-      g.fillText(p.sub, ox + 34, 88);
-      // trails
-      p.trail.forEach((pt, i) => {
-        g.globalAlpha = 0.6 * i / p.trail.length;
-        for (let k = 0; k < 4; k++) { g.fillStyle = COL[k]; g.fillRect(cx + sc*pt[2*k] - 1.5, cy - sc*pt[2*k+1] - 1.5, 3, 3); }
-      });
-      g.globalAlpha = 1;
-      // six connecting distances
-      g.strokeStyle = 'rgba(60,64,67,.32)'; g.lineWidth = 2; g.beginPath();
-      for (let i = 0; i < 4; i++) for (let j = i + 1; j < 4; j++) {
-        g.moveTo(cx + sc*p.s[4*i], cy - sc*p.s[4*i+1]); g.lineTo(cx + sc*p.s[4*j], cy - sc*p.s[4*j+1]);
-      }
-      g.stroke();
-      // bodies
-      for (let k = 0; k < 4; k++) {
-        const x = cx + sc*p.s[4*k], y = cy - sc*p.s[4*k+1];
-        g.fillStyle = COL[k]; g.shadowColor = COL[k]; g.shadowBlur = 0;
-        g.beginPath(); g.arc(x, y, 12, 0, 7); g.fill();
-      }
-      g.shadowBlur = 0;
-      // spread meter
-      const mx = ox + 34, mw = PW - 68, my = 560, mh = 62;
-      g.fillStyle = '#5f6368'; g.font = '500 21px Roboto, system-ui, sans-serif';
-      g.fillText('SPREAD (moment of inertia) over time', mx, my - mh - 12);
-      g.strokeStyle = 'rgba(60,64,67,.35)'; g.lineWidth = 1.5; g.setLineDash([6, 7]);
-      g.beginPath(); g.moveTo(mx, my - 8); g.lineTo(mx + mw, my - 8); g.stroke(); g.setLineDash([]);
-      g.strokeStyle = p.tone; g.lineWidth = 3.5; g.beginPath();
-      p.hist.forEach((v, i) => {
-        const x = mx + mw * i / (RESET_T / (DT * SUB)), y = my - 8 - Math.max(-0.12, Math.min(1, (v - 1) / 2.6)) * (mh - 8);
-        i ? g.lineTo(x, y) : g.moveTo(x, y);
-      });
-      g.stroke();
-      g.restore();
-    });
-    g.fillStyle = '#dadce0'; g.fillRect(PW - 1, 0, 2, H);
-  }
-
-  function frame() {
-    for (let k = 0; k < SUB; k++) { t += DT; panels.forEach(p => { p.s = step(p, t); }); }
-    panels.forEach(p => {
-      p.trail.push([0,1,2,3].flatMap(k => [p.s[4*k], p.s[4*k+1]])); if (p.trail.length > 90) p.trail.shift();
-      p.hist.push(inertia(p.s) / p.I0);
-    });
-    if (t > RESET_T) reset();
-    draw();
-    requestAnimationFrame(frame);
-  }
-
-  if (reduce) {           // one still frame, part-way through the motion
-    for (let k = 0; k < 2600; k++) { t += DT; panels.forEach(p => { p.s = step(p, t); });
-      if (k % SUB === 0) panels.forEach(p => { p.hist.push(inertia(p.s) / p.I0); }); }
-    draw();
-  } else {
-    requestAnimationFrame(frame);
-  }
-})();
-</script>
 </body>
 </html>
