@@ -7,36 +7,36 @@ This file proves in Lean 4 (`0 sorry`) the key algebraic, geometric, symplectic,
 obstruction theorems underlying the positive-dimension exclusions (`d = 3`, `d = 2`, `d = 1`)
 and the exact square check across `manuscript/main.tex` and `saari_equal_mass.tex`:
 
-1. **Planar Four-Body Gram Odd-Cubic Identity & Square Obstruction (`d = 3` / `d = 2`,
-   `saari_equal_mass.tex` L878–892, L5334–5355):**
+1. **Planar Four-Body Gram Odd-Cubic Identity & Square Obstruction (`d = 2` / `d = 1` in
+   `saari_equal_mass.tex` L874–903, L5330–5365):**
    - Exact Klein-four invariance and odd-cubic decomposition
      `planarGramDet σ₁ σ₂ σ₃ e₁ e₂ e₃ = planarGramEven(...) + (1/8) e₁ e₂ e₃`.
    - Exact vanishing `planarGramDet_of_complex_eq_zero` for all planar configurations `z : Fin 4 → ℂ`.
    - Algebraic square obstruction: on any partial-potential fiber `rⱼ + bⱼ = sⱼ`, `rⱼ bⱼ = sⱼ / Cⱼ`,
      planarity forces `∏ⱼ sⱼ(sⱼ - 4/Cⱼ) = (8 * P / (s₁ s₂ s₃))²` to be an explicit rational square.
-2. **Exact Square Central Configuration, 4th-Derivative Sum-of-Squares Rigidity, and Stretching
-   False Lead (`manuscript/main.tex` L234–268 `sec:square`, `verification/square_pilot.py`):**
+2. **Exact Square Central Configuration, 4th-Derivative `HasDerivAt` Bridge, Trajectory Rigidity,
+   and Stretching False Lead (`manuscript/main.tex` L246–280 `sec:square`, `verification/square_pilot.py`):**
    - Unit-mass square `±1, ±i` satisfies `Fᵢ = -λ qᵢ` with `λ = (1 + 2√2)/4`.
-   - Exact sum-of-squares decomposition
-     `I⁽⁴⁾ + λ I'' = 6 a² + 3√2 (b + c)² + (2 + 8√2)(p² + q²)` at `d = -a`, forcing rigid rotation
-     velocities (`a = d = p = q = 0`, `c = -b`, `b² = λ`), while the hyperbolic stretch satisfies
-     `I' = I'' = I''' = 0` yet `I⁽⁴⁾ = 6 λ > 0`.
-3. **Symplectic 2D Isotropicity & Circular-Plane Bipartite Double-Cover Equal-Mass Forcing
-   (`d = 2`, `manuscript/main.tex` L2678–2680 & L4101–4148 `sec:surface-forces-equal-masses`):**
+   - Genuine `HasDerivAt` connection `2 U' = squareI3` and `2 U'' = squareI4`, exact sum-of-squares
+     decomposition `I⁽⁴⁾ + λ I'' = 6 a² + 3√2 (b + c)² + (2 + 8√2)(p² + q²)` at `d = -a`, full
+     trajectory rigidity (`constant_inertia_through_square_is_relative_equilibrium`) for any square
+     of any size/orientation/mass, and the hyperbolic stretching false lead (`I⁽⁴⁾ = 6 λ > 0`).
+3. **Symplectic 2D Isotropicity & 7-Point Circular-Plane Double-Cover Equal-Mass Forcing
+   (`d = 2`, `manuscript/main.tex` L2690–2692 & L4076–4163 `sec:surface-forces-equal-masses`):**
    - Any alternating bilinear form on a 2D vector space with a nonzero kernel vector vanishes
      identically (proving isotropicity of any two-dimensional orbit surface tangent to `v_H`).
    - Exact `m`-weighted inner product formula on mass-centered subset indicators `e_S`,
      non-orthogonality of singletons to all 7 multi-edge boundary points, exact double-pair
      orthogonality equations `m₁ m₄ = m₂ m₃`, `m₁ m₃ = m₂ m₄`, `m₁ m₂ = m₃ m₄`, the `xor`-coloring
-     disconnection proof on the 6-vertex conjugation double cover, and the deduction
-     `m₀ = m₁ = m₂ = m₃` (`surface_divisor_forces_equal_masses`).
+     disconnection proof, and the full 14-vertex 7-point reduction (`seven_point_divisor_forces_equal_masses`).
 4. **Equal-Mass Curve (`d = 1`) 4th-Order Sign Contradiction & Finite-Triangle Leading Profiles
-   (`manuscript/main.tex` L27387–27456 `sec:equal-mass-no-orbit-curve`,
-   `saari_equal_mass.tex` L4280–4399):**
-   - Exact sign contradiction `r₄ > 0` (from conservation of `I` and `U`) vs `r₄ < 0` (from the
-     longer binary's order-4 Newton matrix) for all `θ ∈ (3/4, 1)`, `r_* > b_* > 0`, `T² < 0`.
+   (`manuscript/main.tex` L27366–27472 `sec:equal-mass-no-orbit-curve`,
+   `saari_equal_mass.tex` L4280–4410):**
+   - Automatic `b_* < r_*` deduction from coincident-center indices and exact sign contradiction
+     `r₄ > 0` vs `r₄ < 0` for all `θ ∈ (3/4, 1)`.
    - Exact clearing identities `-q²(q⁶ + 8 q³ s² + 9 s⁴)` and `q(q³ + 8 s²)` for centered triples
-     `z₁ + z₂ + z₃ = 0`, and the analytic exclusion `‖∑ λⱼ³‖/‖∑ λⱼ‖ > 2 > 9/7` ruling out `q = 0`.
+     `z₁ + z₂ + z₃ = 0`, and complex-equation exclusion `finite_triangle_cubic_root_exclusion_complex`
+     deriving `a ≠ 0` and norm bounds directly from the complex cubic-root profile equations.
 -/
 
 namespace Saari
@@ -72,7 +72,7 @@ def planarGramEven {K : Type*} [Field K] (σ₁ σ₂ σ₃ E₁ E₂ E₃ : K) 
     2 * σ₁ * σ₂ * σ₃) / 16
 
 /-- Double transpositions in the Klein four-group negate two of `(e₁, e₂, e₃)` and leave
-`planarGramDet` strictly invariant (`saari_equal_mass.tex` L879–881, L5341–5344). -/
+`planarGramDet` strictly invariant (`saari_equal_mass.tex` L883–886, L5356–5361). -/
 theorem planarGramDet_klein_four {K : Type*} [Field K] [CharZero K]
     (σ₁ σ₂ σ₃ e₁ e₂ e₃ : K) :
     planarGramDet σ₁ σ₂ σ₃ e₁ (-e₂) (-e₃) = planarGramDet σ₁ σ₂ σ₃ e₁ e₂ e₃ ∧
@@ -80,7 +80,7 @@ theorem planarGramDet_klein_four {K : Type*} [Field K] [CharZero K]
     planarGramDet σ₁ σ₂ σ₃ (-e₁) (-e₂) e₃ = planarGramDet σ₁ σ₂ σ₃ e₁ e₂ e₃ := by
   refine ⟨?_, ?_, ?_⟩ <;> (unfold planarGramDet; ring)
 
-/-- Exact odd-cubic decomposition (`saari_equal_mass.tex` L5344–5348):
+/-- Exact odd-cubic decomposition (`saari_equal_mass.tex` L5359–5365):
 `planarGramDet σ₁ σ₂ σ₃ e₁ e₂ e₃ = planarGramEven σ₁ σ₂ σ₃ (e₁²) (e₂²) (e₃²) + (1/8) e₁ e₂ e₃`. -/
 theorem planarGramDet_decomp {K : Type*} [Field K] [CharZero K]
     (σ₁ σ₂ σ₃ e₁ e₂ e₃ : K) :
@@ -104,7 +104,7 @@ theorem planarGramDet_of_complex_eq_zero (z : Fin 4 → ℂ) :
   simp only [Complex.sub_re, Complex.sub_im]
   ring
 
-/-- **Planar Gram Square Obstruction (`saari_equal_mass.tex` L885–891 & L5349–5355):**
+/-- **Planar Gram Square Obstruction (`saari_equal_mass.tex` L883–896 & L5349–5365):**
 Whenever complementary distance pairs `(rⱼ, bⱼ)` satisfy `rⱼ + bⱼ = sⱼ`, `rⱼ * bⱼ = sⱼ / Cⱼ`,
 and `s₁, s₂, s₃ ≠ 0`, vanishing of `planarGramDet` forces `∏_{j=1}^3 sⱼ (sⱼ - 4 / Cⱼ)` to be an
 explicit rational square in `(s₁, s₂, s₃, C₁⁻¹, C₂⁻¹, C₃⁻¹)`. -/
@@ -400,7 +400,7 @@ theorem square_jet_rigidity (a b c d p q : ℝ) :
     rw [h2] at hsos
     exact ⟨h1, h2, by linarith⟩
 
-/-- **Stretching Square Counterexample (`manuscript/main.tex` L263–268):**
+/-- **Stretching Square Counterexample (`manuscript/main.tex` L274–279):**
 At `A = √λ diag(1, -1)` and `w = 0`, `I' = I'' = I''' = 0`, yet `I⁽⁴⁾ = 6 λ > 0`. -/
 theorem square_stretching_false_lead :
     let ω := Real.sqrt squareLambda
@@ -422,6 +422,403 @@ theorem square_stretching_false_lead :
   rw [h2] at hsos
   have h4 : squareI4 ω 0 0 (-ω) 0 0 = 6 * squareLambda := by linarith [hω2]
   exact ⟨h1, h2, h3, h4, by rw [h4]; exact mul_pos (by norm_num) squareLambda_pos⟩
+
+/-- Every centered planar velocity `w : Fin 4 → ℂ` (`centerOfMassC 1 w = 0`) has the exact form
+`squareVel a b c d p q` (`manuscript/main.tex` L250–257). -/
+theorem squareVel_surjective {w : Fin 4 → ℂ}
+    (hw : centerOfMassC (fun _ => (1 : ℝ)) w = 0) :
+    ∃ a b c d p q : ℝ, w = squareVel a b c d p q := by
+  have hM : totalMass (fun _ : Fin 4 => (1 : ℝ)) ≠ 0 := by unfold totalMass; norm_num
+  have hsum := sum_mass_mul_eq_zero_of_centerOfMassC_zero hM hw
+  simp only [Complex.ofReal_one, one_mul, Fin.sum_univ_four] at hsum
+  have hre : (w 0).re + (w 1).re + (w 2).re + (w 3).re = 0 := by
+    have := congrArg Complex.re hsum; simpa using this
+  have him : (w 0).im + (w 1).im + (w 2).im + (w 3).im = 0 := by
+    have := congrArg Complex.im hsum; simpa using this
+  refine ⟨((w 0).re - (w 1).re) / 2, ((w 2).re - (w 3).re) / 2,
+          ((w 0).im - (w 1).im) / 2, ((w 2).im - (w 3).im) / 2,
+          ((w 0).re + (w 1).re) / 2, ((w 0).im + (w 1).im) / 2, ?_⟩
+  ext i
+  have hi : i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3 := by fin_cases i <;> simp
+  rcases hi with rfl | rfl | rfl | rfl <;>
+    (unfold squareVel; apply Complex.ext <;> simp <;> linarith)
+
+private lemma inv_sqrt2_fifth : (1 : ℝ) / (Real.sqrt 2) ^ 5 = Real.sqrt 2 / 8 := by
+  have hs2 : Real.sqrt 2 ≠ 0 := (Real.sqrt_pos.mpr (by norm_num)).ne'
+  have hsq : Real.sqrt 2 ^ 2 = 2 := Real.sq_sqrt (by norm_num)
+  have hp5 : Real.sqrt 2 ^ 5 = 4 * Real.sqrt 2 := by
+    calc Real.sqrt 2 ^ 5 = (Real.sqrt 2 ^ 2) ^ 2 * Real.sqrt 2 := by ring
+      _ = 4 * Real.sqrt 2 := by rw [hsq]; ring
+  rw [hp5]; field_simp [hs2]; linarith [hsq]
+
+/-- **Genuine Calculus Bridge (`I''' = 2 U'`, `I⁽⁴⁾ = 2 U''` at the Square):**
+`squareI3` and `squareI4` coincide identically with `2 * potentialDeriv1C` and
+`2 * potentialDeriv2C` (`manuscript/main.tex` L225, L259–264). -/
+theorem squareI3_I4_eq_mechanical (a b c d p q : ℝ) :
+    2 * potentialDeriv1C 1 (fun _ => (1 : ℝ)) squareConfig (squareVel a b c d p q) =
+      squareI3 a b c d p q ∧
+    2 * potentialDeriv2C 1 (fun _ => (1 : ℝ)) squareConfig (squareVel a b c d p q) =
+      squareI4 a b c d p q := by
+  have hs2_nn : 0 ≤ Real.sqrt 2 := Real.sqrt_nonneg 2
+  have hs2_sq : Real.sqrt 2 ^ 2 = 2 := Real.sq_sqrt (by norm_num)
+  have hn01 : ‖squareConfig 1 - squareConfig 0‖ = 2 :=
+    norm_complex_eq_of_sq (by norm_num) (by simp [squareConfig]; norm_num)
+  have hn10 : ‖squareConfig 0 - squareConfig 1‖ = 2 :=
+    norm_complex_eq_of_sq (by norm_num) (by simp [squareConfig]; norm_num)
+  have hn23 : ‖squareConfig 3 - squareConfig 2‖ = 2 :=
+    norm_complex_eq_of_sq (by norm_num) (by simp [squareConfig]; norm_num)
+  have hn32 : ‖squareConfig 2 - squareConfig 3‖ = 2 :=
+    norm_complex_eq_of_sq (by norm_num) (by simp [squareConfig]; norm_num)
+  have hn02 : ‖squareConfig 2 - squareConfig 0‖ = Real.sqrt 2 :=
+    norm_complex_eq_of_sq hs2_nn (by rw [hs2_sq]; simp [squareConfig]; norm_num)
+  have hn20 : ‖squareConfig 0 - squareConfig 2‖ = Real.sqrt 2 :=
+    norm_complex_eq_of_sq hs2_nn (by rw [hs2_sq]; simp [squareConfig]; norm_num)
+  have hn03 : ‖squareConfig 3 - squareConfig 0‖ = Real.sqrt 2 :=
+    norm_complex_eq_of_sq hs2_nn (by rw [hs2_sq]; simp [squareConfig]; norm_num)
+  have hn30 : ‖squareConfig 0 - squareConfig 3‖ = Real.sqrt 2 :=
+    norm_complex_eq_of_sq hs2_nn (by rw [hs2_sq]; simp [squareConfig]; norm_num)
+  have hn12 : ‖squareConfig 2 - squareConfig 1‖ = Real.sqrt 2 :=
+    norm_complex_eq_of_sq hs2_nn (by rw [hs2_sq]; simp [squareConfig]; norm_num)
+  have hn21 : ‖squareConfig 1 - squareConfig 2‖ = Real.sqrt 2 :=
+    norm_complex_eq_of_sq hs2_nn (by rw [hs2_sq]; simp [squareConfig]; norm_num)
+  have hn13 : ‖squareConfig 3 - squareConfig 1‖ = Real.sqrt 2 :=
+    norm_complex_eq_of_sq hs2_nn (by rw [hs2_sq]; simp [squareConfig]; norm_num)
+  have hn31 : ‖squareConfig 1 - squareConfig 3‖ = Real.sqrt 2 :=
+    norm_complex_eq_of_sq hs2_nn (by rw [hs2_sq]; simp [squareConfig]; norm_num)
+  have he0 : (univ.erase (0 : Fin 4)) = {1, 2, 3} := by decide
+  have he1 : (univ.erase (1 : Fin 4)) = {0, 2, 3} := by decide
+  have he2 : (univ.erase (2 : Fin 4)) = {0, 1, 3} := by decide
+  have he3 : (univ.erase (3 : Fin 4)) = {0, 1, 2} := by decide
+  have hd3 : ∀ x : ℝ, x / (Real.sqrt 2) ^ 3 = x * (Real.sqrt 2 / 4) := fun x => by
+    rw [div_eq_mul_one_div, inv_sqrt2_cube]
+  have hd5 : ∀ x : ℝ, x / (Real.sqrt 2) ^ 5 = x * (Real.sqrt 2 / 8) := fun x => by
+    rw [div_eq_mul_one_div, inv_sqrt2_fifth]
+  constructor
+  · unfold potentialDeriv1C squareI3
+    rw [Fin.sum_univ_four, he0, he1, he2, he3]
+    simp only [mem_insert, mem_singleton, Fin.reduceEq, or_self, not_false_eq_true, sum_insert,
+      sum_singleton, hn01, hn10, hn23, hn32, hn02, hn20, hn03, hn30, hn12, hn21, hn13, hn31,
+      hd3, one_mul]
+    unfold squareConfig squareVel dotC
+    simp
+    ring
+  · unfold potentialDeriv2C squareI4
+    simp_rw [square_central_configuration]
+    rw [Fin.sum_univ_four, he0, he1, he2, he3]
+    simp only [mem_insert, mem_singleton, Fin.reduceEq, or_self, not_false_eq_true, sum_insert,
+      sum_singleton, hn01, hn10, hn23, hn32, hn02, hn20, hn03, hn30, hn12, hn21, hn13, hn31,
+      hd3, hd5, one_mul]
+    unfold squareConfig squareVel squareLambda dotC
+    simp
+    linear_combination 2 * hs2_sq
+
+/-- **End-to-End Trajectory Rigidity Through Any Square (`manuscript/main.tex` L265–272):**
+Any collision-free planar Newtonian solution with four identical positive masses (`G > 0`, `m₀ > 0`)
+and constant moment of inertia on `(a, b)` that passes through a square configuration (of any
+size/orientation `u ≠ 0` and any center-of-mass position) at some instant `t₀ ∈ Ioo a b` is a
+uniform `SO(2)` relative equilibrium across `(a, b)`. -/
+theorem constant_inertia_through_square_is_relative_equilibriumC
+    {G m₀ a b : ℝ} {z w : ℝ → Fin 4 → ℂ} {t₀ : ℝ} {u : ℂ}
+    (hSol : IsNewtonianSolutionC G (fun _ => m₀) a b z w)
+    (hConst : HasConstantMomentOfInertiaC (fun _ => m₀) a b z)
+    (ht₀ : t₀ ∈ Set.Ioo a b) (hu : u ≠ 0)
+    (hsq_pos : ∀ i : Fin 4, z t₀ i - centerOfMassC (fun _ => m₀) (z t₀) = u * squareConfig i) :
+    IsRelativeEquilibriumC (fun _ => m₀) a b z := by
+  -- Step 1: Pass to G = 1 and centered frame
+  obtain ⟨hSol1, hcm_G, _, hConst1, hRE_G⟩ := unit_gravity_reduction hSol
+  obtain ⟨hSol0, hcent0, hcentw0, hI0_eq, hRE_cm⟩ := center_of_mass_reduction hSol1
+  let m' : ℝ := G * m₀
+  let z₀ : ℝ → Fin 4 → ℂ := fun t i => z t i - centerOfMassC (fun _ => m') (z t)
+  let w₀ : ℝ → Fin 4 → ℂ := fun t i => w t i - centerOfMassC (fun _ => m') (w t)
+  have hm'_pos : 0 < m' := mul_pos hSol.hG (hSol.hm 0)
+  have hz₀_t₀ : ∀ i : Fin 4, z₀ t₀ i = u * squareConfig i := by
+    intro i; dsimp [z₀]; rw [hcm_G (z t₀)]; exact hsq_pos i
+  -- Step 2: Rescale space by u⁻¹ and time by α = √(m' / ‖u‖³) so Z(0) = squareConfig, G = 1, m = 1
+  let r : ℝ := ‖u‖
+  have hr_pos : 0 < r := norm_pos_iff.mpr hu
+  have hr3_pos : 0 < r ^ 3 := pow_pos hr_pos 3
+  let α : ℝ := Real.sqrt (m' / r ^ 3)
+  have hα_pos : 0 < α := Real.sqrt_pos.mpr (div_pos hm'_pos hr3_pos)
+  have hα_sq : α ^ 2 = m' / r ^ 3 := Real.sq_sqrt (div_pos hm'_pos hr3_pos).le
+  have hαc_ne : (α : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr hα_pos.ne'
+  let a' : ℝ := (a - t₀) * α
+  let b' : ℝ := (b - t₀) * α
+  have hab' : a' < b' := mul_lt_mul_of_pos_right (by linarith [ht₀.1, ht₀.2]) hα_pos
+  have h0_mem : (0 : ℝ) ∈ Set.Ioo a' b' := by
+    dsimp [a', b']
+    exact ⟨mul_neg_of_neg_of_pos (by linarith [ht₀.1]) hα_pos,
+           mul_pos (by linarith [ht₀.2]) hα_pos⟩
+  let timeOf : ℝ → ℝ := fun τ => t₀ + τ / α
+  have htime_mem : ∀ τ ∈ Set.Ioo a' b', timeOf τ ∈ Set.Ioo a b := by
+    intro τ hτ
+    dsimp [timeOf, a', b'] at hτ ⊢
+    have h1 : a - t₀ < τ / α := (lt_div_iff₀ hα_pos).mpr hτ.1
+    have h2 : τ / α < b - t₀ := (div_lt_iff₀ hα_pos).mpr hτ.2
+    constructor <;> linarith
+  have htime_deriv : ∀ τ : ℝ, HasDerivAt timeOf (α⁻¹) τ := fun τ => by
+    have hd : HasDerivAt (fun s => t₀ + s * α⁻¹) (0 + 1 * α⁻¹) τ :=
+      (hasDerivAt_const τ t₀).add ((hasDerivAt_id τ).mul_const α⁻¹)
+    simpa [timeOf, div_eq_mul_inv] using hd
+  let Z : ℝ → Fin 4 → ℂ := fun τ i => u⁻¹ * z₀ (timeOf τ) i
+  let W : ℝ → Fin 4 → ℂ := fun τ i => (α : ℂ)⁻¹ * u⁻¹ * w₀ (timeOf τ) i
+  have hSolZ : IsNewtonianSolutionC 1 (fun _ => (1 : ℝ)) a' b' Z W := by
+    refine ⟨hab', zero_lt_one, fun _ => zero_lt_one, ?_, ?_, ?_⟩
+    · intro τ hτ i j hij
+      exact hSol0.collisionFree (timeOf τ) (htime_mem τ hτ) (mul_left_cancel₀ (inv_ne_zero hu) hij)
+    · intro τ hτ i
+      have hd := ((hSol0.hasDeriv_pos (timeOf τ) (htime_mem τ hτ) i).scomp τ (htime_deriv τ)).const_mul u⁻¹
+      have hfn : (fun x => u⁻¹ * ((fun s => z₀ s i) ∘ timeOf) x) = fun s => Z s i := rfl
+      have hdv : u⁻¹ * (α⁻¹ • w₀ (timeOf τ) i) = W τ i := by
+        dsimp [W]
+        rw [Complex.ofReal_inv]
+        ring
+      rw [hfn, hdv] at hd
+      exact hd
+    · intro τ hτ i
+      have hd := ((hSol0.hasDeriv_vel (timeOf τ) (htime_mem τ hτ) i).scomp τ (htime_deriv τ)).const_mul
+        ((α : ℂ)⁻¹ * u⁻¹)
+      have hfn : (fun x => (α : ℂ)⁻¹ * u⁻¹ * ((fun s => w₀ s i) ∘ timeOf) x) = fun s => W s i := rfl
+      have hsmul : (α : ℂ)⁻¹ * u⁻¹ * (α⁻¹ • newtonianAccelC 1 (fun _ => m') (z₀ (timeOf τ)) i) =
+          (α : ℂ)⁻¹ * u⁻¹ *
+            (newtonianAccelC 1 (fun _ => m') (z₀ (timeOf τ)) i * ((α⁻¹ : ℝ) : ℂ)) := by
+        rw [Complex.real_smul]
+        ring
+      have hacc : (α : ℂ)⁻¹ * u⁻¹ *
+          (newtonianAccelC 1 (fun _ => m') (z₀ (timeOf τ)) i * ((α⁻¹ : ℝ) : ℂ)) =
+          newtonianAccelC 1 (fun _ => (1 : ℝ)) (Z τ) i := by
+        unfold newtonianAccelC Z
+        simp only [Complex.ofReal_one, one_mul, sum_mul, mul_sum]
+        refine sum_congr rfl fun j hj => ?_
+        have hdiff : u⁻¹ * z₀ (timeOf τ) j - u⁻¹ * z₀ (timeOf τ) i =
+            u⁻¹ * (z₀ (timeOf τ) j - z₀ (timeOf τ) i) := by ring
+        have hnorm : ‖u⁻¹ * (z₀ (timeOf τ) j - z₀ (timeOf τ) i)‖ =
+            r⁻¹ * ‖z₀ (timeOf τ) j - z₀ (timeOf τ) i‖ := by
+          rw [norm_mul, norm_inv]
+        rw [hdiff, hnorm]
+        set d := ‖z₀ (timeOf τ) j - z₀ (timeOf τ) i‖
+        have hd_ne : d ≠ 0 := norm_ne_zero_iff.mpr (sub_ne_zero.mpr fun heq =>
+          (ne_of_mem_erase hj) (hSol0.collisionFree (timeOf τ) (htime_mem τ hτ) heq))
+        have hscale_re : (m' / d ^ 3 : ℝ) * α⁻¹ * α⁻¹ = (1 : ℝ) / (r⁻¹ * d) ^ 3 := by
+          have hα2_inv : α⁻¹ * α⁻¹ = r ^ 3 / m' := by
+            have h1 : (α ^ 2)⁻¹ = (m' / r ^ 3)⁻¹ := congrArg Inv.inv hα_sq
+            rw [inv_div] at h1
+            calc α⁻¹ * α⁻¹ = (α ^ 2)⁻¹ := by ring
+              _ = r ^ 3 / m' := h1
+          calc (m' / d ^ 3 : ℝ) * α⁻¹ * α⁻¹
+            _ = (m' / d ^ 3) * (r ^ 3 / m') := by rw [mul_assoc, hα2_inv]
+            _ = (1 : ℝ) / (r⁻¹ * d) ^ 3 := by field_simp [hm'_pos.ne', hr_pos.ne', hd_ne]
+        have hscale_c : ((m' / d ^ 3 : ℝ) : ℂ) * ((α⁻¹ : ℝ) : ℂ) * (α : ℂ)⁻¹ =
+            ((1 / (r⁻¹ * d) ^ 3 : ℝ) : ℂ) := by
+          rw [← Complex.ofReal_inv]
+          calc ((m' / d ^ 3 : ℝ) : ℂ) * ((α⁻¹ : ℝ) : ℂ) * ((α⁻¹ : ℝ) : ℂ)
+            _ = (((m' / d ^ 3 : ℝ) * α⁻¹ * α⁻¹ : ℝ) : ℂ) := by push_cast; ring
+            _ = ((1 / (r⁻¹ * d) ^ 3 : ℝ) : ℂ) := by rw [hscale_re]
+        calc (α : ℂ)⁻¹ * u⁻¹ * (((m' / d ^ 3 : ℝ) : ℂ) * (z₀ (timeOf τ) j - z₀ (timeOf τ) i) *
+              ((α⁻¹ : ℝ) : ℂ))
+          _ = (((m' / d ^ 3 : ℝ) : ℂ) * ((α⁻¹ : ℝ) : ℂ) * (α : ℂ)⁻¹) *
+              (u⁻¹ * (z₀ (timeOf τ) j - z₀ (timeOf τ) i)) := by ring
+          _ = ((1 / (r⁻¹ * d) ^ 3 : ℝ) : ℂ) * (u⁻¹ * (z₀ (timeOf τ) j - z₀ (timeOf τ) i)) := by
+              rw [hscale_c]
+      rw [hfn, hsmul, hacc] at hd
+      exact hd
+  have hm'_tot_ne : totalMass (fun _ : Fin 4 => m') ≠ 0 :=
+    (totalMass_pos (fun _ : Fin 4 => hm'_pos)).ne'
+  have hcentZ : ∀ τ, centerOfMassC (fun _ => (1 : ℝ)) (Z τ) = 0 := by
+    intro τ
+    have h0 := sum_mass_mul_eq_zero_of_centerOfMassC_zero hm'_tot_ne (hcent0 (timeOf τ))
+    have hm'_c_ne : (m' : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr hm'_pos.ne'
+    have hsum_z0 : (∑ i : Fin 4, z₀ (timeOf τ) i) = 0 := by
+      have hfactor : (∑ i : Fin 4, (m' : ℂ) * z₀ (timeOf τ) i) =
+          (m' : ℂ) * ∑ i : Fin 4, z₀ (timeOf τ) i := (mul_sum _ _ _).symm
+      rw [hfactor] at h0
+      exact (mul_eq_zero.mp h0).resolve_left hm'_c_ne
+    unfold centerOfMassC Z
+    simp only [Complex.ofReal_one, one_mul, ← mul_sum, hsum_z0, mul_zero]
+  have hcentW0 : centerOfMassC (fun _ => (1 : ℝ)) (W 0) = 0 := by
+    have h0 := sum_mass_mul_eq_zero_of_centerOfMassC_zero hm'_tot_ne (hcentw0 (timeOf 0))
+    have hm'_c_ne : (m' : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr hm'_pos.ne'
+    have hsum_w0 : (∑ i : Fin 4, w₀ (timeOf 0) i) = 0 := by
+      have hfactor : (∑ i : Fin 4, (m' : ℂ) * w₀ (timeOf 0) i) =
+          (m' : ℂ) * ∑ i : Fin 4, w₀ (timeOf 0) i := (mul_sum _ _ _).symm
+      rw [hfactor] at h0
+      exact (mul_eq_zero.mp h0).resolve_left hm'_c_ne
+    unfold centerOfMassC W
+    simp only [Complex.ofReal_one, one_mul, ← mul_sum, hsum_w0, mul_zero]
+  rcases hConst1 hConst with ⟨I₁, hI₁⟩
+  have hIZ_const : ∀ τ ∈ Set.Ioo a' b',
+      momentOfInertiaC (fun _ => (1 : ℝ)) (Z τ) = I₁ / (m' * r ^ 2) := by
+    intro τ hτ
+    have hIt : momentOfInertiaC (fun _ => m') (z₀ (timeOf τ)) = I₁ := by
+      rw [hI0_eq (timeOf τ), hI₁ (timeOf τ) (htime_mem τ hτ)]
+    have hc0 : centerOfMassC (fun _ => m') (z₀ (timeOf τ)) = 0 := hcent0 (timeOf τ)
+    dsimp only [momentOfInertiaC] at hIt ⊢
+    rw [hc0] at hIt
+    rw [hcentZ τ]
+    simp only [sub_zero, one_mul] at hIt ⊢
+    have hterm : ∀ i : Fin 4, ‖Z τ i‖ ^ 2 = r⁻¹ ^ 2 * ‖z₀ (timeOf τ) i‖ ^ 2 := fun i => by
+      dsimp [Z]; rw [norm_mul, norm_inv, mul_pow]
+    simp_rw [hterm, ← mul_sum]
+    have hsum_m : (∑ i : Fin 4, m' * ‖z₀ (timeOf τ) i‖ ^ 2) =
+        m' * ∑ i : Fin 4, ‖z₀ (timeOf τ) i‖ ^ 2 := (mul_sum _ _ _).symm
+    rw [hsum_m] at hIt
+    rw [← hIt]
+    field_simp [hm'_pos.ne', hr_pos.ne']
+  have hZ0 : Z 0 = squareConfig := by
+    ext i; dsimp [Z, timeOf]; simp [hz₀_t₀ i, inv_mul_cancel_left₀ hu]
+  -- Step 3: Vanishing of 1st, 2nd, 3rd, and 4th inertia derivatives at τ = 0 forces J = K
+  rcases lagrange_jacobi hSolZ hcentZ with ⟨hIZ', hIZ''⟩
+  have h_rad0 : ∀ τ ∈ Set.Ioo a' b', 2 * ∑ i, (1 : ℝ) * dotC (Z τ i) (W τ i) = 0 := by
+    intro τ hτ
+    have hconst : HasDerivAt (fun _ : ℝ => I₁ / (m' * r ^ 2)) 0 τ := hasDerivAt_const τ _
+    have heq : (fun s => momentOfInertiaC (fun _ => (1 : ℝ)) (Z s)) =ᶠ[nhds τ]
+        fun _ => I₁ / (m' * r ^ 2) :=
+      Filter.eventuallyEq_iff_exists_mem.mpr ⟨Set.Ioo a' b', isOpen_Ioo.mem_nhds hτ, hIZ_const⟩
+    exact (hIZ' τ hτ).unique (hconst.congr_of_eventuallyEq heq)
+  have h_vir0 : 4 * kineticEnergyC (fun _ => (1 : ℝ)) (W 0) -
+      2 * potentialEnergyC 1 (fun _ => (1 : ℝ)) (Z 0) = 0 := by
+    have hconst : HasDerivAt (fun _ : ℝ => (0 : ℝ)) 0 0 := hasDerivAt_const 0 0
+    have heq : (fun s => 2 * ∑ i, (1 : ℝ) * dotC (Z s i) (W s i)) =ᶠ[nhds (0 : ℝ)] fun _ => 0 :=
+      Filter.eventuallyEq_iff_exists_mem.mpr ⟨Set.Ioo a' b', isOpen_Ioo.mem_nhds h0_mem, h_rad0⟩
+    exact (hIZ'' 0 h0_mem).unique (hconst.congr_of_eventuallyEq heq)
+  rcases constant_inertia_potential_derivs_zero (by decide) hSolZ hcentZ hIZ_const with
+    ⟨_, hddU_zero⟩
+  rcases squareVel_surjective hcentW0 with ⟨va, vb, vc, vd, vp, vq, hW0_eq⟩
+  rcases squareI1_I2_eq_mechanical va vb vc vd vp vq with ⟨hm1, hm2⟩
+  rcases squareI3_I4_eq_mechanical va vb vc vd vp vq with ⟨_, hm4⟩
+  have hsI1 : squareI1 va vb vc vd vp vq = 0 := by
+    rw [← hm1, ← hZ0, ← hW0_eq]
+    simpa using h_rad0 0 h0_mem
+  have hsI2 : squareI2 va vb vc vd vp vq = 0 := by
+    rw [← hm2, ← hZ0, ← hW0_eq]; exact h_vir0
+  have hsI4 : squareI4 va vb vc vd vp vq = 0 := by
+    rw [← hm4, ← hZ0, ← hW0_eq, hddU_zero 0 h0_mem, mul_zero]
+  rcases (square_jet_rigidity va vb vc vd vp vq).mp ⟨hsI1, hsI2, hsI4⟩ with
+    ⟨rfl, rfl, rfl, rfl, rfl, hb2⟩
+  -- Step 4: Conclude J = K along Z and invoke relativeEquilibrium_of_J_eq_K
+  have hI_sq : momentOfInertiaC (fun _ => (1 : ℝ)) squareConfig = 4 := by
+    dsimp only [momentOfInertiaC]
+    have hc0 : centerOfMassC (fun _ => (1 : ℝ)) squareConfig = 0 := by
+      unfold centerOfMassC totalMass squareConfig
+      simp_rw [Fin.sum_univ_four]
+      simp
+    rw [hc0]
+    unfold squareConfig
+    rw [Fin.sum_univ_four]
+    simp; norm_num
+  have hI_val : I₁ / (m' * r ^ 2) = 4 := by
+    have h0 := hIZ_const 0 h0_mem; rw [hZ0, hI_sq] at h0; exact h0.symm
+  have hL0 : angularMomentumC (fun _ => (1 : ℝ)) (Z 0) (W 0) = -4 * vb := by
+    rw [hZ0, hW0_eq]
+    unfold angularMomentumC squareConfig squareVel wedgeC
+    rw [Fin.sum_univ_four]; simp; ring
+  have hU0 : potentialEnergyC 1 (fun _ => (1 : ℝ)) (Z 0) = 4 * squareLambda := by
+    have heu := euler_virial_pairing 1 (fun _ => (1 : ℝ)) squareConfig squareConfig_injective
+    have hlhs : (∑ i : Fin 4, (1 : ℝ) *
+        dotC (squareConfig i) (newtonianAccelC 1 (fun _ => (1 : ℝ)) squareConfig i)) =
+        -4 * squareLambda := by
+      simp_rw [square_central_configuration]
+      unfold squareConfig dotC
+      rw [Fin.sum_univ_four]; simp; ring
+    rw [hZ0]; linarith
+  rcases constant_inertia_virial_and_bounds (by decide) hSolZ hcentZ hIZ_const with
+    ⟨_, UZ₀, _, hUZ_const, _, _⟩
+  have hUZ_eq : UZ₀ = 4 * squareLambda := by rw [← hUZ_const 0 h0_mem, hU0]
+  have hREZ : IsRelativeEquilibriumC (fun _ => (1 : ℝ)) a' b' Z := by
+    refine relativeEquilibrium_of_J_eq_K (by decide) hSolZ hcentZ hIZ_const (fun τ hτ => ?_)
+    have hL_eq := angularMomentumC_const hSolZ τ hτ 0 h0_mem
+    rw [hUZ_const τ hτ, hL_eq, hL0, hI_val, hUZ_eq]
+    have hb2' : (-4 * vb) ^ 2 = 16 * squareLambda := by
+      calc (-4 * vb) ^ 2 = 16 * vb ^ 2 := by ring
+        _ = 16 * squareLambda := by rw [hb2]
+    rw [hb2']
+    ring
+  -- Step 5: Transport relative equilibrium from Z back to z₀ and z
+  rcases hREZ with ⟨τ₁, hτ₁, ωZ, hrotZ⟩
+  have hrotZ0 : ∀ τ ∈ Set.Ioo a' b', ∀ i,
+      Z τ i = Complex.exp (((ωZ * τ : ℝ) : ℂ) * Complex.I) * Z 0 i := by
+    intro τ hτ i
+    have h1 := hrotZ τ hτ i
+    have h2 := hrotZ 0 h0_mem i
+    rw [hcentZ τ, hcentZ τ₁, sub_zero, sub_zero] at h1
+    rw [hcentZ 0, hcentZ τ₁, sub_zero, sub_zero] at h2
+    have hexp : (((ωZ * (τ - τ₁) : ℝ) : ℂ) * Complex.I) =
+        (((ωZ * τ : ℝ) : ℂ) * Complex.I + ((ωZ * (0 - τ₁) : ℝ) : ℂ) * Complex.I) := by
+      push_cast; ring
+    calc Z τ i
+      _ = Complex.exp (((ωZ * (τ - τ₁) : ℝ) : ℂ) * Complex.I) * Z τ₁ i := h1
+      _ = Complex.exp (((ωZ * τ : ℝ) : ℂ) * Complex.I +
+            ((ωZ * (0 - τ₁) : ℝ) : ℂ) * Complex.I) * Z τ₁ i := by rw [hexp]
+      _ = Complex.exp (((ωZ * τ : ℝ) : ℂ) * Complex.I) *
+            (Complex.exp (((ωZ * (0 - τ₁) : ℝ) : ℂ) * Complex.I) * Z τ₁ i) := by
+          rw [Complex.exp_add, mul_assoc]
+      _ = Complex.exp (((ωZ * τ : ℝ) : ℂ) * Complex.I) * Z 0 i := by rw [← h2]
+  have hRE0 : IsRelativeEquilibriumC (fun _ => m') a b z₀ := by
+    refine ⟨t₀, ht₀, ωZ * α, fun t ht i => ?_⟩
+    rw [hcent0 t, hcent0 t₀, sub_zero, sub_zero]
+    let τ : ℝ := (t - t₀) * α
+    have hτ_mem : τ ∈ Set.Ioo a' b' := by
+      dsimp [τ, a', b']
+      exact ⟨mul_lt_mul_of_pos_right (by linarith [ht.1]) hα_pos,
+             mul_lt_mul_of_pos_right (by linarith [ht.2]) hα_pos⟩
+    have htime_inv : timeOf τ = t := by
+      dsimp [timeOf, τ]; field_simp [hα_pos.ne']; ring
+    have hz_rel : z₀ t i = u * Z τ i := by
+      dsimp [Z]; rw [htime_inv, mul_inv_cancel_left₀ hu]
+    have hz0_rel : z₀ t₀ i = u * Z 0 i := by
+      dsimp [Z, timeOf]; simp [mul_inv_cancel_left₀ hu]
+    rw [hz_rel, hz0_rel, hrotZ0 τ hτ_mem i]
+    have hexp_eq : ωZ * τ = ωZ * α * (t - t₀) := by dsimp [τ]; ring
+    rw [hexp_eq]
+    ring
+  exact hRE_G.mp (hRE_cm.mp hRE0)
+
+/-- **Euclidean `ℝ²` End-to-End Trajectory Rigidity Through Any Square (`manuscript/main.tex` L265–272):**
+Any collision-free planar Newtonian solution in `Plane = ℝ²` with four identical positive masses
+(`G > 0`, `m₀ > 0`) and constant moment of inertia on `(a, b)` that passes through a square
+configuration of any positive radius `r > 0`, orientation `θ`, and center-of-mass position at some
+`t₀ ∈ Ioo a b` is a uniform `SO(2)` relative equilibrium across `(a, b)`. -/
+theorem constant_inertia_through_square_is_relative_equilibrium
+    {G m₀ a b : ℝ} {q v : ℝ → Fin 4 → Plane} {t₀ r θ : ℝ}
+    (hSol : IsNewtonianSolution G (fun _ => m₀) a b q v)
+    (hConst : HasConstantMomentOfInertia (fun _ => m₀) a b q)
+    (ht₀ : t₀ ∈ Set.Ioo a b) (hr : 0 < r)
+    (hsq_pos : ∀ i : Fin 4, q t₀ i - centerOfMass (fun _ => m₀) (q t₀) =
+      r • rot2D θ (planeEquivComplex.symm (squareConfig i))) :
+    IsRelativeEquilibrium (fun _ => m₀) a b q := by
+  let Ψ := planeEquivComplex.toContinuousLinearEquiv
+  let z : ℝ → Fin 4 → ℂ := fun t i => planeEquivComplex (q t i)
+  let w : ℝ → Fin 4 → ℂ := fun t i => planeEquivComplex (v t i)
+  have hSolC : IsNewtonianSolutionC G (fun _ => m₀) a b z w := by
+    refine ⟨hSol.hab, hSol.hG, hSol.hm, ?_, ?_, ?_⟩
+    · intro t ht i j hij
+      exact hSol.collisionFree t ht (planeEquivComplex.injective hij)
+    · intro t ht i
+      exact ContinuousLinearMap.hasFDerivAt (Ψ : Plane →L[ℝ] ℂ) |>.comp_hasDerivAt t
+        (hSol.hasDeriv_pos t ht i)
+    · intro t ht i
+      have hd := ContinuousLinearMap.hasFDerivAt (Ψ : Plane →L[ℝ] ℂ) |>.comp_hasDerivAt t
+        (hSol.hasDeriv_vel t ht i)
+      have hacc : (Ψ : Plane →L[ℝ] ℂ) (newtonianAccel G (fun _ => m₀) (q t) i) =
+          newtonianAccelC G (fun _ => m₀) (z t) i :=
+        planeEquivComplex_newtonianAccel G (fun _ => m₀) (q t) i
+      rw [← hacc]
+      exact hd
+  have hConstC : HasConstantMomentOfInertiaC (fun _ => m₀) a b z := by
+    rcases hConst with ⟨I₀, hI₀⟩
+    exact ⟨I₀, fun t ht => by simpa [z, planeEquivComplex_momentOfInertia] using hI₀ t ht⟩
+  let u : ℂ := (r : ℂ) * Complex.exp ((θ : ℂ) * Complex.I)
+  have hu : u ≠ 0 := mul_ne_zero (Complex.ofReal_ne_zero.mpr hr.ne') (Complex.exp_ne_zero _)
+  have hsqC : ∀ i : Fin 4, z t₀ i - centerOfMassC (fun _ => m₀) (z t₀) = u * squareConfig i := by
+    intro i
+    have hstep := congrArg planeEquivComplex (hsq_pos i)
+    rw [map_sub, planeEquivComplex_centerOfMass, planeEquivComplex_smul_eq_mul,
+        planeEquivComplex_rot2D, planeEquivComplex.apply_symm_apply] at hstep
+    simpa [z, u, mul_assoc] using hstep
+  rcases constant_inertia_through_square_is_relative_equilibriumC hSolC hConstC ht₀ hu hsqC with
+    ⟨t₁, ht₁, ω, hREC⟩
+  refine ⟨t₁, ht₁, ω, fun t ht i => ?_⟩
+  apply planeEquivComplex.injective
+  simpa [map_sub, planeEquivComplex_centerOfMass, planeEquivComplex_rot2D, z] using hREC t ht i
 
 /-! ## 3. Symplectic 2D Isotropicity & Bipartite Double-Cover Equal-Mass Theorem -/
 
@@ -597,9 +994,9 @@ theorem doublePair_orthog_iff {m : Fin 4 → ℝ} (hm : ∀ i, 0 < m i) :
     rw [hcalc, div_eq_zero_iff, sub_eq_zero]
     exact ⟨fun h => h.resolve_right hM_ne, fun h => Or.inl h⟩
 
-/-- Adjacency on the 6-vertex conjugation double cover `Bool × Fin 3`: an edge joins opposite
-planes (`x.1 ≠ y.1`) at distinct orthogonal double-pair types (`adj x.2 y.2`). -/
-def doubleCoverAdj (adj : Fin 3 → Fin 3 → Prop) (x y : Bool × Fin 3) : Prop :=
+/-- Adjacency on a conjugation double cover `Bool × α`: an edge joins opposite
+planes (`x.1 ≠ y.1`) at `adj`-incident base points (`adj x.2 y.2`). -/
+def doubleCoverAdj {α : Type*} (adj : α → α → Prop) (x y : Bool × α) : Prop :=
   x.1 ≠ y.1 ∧ adj x.2 y.2
 
 /-- **Bipartite Double-Cover Disconnection Lemma (`manuscript/main.tex` L4126–4136):**
@@ -671,7 +1068,7 @@ theorem bipartite_double_cover_no_conjugate_path
   dsimp only [liftCol] at heq
   cases x.1 <;> cases col x.2 <;> simp at heq
 
-/-- **Surface Pairing Divisor Forces Equal Masses (`manuscript/main.tex` L4137–4143):**
+/-- **Surface Pairing Divisor Forces Equal Masses (`manuscript/main.tex` L4151–4158):**
 For positive masses `m : Fin 4 → ℝ`, if a nonempty conjugation-invariant subset `D ⊆ Bool × Fin 3`
 of the double-pair pairing groups is connected via `m`-orthogonal incidences across opposite
 circular planes, then `m 0 = m 1 ∧ m 1 = m 2 ∧ m 2 = m 3`. -/
@@ -721,6 +1118,114 @@ theorem surface_divisor_forces_equal_masses {m : Fin 4 → ℝ} (hm : ∀ i, 0 <
     linear_combination heq3
   have h12 : m 1 = m 2 := by nlinarith
   exact ⟨h01, h12, h23_eq⟩
+
+/-- All 7 multi-edge projective coincidence types in a circular plane (`manuscript/main.tex`
+L4115–4121): `Sum.inl i` (`i : Fin 4`) represents the 4 triple coincidences (singleton `{i}`),
+and `Sum.inr p` (`p : Fin 3`) represents the 3 disjoint-pair coincidences (`doublePairSet p`). -/
+abbrev CircularMultiEdge := Fin 4 ⊕ Fin 3
+
+/-- Canonical nonempty proper label subset representing each of the 7 circular multi-edge points. -/
+def circularMultiEdgeSet : CircularMultiEdge → Finset (Fin 4)
+  | Sum.inl i => {i}
+  | Sum.inr p => doublePairSet p
+
+lemma circularMultiEdgeSet_nonempty_proper (c : CircularMultiEdge) :
+    (circularMultiEdgeSet c).Nonempty ∧ circularMultiEdgeSet c ≠ univ := by
+  cases c with
+  | inl i =>
+    refine ⟨singleton_nonempty i, fun h => ?_⟩
+    have hcard := congrArg Finset.card h
+    simp [circularMultiEdgeSet] at hcard
+  | inr p =>
+    fin_cases p <;> decide
+
+/-- **Full 7-Point (14-Vertex Double Cover) Circular Pairing Divisor Theorem
+(`manuscript/main.tex` L4123–4158):**
+On the 14-vertex conjugation double cover `Bool × CircularMultiEdge` of all 7 multi-edge points
+(4 singletons + 3 double-pairs), any nonempty conjugation-invariant subset `D` connected via
+`m`-orthogonal opposite-plane incidences contains no singletons (by `singleton_ind_not_orthogonal`)
+and forces `m 0 = m 1 ∧ m 1 = m 2 ∧ m 2 = m 3`. -/
+theorem seven_point_divisor_forces_equal_masses {m : Fin 4 → ℝ} (hm : ∀ i, 0 < m i)
+    {D : Set (Bool × CircularMultiEdge)}
+    (hne : D.Nonempty)
+    (hconj : ∀ x ∈ D, (!x.1, x.2) ∈ D)
+    (hconn : ∀ x ∈ D, ∀ y ∈ D, Relation.ReflTransGen
+      (doubleCoverAdj (fun c₁ c₂ => c₁ ≠ c₂ ∧
+        massInner m (massCenteredInd m (circularMultiEdgeSet c₁))
+          (massCenteredInd m (circularMultiEdgeSet c₂)) = 0)) x y) :
+    (∀ b i, (b, Sum.inl i) ∉ D) ∧ (m 0 = m 1 ∧ m 1 = m 2 ∧ m 2 = m 3) := by
+  let rel := doubleCoverAdj (fun c₁ c₂ => c₁ ≠ c₂ ∧
+    massInner m (massCenteredInd m (circularMultiEdgeSet c₁))
+      (massCenteredInd m (circularMultiEdgeSet c₂)) = 0)
+  have hno_step_from_singleton : ∀ (b : Bool) (i : Fin 4) (y : Bool × CircularMultiEdge),
+      ¬ rel (b, Sum.inl i) y := by
+    rintro b i ⟨by', cy⟩ ⟨_, _, horth⟩
+    rcases circularMultiEdgeSet_nonempty_proper cy with ⟨hcy_ne, hcy_pr⟩
+    exact singleton_ind_not_orthogonal hm i hcy_ne hcy_pr horth
+  have hsingleton_stuck_aux : ∀ (x y : Bool × CircularMultiEdge),
+      Relation.ReflTransGen rel x y → ∀ (b : Bool) (i : Fin 4),
+        x = (b, Sum.inl i) → y = (b, Sum.inl i) := by
+    intro x y hp
+    induction hp using Relation.ReflTransGen.head_induction_on with
+    | refl => intro b i hx; exact hx
+    | @head a c hac _ _ =>
+      intro b i ha
+      subst ha
+      exact False.elim (hno_step_from_singleton b i c hac)
+  have hno_sing : ∀ b i, (b, Sum.inl i) ∉ D := by
+    intro b i hmem
+    have hpath := hconn (b, Sum.inl i) hmem (!b, Sum.inl i) (hconj _ hmem)
+    have heq := hsingleton_stuck_aux (b, Sum.inl i) (!b, Sum.inl i) hpath b i rfl
+    cases b <;> simp at heq
+  -- Project D onto D' ⊆ Bool × Fin 3
+  let D' : Set (Bool × Fin 3) := { x | (x.1, Sum.inr x.2) ∈ D }
+  have hD'_ne : D'.Nonempty := by
+    rcases hne with ⟨⟨b, c⟩, hmem⟩
+    cases c with
+    | inl i => exact False.elim (hno_sing b i hmem)
+    | inr p => exact ⟨(b, p), hmem⟩
+  have hD'_conj : ∀ x ∈ D', (!x.1, x.2) ∈ D' := fun x hx => hconj (x.1, Sum.inr x.2) hx
+  have hpath_proj : ∀ (u v : Bool × CircularMultiEdge),
+      Relation.ReflTransGen rel u v →
+      ∀ (bu bv : Bool) (pu pv : Fin 3),
+        u = (bu, Sum.inr pu) → v = (bv, Sum.inr pv) →
+        Relation.ReflTransGen
+          (doubleCoverAdj (fun a b => a ≠ b ∧
+            massInner m (massCenteredInd m (doublePairSet a))
+              (massCenteredInd m (doublePairSet b)) = 0)) (bu, pu) (bv, pv) := by
+    intro u v hp
+    induction hp with
+    | refl =>
+      intro bu bv pu pv hu hv
+      have h1 : (bu, Sum.inr pu) = (bv, Sum.inr pv) := hu.symm.trans hv
+      injection h1 with hb hsum
+      injection hsum with hp_eq
+      subst hb; subst hp_eq
+      exact Relation.ReflTransGen.refl
+    | @tail w z _ hwz ih =>
+      intro bu bv pu pv hu hz
+      rcases w with ⟨bw, cw⟩
+      cases cw with
+      | inl i =>
+        rcases hwz with ⟨_, _, horth⟩
+        have horth_sym : massInner m (massCenteredInd m {i})
+            (massCenteredInd m (circularMultiEdgeSet z.2)) = 0 := horth
+        rcases circularMultiEdgeSet_nonempty_proper z.2 with ⟨hz_ne, hz_pr⟩
+        exact False.elim (singleton_ind_not_orthogonal hm i hz_ne hz_pr horth_sym)
+      | inr pw =>
+        have ih_step := ih bu bw pu pw hu rfl
+        subst hz
+        rcases hwz with ⟨hbool, hne_c, horth⟩
+        have hne_p : pw ≠ pv := fun heq => hne_c (by rw [heq])
+        exact Relation.ReflTransGen.tail ih_step ⟨hbool, hne_p, horth⟩
+  have hD'_conn : ∀ x ∈ D', ∀ y ∈ D',
+      Relation.ReflTransGen
+        (doubleCoverAdj (fun a b => a ≠ b ∧
+          massInner m (massCenteredInd m (doublePairSet a))
+            (massCenteredInd m (doublePairSet b)) = 0)) x y :=
+    fun x hx y hy => hpath_proj (x.1, Sum.inr x.2) (y.1, Sum.inr y.2)
+      (hconn _ hx _ hy) x.1 y.1 x.2 y.2 rfl rfl
+  exact ⟨hno_sing, surface_divisor_forces_equal_masses hm hD'_ne hD'_conj hD'_conn⟩
 
 /-! ## 4. Equal-Mass Curve (`d = 1`) Sign Contradiction & Finite-Triangle Profiles -/
 
@@ -815,6 +1320,58 @@ theorem equal_mass_curve_r4_contradiction
       mul_neg_of_pos_of_neg hr_pos hq_neg
     linarith
   linarith
+
+/-- Symmetric binary-index deduction (`manuscript/main.tex` L27381–27416):
+At a coincident-center pole with indices `1 - θ` and `1 + θ` (`θ ∈ (3/4, 1)`), the two binary
+Kepler relations `Tsq = -(1 - θ)² r_*³ / 2 = -(1 + θ)² b_*³ / 2` automatically force `b_* < r_*`. -/
+lemma b_star_lt_r_star_of_coincident_indices {θ r_star b_star Tsq : ℝ}
+    (hθ_lo : 3 / 4 < θ) (hθ_hi : θ < 1)
+    (hb_pos : 0 < b_star) (hr_pos : 0 < r_star)
+    (hTsq_b : Tsq = -(1 + θ) ^ 2 * b_star ^ 3 / 2)
+    (hTsq_r : Tsq = -(1 - θ) ^ 2 * r_star ^ 3 / 2) :
+    b_star < r_star := by
+  have heq : (1 - θ) ^ 2 * r_star ^ 3 = (1 + θ) ^ 2 * b_star ^ 3 := by
+    linarith [hTsq_b, hTsq_r]
+  have hcoeff_lt : (1 - θ) ^ 2 < (1 + θ) ^ 2 := by nlinarith
+  have hb3_pos : 0 < b_star ^ 3 := pow_pos hb_pos 3
+  have h_lt_cube : (1 - θ) ^ 2 * b_star ^ 3 < (1 - θ) ^ 2 * r_star ^ 3 := by
+    calc (1 - θ) ^ 2 * b_star ^ 3 < (1 + θ) ^ 2 * b_star ^ 3 :=
+          mul_lt_mul_of_pos_right hcoeff_lt hb3_pos
+      _ = (1 - θ) ^ 2 * r_star ^ 3 := heq.symm
+  have h1m_pos : 0 < (1 - θ) ^ 2 := sq_pos_of_pos (by linarith)
+  have hcube : b_star ^ 3 < r_star ^ 3 := lt_of_mul_lt_mul_left h_lt_cube h1m_pos.le
+  by_contra hge
+  have hle : r_star ≤ b_star := not_lt.mp hge
+  have hle3 : r_star ^ 3 ≤ b_star ^ 3 := by
+    have hid : b_star ^ 3 - r_star ^ 3 =
+        (b_star - r_star) * (b_star ^ 2 + b_star * r_star + r_star ^ 2) := by ring
+    have hnn : 0 ≤ (b_star - r_star) * (b_star ^ 2 + b_star * r_star + r_star ^ 2) :=
+      mul_nonneg (sub_nonneg.mpr hle) (by positivity)
+    linarith
+  linarith
+
+/-- Coincident-center `r₄` contradiction deriving `b_* < r_*` directly from both binary-index
+equations (`manuscript/main.tex` L27381–27470). -/
+theorem equal_mass_curve_r4_contradiction_from_indices
+    {θ r_star b_star Tsq r₄ b₄ : ℝ}
+    (hθ_lo : 3 / 4 < θ) (hθ_hi : θ < 1)
+    (hb_pos : 0 < b_star) (hr_pos : 0 < r_star)
+    (hTsq_b : Tsq = -(1 + θ) ^ 2 * b_star ^ 3 / 2)
+    (hTsq_r : Tsq = -(1 - θ) ^ 2 * r_star ^ 3 / 2)
+    (h_cons_I : 2 * r_star * r₄ + 2 * b_star * b₄ =
+      -16 * Tsq ^ 2 / ((2 - θ) ^ 2 * (2 + θ) ^ 2))
+    (h_cons_U : r₄ / r_star ^ 2 + b₄ / b_star ^ 2 =
+      4 * Tsq * (((2 - θ) ^ 2)⁻¹ + ((2 + θ) ^ 2)⁻¹))
+    (h_newton_r4 :
+      let A₂ := (2 - θ) ^ 2
+      let B₂ := (2 + θ) ^ 2
+      let ν := 1 - θ
+      let E := -8 * Tsq * (A₂⁻¹ + 3 * B₂⁻¹) / r_star ^ 2
+      r₄ = r_star * (Tsq * E * (4 - 2 * ν) / (4 * (16 - ν ^ 2))) / 2) :
+    False :=
+  equal_mass_curve_r4_contradiction hθ_lo hθ_hi hb_pos
+    (b_star_lt_r_star_of_coincident_indices hθ_lo hθ_hi hb_pos hr_pos hTsq_b hTsq_r)
+    hTsq_b h_cons_I h_cons_U h_newton_r4
 
 /-- **Finite-Triangle Distinct-Cube Clearing Identity (`saari_equal_mass.tex` L4280–4283):**
 For any `z₁ + z₂ + z₃ = 0` over a commutative ring `R`, with `kᵢ = zᵢ³`,
@@ -976,5 +1533,46 @@ theorem finite_triangle_cubic_root_exclusion
   have hdiv_gt_2 : 2 < ‖∑ i, lam i ^ 3‖ / ‖∑ i, lam i‖ :=
     (lt_div_iff₀ hsum_pos).mpr hcube_gt_2
   linarith
+
+/-- **Complex-Equation Finite-Triangle Cubic-Root (`q = 0`) Exclusion
+(`saari_equal_mass.tex` L4370–4410):**
+Directly takes the paper's exact complex Puiseux identities `K = (3/4) (∑ λᵢ)²`,
+`(∑ λᵢ³) / (∑ λᵢ) = 1 + (2/7)(1 - J/K)` in `ℂ`, physical nonrigid range `0 ≤ J < K` with
+`54 ≤ K`, and the pre-rescaling `a = 0 → J / K = 9 / 2` obstruction, deriving `a ≠ 0` and all
+norm bounds inside Lean without pre-taking norms. -/
+theorem finite_triangle_cubic_root_exclusion_complex
+    {J K ρ : ℝ} {a : ℂ} {x lam : Fin 3 → ℂ}
+    (hJ_nn : 0 ≤ J) (hJK_lt : J < K) (hK54 : 54 ≤ K)
+    (hρ_pos : 0 < ρ)
+    (ha_zero_obs : a = 0 → J / K = 9 / 2)
+    (hx_norm : ∀ i, ‖x i‖ = ρ)
+    (hx_sep : ∀ i j, i ≠ j → ‖x i - x j‖ = Real.sqrt 3 * ρ)
+    (hlam_sq : ∀ i, lam i ^ 2 * (a - x i) = a)
+    (hK_complex : (K : ℂ) = (3 / 4 : ℂ) * (∑ i, lam i) ^ 2)
+    (hratio_complex :
+      (∑ i, lam i ^ 3) / (∑ i, lam i) = ((1 + (2 / 7 : ℝ) * (1 - J / K) : ℝ) : ℂ)) :
+    False := by
+  have hK_pos : 0 < K := by linarith
+  have ha_ne : a ≠ 0 := by
+    intro ha0
+    have h92 := ha_zero_obs ha0
+    have hlt1 : J / K < 1 := (div_lt_one hK_pos).mpr hJK_lt
+    linarith
+  have hK_sum : K ≤ (3 / 4 : ℝ) * ‖∑ i, lam i‖ ^ 2 := by
+    have hnorm := congrArg norm hK_complex
+    have hnorm_K : ‖(K : ℂ)‖ = K := by
+      rw [Complex.norm_real, Real.norm_of_nonneg hK_pos.le]
+    have hnorm_34 : ‖(3 / 4 : ℂ)‖ = (3 / 4 : ℝ) := by norm_num
+    rw [hnorm_K, norm_mul, hnorm_34, norm_pow] at hnorm
+    linarith
+  have hratio_norm : ‖∑ i, lam i ^ 3‖ / ‖∑ i, lam i‖ = 1 + (2 / 7 : ℝ) * (1 - J / K) := by
+    have hnorm := congrArg norm hratio_complex
+    have hrhs_pos : 0 ≤ 1 + (2 / 7 : ℝ) * (1 - J / K) := by
+      have hle1 : J / K ≤ 1 := (div_le_one hK_pos).mpr hJK_lt.le
+      linarith
+    rw [norm_div, Complex.norm_real, Real.norm_of_nonneg hrhs_pos] at hnorm
+    exact hnorm
+  exact finite_triangle_cubic_root_exclusion hJ_nn hK54 hρ_pos ha_ne hx_norm hx_sep
+    hlam_sq hK_sum hratio_norm
 
 end Saari

@@ -3,6 +3,7 @@ import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 import Mathlib.Analysis.Calculus.Deriv.Basic
 import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Analysis.Calculus.ContDiff.Basic
+import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 
 /-!
 # Canonical Lean 4 Definitions for the Planar Newtonian Saari Problem
@@ -114,6 +115,70 @@ def SaariPlanarFourEqualMass : Prop :=
     IsNewtonianSolution G (fun _ => m₀) a b q v →
     HasConstantMomentOfInertia (fun _ => m₀) a b q →
     IsRelativeEquilibrium (fun _ => m₀) a b q
+
+/-! ## Complete Global-Time (`ℝ`) Formulation & Uniform Finite Derivative Cutoff -/
+
+/-- A complete collision-free Newtonian `n`-body trajectory `(q, v)` defined for all `t : ℝ`
+(`saari_equal_mass.tex` L78–80). -/
+structure IsNewtonianSolutionGlobal {n : ℕ} (G : ℝ) (m : Fin n → ℝ)
+    (q v : ℝ → Fin n → Plane) : Prop where
+  hG : 0 < G
+  hm : ∀ i, 0 < m i
+  collisionFree : ∀ t : ℝ, Function.Injective (q t)
+  hasDeriv_pos : ∀ (t : ℝ) (i : Fin n), HasDerivAt (fun s => q s i) (v t i) t
+  hasDeriv_vel : ∀ (t : ℝ) (i : Fin n), HasDerivAt (fun s => v s i) (newtonianAccel G m (q t) i) t
+
+/-- Constant moment of inertia about the center of mass for all `t : ℝ`. -/
+def HasConstantMomentOfInertiaGlobal {n : ℕ} (m : Fin n → ℝ)
+    (q : ℝ → Fin n → Plane) : Prop :=
+  ∃ I₀ : ℝ, ∀ t : ℝ, momentOfInertia m (q t) = I₀
+
+/-- Global planar relative equilibrium on `ℝ` with nonvanishing angular speed `ω ≠ 0` and explicit
+uniform linear center-of-mass motion `c(q t) = c(q 0) + t • c(v 0)`. -/
+def IsRelativeEquilibriumGlobal {n : ℕ} (m : Fin n → ℝ)
+    (q v : ℝ → Fin n → Plane) : Prop :=
+  (∀ t : ℝ, centerOfMass m (q t) = centerOfMass m (q 0) + t • centerOfMass m (v 0)) ∧
+  ∃ ω : ℝ, ω ≠ 0 ∧ ∀ (t : ℝ) (i : Fin n),
+    q t i - centerOfMass m (q t) = rot2D (ω * t) (q 0 i - centerOfMass m (q 0))
+
+/-- Global-time (`t ∈ ℝ`) statement of the planar Newtonian Saari conjecture. -/
+def SaariConjecturePlanarGlobal (n : ℕ) : Prop :=
+  ∀ (G : ℝ) (m : Fin n → ℝ) (q v : ℝ → Fin n → Plane),
+    IsNewtonianSolutionGlobal G m q v →
+    HasConstantMomentOfInertiaGlobal m q →
+    IsRelativeEquilibriumGlobal m q v
+
+/-- Global-time (`t ∈ ℝ`) planar four-equal-mass theorem (`saari_equal_mass.tex` L78–87). -/
+def SaariPlanarFourEqualMassGlobal : Prop :=
+  ∀ (G m₀ : ℝ) (q v : ℝ → Fin 4 → Plane),
+    IsNewtonianSolutionGlobal G (fun _ => m₀) q v →
+    HasConstantMomentOfInertiaGlobal (fun _ => m₀) q →
+    IsRelativeEquilibriumGlobal (fun _ => m₀) q v
+
+/-- Vanishing of the first `N` time derivatives `I'(t₀) = ⋯ = I⁽ᴺ⁾(t₀) = 0` of the center-of-mass
+moment of inertia at a single instant `t₀` (`manuscript/main.tex` L98–104). -/
+def HasVanishingInertiaJet {n : ℕ} (m : Fin n → ℝ) (N : ℕ) (t₀ : ℝ)
+    (q : ℝ → Fin n → Plane) : Prop :=
+  ∀ k : ℕ, 1 ≤ k → k ≤ N → iteratedDeriv k (fun s => momentOfInertia m (q s)) t₀ = 0
+
+/-- `N` is a uniform single-instant derivative-test order for the planar `n`-body Saari problem if
+vanishing of `I'(t₀), …, I⁽ᴺ⁾(t₀)` at one collision-free instant forces relative equilibrium for
+every positive mass vector (`manuscript/main.tex` L98–101). -/
+def IsUniformInertiaJetOrder (n N : ℕ) : Prop :=
+  ∀ (G : ℝ) (m : Fin n → ℝ) (a b : ℝ) (q v : ℝ → Fin n → Plane),
+    IsNewtonianSolution G m a b q v →
+    (∃ t₀ ∈ Ioo a b, HasVanishingInertiaJet m N t₀ q) →
+    IsRelativeEquilibrium m a b q
+
+/-- **Corollary (`manuscript/main.tex` L98–107, Uniform Derivative Test):**
+There exists a least order `N_*` with `14 ≤ N_* ≤ 2^18 * 81^17` such that vanishing of the first
+`N_*` inertia derivatives at one collision-free instant forces a relative equilibrium for all
+positive four-body mass vectors. -/
+def SaariUniformJetCutoffFourBody : Prop :=
+  ∃ N_star : ℕ,
+    IsUniformInertiaJetOrder 4 N_star ∧
+    (∀ M : ℕ, M < N_star → ¬ IsUniformInertiaJetOrder 4 M) ∧
+    14 ≤ N_star ∧ N_star ≤ 2 ^ 18 * 81 ^ 17
 
 /-! ## Complex Plane `ℂ` Formulation and Isometric Equivalence -/
 

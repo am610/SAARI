@@ -2,7 +2,7 @@
 
 **Repository:** `/home/pcao3/SAARI`  
 **Toolchain:** `leanprover/lean4:v4.33.1` + Mathlib `v4.33.1` (`0df444a360eaa60ab8c11dca51a86af692955474`)  
-**Lean Build Status:** **PASS** (`2,881` lines across 6 files, `0` errors, `0` warnings, `0` `sorry`, `0` custom `axiom`s)  
+**Lean Build Status:** **PASS** (`4,370` lines across 6 files, `0` errors, `0` warnings, `0` `sorry`, `0` custom `axiom`s)  
 **Computational Certificate Status:** **PASS** (`61/61` unit tests across `10` test modules + characteristic-zero resultant, Singular elimination, and `flint.arb` ball/Krawczyk verifiers replayed with `0` discrepancies)
 
 ---
@@ -49,13 +49,13 @@ Furthermore, `planeEquivComplex : Plane ≃ₗᵢ[ℝ] ℂ` establishes an expli
 
 | File | Lines | `sorry` | Custom Axioms | Verification Status & Scope |
 |---|---:|---:|---:|---|
-| `lean/Saari/Definitions.lean` | 289 | 0 | 0 | **Unconditional:** Audited `Plane = ℝ²` & `ℂ` definitions, `planeEquivComplex`, `saariConjecturePlanar_iff_complex` |
-| `lean/Saari/Conservation.lean` | 888 | 0 | 0 | **Unconditional:** Force antisymmetry, center-of-mass reduction, angular momentum & energy conservation, Euler virial pairing, Lagrange–Jacobi, constant-$I$ virial & collision bounds, Sundman inequality, $J = K$ rigidity, sharp bound $K = I U^2 \ge 54$ |
+| `lean/Saari/Definitions.lean` | 354 | 0 | 0 | **Unconditional:** Audited local `(a, b)` & global `ℝ` `Plane = ℝ²` & `ℂ` definitions, `SaariUniformJetCutoffFourBody`, `planeEquivComplex`, `saariConjecturePlanar_iff_complex` |
+| `lean/Saari/Conservation.lean` | 1,339 | 0 | 0 | **Unconditional:** Force antisymmetry, `unit_gravity_reduction`, center-of-mass reduction, angular momentum & energy conservation, Euler virial pairing, Lagrange–Jacobi, constant-$I$ virial & collision bounds, `HasDerivAt` links for $U', U''$, Sundman inequality, $J = K$ rigidity, $K = I U^2 \ge 54$, global `ℝ` gluing (`saariConjecturePlanar_imp_global`) |
 | `lean/Saari/DimensionZero.lean` | 417 | 0 | 0 | **Unconditional:** Weighted single-body & pairwise Lagrange identities, planar orthogonal decomposition, complete trig-free proof of `relativeEquilibrium_of_constant_distances` ($d = 0$, all $n \ge 2$, all $m_i > 0$) |
-| `lean/Saari/AlgebraicPillars.lean` | 980 | 0 | 0 | **Unconditional:** Planar 4-body Gram odd-cubic identity & rational square obstruction ($d = 3, 2$), square central configuration & 4th-derivative SOS velocity rigidity + stretching counterexample, 2D symplectic isotropicity, singleton non-orthogonality & bipartite double-cover equal-mass forcing ($d = 2$), equal-mass $d = 1$ 4th-order $r_4$ sign contradiction, finite-triangle clearing identities & $q = 0$ exclusion |
-| `lean/Saari/Spine.lean` | 278 | 0 | 0 | **Conditional reduction:** Unit-gravity scaling (`G > 0` $\to$ `G = 1`), `EqualMassPositiveDimClosure`, `FourBodyPositiveDimClosure`, top-level reductions `saari_planar_four_equal_mass_of_positive_dim` and `saari_planar_four_body_of_positive_dim` |
-| `lean/Saari.lean` | 29 | 0 | 0 | Root umbrella module importing all five modules |
-| **Total** | **2,881** | **0** | **0** | **100% clean build (`lake build`, 0 warnings)** |
+| `lean/Saari/AlgebraicPillars.lean` | 1,578 | 0 | 0 | **Unconditional:** Planar 4-body Gram odd-cubic identity & rational square obstruction ($d = 3, 2$), square central configuration, `HasDerivAt` 4th-derivative bridge & full trajectory rigidity (`constant_inertia_through_square_is_relative_equilibrium`), 2D symplectic isotropicity, full 14-vertex 7-point circular pairing divisor equal-mass theorem (`seven_point_divisor_forces_equal_masses`), equal-mass $d = 1$ index bound & $r_4$ sign contradiction, complex-equation finite-triangle $q = 0$ exclusion |
+| `lean/Saari/Spine.lean` | 643 | 0 | 0 | **Unconditional Zariski $d \le 0$ + Conditional $d \in \{1,2,3\}$ reduction:** `sqDistVanishingIdeal`, `sqDistZariskiDim`, unconditional `sqDistZariskiDim_le_zero_imp_constant_distances`, local & global reductions (`saari_planar_four_equal_mass_of_positive_dim`, `saari_planar_four_body_of_positive_dim`, `saari_planar_four_body_global_of_positive_dim`), and `saari_uniform_jet_cutoff_of_positive_dim` ($14 \le N_* \le 2^{18} 81^{17}$) |
+| `lean/Saari.lean` | 39 | 0 | 0 | Root umbrella module importing all five modules |
+| **Total** | **4,370** | **0** | **0** | **100% clean build (`lake build`, 0 warnings)** |
 
 ### 3.2 Key Kernel-Verified Theorems (`0 sorry`)
 

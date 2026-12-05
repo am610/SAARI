@@ -12,16 +12,24 @@ LEAN_SOURCES := $(LEAN_DIR)/Saari.lean $(wildcard $(LEAN_DIR)/Saari/*.lean)
 
 THEOREMS := \
 	Saari.saariConjecturePlanar_iff_complex \
+	Saari.saariConjecturePlanar_imp_global \
+	Saari.constant_inertia_potential_derivs_zero \
 	Saari.relativeEquilibrium_of_J_eq_K \
 	Saari.equal_mass_K_ge_54 \
 	Saari.relativeEquilibrium_of_constant_distances \
 	Saari.planarGram_square_obstruction \
 	Saari.square_jet_rigidity \
+	Saari.constant_inertia_through_square_is_relative_equilibrium \
 	Saari.surface_divisor_forces_equal_masses \
-	Saari.equal_mass_curve_r4_contradiction \
-	Saari.finite_triangle_cubic_root_exclusion \
+	Saari.seven_point_divisor_forces_equal_masses \
+	Saari.equal_mass_curve_r4_contradiction_from_indices \
+	Saari.finite_triangle_cubic_root_exclusion_complex \
+	Saari.sqDistZariskiDim_le_zero_imp_constant_distances \
 	Saari.saari_planar_four_equal_mass_of_positive_dim \
-	Saari.saari_planar_four_body_of_positive_dim
+	Saari.saari_planar_four_equal_mass_global_of_positive_dim \
+	Saari.saari_planar_four_body_of_positive_dim \
+	Saari.saari_planar_four_body_global_of_positive_dim \
+	Saari.saari_uniform_jet_cutoff_of_positive_dim
 
 .DEFAULT_GOAL := lean-verify
 
@@ -96,7 +104,7 @@ lean-axioms: lean-build
 		done; \
 	} | ( cd "$(LEAN_DIR)" && "$(LAKE)" env lean --stdin ) 2>&1 ); \
 	echo "$$OUT"; \
-	printf "%s\n" "$$OUT" | python3 -c 'import re, sys; allowed = {"propext", "Classical.choice", "Quot.sound"}; txt = sys.stdin.read(); sys.exit("FAIL: sorryAx found!") if "sorryAx" in txt else None; lines = [l for l in txt.splitlines() if "depends on axioms:" in l]; sys.exit(f"FAIL: Expected $(words $(THEOREMS)) axiom lines, got {len(lines)}") if len(lines) != $(words $(THEOREMS)) else None; bad = [(l, {a.strip() for a in re.search(r"\[(.*)\]", l).group(1).split(",") if a.strip()} - allowed) for l in lines if re.search(r"\[(.*)\]", l)]; bad = [(l, ex) for l, ex in bad if ex]; sys.exit(f"FAIL: Non-standard axioms: {bad}") if bad else print(f"OK: All {len(lines)} flagship theorems depend strictly on standard Lean axioms {sorted(allowed)}.")'
+	printf "%s\n" "$$OUT" | python3 -c 'import re, sys; allowed = {"propext", "Classical.choice", "Quot.sound"}; txt = sys.stdin.read(); sys.exit("FAIL: sorryAx found!") if "sorryAx" in txt else None; matches = re.findall(r"\x27([^\x27]+)\x27 depends on axioms: \[(.*?)\]", txt, flags=re.S); sys.exit(f"FAIL: Expected $(words $(THEOREMS)) axiom blocks, got {len(matches)}") if len(matches) != $(words $(THEOREMS)) else None; bad = [(thm, {a.strip() for a in axs.split(",") if a.strip()} - allowed) for thm, axs in matches]; bad = [(thm, ex) for thm, ex in bad if ex]; sys.exit(f"FAIL: Non-standard axioms: {bad}") if bad else print(f"OK: All {len(matches)} flagship theorems depend strictly on standard Lean axioms {sorted(allowed)}.")'
 
 lean-stats:
 	@wc -l $(LEAN_SOURCES)

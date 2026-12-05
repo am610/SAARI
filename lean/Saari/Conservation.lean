@@ -22,7 +22,11 @@ Section 1 of both `manuscript/main.tex` and `saari_equal_mass.tex`, with zero `s
    `L² ≤ 2 I T` (`J = U L² ≤ I U² = K`), and equality `J = K` on a constant-inertia orbit
    forces uniform `SO(2)` rigid rotation (`IsRelativeEquilibriumC`).
 6. **Sharp Equal-Mass Invariant Bound:** `K = I U² ≥ 54` for four equal masses (`saari_equal_mass.tex`
-   L246, L4378, L4650).
+   L254, L4393, L4665).
+7. **Higher Potential Derivatives (`I''' = 2 U'`, `I⁽⁴⁾ = 2 U''`) & Global-Time (`t ∈ ℝ`) Gluing:**
+   Genuine `HasDerivAt` differentiation of `U'(t)` and `U''(t)` proving `U' = U'' = 0` along any
+   constant-inertia orbit, plus uniform linear center-of-mass motion, `ω ≠ 0`, and global `ℝ`
+   gluing (`saariConjecturePlanar_imp_global`).
 -/
 
 namespace Saari
@@ -265,6 +269,50 @@ lemma newtonianAccelC_unit_gravity {n : ℕ} (G : ℝ) (m : Fin n → ℝ) (z : 
   rw [Complex.ofReal_one, one_mul, mul_sum]
   apply sum_congr rfl; intro j _
   push_cast; ring
+
+/-- Absorbing `G > 0` into `m'ᵢ = G mᵢ` converts any `IsNewtonianSolutionC G m a b z w` into a
+unit-gravity solution `IsNewtonianSolutionC 1 m' a b z w` with identical center of mass, scaled
+moment of inertia `G * I`, and identical relative-equilibrium predicate. -/
+theorem unit_gravity_reduction {n : ℕ} [NeZero n] {G : ℝ} {m : Fin n → ℝ} {a b : ℝ}
+    {z w : ℝ → Fin n → ℂ} (hSol : IsNewtonianSolutionC G m a b z w) :
+    let m' : Fin n → ℝ := fun i => G * m i
+    IsNewtonianSolutionC 1 m' a b z w ∧
+      (∀ f : Fin n → ℂ, centerOfMassC m' f = centerOfMassC m f) ∧
+      (∀ f : Fin n → ℂ, momentOfInertiaC m' f = G * momentOfInertiaC m f) ∧
+      (HasConstantMomentOfInertiaC m a b z → HasConstantMomentOfInertiaC m' a b z) ∧
+      (IsRelativeEquilibriumC m' a b z ↔ IsRelativeEquilibriumC m a b z) := by
+  intro m'
+  have hGc_ne : (G : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr hSol.hG.ne'
+  have hM_eq : totalMass m' = G * totalMass m := by
+    unfold totalMass m'
+    rw [← mul_sum]
+  have hcm : ∀ f : Fin n → ℂ, centerOfMassC m' f = centerOfMassC m f := by
+    intro f
+    unfold centerOfMassC
+    rw [hM_eq]
+    have hsum : (∑ i, (m' i : ℂ) * f i) = (G : ℂ) * ∑ i, (m i : ℂ) * f i := by
+      unfold m'
+      rw [mul_sum]
+      refine sum_congr rfl fun i _ => by push_cast; ring
+    rw [hsum, Complex.ofReal_mul, mul_inv_rev, mul_assoc, inv_mul_cancel_left₀ hGc_ne]
+  have hI : ∀ f : Fin n → ℂ, momentOfInertiaC m' f = G * momentOfInertiaC m f := by
+    intro f
+    unfold momentOfInertiaC
+    dsimp only
+    rw [hcm f, mul_sum]
+    unfold m'
+    refine sum_congr rfl fun i _ => by ring
+  refine ⟨?_, hcm, hI, ?_, ?_⟩
+  · refine ⟨hSol.hab, zero_lt_one, fun i => mul_pos hSol.hG (hSol.hm i),
+      hSol.collisionFree, hSol.hasDeriv_pos, ?_⟩
+    intro t ht i
+    have hd := hSol.hasDeriv_vel t ht i
+    rw [newtonianAccelC_unit_gravity G m (z t) i] at hd
+    exact hd
+  · rintro ⟨I₀, hI₀⟩
+    exact ⟨G * I₀, fun t ht => by rw [hI (z t), hI₀ t ht]⟩
+  · unfold IsRelativeEquilibriumC
+    simp only [hcm]
 
 /-- Subtracting `centerOfMassC` produces a centered Newtonian solution with `∑ mᵢ z̃ᵢ = 0` and
 `∑ mᵢ w̃ᵢ = 0` while preserving `momentOfInertiaC` and `IsRelativeEquilibriumC`. -/
@@ -701,7 +749,7 @@ theorem sundman_inequality {n : ℕ} {m : Fin n → ℝ} (hm : ∀ i, 0 ≤ m i)
       ring
     linarith
 
-/-- **`J = K` Rigidity Theorem (`saari_equal_mass.tex` L75–78):**
+/-- **`J = K` Rigidity Theorem (`saari_equal_mass.tex` L83–87):**
 If a collision-free centered constant-inertia orbit (`n ≥ 2`) satisfies `U₀ * L₀² = I₀ * U₀²`
 (`J = K`), then it is a uniform `SO(2)` relative equilibrium. -/
 theorem relativeEquilibrium_of_J_eq_K {n : ℕ} (hn : 2 ≤ n)
@@ -806,7 +854,7 @@ lemma sum_pair_sq_eq_inertia_unit_mass {n : ℕ} (z : Fin n → ℂ)
   simp only [sum_const, card_univ, Fintype.card_fin, nsmul_eq_mul, ← mul_sum]
   ring
 
-/-- **Equal-Mass Physical Bound (`saari_equal_mass.tex` L246, L4378, L4650):**
+/-- **Equal-Mass Physical Bound (`saari_equal_mass.tex` L254, L4393, L4665):**
 For four unit masses (`mᵢ = 1`, `G = 1`) at any collision-free configuration `z : Fin 4 → ℂ`,
 the scale-invariant quantity `K = I(z) * U(z)²` satisfies `54 ≤ K`. -/
 theorem equal_mass_K_ge_54 (z : Fin 4 → ℂ) (hcoll : Function.Injective z) :
@@ -884,5 +932,408 @@ theorem equal_mass_K_ge_54 (z : Fin 4 → ℂ) (hcoll : Function.Injective z) :
     field_simp [hU_pos.ne']
   rw [hsimp1, hsimp2] at hmul
   linarith
+
+/-! ## 7. First and Second Potential Derivatives (`I''' = 2 U'`, `I⁽⁴⁾ = 2 U''`) -/
+
+/-- Pairwise formula for `U'(t)` (`manuscript/main.tex` L225, `verification/square_pilot.py` L46):
+`U'(z, w) = (1/2) ∑ᵢ ∑_{j ≠ i} G mᵢ mⱼ (-⟨zⱼ - zᵢ, wⱼ - wᵢ⟩ / ‖zⱼ - zᵢ‖³)`. -/
+noncomputable def potentialDeriv1C {n : ℕ} (G : ℝ) (m : Fin n → ℝ) (z w : Fin n → ℂ) : ℝ :=
+  (1 / 2 : ℝ) * ∑ i, ∑ j ∈ univ.erase i,
+    G * m i * m j * (-dotC (z j - z i) (w j - w i) / ‖z j - z i‖ ^ 3)
+
+/-- Pairwise formula for `U''(t)` (`manuscript/main.tex` L232–237, `verification/square_pilot.py`
+L47–50):
+`U''(z, w) = (1/2) ∑ᵢ ∑_{j ≠ i} G mᵢ mⱼ (3 ⟨s, u⟩² / r⁵ - (‖u‖² + ⟨s, α⟩) / r³)`. -/
+noncomputable def potentialDeriv2C {n : ℕ} (G : ℝ) (m : Fin n → ℝ) (z w : Fin n → ℂ) : ℝ :=
+  (1 / 2 : ℝ) * ∑ i, ∑ j ∈ univ.erase i,
+    G * m i * m j *
+      (3 * dotC (z j - z i) (w j - w i) ^ 2 / ‖z j - z i‖ ^ 5 -
+        (dotC (w j - w i) (w j - w i) +
+          dotC (z j - z i) (newtonianAccelC G m z j - newtonianAccelC G m z i)) /
+          ‖z j - z i‖ ^ 3)
+
+private lemma hasDerivAt_pair_dU {f g : ℝ → ℂ} {f' g' : ℂ} {t : ℝ}
+    (hf : HasDerivAt f f' t) (hg : HasDerivAt g g' t) (hne : f t ≠ 0) :
+    HasDerivAt (fun s => -dotC (f s) (g s) / ‖f s‖ ^ 3)
+      (3 * dotC (f t) f' * dotC (f t) (g t) / ‖f t‖ ^ 5 -
+        (dotC f' (g t) + dotC (f t) g') / ‖f t‖ ^ 3) t := by
+  have hpos : 0 < ‖f t‖ := norm_pos_iff.mpr hne
+  have hnum : HasDerivAt (fun s => -dotC (f s) (g s)) (-(dotC f' (g t) + dotC (f t) g')) t :=
+    (hasDerivAt_dotC hf hg).neg
+  have hinv : HasDerivAt (fun s => ((‖f s‖)⁻¹) ^ 3)
+      ((3 : ℕ) * ((‖f t‖)⁻¹) ^ (3 - 1) * (-dotC (f t) f' / ‖f t‖ ^ 3)) t :=
+    (hasDerivAt_norm_inv hf hne).pow 3
+  have hprod := hnum.mul hinv
+  have hfn : (fun s => -dotC (f s) (g s) * ((‖f s‖)⁻¹) ^ 3) =
+      fun s => -dotC (f s) (g s) / ‖f s‖ ^ 3 := by
+    ext s; rw [inv_pow, div_eq_mul_inv]
+  have hdv : -(dotC f' (g t) + dotC (f t) g') * ((‖f t‖)⁻¹) ^ 3 +
+      -dotC (f t) (g t) * ((3 : ℕ) * ((‖f t‖)⁻¹) ^ (3 - 1) * (-dotC (f t) f' / ‖f t‖ ^ 3)) =
+      3 * dotC (f t) f' * dotC (f t) (g t) / ‖f t‖ ^ 5 -
+        (dotC f' (g t) + dotC (f t) g') / ‖f t‖ ^ 3 := by
+    push_cast
+    field_simp [hpos.ne']
+    ring
+  change HasDerivAt (fun s => -dotC (f s) (g s) * ((‖f s‖)⁻¹) ^ 3) _ t at hprod
+  rw [hfn, hdv] at hprod
+  exact hprod
+
+/-- Genuine `HasDerivAt` link for `U'(t) = potentialDeriv1C`. -/
+theorem hasDerivAt_potentialEnergyC_eq_dU {n : ℕ} {G : ℝ} {m : Fin n → ℝ} {a b : ℝ}
+    {z w : ℝ → Fin n → ℂ} (hSol : IsNewtonianSolutionC G m a b z w)
+    {t : ℝ} (ht : t ∈ Ioo a b) :
+    HasDerivAt (fun s => potentialEnergyC G m (z s)) (potentialDeriv1C G m (z t) (w t)) t := by
+  have hd := (HasDerivAt.sum fun i (_ : i ∈ Finset.univ) =>
+    HasDerivAt.sum fun j (hj : j ∈ Finset.univ.erase i) =>
+      (hasDerivAt_norm_inv
+        ((hSol.hasDeriv_pos t ht j).sub (hSol.hasDeriv_pos t ht i))
+        (sub_ne_zero.mpr ((hSol.collisionFree t ht).ne (ne_of_mem_erase hj)))).const_mul
+        (G * m i * m j)).const_mul (1 / 2 : ℝ)
+  have hfn : (fun s => (1 / 2 : ℝ) * (∑ i ∈ Finset.univ, ∑ j ∈ Finset.univ.erase i,
+      fun y => G * m i * m j * (‖((fun u => z u j) - fun u => z u i) y‖)⁻¹) s) =
+      fun s => potentialEnergyC G m (z s) := by
+    ext s; unfold potentialEnergyC
+    rw [Finset.sum_apply]; congr 1; refine sum_congr rfl fun i _ => ?_
+    rw [Finset.sum_apply]; rfl
+  change HasDerivAt _ (potentialDeriv1C G m (z t) (w t)) t at hd
+  rw [hfn] at hd
+  exact hd
+
+/-- Genuine `HasDerivAt` link for `U''(t) = potentialDeriv2C`. -/
+theorem hasDerivAt_potentialDeriv1C {n : ℕ} {G : ℝ} {m : Fin n → ℝ} {a b : ℝ}
+    {z w : ℝ → Fin n → ℂ} (hSol : IsNewtonianSolutionC G m a b z w)
+    {t : ℝ} (ht : t ∈ Ioo a b) :
+    HasDerivAt (fun s => potentialDeriv1C G m (z s) (w s))
+      (potentialDeriv2C G m (z t) (w t)) t := by
+  have hd := (HasDerivAt.sum fun i (_ : i ∈ Finset.univ) =>
+    HasDerivAt.sum fun j (hj : j ∈ Finset.univ.erase i) =>
+      (hasDerivAt_pair_dU
+        ((hSol.hasDeriv_pos t ht j).sub (hSol.hasDeriv_pos t ht i))
+        ((hSol.hasDeriv_vel t ht j).sub (hSol.hasDeriv_vel t ht i))
+        (sub_ne_zero.mpr ((hSol.collisionFree t ht).ne (ne_of_mem_erase hj)))).const_mul
+        (G * m i * m j)).const_mul (1 / 2 : ℝ)
+  have hfn : (fun s => (1 / 2 : ℝ) * (∑ i ∈ Finset.univ, ∑ j ∈ Finset.univ.erase i,
+      fun y => G * m i * m j *
+        (-dotC (((fun u => z u j) - fun u => z u i) y)
+               (((fun u => w u j) - fun u => w u i) y) /
+          ‖((fun u => z u j) - fun u => z u i) y‖ ^ 3)) s) =
+      fun s => potentialDeriv1C G m (z s) (w s) := by
+    ext s; unfold potentialDeriv1C
+    rw [Finset.sum_apply]; congr 1; refine sum_congr rfl fun i _ => ?_
+    rw [Finset.sum_apply]; rfl
+  have hdv : (1 / 2 : ℝ) * ∑ i, ∑ j ∈ Finset.univ.erase i,
+      G * m i * m j *
+        (3 * dotC (z t j - z t i) (w t j - w t i) * dotC (z t j - z t i) (w t j - w t i) /
+          ‖z t j - z t i‖ ^ 5 -
+          (dotC (w t j - w t i) (w t j - w t i) +
+            dotC (z t j - z t i) (newtonianAccelC G m (z t) j - newtonianAccelC G m (z t) i)) /
+            ‖z t j - z t i‖ ^ 3) =
+      potentialDeriv2C G m (z t) (w t) := by
+    unfold potentialDeriv2C
+    congr 1; refine sum_congr rfl fun i _ => sum_congr rfl fun j _ => ?_
+    ring
+  rw [hfn] at hd
+  have hd' : HasDerivAt (fun s => potentialDeriv1C G m (z s) (w s))
+      ((1 / 2 : ℝ) * ∑ i, ∑ j ∈ Finset.univ.erase i,
+        G * m i * m j *
+          (3 * dotC (z t j - z t i) (w t j - w t i) * dotC (z t j - z t i) (w t j - w t i) /
+            ‖z t j - z t i‖ ^ 5 -
+            (dotC (w t j - w t i) (w t j - w t i) +
+              dotC (z t j - z t i) (newtonianAccelC G m (z t) j - newtonianAccelC G m (z t) i)) /
+              ‖z t j - z t i‖ ^ 3)) t := hd
+  rw [hdv] at hd'
+  exact hd'
+
+/-- Along any centered constant-inertia Newtonian trajectory (`n ≥ 2`), both `U'(t) = 0`
+(`I''' = 2 U' = 0`) and `U''(t) = 0` (`I⁽⁴⁾ = 2 U'' = 0`) vanish identically on `Ioo a b`. -/
+theorem constant_inertia_potential_derivs_zero {n : ℕ} (hn : 2 ≤ n)
+    {G : ℝ} {m : Fin n → ℝ} {a b : ℝ} {z w : ℝ → Fin n → ℂ}
+    (hSol : IsNewtonianSolutionC G m a b z w)
+    (hcent : ∀ t, centerOfMassC m (z t) = 0)
+    {I₀ : ℝ} (hI : ∀ t ∈ Ioo a b, momentOfInertiaC m (z t) = I₀) :
+    (∀ t ∈ Ioo a b, potentialDeriv1C G m (z t) (w t) = 0) ∧
+    (∀ t ∈ Ioo a b, potentialDeriv2C G m (z t) (w t) = 0) := by
+  rcases constant_inertia_virial_and_bounds hn hSol hcent hI with
+    ⟨_, U₀, _, hU_const, _, _⟩
+  have hdU_zero : ∀ t ∈ Ioo a b, potentialDeriv1C G m (z t) (w t) = 0 := by
+    intro t ht
+    have hconst : HasDerivAt (fun _ : ℝ => U₀) 0 t := hasDerivAt_const t U₀
+    have heq : (fun s => potentialEnergyC G m (z s)) =ᶠ[nhds t] fun _ => U₀ :=
+      Filter.eventuallyEq_iff_exists_mem.mpr ⟨Ioo a b, isOpen_Ioo.mem_nhds ht, hU_const⟩
+    exact (hasDerivAt_potentialEnergyC_eq_dU hSol ht).unique (hconst.congr_of_eventuallyEq heq)
+  refine ⟨hdU_zero, fun t ht => ?_⟩
+  have hconst : HasDerivAt (fun _ : ℝ => (0 : ℝ)) 0 t := hasDerivAt_const t 0
+  have heq : (fun s => potentialDeriv1C G m (z s) (w s)) =ᶠ[nhds t] fun _ => 0 :=
+    Filter.eventuallyEq_iff_exists_mem.mpr ⟨Ioo a b, isOpen_Ioo.mem_nhds ht, hdU_zero⟩
+  exact (hasDerivAt_potentialDeriv1C hSol ht).unique (hconst.congr_of_eventuallyEq heq)
+
+/-! ## 8. Linear Center-of-Mass Motion, Nonzero `ω`, and Global (`t ∈ ℝ`) Gluing -/
+
+/-- Along any Newtonian solution on `(a, b)`, the center of mass translates at constant velocity:
+`c(z t) = c(z t₀) + (t - t₀) c(w t₀)`. -/
+theorem centerOfMassC_linear_motion {n : ℕ} [NeZero n] {G : ℝ} {m : Fin n → ℝ} {a b : ℝ}
+    {z w : ℝ → Fin n → ℂ} (hSol : IsNewtonianSolutionC G m a b z w)
+    {t₀ : ℝ} (ht₀ : t₀ ∈ Ioo a b) :
+    ∀ t ∈ Ioo a b,
+      centerOfMassC m (z t) = centerOfMassC m (z t₀) + ((t - t₀ : ℝ) : ℂ) * centerOfMassC m (w t₀) := by
+  have hcm_pos_deriv : ∀ t ∈ Ioo a b,
+      HasDerivAt (fun s => centerOfMassC m (z s)) (centerOfMassC m (w t)) t := by
+    intro t ht
+    unfold centerOfMassC
+    have hs : HasDerivAt (fun s => ∑ i, (m i : ℂ) * z s i) (∑ i, (m i : ℂ) * w t i) t := by
+      have h1 := HasDerivAt.sum fun i (_ : i ∈ Finset.univ) =>
+        (hSol.hasDeriv_pos t ht i).const_mul (m i : ℂ)
+      have hfn : (∑ i ∈ Finset.univ, fun s => (m i : ℂ) * z s i) =
+          fun s => ∑ i, (m i : ℂ) * z s i := funext fun s => sum_apply s Finset.univ _
+      rw [hfn] at h1
+      exact h1
+    exact hs.const_mul (totalMass m : ℂ)⁻¹
+  have hcm_vel_deriv : ∀ t ∈ Ioo a b,
+      HasDerivAt (fun s => centerOfMassC m (w s)) 0 t := by
+    intro t ht
+    unfold centerOfMassC
+    have hs : HasDerivAt (fun s => ∑ i, (m i : ℂ) * w s i)
+        (∑ i, (m i : ℂ) * newtonianAccelC G m (z t) i) t := by
+      have h1 := HasDerivAt.sum fun i (_ : i ∈ Finset.univ) =>
+        (hSol.hasDeriv_vel t ht i).const_mul (m i : ℂ)
+      have hfn : (∑ i ∈ Finset.univ, fun s => (m i : ℂ) * w s i) =
+          fun s => ∑ i, (m i : ℂ) * w s i := funext fun s => sum_apply s Finset.univ _
+      rw [hfn] at h1
+      exact h1
+    have hd := hs.const_mul (totalMass m : ℂ)⁻¹
+    rw [sum_mass_mul_newtonianAccelC, mul_zero] at hd
+    exact hd
+  have hvc_const : ∀ t ∈ Ioo a b, centerOfMassC m (w t) = centerOfMassC m (w t₀) :=
+    fun t ht => is_const_of_hasDerivAt_zero hcm_vel_deriv ht ht₀
+  intro t ht
+  let g : ℝ → ℂ := fun s =>
+    centerOfMassC m (z s) - (centerOfMassC m (z t₀) + ((s - t₀ : ℝ) : ℂ) * centerOfMassC m (w t₀))
+  have hg_deriv : ∀ s ∈ Ioo a b, HasDerivAt g 0 s := by
+    intro s hs
+    have hlin : HasDerivAt (fun u : ℝ => ((u - t₀ : ℝ) : ℂ) * centerOfMassC m (w t₀))
+        ((1 : ℂ) * centerOfMassC m (w t₀)) s := by
+      have h1 : HasDerivAt (fun u : ℝ => u - t₀) 1 s := (hasDerivAt_id s).sub_const t₀
+      exact (Complex.ofRealCLM.hasFDerivAt.comp_hasDerivAt s h1).mul_const _
+    rw [one_mul] at hlin
+    have hlin2 : HasDerivAt
+        (fun u : ℝ => centerOfMassC m (z t₀) + ((u - t₀ : ℝ) : ℂ) * centerOfMassC m (w t₀))
+        (centerOfMassC m (w t₀)) s :=
+      hlin.const_add (centerOfMassC m (z t₀))
+    have hd := (hcm_pos_deriv s hs).sub hlin2
+    rw [hvc_const s hs, sub_self] at hd
+    exact hd
+  have hgt0 : g t = g t₀ := is_const_of_hasDerivAt_zero hg_deriv ht ht₀
+  have hg0 : g t₀ = 0 := by simp [g]
+  rw [hg0] at hgt0
+  exact sub_eq_zero.mp hgt0
+
+private lemma hasDerivAt_exp_rot (ω : ℝ) (z₀ : ℂ) (s : ℝ) :
+    HasDerivAt (fun u : ℝ => Complex.exp (((ω * u : ℝ) : ℂ) * Complex.I) * z₀)
+      ((ω : ℂ) * Complex.I * Complex.exp (((ω * s : ℝ) : ℂ) * Complex.I) * z₀) s := by
+  have h1 : HasDerivAt (fun u : ℝ => ω * u) ω s := by
+    simpa using (hasDerivAt_id s).const_mul ω
+  have h2 : HasDerivAt (fun u : ℝ => ((ω * u : ℝ) : ℂ) * Complex.I)
+      ((ω : ℂ) * Complex.I) s :=
+    (Complex.ofRealCLM.hasFDerivAt.comp_hasDerivAt s h1).mul_const Complex.I
+  have hexp := h2.cexp.mul_const z₀
+  have hd_eq : (Complex.exp (((ω * s : ℝ) : ℂ) * Complex.I) * ((ω : ℂ) * Complex.I)) * z₀ =
+      (ω : ℂ) * Complex.I * Complex.exp (((ω * s : ℝ) : ℂ) * Complex.I) * z₀ := by ring
+  rw [hd_eq] at hexp
+  exact hexp
+
+/-- **Fixed-Mass Bounded-Interval to Global-`ℝ` Gluing Theorem (`0 sorry`):**
+For any `n ≥ 2` and any fixed `(G, m)`, if every bounded-interval Newtonian trajectory `(q', v')`
+for `(G, m)` with constant moment of inertia is a relative equilibrium, then every global-`ℝ`
+constant-inertia trajectory `(q, v)` for `(G, m)` is a global `SO(2)` relative equilibrium with
+strictly nonzero angular speed `ω ≠ 0` and uniform linear center-of-mass motion. -/
+theorem saari_fixed_mass_imp_global {n : ℕ} (hn : 2 ≤ n) {G : ℝ} {m : Fin n → ℝ}
+    (hLocal : ∀ (a b : ℝ) (q' v' : ℝ → Fin n → Plane),
+      IsNewtonianSolution G m a b q' v' →
+      HasConstantMomentOfInertia m a b q' →
+      IsRelativeEquilibrium m a b q')
+    {q v : ℝ → Fin n → Plane}
+    (hSolG : IsNewtonianSolutionGlobal G m q v)
+    (hConstG : HasConstantMomentOfInertiaGlobal m q) :
+    IsRelativeEquilibriumGlobal m q v := by
+  have : NeZero n := ⟨by omega⟩
+  have hSaariC : ∀ (a b : ℝ) (z' w' : ℝ → Fin n → ℂ),
+      IsNewtonianSolutionC G m a b z' w' →
+      HasConstantMomentOfInertiaC m a b z' →
+      IsRelativeEquilibriumC m a b z' := by
+    intro a b z' w' hSolC hConstC
+    let Φ := planeEquivComplex.symm.toContinuousLinearEquiv
+    let q' : ℝ → Fin n → Plane := fun t i => planeEquivComplex.symm (z' t i)
+    let v' : ℝ → Fin n → Plane := fun t i => planeEquivComplex.symm (w' t i)
+    have hq_to_z : ∀ t, (fun i => planeEquivComplex (q' t i)) = z' t := by
+      intro t; ext i; exact planeEquivComplex.apply_symm_apply (z' t i)
+    have hSolP : IsNewtonianSolution G m a b q' v' := by
+      refine ⟨hSolC.hab, hSolC.hG, hSolC.hm, ?_, ?_, ?_⟩
+      · intro t ht i j hij
+        exact hSolC.collisionFree t ht (planeEquivComplex.symm.injective.eq_iff.mp hij)
+      · intro t ht i
+        exact ContinuousLinearMap.hasFDerivAt (Φ : ℂ →L[ℝ] Plane) |>.comp_hasDerivAt t
+          (hSolC.hasDeriv_pos t ht i)
+      · intro t ht i
+        have hd := ContinuousLinearMap.hasFDerivAt (Φ : ℂ →L[ℝ] Plane) |>.comp_hasDerivAt t
+          (hSolC.hasDeriv_vel t ht i)
+        have hacc : (Φ : ℂ →L[ℝ] Plane) (newtonianAccelC G m (z' t) i) =
+            newtonianAccel G m (q' t) i := by
+          apply planeEquivComplex.injective
+          rw [planeEquivComplex_newtonianAccel, hq_to_z]
+          exact planeEquivComplex.apply_symm_apply _
+        rw [← hacc]
+        exact hd
+    have hConstP : HasConstantMomentOfInertia m a b q' := by
+      rcases hConstC with ⟨I₀, hI₀⟩
+      exact ⟨I₀, fun t ht => by rw [← planeEquivComplex_momentOfInertia, hq_to_z]; exact hI₀ t ht⟩
+    rcases hLocal a b q' v' hSolP hConstP with ⟨t₀, ht₀, ω, hRE⟩
+    refine ⟨t₀, ht₀, ω, fun t ht i => ?_⟩
+    have hstep := congrArg planeEquivComplex (hRE t ht i)
+    simpa [map_sub, planeEquivComplex_centerOfMass, planeEquivComplex_rot2D, hq_to_z, q'] using hstep
+  let Ψ := planeEquivComplex.toContinuousLinearEquiv
+  let z : ℝ → Fin n → ℂ := fun t i => planeEquivComplex (q t i)
+  let w : ℝ → Fin n → ℂ := fun t i => planeEquivComplex (v t i)
+  have hSol_on : ∀ a b : ℝ, a < b → IsNewtonianSolutionC G m a b z w := by
+    intro a b hab
+    refine ⟨hab, hSolG.hG, hSolG.hm, ?_, ?_, ?_⟩
+    · intro t _ i j hij
+      exact hSolG.collisionFree t (planeEquivComplex.injective hij)
+    · intro t _ i
+      exact ContinuousLinearMap.hasFDerivAt (Ψ : Plane →L[ℝ] ℂ) |>.comp_hasDerivAt t
+        (hSolG.hasDeriv_pos t i)
+    · intro t _ i
+      have hd := ContinuousLinearMap.hasFDerivAt (Ψ : Plane →L[ℝ] ℂ) |>.comp_hasDerivAt t
+        (hSolG.hasDeriv_vel t i)
+      have hacc : (Ψ : Plane →L[ℝ] ℂ) (newtonianAccel G m (q t) i) =
+          newtonianAccelC G m (z t) i :=
+        planeEquivComplex_newtonianAccel G m (q t) i
+      rw [← hacc]
+      exact hd
+  rcases hConstG with ⟨I₀, hI₀⟩
+  have hConst_on : ∀ a b : ℝ, HasConstantMomentOfInertiaC m a b z := fun a b =>
+    ⟨I₀, fun t _ => by simpa [z, planeEquivComplex_momentOfInertia] using hI₀ t⟩
+  -- Part 1: Global linear center-of-mass motion
+  have hcm_lin : ∀ t : ℝ,
+      centerOfMass m (q t) = centerOfMass m (q 0) + t • centerOfMass m (v 0) := by
+    intro t
+    let R : ℝ := |t| + 1
+    have hR : -R < R := by dsimp [R]; linarith [abs_nonneg t]
+    have h0_mem : (0 : ℝ) ∈ Ioo (-R) R := by dsimp [R]; constructor <;> linarith [abs_nonneg t]
+    have ht_mem : t ∈ Ioo (-R) R := by
+      dsimp [R]; constructor <;> linarith [neg_abs_le t, le_abs_self t]
+    have hcmC := centerOfMassC_linear_motion (hSol_on (-R) R hR) h0_mem t ht_mem
+    apply planeEquivComplex.injective
+    rw [map_add, planeEquivComplex_smul_eq_mul, planeEquivComplex_centerOfMass,
+        planeEquivComplex_centerOfMass, planeEquivComplex_centerOfMass]
+    simpa [z, w] using hcmC
+  -- Part 2: Extract canonical ω₁ on Ioo (-1) 1 and glue across Ioo (-R) R for arbitrary t : ℝ
+  let z₀ : ℝ → Fin n → ℂ := fun s i => z s i - centerOfMassC m (z s)
+  let w₀ : ℝ → Fin n → ℂ := fun s i => w s i - centerOfMassC m (w s)
+  have hSol1 := hSol_on (-1) 1 (by norm_num)
+  obtain ⟨hSol1_0, hcent0, _, hI1_eq, _⟩ := center_of_mass_reduction hSol1
+  have h0_in1 : (0 : ℝ) ∈ Ioo (-1 : ℝ) 1 := by norm_num
+  rcases hSaariC (-1) 1 z w hSol1 (hConst_on (-1) 1) with ⟨t₁, ht₁, ω₁, hRE1⟩
+  have hz₀_on1 : ∀ s ∈ Ioo (-1 : ℝ) 1, ∀ i,
+      z₀ s i = Complex.exp (((ω₁ * s : ℝ) : ℂ) * Complex.I) * z₀ 0 i := by
+    intro s hs i
+    have hs_eq : z₀ s i = Complex.exp (((ω₁ * (s - t₁) : ℝ) : ℂ) * Complex.I) * z₀ t₁ i :=
+      hRE1 s hs i
+    have h0_eq : z₀ 0 i = Complex.exp (((ω₁ * (0 - t₁) : ℝ) : ℂ) * Complex.I) * z₀ t₁ i :=
+      hRE1 0 h0_in1 i
+    rw [hs_eq, h0_eq, ← mul_assoc, ← Complex.exp_add]
+    congr 2
+    push_cast; ring
+  have hw₀_at0 : ∀ i, w₀ 0 i = (ω₁ : ℂ) * Complex.I * z₀ 0 i := by
+    intro i
+    have hd_lhs : HasDerivAt (fun s => z₀ s i) (w₀ 0 i) 0 := hSol1_0.hasDeriv_pos 0 h0_in1 i
+    have hd_rhs := hasDerivAt_exp_rot ω₁ (z₀ 0 i) 0
+    simp only [mul_zero, Complex.ofReal_zero, zero_mul, Complex.exp_zero, mul_one] at hd_rhs
+    have heq : (fun s => z₀ s i) =ᶠ[nhds (0 : ℝ)]
+        fun s => Complex.exp (((ω₁ * s : ℝ) : ℂ) * Complex.I) * z₀ 0 i :=
+      Filter.eventuallyEq_iff_exists_mem.mpr ⟨Ioo (-1) 1, isOpen_Ioo.mem_nhds h0_in1,
+        fun s hs => hz₀_on1 s hs i⟩
+    exact hd_lhs.unique (hd_rhs.congr_of_eventuallyEq heq)
+  -- Show ω₁ ≠ 0 from 2 T = U₀ > 0
+  have hI0_on1 : ∀ s ∈ Ioo (-1 : ℝ) 1, momentOfInertiaC m (z₀ s) = I₀ := by
+    intro s hs
+    rw [hI1_eq s]
+    simpa [z, planeEquivComplex_momentOfInertia] using hI₀ s
+  rcases constant_inertia_virial_and_bounds hn hSol1_0 hcent0 hI0_on1 with
+    ⟨_, U₀, hU₀_pos, _, h2T_eq, _⟩
+  have hω₁_ne : ω₁ ≠ 0 := by
+    intro h0
+    have hw_zero : w₀ 0 = fun _ => 0 := by
+      ext i; simp [hw₀_at0 i, h0]
+    have h2T0 : 2 * kineticEnergyC m (w₀ 0) = 0 := by
+      rw [hw_zero]; unfold kineticEnergyC; simp
+    have hU0_eq := h2T_eq 0 h0_in1
+    linarith
+  -- Find a body k₀ with z₀ 0 k₀ ≠ 0 (since n ≥ 2 and z₀ 0 is injective)
+  let p₀ : Fin n := ⟨0, by omega⟩
+  let p₁ : Fin n := ⟨1, by omega⟩
+  have hp₀₁ : p₀ ≠ p₁ := by simp [p₀, p₁, Fin.ext_iff]
+  have hex_nz : ∃ k₀, z₀ 0 k₀ ≠ 0 := by
+    by_contra hall
+    simp only [not_exists, Decidable.not_not] at hall
+    exact hp₀₁ (hSol1_0.collisionFree 0 h0_in1 (by
+      change z₀ 0 p₀ = z₀ 0 p₁
+      rw [hall p₀, hall p₁]))
+  rcases hex_nz with ⟨k₀, hk₀_ne⟩
+  refine ⟨hcm_lin, ω₁, hω₁_ne, fun t i => ?_⟩
+  let R : ℝ := |t| + 1
+  have hR : -R < R := by dsimp [R]; linarith [abs_nonneg t]
+  have h0_mem : (0 : ℝ) ∈ Ioo (-R) R := by dsimp [R]; constructor <;> linarith [abs_nonneg t]
+  have ht_mem : t ∈ Ioo (-R) R := by
+    dsimp [R]; constructor <;> linarith [neg_abs_le t, le_abs_self t]
+  have hSolR := hSol_on (-R) R hR
+  obtain ⟨hSolR_0, _, _, _, _⟩ := center_of_mass_reduction hSolR
+  rcases hSaariC (-R) R z w hSolR (hConst_on (-R) R) with ⟨t₂, ht₂, ω_R, hRER⟩
+  have hz₀_onR : ∀ s ∈ Ioo (-R) R, ∀ j,
+      z₀ s j = Complex.exp (((ω_R * s : ℝ) : ℂ) * Complex.I) * z₀ 0 j := by
+    intro s hs j
+    have hs_eq : z₀ s j = Complex.exp (((ω_R * (s - t₂) : ℝ) : ℂ) * Complex.I) * z₀ t₂ j :=
+      hRER s hs j
+    have h0_eq : z₀ 0 j = Complex.exp (((ω_R * (0 - t₂) : ℝ) : ℂ) * Complex.I) * z₀ t₂ j :=
+      hRER 0 h0_mem j
+    rw [hs_eq, h0_eq, ← mul_assoc, ← Complex.exp_add]
+    congr 2
+    push_cast; ring
+  have hw₀_at0_R : w₀ 0 k₀ = (ω_R : ℂ) * Complex.I * z₀ 0 k₀ := by
+    have hd_lhs : HasDerivAt (fun s => z₀ s k₀) (w₀ 0 k₀) 0 := hSolR_0.hasDeriv_pos 0 h0_mem k₀
+    have hd_rhs := hasDerivAt_exp_rot ω_R (z₀ 0 k₀) 0
+    simp only [mul_zero, Complex.ofReal_zero, zero_mul, Complex.exp_zero, mul_one] at hd_rhs
+    have heq : (fun s => z₀ s k₀) =ᶠ[nhds (0 : ℝ)]
+        fun s => Complex.exp (((ω_R * s : ℝ) : ℂ) * Complex.I) * z₀ 0 k₀ :=
+      Filter.eventuallyEq_iff_exists_mem.mpr ⟨Ioo (-R) R, isOpen_Ioo.mem_nhds h0_mem,
+        fun s hs => hz₀_onR s hs k₀⟩
+    exact hd_lhs.unique (hd_rhs.congr_of_eventuallyEq heq)
+  have hω_eq : ω_R = ω₁ := by
+    have heq_w : (ω_R : ℂ) * Complex.I * z₀ 0 k₀ = (ω₁ : ℂ) * Complex.I * z₀ 0 k₀ := by
+      rw [← hw₀_at0_R, hw₀_at0 k₀]
+    have hIz_ne : Complex.I * z₀ 0 k₀ ≠ 0 := mul_ne_zero Complex.I_ne_zero hk₀_ne
+    have hmul : (ω_R : ℂ) * (Complex.I * z₀ 0 k₀) = (ω₁ : ℂ) * (Complex.I * z₀ 0 k₀) := by
+      linear_combination heq_w
+    exact Complex.ofReal_injective (mul_right_cancel₀ hIz_ne hmul)
+  have hzt := hz₀_onR t ht_mem i
+  rw [hω_eq] at hzt
+  apply planeEquivComplex.injective
+  simpa [z₀, z, map_sub, planeEquivComplex_centerOfMass, planeEquivComplex_rot2D] using hzt
+
+/-- **Bounded-Interval to Global-`ℝ` Gluing Theorem (`0 sorry`):**
+For any `n ≥ 2`, `SaariConjecturePlanar n` (on bounded open intervals `Ioo a b`) implies
+`SaariConjecturePlanarGlobal n` on all of `ℝ`, with strictly nonzero angular velocity `ω ≠ 0` and
+explicit uniform linear center-of-mass motion. -/
+theorem saariConjecturePlanar_imp_global {n : ℕ} (hn : 2 ≤ n)
+    (hSaari : SaariConjecturePlanar n) :
+    SaariConjecturePlanarGlobal n :=
+  fun G m _ _ hSolG hConstG =>
+    saari_fixed_mass_imp_global hn (hSaari G m) hSolG hConstG
+
+/-- Equal-mass bounded-interval to global-`ℝ` gluing theorem (`saari_equal_mass.tex` L78–87). -/
+theorem saariPlanarFourEqualMass_imp_global
+    (hEqual : SaariPlanarFourEqualMass) :
+    SaariPlanarFourEqualMassGlobal :=
+  fun G m₀ _ _ hSolG hConstG =>
+    saari_fixed_mass_imp_global (by decide) (hEqual G m₀) hSolG hConstG
 
 end Saari
