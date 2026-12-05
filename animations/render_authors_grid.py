@@ -15,6 +15,7 @@ import json
 import pathlib
 import re
 import subprocess
+import sys
 import tempfile
 from PIL import Image, ImageDraw, ImageEnhance, ImageFont
 
@@ -136,33 +137,35 @@ def main() -> None:
         mask_png = tmp_path / "sculpt_mask.png"
         frame_png = tmp_path / "hero_frame.png"
 
-        static_base.save(base_png)
-        make_feathered_mask(sc_w, sc_h, top_f=28, bot_f=16, side_f=16).save(mask_png)
+        if "--social-only" not in sys.argv:
+            static_base.save(base_png)
+            make_feathered_mask(sc_w, sc_h, top_f=28, bot_f=16, side_f=16).save(mask_png)
 
-        # Render seamless 18-second cycle GIF: animated left stars + rock-solid static right portraits
-        filter_complex = (
-            f"[0:v]fps=15,crop={CROP_W}:{CROP_H}:{CROP_X}:{CROP_Y},"
-            f"scale={sc_w}:{sc_h}:flags=lanczos,format=rgb24[anim];"
-            f"[2:v]format=gray[msk];"
-            f"[anim][msk]alphamerge[anim_a];"
-            f"[1:v][anim_a]overlay={ox}:{oy}:shortest=0,split[s0][s1];"
-            f"[s0]palettegen=max_colors=256:stats_mode=full[pal];"
-            f"[s1][pal]paletteuse=dither=bayer:bayer_scale=4:diff_mode=rectangle"
-        )
-        subprocess.run(
-            [
-                "ffmpeg", "-y",
-                "-t", "18.0", "-i", str(mov_in),
-                "-i", str(base_png),
-                "-i", str(mask_png),
-                "-filter_complex", filter_complex,
-                "-loop", "0",
-                str(out_gif),
-            ],
-            check=True,
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL,
-        )
+            # Render seamless 18-second cycle GIF: animated left stars + rock-solid static right portraits
+            filter_complex = (
+                f"[0:v]fps=15,crop={CROP_W}:{CROP_H}:{CROP_X}:{CROP_Y},"
+                f"scale={sc_w}:{sc_h}:flags=lanczos,format=rgb24[anim];"
+                f"[2:v]format=gray[msk];"
+                f"[anim][msk]alphamerge[anim_a];"
+                f"[1:v][anim_a]overlay={ox}:{oy}:shortest=0,split[s0][s1];"
+                f"[s0]palettegen=max_colors=256:stats_mode=full[pal];"
+                f"[s1][pal]paletteuse=dither=bayer:bayer_scale=4:diff_mode=rectangle"
+            )
+            subprocess.run(
+                [
+                    "ffmpeg", "-y",
+                    "-t", "18.0", "-i", str(mov_in),
+                    "-i", str(base_png),
+                    "-i", str(mask_png),
+                    "-filter_complex", filter_complex,
+                    "-loop", "0",
+                    str(out_gif),
+                ],
+                check=True,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+            )
+            print(f"Wrote {out_gif} ({GW}x{GH}, {out_gif.stat().st_size / (1024 * 1024):.2f} MB)")
 
         # Extract single HD frame at t=16.0s for the static Open Graph social card
         subprocess.run(
@@ -180,8 +183,6 @@ def main() -> None:
     old_jpg = ROOT / "assets/story_figures/authors_and_orbit_grid.jpg"
     if old_jpg.exists():
         old_jpg.unlink()
-
-    print(f"Wrote {out_gif} ({GW}x{GH}, {out_gif.stat().st_size / (1024 * 1024):.2f} MB)")
 
     # --- 2. Open Graph / LinkedIn / X Social Preview Card (1200 x 630, static JPEG required by LinkedIn/X) ---
     SW, SH = 1200, 630
@@ -215,7 +216,7 @@ def main() -> None:
 
     sdraw.text((54, 78), "NCSA  ·  UNIVERSITY OF ILLINOIS URBANA-CHAMPAIGN", fill=(182, 204, 235), font=f_kicker)
     ty = 126
-    for ln in ["The Impossible Dance:", "Resolving Saari’s Four-Body", "Conjecture After 56 Years"]:
+    for ln in ["Proving Saari’s", "Four-Body Conjecture", "After 56 Years"]:
         sdraw.text((54, ty), ln, fill=(255, 255, 255), font=f_title)
         ty += 52
     ty += 18
