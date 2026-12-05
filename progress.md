@@ -2,7 +2,7 @@
 
 **Repository:** `/home/pcao3/SAARI`  
 **Toolchain:** `leanprover/lean4:v4.33.1` + Mathlib `v4.33.1` (`0df444a360eaa60ab8c11dca51a86af692955474`)  
-**Lean Build Status:** **PASS** (`4,370` lines across 6 files, `0` errors, `0` warnings, `0` `sorry`, `0` custom `axiom`s)  
+**Lean Build Status:** **PASS** (`6,474` lines across 8 files, `0` errors, `0` warnings, `0` `sorry`, `0` custom `axiom`s; `30/30` flagship theorems pass AIProver non-triviality probe)  
 **Computational Certificate Status:** **PASS** (`61/61` unit tests across `10` test modules + characteristic-zero resultant, Singular elimination, and `flint.arb` ball/Krawczyk verifiers replayed with `0` discrepancies)
 
 ---
@@ -22,7 +22,7 @@ This document records the verification, computational hardening, and partial for
    - Every theorem in `lean/` compiles with **`0 sorry` and `0` custom axioms**, depending strictly on Lean's standard foundational axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 2. **Manuscript Audit, Editorial Synchronization & Computational Certificates (`manuscript/main.tex` & `saari_equal_mass.tex`):**
-   - **`manuscript/main.tex`** (`31,464` lines — working proof draft of the planar four-body Saari conjecture for **all positive masses** plus jet-order bounds $14 \le N_* \le 2^{18}\cdot 81^{17}$) and **`saari_equal_mass.tex` / `manuscript/equal_mass_planar.tex` / `manuscript/equal_mass_supplement.tex`**: All referenced verification scripts exist and replay cleanly; stale transitional draft sentences (`manuscript/main.tex` L1373–1380 and `manuscript/equal_mass_supplement.tex` L1413–1415) have been updated; forward references and `\hyperref[...]` proof-graph links (`56` spine nodes, `736` total nodes) are synchronized; and independent human mathematical peer review of the global positive-dimension analytic/algebraic-geometric arguments remains pending.
+   - **`manuscript/main.tex`** (`31,514` lines — working proof draft of the planar four-body Saari conjecture for **all positive masses** plus jet-order bounds $14 \le N_* \le 2^{18}\cdot 81^{17}$) and **`saari_equal_mass.tex` / `manuscript/equal_mass_planar.tex` / `manuscript/equal_mass_supplement.tex`**: All referenced verification scripts exist and replay cleanly; stale transitional draft sentences (`manuscript/main.tex` L1373–1380 and `manuscript/equal_mass_supplement.tex` L1413–1415, L5652–5657) have been updated and `manuscript/equal_mass_support/dimension_two_proof.tex` is synchronized with `saari_equal_mass.tex`; forward references and `\hyperref[...]` proof-graph links (`56` spine nodes, `736` total nodes) are synchronized; and independent human mathematical peer review of the global positive-dimension analytic/algebraic-geometric arguments remains pending.
 
 ---
 
@@ -50,12 +50,14 @@ Furthermore, `planeEquivComplex : Plane ≃ₗᵢ[ℝ] ℂ` establishes an expli
 | File | Lines | `sorry` | Custom Axioms | Verification Status & Scope |
 |---|---:|---:|---:|---|
 | `lean/Saari/Definitions.lean` | 354 | 0 | 0 | **Unconditional:** Audited local `(a, b)` & global `ℝ` `Plane = ℝ²` & `ℂ` definitions, `SaariUniformJetCutoffFourBody`, `planeEquivComplex`, `saariConjecturePlanar_iff_complex` |
-| `lean/Saari/Conservation.lean` | 1,339 | 0 | 0 | **Unconditional:** Force antisymmetry, `unit_gravity_reduction`, center-of-mass reduction, angular momentum & energy conservation, Euler virial pairing, Lagrange–Jacobi, constant-$I$ virial & collision bounds, `HasDerivAt` links for $U', U''$, Sundman inequality, $J = K$ rigidity, $K = I U^2 \ge 54$, global `ℝ` gluing (`saariConjecturePlanar_imp_global`) |
+| `lean/Saari/Conservation.lean` | 1,692 | 0 | 0 | **Unconditional:** Force antisymmetry, `unit_gravity_reduction`, `similarity_reduction`, center-of-mass reduction, angular momentum & energy conservation, Euler virial pairing, Lagrange–Jacobi, constant-$I$ virial, collision & phase bounds (`constant_inertia_phase_bounds`), `HasDerivAt` links for $U', U''$, Sundman inequality, $J = K$ rigidity, central-configuration equation (`relativeEquilibrium_is_central_configuration`), $K = I U^2 \ge 54$, global `ℝ` gluing (`saariConjecturePlanar_imp_global`) |
 | `lean/Saari/DimensionZero.lean` | 417 | 0 | 0 | **Unconditional:** Weighted single-body & pairwise Lagrange identities, planar orthogonal decomposition, complete trig-free proof of `relativeEquilibrium_of_constant_distances` ($d = 0$, all $n \ge 2$, all $m_i > 0$) |
+| `lean/Saari/Collinear.lean` | 659 | 0 | 0 | **Unconditional:** Complete branch-cut-free proof of `saari_collinear_global` (global collinear Saari rigidity for all $n \ge 2$ and all positive masses $m_i > 0$) |
 | `lean/Saari/AlgebraicPillars.lean` | 1,578 | 0 | 0 | **Unconditional:** Planar 4-body Gram odd-cubic identity & rational square obstruction ($d = 3, 2$), square central configuration, `HasDerivAt` 4th-derivative bridge & full trajectory rigidity (`constant_inertia_through_square_is_relative_equilibrium`), 2D symplectic isotropicity, full 14-vertex 7-point circular pairing divisor equal-mass theorem (`seven_point_divisor_forces_equal_masses`), equal-mass $d = 1$ index bound & $r_4$ sign contradiction, complex-equation finite-triangle $q = 0$ exclusion |
-| `lean/Saari/Spine.lean` | 643 | 0 | 0 | **Unconditional Zariski $d \le 0$ + Conditional $d \in \{1,2,3\}$ reduction:** `sqDistVanishingIdeal`, `sqDistZariskiDim`, unconditional `sqDistZariskiDim_le_zero_imp_constant_distances`, local & global reductions (`saari_planar_four_equal_mass_of_positive_dim`, `saari_planar_four_body_of_positive_dim`, `saari_planar_four_body_global_of_positive_dim`), and `saari_uniform_jet_cutoff_of_positive_dim` ($14 \le N_* \le 2^{18} 81^{17}$) |
-| `lean/Saari.lean` | 39 | 0 | 0 | Root umbrella module importing all five modules |
-| **Total** | **4,370** | **0** | **0** | **100% clean build (`lake build`, 0 warnings)** |
+| `lean/Saari/JetFlow.lean` | 784 | 0 | 0 | **Unconditional ODE Lift + Binyamini Reduction:** 17-variable rotating-frame polynomial vector field (`jetFlow17MvPoly`, degree $\le 5$), quadratic inertia observable (`jetInertia17MvPoly`, degree $\le 2$), `HasDerivAt` trajectory lift (`newtonian_lifts_to_jetFlow17`), and `upper_jet_stabilization_of_binyamini17` |
+| `lean/Saari/Spine.lean` | 940 | 0 | 0 | **Unconditional Zariski $d \le 0$ & Similarity Scaling + Normalized Conditional $d \in \{1,2,3\}$ Reduction:** `sqDistVanishingIdeal`, `sqDistZariskiDim`, `sqDistZariskiDim_similarity_eq`, unconditional `sqDistZariskiDim_le_zero_imp_constant_distances`, normalized ($G=1, I=1, c=0$) local & global reductions (`saari_planar_four_equal_mass_of_positive_dim`, `saari_planar_four_body_of_positive_dim`, `saari_planar_four_body_global_of_positive_dim`), and `saari_uniform_jet_cutoff_of_positive_dim` / `saari_uniform_jet_cutoff_of_binyamini17` ($14 \le N_* \le 2^{18} 81^{17}$) |
+| `lean/Saari.lean` | 50 | 0 | 0 | Root umbrella module importing all seven modules |
+| **Total** | **6,474** | **0** | **0** | **100% clean build (`lake build`, 0 warnings; AIProver gate PASS)** |
 
 ### 3.2 Key Kernel-Verified Theorems (`0 sorry`)
 

@@ -83,7 +83,10 @@ Sections~\ref{sec:doubled-mass-saari} and~\ref{sec:triple-mass-saari}
 cover the doubly and triply repeated families.
 For the other mass patterns, every infinity point has two
 bounded complementary distances by
-Section~\ref{sec:generic-mixed-infinity}. One bounded partition at
+Section~\ref{sec:generic-mixed-infinity}, and
+Sections~\ref{sec:generic-mass-saari}
+and~\ref{sec:equal-smaller-cycle-binary} reduce every pole to a
+different-center $1:1$ or $2:1$ binary cycle. One bounded partition at
 all poles implies rigidity by Section~\ref{sec:fixed-disjoint-pairs}.
 Section~\ref{sec:equal-index-cycle} excludes equal-frequency poles
 on any remaining curve. Section~\ref{sec:two-unequal-index-orientations}
@@ -1628,7 +1631,8 @@ For zero mean velocity, the fourth condition forces \(a=t=0\) since
 \(A>0\), and the second gives \(\omega^2=\mu+1/\sqrt3\). Thus every
 centered real planar velocity satisfying the first ten inertia conditions
 gives circular rigid rotation at this geometry, for every \(\mu>0\).
-The global classification of \(\Phi=0\) remains open.
+The global classification of \(\Phi=0\) for the fixed-order velocity
+minors remains open.
 
 \section{Rigidity at every equal-mass central configuration}
 \label{sec:equal-central}
@@ -2548,7 +2552,8 @@ identities can be replayed with \path{affine_dependence.py}.
 \paragraph{Degree of the algebraic squared-distance closure.}
 Let $V$ be the complex Zariski closure of the squared distances
 of a nonrigid constant-inertia trajectory, and let $d=\dim V>0$.
-The closure is irreducible because the trajectory is analytic.
+The closure is irreducible because any collision-free Newtonian
+solution is real-analytic.
 Its function field embeds in the time germs. The square-class
 property puts the positive distances in this field. Their closure
 $V'$ in distance coordinates maps birationally to $V$ by squaring.
@@ -15013,8 +15018,10 @@ of possible local Laurent
 series give the bounds.
 
 \paragraph{Simple poles on the signed-distance curve.}
-Use a smooth local phase
-cover with parameter $z$
+For arbitrary positive
+masses, use a smooth
+local phase cover with
+parameter $z$
 and $D=\gamma z\partial_z$
 at a different-center
 cycle of pole order $n$.
@@ -15439,7 +15446,9 @@ two orientations
 and write $N_P,N_Q$
 for their degrees.
 The simple-pole
-theorem gives
+property of
+Section~\ref{sec:unequal-index-degree}
+gives
 $\deg (F_P)_\infty
 \le2N_Q$,
 whereas
@@ -16188,7 +16197,9 @@ leaves the affine center determinant bounded away
 from zero for both phases on each endpoint box.
 
 On the compact interval $[2^{-9},2^{20}]$ use the
-enclosures of the invariant tie above. The exact Newton
+enclosures of the invariant tie above (handing off sub-boxes whose
+mass spread falls below $1.0063$ to the certified $256$-box near-equal
+cover of Section~\ref{sec:finite-exception-saari}). The exact Newton
 coefficients give the nonuniform determinant tests and
 uniform root disks in each box. When a uniform root disk
 does not separate the two polynomials, the third-order
@@ -31208,70 +31219,109 @@ line-of-sight geometry to enforce illumination and occultation limits.
 
 To complement the symbolic and interval-arithmetic verifiers in
 \path{verification/}, the repository includes a kernel-verified Lean~4
-formalization library in \path{lean/} ($2{,}881$ lines across six
-modules, built on Lean~\texttt{v4.33.1} and Mathlib~\texttt{v4.33.1}
+formalization library in \path{lean/} ($6{,}474$ lines across eight
+Lean files, built on Lean~\texttt{v4.33.1} and Mathlib~\texttt{v4.33.1}
 with zero \texttt{sorry}s and zero custom axioms; every theorem depends
 only on Lean's standard foundational axioms \texttt{propext},
-\texttt{Classical.choice}, and \texttt{Quot.sound}):
+\texttt{Classical.choice}, and \texttt{Quot.sound}, and passes an
+in-kernel single-shot automation non-triviality gate in
+\path{lean/aiprover_harness.py}):
 \begin{itemize}
-\item \path{Saari/Definitions.lean} formalizes collision-free planar
-  Newtonian $n$-body trajectories on nonempty open intervals $(a,b)$
-  with explicit \texttt{HasDerivAt} velocity and acceleration
-  hypotheses, center-of-mass moment of inertia, and uniform
-  $\mathrm{SO}(2)$ relative equilibria, and proves via an explicit
+\item \path{Saari/Definitions.lean} formalizes local $(a,b)$ and
+  complete global-time ($\mathbb{R}$) collision-free planar Newtonian
+  $n$-body trajectories with explicit \texttt{HasDerivAt} velocity and
+  acceleration hypotheses, center-of-mass moment of inertia, uniform
+  $\mathrm{SO}(2)$ relative equilibria, and \texttt{iteratedDeriv}
+  single-instant inertia-jet predicates, and proves via an explicit
   $\mathbb{R}$-linear isometry $\mathbb{R}^2 \simeq_{\mathbb{R}} \mathbb{C}$
   that the Euclidean and complex formulations of Saari's conjecture
   are logically equivalent.
 \item \path{Saari/Conservation.lean} proves internal force cancellation,
+  unit-gravity scaling (\texttt{unit\_gravity\_reduction}) and full
+  spatiotemporal-mass similarity scaling (\texttt{similarity\_reduction}),
   center-of-mass frame reduction, conservation of angular momentum and
   mechanical energy, Euler homogeneity of the Newtonian potential, the
   Lagrange--Jacobi identity $\ddot I = 4T - 2U$, the constant-inertia
-  virial relation $2T = U = U_0 > 0$ and pairwise separation lower
-  bounds, the Sundman inequality $L^2 \le 2IT$ ($J \le K$), the
-  rigidity theorem that $J = K$ forces a uniform $\mathrm{SO}(2)$
-  relative equilibrium, and the lower bound $K=IU^2\ge54$ for four unit masses with $G=1$.
-  Section~\ref{sec:square-neighborhood} gives the planar minimum at the square, $K_\square=(2+4\sqrt2)^2=36+16\sqrt2$.
+  virial relation $2T = U = U_0 > 0$ together with pairwise separation
+  lower bounds and uniform position/velocity upper bounds
+  (\texttt{constant\_inertia\_phase\_bounds}), genuine \texttt{HasDerivAt}
+  vanishing of $\dot U$ and $\ddot U$, the Sundman inequality
+  $L^2 \le 2IT$ ($J \le K$), $J = K$ relative-equilibrium rigidity, the
+  central-configuration force equation with $\omega \ne 0$ for every
+  relative equilibrium (\texttt{relativeEquilibrium\_is\_central\_configuration}),
+  bounded-to-global $\mathbb{R}$ gluing, and the lower bound
+  $K=IU^2\ge54$ for four unit masses with $G=1$.
+  Section~\ref{sec:square-neighborhood} gives the planar minimum at the
+  square, $K_\square=(2+4\sqrt2)^2=36+16\sqrt2$.
 \item \path{Saari/DimensionZero.lean} proves the single-body and
   pairwise weighted Lagrange identities and gives a complete,
   branch-cut-free proof that constant pairwise mutual distances force a
   relative equilibrium for every $n \ge 2$ and every positive mass
   vector, covering both noncollinear and collinear configurations.
+\item \path{Saari/Collinear.lean} proves unconditionally for all $n \ge 2$
+  and all positive masses the global persistent-collinearity case of
+  Saari's conjecture (\texttt{saari\_collinear\_global},
+  Section~\ref{sec:persistent-symmetry}).
 \item \path{Saari/AlgebraicPillars.lean} verifies core algebraic,
   symplectic, and local obstruction lemmas across dimensions one, two,
   and three: Klein-four invariance, odd-cubic decomposition, and the
   rational square obstruction of the planar four-body Gram determinant;
   the exact central-configuration property, fourth-derivative
-  sum-of-squares identity, velocity rigidity, and hyperbolic stretching
-  counterexample at the unit-mass square (Section~\ref{sec:square});
+  sum-of-squares identity, velocity rigidity, end-to-end trajectory
+  rigidity through any equal-mass square
+  (\texttt{constant\_inertia\_through\_square\_is\_relative\_equilibrium}),
+  and the hyperbolic stretching counterexample (Section~\ref{sec:square});
   vanishing of any two-dimensional alternating bilinear form with a
-  nonzero radical vector, singleton non-orthogonality, and the
-  bipartite conjugation double-cover theorem forcing
+  nonzero radical vector, singleton non-orthogonality, and the full
+  $14$-vertex seven-point circular double-cover theorem forcing
   $m_1=m_2=m_3=m_4$ on a connected pairing divisor
   (Section~\ref{sec:surface-forces-equal-masses}); the fourth-order
   sign contradiction $r_4 > 0$ versus $r_4 < 0$ at a coincident-center
   pole for $\theta \in (3/4,1)$
   (Section~\ref{sec:equal-mass-no-orbit-curve}); and the
   finite-triangle polynomial clearing identities together with the
-  analytic norm-triangle exclusion of the cubic-root profile.
-\item \path{Saari/Spine.lean} proves unit-gravity scaling reduction
-  ($G > 0 \to G = 1$) and establishes conditional top-level
-  dimension-stratified reductions
-  (\texttt{saari\_planar\_four\_equal\_mass\_of\_positive\_dim} and
-  \texttt{saari\_planar\_four\_body\_of\_positive\_dim}) from the
-  equal-mass and general positive-mass four-body conjectures to explicit
-  typed hypothesis structures (\texttt{EqualMassPositiveDimClosure} and
+  complex-equation exclusion of the $q=0$ cubic-root profile.
+\item \path{Saari/JetFlow.lean} formalizes the $17$-variable
+  body-$1$/body-$4$ rotating-frame polynomial vector field
+  (\texttt{jetFlow17MvPoly}, proved of total degree $\le 5$) and
+  quadratic Lagrange inertia observable (\texttt{jetInertia17MvPoly},
+  proved of total degree $\le 2$) of Section~\ref{sec:finite-inertia-order},
+  proves that every collision-free planar four-body Newtonian trajectory
+  lifts via \texttt{HasDerivAt} to an integral curve of this polynomial
+  flow (\texttt{newtonian\_lifts\_to\_jetFlow17}), and reduces
+  \texttt{upper\_jet\_stabilization} at order $2^{18}81^{17}$ directly to
+  Binyamini's polynomial-ODE multiplicity bound
+  (\texttt{upper\_jet\_stabilization\_of\_binyamini17}).
+\item \path{Saari/Spine.lean} constructs the complex Zariski vanishing
+  ideal and Krull dimension (\texttt{sqDistZariskiDim}) of the
+  squared-distance trajectory image in $\mathbb{C}^6$, proves similarity
+  invariance (\texttt{sqDistZariskiDim\_similarity\_eq}) and the
+  unconditional Hilbert Nullstellensatz bridge from $\dim_{\mathbb{C}} Z \le 0$
+  to constant mutual distances
+  (\texttt{sqDistZariskiDim\_le\_zero\_imp\_constant\_distances}), and
+  establishes local and global top-level dimension-stratified reductions
+  (\texttt{saari\_planar\_four\_equal\_mass\_of\_positive\_dim},
+  \texttt{saari\_planar\_four\_body\_of\_positive\_dim}, and the uniform
+  derivative-test corollaries
+  \texttt{saari\_uniform\_jet\_cutoff\_of\_positive\_dim} and
+  \texttt{saari\_uniform\_jet\_cutoff\_of\_binyamini17}) to normalized
+  ($G=1$, $I=1$, $c=0$) typed hypothesis structures
+  (\texttt{EqualMassPositiveDimClosure} and
   \texttt{FourBodyPositiveDimClosure}) packaging the remaining
-  positive-dimension ($d \in \{1,2,3\}$) complex algebraic-geometric and
-  ball-contraction exclusions proved in this manuscript.
+  positive-dimension ($d \in \{1,2,3\}$) exclusions proved in this
+  manuscript.
 \end{itemize}
-Thus the Euclidean-to-complex equivalence, the analytical mechanics and
-$J=K$ rigidity theorems, the unit-mass bound $K=IU^2\ge54$, the complete
-dimension-zero mutual-distance rigidity theorem ($d=0$ for all $n\ge2$
-and all positive masses), and the algebraic, symplectic, and local
-obstruction lemmas listed above are proved unconditionally in Lean~4,
-while the global positive-dimension closure remains a prose and
-computational-certificate argument awaiting full formalization and
-independent human peer review.
+Thus the Euclidean-to-complex equivalence, the analytical mechanics,
+similarity reductions, central-configuration and $J=K$ rigidity theorems,
+the unit-mass bound $K=IU^2\ge54$, complete Zariski dimension-zero
+rigidity ($d \le 0$) and global collinear rigidity for all $n\ge2$ and
+all positive masses, end-to-end equal-mass square rigidity, the
+$17$-variable degree-$\le 5$ polynomial jet lift, and the algebraic,
+symplectic, and local obstruction lemmas listed above are proved
+unconditionally in Lean~4, while the global positive-dimension closure
+($d\in\{1,2,3\}$) and general $17$-variable Binyamini multiplicity
+estimate remain prose and computational-certificate arguments awaiting
+full formalization and independent human peer review.
 
 \newpage
 \appendix

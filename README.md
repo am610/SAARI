@@ -13,7 +13,7 @@ https://github.com/user-attachments/assets/7ea2a574-f1d5-489e-a216-2fd5a0910bd3
 
 | Open since | Manuscript | Verifiers | Lean 4 Core | Proof graph |
 | --- | --- | --- | --- | --- |
-| **56 years** (1969/1970) | **31,464** lines (`manuscript/main.tex`) | **112** Python, Singular & Arb scripts | **4,370** lines (`0 sorry`, `0` custom axioms) | **56** core spine / **736** total nodes |
+| **56 years** (1969/1970) | **31,514** lines (`manuscript/main.tex`) | **112** Python, Singular & Arb scripts | **6,474** lines (`0 sorry`, `0` custom axioms) | **56** core spine / **736** total nodes |
 
 ## The question & 56-year timeline
 
@@ -88,7 +88,7 @@ The interactive [**proof dependency graph**](https://saariproject.web.illinois.e
 | [**Project webpage**](https://saariproject.web.illinois.edu/) | Full editorial walkthrough, Donald Saari's 1970 archival card, embedded animation, and interactive proof graph. |
 | [**Media & Press Kit**](press-kit/) | Full press release ([`PRESS_RELEASE.md`](press-kit/PRESS_RELEASE.md)), FAQ, researcher bios & high-res portraits of Dr. Ayan Mitra and Dr. Phuong M. Cao, 1080p videos, vector figures, and [press portal](press-kit/index.html). |
 | [**Manuscripts**](manuscript/) | Full all-mass manuscript, short equal-mass article, combined Overleaf source [`saari_equal_mass.tex`](saari_equal_mass.tex), and supplement. See [build instructions](manuscript/README.md). |
-| [**Lean 4 Formalization**](lean/) | 4,370-line kernel-verified Lean 4 suite (`0 sorry`, Mathlib `v4.33.1`) unconditionally proving mechanics, $K \ge 54$, Nullstellensatz Zariski $d \le 0$ distance rigidity, full square trajectory rigidity, and $d = 1,2,3$ algebraic/symplectic pillars, plus local/global proof spines and the uniform jet cutoff ($14 \le N_* \le 2^{18}81^{17}$) modulo positive-dimension closure hypotheses. See [`lean/README.md`](lean/README.md) and [`progress.md`](progress.md). |
+| [**Lean 4 Formalization**](lean/) | 6,474-line kernel-verified Lean 4 suite (`0 sorry`, Mathlib `v4.33.1`, AIProver certificate gate in [`lean/aiprover_harness.py`](lean/aiprover_harness.py)) unconditionally proving mechanics, similarity reductions, $K \ge 54$, Nullstellensatz Zariski $d \le 0$ distance rigidity, global collinear rigidity, full square trajectory rigidity, the 17-variable rotating-frame polynomial jet flow, and $d = 1,2,3$ algebraic/symplectic pillars, plus normalized local/global proof spines and the uniform jet cutoff ($14 \le N_* \le 2^{18}81^{17}$) modulo positive-dimension closure hypotheses. See [`lean/README.md`](lean/README.md) and [`progress.md`](progress.md). |
 | [**Verification**](verification/) | 112 exact Python, Singular, and Arb checks, input certificates, and [detailed research notes](verification/research-notes.md). |
 | [**Animation source**](animations/) | Rendering scripts, video files, and visualization source. |
 

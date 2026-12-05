@@ -12,11 +12,16 @@ LEAN_SOURCES := $(LEAN_DIR)/Saari.lean $(wildcard $(LEAN_DIR)/Saari/*.lean)
 
 THEOREMS := \
 	Saari.saariConjecturePlanar_iff_complex \
-	Saari.saariConjecturePlanar_imp_global \
+	Saari.constant_inertia_phase_bounds \
 	Saari.constant_inertia_potential_derivs_zero \
 	Saari.relativeEquilibrium_of_J_eq_K \
+	Saari.relativeEquilibrium_is_central_configuration \
+	Saari.similarity_reduction \
 	Saari.equal_mass_K_ge_54 \
+	Saari.saariConjecturePlanar_imp_global \
 	Saari.relativeEquilibrium_of_constant_distances \
+	Saari.saari_collinear_local_of_globalC \
+	Saari.saari_collinear_global \
 	Saari.planarGram_square_obstruction \
 	Saari.square_jet_rigidity \
 	Saari.constant_inertia_through_square_is_relative_equilibrium \
@@ -24,18 +29,24 @@ THEOREMS := \
 	Saari.seven_point_divisor_forces_equal_masses \
 	Saari.equal_mass_curve_r4_contradiction_from_indices \
 	Saari.finite_triangle_cubic_root_exclusion_complex \
+	Saari.jetFlow17MvPoly_totalDegree_le_five \
+	Saari.jetInertia17MvPoly_totalDegree_le_two \
+	Saari.newtonian_lifts_to_jetFlow17 \
+	Saari.upper_jet_stabilization_of_binyamini17 \
+	Saari.sqDistZariskiDim_similarity_eq \
 	Saari.sqDistZariskiDim_le_zero_imp_constant_distances \
 	Saari.saari_planar_four_equal_mass_of_positive_dim \
 	Saari.saari_planar_four_equal_mass_global_of_positive_dim \
 	Saari.saari_planar_four_body_of_positive_dim \
 	Saari.saari_planar_four_body_global_of_positive_dim \
-	Saari.saari_uniform_jet_cutoff_of_positive_dim
+	Saari.saari_uniform_jet_cutoff_of_positive_dim \
+	Saari.saari_uniform_jet_cutoff_of_binyamini17
 
 .DEFAULT_GOAL := lean-verify
 
-.PHONY: help check-lake lean lean-verify lean-build lean-cache \
+.PHONY: help check-lake lean lean-verify lean-aiprover lean-build lean-cache \
         lean-sorry-check lean-axioms lean-stats \
-        lean-definitions lean-conservation lean-d0 lean-pillars lean-spine \
+        lean-definitions lean-conservation lean-d0 lean-collinear lean-pillars lean-jetflow lean-spine \
         lean-clean lean-rebuild
 
 help:
@@ -44,6 +55,7 @@ help:
 	@echo "Primary targets:"
 	@echo "  make               Build all Lean 4 modules, check 0 sorry/custom axioms, and verify kernel axioms"
 	@echo "  make lean-verify   Alias for default full Lean 4 kernel + axiom audit"
+	@echo "  make lean-aiprover Run AIProver (arXiv:2610.05367) TC + CP + non-triviality probe harness"
 	@echo "  make lean-build    Compile the Saari Lean 4 library (lake build)"
 	@echo "  make lean-cache    Download precompiled Mathlib v4.33.1 oleans (run once on a fresh clone)"
 	@echo "  make lean-axioms   Print and audit kernel axioms of all flagship theorems"
@@ -55,8 +67,10 @@ help:
 	@echo "  make lean-definitions   Build Saari.Definitions"
 	@echo "  make lean-conservation  Build Saari.Conservation"
 	@echo "  make lean-d0            Build Saari.DimensionZero"
+	@echo "  make lean-collinear     Build Saari.Collinear"
 	@echo "  make lean-pillars       Build Saari.AlgebraicPillars"
-	@echo "  make lean-spine          Build Saari.Spine"
+	@echo "  make lean-jetflow       Build Saari.JetFlow"
+	@echo "  make lean-spine         Build Saari.Spine"
 
 check-lake:
 	@if [ -z "$(LAKE)" ]; then \
@@ -85,11 +99,20 @@ lean-conservation: check-lake
 lean-d0: check-lake
 	cd "$(LEAN_DIR)" && "$(LAKE)" build Saari.DimensionZero
 
+lean-collinear: check-lake
+	cd "$(LEAN_DIR)" && "$(LAKE)" build Saari.Collinear
+
 lean-pillars: check-lake
 	cd "$(LEAN_DIR)" && "$(LAKE)" build Saari.AlgebraicPillars
 
+lean-jetflow: check-lake
+	cd "$(LEAN_DIR)" && "$(LAKE)" build Saari.JetFlow
+
 lean-spine: check-lake
 	cd "$(LEAN_DIR)" && "$(LAKE)" build Saari.Spine
+
+lean-aiprover: check-lake
+	PATH="$$(dirname "$(LAKE)"):$$PATH" python3 "$(LEAN_DIR)/aiprover_harness.py"
 
 lean-sorry-check:
 	@echo "==> Scanning Lean sources for forbidden 'sorry', 'admit', or custom 'axiom' declarations ..."

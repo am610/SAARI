@@ -9,7 +9,12 @@ Run with requirements.txt and requirements-audit.txt installed.
 import argparse
 from itertools import combinations
 import json
-from math import comb
+try:
+    from math import comb
+except ImportError:  # Python < 3.8 compatibility
+    import sympy as _sp
+    def comb(n, k):
+        return int(_sp.binomial(n, k))
 from pathlib import Path
 
 from flint import nmod_mat, nmod_mpoly_ctx

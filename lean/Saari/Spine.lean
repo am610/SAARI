@@ -1,7 +1,11 @@
 import Saari.AlgebraicPillars
+import Saari.Collinear
+import Saari.JetFlow
 import Mathlib.RingTheory.Nullstellensatz
+import Mathlib.RingTheory.KrullDimension.Basic
 import Mathlib.RingTheory.KrullDimension.Zero
 import Mathlib.RingTheory.KrullDimension.Polynomial
+import Mathlib.RingTheory.Ideal.Quotient.Operations
 import Mathlib.RingTheory.Polynomial.Basic
 import Mathlib.RingTheory.Ideal.MinimalPrime.Noetherian
 import Mathlib.Analysis.Complex.Polynomial.Basic
@@ -203,6 +207,109 @@ theorem sqDistZariskiDim_bounds {a b : ℝ} (hab : a < b) (z : ℝ → Fin 4 →
         rw [MvPolynomial.ringKrullDim_of_isNoetherianRing, hC_zero, zero_add]
         simp
 
+/-! ### Similarity-Scaling Invariance of `sqDistZariskiDim` -/
+
+private noncomputable def scaleSqDistAlgEquiv (c : ℂ) (hc : c ≠ 0) :
+    MvPolynomial (Fin 6) ℂ ≃ₐ[ℂ] MvPolynomial (Fin 6) ℂ :=
+  AlgEquiv.ofAlgHom
+    (MvPolynomial.aeval (fun e : Fin 6 => MvPolynomial.C c * MvPolynomial.X e))
+    (MvPolynomial.aeval (fun e : Fin 6 => MvPolynomial.C c⁻¹ * MvPolynomial.X e))
+    (MvPolynomial.algHom_ext fun e => by
+      rw [AlgHom.comp_apply, MvPolynomial.aeval_X, map_mul, MvPolynomial.aeval_C,
+          MvPolynomial.algebraMap_eq, MvPolynomial.aeval_X, ← mul_assoc,
+          ← MvPolynomial.C_mul, inv_mul_cancel₀ hc, MvPolynomial.C_1, one_mul,
+          AlgHom.id_apply])
+    (MvPolynomial.algHom_ext fun e => by
+      rw [AlgHom.comp_apply, MvPolynomial.aeval_X, map_mul, MvPolynomial.aeval_C,
+          MvPolynomial.algebraMap_eq, MvPolynomial.aeval_X, ← mul_assoc,
+          ← MvPolynomial.C_mul, mul_inv_cancel₀ hc, MvPolynomial.C_1, one_mul,
+          AlgHom.id_apply])
+
+private lemma aeval_scaleSqDistAlgEquiv (c : ℂ) (hc : c ≠ 0) (x : Fin 6 → ℂ)
+    (f : MvPolynomial (Fin 6) ℂ) :
+    MvPolynomial.aeval x (scaleSqDistAlgEquiv c hc f) =
+      MvPolynomial.aeval (fun e => c * x e) f := by
+  have hhom : (MvPolynomial.aeval x).comp (scaleSqDistAlgEquiv c hc).toAlgHom =
+      MvPolynomial.aeval (fun e => c * x e) := by
+    apply MvPolynomial.algHom_ext
+    intro e
+    change MvPolynomial.aeval x
+        (MvPolynomial.aeval (fun e' : Fin 6 => MvPolynomial.C c * MvPolynomial.X e')
+          (MvPolynomial.X e)) =
+      MvPolynomial.aeval (fun e' : Fin 6 => c * x e') (MvPolynomial.X e)
+    rw [MvPolynomial.aeval_X, map_mul, MvPolynomial.aeval_C,
+        MvPolynomial.aeval_X, MvPolynomial.aeval_X]
+    simp
+  exact DFunLike.congr_fun hhom f
+
+private lemma sqDistVec_scale {r : ℝ} (hr : 0 < r) (z : Fin 4 → ℂ) (e : Fin 6) :
+    sqDistVec (fun i => (r : ℂ)⁻¹ * z i) e = (((r⁻¹ ^ 2 : ℝ)) : ℂ) * sqDistVec z e := by
+  unfold sqDistVec
+  have hdiff : (r : ℂ)⁻¹ * z (sqDistPair e).2 - (r : ℂ)⁻¹ * z (sqDistPair e).1 =
+      (r : ℂ)⁻¹ * (z (sqDistPair e).2 - z (sqDistPair e).1) := by ring
+  have hnorm : ‖(r : ℂ)⁻¹ * (z (sqDistPair e).2 - z (sqDistPair e).1)‖ =
+      r⁻¹ * ‖z (sqDistPair e).2 - z (sqDistPair e).1‖ := by
+    rw [norm_mul, norm_inv, Complex.norm_real, Real.norm_of_nonneg hr.le]
+  rw [hdiff, hnorm]
+  push_cast
+  ring
+
+/-- **Similarity Invariance of Squared-Distance Zariski Dimension (`0 sorry`):**
+Homothetic rescaling of positions by `r⁻¹` (`r > 0`) and time by `α` (`α > 0`) induces a
+`ℂ`-algebra automorphism of `ℂ[s₀, …, s₅]` identifying the squared-distance vanishing ideals,
+and hence preserves `sqDistZariskiDim` identically. -/
+theorem sqDistZariskiDim_similarity_eq {a b r α : ℝ} (hr : 0 < r) (hα : 0 < α)
+    (z : ℝ → Fin 4 → ℂ) :
+    sqDistZariskiDim (a * α) (b * α) (fun τ i => (r : ℂ)⁻¹ * z (τ / α) i) =
+      sqDistZariskiDim a b z := by
+  let Z : ℝ → Fin 4 → ℂ := fun τ i => (r : ℂ)⁻¹ * z (τ / α) i
+  let c : ℂ := (((r⁻¹ ^ 2 : ℝ)) : ℂ)
+  have hc : c ≠ 0 := Complex.ofReal_ne_zero.mpr (pow_ne_zero 2 (inv_ne_zero hr.ne'))
+  let φ := scaleSqDistAlgEquiv c hc
+  have hmem : ∀ f : MvPolynomial (Fin 6) ℂ,
+      f ∈ sqDistVanishingIdeal (a * α) (b * α) Z ↔ φ f ∈ sqDistVanishingIdeal a b z := by
+    intro f
+    rw [sqDistVanishingIdeal, MvPolynomial.mem_vanishingIdeal_iff,
+        sqDistVanishingIdeal, MvPolynomial.mem_vanishingIdeal_iff]
+    constructor
+    · rintro hf x ⟨t, ht, rfl⟩
+      dsimp only [Function.comp_apply]
+      rw [aeval_scaleSqDistAlgEquiv]
+      have htα : t * α ∈ Ioo (a * α) (b * α) :=
+        ⟨mul_lt_mul_of_pos_right ht.1 hα, mul_lt_mul_of_pos_right ht.2 hα⟩
+      have hvec : (fun e => c * sqDistVec (z t) e) = sqDistVec (Z (t * α)) := by
+        ext e
+        dsimp only [Z, c]
+        rw [mul_div_cancel_right₀ t hα.ne', sqDistVec_scale hr]
+      rw [hvec]
+      exact hf (sqDistVec (Z (t * α))) ⟨t * α, htα, rfl⟩
+    · rintro hf x ⟨τ, hτ, rfl⟩
+      dsimp only [Function.comp_apply]
+      have ht : τ / α ∈ Ioo a b :=
+        ⟨(lt_div_iff₀ hα).mpr hτ.1, (div_lt_iff₀ hα).mpr hτ.2⟩
+      have hvec : sqDistVec (Z τ) = fun e => c * sqDistVec (z (τ / α)) e := by
+        ext e
+        exact sqDistVec_scale hr (z (τ / α)) e
+      rw [hvec, ← aeval_scaleSqDistAlgEquiv c hc]
+      exact hf (sqDistVec (z (τ / α))) ⟨τ / α, ht, rfl⟩
+  have hmap : sqDistVanishingIdeal a b z =
+      (sqDistVanishingIdeal (a * α) (b * α) Z).map
+        (φ.toRingEquiv : MvPolynomial (Fin 6) ℂ →+* MvPolynomial (Fin 6) ℂ) := by
+    ext g
+    rw [Ideal.mem_map_iff_of_surjective
+      (φ.toRingEquiv : MvPolynomial (Fin 6) ℂ →+* MvPolynomial (Fin 6) ℂ)
+      φ.toRingEquiv.surjective]
+    constructor
+    · intro hg
+      refine ⟨φ.symm g, ?_, φ.apply_symm_apply g⟩
+      rw [hmem]
+      simpa using hg
+    · rintro ⟨f, hf, rfl⟩
+      exact (hmem f).mp hf
+  exact ringKrullDim_eq_of_ringEquiv
+    (Ideal.quotientEquiv (sqDistVanishingIdeal (a * α) (b * α) Z)
+      (sqDistVanishingIdeal a b z) φ.toRingEquiv hmap)
+
 /-! ### Unconditional Proof of Dimension Zero (`sqDistZariskiDim ≤ 0 → HasConstantMutualDistancesC`) -/
 
 private lemma vanishingIdeal_singleton_inj {σ k : Type*} [Field k] {x y : σ → k}
@@ -356,47 +463,54 @@ lemma withBot_enat_le_three_cases {d : WithBot ℕ∞} (h3 : d ≤ 3) :
 
 /-- Explicit interface bundling the positive-dimension algebraic-geometric exclusions (`d ∈ {1, 2, 3}`)
 and order-59 velocity-fiber bound (`d ≤ 3`) in terms of the genuine complex Zariski Krull dimension
-`sqDistZariskiDim a b z` for normalized centered `G = 1` equal-mass trajectories (`saari_equal_mass.tex`
-and `manuscript/main.tex`).
+`sqDistZariskiDim a b z` under the exact normalizations of `saari_equal_mass.tex` (L67–81):
+`G = 1`, unit masses `m = (1, 1, 1, 1)`, centered positions `c(z) = 0`, and unit moment of inertia
+`I(z) = 1`.
 Note that:
+- Reduction from arbitrary `G > 0`, `m₀ > 0`, `I₀ > 0`, and arbitrary center-of-mass motion is
+  proved unconditionally inside Lean via `center_of_mass_reduction`, `similarity_reduction`, and
+  `sqDistZariskiDim_similarity_eq`!
 - `d ≤ 0` is **not** assumed here: it is proved unconditionally by
   `sqDistZariskiDim_le_zero_imp_constant_distances` + `relativeEquilibriumC_of_constant_distances`!
-- `54 ≤ I(z) U(z)²` for unit masses is supplied automatically by `equal_mass_K_ge_54`! -/
+- `54 ≤ U(z)²` for unit-inertia unit masses is supplied automatically by `equal_mass_K_ge_54`! -/
 structure EqualMassPositiveDimClosure : Prop where
   /-- Velocity-fiber Zariski dimension bound `dim_ℂ Z ≤ 3` (`manuscript/main.tex` Section
-  `sec:zariski-closure`, `saari_equal_mass.tex` Section `sec:d3-exclusion`). -/
-  dim_le_three : ∀ (m₀ a b : ℝ) (z w : ℝ → Fin 4 → ℂ),
-    IsNewtonianSolutionC 1 (fun _ => m₀) a b z w →
-    (∀ t, centerOfMassC (fun _ => m₀) (z t) = 0) →
-    HasConstantMomentOfInertiaC (fun _ => m₀) a b z →
+  `sec:zariski-closure`, `saari_equal_mass.tex` Section `sec:d3-exclusion`) under `G = 1`,
+  `m = (1, 1, 1, 1)`, `c(z) = 0`, `I(z) = 1`. -/
+  dim_le_three : ∀ (a b : ℝ) (z w : ℝ → Fin 4 → ℂ),
+    IsNewtonianSolutionC 1 (fun _ => (1 : ℝ)) a b z w →
+    (∀ t, centerOfMassC (fun _ => (1 : ℝ)) (z t) = 0) →
+    (∀ t ∈ Ioo a b, momentOfInertiaC (fun _ => (1 : ℝ)) (z t) = 1) →
     sqDistZariskiDim a b z ≤ 3
   /-- Exclusion of `d = 1` (`saari_equal_mass.tex` Section `sec:cubic-root-finite-triangle` /
-  `sec:d1-exclusion-all-degrees` and `manuscript/main.tex` Section `sec:equal-mass-no-orbit-curve`). -/
-  no_dim_one : ∀ (m₀ a b : ℝ) (z w : ℝ → Fin 4 → ℂ),
-    IsNewtonianSolutionC 1 (fun _ => m₀) a b z w →
-    (∀ t, centerOfMassC (fun _ => m₀) (z t) = 0) →
-    HasConstantMomentOfInertiaC (fun _ => m₀) a b z →
-    (∀ t ∈ Ioo a b, 54 ≤ momentOfInertiaC (fun _ => (1 : ℝ)) (z t) *
-      potentialEnergyC 1 (fun _ => (1 : ℝ)) (z t) ^ 2) →
+  `sec:d1-exclusion-all-degrees` and `manuscript/main.tex` Section `sec:equal-mass-no-orbit-curve`)
+  under `G = 1`, `m = (1, 1, 1, 1)`, `c(z) = 0`, `I(z) = 1`, receiving `54 ≤ U(z)²` automatically. -/
+  no_dim_one : ∀ (a b : ℝ) (z w : ℝ → Fin 4 → ℂ),
+    IsNewtonianSolutionC 1 (fun _ => (1 : ℝ)) a b z w →
+    (∀ t, centerOfMassC (fun _ => (1 : ℝ)) (z t) = 0) →
+    (∀ t ∈ Ioo a b, momentOfInertiaC (fun _ => (1 : ℝ)) (z t) = 1) →
+    (∀ t ∈ Ioo a b, 54 ≤ potentialEnergyC 1 (fun _ => (1 : ℝ)) (z t) ^ 2) →
     sqDistZariskiDim a b z = 1 → False
   /-- Exclusion of `d = 2` (`manuscript/main.tex` Section `sec:no-equal-mass-orbit-surface`,
-  `saari_equal_mass.tex`). -/
-  no_dim_two : ∀ (m₀ a b : ℝ) (z w : ℝ → Fin 4 → ℂ),
-    IsNewtonianSolutionC 1 (fun _ => m₀) a b z w →
-    (∀ t, centerOfMassC (fun _ => m₀) (z t) = 0) →
-    HasConstantMomentOfInertiaC (fun _ => m₀) a b z →
+  `saari_equal_mass.tex`) under `G = 1`, `m = (1, 1, 1, 1)`, `c(z) = 0`, `I(z) = 1`. -/
+  no_dim_two : ∀ (a b : ℝ) (z w : ℝ → Fin 4 → ℂ),
+    IsNewtonianSolutionC 1 (fun _ => (1 : ℝ)) a b z w →
+    (∀ t, centerOfMassC (fun _ => (1 : ℝ)) (z t) = 0) →
+    (∀ t ∈ Ioo a b, momentOfInertiaC (fun _ => (1 : ℝ)) (z t) = 1) →
     sqDistZariskiDim a b z = 2 → False
   /-- Exclusion of `d = 3` (`manuscript/main.tex` Section `sec:no-dimension-three`,
-  `saari_equal_mass.tex` Section `sec:d3-exclusion`). -/
-  no_dim_three : ∀ (m₀ a b : ℝ) (z w : ℝ → Fin 4 → ℂ),
-    IsNewtonianSolutionC 1 (fun _ => m₀) a b z w →
-    (∀ t, centerOfMassC (fun _ => m₀) (z t) = 0) →
-    HasConstantMomentOfInertiaC (fun _ => m₀) a b z →
+  `saari_equal_mass.tex` Section `sec:d3-exclusion`) under `G = 1`, `m = (1, 1, 1, 1)`, `c(z) = 0`,
+  `I(z) = 1`. -/
+  no_dim_three : ∀ (a b : ℝ) (z w : ℝ → Fin 4 → ℂ),
+    IsNewtonianSolutionC 1 (fun _ => (1 : ℝ)) a b z w →
+    (∀ t, centerOfMassC (fun _ => (1 : ℝ)) (z t) = 0) →
+    (∀ t ∈ Ioo a b, momentOfInertiaC (fun _ => (1 : ℝ)) (z t) = 1) →
     sqDistZariskiDim a b z = 3 → False
 
 /-- **Top-Level Equal-Mass Reduction Theorem (`0 sorry`):**
-Given `EqualMassPositiveDimClosure`, `SaariPlanarFourEqualMass` holds in Euclidean `Plane = ℝ²`
-for all `G > 0`, `m₀ > 0`, and `a < b`. -/
+Given `EqualMassPositiveDimClosure` (stated purely for normalized `G = 1, m = (1, 1, 1, 1), I = 1`
+orbits), `SaariPlanarFourEqualMass` holds in Euclidean `Plane = ℝ²` for all `G > 0`, `m₀ > 0`, and
+`a < b`. -/
 theorem saari_planar_four_equal_mass_of_positive_dim
     (H : EqualMassPositiveDimClosure) :
     SaariPlanarFourEqualMass := by
@@ -419,30 +533,59 @@ theorem saari_planar_four_equal_mass_of_positive_dim
         planeEquivComplex_newtonianAccel G (fun _ => m₀) (q t) i
       rw [← hacc]
       exact hd
-  have hConstC : HasConstantMomentOfInertiaC (fun _ => m₀) a b z := by
-    rcases hConst with ⟨I₀, hI₀⟩
-    exact ⟨I₀, fun t ht => by simpa [z, planeEquivComplex_momentOfInertia] using hI₀ t ht⟩
-  obtain ⟨hSol1, _, _, hConst1, hRE_G⟩ := unit_gravity_reduction hSolC
-  obtain ⟨hSol0, hcent0, _, hI0_eq, hRE_cm⟩ := center_of_mass_reduction hSol1
-  let z₀ : ℝ → Fin 4 → ℂ := fun t i => z t i - centerOfMassC (fun _ => G * m₀) (z t)
-  let w₀ : ℝ → Fin 4 → ℂ := fun t i => w t i - centerOfMassC (fun _ => G * m₀) (w t)
-  have hConst0 : HasConstantMomentOfInertiaC (fun _ => G * m₀) a b z₀ := by
-    rcases hConst1 hConstC with ⟨I₁, hI₁⟩
-    exact ⟨I₁, fun t ht => by rw [hI0_eq t, hI₁ t ht]⟩
-  have hK54 : ∀ t ∈ Ioo a b,
-      54 ≤ momentOfInertiaC (fun _ => (1 : ℝ)) (z₀ t) *
-        potentialEnergyC 1 (fun _ => (1 : ℝ)) (z₀ t) ^ 2 :=
-    fun t ht => equal_mass_K_ge_54 (z₀ t) (hSol0.collisionFree t ht)
-  have hRE0 : IsRelativeEquilibriumC (fun _ => G * m₀) a b z₀ := by
-    have hd_le3 := H.dim_le_three (G * m₀) a b z₀ w₀ hSol0 hcent0 hConst0
+  rcases hConst with ⟨I₀, hI₀_plane⟩
+  obtain ⟨hSol0, hcent0, _, hI0_eq, hRE_cm⟩ := center_of_mass_reduction hSolC
+  let z₀ : ℝ → Fin 4 → ℂ := fun t i => z t i - centerOfMassC (fun _ => m₀) (z t)
+  let w₀ : ℝ → Fin 4 → ℂ := fun t i => w t i - centerOfMassC (fun _ => m₀) (w t)
+  have hI0 : ∀ t ∈ Ioo a b, momentOfInertiaC (fun _ => m₀) (z₀ t) = I₀ := fun t ht => by
+    rw [hI0_eq t]
+    simpa [z, planeEquivComplex_momentOfInertia] using hI₀_plane t ht
+  rcases constant_inertia_phase_bounds (by decide : 2 ≤ 4) hSol0 hcent0 hI0 with
+    ⟨hI₀_pos, _, _, _, _, _⟩
+  -- Normalize G = 1, m = (1, 1, 1, 1), I = 1 via similarity_reduction
+  have hm₀_pos : 0 < m₀ := hSol0.hm 0
+  let μ : ℝ := m₀⁻¹
+  have hμ : 0 < μ := inv_pos.mpr hm₀_pos
+  let r : ℝ := Real.sqrt (μ * I₀)
+  have hr : 0 < r := Real.sqrt_pos.mpr (mul_pos hμ hI₀_pos)
+  have hr_sq : r ^ 2 = μ * I₀ := Real.sq_sqrt (mul_pos hμ hI₀_pos).le
+  obtain ⟨hα_pos, hSolN, hcentN, hIN_scale, hRE_sim⟩ :=
+    similarity_reduction hSol0 hcent0 hμ hr
+  let α : ℝ := Real.sqrt (G / (μ * r ^ 3))
+  let Z : ℝ → Fin 4 → ℂ := fun τ i => (r : ℂ)⁻¹ * z₀ (τ / α) i
+  let W : ℝ → Fin 4 → ℂ := fun τ i => (α : ℂ)⁻¹ * (r : ℂ)⁻¹ * w₀ (τ / α) i
+  have hm_unit : (fun _ : Fin 4 => μ * m₀) = fun _ => (1 : ℝ) := by
+    ext _; exact inv_mul_cancel₀ hm₀_pos.ne'
+  have hSolN' : IsNewtonianSolutionC 1 (fun _ => (1 : ℝ)) (a * α) (b * α) Z W := by
+    simpa [hm_unit] using hSolN
+  have hcentN' : ∀ τ, centerOfMassC (fun _ => (1 : ℝ)) (Z τ) = 0 := by
+    simpa [hm_unit] using hcentN
+  have hIN1 : ∀ τ ∈ Ioo (a * α) (b * α), momentOfInertiaC (fun _ => (1 : ℝ)) (Z τ) = 1 := by
+    intro τ hτ
+    have hmem : τ / α ∈ Ioo a b :=
+      ⟨(lt_div_iff₀ hα_pos).mpr hτ.1, (div_lt_iff₀ hα_pos).mpr hτ.2⟩
+    have hsc := hIN_scale τ
+    rw [hm_unit] at hsc
+    rw [hsc, hI0 (τ / α) hmem, hr_sq]
+    field_simp [hμ.ne', hI₀_pos.ne']
+  have hU54 : ∀ τ ∈ Ioo (a * α) (b * α),
+      54 ≤ potentialEnergyC 1 (fun _ => (1 : ℝ)) (Z τ) ^ 2 := by
+    intro τ hτ
+    have hK := equal_mass_K_ge_54 (Z τ) (hSolN'.collisionFree τ hτ)
+    rw [hIN1 τ hτ, one_mul] at hK
+    exact hK
+  have hREN : IsRelativeEquilibriumC (fun _ => (1 : ℝ)) (a * α) (b * α) Z := by
+    have hd_le3 := H.dim_le_three (a * α) (b * α) Z W hSolN' hcentN' hIN1
     rcases withBot_enat_le_three_cases hd_le3 with hd0 | hd1 | hd2 | hd3
-    · rcases sqDistZariskiDim_le_zero_imp_constant_distances hSol0 hd0 with ⟨r, hr⟩
-      exact relativeEquilibriumC_of_constant_distances (by decide) hSol0 r hr
-    · exact False.elim (H.no_dim_one (G * m₀) a b z₀ w₀ hSol0 hcent0 hConst0 hK54 hd1)
-    · exact False.elim (H.no_dim_two (G * m₀) a b z₀ w₀ hSol0 hcent0 hConst0 hd2)
-    · exact False.elim (H.no_dim_three (G * m₀) a b z₀ w₀ hSol0 hcent0 hConst0 hd3)
+    · rcases sqDistZariskiDim_le_zero_imp_constant_distances hSolN' hd0 with ⟨dmat, hdmat⟩
+      exact relativeEquilibriumC_of_constant_distances (by decide) hSolN' dmat hdmat
+    · exact False.elim (H.no_dim_one (a * α) (b * α) Z W hSolN' hcentN' hIN1 hU54 hd1)
+    · exact False.elim (H.no_dim_two (a * α) (b * α) Z W hSolN' hcentN' hIN1 hd2)
+    · exact False.elim (H.no_dim_three (a * α) (b * α) Z W hSolN' hcentN' hIN1 hd3)
+  have hREN_orig : IsRelativeEquilibriumC (fun _ => μ * m₀) (a * α) (b * α) Z := by
+    rwa [hm_unit]
   have hREC : IsRelativeEquilibriumC (fun _ => m₀) a b z :=
-    hRE_G.mp (hRE_cm.mp hRE0)
+    hRE_cm.mp (hRE_sim.mp hREN_orig)
   rcases hREC with ⟨t₀, ht₀, ω, hrot⟩
   refine ⟨t₀, ht₀, ω, fun t ht i => ?_⟩
   apply planeEquivComplex.injective
@@ -461,122 +604,256 @@ theorem saari_planar_four_equal_mass_global_of_positive_dim
 
 /-- Explicit interface bundling the positive-dimension algebraic-geometric stages (`d ∈ {1, 2, 3}`)
 and velocity-fiber dimension bound (`d ≤ 3`) of `manuscript/main.tex` in terms of the genuine
-complex Zariski Krull dimension `sqDistZariskiDim a b z`:
+complex Zariski Krull dimension `sqDistZariskiDim a b z` under the exact normalizations of the
+manuscript (`G = 1`, `totalMass m = 1`, `c(z) = 0`, `I(z) = 1`; and `m = (1, 1, 1, 1), I(z) = 1`
+in the equal-mass subcases):
+- Reduction from arbitrary `G > 0`, arbitrary total mass `M > 0`, arbitrary `I₀ > 0`, and arbitrary
+  center-of-mass drift is discharged **unconditionally** inside Lean via `center_of_mass_reduction`,
+  `similarity_reduction`, and `sqDistZariskiDim_similarity_eq`;
 - `d ≤ 0` is discharged **unconditionally** inside Lean by
   `sqDistZariskiDim_le_zero_imp_constant_distances` + `relativeEquilibriumC_of_constant_distances`;
-- `d = 1` at equal masses automatically receives the proved physical lower bound `54 ≤ K`;
+- `d = 1` at equal masses automatically receives the proved physical lower bound `54 ≤ U²`;
 - `d = 2` on the full 14-vertex double cover `Bool × CircularMultiEdge` of all 7 multi-edge
-  circular-plane points (4 singletons + 3 double-pairs) is reduced to equal masses inside Lean by
-  `seven_point_divisor_forces_equal_masses`! -/
+  circular-plane points (4 singletons + 3 double-pairs) is reduced to equal unit masses inside Lean
+  by `seven_point_divisor_forces_equal_masses` + `similarity_reduction`! -/
 structure FourBodyPositiveDimClosure : Prop where
-  /-- Velocity-fiber Zariski dimension bound `dim_ℂ Z ≤ 3` (`sec:zariski-closure`). -/
+  /-- Velocity-fiber Zariski dimension bound `dim_ℂ Z ≤ 3` (`sec:zariski-closure`) under `G = 1`,
+  `totalMass m = 1`, `c(z) = 0`, `I(z) = 1`. -/
   dim_le_three : ∀ (m : Fin 4 → ℝ) (a b : ℝ) (z w : ℝ → Fin 4 → ℂ),
+    totalMass m = 1 →
     IsNewtonianSolutionC 1 m a b z w →
     (∀ t, centerOfMassC m (z t) = 0) →
-    HasConstantMomentOfInertiaC m a b z →
+    (∀ t ∈ Ioo a b, momentOfInertiaC m (z t) = 1) →
     sqDistZariskiDim a b z ≤ 3
-  /-- Exclusion of `d = 1` for four equal masses (`sec:equal-mass-no-orbit-curve`), receiving
-  `54 ≤ I U²` automatically from `equal_mass_K_ge_54`. -/
-  no_dim_one_equal_mass : ∀ (m₀ a b : ℝ) (z w : ℝ → Fin 4 → ℂ),
-    IsNewtonianSolutionC 1 (fun _ => m₀) a b z w →
-    (∀ t, centerOfMassC (fun _ => m₀) (z t) = 0) →
-    HasConstantMomentOfInertiaC (fun _ => m₀) a b z →
-    (∀ t ∈ Ioo a b, 54 ≤ momentOfInertiaC (fun _ => (1 : ℝ)) (z t) *
-      potentialEnergyC 1 (fun _ => (1 : ℝ)) (z t) ^ 2) →
+  /-- Exclusion of `d = 1` for four equal unit masses (`sec:equal-mass-no-orbit-curve`) under
+  `G = 1`, `m = (1, 1, 1, 1)`, `c(z) = 0`, `I(z) = 1`, receiving `54 ≤ U(z)²` automatically. -/
+  no_dim_one_equal_mass : ∀ (a b : ℝ) (z w : ℝ → Fin 4 → ℂ),
+    IsNewtonianSolutionC 1 (fun _ => (1 : ℝ)) a b z w →
+    (∀ t, centerOfMassC (fun _ => (1 : ℝ)) (z t) = 0) →
+    (∀ t ∈ Ioo a b, momentOfInertiaC (fun _ => (1 : ℝ)) (z t) = 1) →
+    (∀ t ∈ Ioo a b, 54 ≤ potentialEnergyC 1 (fun _ => (1 : ℝ)) (z t) ^ 2) →
     sqDistZariskiDim a b z = 1 → False
-  /-- Exclusion of `d = 1` across the unequal-mass strata (`manuscript/main.tex`). -/
+  /-- Exclusion of `d = 1` across the unequal-mass strata (`manuscript/main.tex`) under `G = 1`,
+  `totalMass m = 1`, `c(z) = 0`, `I(z) = 1`. -/
   no_dim_one_unequal_mass : ∀ (m : Fin 4 → ℝ) (a b : ℝ) (z w : ℝ → Fin 4 → ℂ),
+    totalMass m = 1 →
     ¬ (m 0 = m 1 ∧ m 1 = m 2 ∧ m 2 = m 3) →
     IsNewtonianSolutionC 1 m a b z w →
     (∀ t, centerOfMassC m (z t) = 0) →
-    HasConstantMomentOfInertiaC m a b z →
+    (∀ t ∈ Ioo a b, momentOfInertiaC m (z t) = 1) →
     sqDistZariskiDim a b z = 1 → False
   /-- Existence of a nonempty conjugation-invariant `m`-orthogonally connected pairing divisor
   `D ⊆ Bool × CircularMultiEdge` on the 14-vertex double cover of all 7 multi-edge circular points
-  (`sec:orbit-surface-circular-projections` + `sec:surface-forces-equal-masses`). Note that
-  singleton exclusion and `m 0 = m 1 = m 2 = m 3` are deduced inside Lean by
-  `seven_point_divisor_forces_equal_masses`! -/
+  (`sec:orbit-surface-circular-projections` + `sec:surface-forces-equal-masses`) under `G = 1`,
+  `totalMass m = 1`, `c(z) = 0`, `I(z) = 1`. Note that singleton exclusion and equal-mass forcing
+  are deduced inside Lean by `seven_point_divisor_forces_equal_masses`! -/
   dim_two_pairing_divisor : ∀ (m : Fin 4 → ℝ) (a b : ℝ) (z w : ℝ → Fin 4 → ℂ),
+    totalMass m = 1 →
     IsNewtonianSolutionC 1 m a b z w →
     (∀ t, centerOfMassC m (z t) = 0) →
-    HasConstantMomentOfInertiaC m a b z →
+    (∀ t ∈ Ioo a b, momentOfInertiaC m (z t) = 1) →
     sqDistZariskiDim a b z = 2 →
     ∃ D : Set (Bool × CircularMultiEdge), D.Nonempty ∧ (∀ x ∈ D, (!x.1, x.2) ∈ D) ∧
       (∀ x ∈ D, ∀ y ∈ D, Relation.ReflTransGen
         (doubleCoverAdj (fun c₁ c₂ => c₁ ≠ c₂ ∧
           massInner m (massCenteredInd m (circularMultiEdgeSet c₁))
             (massCenteredInd m (circularMultiEdgeSet c₂)) = 0)) x y)
-  /-- Exclusion of `d = 2` at equal masses (`sec:no-equal-mass-orbit-surface`). -/
-  no_dim_two_equal_mass : ∀ (m₀ a b : ℝ) (z w : ℝ → Fin 4 → ℂ),
-    IsNewtonianSolutionC 1 (fun _ => m₀) a b z w →
-    (∀ t, centerOfMassC (fun _ => m₀) (z t) = 0) →
-    HasConstantMomentOfInertiaC (fun _ => m₀) a b z →
+  /-- Exclusion of `d = 2` at equal unit masses (`sec:no-equal-mass-orbit-surface`) under
+  `G = 1`, `m = (1, 1, 1, 1)`, `c(z) = 0`, `I(z) = 1`. -/
+  no_dim_two_equal_mass : ∀ (a b : ℝ) (z w : ℝ → Fin 4 → ℂ),
+    IsNewtonianSolutionC 1 (fun _ => (1 : ℝ)) a b z w →
+    (∀ t, centerOfMassC (fun _ => (1 : ℝ)) (z t) = 0) →
+    (∀ t ∈ Ioo a b, momentOfInertiaC (fun _ => (1 : ℝ)) (z t) = 1) →
     sqDistZariskiDim a b z = 2 → False
-  /-- Exclusion of `d = 3` for all positive masses (`sec:no-dimension-three`). -/
+  /-- Exclusion of `d = 3` for all positive masses (`sec:no-dimension-three`) under `G = 1`,
+  `totalMass m = 1`, `c(z) = 0`, `I(z) = 1`. -/
   no_dim_three : ∀ (m : Fin 4 → ℝ) (a b : ℝ) (z w : ℝ → Fin 4 → ℂ),
+    totalMass m = 1 →
     IsNewtonianSolutionC 1 m a b z w →
     (∀ t, centerOfMassC m (z t) = 0) →
-    HasConstantMomentOfInertiaC m a b z →
+    (∀ t ∈ Ioo a b, momentOfInertiaC m (z t) = 1) →
     sqDistZariskiDim a b z = 3 → False
 
-/-- Canonical restriction from `FourBodyPositiveDimClosure` to `EqualMassPositiveDimClosure`. -/
+private lemma quarter_mass_of_unit_mass {a b : ℝ} {z w : ℝ → Fin 4 → ℂ}
+    (hSol : IsNewtonianSolutionC 1 (fun _ => (1 : ℝ)) a b z w)
+    (hcent : ∀ t, centerOfMassC (fun _ => (1 : ℝ)) (z t) = 0)
+    (hI : ∀ t ∈ Ioo a b, momentOfInertiaC (fun _ => (1 : ℝ)) (z t) = 1) :
+    ∃ (a' b' : ℝ) (Z W : ℝ → Fin 4 → ℂ),
+      totalMass (fun _ : Fin 4 => (1 / 4 : ℝ)) = 1 ∧
+      IsNewtonianSolutionC 1 (fun _ => (1 / 4 : ℝ)) a' b' Z W ∧
+      (∀ τ, centerOfMassC (fun _ => (1 / 4 : ℝ)) (Z τ) = 0) ∧
+      (∀ τ ∈ Ioo a' b', momentOfInertiaC (fun _ => (1 / 4 : ℝ)) (Z τ) = 1) ∧
+      sqDistZariskiDim a' b' Z = sqDistZariskiDim a b z := by
+  let μ : ℝ := 1 / 4
+  let r : ℝ := 1 / 2
+  have hμ : 0 < μ := by dsimp [μ]; norm_num
+  have hr : 0 < r := by dsimp [r]; norm_num
+  obtain ⟨hα, hSolQ, hcentQ, hIQ, _⟩ := similarity_reduction hSol hcent hμ hr
+  let α : ℝ := Real.sqrt (1 / (μ * r ^ 3))
+  let Z : ℝ → Fin 4 → ℂ := fun τ i => (r : ℂ)⁻¹ * z (τ / α) i
+  let W : ℝ → Fin 4 → ℂ := fun τ i => (α : ℂ)⁻¹ * (r : ℂ)⁻¹ * w (τ / α) i
+  have hmQ : (fun _ : Fin 4 => μ * 1) = fun _ => (1 / 4 : ℝ) := by ext _; dsimp [μ]; ring
+  have htotQ : totalMass (fun _ : Fin 4 => (1 / 4 : ℝ)) = 1 := by
+    unfold totalMass; rw [Fin.sum_univ_four]; norm_num
+  refine ⟨a * α, b * α, Z, W, htotQ, ?_, ?_, ?_, sqDistZariskiDim_similarity_eq hr hα z⟩
+  · rwa [hmQ] at hSolQ
+  · intro τ; have h := hcentQ τ; rwa [hmQ] at h
+  · intro τ hτ
+    have hmem : τ / α ∈ Ioo a b :=
+      ⟨(lt_div_iff₀ hα).mpr hτ.1, (div_lt_iff₀ hα).mpr hτ.2⟩
+    have hsc := hIQ τ
+    rw [hmQ] at hsc
+    rw [hsc, hI (τ / α) hmem]
+    dsimp [μ, r]
+    norm_num
+
+private lemma unit_mass_of_quarter_mass {a b : ℝ} {z w : ℝ → Fin 4 → ℂ}
+    (hSol : IsNewtonianSolutionC 1 (fun _ => (1 / 4 : ℝ)) a b z w)
+    (hcent : ∀ t, centerOfMassC (fun _ => (1 / 4 : ℝ)) (z t) = 0)
+    (hI : ∀ t ∈ Ioo a b, momentOfInertiaC (fun _ => (1 / 4 : ℝ)) (z t) = 1) :
+    ∃ (a' b' : ℝ) (Z W : ℝ → Fin 4 → ℂ),
+      IsNewtonianSolutionC 1 (fun _ => (1 : ℝ)) a' b' Z W ∧
+      (∀ τ, centerOfMassC (fun _ => (1 : ℝ)) (Z τ) = 0) ∧
+      (∀ τ ∈ Ioo a' b', momentOfInertiaC (fun _ => (1 : ℝ)) (Z τ) = 1) ∧
+      (∀ τ ∈ Ioo a' b', 54 ≤ potentialEnergyC 1 (fun _ => (1 : ℝ)) (Z τ) ^ 2) ∧
+      sqDistZariskiDim a' b' Z = sqDistZariskiDim a b z := by
+  let μ : ℝ := 4
+  let r : ℝ := 2
+  have hμ : 0 < μ := by dsimp [μ]; norm_num
+  have hr : 0 < r := by dsimp [r]; norm_num
+  obtain ⟨hα, hSolU, hcentU, hIU, _⟩ := similarity_reduction hSol hcent hμ hr
+  let α : ℝ := Real.sqrt (1 / (μ * r ^ 3))
+  let Z : ℝ → Fin 4 → ℂ := fun τ i => (r : ℂ)⁻¹ * z (τ / α) i
+  let W : ℝ → Fin 4 → ℂ := fun τ i => (α : ℂ)⁻¹ * (r : ℂ)⁻¹ * w (τ / α) i
+  have hmU : (fun _ : Fin 4 => μ * (1 / 4)) = fun _ => (1 : ℝ) := by ext _; dsimp [μ]; norm_num
+  have hSolU' : IsNewtonianSolutionC 1 (fun _ => (1 : ℝ)) (a * α) (b * α) Z W := by
+    rwa [hmU] at hSolU
+  have hcentU' : ∀ τ, centerOfMassC (fun _ => (1 : ℝ)) (Z τ) = 0 := by
+    intro τ; have h := hcentU τ; rwa [hmU] at h
+  have hIU' : ∀ τ ∈ Ioo (a * α) (b * α), momentOfInertiaC (fun _ => (1 : ℝ)) (Z τ) = 1 := by
+    intro τ hτ
+    have hmem : τ / α ∈ Ioo a b :=
+      ⟨(lt_div_iff₀ hα).mpr hτ.1, (div_lt_iff₀ hα).mpr hτ.2⟩
+    have hsc := hIU τ
+    rw [hmU] at hsc
+    rw [hsc, hI (τ / α) hmem]
+    dsimp [μ, r]
+    norm_num
+  have hU54 : ∀ τ ∈ Ioo (a * α) (b * α),
+      54 ≤ potentialEnergyC 1 (fun _ => (1 : ℝ)) (Z τ) ^ 2 := by
+    intro τ hτ
+    have hK := equal_mass_K_ge_54 (Z τ) (hSolU'.collisionFree τ hτ)
+    rw [hIU' τ hτ, one_mul] at hK
+    exact hK
+  exact ⟨a * α, b * α, Z, W, hSolU', hcentU', hIU', hU54, sqDistZariskiDim_similarity_eq hr hα z⟩
+
+/-- Canonical restriction from `FourBodyPositiveDimClosure` to `EqualMassPositiveDimClosure`
+via similarity rescaling between `m = (1, 1, 1, 1), I = 1` and `m = (1/4, 1/4, 1/4, 1/4), I = 1`. -/
 theorem FourBodyPositiveDimClosure.toEqualMassPositiveDimClosure
     (H : FourBodyPositiveDimClosure) : EqualMassPositiveDimClosure where
-  dim_le_three m₀ a b z w := H.dim_le_three (fun _ => m₀) a b z w
+  dim_le_three a b z w hSol hcent hI := by
+    rcases quarter_mass_of_unit_mass hSol hcent hI with
+      ⟨a', b', Z, W, htotQ, hSolQ, hcentQ, hIQ, hdim⟩
+    rw [← hdim]
+    exact H.dim_le_three (fun _ => (1 / 4 : ℝ)) a' b' Z W htotQ hSolQ hcentQ hIQ
   no_dim_one := H.no_dim_one_equal_mass
   no_dim_two := H.no_dim_two_equal_mass
-  no_dim_three m₀ a b z w := H.no_dim_three (fun _ => m₀) a b z w
+  no_dim_three a b z w hSol hcent hI hd3 := by
+    rcases quarter_mass_of_unit_mass hSol hcent hI with
+      ⟨a', b', Z, W, htotQ, hSolQ, hcentQ, hIQ, hdim⟩
+    rw [hd3] at hdim
+    exact H.no_dim_three (fun _ => (1 / 4 : ℝ)) a' b' Z W htotQ hSolQ hcentQ hIQ hdim
+
+private lemma equal_masses_eq_quarter_of_totalMass_one {m : Fin 4 → ℝ}
+    (htot : totalMass m = 1) (heq : m 0 = m 1 ∧ m 1 = m 2 ∧ m 2 = m 3) :
+    m = fun _ => (1 / 4 : ℝ) := by
+  have hsum : m 0 + m 1 + m 2 + m 3 = 1 := by
+    unfold totalMass at htot
+    rwa [Fin.sum_univ_four] at htot
+  ext i
+  have hi : i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3 := by fin_cases i <;> simp
+  rcases hi with rfl | rfl | rfl | rfl <;> linarith [heq.1, heq.2.1, heq.2.2]
 
 /-- **Top-Level Planar Four-Body Saari Reduction Theorem (`0 sorry`):**
-Given `FourBodyPositiveDimClosure`, `SaariPlanarFourBody` (`SaariConjecturePlanar 4`) holds in
-Euclidean `Plane = ℝ²` for all `G > 0`, all positive mass vectors `m : Fin 4 → ℝ`, and all `a < b`. -/
+Given `FourBodyPositiveDimClosure` (stated purely for normalized `G = 1, totalMass m = 1, I = 1`
+orbits), `SaariPlanarFourBody` (`SaariConjecturePlanar 4`) holds in Euclidean `Plane = ℝ²` for all
+`G > 0`, all positive mass vectors `m : Fin 4 → ℝ`, and all `a < b`. -/
 theorem saari_planar_four_body_of_positive_dim
     (H : FourBodyPositiveDimClosure) :
     SaariPlanarFourBody := by
   rw [SaariPlanarFourBody, saariConjecturePlanar_iff_complex 4]
   intro G m a b z w hSol hConst
-  obtain ⟨hSol1, _, _, hConst1, hRE_G⟩ := unit_gravity_reduction hSol
-  obtain ⟨hSol0, hcent0, _, hI0_eq, hRE_cm⟩ := center_of_mass_reduction hSol1
-  let m' : Fin 4 → ℝ := fun i => G * m i
-  let z₀ : ℝ → Fin 4 → ℂ := fun t i => z t i - centerOfMassC m' (z t)
-  let w₀ : ℝ → Fin 4 → ℂ := fun t i => w t i - centerOfMassC m' (w t)
-  have hSol0' : IsNewtonianSolutionC 1 m' a b z₀ w₀ := hSol0
-  have hcent0' : ∀ t, centerOfMassC m' (z₀ t) = 0 := hcent0
-  have hConst0 : HasConstantMomentOfInertiaC m' a b z₀ := by
-    rcases hConst1 hConst with ⟨I₁, hI₁⟩
-    exact ⟨I₁, fun t ht => by rw [hI0_eq t, hI₁ t ht]⟩
-  have hRE0 : IsRelativeEquilibriumC m' a b z₀ := by
-    have hd_le3 := H.dim_le_three m' a b z₀ w₀ hSol0' hcent0' hConst0
+  rcases hConst with ⟨I₀, hI₀⟩
+  obtain ⟨hSol0, hcent0, _, hI0_eq, hRE_cm⟩ := center_of_mass_reduction hSol
+  let z₀ : ℝ → Fin 4 → ℂ := fun t i => z t i - centerOfMassC m (z t)
+  let w₀ : ℝ → Fin 4 → ℂ := fun t i => w t i - centerOfMassC m (w t)
+  have hI0 : ∀ t ∈ Ioo a b, momentOfInertiaC m (z₀ t) = I₀ := fun t ht => by
+    rw [hI0_eq t, hI₀ t ht]
+  rcases constant_inertia_phase_bounds (by decide : 2 ≤ 4) hSol0 hcent0 hI0 with
+    ⟨hI₀_pos, _, _, _, _, _⟩
+  have hM_pos : 0 < totalMass m := totalMass_pos hSol0.hm
+  let μ : ℝ := (totalMass m)⁻¹
+  have hμ : 0 < μ := inv_pos.mpr hM_pos
+  let r : ℝ := Real.sqrt (μ * I₀)
+  have hr : 0 < r := Real.sqrt_pos.mpr (mul_pos hμ hI₀_pos)
+  have hr_sq : r ^ 2 = μ * I₀ := Real.sq_sqrt (mul_pos hμ hI₀_pos).le
+  obtain ⟨hα_pos, hSol1, hcent1, hI1_scale, hRE_sim⟩ :=
+    similarity_reduction hSol0 hcent0 hμ hr
+  let α : ℝ := Real.sqrt (G / (μ * r ^ 3))
+  let m₁ : Fin 4 → ℝ := fun i => μ * m i
+  let Z₁ : ℝ → Fin 4 → ℂ := fun τ i => (r : ℂ)⁻¹ * z₀ (τ / α) i
+  let W₁ : ℝ → Fin 4 → ℂ := fun τ i => (α : ℂ)⁻¹ * (r : ℂ)⁻¹ * w₀ (τ / α) i
+  have htot1 : totalMass m₁ = 1 := by
+    unfold totalMass m₁
+    rw [← mul_sum]
+    exact inv_mul_cancel₀ hM_pos.ne'
+  have hI1 : ∀ τ ∈ Ioo (a * α) (b * α), momentOfInertiaC m₁ (Z₁ τ) = 1 := by
+    intro τ hτ
+    have hmem : τ / α ∈ Ioo a b :=
+      ⟨(lt_div_iff₀ hα_pos).mpr hτ.1, (div_lt_iff₀ hα_pos).mpr hτ.2⟩
+    rw [hI1_scale τ, hI0 (τ / α) hmem, hr_sq]
+    field_simp [hμ.ne', hI₀_pos.ne']
+  have hRE1 : IsRelativeEquilibriumC m₁ (a * α) (b * α) Z₁ := by
+    have hd_le3 := H.dim_le_three m₁ (a * α) (b * α) Z₁ W₁ htot1 hSol1 hcent1 hI1
     rcases withBot_enat_le_three_cases hd_le3 with hd0 | hd1 | hd2 | hd3
     · -- d ≤ 0: Discharged unconditionally via Nullstellensatz + constant-distance rigidity
-      rcases sqDistZariskiDim_le_zero_imp_constant_distances hSol0' hd0 with ⟨r, hr⟩
-      exact relativeEquilibriumC_of_constant_distances (by decide) hSol0' r hr
-    · -- d = 1: Equal vs unequal positive masses (supplying 54 ≤ K automatically at equal masses)
-      by_cases heq : m' 0 = m' 1 ∧ m' 1 = m' 2 ∧ m' 2 = m' 3
-      · have hm_const : m' = fun _ => m' 0 := by
-          ext i
-          have hi : i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3 := by fin_cases i <;> simp
-          rcases hi with rfl | rfl | rfl | rfl <;> linarith [heq.1, heq.2.1, heq.2.2]
-        rw [hm_const] at hSol0' hcent0' hConst0
-        have hK54 : ∀ t ∈ Ioo a b,
-            54 ≤ momentOfInertiaC (fun _ => (1 : ℝ)) (z₀ t) *
-              potentialEnergyC 1 (fun _ => (1 : ℝ)) (z₀ t) ^ 2 :=
-          fun t ht => equal_mass_K_ge_54 (z₀ t) (hSol0'.collisionFree t ht)
-        exact False.elim (H.no_dim_one_equal_mass (m' 0) a b z₀ w₀ hSol0' hcent0' hConst0 hK54 hd1)
-      · exact False.elim (H.no_dim_one_unequal_mass m' a b z₀ w₀ heq hSol0' hcent0' hConst0 hd1)
+      rcases sqDistZariskiDim_le_zero_imp_constant_distances hSol1 hd0 with ⟨dmat, hdmat⟩
+      exact relativeEquilibriumC_of_constant_distances (by decide) hSol1 dmat hdmat
+    · -- d = 1: Equal vs unequal positive masses
+      by_cases heq : m₁ 0 = m₁ 1 ∧ m₁ 1 = m₁ 2 ∧ m₁ 2 = m₁ 3
+      · have hm_q := equal_masses_eq_quarter_of_totalMass_one htot1 heq
+        have hSolQ : IsNewtonianSolutionC 1 (fun _ => (1 / 4 : ℝ)) (a * α) (b * α) Z₁ W₁ := by
+          rwa [← hm_q]
+        have hcentQ : ∀ τ, centerOfMassC (fun _ => (1 / 4 : ℝ)) (Z₁ τ) = 0 := by
+          rwa [← hm_q]
+        have hIQ : ∀ τ ∈ Ioo (a * α) (b * α),
+            momentOfInertiaC (fun _ => (1 / 4 : ℝ)) (Z₁ τ) = 1 := by
+          rwa [← hm_q]
+        rcases unit_mass_of_quarter_mass hSolQ hcentQ hIQ with
+          ⟨a₂, b₂, Z₂, W₂, hSolU, hcentU, hIU, hU54, hdimU⟩
+        rw [hd1] at hdimU
+        exact False.elim (H.no_dim_one_equal_mass a₂ b₂ Z₂ W₂ hSolU hcentU hIU hU54 hdimU)
+      · exact False.elim
+          (H.no_dim_one_unequal_mass m₁ (a * α) (b * α) Z₁ W₁ htot1 heq hSol1 hcent1 hI1 hd1)
     · -- d = 2: 7-point double-cover divisor rules out singletons and forces equal masses!
       obtain ⟨D, hne, hconj, hconn⟩ :=
-        H.dim_two_pairing_divisor m' a b z₀ w₀ hSol0' hcent0' hConst0 hd2
-      have ⟨_, heq⟩ := seven_point_divisor_forces_equal_masses hSol0'.hm hne hconj hconn
-      have hm_const : m' = fun _ => m' 0 := by
-        ext i
-        have hi : i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3 := by fin_cases i <;> simp
-        rcases hi with rfl | rfl | rfl | rfl <;> linarith [heq.1, heq.2.1, heq.2.2]
-      rw [hm_const] at hSol0' hcent0' hConst0
-      exact False.elim (H.no_dim_two_equal_mass (m' 0) a b z₀ w₀ hSol0' hcent0' hConst0 hd2)
+        H.dim_two_pairing_divisor m₁ (a * α) (b * α) Z₁ W₁ htot1 hSol1 hcent1 hI1 hd2
+      have ⟨_, heq⟩ := seven_point_divisor_forces_equal_masses hSol1.hm hne hconj hconn
+      have hm_q := equal_masses_eq_quarter_of_totalMass_one htot1 heq
+      have hSolQ : IsNewtonianSolutionC 1 (fun _ => (1 / 4 : ℝ)) (a * α) (b * α) Z₁ W₁ := by
+        rwa [← hm_q]
+      have hcentQ : ∀ τ, centerOfMassC (fun _ => (1 / 4 : ℝ)) (Z₁ τ) = 0 := by
+        rwa [← hm_q]
+      have hIQ : ∀ τ ∈ Ioo (a * α) (b * α),
+          momentOfInertiaC (fun _ => (1 / 4 : ℝ)) (Z₁ τ) = 1 := by
+        rwa [← hm_q]
+      rcases unit_mass_of_quarter_mass hSolQ hcentQ hIQ with
+        ⟨a₂, b₂, Z₂, W₂, hSolU, hcentU, hIU, _, hdimU⟩
+      rw [hd2] at hdimU
+      exact False.elim (H.no_dim_two_equal_mass a₂ b₂ Z₂ W₂ hSolU hcentU hIU hdimU)
     · -- d = 3: Excluded for all positive masses
-      exact False.elim (H.no_dim_three m' a b z₀ w₀ hSol0' hcent0' hConst0 hd3)
-  exact hRE_G.mp (hRE_cm.mp hRE0)
+      exact False.elim (H.no_dim_three m₁ (a * α) (b * α) Z₁ W₁ htot1 hSol1 hcent1 hI1 hd3)
+  exact hRE_cm.mp (hRE_sim.mp hRE1)
 
 /-- **Global (`t ∈ ℝ`) Planar Four-Body Saari Theorem (`manuscript/main.tex` L92–97):**
 Given `FourBodyPositiveDimClosure`, every complete collision-free planar four-body solution on `ℝ`
@@ -639,5 +916,25 @@ theorem saari_uniform_jet_cutoff_of_positive_dim
   by_contra hlt
   have hle13 : Nat.find hex ≤ 13 := by omega
   exact HJ.not_uniform_order_13 (isUniformInertiaJetOrder_mono hle13 (Nat.find_spec hex))
+
+/-- Constructs `FourBodyJetClosure` from Binyamini's general 17-variable polynomial-ODE
+multiplicity bound (`BinyaminiPolyJetBound17`, `Saari.JetFlow`) and the order-13 non-equilibrium
+witness. -/
+theorem FourBodyJetClosure.of_binyamini17
+    (hBin : BinyaminiPolyJetBound17)
+    (hNot13 : ¬ IsUniformInertiaJetOrder 4 13) :
+    FourBodyJetClosure :=
+  ⟨upper_jet_stabilization_of_binyamini17 hBin, hNot13⟩
+
+/-- **Uniform Derivative-Test Corollary Reduced to Binyamini's Multiplicity Bound (`0 sorry`):**
+Combines `saari_planar_four_body_of_positive_dim`, the 17-variable rotating-frame polynomial ODE
+lift (`newtonian_lifts_to_jetFlow17`, `upper_jet_stabilization_of_binyamini17`), and the order-13
+lower bound to establish `SaariUniformJetCutoffFourBody` (`14 ≤ N_* ≤ 2^18 * 81^17`). -/
+theorem saari_uniform_jet_cutoff_of_binyamini17
+    (H : FourBodyPositiveDimClosure)
+    (hBin : BinyaminiPolyJetBound17)
+    (hNot13 : ¬ IsUniformInertiaJetOrder 4 13) :
+    SaariUniformJetCutoffFourBody :=
+  saari_uniform_jet_cutoff_of_positive_dim H (FourBodyJetClosure.of_binyamini17 hBin hNot13)
 
 end Saari

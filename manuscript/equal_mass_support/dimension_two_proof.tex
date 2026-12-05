@@ -997,9 +997,12 @@ of the divided signed lengths, with common limit $B=\beta^2$
 and opposite signed leading coefficients. At $\delta=r$
 the equations for the divided small components are exactly
 $(B/h)''=k B^{-3/2}$ and $(B/k)''=-h B^{-3/2}$.
-The contradiction at a simple zero of $hk$ in
+The full critical-order exclusion in
 Section~\ref{sec:d2-tangent-adjacent} uses only these
-equations and affine $h,k$, so $j=\delta-r>0$.
+equations and affine $h,k$. It excludes proportional
+factors, including two constants, by the opposite force
+signs, and nonproportional factors by the simple-root
+comparison. Hence $j=\delta-r>0$.
 Now both divided small components have affine limits and
 $B$ is a polynomial of degree at most two. With $T=hk$,
 the leading order $j$ comparison is the same adjacent
@@ -1353,13 +1356,27 @@ potential, and their large circular differences are all
 nonzero. The two corresponding small differences have
 order $2s$ and connect the triple, which forces the same
 order on the third. Write the centered triple columns
-as $P,z^{2s}M$, and use the frame of the outer separation
-$W$ with $W^+W^-\to4/3$. Its rotation rate and the virial
-condition give $m\ge s$ by the same angular calculation
-as for the star, now with no shape poles. In inertial fast
-time the leading $W$ is constant, since its force has
-scaled order $2m>0$. Choose its two components equal at
-the limit and write their common nonzero value as $w$.
+as $P,z^{2s}M$, and use the frame in which the two circular
+components of the outer separation $W$ are equal. The
+triangle contributes $O(z^{2s})$ to inertia, so
+$W^+W^-=4/3+O(z^{2s})$ and the frame radial $D$ derivative
+is $O(z^{2s})$. If $m<s$, the internal moving-frame wedge
+sum $\sum_i X_i\wedge\dot X_i$ is $O(z^{2s-m})$, with the
+dot on $X_i$ differentiating its moving coordinates. Thus
+$\dot\theta=L/I+O(z^{2s-m})$. The two circular components
+of each physical internal velocity, resolved in moving axes,
+have product
+$O(z^{2s-2\max(m,0)})$. The physical radial rate is
+$O(z^{2s-m})$, so only the center rotation contributes in
+the limit of doubled kinetic energy. Its value is $L^2/I$,
+since $\frac34 W^+W^-\to I=1$. This contradicts $2T=U$
+and $J<K$. Thus $m\ge s>0$, and
+$D\theta=z^m L/I+O(z^{2s})$ can be integrated holomorphically.
+The outer force has scaled order at least $2m>0$, so the
+leading inertial components of $W$ are affine. Their
+product is a nonzero constant, so both are constant.
+Choose their common nonzero limiting value $w$ by a
+constant rotation.
 
 The two divided triple equations have common internal
 force factor $z^\delta$ with $\delta=2m-3s$, and exterior
@@ -2091,9 +2108,24 @@ pole of order $1/2$. The left side has pole order $7/2$
 and the right side has order at most $3/2$. This excludes
 the case with just one maximal triangle edge.
 
-It remains that all four lengths have order $s$. The
-unsuppressed attached minus force requires $\delta\ge2s$
-in the divided triangle small equations. If $\delta>2s$
+It remains that all four lengths have order $s$. The kinetic
+estimate of Section~\ref{sec:d2-tangent-finite-triangle}
+uses only the internal coordinate orders, the conserved
+quantities and $2T=U$, so it gives $m\ge s>0$
+here too. Thus $D\theta$ is holomorphic. The only singular
+edge on body four is $14$, so its large minus force has
+scaled order $\delta=2m-3s$ with nonzero coefficient.
+Holomorphy of its inertial $D^2$ acceleration gives
+$\delta\ge0$. In the undivided relative minus equation
+of $12$ the same force acts only on body one. The triangle
+forces have order at least $\delta+2s$, the other exterior
+forces have order at least $2m$, and the relative
+acceleration is divisible by $z^{2s}$. Hence $\delta\ge2s$.
+All undivided scaled forces now have positive order.
+The limiting inertial positions are affine, so the constant
+nonzero product of the limiting components of $W$ makes
+both components constant. Therefore $w$ and $p+q$ are
+constant and $p,q,q-p$ have distinct roots. If $\delta>2s$
 all divided leading small components are affine. Write
 $A,B$ for the divided small differences of $12,13$.
 The leading divided squares of the triangle are then

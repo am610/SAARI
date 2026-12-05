@@ -7,7 +7,12 @@ An affine unit ideal modulo a prime alone would not justify that lift.
 """
 
 from functools import lru_cache
-from math import comb
+try:
+    from math import comb
+except ImportError:  # Python < 3.8 compatibility
+    import sympy as _sp
+    def comb(n, k):
+        return int(_sp.binomial(n, k))
 
 import numpy as np
 import sympy as sp

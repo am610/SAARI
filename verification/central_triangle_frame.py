@@ -11,7 +11,12 @@ from collections import defaultdict
 from functools import lru_cache
 import hashlib
 import json
-from math import comb
+try:
+    from math import comb
+except ImportError:  # Python < 3.8 compatibility
+    import sympy as _sp
+    def comb(n, k):
+        return int(_sp.binomial(n, k))
 from pathlib import Path
 import re
 import shutil

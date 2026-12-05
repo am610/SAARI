@@ -139,19 +139,21 @@ argument via an affine degree bound.
 
 To eliminate statement-level ambiguity and mechanically check the
 analytical mechanics and core algebraic obstructions, the audit also
-added a $2{,}881$-line Lean~4 formalization (\texttt{lean/}, built on
+added a $6{,}474$-line Lean~4 formalization (\texttt{lean/}, built on
 Mathlib~\texttt{v4.33.1} with zero \texttt{sorry}s and zero custom
 axioms). The Lean kernel unconditionally verifies the isometric equivalence between the
-Euclidean and complex formulations, conservation laws, the
+Euclidean and complex formulations, similarity reductions, conservation laws, the
 Lagrange--Jacobi and Sundman inequalities, $J=K$ relative-equilibrium
-rigidity, the lower bound $K=IU^2\ge54$ for four unit masses with $G=1$, dimension-zero
-mutual-distance rigidity for arbitrary positive masses, the planar Gram
-square obstruction, the bipartite conjugation double-cover forcing of
-equal masses in dimension two, the fourth-order curve sign
-contradiction, and the finite-triangle clearing identities and cubic-root
-exclusion, while \texttt{Spine.lean} proves a conditional top-level
-dimension-stratified reduction modulo explicit positive-dimension
-closure hypotheses.
+rigidity, the lower bound $K=IU^2\ge54$ for four unit masses with $G=1$,
+Nullstellensatz Zariski dimension-zero ($d\le0$) and global collinear
+rigidity for arbitrary positive masses, end-to-end equal-mass square
+rigidity, the planar Gram square obstruction, the $14$-vertex seven-point
+circular double-cover forcing of equal masses in dimension two, the
+fourth-order curve sign contradiction, the finite-triangle clearing
+identities and cubic-root exclusion, and the $17$-variable degree-$\le 5$
+rotating-frame polynomial jet lift, while \texttt{Spine.lean} proves
+normalized ($G=1,I=1,c=0$) conditional top-level dimension-stratified
+reductions modulo explicit positive-dimension closure hypotheses.
 
 \begin{table}[ht]
 \centering
@@ -168,9 +170,9 @@ Recorded replay & 65 tests plus the global rectangle, interval-Hessian and exact
 triangular calculations passed in the integrated repository replay. \\
 Model criticism & The revisions address locality, holomorphic continuation,
 an affine degree bound and the hypotheses used in finite collision cases. \\
-Formal kernel check & 2,881 lines of Lean~4 (\texttt{0 sorry}, no custom axioms)
-unconditionally verify mechanics, $d=0$ rigidity and selected $d=1,2,3$ lemmas,
-plus a conditional spine reduction. \\
+Formal kernel check & 6,474 lines of Lean~4 (\texttt{0 sorry}, no custom axioms)
+unconditionally verify mechanics, Zariski $d\le0$ and global collinear rigidity,
+and selected $d=1,2,3$ and jet-flow lemmas, plus a normalized conditional spine reduction. \\
 \bottomrule
 \end{tabular}
 \caption{Checks recorded for the equal-mass case study. Each row concerns a

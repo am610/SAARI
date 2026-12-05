@@ -229,14 +229,16 @@ replay cannot reach.
 Google Antigravity then audited the proof end to end. It reimplemented
 the polynomial computations independently with the FLINT library and
 reproduced every degree, the exact divisions and the
-coprimality. It also wrote a 2,881-line Lean~4 formalization with no
+coprimality. It also wrote a 6,474-line Lean~4 formalization with no
 unproved steps and no added axioms. The Lean kernel verifies the
-conservation laws, the complete $d=0$ case for arbitrary positive masses,
-and selected algebraic steps of the other cases, including the Gram
-square obstruction and the exclusion of one $d=1$ profile. It also proves
-that the theorem follows \emph{if} the positive-dimensional cases are
-excluded. Those exclusions enter Lean as explicit hypotheses and are not
-yet formalized. Table~\ref{tab:evidence} summarizes what each layer of
+conservation laws, similarity reductions, the complete Zariski $d\le0$
+and global collinear cases for arbitrary positive masses, the
+$17$-variable polynomial jet flow, and selected algebraic steps of the
+other cases, including equal-mass square rigidity, the Gram square
+obstruction, $d=2$ seven-point pairing-divisor mass equality, and the
+exclusion of one $d=1$ profile. It also proves that the theorem follows
+\emph{if} the normalized positive-dimensional cases are excluded. Those
+exclusions enter Lean as explicit hypotheses and are not yet formalized. Table~\ref{tab:evidence} summarizes what each layer of
 evidence does and does not show.
 
 \begin{table}[t]
