@@ -1,5 +1,47 @@
 # Visualizations of the equal-mass planar proof
 
+## Animation gallery
+
+The previews loop here on GitHub. Open a player to use its interactive controls.
+
+### Crossing orbits
+
+[![Two stars pass through the same point at different times.](media/crossing_orbits.gif)](https://am610.github.io/SAARI/animations/crossing_orbits.html)
+
+[Open interactive player](https://am610.github.io/SAARI/animations/crossing_orbits.html)
+
+### Crossing orbits with time shown as height
+
+[![The vertical axis separates the two visits to the crossing.](media/crossing_orbits_depth.gif)](https://am610.github.io/SAARI/animations/crossing_orbits_depth.html)
+
+[Open interactive player](https://am610.github.io/SAARI/animations/crossing_orbits_depth.html)
+
+### The shape of gravity
+
+[![A three dimensional view of the gravitational field around four equal masses.](media/gravity_volume.gif)](https://am610.github.io/SAARI/animations/gravity_volume.html)
+
+[Open interactive player](https://am610.github.io/SAARI/animations/gravity_volume.html)
+
+### Rigid and deforming quartets
+
+[![Compare a rigid rotation with a motion that changes shape.](media/plate1_quartets.gif)](https://am610.github.io/SAARI/animations/plate1_quartets.html)
+
+[Open interactive player](https://am610.github.io/SAARI/animations/plate1_quartets.html)
+
+### Animated potential sheets
+
+[![Compare the gravitational potential above the two configurations.](media/potential_textbook.gif)](https://am610.github.io/SAARI/animations/potential_textbook.html)
+
+[Open interactive player](https://am610.github.io/SAARI/animations/potential_textbook.html)
+
+### The proof in motion
+
+[![Preview of the scientific film](media/saari_equal_mass_poster.png)](https://saariproject.web.illinois.edu/animations/saari_equal_mass.html)
+
+[Watch the full film](https://saariproject.web.illinois.edu/animations/saari_equal_mass.html)
+
+## How to reproduce the animations
+
 To recover a published version, edit an animation, and rebuild its exports, see the [animation archive guide](../archives/animations/README.md).
 
 The [scientific movie page](https://saariproject.web.illinois.edu/animations/saari_equal_mass.html) illustrates the orbital dynamics, the certified eighth-order inertia drift of a nonrigid example, and the three algebraic dimension reductions. The [interactive proof graph](https://saariproject.web.illinois.edu/animations/saari_dependency_graph.html) maps the manuscript's dependencies.
