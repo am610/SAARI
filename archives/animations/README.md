@@ -26,17 +26,17 @@ The browser renderer also supports an installed Google Chrome when Playwright’
 
 ## Edit the Homepage Animation
 
-1. In [crossing_orbits.html](../../animations/crossing_orbits.html), edit `drawBase()` for the title and animation credit, `C` and `colors` for the palette, or `spaceTime()` for the depth projection. The `depthView` branch controls the time-depth panel. The `lead`, `travel`, and `arrivalHold` values control the pace and the pauses at each visit. The photography credit below the canvas identifies the Spitzer backdrop.
-2. Render the depth view and refresh the still that the homepage uses for reduced motion and print. The still at 9.5 seconds shows both visits with the published timing.
+1. Set the depth title in `render_variant()` in the [crossing renderer](../../animations/render_crossing_orbits.py). In [crossing_orbits.html](../../animations/crossing_orbits.html), edit `drawBase()` for the subtitle and animation credit, `C` and `colors` for the palette, or `spaceTime()` for the depth projection. The homepage caption is in [index.html](../../index.html). In the current depth player, `rampSeconds` sets the slowdown and restart time, and `arrivalHold` sets the pause at each visit. The photography credit below the canvas identifies the Spitzer backdrop.
+2. For the current 1080p MOV, run `python -m animations.render_crossing_orbits --view depth --mov-only`. It renders three 18-second cycles at 25 fps. Each arrival has a one-second slowdown, a one-second pause, and a one-second restart. To update the homepage GIF as well, run the commands below. At 14.5 seconds both visits have occurred. Use 9.5 seconds in the original 12-second snapshot.
 
    ```sh
    python -m animations.render_crossing_orbits --view depth
-   ffmpeg -v error -y -ss 9.5 -i animations/media/crossing_orbits_depth.gif \
+   ffmpeg -v error -y -ss 14.5 -i animations/media/crossing_orbits_depth.gif \
      -frames:v 1 -q:v 2 -update 1 animations/media/crossing_orbits_depth_still.jpg
    ```
 
 3. Open `animations/crossing_orbits_depth.html` in a browser and use the two visit buttons. Star 4 reaches the marked position at model time 0.41926. Star 1 arrives at 0.52880. Both bodies move in the same plane. Height on the left records time. These values apply to the published launch. The [renderer](../../animations/render_crossing_orbits.py) recomputes both visits, checks their intersection, and reads the star background from the committed `gravity_volume.html`.
-4. Open `index.html#animations` to inspect the embedded GIF. The exported GIF loops every 12 seconds at 1056 × 578. The MOV contains three cycles at 1440 × 788 and lasts 36 seconds. Inspect either export with FFprobe.
+4. Open `index.html#animations` to inspect the embedded GIF. The current MOV is 1920 × 1080 and lasts 54 seconds. The original snapshot MOV was 1440 × 788 and ran for 36 seconds. The homepage GIF is a separate 1056 × 578 export. Inspect either export with FFprobe.
 
    ```sh
    ffprobe -v error -select_streams v:0 -show_entries stream=width,height:format=duration \
@@ -45,7 +45,7 @@ The browser renderer also supports an installed Google Chrome when Playwright’
 
 For an exact reproduction, the published GIF’s SHA-256 is `4aec3da6d1636c5451bb285a5559091da06ffe1f12ee820bcb5ef3b2edcc62e5`. The archive check reproduced the GIF, MOV, and still byte for byte on macOS with Python 3.12.13, Chrome 158.0.8127.108, and FFmpeg 9.1.
 
-Use `--view depth --gif-only` for a GIF-only revision, `--view planar` for the flat companion, or `--view both` to export both views after a shared edit. All three modes refresh the selected HTML players. The [shared exporter](../../animations/render_plate1.py) sets the recording rate (`FPS = 25`), cycle length (`DURATION = 12` seconds), and MOV repeats (`REPLAYS = 3`). A change there also affects the other short animations.
+Use `--view depth --gif-only` for a GIF-only revision, `--view planar` for the flat companion, or `--view both` to export both views after a shared edit. All three modes refresh the selected HTML players. The [shared exporter](../../animations/render_plate1.py) sets the recording rate (`FPS = 25`), default cycle length (`DURATION = 12` seconds), and MOV repeats (`REPLAYS = 3`). The [crossing renderer](../../animations/render_crossing_orbits.py) sets the depth cycle to 18 seconds.
 
 ## Rebuild the Other Animations
 

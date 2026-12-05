@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>SAARI — Proof Dependency Graph</title>
+<title>Saari research and verification map</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body {
     width: 100%; height: 100%; overflow: hidden;
-    background: #05050a; color: #e9e4f5;
+    background: #101923; color: #e9e4f5;
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   }
   canvas { display: block; width: 100vw; height: 100vh; cursor: grab; }
@@ -20,32 +20,41 @@
     pointer-events: none; z-index: 10;
   }
   .panel {
-    background: rgba(10, 8, 18, 0.78);
-    border: 1px solid rgba(210, 110, 255, 0.22);
+    background: rgba(5, 114, 98, 0.78);
+    border: 1px solid rgba(255, 170, 81, 0.22);
     border-radius: 10px;
     padding: 12px 15px;
     backdrop-filter: blur(8px);
     pointer-events: auto;
-    box-shadow: 0 0 28px rgba(180, 60, 255, 0.12);
+    box-shadow: 0 0 28px rgba(255, 149, 59, 0.12);
   }
+  #hud-top > .panel:first-child { padding: 8px 10px; }
   h1 {
     font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase;
-    color: #ff9be8; font-weight: 600; margin-bottom: 4px;
+    color: #ffd093; font-weight: 600; margin-bottom: 4px;
   }
   .sub { font-size: 11px; color: #a79ec0; line-height: 1.45; }
-  .controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .controls {
+    position: fixed; bottom: 16px; right: 18px;
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px; width: min(258px, calc(100vw - 36px)); padding: 6px;
+  }
+  .controls button { padding: 4px 5px; }
+  @media (max-width: 720px) {
+    #hud-bottom { bottom: 105px; max-width: calc(100vw - 36px); }
+  }
   button {
-    background: rgba(175, 70, 255, 0.14);
-    border: 1px solid rgba(220, 120, 255, 0.35);
+    background: rgba(255, 153, 63, 0.14);
+    border: 1px solid rgba(255, 174, 86, 0.35);
     color: #f3e6ff; font-family: inherit; font-size: 11px;
     padding: 6px 10px; border-radius: 6px; cursor: pointer;
     transition: all 0.15s ease;
   }
-  button:hover { background: rgba(210, 90, 255, 0.28); border-color: #ff9be8; }
+  button:hover { background: rgba(255, 161, 72, 0.28); border-color: #ffd093; }
   button.active {
-    background: rgba(255, 110, 220, 0.32);
-    border-color: #ffb8f0; color: #ffffff;
-    box-shadow: 0 0 12px rgba(255, 110, 220, 0.35);
+    background: rgba(255, 170, 81, 0.32);
+    border-color: #ffd093; color: #ffffff;
+    box-shadow: 0 0 12px rgba(255, 170, 81, 0.35);
   }
 
   #hud-bottom {
@@ -54,17 +63,17 @@
   }
   .legend-row { display: flex; align-items: center; gap: 8px; font-size: 11px; margin: 3px 0; color: #cfc7e3; }
   .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
-  .dot-spine { background: #fff0fc; box-shadow: 0 0 10px #ff5ce1, 0 0 18px #ff5ce1; }
-  .dot-branch { background: #c56bff; box-shadow: 0 0 8px #a53dff; }
-  .dot-dust { background: #4a4859; }
+  .dot-spine { background: #ffe1a8; box-shadow: 0 0 10px #ffad53, 0 0 18px #ffad53; }
+  .dot-branch { background: #71d5c3; box-shadow: 0 0 8px #36b29c; }
+  .dot-dust { background: #88939e; }
 
   #tooltip {
     position: fixed; display: none; max-width: 340px;
-    background: rgba(12, 9, 22, 0.94);
-    border: 1px solid rgba(255, 140, 235, 0.48);
+    background: rgba(6, 115, 99, 0.94);
+    border: 1px solid rgba(255, 182, 95, 0.48);
     border-radius: 8px; padding: 10px 12px;
     font-size: 11px; line-height: 1.45; pointer-events: none; z-index: 20;
-    box-shadow: 0 6px 30px rgba(0,0,0,0.7), 0 0 18px rgba(220, 80, 255, 0.25);
+    box-shadow: 0 6px 30px rgba(0, 0, 0, 0.7), 0 0 18px rgba(255, 157, 68, 0.25);
   }
   #tooltip .t-title { color: #ffffff; font-weight: 600; margin-bottom: 4px; font-size: 12px; }
   #tooltip .t-meta { color: #d5b4ff; margin-bottom: 4px; }
@@ -76,8 +85,8 @@
 
 <div id="hud-top">
   <div class="panel">
-    <h1>Saari's Conjecture (N = 4) — Proof Dependency Spine</h1>
-    <div class="sub" id="stats-line"></div>
+    <h1>Saari research and verification map</h1>
+    <div class="sub" id="stats-line" hidden></div>
   </div>
   <div class="panel controls">
     <button id="btn-all" class="active">Full 4-Body Proof</button>
@@ -258,9 +267,9 @@ function draw(g, W, H, v, isExport = false) {
   g.save();
   g.globalCompositeOperation = "source-over";
   const bg = g.createRadialGradient(W * 0.5, H * 0.45, 40, W * 0.5, H * 0.5, Math.max(W, H) * 0.75);
-  bg.addColorStop(0, "#12081c");
-  bg.addColorStop(0.45, "#090612");
-  bg.addColorStop(1, "#040408");
+  bg.addColorStop(0, "#192833");
+  bg.addColorStop(0.45, "#14212b");
+  bg.addColorStop(1, "#101923");
   g.fillStyle = bg;
   g.fillRect(0, 0, W, H);
 
@@ -269,7 +278,7 @@ function draw(g, W, H, v, isExport = false) {
 
   if (showDust) {
     g.lineWidth = 1.0;
-    g.strokeStyle = "rgba(110, 102, 138, 0.14)";
+    g.strokeStyle = "rgba(74, 158, 147, 0.14)";
     for (const e of edges) {
       const a = nodeMap.get(e.source), b = nodeMap.get(e.target);
       if (a.tier === "dust" || b.tier === "dust") {
@@ -284,7 +293,7 @@ function draw(g, W, H, v, isExport = false) {
     }
   }
 
-  g.globalCompositeOperation = "lighter";
+  g.globalCompositeOperation = "source-over";
 
   const activeSet = new Set();
   if (hovered) {
@@ -302,11 +311,11 @@ function draw(g, W, H, v, isExport = false) {
     const bend = ((a.x + b.y) % 2 === 0 ? 0.14 : -0.14);
 
     g.lineWidth = dim ? 1.0 : 4.2;
-    g.strokeStyle = dim ? "rgba(120, 50, 190, 0.05)" : "rgba(162, 54, 255, 0.16)";
+    g.strokeStyle = dim ? "rgba(36, 162, 152, 0.05)" : "rgba(39, 181, 173, 0.16)";
     drawEdgeCurve(g, a, b, bend);
 
     g.lineWidth = dim ? 0.6 : 1.35;
-    g.strokeStyle = dim ? "rgba(155, 75, 220, 0.08)" : "rgba(218, 108, 255, 0.45)";
+    g.strokeStyle = dim ? "rgba(54, 178, 169, 0.08)" : "rgba(255, 169, 80, 0.45)";
     drawEdgeCurve(g, a, b, bend);
   }
 
@@ -318,11 +327,11 @@ function draw(g, W, H, v, isExport = false) {
     const bend = 0.08 * (a.x < b.x ? 1 : -1);
 
     g.lineWidth = dim ? 2.0 : 12.0;
-    g.strokeStyle = dim ? "rgba(200, 60, 190, 0.06)" : "rgba(235, 55, 225, 0.14)";
+    g.strokeStyle = dim ? "rgba(255, 149, 59, 0.06)" : "rgba(255, 147, 56, 0.14)";
     drawEdgeCurve(g, a, b, bend);
 
     g.lineWidth = dim ? 1.2 : 5.0;
-    g.strokeStyle = dim ? "rgba(240, 110, 220, 0.12)" : "rgba(255, 115, 235, 0.36)";
+    g.strokeStyle = dim ? "rgba(255, 170, 81, 0.12)" : "rgba(255, 172, 83, 0.36)";
     drawEdgeCurve(g, a, b, bend);
 
     g.lineWidth = dim ? 0.7 : 1.8;
@@ -340,10 +349,10 @@ function draw(g, W, H, v, isExport = false) {
         g.quadraticCurveTo(p0.x, (p0.y + p1.y) * 0.5, p1.x, p1.y);
       }
       g.lineWidth = 22;
-      g.strokeStyle = "rgba(220, 50, 230, 0.10)";
+      g.strokeStyle = "rgba(255, 145, 54, 0.10)";
       g.stroke();
       g.lineWidth = 7;
-      g.strokeStyle = "rgba(255, 130, 240, 0.22)";
+      g.strokeStyle = "rgba(255, 178, 90, 0.22)";
       g.stroke();
       g.lineWidth = 2;
       g.strokeStyle = "rgba(255, 248, 255, 0.55)";
@@ -356,13 +365,13 @@ function draw(g, W, H, v, isExport = false) {
     const dim = (!eqMatch) || (hovered && !activeSet.has(n.id));
     const grad = g.createRadialGradient(n.x, n.y, 0.5, n.x, n.y, n.r * 4.2);
     if (n.kind === "python") {
-      grad.addColorStop(0, dim ? "rgba(180,140,255,0.22)" : "rgba(235, 210, 255, 0.95)");
-      grad.addColorStop(0.4, dim ? "rgba(130,80,220,0.08)" : "rgba(175, 95, 255, 0.45)");
-      grad.addColorStop(1, "rgba(120, 40, 220, 0)");
+      grad.addColorStop(0, dim ? "rgba(255, 182, 95, 0.22)" : "rgba(235, 210, 255, 0.95)");
+      grad.addColorStop(0.4, dim ? "rgba(58, 167, 157, 0.08)" : "rgba(255, 163, 74, 0.45)");
+      grad.addColorStop(1, "rgba(29, 162, 152, 0)");
     } else {
-      grad.addColorStop(0, dim ? "rgba(190,110,240,0.18)" : "rgba(245, 185, 255, 0.88)");
-      grad.addColorStop(0.4, dim ? "rgba(150,55,220,0.07)" : "rgba(190, 65, 255, 0.38)");
-      grad.addColorStop(1, "rgba(140, 30, 220, 0)");
+      grad.addColorStop(0, dim ? "rgba(255, 170, 81, 0.18)" : "rgba(255, 201, 115, 0.88)");
+      grad.addColorStop(0.4, dim ? "rgba(40, 176, 167, 0.07)" : "rgba(255, 151, 61, 0.38)");
+      grad.addColorStop(1, "rgba(21, 171, 162, 0)");
     }
     g.fillStyle = grad;
     g.beginPath();
@@ -375,10 +384,10 @@ function draw(g, W, H, v, isExport = false) {
     const dim = (!eqMatch) || (hovered && !activeSet.has(n.id));
     const halo = n.main_depth === 0 ? 52 : n.r * 5.2;
     const grad = g.createRadialGradient(n.x, n.y, 1, n.x, n.y, halo);
-    grad.addColorStop(0, dim ? "rgba(255,210,250,0.25)" : "rgba(255, 255, 255, 1.0)");
-    grad.addColorStop(0.25, dim ? "rgba(240,95,220,0.12)" : "rgba(255, 120, 238, 0.72)");
-    grad.addColorStop(0.6, dim ? "rgba(180,45,220,0.04)" : "rgba(205, 50, 255, 0.20)");
-    grad.addColorStop(1, "rgba(160, 20, 255, 0)");
+    grad.addColorStop(0, dim ? "rgba(255, 210, 250, 0.25)" : "rgba(255, 255, 255, 1.0)");
+    grad.addColorStop(0.25, dim ? "rgba(255, 163, 74, 0.12)" : "rgba(255, 174, 86, 0.72)");
+    grad.addColorStop(0.6, dim ? "rgba(255, 142, 52, 0.04)" : "rgba(255, 145, 54, 0.20)");
+    grad.addColorStop(1, "rgba(14, 180, 172, 0)");
     g.fillStyle = grad;
     g.beginPath();
     g.arc(n.x, n.y, halo, 0, Math.PI * 2);
@@ -403,14 +412,14 @@ function draw(g, W, H, v, isExport = false) {
         const ly = Math.max(n.y, lastY + 46);
         lastY = ly;
         const label = n.short_label;
-        g.strokeStyle = "rgba(230, 180, 255, 0.28)";
+        g.strokeStyle = "rgba(255, 199, 113, 0.28)";
         g.lineWidth = 1.1;
         g.beginPath();
         g.moveTo(n.x, n.y);
         g.lineTo(sideX + (align === "left" ? 12 : -12), ly);
         g.stroke();
 
-        g.fillStyle = n.tier === "spine" ? "rgba(255, 232, 252, 0.92)" : "rgba(210, 185, 245, 0.78)";
+        g.fillStyle = n.tier === "spine" ? "rgba(255, 232, 252, 0.92)" : "rgba(135, 202, 196, 0.78)";
         g.textAlign = align;
         g.textBaseline = "middle";
         g.fillText(label, sideX, ly);
@@ -425,8 +434,8 @@ function draw(g, W, H, v, isExport = false) {
     g.fillStyle = "rgba(230, 210, 248, 0.72)";
     g.font = "500 26px ui-monospace, SFMono-Regular, Menlo, monospace";
     g.textAlign = "left";
-    g.fillText("SAARI'S CONJECTURE (PLANAR N=4) — PROOF DEPENDENCY GRAPH", 70, H - 145);
-    g.fillStyle = "rgba(180, 165, 205, 0.65)";
+    g.fillText("SAARI RESEARCH AND VERIFICATION MAP | DOTS = PROOF MATERIAL, NOT BODIES", 70, H - 145);
+    g.fillStyle = "rgba(120, 189, 182, 0.65)";
     g.font = "400 21px ui-monospace, SFMono-Regular, Menlo, monospace";
     g.fillText(
       `trunk = ${stats.tiers.spine.count} core sections (${stats.tiers.spine.tex_lines.toLocaleString()} lines)   ·   ` +

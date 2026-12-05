@@ -1,364 +1,845 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Media &amp; Press Kit — The Impossible Dance (Planar Four-Body Saari Conjecture)</title>
-<meta name="description" content="Official media and press kit for The Impossible Dance: press release, researcher portraits of Dr. Ayan Mitra and Dr. Phuong M. Cao, 1080p orbital animations, print-ready vector figures, and fact-checking sheet." />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Media &amp; Press Kit: The Impossible Dance (Saari’s Four-Body Conjecture)</title>
+<meta name="description" content="Official NCSA / UIUC media and press kit for The Impossible Dance: press release, researcher portraits of Ayan Mitra and Phuong M. Cao, 1080p orbital animations, 300 DPI and vector figures, Lean 4 formalization, and fact-checking guardrails.">
+<link rel="canonical" href="https://saariproject.web.illinois.edu/press-kit/index.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NCSA · University of Illinois Urbana-Champaign">
+<meta property="og:url" content="https://saariproject.web.illinois.edu/press-kit/index.html">
+<meta property="og:title" content="Media &amp; Press Kit: The Impossible Dance (Saari’s Four-Body Conjecture)">
+<meta property="og:description" content="Press release, high-resolution portraits, 1080p orbital animations, print-ready vector figures, and fact-checking guardrails from NCSA / UIUC.">
+<meta property="og:image" content="https://saariproject.web.illinois.edu/assets/story_figures/social_preview_card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Media &amp; Press Kit: The Impossible Dance (Saari’s Four-Body Conjecture)">
+<meta name="twitter:description" content="Press release, high-resolution portraits, 1080p orbital animations, print-ready vector figures, and fact-checking guardrails from NCSA / UIUC.">
+<meta name="twitter:image" content="https://saariproject.web.illinois.edu/assets/story_figures/social_preview_card.jpg">
+<meta name="theme-color" content="#13294B">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg: #ffffff;
-    --bg-soft: #f7f7f5;
-    --bg-tint: #f3f0f8;
-    --border: #e5e5e2;
-    --border-strong: #d1cedb;
-    --ink: #18181b;
-    --ink-body: #2c2c32;
-    --muted: #5c5c68;
-    --dim: #7c7c8a;
-    --accent: #7c2ae8;
-    --accent-dark: #5818b3;
-    --accent-pink: #c0269c;
-  }
+/* Unified Illinois/NCSA editorial design system matching ../index.html */
+:root {
+  --bg: #ffffff;
+  --paper: #f7f7f4;
+  --ink: #131c26;
+  --text: #1e2733;
+  --soft: #46505d;
+  --muted: #646f7d;
+  --line: #dfe2e6;
+  --line-strong: #c6ccd4;
+  --navy: #13294b;
+  --accent: #1d5bbf;
+  --accent-soft: #eaf1fc;
+  --brick: #b83a24;
+  --forest: #137547;
+  --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
 
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-  body {
-    background: var(--bg);
-    color: var(--ink-body);
-    font-family: Charter, "Iowan Old Style", Georgia, "Times New Roman", serif;
-    font-size: 17.5px;
-    line-height: 1.68;
-    -webkit-font-smoothing: antialiased;
-  }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 16.5px;
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+}
+img, video, iframe { max-width: 100%; display: block; }
+a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+a:hover { color: var(--navy); }
+code { font-family: var(--mono); font-size: 0.88em; background: var(--paper); padding: 1px 5px; border-radius: 4px; }
+.page { max-width: 1180px; margin: 0 auto; padding: 0 28px; }
 
-  a { color: var(--accent-dark); text-decoration: none; border-bottom: 1px solid rgba(124, 42, 232, 0.25); }
-  a:hover { color: var(--accent-pink); border-bottom-color: var(--accent-pink); }
+/* Sticky Illinois Navy Top Header (matching ../index.html & pcao3.web.engr.illinois.edu) */
+.site-header { position: sticky; top: 0; z-index: 1030; }
+.topnav {
+  background-color: #13294B;
+  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.25);
+  width: 100%;
+  border-bottom: 3px solid #FF5F05;
+}
+.topnav-container {
+  max-width: 1260px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 58px;
+  padding: 0 28px;
+  position: relative;
+  gap: 16px;
+}
+.topnav-name {
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 18px;
+  color: #ffffff;
+  text-decoration: none;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+.topnav-name span { color: #ffb38a; font-weight: 500; }
+.topnav-name:hover { color: #FF5F05; text-decoration: none; }
+.topnav-right { display: flex; align-items: center; gap: 6px; }
+.topnav-menu { display: flex; align-items: center; gap: 2px; }
+.topnav-link {
+  color: #f2f2f2;
+  text-decoration: none;
+  font-size: 14.2px;
+  font-weight: 500;
+  padding: 8px 11px;
+  position: relative;
+  transition: color 0.2s ease;
+  white-space: nowrap;
+}
+.topnav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 2px;
+  left: 11px;
+  right: 11px;
+  height: 2.5px;
+  background-color: #FF5F05;
+  border-radius: 2px;
+  transform: scaleX(0);
+  transition: transform 0.2s ease-in-out;
+}
+.topnav-link:hover { color: #ffffff; text-decoration: none; }
+.topnav-link:hover::after { transform: scaleX(1); }
+.brand-divider {
+  height: 22px;
+  width: 1px;
+  background-color: rgba(255, 255, 255, 0.3);
+  margin: 0 12px;
+  flex: none;
+}
+.topnav-logo-right { display: inline-flex; align-items: center; text-decoration: none; flex: none; }
+.illinois-logo { height: 26px; width: auto; display: block; border: 0; transition: opacity 0.2s ease; }
+.illinois-logo:hover { opacity: 0.9; }
+.topnav-toggle {
+  display: none;
+  background: transparent;
+  border: none;
+  padding: 6px;
+  cursor: pointer;
+}
+.topnav-toggle .tbar {
+  display: block;
+  width: 22px;
+  height: 2px;
+  margin: 5px 0;
+  background-color: #ffffff;
+  border-radius: 1px;
+}
 
-  nav.topnav {
-    position: sticky; top: 0; z-index: 50;
-    background: rgba(255, 255, 255, 0.94);
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--border);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif;
-  }
-  .nav-inner {
-    max-width: 1120px; margin: 0 auto; padding: 13px 24px;
-    display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
-  }
-  .brand {
-    font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase;
-    font-weight: 700; color: var(--ink); border: 0;
-  }
-  .brand span { color: var(--accent); }
-  .nav-links { display: flex; gap: 18px; flex-wrap: wrap; font-size: 13px; font-weight: 500; }
-  .nav-links a { color: var(--muted); border: 0; }
-  .nav-links a:hover { color: var(--ink); }
+/* Masthead */
+.masthead {
+  padding: 48px 0 34px;
+  border-bottom: 1px solid var(--line);
+}
+.crumbs {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 14px;
+}
+.crumbs span { margin: 0 8px; color: var(--line-strong); }
+.masthead h1 {
+  font-family: var(--serif);
+  font-size: clamp(34px, 4.6vw, 54px);
+  line-height: 1.08;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin: 0 0 16px;
+  max-width: 18em;
+  text-wrap: balance;
+}
+.dek {
+  font-size: clamp(17.5px, 2vw, 20.5px);
+  line-height: 1.5;
+  color: var(--soft);
+  max-width: 48em;
+  margin: 0 0 22px;
+  text-wrap: pretty;
+}
+.cta-row, .dl-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 15px;
+  border-radius: 8px;
+  border: 1px solid var(--line-strong);
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.15s ease;
+}
+.btn:hover { border-color: var(--navy); color: var(--navy); background: var(--paper); text-decoration: none; }
+.btn-primary { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+.btn-primary:hover { background: var(--navy); border-color: var(--navy); color: #ffffff; }
+.btn-sm { padding: 6px 11px; font-size: 12.5px; border-radius: 6px; }
 
-  .wide-col { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
-  .article-col { max-width: 820px; margin: 0 auto; padding: 0 24px; }
+main { padding: 40px 0 16px; }
+section.sec { margin-bottom: 64px; scroll-margin-top: 78px; }
+section.sec h2 {
+  font-family: var(--serif);
+  font-size: clamp(28px, 3.3vw, 38px);
+  line-height: 1.14;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  margin: 0 0 12px;
+}
+.sec-intro {
+  color: var(--soft);
+  max-width: 52em;
+  margin: 0 0 24px;
+  font-size: 16px;
+}
 
-  header.masthead {
-    padding: 56px 0 38px;
-    border-bottom: 1px solid var(--border);
-    background: linear-gradient(180deg, #faf9fc 0%, #ffffff 100%);
-  }
-  .kicker {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif;
-    font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
-    color: var(--accent); margin-bottom: 12px;
-  }
-  header.masthead h1 {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif;
-    font-size: clamp(32px, 4.6vw, 48px);
-    font-weight: 800; letter-spacing: -0.03em; line-height: 1.1;
-    color: var(--ink); margin-bottom: 16px;
-  }
-  .dek {
-    font-size: clamp(18px, 2.1vw, 21px);
-    line-height: 1.52; color: var(--muted);
-    margin-bottom: 24px; max-width: 840px;
-  }
-  .cta-row {
-    display: flex; gap: 10px; flex-wrap: wrap;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif;
-  }
-  .btn {
-    display: inline-flex; align-items: center; gap: 6px;
-    padding: 9px 16px; border-radius: 7px; font-size: 13px; font-weight: 600;
-    border: 1px solid var(--border-strong); color: var(--ink); background: #fff;
-    transition: all 0.15s ease;
-  }
-  .btn:hover { background: var(--bg-soft); border-color: var(--ink); color: var(--ink); }
-  .btn-primary { background: var(--ink); color: #fff; border-color: var(--ink); }
-  .btn-primary:hover { background: var(--accent-dark); border-color: var(--accent-dark); color: #fff; }
-  .btn-sm { padding: 6px 11px; font-size: 12px; border-radius: 6px; }
+/* Key Metrics Strip */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0 0 52px;
+}
+.stat-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--navy);
+  border-radius: 10px;
+  padding: 16px 16px;
+}
+.stat-val {
+  font-family: var(--mono);
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--navy);
+  line-height: 1.2;
+  margin-bottom: 6px;
+  font-variant-numeric: tabular-nums;
+}
+.stat-val span { font-size: 13.5px; font-weight: 500; color: var(--accent); }
+.stat-lbl { font-size: 13px; color: var(--soft); line-height: 1.45; }
 
-  main { padding: 48px 0 72px; }
-  section.sec { margin-bottom: 64px; }
-  h2 {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif;
-    font-size: clamp(23px, 2.8vw, 30px); font-weight: 750;
-    letter-spacing: -0.02em; color: var(--ink);
-    margin-bottom: 14px; line-height: 1.22;
-  }
-  h3 {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif;
-    font-size: 18px; font-weight: 700; color: var(--ink);
-    margin: 22px 0 8px;
-  }
-  p { margin-bottom: 16px; }
-  .sec-intro { color: var(--muted); max-width: 780px; margin-bottom: 24px; }
+/* Press Release Overview Box */
+.release-box {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--navy);
+  border-radius: 12px;
+  padding: 28px 32px;
+}
+.dateline {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--navy);
+  margin-bottom: 12px;
+}
+.release-box p { margin: 0 0 16px; color: var(--text); }
 
-  /* Key Metrics Strip */
-  .stats-grid {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
-    gap: 12px; margin: 0 0 48px;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif;
-  }
-  .stat-card {
-    background: var(--bg-soft); border: 1px solid var(--border);
-    border-radius: 10px; padding: 16px 18px;
-  }
-  .stat-val { font-size: 22px; font-weight: 750; color: var(--ink); margin-bottom: 3px; }
-  .stat-val span { color: var(--accent); }
-  .stat-lbl { font-size: 12.5px; color: var(--muted); line-height: 1.42; }
+/* NASA Editorial Pull Quotes (matching ../index.html) */
+.nasa-quotes { display: flex; flex-direction: column; gap: 34px; margin: 28px 0; padding: 20px 24px; background: #ffffff; border: 1px solid var(--line); border-radius: 10px; }
+.nasa-quote {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+  margin: 0;
+}
+.nasa-qmark {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 64px;
+  line-height: 0.74;
+  font-weight: 700;
+  color: #d66824;
+  user-select: none;
+  margin-top: 5px;
+}
+.nasa-qbody {
+  font-family: var(--sans);
+  font-weight: 300;
+  font-size: clamp(19px, 2.1vw, 23.5px);
+  line-height: 1.36;
+  letter-spacing: -0.01em;
+  color: #11161c;
+  margin: 0 !important;
+}
+.nasa-qattr {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 18px;
+}
+.nasa-qattr img {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 0;
+  flex: none;
+}
+.nasa-qname {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #3c434a;
+  line-height: 1.35;
+}
+.nasa-qrole {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 400;
+  color: #5f666e;
+  line-height: 1.4;
+}
 
-  /* Press Release Summary Box */
-  .release-box {
-    background: var(--bg-soft);
-    border: 1px solid var(--border);
-    border-left: 4px solid var(--accent);
-    border-radius: 12px;
-    padding: 28px 30px;
-  }
-  .dateline {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif;
-    font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
-    color: var(--accent-dark); margin-bottom: 8px;
-  }
-  .quote-block {
-    background: #fff; border: 1px solid var(--border);
-    border-left: 3px solid var(--accent-pink);
-    border-radius: 8px; padding: 16px 20px; margin: 18px 0;
-    font-style: italic; color: var(--ink);
-  }
-  .quote-attr {
-    display: block; margin-top: 8px; font-style: normal;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif;
-    font-size: 13px; color: var(--muted); font-weight: 600;
-  }
+/* Researcher Portrait Cards */
+.people-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+  margin-bottom: 22px;
+}
+.person-card {
+  display: grid;
+  grid-template-columns: 185px 1fr;
+  gap: 22px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 22px;
+  align-items: start;
+}
+.person-photo img {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+.photo-meta {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 8px;
+  line-height: 1.45;
+}
+.person-role {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+.person-name {
+  font-family: var(--serif);
+  font-size: 24px;
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.2;
+  margin-bottom: 4px;
+}
+.person-affil {
+  font-size: 13.2px;
+  color: var(--muted);
+  margin-bottom: 10px;
+  line-height: 1.45;
+}
+.person-bio {
+  font-size: 14.5px;
+  line-height: 1.56;
+  color: var(--soft);
+  margin: 0 0 14px;
+}
 
-  /* Researcher Portrait Cards */
-  .people-grid {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr));
-    gap: 22px; margin-bottom: 22px;
-  }
-  .person-card {
-    display: grid; grid-template-columns: 190px 1fr; gap: 22px;
-    background: #fff; border: 1px solid var(--border);
-    border-radius: 14px; padding: 22px;
-    box-shadow: 0 4px 16px rgba(15, 15, 25, 0.03);
-    align-items: start;
-  }
-  .person-photo img {
-    width: 100%; height: 235px; object-fit: cover; object-position: top center;
-    border-radius: 10px; border: 1px solid var(--border-strong); display: block;
-    background: var(--bg-soft);
-  }
-  .photo-meta {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif;
-    font-size: 11.5px; color: var(--dim); margin-top: 8px; line-height: 1.4;
-  }
-  .person-role {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif;
-    font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
-    color: var(--accent); margin-bottom: 4px;
-  }
-  .person-name {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif;
-    font-size: 21px; font-weight: 750; color: var(--ink); margin-bottom: 4px;
-  }
-  .person-affil {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif;
-    font-size: 13px; color: var(--muted); margin-bottom: 12px; line-height: 1.45;
-  }
-  .person-bio { font-size: 15px; line-height: 1.58; color: var(--ink-body); margin-bottom: 14px; }
-  .dl-row {
-    display: flex; gap: 8px; flex-wrap: wrap;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif;
-  }
+/* Historical Reference Bar */
+.historical-bar {
+  display: grid;
+  grid-template-columns: 108px 1fr;
+  gap: 20px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--navy);
+  border-radius: 10px;
+  padding: 18px 22px;
+  align-items: center;
+}
+.historical-bar img {
+  width: 108px;
+  height: 120px;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 8px;
+  border: 1px solid var(--line-strong);
+}
 
-  /* Historical Card */
-  .historical-bar {
-    display: grid; grid-template-columns: 110px 1fr; gap: 18px;
-    background: #fffdf9; border: 1px solid #dfd8c8; border-left: 4px solid #8b6f47;
-    border-radius: 10px; padding: 18px 20px; align-items: center;
-  }
-  .historical-bar img {
-    width: 110px; height: 122px; object-fit: cover; object-position: top;
-    border-radius: 8px; border: 1px solid #dfd8c8; display: block;
-  }
+/* Chaptered Video Players */
+.video-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: 18px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 18px;
+}
+.video-layout.dark {
+  background: #08101e;
+  border-color: #1f2e47;
+  margin-bottom: 22px;
+}
+.video-wrap video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #050811;
+  border-radius: 8px;
+  border: 1px solid var(--line-strong);
+}
+.video-layout.dark .video-wrap video { border-color: #263854; }
+.video-layout.dark code { background: #1a2942; color: #bae6fd; }
+.video-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-top: 12px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.chapters-box {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px 12px;
+}
+.chapters-box h4 {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--navy);
+  margin: 0 6px 8px;
+}
+.chapters-box ol { list-style: none; margin: 0; padding: 0; }
+.chapters-box button {
+  appearance: none;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  text-align: left;
+  padding: 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: var(--sans);
+  font-size: 13px;
+  color: var(--ink);
+}
+.chapters-box button:hover,
+.chapters-box button[aria-current="true"] {
+  background: var(--accent-soft);
+  color: var(--navy);
+  font-weight: 600;
+}
+.chapters-box time {
+  font-family: var(--mono);
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  min-width: 36px;
+}
 
-  /* Chaptered Video Player */
-  .video-layout {
-    display: grid; grid-template-columns: minmax(0, 1fr) 270px; gap: 18px;
-    background: var(--bg-soft); border: 1px solid var(--border);
-    border-radius: 14px; padding: 18px;
-  }
-  .video-wrap video {
-    display: block; width: 100%; height: auto; aspect-ratio: 16 / 9;
-    background: #090910; border-radius: 10px; border: 1px solid var(--border-strong);
-  }
-  .video-bar {
-    display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
-    padding-top: 12px;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif;
-    font-size: 13px; color: var(--muted);
-  }
-  .chapters-box {
-    background: #fff; border: 1px solid var(--border);
-    border-radius: 10px; padding: 14px 12px;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif;
-  }
-  .chapters-box h4 {
-    font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em;
-    color: var(--muted); margin: 0 6px 8px;
-  }
-  .chapters-box ol { list-style: none; }
-  .chapters-box button {
-    appearance: none; width: 100%; border: 0; background: transparent;
-    display: flex; gap: 10px; align-items: baseline; text-align: left;
-    padding: 8px 8px; border-radius: 6px; cursor: pointer;
-    font-size: 13px; color: var(--ink);
-  }
-  .chapters-box button:hover, .chapters-box button[aria-current="true"] {
-    background: var(--bg-tint); color: var(--accent-dark); font-weight: 600;
-  }
-  .chapters-box time { color: var(--accent); font-variant-numeric: tabular-nums; font-weight: 600; min-width: 34px; }
+/* Figures Grid */
+.fig-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.fig-grid.two-col {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.fig-card {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.fig-card img {
+  width: 100%;
+  height: 225px;
+  object-fit: contain;
+  background: #fbfbfa;
+  padding: 12px;
+  border-bottom: 1px solid var(--line);
+}
+.fig-card img.cover-dark {
+  height: 270px;
+  background: #060913;
+  padding: 0;
+  object-fit: cover;
+}
+.fig-card img.contain-wide {
+  height: 270px;
+  background: #ffffff;
+  padding: 10px;
+}
+.fig-body {
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  justify-content: space-between;
+  gap: 12px;
+}
+.fig-body h4 {
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 0 0 5px;
+}
+.fig-body p {
+  font-size: 13.8px;
+  color: var(--soft);
+  line-height: 1.52;
+  margin: 0;
+}
 
-  /* Figures Grid */
-  .fig-grid {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-    gap: 18px;
-  }
-  .fig-card {
-    background: #fff; border: 1px solid var(--border);
-    border-radius: 12px; overflow: hidden;
-    display: flex; flex-direction: column;
-  }
-  .fig-card img {
-    width: 100%; height: 215px; object-fit: contain;
-    background: #fcfcfb; padding: 12px; border-bottom: 1px solid var(--border);
-  }
-  .fig-body { padding: 16px; display: flex; flex-direction: column; flex: 1; justify-content: space-between; gap: 12px; }
-  .fig-body h4 {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif;
-    font-size: 15px; font-weight: 700; color: var(--ink); margin-bottom: 5px;
-  }
-  .fig-body p { font-size: 13.5px; color: var(--muted); line-height: 1.52; margin: 0; }
+/* Proof Map Shells */
+.graph-shell {
+  background: #101923;
+  border: 1px solid var(--line-strong);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.graph-shell iframe { width: 100%; height: 560px; border: 0; display: block; }
 
-  /* Graph Shell */
-  .graph-shell {
-    background: #06060b; border: 1px solid #262236; border-radius: 14px;
-    overflow: hidden; box-shadow: 0 14px 40px rgba(15, 10, 30, 0.12);
-  }
-  .graph-shell iframe { width: 100%; height: 640px; border: 0; display: block; }
+/* Fact-Checking Table */
+table.fact-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+table.fact-table th,
+table.fact-table td {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+table.fact-table th {
+  width: 240px;
+  background: var(--paper);
+  color: var(--navy);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+table.fact-table tr:last-child th,
+table.fact-table tr:last-child td { border-bottom: 0; }
 
-  /* Guardrails Table */
-  table.fact-table {
-    width: 100%; border-collapse: collapse;
-    font-size: 15px; background: #fff; border: 1px solid var(--border); border-radius: 10px; overflow: hidden;
-  }
-  table.fact-table th, table.fact-table td {
-    padding: 14px 18px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top;
-  }
-  table.fact-table th {
-    width: 260px; background: var(--bg-soft); color: var(--ink);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif;
-    font-size: 13.5px; font-weight: 700;
-  }
-  table.fact-table tr:last-child th, table.fact-table tr:last-child td { border-bottom: 0; }
+/* Boilerplate & Resources */
+.boilerplate {
+  padding-top: 28px;
+  border-top: 2px solid var(--line);
+}
+.boiler-block { margin: 0 0 26px; }
+.boiler-block h3 {
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--navy);
+  margin: 0 0 8px;
+}
+.boiler-block p {
+  font-size: 15px;
+  line-height: 1.62;
+  color: var(--soft);
+  margin: 0;
+}
+.boiler-list {
+  margin: 0;
+  padding-left: 20px;
+  font-size: 15px;
+  line-height: 1.68;
+  color: var(--soft);
+}
+.boiler-list li { margin-bottom: 5px; }
+.boiler-list b { color: var(--ink); font-weight: 600; }
 
-  footer {
-    border-top: 1px solid var(--border); background: var(--bg-soft);
-    padding: 30px 0 44px;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif;
-    font-size: 13px; color: var(--dim);
-  }
-  .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+/* Illinois Navy Footer & Back-to-Top (matching ../index.html) */
+.illinois-footer {
+  background-color: #13294B;
+  border-top: 4px solid #FF5F05;
+  color: #d0d7de;
+  margin-top: 64px;
+  padding: 44px 0 38px;
+  font-family: var(--sans);
+}
+.footer-inner { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+.footer-org { text-align: center; margin-bottom: 22px; }
+.footer-block-i {
+  height: 38px;
+  width: auto;
+  margin: 0 auto 12px;
+  display: block;
+}
+.footer-org-links { font-size: 15px; line-height: 1.85; }
+.footer-link-primary {
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 16px;
+  text-decoration: none;
+}
+.footer-link-secondary {
+  color: #eeeeee;
+  font-weight: 400;
+  text-decoration: none;
+}
+.footer-link-primary:hover,
+.footer-link-secondary:hover {
+  color: #FF5F05 !important;
+  text-decoration: underline !important;
+}
+.footer-divider {
+  height: 1px;
+  background-color: rgba(255, 255, 255, 0.15);
+  margin: 22px 0;
+}
+.footer-nav { text-align: center; font-size: 14px; line-height: 2.1; }
+.footer-nav .dot { color: rgba(255, 255, 255, 0.35); margin: 0 6px; }
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+.footer-bottom > div { flex: 1 1 340px; }
+.footer-bottom a { color: #ffffff; text-decoration: underline; }
+.footer-bottom a:hover { color: #FF5F05; }
+.footer-contact { text-align: right; }
+.footer-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 10px;
+}
+.footer-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  color: #ffffff !important;
+  font-size: 12.8px;
+  font-weight: 500;
+  text-decoration: none !important;
+  transition: all 0.2s ease;
+}
+.footer-pill:hover {
+  border-color: #FF5F05;
+  background: rgba(255, 95, 5, 0.16);
+  color: #ffffff !important;
+}
+.footer-top-wrap { text-align: center; margin-top: 26px; }
+.back-to-top-btn {
+  background-color: transparent;
+  color: #ffffff;
+  border: 1.5px solid #FF5F05;
+  border-radius: 25px;
+  padding: 8px 24px;
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.back-to-top-btn svg { fill: #FF5F05; transition: fill 0.25s ease, transform 0.25s ease; }
+.back-to-top-btn:hover { background-color: #FF5F05; color: #ffffff; box-shadow: 0 4px 12px rgba(255, 95, 5, 0.3); }
+.back-to-top-btn:hover svg { fill: #ffffff; transform: translateY(-2px); }
+#floatingBackToTopBtn {
+  opacity: 0;
+  visibility: hidden;
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  z-index: 1050;
+  background-color: #13294B;
+  color: #FF5F05;
+  cursor: pointer;
+  padding: 12px 14px;
+  border-radius: 50%;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  border: 2px solid #FF5F05;
+  transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.2s ease, background-color 0.2s ease;
+}
+#floatingBackToTopBtn.visible { opacity: 1; visibility: visible; }
+#floatingBackToTopBtn:hover { transform: translateY(-4px); background-color: #FF5F05; color: #ffffff; }
 
-  @media (max-width: 900px) {
-    .video-layout { grid-template-columns: 1fr; }
-    .people-grid { grid-template-columns: 1fr; }
+@media (max-width: 1020px) {
+  .stats-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .people-grid, .fig-grid.two-col, .video-layout { grid-template-columns: 1fr; }
+  .fig-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 960px) {
+  .topnav-container { height: 54px; padding: 0 18px; flex-wrap: wrap; }
+  .brand-divider, .topnav-logo-right { display: none; }
+  .topnav-toggle { display: block; }
+  .topnav-menu {
+    display: none;
+    position: absolute;
+    top: 54px;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    background-color: #13294B;
+    padding: 10px 0 15px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    border-bottom: 3px solid #FF5F05;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3);
   }
-  @media (max-width: 600px) {
-    .person-card { grid-template-columns: 1fr; }
-    .person-photo img { max-width: 220px; }
-    .historical-bar { grid-template-columns: 1fr; }
-    table.fact-table th, table.fact-table td { display: block; width: 100%; }
-  }
+  .topnav-menu.open { display: flex; }
+  .topnav-link { width: 100%; text-align: center; padding: 10px 0; }
+  .topnav-link::after { display: none; }
+}
+@media (max-width: 680px) {
+  .page { padding: 0 18px; }
+  .stats-grid, .fig-grid, .person-card, .historical-bar { grid-template-columns: 1fr; }
+  .person-photo img { max-width: 220px; }
+  table.fact-table th, table.fact-table td { display: block; width: 100%; }
+  .nasa-quote { grid-template-columns: 32px minmax(0, 1fr); gap: 8px; }
+  .nasa-qmark { font-size: 52px; }
+  .footer-bottom { flex-direction: column; text-align: center; }
+  .footer-contact { text-align: center; }
+  .footer-pills { justify-content: center; }
+}
 </style>
 </head>
-<body>
+<body id="top">
 
-<nav class="topnav">
-  <div class="nav-inner">
-    <a class="brand" href="../index.html">The Impossible Dance · <span>Press Kit</span></a>
-    <div class="nav-links">
-      <a href="#release">Press Release</a>
-      <a href="#researchers">Researchers &amp; Photos</a>
-      <a href="#animation">1080p Animation</a>
-      <a href="#figures">Print &amp; Web Figures</a>
-      <a href="#graph">Proof Graph</a>
-      <a href="#factcheck">Fact-Check Sheet</a>
+<header class="site-header">
+  <nav class="topnav" aria-label="Primary">
+    <div class="topnav-container">
+      <a class="topnav-name" href="../index.html">The Impossible Dance <span>· Press Kit</span></a>
+      <div class="topnav-right">
+        <div class="topnav-menu" id="topnavMenu" aria-label="Press kit sections">
+          <a class="topnav-link" href="#release">Release</a>
+          <a class="topnav-link" href="#researchers">Researchers</a>
+          <a class="topnav-link" href="#animation">1080p Video</a>
+          <a class="topnav-link" href="#figures">Figures</a>
+          <a class="topnav-link" href="#graph">Proof Maps</a>
+          <a class="topnav-link" href="#factcheck">Fact Sheet</a>
+          <a class="topnav-link" href="#about">About</a>
+          <a class="topnav-link" href="../index.html">← Story Page</a>
+        </div>
+        <span class="brand-divider"></span>
+        <a aria-label="National Center for Supercomputing Applications, University of Illinois Urbana-Champaign" class="topnav-logo-right" href="https://ncsa.illinois.edu/" rel="noopener" target="_blank">
+          <img alt="University of Illinois Logo" class="illinois-logo" src="../assets/illinois.svg" width="150" height="26">
+        </a>
+        <button aria-label="Toggle navigation" aria-expanded="false" aria-controls="topnavMenu" class="topnav-toggle" id="topnavToggle" type="button">
+          <span class="tbar"></span>
+          <span class="tbar"></span>
+          <span class="tbar"></span>
+        </button>
+      </div>
     </div>
-  </div>
-</nav>
-
-<header class="masthead">
-  <div class="wide-col">
-    <div class="kicker">Media &amp; Press Package · NCSA · University of Illinois Urbana-Champaign</div>
-    <h1>After 56 Years, Illinois Researchers and AI Agents Crack Newton’s Planar Four-Body “Impossible Dance”</h1>
-    <p class="dek">
-      Downloadable press release, verified researcher portraits, 1080p HD orbital animations, print-ready vector figures,
-      and technical fact-checking documentation for the open-source working proof of Donald Saari’s 1970 four-body conjecture.
-    </p>
-    <div class="cta-row">
-      <a class="btn btn-primary" href="PRESS_RELEASE.md" download>Download Press Release (.md)</a>
-      <a class="btn" href="FACT_SHEET_AND_FAQ.md" download>Fact Sheet &amp; FAQ (.md)</a>
-      <a class="btn" href="BIOS.md" download>Researcher Bios (.md)</a>
-      <a class="btn" href="CAPTIONS_AND_CREDITS.md" download>Captions &amp; Credits (.md)</a>
-      <a class="btn" href="animations/saari_scifi_proof.mp4" download>Sci-Fi 1080p Video (.mp4)</a>
-      <a class="btn" href="animations/saari_equal_mass.mp4" download>Classic 1080p Video (.mp4)</a>
-      <a class="btn" href="../index.html">Main Project Page →</a>
-    </div>
-  </div>
+  </nav>
 </header>
 
-<main>
-  <div class="wide-col">
-    <!-- Metrics Strip -->
+<div class="page">
+  <div class="masthead">
+    <div class="crumbs">Media &amp; Press Package<span>·</span>NCSA<span>·</span>University of Illinois Urbana-Champaign</div>
+    <h1>Media and verification kit: resolving Saari’s four-body conjecture after 56 years</h1>
+    <p class="dek">
+      Downloadable press release, high-resolution researcher portraits, 1080p orbital animations, 300 DPI and vector figures, Lean&nbsp;4 formalization archives, and technical fact-checking documentation for the UIUC / NCSA preprint on Donald G. Saari’s 1969/1970 four-body conjecture.
+    </p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="../index.html">← Back to Main Feature Story</a>
+      <a class="btn" href="https://arxiv.org/abs/2612.01111">arXiv:2612.01111</a>
+      <a class="btn" href="https://hexagonmath.org/2612.00496v2" target="_blank" rel="noopener">Hexagon Math (2612.00496v2)</a>
+      <a class="btn" href="PRESS_RELEASE.md" download>Press Release (.md)</a>
+      <a class="btn" href="FACT_SHEET_AND_FAQ.md" download>Fact Sheet &amp; FAQ (.md)</a>
+      <a class="btn" href="BIOS.md" download>Bios (.md)</a>
+      <a class="btn" href="CAPTIONS_AND_CREDITS.md" download>Captions &amp; Credits (.md)</a>
+      <a class="btn" href="../assets/saari_lean4_source.zip" download>Lean 4 Source (.zip)</a>
+      <a class="btn" href="../verify-prompt.html">Agent Referee Prompt</a>
+    </div>
+  </div>
+
+  <main>
+    <!-- Key Metrics Strip -->
     <div class="stats-grid">
       <div class="stat-card">
         <div class="stat-val">56 <span>yrs</span></div>
-        <div class="stat-lbl">Open since Donald G. Saari’s 1969/1970 formulation</div>
+        <div class="stat-lbl">Open since Donald G. Saari’s 1969 São Paulo symposium and 1970 publication</div>
       </div>
       <div class="stat-card">
         <div class="stat-val">All <span>m<sub>i</sub> &gt; 0</span></div>
-        <div class="stat-lbl">Unrestricted planar 4-body gravity across all 5 mass strata</div>
+        <div class="stat-lbl">Unrestricted planar 4-body Newtonian gravity across all positive mass strata</div>
       </div>
       <div class="stat-card">
         <div class="stat-val">14 <span>derivs</span></div>
-        <div class="stat-lbl">Minimum single-instant derivative snapshot cutoff (<em>N<sub>*</sub> &ge; 14</em>)</div>
+        <div class="stat-lbl">Minimum single-instant derivative cutoff (<em>14 &le; N<sub>*</sub> &le; 2<sup>18</sup>&middot;81<sup>17</sup></em>)</div>
       </div>
       <div class="stat-card">
-        <div class="stat-val">112 <span>scripts</span></div>
-        <div class="stat-lbl">Exact SymPy, Singular &amp; FLINT/Arb certificates (61/61 tests)</div>
+        <div class="stat-val">144 <span>verifiers</span></div>
+        <div class="stat-lbl">112 Python / 160-bit FLINT Arb scripts and 32 Singular Gröbner scripts</div>
       </div>
       <div class="stat-card">
-        <div class="stat-val">2,881 <span>lines</span></div>
-        <div class="stat-lbl"><code>0 sorry</code> Lean 4 formalization of core mechanics &amp; spine</div>
+        <div class="stat-val">6,474 <span>lines</span></div>
+        <div class="stat-lbl">Lean 4.33.1 formalization across 8 files (<code>0 sorry</code>, <code>0</code> custom axioms)</div>
       </div>
     </div>
 
@@ -366,25 +847,49 @@
     <section class="sec" id="release">
       <h2>Press Release Overview</h2>
       <div class="release-box">
-        <div class="dateline">Urbana-Champaign, Ill. · For Immediate Release · November 30, 2026</div>
+        <div class="dateline">Urbana, Ill. · For Immediate Release · December 2026</div>
         <p>
-          <strong>Can four gravitating stars, moons, or spacecraft continuously shift their formation in a plane while keeping their overall spatial spread—their moment of inertia—perfectly constant?</strong>
-          Posed by mathematician Donald G. Saari in 1969/1970 and settled for three bodies by Richard Moeckel two decades ago, the four-body problem stood as a benchmark barrier in celestial mechanics because moving from three to four bodies doubles the mutual distances from three to six.
+          <strong>Four planar gravitating stars, moons, or point masses cannot deform their geometric arrangement while keeping their overall center-of-mass moment of inertia constant.</strong>
+          Posed by mathematician Donald G. Saari in 1969/1970 and settled for three bodies by Richard Moeckel two decades ago, the planar four-body conjecture remained open because moving from three to four bodies doubles the mutual distances from three to six.
         </p>
         <p>
-          In an open-source working manuscript (<em>The Impossible Dance</em>), astrophysicist <strong>Dr. Ayan Mitra</strong> of the National Center for Supercomputing Applications (NCSA) and the Center for Astrophysical Surveys (CAPS) at the University of Illinois Urbana-Champaign, working with agentic AI systems and collaborating NCSA computer scientist <strong>Dr. Phuong M. Cao</strong> on formal Lean 4 and supercomputing verification, presents a proposed complete proof that <strong>every collision-free planar Newtonian four-body motion with constant center-of-mass moment of inertia must rotate rigidly like a wheel, for every positive choice of the four masses</strong>. The work also establishes a <strong>single-instant rigidity law</strong> requiring at least <strong>14 vanishing inertia derivatives</strong> at one instant (<em>14 &le; N<sub>*</sub> &le; 2<sup>18</sup>&middot;81<sup>17</sup></em>).
+          In preprints posted to arXiv (<a href="https://arxiv.org/abs/2612.01111">arXiv:2612.01111</a>) and Hexagon Math (<a href="https://hexagonmath.org/2612.00496v2" target="_blank" rel="noopener">2612.00496v2</a>), astrophysicist <strong>Dr. Ayan Mitra</strong> and computer scientist <strong>Dr. Phuong M. Cao</strong> at the National Center for Supercomputing Applications (NCSA) at the University of Illinois Urbana-Champaign present a proposed proof that <strong>every collision-free planar Newtonian four-body motion with constant center-of-mass moment of inertia rotates rigidly as a relative equilibrium, for every positive choice of the four masses</strong>. Pairing human mathematical decomposition with parallel AI proof exploration, 144 symbolic and 160-bit ball-arithmetic verifiers, Google DeepMind’s LEAP proof-DAG architecture, Georgia Tech’s AIProver verification harness, and 6,474 lines of Lean&nbsp;4, the work also establishes a <strong>single-instant derivative cutoff</strong> between <strong>14</strong> and <strong>2<sup>18</sup>&middot;81<sup>17</sup></strong>.
         </p>
-        <div class="quote-block">
-          “With three bodies, three mutual distances determine one triangle. With four bodies, six distances can trade off against each other in complex algebraic surfaces of dimension one, two, or three. You can even configure four unequal masses so that the first thirteen time derivatives of their moment of inertia all vanish at once—looking frozen to remarkably high precision—before Newton’s law finally tears the constant-size illusion apart at the fourteenth derivative.”
-          <span class="quote-attr">— Dr. Ayan Mitra, CAPS Fellow &amp; LSST DESC Pipeline Scientist, NCSA, University of Illinois Urbana-Champaign</span>
+
+        <div class="nasa-quotes">
+          <blockquote class="nasa-quote">
+            <span class="nasa-qmark" aria-hidden="true">“</span>
+            <div>
+              <p class="nasa-qbody">Direct symbolic elimination hits a wall as soon as four bodies allow six mutual distances to trade off in complex space. Following those complex varieties out to singular collision boundaries gave Newton’s equations a clean place to break every non-rigid branch.”</p>
+              <div class="nasa-qattr">
+                <img src="../assets/story_figures/avatar_mitra.jpg" width="50" height="50" alt="Portrait of Ayan Mitra">
+                <div>
+                  <strong class="nasa-qname">Ayan Mitra</strong>
+                  <span class="nasa-qrole">CAPS Fellow &amp; NSF/DOE Rubin LSST DESC Pipeline Scientist, National Center for Supercomputing Applications</span>
+                </div>
+              </div>
+            </div>
+          </blockquote>
+
+          <blockquote class="nasa-quote">
+            <span class="nasa-qmark" aria-hidden="true">“</span>
+            <div>
+              <p class="nasa-qbody">When AI agents help construct a 31,000-line mathematical argument, verification has to come from executable artifacts. Kernel-checking the core mechanics and algebraic pillars in Lean&nbsp;4 while shipping deterministic symbolic and 160-bit interval scripts lets any researcher audit the proof independently.”</p>
+              <div class="nasa-qattr">
+                <img src="../assets/story_figures/avatar_cao.jpg" width="50" height="50" alt="Portrait of Phuong M. Cao">
+                <div>
+                  <strong class="nasa-qname">Phuong M. Cao</strong>
+                  <span class="nasa-qrole">Cybersecurity Research Specialist, Research Scientist &amp; NSF Trusted CI Fellow, NCSA</span>
+                </div>
+              </div>
+            </div>
+          </blockquote>
         </div>
-        <div class="quote-block">
-          “AI agents can explore vast algebraic landscapes far faster than a human working alone, right alongside the risk of subtle translation bugs between prose and calculation. Our goal was a glass-box standard: pair every computational bottleneck with deterministic characteristic-zero computer algebra, rigorous interval enclosures, and kernel-checked Lean 4 theorems so any mathematician can audit and replay the evidence on their own machine.”
-          <span class="quote-attr">— Dr. Phuong M. Cao, Research Scientist, NCSA, University of Illinois Urbana-Champaign</span>
-        </div>
-        <div class="dl-row" style="margin-top: 14px;">
-          <a class="btn btn-primary btn-sm" href="PRESS_RELEASE.md">Read Full Press Release</a>
-          <a class="btn btn-sm" href="FACT_SHEET_AND_FAQ.md">Read 10-Question Journalist FAQ</a>
+
+        <div class="dl-row" style="margin-top: 16px;">
+          <a class="btn btn-primary btn-sm" href="PRESS_RELEASE.md">Read Full Press Release (.md)</a>
+          <a class="btn btn-sm" href="FACT_SHEET_AND_FAQ.md">Read 10-Question Journalist FAQ (.md)</a>
+          <a class="btn btn-sm" href="../verify-prompt.html">Independent Agent Referee Prompt</a>
         </div>
       </div>
     </section>
@@ -393,16 +898,16 @@
     <section class="sec" id="researchers">
       <h2>Researcher Portraits &amp; Biographies</h2>
       <p class="sec-intro">
-        High-resolution photographs cleared for journalistic, institutional, and educational publication with credit. Full 50-word and 180-word biographies are available in <a href="BIOS.md"><code>BIOS.md</code></a>.
+        High-resolution photographs cleared for journalistic, institutional, and educational publication with credit. Full 55-word and 185-word biographies are provided in <a href="BIOS.md"><code>BIOS.md</code></a>.
       </p>
 
       <div class="people-grid">
         <!-- Ayan Mitra -->
         <div class="person-card">
           <div class="person-photo">
-            <img src="photos/ayan_mitra.jpg" alt="Portrait of Dr. Ayan Mitra, NCSA and CAPS, University of Illinois Urbana-Champaign" />
+            <img src="photos/ayan_mitra.jpg" style="object-position: 50% 36%;" alt="Portrait of Dr. Ayan Mitra, NCSA and CAPS, University of Illinois Urbana-Champaign">
             <div class="photo-meta">
-              Credit: Courtesy of Ayan Mitra / NCSA, UIUC<br />
+              Credit: Courtesy of Ayan Mitra / NCSA, UIUC<br>
               <code>1571 &times; 2795 px</code> JPEG
             </div>
           </div>
@@ -410,11 +915,11 @@
             <div class="person-role">Lead Author &amp; Principal Researcher</div>
             <div class="person-name">Dr. Ayan Mitra</div>
             <div class="person-affil">
-              CAPS Fellow &amp; LSST DESC Pipeline Scientist<br />
-              Center for Astrophysical Surveys &amp; NCSA, UIUC
+              CAPS Fellow &amp; NSF/DOE Rubin LSST DESC Pipeline Scientist<br>
+              Center for AstroPhysical Surveys &amp; NCSA, UIUC
             </div>
             <p class="person-bio">
-              Astrophysicist and computational scientist working across Type Ia supernova cosmology, dark energy, scientific machine learning, uncertainty quantification, and AI-assisted mathematical physics. Ph.D., Universit&eacute; Paris-Saclay (Sorbonne / UPMC).
+              Astrophysicist and computational scientist working across Type Ia supernova cosmology, dark energy, scientific machine learning, uncertainty quantification, and AI-assisted mathematical physics. Ph.D. in Physics and Cosmology, Université Paris-Saclay (Sorbonne / UPMC).
             </p>
             <div class="dl-row">
               <a class="btn btn-primary btn-sm" href="photos/ayan_mitra.jpg" download>Download Primary Photo (JPG)</a>
@@ -428,21 +933,21 @@
         <!-- Phuong Cao -->
         <div class="person-card">
           <div class="person-photo">
-            <img src="photos/phuong_cao.jpg" alt="Studio portrait of Dr. Phuong M. Cao, Research Scientist at NCSA, University of Illinois Urbana-Champaign" />
+            <img src="photos/phuong_cao.jpg" alt="Studio portrait of Dr. Phuong M. Cao, Research Scientist at NCSA, University of Illinois Urbana-Champaign">
             <div class="photo-meta">
-              Credit: Courtesy of Phuong M. Cao / NCSA, UIUC<br />
+              Credit: Courtesy of Phuong M. Cao / NCSA, UIUC<br>
               <code>1826 &times; 1826 px</code> JPEG
             </div>
           </div>
           <div>
-            <div class="person-role">Collaborating Research Scientist · Verification &amp; HPC</div>
+            <div class="person-role">Collaborating Research Scientist · Formal Verification &amp; HPC</div>
             <div class="person-name">Dr. Phuong M. Cao</div>
             <div class="person-affil">
-              Research Scientist &amp; JLESC Deputy Executive Director<br />
+              Cybersecurity Research Specialist, Research Scientist &amp; NSF Trusted CI Fellow<br>
               National Center for Supercomputing Applications (NCSA), UIUC
             </div>
             <p class="person-bio">
-              Computer scientist and Principal Investigator at NCSA specializing in formal verification, dependable supercomputing, GPU resilience, AI for Science, and cybersecurity. Ph.D. in Electrical &amp; Computer Engineering, UIUC. Collaborated on computational auditing and the Lean 4 formalization.
+              Computer scientist and Research Scientist at NCSA affiliated with CSL and JLESC, specializing in formal verification, dependable supercomputing, AI security, and post-quantum resilience. Ph.D. in Electrical and Computer Engineering, UIUC.
             </p>
             <div class="dl-row">
               <a class="btn btn-primary btn-sm" href="photos/phuong_cao.jpg" download>Download Studio Photo (JPG)</a>
@@ -455,14 +960,14 @@
 
       <!-- Historical Reference -->
       <div class="historical-bar">
-        <img src="photos/donald_saari_historical.png" alt="Archival lecture photograph of mathematician Donald G. Saari" />
+        <img src="photos/donald_saari_historical.png" alt="Archival lecture photograph of mathematician Donald G. Saari">
         <div>
-          <div class="person-role" style="color: #7c5e34;">Historical Origin of the Conjecture (1969/1970)</div>
-          <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif; font-weight: 700; color: var(--ink); margin-bottom: 4px;">
+          <div class="person-role">Historical Origin of the Conjecture (1969/1970)</div>
+          <div style="font-weight: 700; color: var(--ink); margin-bottom: 4px;">
             Prof. Donald G. Saari (Distinguished Research Professor Emeritus, UC Irvine · NAS Member)
           </div>
-          <p style="font-size: 14.5px; color: var(--muted); margin-bottom: 8px;">
-            Formulated the constant-moment-of-inertia conjecture at the 1969 S&atilde;o Paulo celestial mechanics symposium and published it in <em>Periodic Orbits, Stability and Resonances</em> (D. Reidel, 1970, pp. 76–81). Archival lecture image via UC Irvine OpenCourseWare (Prof. Saari is unaffiliated with the 2026 UIUC/NCSA preprint).
+          <p style="font-size: 14.5px; color: var(--soft); margin: 0 0 10px;">
+            Formulated the constant-moment-of-inertia conjecture at the 1969 São Paulo celestial mechanics symposium and published it in <em>Periodic Orbits, Stability and Resonances</em> (D. Reidel, 1970, pp. 76–81). Archival lecture image via UC Irvine OpenCourseWare (Prof. Saari is unaffiliated with the 2026 UIUC/NCSA preprint).
           </p>
           <a class="btn btn-sm" href="photos/donald_saari_historical.png" download>Download Archival Reference Image</a>
         </div>
@@ -471,19 +976,19 @@
 
     <!-- Section 3: 1080p Scientific Animation -->
     <section class="sec" id="animation">
-      <h2>1080p Broadcast &amp; Web Scientific Animation</h2>
+      <h2>1080p Broadcast &amp; Web Scientific Animations</h2>
       <p class="sec-intro">
-        Full HD (<code>1920 &times; 1080</code>, 1 min 32 sec, silent with burned-in captions). Compares an exact rigid four-body relative equilibrium against a certified 7th-order "false-equilibrium" orbit whose positive 8th inertia derivative breaks constant spread, followed by visual chapters for dimensions <em>d = 3, 2, 1</em>.
+        Full HD (<code>1920 &times; 1080</code>, silent with burned-in captions). Compares an exact rigid four-body relative equilibrium against a certified seventh-order non-rigid launch whose eighth inertia derivative breaks constant spread, followed by visual chapters for dimensions <em>d = 3, 2, 1, 0</em>.
       </p>
 
-      <div class="video-layout" style="margin-bottom: 22px; background: #070b16; border-color: #1e293b;">
+      <div class="video-layout dark">
         <div class="video-wrap">
-          <video controls playsinline preload="metadata" poster="animations/saari_scifi_proof_poster.png">
-            <source src="animations/saari_scifi_proof.mp4" type="video/mp4" />
-            <source src="animations/saari_scifi_proof.webm" type="video/webm" />
+          <video autoplay muted loop controls playsinline preload="auto" poster="animations/saari_scifi_proof_poster.png">
+            <source src="animations/saari_scifi_proof.webm" type="video/webm">
+            <source src="animations/saari_scifi_proof.mp4" type="video/mp4">
           </video>
           <div class="video-bar" style="color: #94a3b8;">
-            <span><strong style="color: #f8fafc;">Sci-Fi Visual Edition (1m 14s):</strong> Live glowing Newtonian potential wells &amp; dimension collapse</span>
+            <span><strong style="color: #f8fafc;">Sci-Fi Visual Edition (1 min 14 s):</strong> Newtonian potential wells and dimension elimination</span>
             <div class="dl-row">
               <a class="btn btn-primary btn-sm" href="animations/saari_scifi_proof.mp4" download>Sci-Fi MP4</a>
               <a class="btn btn-sm" href="animations/saari_scifi_proof.webm" download>Sci-Fi WebM</a>
@@ -491,10 +996,10 @@
             </div>
           </div>
         </div>
-        <div class="chapters-box" style="background: #0c1324; border-color: #1e293b; color: #e2e8f0;">
-          <h4 style="color: #38bdf8;">Sci-Fi Edition Highlights</h4>
-          <p style="font-size: 13px; color: #cbd5e1; line-height: 1.55; margin: 6px;">
-            Renders the exact certified DOP853 Newtonian trajectories on a deep-space potential-well heatmap with luminous polar grids, followed by the <em>t<sup>8</sup></em> Taylor breakout and neon <em>d = 3 &rarr; 2 &rarr; 1 &rarr; 0</em> proof chapters. Source: <a href="animate_saari_scifi.py" style="color: #38bdf8;"><code>animate_saari_scifi.py</code></a>.
+        <div class="chapters-box" style="background: #0f192d; border-color: #263854; color: #e2e8f0;">
+          <h4 style="color: #7dd3fc;">Sci-Fi Edition Details</h4>
+          <p style="font-size: 13.2px; color: #cbd5e1; line-height: 1.55; margin: 6px;">
+            Renders exact certified DOP853 Newtonian trajectories on a deep-space potential-well field with polar coordinate grids, followed by the <em>t<sup>8</sup></em> Taylor departure and <em>d = 3, 2, 1, 0</em> proof chapters. Source script: <a href="animate_saari_scifi.py" style="color: #7dd3fc;"><code>animate_saari_scifi.py</code></a>.
           </p>
         </div>
       </div>
@@ -502,11 +1007,11 @@
       <div class="video-layout">
         <div class="video-wrap">
           <video id="press-movie" controls playsinline preload="metadata" poster="animations/saari_equal_mass_poster.png">
-            <source src="animations/saari_equal_mass.mp4" type="video/mp4" />
-            <source src="animations/saari_equal_mass.webm" type="video/webm" />
+            <source src="animations/saari_equal_mass.mp4" type="video/mp4">
+            <source src="animations/saari_equal_mass.webm" type="video/webm">
           </video>
           <div class="video-bar">
-            <span>Credit: Ayan Mitra / NCSA, University of Illinois Urbana-Champaign</span>
+            <span>Credit: Ayan Mitra and Phuong M. Cao / NCSA, University of Illinois Urbana-Champaign</span>
             <div class="dl-row">
               <a class="btn btn-primary btn-sm" href="animations/saari_equal_mass.mp4" download>Download MP4 (2.2 MB)</a>
               <a class="btn btn-sm" href="animations/saari_equal_mass.webm" download>Download WebM (2.9 MB)</a>
@@ -518,32 +1023,60 @@
         <nav class="chapters-box" aria-label="Animation Chapters">
           <h4>Jump to Chapter</h4>
           <ol id="press-chapters">
-            <li><button data-start="0" aria-current="true"><time>0:00</time> The Theorem</button></li>
-            <li><button data-start="6"><time>0:06</time> Two Motions (Rigid vs. Deforming)</button></li>
-            <li><button data-start="28"><time>0:28</time> The 8th-Order Drift</button></li>
-            <li><button data-start="39"><time>0:39</time> d = 3 · Rectangle on the Level</button></li>
-            <li><button data-start="54"><time>0:54</time> d = 2 · Tangential Divisor</button></li>
-            <li><button data-start="70"><time>1:10</time> d = 1 · Conic Obstruction</button></li>
-            <li><button data-start="86"><time>1:26</time> Conclusion (d = 0 Rigidity)</button></li>
+            <li><button data-start="0" aria-current="true" type="button"><time>0:00</time> The Theorem</button></li>
+            <li><button data-start="6" type="button"><time>0:06</time> Two Motions (Rigid vs. Deforming)</button></li>
+            <li><button data-start="28" type="button"><time>0:28</time> Eighth-Order Drift</button></li>
+            <li><button data-start="39" type="button"><time>0:39</time> d = 3 · Rectangle on the Level</button></li>
+            <li><button data-start="54" type="button"><time>0:54</time> d = 2 · Tangential Divisor</button></li>
+            <li><button data-start="70" type="button"><time>1:10</time> d = 1 · Conic Obstruction</button></li>
+            <li><button data-start="86" type="button"><time>1:26</time> d = 0 · Rigid Equilibrium</button></li>
           </ol>
         </nav>
       </div>
     </section>
 
-    <!-- Section 3.5: Sci-Fi & Textbook Pure-Math Proof Visuals -->
-    <section class="sec" id="scifi-figures">
-      <h2>Sci-Fi &amp; Textbook Pure-Math Proof Illustrations</h2>
+    <!-- Section 4: Editorial & Pure-Math Proof Visuals -->
+    <section class="sec" id="figures">
+      <h2>Editorial, Textbook &amp; Print-Ready Vector Figures</h2>
       <p class="sec-intro">
-        Generated directly from exact DOP853 four-body Newtonian integrations and manuscript proof geometry (zero synthetic noise) via <a href="generate_scifi_proof_illustrations.py"><code>generate_scifi_proof_illustrations.py</code></a>. Supplied in 300 DPI PNG and vector PDF for magazine features, textbooks, and lecture slides.
+        Generated directly from exact DOP853 Newtonian integrations, polynomial resultants, and 160-bit FLINT Arb interval certificates. Available in high-resolution GIF/PNG/JPG for web features and vector SVG/PDF for print publications. Full captions appear in <a href="CAPTIONS_AND_CREDITS.md"><code>CAPTIONS_AND_CREDITS.md</code></a>.
       </p>
 
-      <div class="fig-grid" style="grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); margin-bottom: 18px;">
+      <div class="fig-grid two-col" style="margin-bottom: 22px;">
         <div class="fig-card">
-          <img src="figures/saari_scifi_potential_wells.png" alt="3D Newtonian potential wells comparing rigid rotation against 7th-order deformation" style="height: 280px; background: #03050b; padding: 0; object-fit: cover;" loading="lazy" />
+          <img class="cover-dark" src="../assets/story_figures/authors_and_orbit_grid.gif" alt="Animated four-body trajectory collage alongside portraits of Ayan Mitra and Phuong M. Cao">
           <div class="fig-body">
             <div>
-              <h4>1. 3D Newtonian Potential Wells (Sci-Fi Feature Graphic)</h4>
-              <p>Contrasts uniform rigid rotation (<em>I(t) &equiv; 1</em>) against the certified 7th-order nonrigid launch from the exact same centered equilateral triangle, showing warped potential wells and <em>t<sup>8</sup></em> inertia drift.</p>
+              <h4>Animated Researcher &amp; Trajectory Feature Collage</h4>
+              <p>Animated four-star seventh-order trajectory on the left paired with static portraits of Ayan Mitra (top right) and Phuong M. Cao (bottom right).</p>
+            </div>
+            <div class="dl-row">
+              <a class="btn btn-primary btn-sm" href="../assets/story_figures/authors_and_orbit_grid.gif" download>Animated GIF (1080×630)</a>
+              <a class="btn btn-sm" href="../assets/story_figures/social_preview_card.jpg" download>Social Card (1200×630 JPG)</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="fig-card">
+          <img class="contain-wide" src="../assets/story_figures/human_ai_pipeline.svg" alt="Human-in-the-loop discovery and verification workflow diagram">
+          <div class="fig-body">
+            <div>
+              <h4>Human-in-the-Loop Discovery &amp; Verification Pipeline</h4>
+              <p>Four-stage operational diagram showing human problem decomposition, parallel AI exploration across 736 nodes, deterministic Singular/Arb/Lean 4 verifiers, and human audit.</p>
+            </div>
+            <div class="dl-row">
+              <a class="btn btn-primary btn-sm" href="../assets/story_figures/human_ai_pipeline.svg" download>Vector SVG</a>
+              <a class="btn btn-sm" href="../animations/proof_spine_sieve.pdf" download>Proof Sieve PDF</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="fig-card">
+          <img class="cover-dark" src="figures/saari_scifi_potential_wells.png" alt="3D Newtonian potential wells comparing rigid rotation against seventh-order deformation" loading="lazy">
+          <div class="fig-body">
+            <div>
+              <h4>3D Newtonian Potential Wells</h4>
+              <p>Compares uniform rigid rotation (<em>I(t) = 1</em>) against the seventh-order non-rigid launch from the same centered equilateral triangle, showing deformed potential wells and <em>t<sup>8</sup></em> drift.</p>
             </div>
             <div class="dl-row">
               <a class="btn btn-primary btn-sm" href="figures/saari_scifi_potential_wells.png" download>300 DPI PNG</a>
@@ -553,11 +1086,11 @@
         </div>
 
         <div class="fig-card">
-          <img src="figures/saari_scifi_dimension_spectrum.png" alt="Collapsing complex algebraic dimension from d=3 to d=0" style="height: 280px; background: #05060c; padding: 0; object-fit: cover;" loading="lazy" />
+          <img class="cover-dark" src="figures/saari_scifi_dimension_spectrum.png" alt="Eliminating complex algebraic dimensions three, two, and one" loading="lazy">
           <div class="fig-body">
             <div>
-              <h4>2. Algebraic Dimension Collapse (d = 3 &rarr; 2 &rarr; 1 &rarr; 0)</h4>
-              <p>Dark-background proof architecture banner illustrating how complex boundary obstructions eliminate <em>d = 3</em>, <em>d = 2</em>, and <em>d = 1</em> across all positive masses to lock rigid equilibrium.</p>
+              <h4>Algebraic Dimension Stratification (d = 3, 2, 1, 0)</h4>
+              <p>Overview plate showing how complex boundary obstructions eliminate <em>d = 3</em>, <em>d = 2</em>, and <em>d = 1</em> across all positive masses to force rigid rotation at <em>d = 0</em>.</p>
             </div>
             <div class="dl-row">
               <a class="btn btn-primary btn-sm" href="figures/saari_scifi_dimension_spectrum.png" download>300 DPI PNG</a>
@@ -567,11 +1100,11 @@
         </div>
 
         <div class="fig-card">
-          <img src="figures/saari_textbook_deforming_vs_rigid.png" alt="Textbook orbital snapshots, pairwise mutual distances, and 8th-order inertia drift" style="height: 280px;" loading="lazy" />
+          <img class="contain-wide" src="figures/saari_textbook_deforming_vs_rigid.png" alt="Textbook orbital snapshots, pairwise mutual distances, and eighth-order inertia drift" loading="lazy">
           <div class="fig-body">
             <div>
-              <h4>3. Textbook Orbital Snapshots, Mutual Distances &amp; Inertia Drift</h4>
-              <p>Clean white-background textbook plate showing sequential geometric snapshots, all six pairwise mutual distances <em>r<sub>ij</sub>(t)</em>, and exact <em>I(t) &minus; I(0)</em> departure along <em>I<sup>(8)</sup>(0) t<sup>8</sup> / 8!</em>.</p>
+              <h4>Textbook Orbital Snapshots &amp; Mutual Distances</h4>
+              <p>White-background diagram showing sequential geometric snapshots, all six mutual distances <em>r<sub>ij</sub>(t)</em>, and exact <em>I(t) &minus; I(0)</em> departure along <em>I<sup>(8)</sup>(0) t<sup>8</sup> / 8!</em>.</p>
             </div>
             <div class="dl-row">
               <a class="btn btn-primary btn-sm" href="figures/saari_textbook_deforming_vs_rigid.png" download>300 DPI PNG</a>
@@ -581,11 +1114,11 @@
         </div>
 
         <div class="fig-card">
-          <img src="figures/saari_pure_math_jet_atlas.png" alt="Three-column comparison of relative equilibrium, 7th-order control, and 13th-order unequal-mass witness" style="height: 280px;" loading="lazy" />
+          <img class="contain-wide" src="figures/saari_pure_math_jet_atlas.png" alt="Three-column comparison of relative equilibrium, seventh-order equal-mass launch, and 13th-order unequal-mass witness" loading="lazy">
           <div class="fig-body">
             <div>
-              <h4>4. Three-Regime Potential &amp; High-Order Taylor-Jet Atlas</h4>
-              <p>Side-by-side pure-math comparison of azimuthal potential evolution and exact inertia drift for relative equilibrium, the equal-mass 7th-order control, and the unequal-mass 13th-order witness.</p>
+              <h4>Three-Regime Potential &amp; High-Order Jet Atlas</h4>
+              <p>Side-by-side comparison of azimuthal potential evolution and inertia drift for relative equilibrium, the equal-mass seventh-order launch, and the unequal-mass 13th-order witness.</p>
             </div>
             <div class="dl-row">
               <a class="btn btn-primary btn-sm" href="figures/saari_pure_math_jet_atlas.png" download>300 DPI PNG</a>
@@ -594,18 +1127,10 @@
           </div>
         </div>
       </div>
-    </section>
-
-    <!-- Section 4: Print & Web Figures -->
-    <section class="sec" id="figures">
-      <h2>Print-Ready Vector &amp; Web Figures</h2>
-      <p class="sec-intro">
-        Every scientific figure is generated directly from exact polynomial, resultant, and FLINT/Arb interval certificates and is available in both raster <strong>PNG</strong> (for web) and vector <strong>PDF</strong> (for print newspapers and magazines). Full captions are in <a href="CAPTIONS_AND_CREDITS.md"><code>CAPTIONS_AND_CREDITS.md</code></a>.
-      </p>
 
       <div class="fig-grid">
         <div class="fig-card">
-          <img src="figures/potential_connector.png" alt="Signed-potential connecting curve in dimension d=3" loading="lazy" />
+          <img src="figures/potential_connector.png" alt="Signed-potential connecting curve in dimension d=3" loading="lazy">
           <div class="fig-body">
             <div>
               <h4>Signed-Potential Conic Connector (d = 3)</h4>
@@ -619,11 +1144,11 @@
         </div>
 
         <div class="fig-card">
-          <img src="figures/curve_force_signs.png" alt="Fourth-order force sign contradiction in dimension d=1" loading="lazy" />
+          <img src="figures/curve_force_signs.png" alt="Fourth-order force sign contradiction in dimension d=1" loading="lazy">
           <div class="fig-body">
             <div>
               <h4>All-Degree Sign Contradiction (d = 1)</h4>
-              <p>Opposite signs between the fourth-order conservation-law length correction and the binary Newtonian force at infinity.</p>
+              <p>Opposite signs between the fourth-order conservation-law radial correction <em>r</em><sub>4</sub> and the binary Newtonian force balance.</p>
             </div>
             <div class="dl-row">
               <a class="btn btn-sm" href="figures/curve_force_signs.png" download>PNG</a>
@@ -633,7 +1158,7 @@
         </div>
 
         <div class="fig-card">
-          <img src="figures/invariant_ties.png" alt="Distinct-mass invariant ties J = UL^2" loading="lazy" />
+          <img src="figures/invariant_ties.png" alt="Distinct-mass invariant ties J = UL^2" loading="lazy">
           <div class="fig-body">
             <div>
               <h4>Distinct-Mass Invariant Ties</h4>
@@ -647,11 +1172,11 @@
         </div>
 
         <div class="fig-card">
-          <img src="figures/single_repeated_ties.png" alt="Single-repetition mass family curves" loading="lazy" />
+          <img src="figures/single_repeated_ties.png" alt="Single-repetition mass family curves" loading="lazy">
           <div class="fig-body">
             <div>
               <h4>Single-Repetition Mass Stratum</h4>
-              <p>Certified invariant-tie mass curves across the positive-mass <code>(a, a, b, c)</code> stratum closed by Arb monotonicity bounds.</p>
+              <p>Certified invariant-tie mass curves across the positive-mass <code>(a, a, b, c)</code> stratum closed by 160-bit Arb monotonicity bounds.</p>
             </div>
             <div class="dl-row">
               <a class="btn btn-sm" href="figures/single_repeated_ties.png" download>PNG</a>
@@ -661,7 +1186,7 @@
         </div>
 
         <div class="fig-card">
-          <img src="figures/equal_mass_central_ranks.png" alt="Macaulay quotient ranks at equal-mass central configurations" loading="lazy" />
+          <img src="figures/equal_mass_central_ranks.png" alt="Macaulay quotient ranks at equal-mass central configurations" loading="lazy">
           <div class="fig-body">
             <div>
               <h4>Equal-Mass Central Configuration Ranks</h4>
@@ -675,11 +1200,11 @@
         </div>
 
         <div class="fig-card">
-          <img src="figures/continuation_scope.png" alt="Global mass-stratum continuation scope" loading="lazy" />
+          <img src="figures/continuation_scope.png" alt="Global mass-stratum continuation scope" loading="lazy">
           <div class="fig-body">
             <div>
               <h4>Global Mass-Stratum Continuation</h4>
-              <p>Architecture of analytic continuation and exact elimination across all five positive-mass symmetry strata.</p>
+              <p>Analytic continuation and exact elimination across all five positive-mass symmetry strata.</p>
             </div>
             <div class="dl-row">
               <a class="btn btn-sm" href="figures/continuation_scope.png" download>PNG</a>
@@ -690,19 +1215,22 @@
       </div>
     </section>
 
-    <!-- Section 5: Interactive Dependency Graph -->
+    <!-- Section 5: Interactive Proof Maps -->
     <section class="sec" id="graph">
-      <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 14px;">
-        <div style="max-width: 740px;">
-          <h2>Interactive 736-Node Proof Dependency Map (With 4K PNG Export)</h2>
-          <p style="margin-bottom: 0; color: var(--muted);">
-            Journalists and art directors can open the standalone interactive proof graph below and click <strong>Export 4K PNG</strong> in its top-right toolbar to generate high-resolution publication artwork of the 56-section proof spine and surrounding exploratory discovery nodes.
+      <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 16px;">
+        <div style="max-width: 720px;">
+          <h2>Interactive Proof DAG &amp; 736-Node Verification Map</h2>
+          <p style="margin: 0; color: var(--soft);">
+            Explore the LEAP-style interactive Lean&nbsp;4 proof DAG or export a 4K publication PNG directly from the 736-node Research and Verification Map below. Each dot represents a manuscript section or verifier script instead of a celestial body.
           </p>
         </div>
-        <a class="btn btn-primary" href="animations/saari_dependency_graph.html" target="_blank" rel="noopener">Open Fullscreen &amp; Export 4K PNG ↗</a>
+        <div class="dl-row">
+          <a class="btn btn-primary" href="../proof-outline.html">Open LEAP Proof Outline &amp; Lean Viewer →</a>
+          <a class="btn" href="../animations/saari_dependency_graph.html?v=compact-controls" target="_blank" rel="noopener">Fullscreen &amp; 4K PNG ↗</a>
+        </div>
       </div>
       <div class="graph-shell">
-        <iframe src="animations/saari_dependency_graph.html" title="Interactive Proof Dependency Graph" loading="lazy"></iframe>
+        <iframe src="../animations/saari_dependency_graph.html?v=compact-controls" title="Interactive Saari Research and Verification Map"></iframe>
       </div>
     </section>
 
@@ -710,7 +1238,7 @@
     <section class="sec" id="factcheck">
       <h2>Technical Scope &amp; Fact-Checking Guardrails</h2>
       <p class="sec-intro">
-        To support accurate science and mathematics reporting, please note the exact boundaries of the theorem, peer-review stage, and Lean 4 formalization:
+        For science and mathematics journalists reviewing the preprint, the table below summarizes the exact scope of the theorem, the peer-review stage, and the Lean&nbsp;4 kernel boundary.
       </p>
 
       <table class="fact-table">
@@ -718,53 +1246,147 @@
           <tr>
             <th>Physical Problem Settled</th>
             <td>
-              The <strong>unrestricted planar Newtonian four-body problem</strong> (&#x211d;<sup>2</sup>, <em>N = 4</em>) for <strong>all strictly positive masses</strong> (<em>m</em><sub>1</sub>, <em>m</em><sub>2</sub>, <em>m</em><sub>3</sub>, <em>m</em><sub>4</sub> &gt; 0), where all four bodies mutually gravitate and the center-of-mass scalar moment of inertia <em>I(t)</em> is constant. (Distinct from the circular restricted <em>N</em>-body problem where <em>N &minus; 1</em> primaries are fixed in a rotating frame and a massless test particle moves at constant amended potential.)
+              The <strong>unrestricted planar Newtonian four-body problem</strong> (<b>R</b><sup>2</sup>, <em>N = 4</em>) for <strong>all strictly positive masses</strong> (<em>m</em><sub>1</sub>, <em>m</em><sub>2</sub>, <em>m</em><sub>3</sub>, <em>m</em><sub>4</sub> &gt; 0), where all four bodies mutually gravitate and the center-of-mass scalar moment of inertia <em>I(t)</em> is constant. This differs from the circular restricted <em>N</em>-body problem, where <em>N &minus; 1</em> primaries rotate rigidly and a massless test particle moves at constant amended potential.
             </td>
           </tr>
           <tr>
             <th>What Remains Open</th>
             <td>
-              The <strong>spatial three-dimensional (&#x211d;<sup>3</sup>) four-body</strong> constant-scalar-inertia conjecture, the general <strong><em>N &ge; 5</em> positive-mass</strong> conjecture, and narrowing the single-instant derivative cutoff gap <em>14 &le; N<sub>*</sub> &le; 2<sup>18</sup>&middot;81<sup>17</sup></em>.
+              The <strong>spatial three-dimensional (<b>R</b><sup>3</sup>) four-body</strong> constant-scalar-inertia conjecture, the general <strong><em>N &ge; 5</em> positive-mass</strong> conjecture, and narrowing the single-instant derivative cutoff interval <em>14 &le; N<sub>*</sub> &le; 2<sup>18</sup>&middot;81<sup>17</sup></em>.
             </td>
           </tr>
           <tr>
             <th>Peer-Review Status</th>
             <td>
-              Released as an <strong>open-source working preprint</strong> accompanied by 112 replayable symbolic and interval-arithmetic scripts; independent human mathematical journal peer review is pending.
+              Released openly on arXiv (<a href="https://arxiv.org/abs/2612.01111">arXiv:2612.01111</a>) and Hexagon Math (<a href="https://hexagonmath.org/2612.00496v2" target="_blank" rel="noopener">2612.00496v2</a>) with 144 replayable symbolic and 160-bit FLINT Arb scripts; independent mathematical journal peer review is in progress.
             </td>
           </tr>
           <tr>
             <th>Unconditional Lean 4 Theorems</th>
             <td>
-              <code>lean/Saari/</code> (<code>2,881</code> lines, <code>0 sorry</code>, <code>0</code> custom axioms) unconditionally verifies: (1) &#x211d;<sup>2</sup> &harr; &#x2102; problem equivalence, (2) center-of-mass reduction, energy/angular-momentum conservation, Lagrange–Jacobi, Sundman’s inequality, <em>J = K</em> rigidity, and <em>K = IU<sup>2</sup> &ge; 54</em>, (3) <strong>complete dimension-zero mutual-distance rigidity (<em>d = 0</em>) for all <em>n &ge; 2</em> and all positive masses</strong>, and (4) selected <em>d = 1, 2, 3</em> algebraic/symplectic obstructions (planar Gram square obstruction, unit-square 4th-order velocity rigidity, connected-pairing mass equality <em>m</em><sub>1</sub> = <em>m</em><sub>2</sub> = <em>m</em><sub>3</sub> = <em>m</em><sub>4</sub>, equal-mass <em>d = 1</em> <em>r</em><sub>4</sub> sign contradiction, and finite-triangle cubic-root exclusion).
+              <code>lean/</code> (<code>6,474</code> lines across 8 files in Lean&nbsp;4.33.1, <code>0 sorry</code>, <code>0</code> custom axioms, audited by <code>lean/aiprover_harness.py</code>) unconditionally verifies: (1) <b>R</b><sup>2</sup> &harr; <b>C</b> problem equivalence and global <b>R</b> gluing, (2) center-of-mass and similarity scaling, conservation laws, Sundman’s inequality, <em>J = K</em> rigidity, and <em>K = IU<sup>2</sup> &ge; 54</em>, (3) <strong>complete dimension-zero mutual-distance rigidity (<em>d &le; 0</em>) and global collinear rigidity for all <em>n &ge; 2</em> and all positive masses</strong>, and (4) full square trajectory rigidity, the 14-vertex <em>d = 2</em> mass-equality theorem, the <em>d = 1</em> <em>r</em><sub>4</sub> sign contradiction, finite-triangle cubic-root exclusion, the 17-variable degree-five rotating-frame jet flow, and the uniform cutoff reduction.
             </td>
           </tr>
           <tr>
             <th>Conditional Lean 4 Spine</th>
             <td>
-              <code>lean/Saari/Spine.lean</code> proves a <strong>conditional top-level reduction</strong> from Saari’s conjecture to explicit Lean hypothesis structures (<code>EqualMassPositiveDimClosure</code> and <code>FourBodyPositiveDimClosure</code>) packaging the remaining positive-dimension complex algebraic-geometric and ball-contraction exclusions proved in the prose manuscript and Python/Singular/Arb verifiers.
+              <code>lean/Saari/Spine.lean</code> proves the top-level implication from explicit hypothesis structures (<code>FourBodyPositiveDimClosure</code> and <code>FourBodyJetClosure</code>) that package the remaining positive-dimension complex algebraic-geometric and 160-bit ball-arithmetic exclusions established in <code>manuscript/main.tex</code> and <code>verification/</code>.
             </td>
           </tr>
         </tbody>
       </table>
     </section>
-  </div>
-</main>
 
-<footer>
-  <div class="wide-col footer-inner">
-    <div>
-      <strong>The Impossible Dance · Media &amp; Press Kit</strong> · National Center for Supercomputing Applications (NCSA), University of Illinois Urbana-Champaign
+    <!-- Section 7: Boilerplate & Acknowledgments -->
+    <section class="boilerplate" id="about" aria-label="Publications, resources, institutional profiles, and acknowledgments">
+      <div class="boiler-block">
+        <h3>Publications and Resources</h3>
+        <ul class="boiler-list">
+          <li><b>Code and Portal:</b> <a href="https://saariproject.web.illinois.edu/">saariproject.web.illinois.edu</a> · <a href="https://github.com/am610/SAARI">github.com/am610/SAARI</a></li>
+          <li><b>Preprints:</b> <i>Saari’s conjecture for four bodies in the plane</i> (<a href="https://arxiv.org/abs/2612.01111">arXiv:2612.01111</a>); equal-mass companion (<a href="https://hexagonmath.org/2612.00496v2" target="_blank" rel="noopener">Hexagon Math 2612.00496v2</a>)</li>
+          <li><b>Formal Proof &amp; Interactive Maps:</b> <a href="../proof-outline.html">Interactive Proof Outline &amp; Lean 4 Viewer</a> · <a href="../assets/saari_lean4_source.zip" download>Download Lean 4 Source (.zip)</a> · <a href="../animations/saari_dependency_graph.html?v=compact-controls">Research &amp; Verification Map</a></li>
+          <li><b>Independent Verification Protocol:</b> <a href="../verify-prompt.html">Adversarial Agent Referee Prompt</a> (<a href="../VERIFY_PROMPT.txt" target="_blank" rel="noopener">VERIFY_PROMPT.txt</a>)</li>
+        </ul>
+      </div>
+
+      <div class="boiler-block">
+        <h3>About Ayan Mitra</h3>
+        <p>Ayan Mitra is an astrophysicist, computational scientist, and CAPS Fellow at the Center for AstroPhysical Surveys (CAPS) within the National Center for Supercomputing Applications (NCSA) at the University of Illinois Urbana-Champaign. He is a Pipeline Scientist and recognized Builder for the National Science Foundation (NSF) and U.S. Department of Energy (DOE) Vera C. Rubin Observatory Legacy Survey of Space and Time Dark Energy Science Collaboration (LSST DESC). He holds a Ph.D. in Physics and Cosmology from Université Paris-Saclay (Sorbonne University / UPMC), and his research spans observational cosmology, Type Ia supernovae, scientific machine learning, uncertainty quantification, and AI-assisted mathematical physics.</p>
+      </div>
+
+      <div class="boiler-block">
+        <h3>About Phuong Cao</h3>
+        <p>Phuong Cao is a Cybersecurity Research Specialist and Research Scientist at the National Center for Supercomputing Applications (NCSA) at the University of Illinois Urbana-Champaign. He is affiliated with the Coordinated Science Laboratory (CSL) and the Joint Laboratory for Extreme Scale Computing (JLESC), and he is a National Science Foundation (NSF) Trusted CI Fellow with the NSF Cybersecurity Center of Excellence. His research focuses on securing scientific networks, artificial intelligence, and large-scale supercomputing infrastructure against cyberattacks and emerging quantum threats.</p>
+      </div>
+
+      <div class="boiler-block">
+        <h3>About NCSA</h3>
+        <p>The National Center for Supercomputing Applications at the University of Illinois Urbana-Champaign provides supercomputing, expertise, and advanced digital resources for the nation’s science enterprise. At NCSA, University of Illinois faculty, staff, students, and collaborators from around the globe use supercomputing and data resources to address research challenges for the benefit of science and society. NCSA has assisted industry partners and academic teams for over 35 years by bringing industry, researchers, and students together to solve grand challenges at scale.</p>
+      </div>
+
+      <div class="boiler-block">
+        <h3>Acknowledgments</h3>
+        <p>This work was supported in part by Google Gemini for Science (Google AI), Google TPU Awards, a National Science Foundation (NSF) ACCESS allocation, and Lumen and the Illinois Computes Research Notebooks (ICRN) at the National Center for Supercomputing Applications (NCSA), University of Illinois Urbana-Champaign.</p>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer class="illinois-footer">
+  <div class="footer-inner">
+    <div class="footer-org">
+      <a aria-label="University of Illinois Urbana-Champaign" href="https://illinois.edu/" rel="noopener" target="_blank">
+        <img alt="University of Illinois Block I Logo" class="footer-block-i" src="../assets/illinois-block-i.png" width="28" height="38" loading="lazy">
+      </a>
+      <div class="footer-org-links">
+        <div><a class="footer-link-primary" href="https://ncsa.illinois.edu/" rel="noopener" target="_blank">NCSA | National Center for Supercomputing Applications</a></div>
+        <div><a class="footer-link-secondary" href="https://research.illinois.edu/" rel="noopener" target="_blank">Office of the Vice Chancellor for Research and Innovation</a></div>
+        <div><a class="footer-link-secondary" href="https://illinois.edu/" rel="noopener" target="_blank">University of Illinois Urbana-Champaign</a></div>
+      </div>
     </div>
-    <div>
-      <a href="../index.html">Project Home</a> ·
-      <a href="README.md">Press Kit Index</a> ·
-      <a href="https://github.com/am610/SAARI">GitHub Repository</a>
+
+    <div class="footer-divider"></div>
+
+    <nav aria-label="Site sections" class="footer-nav">
+      <a class="footer-link-secondary" href="../index.html">Main Story</a><span class="dot" aria-hidden="true">&middot;</span>
+      <a class="footer-link-secondary" href="#release">Press Release</a><span class="dot" aria-hidden="true">&middot;</span>
+      <a class="footer-link-secondary" href="#researchers">Portraits &amp; Bios</a><span class="dot" aria-hidden="true">&middot;</span>
+      <a class="footer-link-secondary" href="#animation">1080p Animations</a><span class="dot" aria-hidden="true">&middot;</span>
+      <a class="footer-link-secondary" href="#figures">Print &amp; Web Figures</a><span class="dot" aria-hidden="true">&middot;</span>
+      <a class="footer-link-secondary" href="../proof-outline.html">Proof Outline &amp; Lean</a><span class="dot" aria-hidden="true">&middot;</span>
+      <a class="footer-link-secondary" href="#factcheck">Fact Sheet</a><span class="dot" aria-hidden="true">&middot;</span>
+      <a class="footer-link-secondary" href="../verify-prompt.html">Verify Prompt</a>
+    </nav>
+
+    <div class="footer-divider"></div>
+
+    <div class="footer-bottom">
+      <div>
+        <div style="font-weight:600; color:#ffffff; margin-bottom:4px;">&copy; 2026 <a href="https://ayanmitra.com/" target="_blank" rel="noopener">Ayan Mitra</a> (<a href="https://www.linkedin.com/in/ayan-mitra-supernova/" target="_blank" rel="noopener">LinkedIn</a>) and <a href="https://pcao3.web.engr.illinois.edu/" target="_blank" rel="noopener">Phuong M. Cao</a> (<a href="https://www.linkedin.com/in/phuong-m-cao/" target="_blank" rel="noopener">LinkedIn</a>)</div>
+        <div>Preprints: <a href="https://arxiv.org/abs/2612.01111">arXiv:2612.01111</a> &middot; <a href="https://hexagonmath.org/2612.00496v2" target="_blank" rel="noopener">Hexagon Math (2612.00496v2)</a> &middot; <a href="https://github.com/am610/SAARI">GitHub</a></div>
+        <div style="font-size:12.5px; color:#aab4c0; margin-top:4px;">Media &amp; Press Kit for journalistic, educational, and peer-review use.</div>
+      </div>
+
+      <div class="footer-contact">
+        <div>
+          <strong style="color:#ffffff;">Media &amp; Research Contact:</strong><br>
+          <a href="https://www.ncsa.illinois.edu/" rel="noopener" target="_blank">National Center for Supercomputing Applications</a><br>
+          1205 W. Clark St., Urbana, IL 61801 &middot; <a href="mailto:ayan@illinois.edu">ayan@illinois.edu</a> &middot; <a href="mailto:pcao3@illinois.edu">pcao3@illinois.edu</a>
+        </div>
+        <div class="footer-pills">
+          <a class="footer-pill" href="https://ayanmitra.com/" rel="noopener" target="_blank">Ayan Mitra Website</a>
+          <a class="footer-pill" href="https://www.linkedin.com/in/ayan-mitra-supernova/" rel="noopener" target="_blank">
+            <svg fill="currentColor" height="13" viewBox="0 0 16 16" width="13"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854V1.146zm4.943 12.248V6.169H2.542v7.225h2.401zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248-.822 0-1.359.54-1.359 1.248 0 .694.521 1.248 1.327 1.248h.016zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016a5.54 5.54 0 0 1 .016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225h2.4z"/></svg>
+            Ayan Mitra LinkedIn
+          </a>
+          <a class="footer-pill" href="https://pcao3.web.engr.illinois.edu/" rel="noopener" target="_blank">Phuong Cao Website</a>
+          <a class="footer-pill" href="https://www.linkedin.com/in/phuong-m-cao/" rel="noopener" target="_blank">
+            <svg fill="currentColor" height="13" viewBox="0 0 16 16" width="13"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854V1.146zm4.943 12.248V6.169H2.542v7.225h2.401zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248-.822 0-1.359.54-1.359 1.248 0 .694.521 1.248 1.327 1.248h.016zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016a5.54 5.54 0 0 1 .016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225h2.4z"/></svg>
+            Phuong Cao LinkedIn
+          </a>
+          <a class="footer-pill" href="https://www.linkedin.com/company/ncsaatillinois" rel="noopener" target="_blank">
+            <svg fill="currentColor" height="13" viewBox="0 0 16 16" width="13"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854V1.146zm4.943 12.248V6.169H2.542v7.225h2.401zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248-.822 0-1.359.54-1.359 1.248 0 .694.521 1.248 1.327 1.248h.016zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016a5.54 5.54 0 0 1 .016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225h2.4z"/></svg>
+            NCSA LinkedIn
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-top-wrap">
+      <button aria-label="Scroll back to top of page" class="back-to-top-btn" data-scroll-top type="button">
+        <span>Back to Top</span>
+        <svg height="16" viewBox="0 0 16 16" width="16"><path d="M8 12a.5.5 0 0 0 .5-.5V5.707l2.146 2.147a.5.5 0 0 0 .708-.708l-3-3a.5.5 0 0 0-.708 0l-3 3a.5.5 0 1 0 .708.708L7.5 5.707V11.5a.5.5 0 0 0 .5.5z" fill-rule="evenodd"/></svg>
+      </button>
     </div>
   </div>
 </footer>
 
+<button aria-label="Back to top" id="floatingBackToTopBtn" data-scroll-top title="Back to top" type="button">
+  <svg fill="currentColor" height="18" viewBox="0 0 16 16" width="18"><path d="M8 12a.5.5 0 0 0 .5-.5V5.707l2.146 2.147a.5.5 0 0 0 .708-.708l-3-3a.5.5 0 0 0-.708 0l-3 3a.5.5 0 1 0 .708.708L7.5 5.707V11.5a.5.5 0 0 0 .5.5z" fill-rule="evenodd"/></svg>
+</button>
+
 <script>
+(() => {
   const video = document.getElementById("press-movie");
   const buttons = [...document.querySelectorAll("#press-chapters button")];
   function setActive(activeBtn) {
@@ -773,26 +1395,51 @@
       else b.removeAttribute("aria-current");
     }
   }
-  for (const btn of buttons) {
-    btn.addEventListener("click", () => {
-      const t = Number(btn.dataset.start);
-      setActive(btn);
-      if (video.readyState >= HTMLMediaElement.HAVE_METADATA) {
-        video.currentTime = t;
-        video.play().catch(() => {});
-      } else {
-        video.addEventListener("loadedmetadata", () => {
+  if (video) {
+    for (const btn of buttons) {
+      btn.addEventListener("click", () => {
+        const t = Number(btn.dataset.start);
+        setActive(btn);
+        if (video.readyState >= HTMLMediaElement.HAVE_METADATA) {
           video.currentTime = t;
           video.play().catch(() => {});
-        }, { once: true });
-        video.preload = "auto";
-      }
+        } else {
+          video.addEventListener("loadedmetadata", () => {
+            video.currentTime = t;
+            video.play().catch(() => {});
+          }, { once: true });
+          video.preload = "auto";
+        }
+      });
+    }
+    video.addEventListener("timeupdate", () => {
+      const active = buttons.findLast(b => video.currentTime >= Number(b.dataset.start));
+      if (active) setActive(active);
     });
   }
-  video.addEventListener("timeupdate", () => {
-    const active = buttons.findLast(b => video.currentTime >= Number(b.dataset.start));
-    if (active) setActive(active);
+
+  const tog = document.getElementById("topnavToggle");
+  const menu = document.getElementById("topnavMenu");
+  if (tog && menu) {
+    tog.addEventListener("click", () => {
+      const open = menu.classList.toggle("open");
+      tog.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    menu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
+      menu.classList.remove("open");
+      tog.setAttribute("aria-expanded", "false");
+    }));
+  }
+  const fbtn = document.getElementById("floatingBackToTopBtn");
+  if (fbtn) {
+    window.addEventListener("scroll", () => {
+      fbtn.classList.toggle("visible", window.scrollY > 520);
+    }, { passive: true });
+  }
+  document.querySelectorAll("[data-scroll-top]").forEach(b => {
+    b.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
   });
+})();
 </script>
 </body>
 </html>

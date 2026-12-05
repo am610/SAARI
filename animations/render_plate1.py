@@ -65,7 +65,7 @@ def ffmpeg(*args):
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", *args], check=True)
 
 
-def record_cycle(movie, page_path=PAGE):
+def record_cycle(movie, page_path=PAGE, *, duration=DURATION):
     with sync_playwright() as playwright:
         browser_type = playwright.chromium
         browser = (browser_type.launch() if Path(browser_type.executable_path).exists()
@@ -79,7 +79,7 @@ def record_cycle(movie, page_path=PAGE):
                 "-g", str(FPS), "-bf", "0", "-colorspace", "bt709",
                 "-vf", "scale=out_color_matrix=bt709", movie]
         with subprocess.Popen(args, stdin=subprocess.PIPE) as encoder:
-            for frame in range(FPS * DURATION):
+            for frame in range(FPS * duration):
                 encoded = page.evaluate("""seconds => {
                     plateFrame(seconds);
                     return document.querySelector('canvas').toDataURL('image/png').split(',')[1];
@@ -91,15 +91,21 @@ def record_cycle(movie, page_path=PAGE):
         browser.close()
 
 
-def export_loop(clip, work, name, gif_width):
+def export_movie(clip, work, name):
     movie = work / f"{name}.mov"
     ffmpeg("-stream_loop", str(REPLAYS - 1), "-i", clip, "-c", "copy",
            "-movflags", "+faststart", movie)
+
+
+def export_loop(clip, work, name, gif_width):
+    export_movie(clip, work, name)
     export_gif(clip, work, name, gif_width)
 
 
-def export_gif(clip, work, name, gif_width):
+def export_gif(clip, work, name, gif_width, *, crop_height=None):
     scale = f"fps=50/3,scale={gif_width}:-2:flags=lanczos"
+    if crop_height is not None:
+        scale += f",crop=iw:{crop_height}"
     palette = work / "palette.png"
     ffmpeg("-i", clip, "-vf", scale + ",palettegen", "-frames:v", "1", palette)
     gif = work / f"{name}.gif"

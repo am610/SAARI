@@ -1,0 +1,1801 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="paper">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Dimensional Sieve — Saari N = 4 Proof Spine Architecture</title>
+<style>
+  :root {
+    --bg: #f5f2ea;
+    --bg-grid-major: rgba(19, 41, 75, 0.085);
+    --bg-grid-minor: rgba(19, 41, 75, 0.032);
+    --surface: #ffffff;
+    --surface-alt: #faf8f3;
+    --surface-sunk: #ede8dc;
+    --ink: #13294b;
+    --ink-body: #243652;
+    --ink-muted: #5b6b82;
+    --border: #c5beb0;
+    --border-strong: #13294b;
+
+    /* UIUC + Engineering Palette */
+    --illini-navy: #13294b;
+    --illini-orange: #e84a27;
+    --lean-emerald: #0f766e;
+    --lean-bg: #e6f5f3;
+    --prose-indigo: #334e85;
+    --prose-bg: #edf1f8;
+    --cas-amber: #b45309;
+    --cas-bg: #fef3e2;
+    --arb-crimson: #9f1239;
+    --arb-bg: #fce8ee;
+
+    --blocked-red: #b91c1c;
+    --blocked-bg: #fee2e2;
+    --pass-green: #047857;
+    --pass-bg: #d1fae5;
+    --pipe-blocked: #64748b;
+    --pipe-funnel: #d97706;
+    --pipe-open: #059669;
+
+    --shadow: 0 2px 8px rgba(19, 41, 75, 0.07);
+    --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-serif: "Georgia", "Iowan Old Style", "Times New Roman", serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+
+  html[data-theme="cad"] {
+    --bg: #0c1424;
+    --bg-grid-major: rgba(148, 163, 184, 0.13);
+    --bg-grid-minor: rgba(148, 163, 184, 0.045);
+    --surface: #131f35;
+    --surface-alt: #172540;
+    --surface-sunk: #09101d;
+    --ink: #f1f5f9;
+    --ink-body: #cbd5e1;
+    --ink-muted: #94a3b8;
+    --border: #2b3d5c;
+    --border-strong: #64748b;
+
+    --illini-navy: #38bdf8;
+    --illini-orange: #fb923c;
+    --lean-emerald: #2dd4bf;
+    --lean-bg: rgba(45, 212, 191, 0.13);
+    --prose-indigo: #93c5fd;
+    --prose-bg: rgba(147, 197, 253, 0.12);
+    --cas-amber: #fbbf24;
+    --cas-bg: rgba(251, 191, 36, 0.13);
+    --arb-crimson: #fb7185;
+    --arb-bg: rgba(251, 113, 133, 0.13);
+
+    --blocked-red: #f87171;
+    --blocked-bg: rgba(239, 68, 68, 0.15);
+    --pass-green: #34d399;
+    --pass-bg: rgba(16, 185, 129, 0.16);
+    --pipe-blocked: #64748b;
+    --pipe-funnel: #fbbf24;
+    --pipe-open: #10b981;
+
+    --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background-color: var(--bg);
+    background-image:
+      linear-gradient(to right, var(--bg-grid-minor) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--bg-grid-minor) 1px, transparent 1px),
+      linear-gradient(to right, var(--bg-grid-major) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--bg-grid-major) 1px, transparent 1px);
+    background-size: 20px 20px, 20px 20px, 100px 100px, 100px 100px;
+    color: var(--ink-body);
+    font-family: var(--font-sans);
+    line-height: 1.45;
+    min-height: 100vh;
+  }
+
+  /* Top Architectural Title Block */
+  header.title-block {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: var(--surface);
+    border-bottom: 2px solid var(--border-strong);
+    box-shadow: var(--shadow);
+    padding: 12px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .brand {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .blueprint-tag {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    background: var(--illini-orange);
+    color: #fff;
+    border-radius: 2px;
+  }
+
+  .brand h1 {
+    font-family: var(--font-serif);
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+
+  .brand .subtitle {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--ink-muted);
+  }
+
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .filter-group {
+    display: flex;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    overflow: hidden;
+    background: var(--surface-alt);
+  }
+
+  button.tool-btn {
+    background: transparent;
+    border: none;
+    border-right: 1px solid var(--border);
+    padding: 6px 10px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--ink-body);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background 0.12s ease, color 0.12s ease;
+  }
+  button.tool-btn:last-child { border-right: none; }
+  button.tool-btn:hover { background: var(--surface-sunk); }
+  button.tool-btn.active {
+    background: var(--ink);
+    color: var(--surface);
+    font-weight: 600;
+  }
+
+  .swatch {
+    width: 8px;
+    height: 8px;
+    display: inline-block;
+    border-radius: 1px;
+  }
+
+  /* Main Workspace Grid: Left Sieve + Right Spec Sheet */
+  .workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 360px;
+    gap: 0;
+    max-width: 1720px;
+    margin: 0 auto;
+    align-items: start;
+  }
+
+  @media (max-width: 1180px) {
+    .workspace { grid-template-columns: 1fr; }
+    aside.inspector {
+      position: static !important;
+      height: auto !important;
+      border-left: none !important;
+      border-top: 2px solid var(--border-strong);
+    }
+  }
+
+  .sieve-canvas {
+    padding: 24px 28px 56px 24px;
+  }
+
+  /* Summary Metric Strip */
+  .metric-strip {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  @media (max-width: 860px) {
+    .metric-strip { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  .metric-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--ink);
+    padding: 10px 12px;
+    box-shadow: var(--shadow);
+  }
+  .metric-box.lean { border-left-color: var(--lean-emerald); }
+  .metric-box.trench { border-left-color: var(--illini-orange); }
+  .metric-box.cas { border-left-color: var(--cas-amber); }
+  .metric-box.arb { border-left-color: var(--arb-crimson); }
+
+  .metric-val {
+    font-family: var(--font-mono);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .metric-lbl {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ink-muted);
+    margin-top: 2px;
+  }
+
+  /* Cross-Section Layout: [Depth Ruler] | [Positive-Dim Sieve] | [d=0 Open Conduit] */
+  .cross-section {
+    display: grid;
+    grid-template-columns: 82px minmax(0, 1fr) 176px;
+    gap: 14px;
+    align-items: stretch;
+  }
+
+  @media (max-width: 900px) {
+    .cross-section { grid-template-columns: 1fr; }
+    .depth-ruler { display: none; }
+  }
+
+  /* Left Geological Depth Gauge */
+  .depth-ruler {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 10px 8px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--ink-muted);
+    position: relative;
+    user-select: none;
+  }
+
+  .depth-ruler::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 6px;
+    width: 1px;
+    background: repeating-linear-gradient(
+      to bottom,
+      var(--border-strong) 0px,
+      var(--border-strong) 4px,
+      transparent 4px,
+      transparent 10px
+    );
+  }
+
+  .ruler-tick {
+    padding-right: 10px;
+    line-height: 1.25;
+  }
+  .ruler-tick strong {
+    display: block;
+    color: var(--ink);
+    font-size: 10.5px;
+  }
+
+  /* Center Stack of Strata */
+  .strata-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .stratum {
+    background: var(--surface);
+    border: 1.5px solid var(--border-strong);
+    box-shadow: var(--shadow);
+    position: relative;
+    transition: opacity 0.18s ease, transform 0.15s ease;
+  }
+
+  .stratum-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 10px 14px;
+    background: var(--surface-alt);
+    border-bottom: 1.5px solid var(--border);
+    cursor: pointer;
+  }
+
+  .stratum-title-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .dim-stamp {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 8px;
+    background: var(--ink);
+    color: var(--surface);
+    letter-spacing: 0.04em;
+  }
+  .dim-stamp.intake { background: var(--prose-indigo); color: #fff; }
+  .dim-stamp.d3 { background: #334155; color: #fff; }
+  .dim-stamp.d2 { background: #b45309; color: #fff; }
+  .dim-stamp.d1 { background: var(--illini-orange); color: #fff; }
+  .dim-stamp.d0 { background: var(--lean-emerald); color: #fff; }
+
+  .stratum-name {
+    font-family: var(--font-serif);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .stratum-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--ink-muted);
+  }
+
+  .depth-bar-wrap {
+    width: 96px;
+    height: 8px;
+    background: var(--surface-sunk);
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+  .depth-bar-fill {
+    height: 100%;
+    background: var(--illini-orange);
+  }
+
+  .stratum-body {
+    padding: 14px;
+  }
+
+  /* Gate / Step Cards (Sharp Rectilinear Blocks — Zero Round Dots) */
+  .pipeline-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+    gap: 10px;
+    align-items: stretch;
+  }
+
+  .gate-card {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--prose-indigo);
+    padding: 10px 11px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+    position: relative;
+    transition: border-color 0.12s ease, box-shadow 0.12s ease, opacity 0.18s ease;
+  }
+
+  .gate-card:hover {
+    border-color: var(--ink);
+    box-shadow: 0 3px 10px rgba(19, 41, 75, 0.13);
+  }
+
+  .gate-card.selected {
+    outline: 2px solid var(--illini-orange);
+    outline-offset: 1px;
+    background: var(--surface);
+  }
+
+  .gate-card[data-engine="lean"] { border-top-color: var(--lean-emerald); }
+  .gate-card[data-engine="prose"] { border-top-color: var(--prose-indigo); }
+  .gate-card[data-engine="cas"] { border-top-color: var(--cas-amber); }
+  .gate-card[data-engine="arb"] { border-top-color: var(--arb-crimson); }
+
+  body.filtering .gate-card.dimmed {
+    opacity: 0.22;
+  }
+
+  .gate-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .gate-code {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--ink-muted);
+    letter-spacing: 0.03em;
+  }
+
+  .engine-badge {
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    font-weight: 700;
+    padding: 1.5px 5px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    border-radius: 1px;
+    white-space: nowrap;
+  }
+  .engine-badge.lean { background: var(--lean-bg); color: var(--lean-emerald); border: 1px solid var(--lean-emerald); }
+  .engine-badge.prose { background: var(--prose-bg); color: var(--prose-indigo); border: 1px solid var(--prose-indigo); }
+  .engine-badge.cas { background: var(--cas-bg); color: var(--cas-amber); border: 1px solid var(--cas-amber); }
+  .engine-badge.arb { background: var(--arb-bg); color: var(--arb-crimson); border: 1px solid var(--arb-crimson); }
+
+  .gate-title {
+    font-weight: 600;
+    font-size: 12.5px;
+    color: var(--ink);
+    line-height: 1.3;
+  }
+
+  .gate-formula {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: var(--ink-body);
+    background: var(--surface-sunk);
+    padding: 4px 6px;
+    border-left: 2px solid var(--border-strong);
+    overflow-x: auto;
+  }
+
+  .gate-foot {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--ink-muted);
+  }
+
+  /* Cross-Hatched Mechanical Contradiction Bulkhead */
+  .bulkhead {
+    margin-top: 12px;
+    padding: 7px 12px;
+    border: 1.5px solid var(--blocked-red);
+    background:
+      repeating-linear-gradient(
+        -45deg,
+        var(--blocked-bg),
+        var(--blocked-bg) 8px,
+        transparent 8px,
+        transparent 16px
+      );
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+  }
+
+  .bulkhead-stamp {
+    font-weight: 700;
+    color: var(--blocked-red);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .bulkhead-reason {
+    color: var(--ink);
+    font-size: 10.5px;
+  }
+
+  /* Special d = 2 Lateral Funnel Architecture */
+  .d2-funnel-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 68px 1fr;
+    gap: 8px;
+    align-items: stretch;
+  }
+
+  @media (max-width: 780px) {
+    .d2-funnel-grid { grid-template-columns: 1fr; }
+    .funnel-bridge { height: 36px; }
+  }
+
+  .funnel-wing {
+    border: 1px dashed var(--border-strong);
+    padding: 10px;
+    background: var(--surface-sunk);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .wing-label {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ink);
+  }
+
+  .funnel-bridge {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--cas-amber);
+    text-align: center;
+    position: relative;
+  }
+
+  .funnel-arrow-box {
+    background: var(--cas-bg);
+    border: 1.5px solid var(--cas-amber);
+    padding: 6px 4px;
+    width: 100%;
+    line-height: 1.2;
+  }
+
+  /* Special d = 1 Deep Trench: 8 Parallel Vertical Lock Chambers */
+  .trench-banner {
+    background: var(--surface-sunk);
+    border: 1px solid var(--border);
+    padding: 9px 12px;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 12px;
+  }
+
+  .trench-banner strong { color: var(--ink); }
+
+  .chambers-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    align-items: stretch;
+  }
+
+  @media (max-width: 1380px) {
+    .chambers-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 680px) {
+    .chambers-grid { grid-template-columns: 1fr; }
+  }
+
+  .lock-chamber {
+    border: 1.5px solid var(--border-strong);
+    background: var(--surface-sunk);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .chamber-head {
+    background: var(--ink);
+    color: var(--surface);
+    padding: 7px 9px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 6px;
+  }
+
+  .chamber-id {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+
+  .chamber-lines {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    opacity: 0.85;
+  }
+
+  .chamber-sub {
+    padding: 6px 9px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--ink);
+    background: var(--surface-alt);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .chamber-steps {
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    flex: 1;
+  }
+
+  .step-connector {
+    width: 2px;
+    height: 7px;
+    background: var(--border-strong);
+    margin: -3px auto;
+  }
+
+  .chamber-seal {
+    padding: 5px 8px;
+    border-top: 1.5px solid var(--blocked-red);
+    background:
+      repeating-linear-gradient(
+        -45deg,
+        var(--blocked-bg),
+        var(--blocked-bg) 6px,
+        transparent 6px,
+        transparent 12px
+      );
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    font-weight: 700;
+    color: var(--blocked-red);
+    text-align: center;
+    letter-spacing: 0.05em;
+  }
+
+  /* True Proportional Scale Mode */
+  body.proportional-scale .stratum[data-stratum="d3"] .stratum-body { min-height: 90px; }
+  body.proportional-scale .stratum[data-stratum="d2"] .stratum-body { min-height: 130px; }
+  body.proportional-scale .stratum[data-stratum="d1"] .stratum-body {
+    padding-bottom: 48px;
+  }
+  body.proportional-scale .chamber-steps {
+    gap: 16px;
+    padding-top: 14px;
+    padding-bottom: 24px;
+  }
+
+  /* Right Column: Unobstructed d = 0 Vertical Pass-Through Shaft */
+  .d0-shaft {
+    border: 2px solid var(--lean-emerald);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+  }
+
+  .shaft-header {
+    background: var(--lean-emerald);
+    color: #ffffff;
+    padding: 10px 11px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    text-align: center;
+  }
+
+  .shaft-conduit {
+    flex: 1;
+    padding: 14px 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: stretch;
+    gap: 12px;
+    position: relative;
+  }
+
+  .shaft-conduit::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 4px;
+    transform: translateX(-50%);
+    background: var(--lean-emerald);
+    opacity: 0.28;
+    z-index: 0;
+  }
+
+  .shaft-conduit > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .shaft-note {
+    background: var(--lean-bg);
+    border: 1px solid var(--lean-emerald);
+    padding: 8px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--ink);
+    text-align: center;
+  }
+
+  /* Bottom Bedrock Outcome Slab */
+  .bedrock-slab {
+    margin-top: 18px;
+    border: 2.5px solid var(--lean-emerald);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+    padding: 16px 18px;
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 16px;
+    align-items: stretch;
+  }
+
+  @media (max-width: 820px) {
+    .bedrock-slab { grid-template-columns: 1fr; }
+  }
+
+  .bedrock-main {
+    background: var(--pass-bg);
+    border: 1.5px solid var(--pass-green);
+    padding: 14px 16px;
+    cursor: pointer;
+  }
+
+  .bedrock-kicker {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--pass-green);
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+  }
+
+  .bedrock-title {
+    font-family: var(--font-serif);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 4px 0 6px;
+  }
+
+  .bedrock-desc {
+    font-size: 12.5px;
+    color: var(--ink-body);
+  }
+
+  /* Right Sticky Technical Inspector */
+  aside.inspector {
+    position: sticky;
+    top: 59px;
+    height: calc(100vh - 59px);
+    overflow-y: auto;
+    background: var(--surface);
+    border-left: 2px solid var(--border-strong);
+    padding: 18px 18px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .insp-header {
+    border-bottom: 1.5px solid var(--border);
+    padding-bottom: 10px;
+  }
+
+  .insp-kicker {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--illini-orange);
+  }
+
+  .insp-title {
+    font-family: var(--font-serif);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-top: 4px;
+  }
+
+  .insp-section {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .insp-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
+  }
+
+  .insp-value {
+    font-size: 12.5px;
+    color: var(--ink-body);
+    line-height: 1.5;
+  }
+
+  .insp-code {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    background: var(--surface-sunk);
+    border: 1px solid var(--border);
+    padding: 8px 10px;
+    color: var(--ink);
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  .pill-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .file-pill {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    padding: 3px 7px;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    color: var(--ink);
+  }
+
+  .legend-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+  }
+  .legend-table td {
+    padding: 5px 4px;
+    border-bottom: 1px solid var(--border);
+  }
+</style>
+</head>
+<body>
+
+<header class="title-block">
+  <div class="brand">
+    <span class="blueprint-tag">Architectural Proof Cross-Section</span>
+    <h1>The Dimensional Sieve — Saari’s Conjecture (N = 4)</h1>
+    <span class="subtitle">31,464 manuscript lines · 736 nodes · 112 verifiers · 4,370 Lean 4 lines</span>
+  </div>
+
+  <div class="toolbar">
+    <div class="filter-group" role="group" aria-label="Verification Layer Filter">
+      <button class="tool-btn active" data-filter="all">All Layers</button>
+      <button class="tool-btn" data-filter="lean"><span class="swatch" style="background:var(--lean-emerald)"></span>Lean 4 Kernel</button>
+      <button class="tool-btn" data-filter="prose"><span class="swatch" style="background:var(--prose-indigo)"></span>Algebraic Geometry</button>
+      <button class="tool-btn" data-filter="cas"><span class="swatch" style="background:var(--cas-amber)"></span>Singular / Resultant</button>
+      <button class="tool-btn" data-filter="arb"><span class="swatch" style="background:var(--arb-crimson)"></span>160-bit Arb Ball</button>
+    </div>
+
+    <div class="filter-group">
+      <button class="tool-btn" id="btn-scale" title="Stretch strata vertically in proportion to manuscript line depth">True Line-Depth Scale</button>
+      <button class="tool-btn" id="btn-theme" title="Switch between Drafting Paper and Dark CAD Blueprint">CAD Dark Grid</button>
+    </div>
+  </div>
+</header>
+
+<div class="workspace">
+  <main class="sieve-canvas">
+
+    <!-- Top Quantitative Footprint Strip -->
+    <section class="metric-strip" aria-label="Proof Depth Metrics">
+      <div class="metric-box">
+        <div class="metric-val">ℝ⁸ → ℂ⁶ → d ≤ 3</div>
+        <div class="metric-lbl">Zariski Distance Trap</div>
+      </div>
+      <div class="metric-box trench">
+        <div class="metric-val">74.7% in d = 1</div>
+        <div class="metric-lbl">23,500 / 31,464 TeX Lines</div>
+      </div>
+      <div class="metric-box lean">
+        <div class="metric-val">4,370 Lines</div>
+        <div class="metric-lbl">Lean 4 (0 sorry · d ≤ 0 Complete)</div>
+      </div>
+      <div class="metric-box cas">
+        <div class="metric-val">32 .sing + CRT</div>
+        <div class="metric-lbl">Exact Gröbner &amp; Resultants</div>
+      </div>
+      <div class="metric-box arb">
+        <div class="metric-val">160-bit Arb</div>
+        <div class="metric-lbl">Krawczyk Ball Enclosures</div>
+      </div>
+    </section>
+
+    <div class="cross-section">
+      <!-- Left Geological Line-Depth Gauge -->
+      <div class="depth-ruler" aria-hidden="true">
+        <div class="ruler-tick"><strong>L 00001</strong>Intake<br>ℂ⁶ Trap</div>
+        <div class="ruler-tick"><strong>L 02855</strong>d = 3<br>~1,680 L</div>
+        <div class="ruler-tick"><strong>L 04075</strong>d = 2<br>~2,300 L</div>
+        <div class="ruler-tick"><strong>L 05474</strong>d = 1<br>Equal-Mass<br>Degrees</div>
+        <div class="ruler-tick"><strong>L 10919</strong>d = 1<br>Mixed Poles</div>
+        <div class="ruler-tick"><strong>L 12540</strong>d = 1<br>2+2 &amp; 3+1<br>Mass Ties</div>
+        <div class="ruler-tick"><strong>L 15224</strong>d = 1<br>Distinct &amp;<br>256-Box</div>
+        <div class="ruler-tick"><strong>L 27365</strong>d = 1<br>All-Degree<br>Sign Lock</div>
+        <div class="ruler-tick"><strong>L 31464</strong>Bedrock<br>SO(2) + N*</div>
+      </div>
+
+      <!-- Center Sieve: Intake -> d=3 -> d=2 -> d=1 Deep Trench -->
+      <div class="strata-stack">
+
+        <!-- CAP: INTAKE & ZARISKI DIMENSION TRAP -->
+        <section class="stratum" data-stratum="intake">
+          <div class="stratum-header" data-inspect="cap_intake">
+            <div class="stratum-title-group">
+              <span class="dim-stamp intake">INTAKE CAP</span>
+              <span class="stratum-name">Algebraic Squared-Distance Trap: ℝ² Trajectory → Complex Variety Z ⊆ ℂ⁶</span>
+            </div>
+            <div class="stratum-meta">
+              <span>L65–L2854 · 0 ≤ dim_ℂ Z ≤ 3</span>
+            </div>
+          </div>
+          <div class="stratum-body">
+            <div class="pipeline-row">
+              <div class="gate-card" data-engine="lean" data-inspect="gate_virial">
+                <div class="gate-top">
+                  <span class="gate-code">GATE 0.1 · CONSERVATION</span>
+                  <span class="engine-badge lean">Lean 4</span>
+                </div>
+                <div class="gate-title">Center-of-Mass, Virial &amp; Sundman Trap</div>
+                <div class="gate-formula">I(t)=I₀ ⇒ 2T=U=U₀&gt;0, J=UL²≤IU²=K</div>
+                <div class="gate-foot"><span>Saari/Conservation.lean</span><span>1,339 L</span></div>
+              </div>
+
+              <div class="gate-card" data-engine="lean" data-inspect="gate_gram">
+                <div class="gate-top">
+                  <span class="gate-code">GATE 0.2 · PLANAR GRAM</span>
+                  <span class="engine-badge lean">Lean 4</span>
+                </div>
+                <div class="gate-title">Lagrange Hyperplane &amp; 3×3 Gram Cubic</div>
+                <div class="gate-formula">planarGramMvPoly, ∑ mᵢmⱼsᵢⱼ − MI₀ ∈ I(Z)</div>
+                <div class="gate-foot"><span>Saari/Spine.lean</span><span>6 vars → 4</span></div>
+              </div>
+
+              <div class="gate-card" data-engine="prose" data-inspect="gate_velfiber">
+                <div class="gate-top">
+                  <span class="gate-code">GATE 0.3 · VELOCITY FIBER</span>
+                  <span class="engine-badge prose">Prose + Py</span>
+                </div>
+                <div class="gate-title">Order-59 Jet Rank &amp; Zariski Bound</div>
+                <div class="gate-formula">dim_ℂ cl_Zar{s(z(t))} ∈ {0, 1, 2, 3}</div>
+                <div class="gate-foot"><span>normalized_flow.py</span><span>d ≤ 3</span></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- STRATUM d = 3 -->
+        <section class="stratum" data-stratum="d3">
+          <div class="stratum-header" data-inspect="stratum_d3">
+            <div class="stratum-title-group">
+              <span class="dim-stamp d3">STRATUM d = 3</span>
+              <span class="stratum-name">Threefold Exclusion via Signed-Potential Conic Connectors</span>
+            </div>
+            <div class="stratum-meta">
+              <span>~1,685 TeX lines (5.4%)</span>
+              <div class="depth-bar-wrap"><div class="depth-bar-fill" style="width:7%"></div></div>
+            </div>
+          </div>
+          <div class="stratum-body">
+            <div class="pipeline-row">
+              <div class="gate-card" data-engine="lean" data-inspect="d3_square_obs">
+                <div class="gate-top">
+                  <span class="gate-code">GATE 3.1 · GRAM OBSTRUCTION</span>
+                  <span class="engine-badge lean">Lean 4</span>
+                </div>
+                <div class="gate-title">Partial-Potential Rational Square Law</div>
+                <div class="gate-formula">∏ⱼ sⱼ(sⱼ − 4/Cⱼ) = (8P / s₁s₂s₃)²</div>
+                <div class="gate-foot"><span>AlgebraicPillars.lean</span><span>L111–L155</span></div>
+              </div>
+
+              <div class="gate-card" data-engine="prose" data-inspect="d3_connector">
+                <div class="gate-top">
+                  <span class="gate-code">GATE 3.2 · CONIC COLLAR</span>
+                  <span class="engine-badge prose">Alg. Geom.</span>
+                </div>
+                <div class="gate-title">Signed-Potential Level Connector</div>
+                <div class="gate-formula">Smooth conic links branches → rᵢⱼ = 0 wall</div>
+                <div class="gate-foot"><span>sec:no-dimension-three</span><span>L4371–L4539</span></div>
+              </div>
+
+              <div class="gate-card" data-engine="prose" data-inspect="d3_transverse">
+                <div class="gate-top">
+                  <span class="gate-code">GATE 3.3 · COLLISION WALL</span>
+                  <span class="engine-badge prose">Alg. Geom.</span>
+                </div>
+                <div class="gate-title">Transverse Adjacent Binary Contradiction</div>
+                <div class="gate-formula">Rescaled Newton balance fails ∀ mᵢ &gt; 0</div>
+                <div class="gate-foot"><span>sec:disjoint-finite-transverse</span><span>L3038–L3302</span></div>
+              </div>
+            </div>
+
+            <div class="bulkhead">
+              <span class="bulkhead-stamp">✗ CONTRADICTION BULKHEAD — d = 3 SEALED</span>
+              <span class="bulkhead-reason">No nonrigid orbit closure can have complex dimension 3 for any positive mass vector.</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- STRATUM d = 2 -->
+        <section class="stratum" data-stratum="d2">
+          <div class="stratum-header" data-inspect="stratum_d2">
+            <div class="stratum-title-group">
+              <span class="dim-stamp d2">STRATUM d = 2</span>
+              <span class="stratum-name">Orbit-Surface Symplectic Funnel: Unequal Masses Forced into Equal Masses</span>
+            </div>
+            <div class="stratum-meta">
+              <span>~2,300 TeX lines (7.3%)</span>
+              <div class="depth-bar-wrap"><div class="depth-bar-fill" style="width:11%"></div></div>
+            </div>
+          </div>
+          <div class="stratum-body">
+            <div class="d2-funnel-grid">
+              <!-- Left Wing: Arbitrary Unequal Positive Masses -->
+              <div class="funnel-wing">
+                <div class="wing-label">Stage 2A · Arbitrary Unequal Masses (m ∈ ℝ₊⁴)</div>
+                <div class="gate-card" data-engine="lean" data-inspect="d2_isotropic">
+                  <div class="gate-top">
+                    <span class="gate-code">GATE 2.1 · SYMPLECTIC</span>
+                    <span class="engine-badge lean">Lean 4</span>
+                  </div>
+                  <div class="gate-title">2D Radical Vanishing ⇒ Isotropic Surface</div>
+                  <div class="gate-formula">ω(v_H, ·) = 0 on T_p S ⇒ ω|_S ≡ 0</div>
+                  <div class="gate-foot"><span>skewSymmetric_2D_eq_zero</span><span>L751–L795</span></div>
+                </div>
+
+                <div class="gate-card" data-engine="lean" data-inspect="d2_doublecover">
+                  <div class="gate-top">
+                    <span class="gate-code">GATE 2.2 · 14-VERTEX COVER</span>
+                    <span class="engine-badge lean">Lean 4</span>
+                  </div>
+                  <div class="gate-title">7-Point Circular Pairing Divisor Theorem</div>
+                  <div class="gate-formula">m₁m₄=m₂m₃ ∧ m₁m₃=m₂m₄ ∧ m₁m₂=m₃m₄</div>
+                  <div class="gate-foot"><span>seven_point_divisor_...</span><span>L1120–L1200</span></div>
+                </div>
+              </div>
+
+              <!-- Lateral Funnel Bridge -->
+              <div class="funnel-bridge">
+                <div class="funnel-arrow-box">
+                  FORCES<br>m₁ = m₂<br>= m₃ = m₄<br>═══▶
+                </div>
+              </div>
+
+              <!-- Right Wing: Equal-Mass Surface Exclusion -->
+              <div class="funnel-wing">
+                <div class="wing-label">Stage 2B · Forced Equal-Mass Surface</div>
+                <div class="gate-card" data-engine="prose" data-inspect="d2_projections">
+                  <div class="gate-top">
+                    <span class="gate-code">GATE 2.3 · CIRCULAR PROJ.</span>
+                    <span class="engine-badge prose">Alg. Geom.</span>
+                  </div>
+                  <div class="gate-title">Ample (1,1) Polar Divisor Connectedness</div>
+                  <div class="gate-formula">D ⊆ Bool × CircularMultiEdge connected</div>
+                  <div class="gate-foot"><span>sec:orbit-surface-circular</span><span>L4821–L4872</span></div>
+                </div>
+
+                <div class="gate-card" data-engine="prose" data-inspect="d2_eqsurface">
+                  <div class="gate-top">
+                    <span class="gate-code">GATE 2.4 · EQUAL-MASS WALL</span>
+                    <span class="engine-badge prose">Alg. Geom.</span>
+                  </div>
+                  <div class="gate-title">Fixed Double-Pair Boundary Exclusion</div>
+                  <div class="gate-formula">Equal-mass binary expansion impossible</div>
+                  <div class="gate-foot"><span>sec:no-equal-mass-surface</span><span>L4164–L4317</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="bulkhead">
+              <span class="bulkhead-stamp">✗ CONTRADICTION BULKHEAD — d = 2 SEALED</span>
+              <span class="bulkhead-reason">Every unequal-mass surface collapses to equal masses (proved in Lean 4), where the double-pair boundary fails.</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- STRATUM d = 1: THE DEEP TRENCH -->
+        <section class="stratum" data-stratum="d1">
+          <div class="stratum-header" data-inspect="stratum_d1">
+            <div class="stratum-title-group">
+              <span class="dim-stamp d1">STRATUM d = 1 · DEEP TRENCH</span>
+              <span class="stratum-name">Algebraic Orbit Curves — 8 Parallel Structural &amp; Mass-Stratum Lock Chambers</span>
+            </div>
+            <div class="stratum-meta">
+              <span>~23,500 TeX lines (74.7% of manuscript!)</span>
+              <div class="depth-bar-wrap"><div class="depth-bar-fill" style="width:94%"></div></div>
+            </div>
+          </div>
+
+          <div class="stratum-body">
+            <div class="trench-banner">
+              <div><strong>Why N = 4 stayed open for 56 years:</strong> On a 1D complex curve, competing binary poles create resonant index ties across 8 distinct mass partitions. Every chamber below must be sealed independently.</div>
+            </div>
+
+            <div class="chambers-grid">
+
+              <!-- CHAMBER 1A -->
+              <div class="lock-chamber">
+                <div>
+                  <div class="chamber-head"><span class="chamber-id">CHAMBER 1A</span><span class="chamber-lines">~1,800 L</span></div>
+                  <div class="chamber-sub">Pole Graphs &amp; Mixed Infinity</div>
+                </div>
+                <div class="chamber-steps">
+                  <div class="gate-card" data-engine="prose" data-inspect="c1a_paths">
+                    <div class="gate-top"><span class="gate-code">L10145</span><span class="engine-badge prose">Alg. Geom.</span></div>
+                    <div class="gate-title">No Maximal Pole Path or Star</div>
+                    <div class="gate-formula">Pole support ⇒ complementary pairs</div>
+                  </div>
+                  <div class="step-connector"></div>
+                  <div class="gate-card" data-engine="prose" data-inspect="c1a_mixed">
+                    <div class="gate-top"><span class="gate-code">L10919</span><span class="engine-badge prose">Alg. Geom.</span></div>
+                    <div class="gate-title">No Mixed Zeros &amp; Poles at ∞</div>
+                    <div class="gate-formula">4th-edge violates real U &gt; 0 bound</div>
+                  </div>
+                </div>
+                <div class="chamber-seal">✗ SEALED · sec:generic-mixed-infinity</div>
+              </div>
+
+              <!-- CHAMBER 1B -->
+              <div class="lock-chamber">
+                <div>
+                  <div class="chamber-head"><span class="chamber-id">CHAMBER 1B</span><span class="chamber-lines">~985 L</span></div>
+                  <div class="chamber-sub">Partially Fixed Distance Curves</div>
+                </div>
+                <div class="chamber-steps">
+                  <div class="gate-card" data-engine="prose" data-inspect="c1b_disjoint">
+                    <div class="gate-top"><span class="gate-code">L27541</span><span class="engine-badge prose">Alg. Geom.</span></div>
+                    <div class="gate-title">Two Fixed Disjoint / Adjacent Pairs</div>
+                    <div class="gate-formula">Relative-angle curve genus/order lock</div>
+                  </div>
+                  <div class="step-connector"></div>
+                  <div class="gate-card" data-engine="cas" data-inspect="c1b_shapes">
+                    <div class="gate-top"><span class="gate-code">L394–L1632</span><span class="engine-badge cas">Resultant</span></div>
+                    <div class="gate-title">Rectangles, Rhombi &amp; Parallelograms</div>
+                    <div class="gate-formula">rectangle_global · rhombus_global</div>
+                  </div>
+                </div>
+                <div class="chamber-seal">✗ SEALED · sec:fixed-disjoint-pairs</div>
+              </div>
+
+              <!-- CHAMBER 1C -->
+              <div class="lock-chamber">
+                <div>
+                  <div class="chamber-head"><span class="chamber-id">CHAMBER 1C</span><span class="chamber-lines">~11,670 L</span></div>
+                  <div class="chamber-sub">Equal Masses (m₁ = m₂ = m₃ = m₄)</div>
+                </div>
+                <div class="chamber-steps">
+                  <div class="gate-card" data-engine="lean" data-inspect="c1c_finitetri">
+                    <div class="gate-top"><span class="gate-code">K ≥ 54</span><span class="engine-badge lean">Lean 4 + CRT</span></div>
+                    <div class="gate-title">Finite-Triangle Root Exclusion</div>
+                    <div class="gate-formula">q=0 in Lean · φ &amp; indep. CRT resultants</div>
+                  </div>
+                  <div class="step-connector"></div>
+                  <div class="gate-card" data-engine="lean" data-inspect="c1c_r4sign">
+                    <div class="gate-top"><span class="gate-code">L27365</span><span class="engine-badge lean">Lean 4</span></div>
+                    <div class="gate-title">All-Degree 4th-Order r₄ Sign Flip</div>
+                    <div class="gate-formula">Conservation ⇒ r₄&gt;0 vs Newton ⇒ r₄&lt;0</div>
+                  </div>
+                </div>
+                <div class="chamber-seal">✗ SEALED · sec:equal-mass-no-orbit-curve</div>
+              </div>
+
+              <!-- CHAMBER 1D -->
+              <div class="lock-chamber">
+                <div>
+                  <div class="chamber-head"><span class="chamber-id">CHAMBER 1D</span><span class="chamber-lines">~843 L</span></div>
+                  <div class="chamber-sub">Doubled Masses (m₁, m₁, m₂, m₂)</div>
+                </div>
+                <div class="chamber-steps">
+                  <div class="gate-card" data-engine="prose" data-inspect="c1d_series">
+                    <div class="gate-top"><span class="gate-code">L12568</span><span class="engine-badge prose">Laurent Jet</span></div>
+                    <div class="gate-title">5th-Order Alternating-Row Locus</div>
+                    <div class="gate-formula">Eliminate center C &amp; slow amplitude</div>
+                  </div>
+                  <div class="step-connector"></div>
+                  <div class="gate-card" data-engine="cas" data-inspect="c1d_sing">
+                    <div class="gate-top"><span class="gate-code">4 .sing logs</span><span class="engine-badge cas">Singular</span></div>
+                    <div class="gate-title">Q(i, 4¹ᐟ³) Conjugate Elimination</div>
+                    <div class="gate-formula">doubled_mass_elimination_{mm..pp}</div>
+                  </div>
+                </div>
+                <div class="chamber-seal">✗ SEALED · sec:doubled-mass-saari</div>
+              </div>
+
+              <!-- CHAMBER 1E -->
+              <div class="lock-chamber">
+                <div>
+                  <div class="chamber-head"><span class="chamber-id">CHAMBER 1E</span><span class="chamber-lines">~1,002 L</span></div>
+                  <div class="chamber-sub">Equal-Index Binary Cycles</div>
+                </div>
+                <div class="chamber-steps">
+                  <div class="gate-card" data-engine="cas" data-inspect="c1e_crit">
+                    <div class="gate-top"><span class="gate-code">L13383</span><span class="engine-badge cas">Singular</span></div>
+                    <div class="gate-title">Critical Equal-Index Elimination</div>
+                    <div class="gate-formula">2nd-order cycle constraints + Gröbner</div>
+                  </div>
+                  <div class="step-connector"></div>
+                  <div class="gate-card" data-engine="arb" data-inspect="c1e_fifth">
+                    <div class="gate-top"><span class="gate-code">160-bit Arb</span><span class="engine-badge arb">Arb Ball</span></div>
+                    <div class="gate-title">5th-Order Equal-Index Exclusion</div>
+                    <div class="gate-formula">fifth_equal_index_exclusion.py</div>
+                  </div>
+                </div>
+                <div class="chamber-seal">✗ SEALED · sec:equal-index-cycle</div>
+              </div>
+
+              <!-- CHAMBER 1F -->
+              <div class="lock-chamber">
+                <div>
+                  <div class="chamber-head"><span class="chamber-id">CHAMBER 1F</span><span class="chamber-lines">~616 L</span></div>
+                  <div class="chamber-sub">Triple Masses (m, m, m, m₄)</div>
+                </div>
+                <div class="chamber-steps">
+                  <div class="gate-card" data-engine="prose" data-inspect="c1f_modes">
+                    <div class="gate-top"><span class="gate-code">L14385</span><span class="engine-badge prose">Laurent Jet</span></div>
+                    <div class="gate-title">Fast-Equal &amp; Slow-Equal Splits</div>
+                    <div class="gate-formula">Unequal-index vs equal-index branches</div>
+                  </div>
+                  <div class="step-connector"></div>
+                  <div class="gate-card" data-engine="cas" data-inspect="c1f_sing">
+                    <div class="gate-top"><span class="gate-code">8 .sing logs</span><span class="engine-badge cas">Singular</span></div>
+                    <div class="gate-title">8-Pattern Gröbner Elimination</div>
+                    <div class="gate-formula">triple_mass_elimination_*.sing</div>
+                  </div>
+                </div>
+                <div class="chamber-seal">✗ SEALED · sec:triple-mass-saari</div>
+              </div>
+
+              <!-- CHAMBER 1G -->
+              <div class="lock-chamber">
+                <div>
+                  <div class="chamber-head"><span class="chamber-id">CHAMBER 1G</span><span class="chamber-lines">~1,027 L</span></div>
+                  <div class="chamber-sub">Distinct Masses (m₁ &lt; m₂ &lt; m₃ &lt; m₄)</div>
+                </div>
+                <div class="chamber-steps">
+                  <div class="gate-card" data-engine="prose" data-inspect="c1g_orient">
+                    <div class="gate-top"><span class="gate-code">L15224</span><span class="engine-badge prose">Alg. Geom.</span></div>
+                    <div class="gate-title">3-Partition J = UL² Tie Collapse</div>
+                    <div class="gate-formula">Reduces to finitely many tie curves</div>
+                  </div>
+                  <div class="step-connector"></div>
+                  <div class="gate-card" data-engine="arb" data-inspect="c1g_bal">
+                    <div class="gate-top"><span class="gate-code">ArbJet1</span><span class="engine-badge arb">Arb Ball</span></div>
+                    <div class="gate-title">Strict Tie Monotonicity Exclusion</div>
+                    <div class="gate-formula">d(tie)/dx &gt; 0 · balanced_tie_exclusion</div>
+                  </div>
+                </div>
+                <div class="chamber-seal">✗ SEALED · sec:distinct-mass-exclusion</div>
+              </div>
+
+              <!-- CHAMBER 1H -->
+              <div class="lock-chamber">
+                <div>
+                  <div class="chamber-head"><span class="chamber-id">CHAMBER 1H</span><span class="chamber-lines">~4,213 L</span></div>
+                  <div class="chamber-sub">Single-Repeated (a,a,b,c) &amp; Near-Equal</div>
+                </div>
+                <div class="chamber-steps">
+                  <div class="gate-card" data-engine="arb" data-inspect="c1h_single">
+                    <div class="gate-top"><span class="gate-code">L16028</span><span class="engine-badge arb">ArbJet1</span></div>
+                    <div class="gate-title">Adjacent-Mass Curve Monotonicity</div>
+                    <div class="gate-formula">d(tie)/d(adj) &gt; 0 on [2⁻¹⁰, 2²⁰]</div>
+                  </div>
+                  <div class="step-connector"></div>
+                  <div class="gate-card" data-engine="arb" data-inspect="c1h_256">
+                    <div class="gate-top"><span class="gate-code">256 Boxes</span><span class="engine-badge arb">Arb Krawczyk</span></div>
+                    <div class="gate-title">Near-Equal Box Handoff Closure</div>
+                    <div class="gate-formula">[1±.0032]×[4¹ᐟ³±.0034]×[.5±.0016]</div>
+                  </div>
+                </div>
+                <div class="chamber-seal">✗ SEALED · sec:single-repetition-completion</div>
+              </div>
+
+            </div>
+
+            <div class="bulkhead">
+              <span class="bulkhead-stamp">✗ CONTRADICTION BULKHEAD — ALL 8 CHAMBERS OF d = 1 SEALED</span>
+              <span class="bulkhead-reason">Every positive-dimension stratum d ∈ {1, 2, 3} is eliminated across all positive mass vectors m ∈ ℝ₊⁴.</span>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- Right Unobstructed Vertical Conduit: Stratum d = 0 -->
+      <div class="d0-shaft">
+        <div class="shaft-header">
+          OPEN BYPASS SHAFT<br>d = 0 · 100% LEAN 4
+        </div>
+
+        <div class="shaft-conduit">
+          <div class="shaft-note">
+            Only surviving branch from Intake Cap:<br><strong>sqDistZariskiDim ≤ 0</strong>
+          </div>
+
+          <div class="gate-card" data-engine="lean" data-inspect="d0_null">
+            <div class="gate-top">
+              <span class="gate-code">STEP 0.A</span>
+              <span class="engine-badge lean">Lean 4</span>
+            </div>
+            <div class="gate-title">Nullstellensatz + Connectedness</div>
+            <div class="gate-formula">dim_ℂ Z ≤ 0 ⇒ ZeroLocus finite ⇒ rᵢⱼ(t) ≡ rᵢⱼ</div>
+            <div class="gate-foot"><span>Spine.lean</span><span>0 sorry</span></div>
+          </div>
+
+          <div class="gate-card" data-engine="lean" data-inspect="d0_lagrange">
+            <div class="gate-top">
+              <span class="gate-code">STEP 0.B</span>
+              <span class="engine-badge lean">Lean 4</span>
+            </div>
+            <div class="gate-title">Weighted Lagrange Inner-Product Lock</div>
+            <div class="gate-formula">⟨zᵢ(t), zⱼ(t)⟩ ≡ const ⇒ wₖ = iω(t)zₖ</div>
+            <div class="gate-foot"><span>DimensionZero.lean</span><span>417 L</span></div>
+          </div>
+
+          <div class="gate-card" data-engine="lean" data-inspect="d0_sundman">
+            <div class="gate-top">
+              <span class="gate-code">STEP 0.C</span>
+              <span class="engine-badge lean">Lean 4</span>
+            </div>
+            <div class="gate-title">Sundman Saturation &amp; Global ℝ Gluing</div>
+            <div class="gate-formula">J = K ⇒ ω(t) ≡ ω ≠ 0 ∀ t ∈ ℝ</div>
+            <div class="gate-foot"><span>Conservation.lean</span><span>0 sorry</span></div>
+          </div>
+
+          <div class="gate-card" data-engine="lean" data-inspect="d0_square_pilot">
+            <div class="gate-top">
+              <span class="gate-code">SQUARE CHECK</span>
+              <span class="engine-badge lean">Lean 4</span>
+            </div>
+            <div class="gate-title">Direct 4th-Jet Square Rigidity</div>
+            <div class="gate-formula">I⁽⁴⁾+λI'' = SOS ⇒ J=K</div>
+            <div class="gate-foot"><span>AlgebraicPillars.lean</span><span>0 sorry</span></div>
+          </div>
+
+          <div class="shaft-note" style="background:var(--pass-bg);border-color:var(--pass-green);color:var(--pass-green);font-weight:700;">
+            ▼ REACHES BEDROCK ▼
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Bedrock Conclusion & Jet-Cutoff Corollary -->
+    <section class="bedrock-slab">
+      <div class="bedrock-main" data-inspect="bedrock_main">
+        <div class="bedrock-kicker">✓ BEDROCK THEOREM · ALL POSITIVE MASSES (L65–L97 &amp; Saari/Spine.lean)</div>
+        <div class="bedrock-title">Every Constant-Inertia Planar Four-Body Trajectory Is a Relative Equilibrium</div>
+        <div class="bedrock-desc">
+          With <em>d</em> = 3, 2, 1 sealed across ℝ₊⁴, every collision-free Newtonian solution falls down the <em>d</em> = 0 shaft: the center of mass translates uniformly and the centered configuration rotates rigidly as <em>qᵢ(t) − c(t) = R(ωt)(qᵢ(0) − c(0))</em> with constant <em>ω ≠ 0</em>.
+        </div>
+      </div>
+
+      <div class="gate-card" data-engine="lean" data-inspect="bedrock_cutoff" style="border-top-width:4px;">
+        <div class="gate-top">
+          <span class="gate-code">SINGLE-INSTANT COROLLARY · L98–L108</span>
+          <span class="engine-badge lean">Lean 4 + Arb</span>
+        </div>
+        <div class="gate-title">Uniform Finite Derivative-Test Cutoff</div>
+        <div class="gate-formula">14 ≤ N_* ≤ 2¹⁸ · 81¹⁷   (I'(t₀)=⋯=I⁽ᴺ*⁾(t₀)=0 ⇒ Rigid)</div>
+        <div class="gate-foot">
+          <span>Lower witness: inertia_jet_witness.py (Arb)</span>
+          <span>Upper: Binyamini / Spine.lean</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Right Technical Specification Inspector -->
+  <aside class="inspector" id="inspector">
+    <div class="insp-header">
+      <div class="insp-kicker" id="insp-kicker">ARCHITECTURAL OVERVIEW</div>
+      <div class="insp-title" id="insp-title">Click Any Gate, Chamber, or Bulkhead</div>
+    </div>
+
+    <div class="insp-section">
+      <div class="insp-label">Mathematical Role</div>
+      <div class="insp-value" id="insp-desc">
+        This cross-section replaces floating node clouds with a true deductive sieve. Trajectories enter at the top in ℂ⁶, are trapped in dimension d ∈ {0, 1, 2, 3}, and hit mechanical contradiction bulkheads in every positive dimension—leaving only the Lean-verified d = 0 rigid-rotation shaft on the right.
+      </div>
+    </div>
+
+    <div class="insp-section">
+      <div class="insp-label">Key Identity / Obstruction</div>
+      <div class="insp-code" id="insp-formula">dim_ℂ cl_Zar({s(z(t)) : t ∈ (a,b)}) ∈ {0, 1, 2, 3}
+d ∈ {1, 2, 3}  ══▶  Contradiction (✗)
+d = 0          ══▶  SO(2) Relative Equilibrium (✓)</div>
+    </div>
+
+    <div class="insp-section">
+      <div class="insp-label">Manuscript &amp; Verification Artifacts</div>
+      <div class="pill-list" id="insp-files">
+        <span class="file-pill">manuscript/main.tex (L1–L31464)</span>
+        <span class="file-pill">lean/Saari/Spine.lean (643L)</span>
+        <span class="file-pill">animations/proof_graph.json (736 nodes)</span>
+      </div>
+    </div>
+
+    <div class="insp-section" style="margin-top:auto; padding-top:12px; border-top:1px solid var(--border);">
+      <div class="insp-label">Verification Engine Legend</div>
+      <table class="legend-table">
+        <tr>
+          <td><span class="engine-badge lean">Lean 4</span></td>
+          <td>Kernel-checked in Mathlib v4.33.1 (4,370L, 0 sorry)</td>
+        </tr>
+        <tr>
+          <td><span class="engine-badge prose">Alg. Geom.</span></td>
+          <td>Complex algebraic geometry &amp; Laurent jet analysis</td>
+        </tr>
+        <tr>
+          <td><span class="engine-badge cas">Singular</span></td>
+          <td>Exact Gröbner basis (.sing) &amp; CRT resultant certificates</td>
+        </tr>
+        <tr>
+          <td><span class="engine-badge arb">Arb Ball</span></td>
+          <td>160-bit FLINT Arb interval &amp; Krawczyk contraction</td>
+        </tr>
+      </table>
+    </div>
+  </aside>
+</div>
+
+<script>
+const SPECS = {
+  cap_intake: {
+    kicker: "INTAKE CAP · L65–L2854",
+    title: "Complex Zariski Squared-Distance Trap",
+    desc: "Rewrites the real planar 4-body trajectory in complex coordinates and maps it to its 6 squared mutual distances s(z(t)) ∈ ℂ⁶. Conservation of energy, angular momentum, constant inertia, the planar 3×3 Gram determinant, and an order-59 polynomial jet rank calculation bound the complex Zariski dimension by d ≤ 3.",
+    formula: "sqDistVanishingIdeal a b z = vanishingIdeal ℂ ((sqDistVec ∘ z) '' Ioo a b)\n0 ≤ sqDistZariskiDim a b z ≤ 3",
+    files: ["manuscript/main.tex L65–L2854", "lean/Saari/Spine.lean", "verification/normalized_flow.py"]
+  },
+  gate_virial: {
+    kicker: "GATE 0.1 · LEAN 4 KERNEL-VERIFIED",
+    title: "Center-of-Mass, Virial & Sundman Bounds",
+    desc: "Unconditionally proved in Lean 4: absorbs G > 0 into masses, reduces to the center-of-mass frame, differentiates I(t) = I₀ twice via Lagrange–Jacobi to lock 2T(t) = U(t) = U₀ > 0 and U' = U'' = 0, and proves Sundman's inequality J = UL² ≤ IU² = K with equality iff uniform rigid rotation.",
+    formula: "I'' = 4T - 2U = 0  ⇒  2T(t) = U₀ > 0\n∑ mᵢ ‖wᵢ - iωzᵢ‖² = 2T - 2ωL + ω²I  ⇒  UL² ≤ IU²",
+    files: ["lean/Saari/Conservation.lean (1,339L)", "relativeEquilibrium_of_J_eq_K", "constant_inertia_potential_derivs_zero"]
+  },
+  gate_gram: {
+    kicker: "GATE 0.2 · LEAN 4 KERNEL-VERIFIED",
+    title: "Lagrange Hyperplane & Planar 3×3 Gram Cubic",
+    desc: "Every planar 4-body configuration satisfies the Klein-four-invariant 3×3 Gram determinant identity in its 6 squared distances, plus the weighted Lagrange linear relation ∑ mᵢmⱼ sᵢⱼ = M I₀. Both polynomials are proved to lie inside sqDistVanishingIdeal in Lean 4.",
+    formula: "planarGramDet σ₁ σ₂ σ₃ e₁ e₂ e₃ = planarGramEven(...) + (1/8) e₁ e₂ e₃ = 0\nplanarGramMvPoly ∈ sqDistVanishingIdeal a b z",
+    files: ["lean/Saari/AlgebraicPillars.lean L49–L106", "lean/Saari/Spine.lean L96–L175"]
+  },
+  gate_velfiber: {
+    kicker: "GATE 0.3 · POLYNOMIAL JET RANK",
+    title: "Order-59 Velocity-Fiber Dimension Bound (d ≤ 3)",
+    desc: "Along a constant-inertia trajectory, higher time derivatives of sᵢⱼ(t) constrain the velocity fiber over the squared-distance variety Z ⊆ ℂ⁶, forcing dim_ℂ Z ≤ 3 (packaged explicitly as dim_le_three in FourBodyPositiveDimClosure).",
+    formula: "sqDistZariskiDim a b z ≤ 3  ⇒  d ∈ {0, 1, 2, 3}",
+    files: ["manuscript/main.tex (sec:zariski-closure)", "verification/normalized_flow.py", "verification/gram_flow.py"]
+  },
+  stratum_d3: {
+    kicker: "STRATUM d = 3 · L2855–L4539 (~1,685 LINES)",
+    title: "Exclusion of Three-Dimensional Squared-Distance Closures",
+    desc: "If dim_ℂ Z = 3, intersecting Z with generic partial-potential fibers produces smooth affine conics on signed-potential level sets that connect disjoint boundary branches directly to an adjacent complex collision boundary rᵢⱼ = 0, where the rescaled Newton equations have no solution for positive masses.",
+    formula: "dim_ℂ Z = 3  ⇒  Adjacent collision boundary rᵢⱼ → 0  ⇒  Contradiction ∀ mᵢ > 0",
+    files: ["manuscript/main.tex L4371–L4539 (sec:no-dimension-three)", "manuscript/figures/potential_connector.pdf"]
+  },
+  d3_square_obs: {
+    kicker: "GATE 3.1 · LEAN 4 KERNEL-VERIFIED",
+    title: "Planar Gram Rational Square Obstruction",
+    desc: "On any partial-potential fiber rⱼ + bⱼ = sⱼ, rⱼ bⱼ = sⱼ / Cⱼ, vanishing of the planar Gram determinant forces ∏ⱼ sⱼ(sⱼ − 4/Cⱼ) to be the square of an explicit rational function—governing branch ramification in both d = 3 and d = 2.",
+    formula: "∏_{j=1}^3 sⱼ(sⱼ - 4/Cⱼ) = (8 · planarGramEven(...) / (s₁ s₂ s₃))²",
+    files: ["lean/Saari/AlgebraicPillars.lean L111–L155", "planarGram_square_obstruction"]
+  },
+  d3_connector: {
+    kicker: "GATE 3.2 · ALGEBRAIC GEOMETRY",
+    title: "Signed-Potential Conic Collar Connector",
+    desc: "Uses smooth affine conic sections of the signed-potential quadric to transport valuation data from infinity divisors to a finite adjacent collision divisor without encountering singularities.",
+    formula: "sec:higher-dimensional-adjacent-boundary (L2855–L2988)\nsec:no-dimension-three (L4371–L4539)",
+    files: ["manuscript/main.tex L2855–L2988", "manuscript/main.tex L4371–L4539"]
+  },
+  d3_transverse: {
+    kicker: "GATE 3.3 · LOCAL DYNAMICAL OBSTRUCTION",
+    title: "Transverse Flow at Disjoint / Adjacent Collision Wall",
+    desc: "At a generic complex binary collision point r₁₂ → 0 with remaining distances separated, the leading singular gravitational pole cannot be balanced across constant-inertia derivatives for positive masses.",
+    formula: "sec:disjoint-finite-transverse (L3038–L3302)",
+    files: ["manuscript/main.tex L3038–L3302"]
+  },
+  stratum_d2: {
+    kicker: "STRATUM d = 2 · L4075–L4872 (~2,300 LINES)",
+    title: "Two-Stage Symplectic & Combinatorial Funnel",
+    desc: "Instead of fighting 8 mass strata in dimension 2, the proof uses symplectic geometry on the orbit surface and a 14-vertex bipartite double cover to prove that ANY 2D constant-inertia surface forces m₁ = m₂ = m₃ = m₄, and then rules out the equal-mass surface.",
+    formula: "dim_ℂ Z = 2  ⇒  m₁ = m₂ = m₃ = m₄  ⇒  Equal-mass boundary contradiction",
+    files: ["manuscript/main.tex L4075–L4317", "lean/Saari/AlgebraicPillars.lean L751–L1200"]
+  },
+  d2_isotropic: {
+    kicker: "GATE 2.1 · LEAN 4 KERNEL-VERIFIED",
+    title: "Symplectic 2D Radical Vanishing ⇒ Isotropic Surface",
+    desc: "Because the Hamiltonian flow vector v_H lies in the radical of the restricted canonical 2-form on a 2D orbit surface S, any alternating bilinear form on a 2D vector space with a nonzero kernel vector vanishes identically.",
+    formula: "∀ v, ω(v_H, v) = 0  ∧  v_H ≠ 0   ⇒   ω ≡ 0 on Fin 2 → K",
+    files: ["lean/Saari/AlgebraicPillars.lean L751–L795", "skewSymmetric_2D_eq_zero_of_kernel"]
+  },
+  d2_doublecover: {
+    kicker: "GATE 2.2 · LEAN 4 KERNEL-VERIFIED",
+    title: "Full 7-Point (14-Vertex) Circular Pairing Divisor Theorem",
+    desc: "In Lean 4, CircularMultiEdge := Fin 4 ⊕ Fin 3 models all 7 circular multi-edge points (4 singletons + 3 double-pairs). Singletons are never m-orthogonal to any nonempty proper subset (singleton_ind_not_orthogonal), and xor-coloring of Bool × Fin 3 forces all 3 double-pair orthogonality equations m₁m₄=m₂m₃, m₁m₃=m₂m₄, m₁m₂=m₃m₄, hence m₁=m₂=m₃=m₄.",
+    formula: "⟨e_S, e_T⟩_m = ∑_{S∩T} mᵢ - M_S M_T / M = 0\n⇒  m₀ = m₁ ∧ m₁ = m₂ ∧ m₂ = m₃",
+    files: ["lean/Saari/AlgebraicPillars.lean L1097–L1200", "seven_point_divisor_forces_equal_masses"]
+  },
+  d2_projections: {
+    kicker: "GATE 2.3 · COMPLEX SURFACE TOPOLOGY",
+    title: "Two Circular Projections & Connectedness of Polar Divisor",
+    desc: "Projects the normalized orbit surface to the two isotropic circular planes; ampleness of the (1,1) divisor guarantees a nonempty conjugation-invariant connected pairing component D on the 14-vertex double cover.",
+    formula: "sec:orbit-surface-circular-projections (L4821–L4872)\ndim_two_pairing_divisor in Spine.lean",
+    files: ["manuscript/main.tex L4821–L4872", "lean/Saari/Spine.lean L494–L509"]
+  },
+  d2_eqsurface: {
+    kicker: "GATE 2.4 · EQUAL-MASS SURFACE WALL",
+    title: "Exclusion of the Equal-Mass Orbit Surface",
+    desc: "Once m₁ = m₂ = m₃ = m₄ is forced, Puiseux expansions along the fixed double-pair boundary divisor contradict the equal-mass Newtonian conservation equations.",
+    formula: "sec:no-equal-mass-orbit-surface (L4164–L4317)",
+    files: ["manuscript/main.tex L4164–L4317", "saari_equal_mass.tex"]
+  },
+  stratum_d1: {
+    kicker: "STRATUM d = 1 · ~23,500 LINES (74.7% OF PROOF)",
+    title: "The Deep Trench: 1D Algebraic Orbit Curves",
+    desc: "Almost three-quarters of the entire 31,464-line manuscript lives in d = 1. On an algebraic curve, poles at infinity correspond to diverging/colliding binary pairs whose leading indices can resonate differently depending on mass symmetries, requiring 8 parallel lock chambers combining algebraic geometry, Lean 4 sign/norm proofs, 12+ Singular eliminations, and 160-bit Arb Krawczyk ball arithmetic.",
+    formula: "8 Mass & Pole Chambers  ══▶  0 Surviving d = 1 Curves",
+    files: ["manuscript/main.tex L5474–L28464", "verification/audit/", "lean/Saari/AlgebraicPillars.lean"]
+  },
+  c1a_paths: {
+    kicker: "CHAMBER 1A · POLE COMBINATORICS",
+    title: "No Maximal Pole Path or Star",
+    desc: "Classifies which subsets of the 6 pairwise distances can diverge at a point at infinity of an orbit curve, ruling out maximal pole paths and imbalanced stars.",
+    formula: "sec:count-poles-infinity (L9911) · sec:no-maximal-pole-path (L10145)",
+    files: ["manuscript/main.tex L9911–L10918"]
+  },
+  c1a_mixed: {
+    kicker: "CHAMBER 1A · MIXED INFINITY",
+    title: "No Mixed Zeros and Poles for Positive Masses",
+    desc: "Eliminates boundary places where some pairwise distances diverge while an unattached edge vanishes, establishing generic-mass rigidity.",
+    formula: "sec:generic-mixed-infinity (L10919–L11630)\nsec:generic-mass-saari (L11695)",
+    files: ["manuscript/main.tex L10919–L11710"]
+  },
+  c1b_disjoint: {
+    kicker: "CHAMBER 1B · PARTIALLY FIXED DISTANCES",
+    title: "Curves with Two Fixed Pairwise or Center Distances",
+    desc: "Handles degenerate 1D curves where two disjoint pairs, two adjacent pairs, or center-of-mass radii remain constant while relative angles vary.",
+    formula: "sec:fixed-disjoint-pairs (L27541–L28464)",
+    files: ["manuscript/main.tex L27541–L28464"]
+  },
+  c1b_shapes: {
+    kicker: "CHAMBER 1B · EXACT SYMMETRIC FAMILIES",
+    title: "Global Exclusion of Nonsquare Rectangles, Rhombi & Parallelograms",
+    desc: "Recomputes exact resultant eliminations excluding persistent nonsquare rectangles, rhombi, and parallelogram families.",
+    formula: "rectangle_global.py --recompute-base-resultants\nrhombus_global.py",
+    files: ["verification/rectangle_global.py", "verification/rhombus_global.py", "verification/test_rectangles.py"]
+  },
+  c1c_finitetri: {
+    kicker: "CHAMBER 1C · LEAN 4 + CRT RESULTANTS",
+    title: "Equal-Mass Finite-Triangle Root Exclusion (K ≥ 54)",
+    desc: "Proves K = IU² ≥ 54 unconditionally in Lean 4, rules out the q = 0 cubic-root leading triangle in Lean 4 (finite_triangle_cubic_root_exclusion_complex), and eliminates the golden-ratio Q(φ) and independent-column Q[A]/(P) profiles via characteristic-zero CRT + 4096-slope resultant certificates.",
+    formula: "K = I U² ≥ 54  ∧  0 ≤ J < K  ⇒  q = 0 cubic root impossible\nR_u == Q_u * D_u over Z[A]/(P)[u]",
+    files: ["lean/Saari/Conservation.lean L816", "lean/Saari/AlgebraicPillars.lean L1450–L1578", "verification/finite_triangle_golden_audit.py", "verification/finite_triangle_independent_audit.py"]
+  },
+  c1c_r4sign: {
+    kicker: "CHAMBER 1C · LEAN 4 KERNEL-VERIFIED",
+    title: "All-Degree Coincident-Center 4th-Order r₄ Sign Contradiction",
+    desc: "Across all curve degrees (8 through 68+), coincident-center binary cycles have index parameter θ ∈ (3/4, 1) and b_* < r_*. Constant I and constant U force r₄ > 0, whereas the longer binary's order-4 Newton equation forces r₄ < 0—proved unconditionally in Lean 4.",
+    formula: "θ ∈ (3/4, 1), b_*³/(1-θ)² = r_*³/(1+θ)² ⇒ b_* < r_*\nConservation ⇒ r₄ > 0   vs   Newton ⇒ r₄ < 0",
+    files: ["lean/Saari/AlgebraicPillars.lean L1207–L1365", "equal_mass_curve_r4_contradiction_from_indices", "manuscript/figures/curve_force_signs.pdf"]
+  },
+  c1d_series: {
+    kicker: "CHAMBER 1D · DOUBLED MASSES (2 + 2)",
+    title: "Fifth-Order Matched-Binary Laurent Series",
+    desc: "Expands matched-binary cycles to 5th order for masses (m₁, m₁, m₂, m₂) and eliminates the center parameter C and slow amplitude analytically.",
+    formula: "sec:doubled-mass-saari (L12540–L13382)",
+    files: ["manuscript/main.tex L12540–L13382", "verification/matched_binary_cycles.py"]
+  },
+  c1d_sing: {
+    kicker: "CHAMBER 1D · SINGULAR GRÖBNER AUDIT",
+    title: "Doubled-Mass Elimination Over Q(i, 4¹ᐟ³)",
+    desc: "Verifies across all 4 sign patterns (mm, mp, pm, pp) in Singular that the necessary polynomials and their complex conjugates share no positive mass ratio other than m₁ = m₂.",
+    formula: "doubled_mass_elimination_{mm,mp,pm,pp}.{sing,log}",
+    files: ["verification/doubled_mass_elimination.py", "verification/audit/doubled_mass_elimination_pp.sing"]
+  },
+  c1e_crit: {
+    kicker: "CHAMBER 1E · EQUAL-INDEX CYCLES",
+    title: "Second-Order & Critical Equal-Index Cycle Exclusion",
+    desc: "Eliminates equal-index binary cycles using second-order cycle constraints combined with exact Singular polynomial elimination.",
+    formula: "critical_equal_index_exclusion.py --singular Singular",
+    files: ["manuscript/main.tex L13383–L14384", "verification/critical_equal_index_exclusion.py"]
+  },
+  c1e_fifth: {
+    kicker: "CHAMBER 1E · 160-BIT ARB BALL ARITHMETIC",
+    title: "Fifth-Order Equal-Index Exclusion",
+    desc: "Closes the remaining equal-index locus using certified 160-bit FLINT Arb ball arithmetic.",
+    formula: "python3 fifth_equal_index_exclusion.py",
+    files: ["verification/fifth_equal_index_exclusion.py"]
+  },
+  c1f_modes: {
+    kicker: "CHAMBER 1F · TRIPLE MASSES (3 + 1)",
+    title: "Triply Repeated Masses (m, m, m, m₄)",
+    desc: "Splits the (m, m, m, m₄) curve analysis into fast-equal and slow-equal oscillation modes across unequal and equal index branches.",
+    formula: "sec:triple-mass-saari (L14385–L15000)",
+    files: ["manuscript/main.tex L14385–L15000"]
+  },
+  c1f_sing: {
+    kicker: "CHAMBER 1F · 8 SINGULAR CERTIFICATES",
+    title: "8-Pattern Triple-Mass Singular Elimination",
+    desc: "Commits all 8 mode/sign Singular scripts and verified output transcripts proving no unequal triple-mass ratio survives.",
+    formula: "triple_mass_elimination_{fast,slow}_equal_{mm,mp,pm,pp}.{sing,log}",
+    files: ["verification/triple_mass_elimination.py", "verification/audit/triple_mass_elimination_fast_equal_pp.sing"]
+  },
+  c1g_orient: {
+    kicker: "CHAMBER 1G · DISTINCT MASSES",
+    title: "Two Orientations & 3-Partition J = UL² Invariant Ties",
+    desc: "Bounds the degree of unequal-index orbit curves, rules out two unequal-index orientations, and proves no 3-partition invariant tie exists—reducing distinct masses to compact 1D tie curves.",
+    formula: "sec:two-unequal-index-orientations (L15224)\nsec:three-partition-tie (L15565) · sec:finite-exception-saari (L15761)",
+    files: ["manuscript/main.tex L15224–L15932", "verification/tied_partition_slice.py"]
+  },
+  c1g_bal: {
+    kicker: "CHAMBER 1G · ARBJET1 AUTOMATIC DIFFERENTIATION",
+    title: "Strict Tie Monotonicity Across Distinct Masses",
+    desc: "Uses first-order Arb jet differentiation (ArbJet1) to certify d(tie_value)/dx > 0 across [1.0013, 1.0032] × [0, 1] with exact endpoint handoffs.",
+    formula: "d(tie_value)/dx > 0  (160-bit flint.arb jet)",
+    files: ["verification/balanced_tie_exclusion.py", "verification/test_audit_extensions.py"]
+  },
+  c1h_single: {
+    kicker: "CHAMBER 1H · SINGLE-REPETITION (a, a, b, c)",
+    title: "One-Parameter Tie Exclusion Across [2⁻¹⁰, 2²⁰]",
+    desc: "Proves strict monotonicity d(tie_value)/d(adjacent) > 0 across [2⁻¹⁰, 2²⁰] using ArbJet1 and verifies exact chart equivalence into the near-equal box.",
+    formula: "sec:single-repetition-completion (L16028–L16209)\nsingle_repeated_tie_exclusion.py",
+    files: ["verification/single_repeated_tie_exclusion.py", "manuscript/figures/single_repeated_ties.pdf"]
+  },
+  c1h_256: {
+    kicker: "CHAMBER 1H · 256-BOX KRAWCZYK GRID",
+    title: "Near-Equal Masses Certified Ball Closure",
+    desc: "Covers the neighborhood [1 ± 0.0032] × [4¹ᐟ³ ± 0.0034] × [0.5 ± 0.0016] around equal masses with 256 certified Arb boxes, ruling out every near-equal unequal-index curve.",
+    formula: "near_equal_unequal_index.py (256 certified Arb boxes)",
+    files: ["verification/near_equal_unequal_index.py"]
+  },
+  d0_null: {
+    kicker: "OPEN SHAFT STEP 0.A · LEAN 4 KERNEL-VERIFIED",
+    title: "Hilbert Nullstellensatz + Connectedness Bridge",
+    desc: "Unconditionally proved in Lean 4: when ringKrullDim (ℂ[s₀..s₅] ⧸ sqDistVanishingIdeal) ≤ 0, every minimal prime over I(Z) is maximal; Noetherianity + Nullstellensatz make zeroLocus ℂ I(Z) finite, so the connected real image (sqDistVec ∘ z)(a,b) is a singleton!",
+    formula: "sqDistZariskiDim a b z ≤ 0  ⇒  HasConstantMutualDistancesC a b z",
+    files: ["lean/Saari/Spine.lean L211–L327", "sqDistZariskiDim_le_zero_imp_constant_distances"]
+  },
+  d0_lagrange: {
+    kicker: "OPEN SHAFT STEP 0.B · LEAN 4 KERNEL-VERIFIED",
+    title: "Branch-Cut-Free Mutual-Distance Rigidity (All n ≥ 2)",
+    desc: "Unconditionally proved in Lean 4 for all n ≥ 2 and all positive masses (both non-collinear and collinear configurations): constant pairwise distances lock all center-of-mass inner products ⟨zᵢ(t), zⱼ(t)⟩, forcing uniform instantaneous angular velocity wₖ(t) = iω(t)zₖ(t).",
+    formula: "∀ i j, ‖zⱼ(t) - zᵢ(t)‖ = rᵢⱼ  ⇒  IsRelativeEquilibrium m a b q",
+    files: ["lean/Saari/DimensionZero.lean (417L)", "relativeEquilibrium_of_constant_distances"]
+  },
+  d0_sundman: {
+    kicker: "OPEN SHAFT STEP 0.C · LEAN 4 KERNEL-VERIFIED",
+    title: "Sundman J = K Lock & Global t ∈ ℝ Gluing",
+    desc: "Uniform instantaneous rotation saturates Sundman's inequality J = UL² = IU² = K, locking ω(t) ≡ ω₁ ≠ 0 (since 2T = U₀ > 0) and gluing local intervals (-R, R) onto all of ℝ with linear center-of-mass motion.",
+    formula: "c(q(t)) = c(q(0)) + t·c(v(0))  ∧  ω ≠ 0  ∀ t ∈ ℝ",
+    files: ["lean/Saari/Conservation.lean L1144–L1337", "saariConjecturePlanar_imp_global"]
+  },
+  d0_square_pilot: {
+    kicker: "DIRECT PILOT · LEAN 4 KERNEL-VERIFIED",
+    title: "End-to-End Trajectory Rigidity Through Any Square",
+    desc: "Independent of the algebraic-geometric spine, any constant-inertia equal-mass trajectory passing through a square of any radius r > 0 and orientation θ is proved unconditionally in Lean 4 to be a relative equilibrium via the 4th-order sum-of-squares identity.",
+    formula: "I⁽⁴⁾ + λI'' = 6a² + 3√2(b+c)² + (2+8√2)(p²+q²) = 0  ⇒  J = K",
+    files: ["lean/Saari/AlgebraicPillars.lean L430–L804", "constant_inertia_through_square_is_relative_equilibrium"]
+  },
+  bedrock_main: {
+    kicker: "MAIN THEOREM · MANUSCRIPT L65–L97 & LEAN SPINE",
+    title: "Resolution of the Planar Four-Body Saari Conjecture",
+    desc: "Combines the unconditional Lean 4 proofs of mechanics, d ≤ 0 Nullstellensatz rigidity, d = 2 14-vertex mass equality, and global ℝ gluing with the positive-dimension exclusions packaged in FourBodyPositiveDimClosure.",
+    formula: "saari_planar_four_body_global_of_positive_dim :\n  FourBodyPositiveDimClosure → SaariConjecturePlanarGlobal 4",
+    files: ["manuscript/main.tex L65–L97", "lean/Saari/Spine.lean L525–L581", "saari_equal_mass.tex L78–L87"]
+  },
+  bedrock_cutoff: {
+    kicker: "UNIFORM JET COROLLARY · L98–L108 & LEAN SPINE",
+    title: "Single-Instant Derivative Cutoff (14 ≤ N_* ≤ 2¹⁸ · 81¹⁷)",
+    desc: "Vanishing of the first N_* time derivatives of I(t) at a SINGLE collision-free instant t₀ forces relative equilibrium for all positive 4-body masses. Order 13 fails on a 160-bit Arb Krawczyk witness; polynomial-flow Noetherian multiplicity bounds N_* from above; Lean 4 proves the Nat.find sandwich.",
+    formula: "∃ N_*, IsUniformInertiaJetOrder 4 N_* ∧ 14 ≤ N_* ∧ N_* ≤ 2^18 * 81^17",
+    files: ["lean/Saari/Spine.lean L583–L641", "verification/inertia_jet_witness.py", "manuscript/main.tex L98–L108"]
+  }
+};
+
+// Inspector interaction
+function selectItem(key, el) {
+  const spec = SPECS[key];
+  if (!spec) return;
+  document.querySelectorAll(".gate-card.selected, .bedrock-main.selected").forEach(n => n.classList.remove("selected"));
+  if (el && (el.classList.contains("gate-card") || el.classList.contains("bedrock-main"))) {
+    el.classList.add("selected");
+  }
+  document.getElementById("insp-kicker").textContent = spec.kicker;
+  document.getElementById("insp-title").textContent = spec.title;
+  document.getElementById("insp-desc").textContent = spec.desc;
+  document.getElementById("insp-formula").textContent = spec.formula;
+  const pillBox = document.getElementById("insp-files");
+  pillBox.innerHTML = "";
+  spec.files.forEach(f => {
+    const span = document.createElement("span");
+    span.className = "file-pill";
+    span.textContent = f;
+    pillBox.appendChild(span);
+  });
+}
+
+document.querySelectorAll("[data-inspect]").forEach(el => {
+  el.addEventListener("click", e => {
+    e.stopPropagation();
+    selectItem(el.getAttribute("data-inspect"), el);
+  });
+});
+
+// Verification layer filter buttons
+document.querySelectorAll("[data-filter]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("[data-filter]").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    const mode = btn.getAttribute("data-filter");
+    const cards = document.querySelectorAll(".gate-card[data-engine]");
+    if (mode === "all") {
+      document.body.classList.remove("filtering");
+      cards.forEach(c => c.classList.remove("dimmed"));
+    } else {
+      document.body.classList.add("filtering");
+      cards.forEach(c => {
+        c.classList.toggle("dimmed", c.getAttribute("data-engine") !== mode);
+      });
+    }
+  });
+});
+
+// True proportional scale toggle
+const btnScale = document.getElementById("btn-scale");
+btnScale.addEventListener("click", () => {
+  const on = document.body.classList.toggle("proportional-scale");
+  btnScale.classList.toggle("active", on);
+});
+
+// Paper / CAD dark blueprint toggle
+const btnTheme = document.getElementById("btn-theme");
+btnTheme.addEventListener("click", () => {
+  const html = document.documentElement;
+  const isCad = html.getAttribute("data-theme") === "cad";
+  html.setAttribute("data-theme", isCad ? "paper" : "cad");
+  btnTheme.classList.toggle("active", !isCad);
+  btnTheme.textContent = isCad ? "CAD Dark Grid" : "Drafting Paper";
+});
+</script>
+</body>
+</html>

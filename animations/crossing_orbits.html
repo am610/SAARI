@@ -39,11 +39,18 @@ const depthView=document.documentElement.dataset.view==='depth';
 const starField=new Image();starField.src='data:image/jpeg;base64,'+model.background;
 const $=id=>document.getElementById(id);
 const canvas=$('plate'),ctx=canvas.getContext('2d'),last=samples.length-1;
+// Draw in the plate's original coordinates at the output canvas resolution.
+const scale=canvas.width/1440,frameHeight=canvas.height/scale,marginY=(frameHeight-788)/2;
+ctx.setTransform(scale,0,0,scale,0,scale*marginY);
 const C={bg:'#020409',ink:'#f4f7fc',muted:'#a8bdd2',dim:'#849bb3',edge:'#26384a',cyan:'#49dbff',amber:'#ffac67'};
 const colors=[C.cyan,'#a7bfe8','#b0a6ce',C.amber];
 const sans='Inter, Arial, sans-serif',mono='Menlo, Consolas, monospace';
 const field={x:42,y:220,w:740,h:370},detail={x:848,y:230,w:546,h:318};
-const arrivalHold=1,lead=.5,travel=8.5;
+const arrivalHold=1,lead=.5,endHold=1,rampSeconds=depthView?1:0;
+const stops=[...visits,tMax];
+// Two half-speed ramps per leg cost one ramp's worth of cruise time.
+const travel=duration-lead-endHold-visits.length*arrivalHold-stops.length*rampSeconds;
+const cruiseRate=tMax/travel;
 function positions(t){
   const index=Math.min(last,Math.max(0,t/tMax*last)),i=Math.min(last-1,Math.floor(index)),u=index-i;
   const [q,v]=samples[i],[r,w]=samples[i+1],dt=tMax/last;
@@ -133,16 +140,21 @@ function spatialGrid(){
   label('time',65,258,15,C.muted);marker(...spaceTime(crossing,0),6,C.muted);
 }
 function drawBase(){
-  ctx.fillStyle=C.bg;ctx.fillRect(0,0,1440,788);
+  ctx.fillStyle=C.bg;ctx.fillRect(0,-marginY,1440,frameHeight);
   ctx.save();ctx.filter='saturate(.68) brightness(.75)';
-  ctx.drawImage(starField,0,0,1440,788);ctx.restore();
+  ctx.drawImage(starField,0,-marginY,1440,frameHeight);ctx.restore();
   const shade=ctx.createLinearGradient(0,0,0,788);
   [[0,'#030912e8'],[.20,'#050b13b6'],[.4,'#050d1852'],[.72,'#03091391'],[1,'#030912f2']].forEach(([k,c])=>shade.addColorStop(k,c));
-  ctx.fillStyle=shade;ctx.fillRect(0,0,1440,788);
+  ctx.fillStyle=shade;ctx.fillRect(0,-marginY,1440,frameHeight);
   label('Animation by Ayan Mitra, Phuong Cao NCSA',1393,36,16,C.muted,sans,400,'right');
   line([[43,34],[76,34]],C.cyan,3);label('SAARI’S CONJECTURE   /   FOUR EQUAL MASSES',90,40,16,C.cyan,mono);
-  label(depthView?'Crossing orbits in depth':'Crossing orbits',40,108,65,C.ink,sans,670);
-  label(depthView?'Height records elapsed time. Two visits to one point in the orbital plane appear at different heights.':'Two stars visit the same point as the four-body formation turns and changes shape.',44,146,24,C.muted);
+  label(document.querySelector('h1').textContent,40,depthView?96:108,depthView?60:65,C.ink,sans,670);
+  if(depthView){
+    label('In the planar four-body orbit shown here, the formation changes shape.',44,129,24,C.muted);
+    label('Its moment of inertia first departs from its initial value at order t⁸.',44,158,24,C.muted);
+  }else{
+    label('Two stars visit the same point as the four-body formation turns and changes shape.',44,146,24,C.muted);
+  }
   label('MODEL TIME',1393,69,15,C.muted,mono,400,'right');
   line([[42,169],[1394,169]],C.edge);
   label(depthView?'TRAJECTORIES THROUGH TIME':'THE FOUR-BODY ORBIT',42,207,19,C.ink,mono);
@@ -189,9 +201,9 @@ function drawBase(){
   line([[42,751],[1394,751]],C.edge);
   label('The paper’s deforming launch has seven vanishing inertia derivatives. Its first change in inertia occurs at eighth order.',43,777,18,C.muted);
 }
-const background=document.createElement('canvas');background.width=1440;background.height=788;
+const background=document.createElement('canvas');background.width=canvas.width;background.height=canvas.height;
 function draw(t){
-  ctx.drawImage(background,0,0);
+  ctx.drawImage(background,0,-marginY,1440,frameHeight);
   const q=positions(t),p=[0,1,2,3].map(b=>mainView(point(q,b)));
   label(t.toFixed(5),1393,118,42,C.ink,mono,400,'right');
   clip(field);
@@ -218,17 +230,38 @@ function draw(t){
   label(Math.hypot(q[0]-q[6],q[1]-q[7]).toFixed(4),665,710,35,C.ink,mono);
   label(q.reduce((s,x)=>s+x*x,0).toFixed(4),1154,710,35,C.ink,mono);
 }
-function modelTime(seconds){
-  let active=Math.max(0,seconds-lead);
-  for(const v of visits){
-    const mark=v/tMax*travel;
-    if(active<mark)break;
-    if(active<=mark+arrivalHold)return v;
-    active-=arrivalHold;
-  }
-  return Math.min(tMax,active*tMax/travel);
+// A half-cosine speed ramp gives zero speed and zero acceleration at a hold.
+function rampDistance(seconds,ramp){
+  return cruiseRate*(seconds-ramp/Math.PI*Math.sin(Math.PI*seconds/ramp))/2;
 }
-function playbackTime(t){return lead+t/tMax*travel+visits.filter(v=>v<t).length*arrivalHold;}
+function modelTime(seconds){
+  let elapsed=seconds-lead,start=0;
+  if(elapsed<=0)return start;
+  for(const stop of stops){
+    const cruiseSeconds=(stop-start)/cruiseRate;
+    const ramp=Math.min(rampSeconds,cruiseSeconds),span=cruiseSeconds+ramp;
+    if(elapsed<span){
+      if(elapsed<ramp)return start+rampDistance(elapsed,ramp);
+      const remaining=span-elapsed;
+      if(remaining<ramp)return stop-rampDistance(remaining,ramp);
+      return start+cruiseRate*(elapsed-ramp/2);
+    }
+    elapsed-=span;
+    if(elapsed<=arrivalHold)return stop;
+    elapsed-=arrivalHold;
+    start=stop;
+  }
+  return tMax;
+}
+function playbackTime(t){
+  // Invert the same clock for the scrubber. A visit button lands at hold start.
+  let lo=lead,hi=duration-endHold;
+  for(let i=0;i<44;i++){
+    const mid=(lo+hi)/2;
+    if(modelTime(mid)<t)lo=mid;else hi=mid;
+  }
+  return hi;
+}
 let cursor=0,previous=null,playing=false;
 function show(t){draw(t);$('seek').value=t;$('time').value=t.toFixed(5);}
 function play(state){playing=state;previous=null;$('play').textContent=state?'Pause':'Play';}

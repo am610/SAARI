@@ -1,0 +1,1680 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Saari’s Conjecture for Four Bodies · Proof Outline</title>
+<meta name="description" content="Interactive proof outline, 8-pillar proof tree, dependency DAG, informal blueprint, and 6,474-line Lean 4 formalization for the planar four-body Saari conjecture.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<style>
+/* Exact LEAP (weil-conjecture) design system: 1120px column, warm #f8f8f6 paper, 8 branch hues */
+:root {
+  color-scheme: light;
+  --bg: #f8f8f6;
+  --surface: #ffffff;
+  --surface-2: #f1f1ed;
+  --ink: #141619;
+  --ink-2: #3b4148;
+  --muted: #6b7178;
+  --line: #e3e2dc;
+  --line-2: #cfcec6;
+  --accent: #2a78d6;
+  --accent-ink: #1c5cab;
+  --accent-soft: #e3eefb;
+  --accent-2: #86b6ef;
+  --pos: #008300;
+  --pos-soft: #e6f4e6;
+  --warn: #c98500;
+  --warn-soft: #fff3d6;
+  --del-bg: #fdecec;
+  --del: #cf222e;
+  --c1: #2a78d6;
+  --c2: #14907c;
+  --c3: #7c4fd0;
+  --c4: #c8761f;
+  --c5: #c23f69;
+  --c6: #4f8a22;
+  --c7: #2b8fb8;
+  --c8: #a8841c;
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0f1214;
+    --surface: #171b1f;
+    --surface-2: #1e2328;
+    --ink: #e9ebee;
+    --ink-2: #b5bcc4;
+    --muted: #818a94;
+    --line: #272d33;
+    --line-2: #363d45;
+    --accent: #3987e5;
+    --accent-ink: #7db4f5;
+    --accent-soft: #14263d;
+    --accent-2: #2f66ad;
+    --pos: #3fb950;
+    --pos-soft: #12251a;
+    --warn: #d9a441;
+    --warn-soft: #2f2711;
+    --del-bg: #2a1416;
+    --del: #f85149;
+    --c1: #5a9be8;
+    --c2: #3cc4ab;
+    --c3: #a989ea;
+    --c4: #e7a053;
+    --c5: #e0708f;
+    --c6: #87bd52;
+    --c7: #63bde3;
+    --c8: #d6b54d;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0f1214;
+  --surface: #171b1f;
+  --surface-2: #1e2328;
+  --ink: #e9ebee;
+  --ink-2: #b5bcc4;
+  --muted: #818a94;
+  --line: #272d33;
+  --line-2: #363d45;
+  --accent: #3987e5;
+  --accent-ink: #7db4f5;
+  --accent-soft: #14263d;
+  --accent-2: #2f66ad;
+  --pos: #3fb950;
+  --pos-soft: #12251a;
+  --warn: #d9a441;
+  --warn-soft: #2f2711;
+  --del-bg: #2a1416;
+  --del: #f85149;
+  --c1: #5a9be8;
+  --c2: #3cc4ab;
+  --c3: #a989ea;
+  --c4: #e7a053;
+  --c5: #e0708f;
+  --c6: #87bd52;
+  --c7: #63bde3;
+  --c8: #d6b54d;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+a { color: var(--accent-ink); }
+code, .mono { font-family: var(--mono); }
+code { font-size: .88em; background: var(--surface-2); padding: 1px 5px; border-radius: 4px; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-inline: 20px; }
+
+/* Nav */
+.nav {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 20;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.nav .wrap { display: flex; align-items: center; gap: 20px; height: 58px; }
+.brand { font-weight: 800; font-size: 22px; letter-spacing: .04em; line-height: 1; text-decoration: none; color: var(--ink); }
+.nav nav { margin-left: auto; display: flex; gap: 18px; align-items: center; overflow-x: auto; }
+.nav nav a { color: var(--ink-2); text-decoration: none; font-size: 13px; white-space: nowrap; }
+.nav nav a:hover { color: var(--ink); }
+.nav nav a[aria-current="page"] { color: var(--ink); font-weight: 600; }
+.theme-btn {
+  border: 1px solid var(--line-2);
+  background: var(--surface);
+  border-radius: 999px;
+  padding: 3px 10px;
+  font: 500 10px/1.6 var(--mono);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  cursor: pointer;
+  white-space: nowrap;
+}
+@media (max-width: 640px) { .nav nav a.opt { display: none; } }
+
+.kicker { font: 500 11px/1.4 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 1px solid var(--line-2);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.btn:hover { border-color: var(--muted); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.inp { border: 1px solid var(--line-2); background: var(--surface); border-radius: 8px; padding: 6px 10px; font: 13px var(--sans); color: var(--ink); min-width: 0; }
+pre.lean { margin: 0; background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; padding: 12px; overflow-x: auto; font: 12.5px/1.55 var(--mono); color: var(--ink); }
+
+/* Dossier Header (Exact LEAP problem.html?id=weil-conjecture layout) */
+.page-head { padding-block: 40px 28px; }
+.page-body { padding-block: 8px 64px; }
+.crumbrow { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 18px; }
+.crumb { display: flex; gap: 8px; font-size: 13px; color: var(--muted); }
+.crumb a { color: var(--accent-ink); text-decoration: none; }
+.pager { display: flex; gap: 8px; }
+.pager .btn { padding: 5px 11px; font-size: 12.5px; }
+
+.dhead { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px; align-items: start; }
+@media (max-width: 760px) { .dhead { grid-template-columns: 1fr; } }
+h1.ph { font-size: clamp(28px, 4vw, 40px); line-height: 1.12; font-weight: 800; letter-spacing: -.02em; margin: 8px 0 6px; max-width: 24em; text-wrap: balance; }
+.dhead .dsub { color: var(--muted); font-size: 15px; margin: 4px 0 0; }
+.dbadges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.dstat { text-align: right; }
+@media (max-width: 760px) { .dstat { text-align: left; } }
+.dstat .loc { font: 600 34px/1 var(--mono); color: var(--accent-ink); font-variant-numeric: tabular-nums; }
+.dstat .lbl { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+.dbody { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 28px; margin-top: 22px; }
+@media (max-width: 860px) { .dbody { grid-template-columns: 1fr; } }
+.dbody .prob { min-width: 0; }
+.dbody .prob p { font-size: 15.5px; color: var(--ink); max-width: 66ch; margin: 0 0 12px; line-height: 1.65; }
+.stmt {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 10px;
+  padding: 16px 18px;
+  font: 500 14.5px/1.62 var(--mono);
+  color: var(--ink);
+  overflow-x: auto;
+  margin: 4px 0 14px;
+  white-space: pre-wrap;
+}
+.note { border: 1px solid var(--line); border-radius: 10px; background: var(--surface); padding: 12px 14px; margin: 0 0 10px; }
+.note h4 { font: 600 10.5px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--pos); margin: 0 0 6px; }
+.note p { margin: 0; font-size: 13.5px !important; color: var(--ink-2) !important; max-width: none !important; line-height: 1.55 !important; }
+
+.dside { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: 16px; align-self: start; min-width: 0; }
+.dside h4 { font: 500 10.5px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; }
+.dside .kv { margin-bottom: 14px; }
+.dside .btn { width: 100%; justify-content: center; margin-top: 6px; }
+.kv { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; font-size: 13px; margin: 0; }
+.kv dt { color: var(--muted); }
+.kv dd { margin: 0; font-family: var(--mono); font-size: 12px; color: var(--ink); overflow-wrap: break-word; }
+
+/* Badges */
+.badges { display: flex; flex-wrap: wrap; gap: 6px; }
+.bdg { font: 500 11px/1.6 var(--mono); padding: 0 7px; border-radius: 4px; background: var(--surface-2); color: var(--ink-2); border: 1px solid var(--line); white-space: nowrap; }
+.bdg.leaf { color: var(--pos); background: var(--pos-soft); border-color: transparent; }
+.bdg.ab { color: var(--del); background: var(--del-bg); border-color: transparent; }
+.bdg.sh { color: var(--warn); background: var(--warn-soft); border-color: transparent; }
+.bdg.acc { color: var(--accent-ink); background: var(--accent-soft); border-color: transparent; }
+
+/* Parts & Solution Tabs */
+.parts { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 0 0 14px; font-size: 12.5px; color: var(--muted); }
+.vtabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.vtab { border: 1px solid var(--line-2); background: var(--surface); border-radius: 8px; padding: 5px 12px; font-size: 12.5px; font-weight: 600; color: var(--ink-2); cursor: pointer; }
+.vtab[aria-selected="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+
+.stabs { display: flex; gap: 2px; border-bottom: 1px solid var(--line); margin: 0 0 18px; overflow-x: auto; overflow-y: hidden; }
+.stab { all: unset; cursor: pointer; padding: 10px 14px; font-size: 14px; font-weight: 600; color: var(--muted); border-bottom: 2px solid transparent; margin-bottom: -1px; white-space: nowrap; }
+.stab:hover { color: var(--ink); }
+.stab[aria-selected="true"] { color: var(--ink); border-color: var(--accent); }
+.stab .n { font: 500 11px var(--mono); color: var(--muted); margin-left: 6px; }
+
+/* Explorer Box */
+.xbox { position: relative; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); overflow: hidden; }
+.xbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 10px 12px; border-bottom: 1px solid var(--line); background: var(--surface-2); }
+.xbar label { font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 6px; cursor: pointer; user-select: none; }
+.xbar .inp { padding: 4px 8px; font-size: 12.5px; width: 210px; }
+.xbar .sp { flex: 1; }
+.xbar .tbtn { border: 1px solid var(--line-2); background: var(--surface); border-radius: 6px; padding: 4px 9px; font: 12px var(--sans); color: var(--ink-2); cursor: pointer; }
+.xbar .tbtn:hover { border-color: var(--muted); color: var(--ink); }
+.xstats { font: 500 11.5px var(--mono); color: var(--muted); padding: 8px 12px; border-bottom: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 4px 16px; font-variant-numeric: tabular-nums; }
+.xstats b { color: var(--ink); font-weight: 600; }
+
+.xmain { display: grid; grid-template-columns: minmax(0, 1fr) 340px; }
+@media (max-width: 720px) { .xmain { grid-template-columns: 1fr; } }
+.stage { position: relative; height: 640px; min-width: 0; border-right: 1px solid var(--line); overflow: hidden; }
+@media (max-width: 720px) { .stage { height: 480px; border-right: 0; border-bottom: 1px solid var(--line); } }
+.stage canvas#cv {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--line) 55%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--line) 55%, transparent) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+.stage .pane { position: absolute; inset: 0; overflow: auto; background: var(--surface); }
+
+.zoomctl { position: absolute; right: 10px; top: 10px; display: flex; flex-direction: column; gap: 4px; z-index: 3; }
+.zoomctl button, .dtools button { border: 1px solid var(--line-2); background: var(--surface); border-radius: 6px; cursor: pointer; color: var(--ink-2); }
+.zoomctl button { width: 30px; height: 30px; font: 600 14px var(--mono); }
+.dtools { position: absolute; left: 10px; top: 10px; z-index: 3; display: flex; gap: 6px; flex-wrap: wrap; }
+.dtools button { padding: 4px 9px; font: 12px var(--sans); }
+.dtools button:hover, .zoomctl button:hover { border-color: var(--muted); }
+#mini { position: absolute; right: 10px; bottom: 10px; width: 200px; height: 100px; border: 1px solid var(--line-2); border-radius: 8px; background: var(--surface); z-index: 3; cursor: pointer; touch-action: none; }
+@media (max-width: 640px) { #mini { display: none; } }
+.hint { position: absolute; left: 12px; bottom: 10px; font: 11px var(--mono); color: var(--muted); z-index: 3; pointer-events: none; background: color-mix(in srgb, var(--surface) 85%, transparent); padding: 2px 6px; border-radius: 4px; }
+
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; padding: 8px 12px; border-top: 1px solid var(--line); font-size: 12px; color: var(--ink-2); }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+.legend i.sq { border-radius: 3px; }
+
+/* Exact Weil-Conjectures Tree Outline (.ohead, .orow, .ig, .tg, .dot, .oc, .obar, .om) */
+.ohead {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  gap: 10px;
+  padding: 6px 12px;
+  font: 500 10px var(--mono);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--line);
+}
+.ohead span:first-child { flex: 1; }
+.orow { display: flex; align-items: stretch; gap: 6px; padding: 0 12px 0 4px; cursor: pointer; min-height: 40px; }
+.orow:hover { background: var(--surface-2); }
+.orow.sel { background: var(--accent-soft); }
+.orow .ig { width: 9px; margin-left: 7px; border-left: 1px solid var(--line-2); flex: none; }
+.orow .tg { all: unset; width: 18px; text-align: center; color: var(--muted); cursor: pointer; flex: none; align-self: center; font-size: 11px; }
+.orow .tg:hover { color: var(--ink); }
+.orow .tg[disabled] { visibility: hidden; }
+.orow .dot { width: 9px; height: 9px; border-radius: 50%; flex: none; align-self: center; }
+.orow .dot.comp { background: transparent !important; border: 2.5px solid; }
+.oc { display: flex; flex-direction: column; justify-content: center; min-width: 0; flex: 1; padding: 4px 0; }
+.oc .on { font: 600 12.5px/1.35 var(--mono); color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.oc .os { font: 11px/1.35 var(--mono); color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.orow.match .on { color: var(--warn); }
+.orow .bdg { align-self: center; }
+.obar { width: 64px; height: 6px; background: var(--surface-2); border-radius: 3px; flex: none; align-self: center; overflow: hidden; }
+.orow:hover .obar, .orow.sel .obar { background: var(--line); }
+.obar i { display: block; height: 100%; border-radius: 3px; }
+.orow .om { width: 146px; text-align: right; flex: none; align-self: center; font: 11.5px var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+@media (max-width: 640px) { .obar, .ohead .hb { display: none; } .orow .om { width: auto; } }
+
+/* Side Panel */
+.side { padding: 14px 16px; overflow: auto; max-height: 640px; min-width: 0; }
+@media (max-width: 720px) { .side { max-height: none; } }
+.side .nm { font: 600 13.5px/1.4 var(--mono); word-break: break-all; margin: 6px 0 8px; }
+.side h5 { font: 500 10.5px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 16px 0 6px; }
+.side pre.lean { font-size: 11.5px; padding: 10px; }
+pre.lean.wrap { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 260px; overflow: auto; }
+.peek-code { position: relative; max-height: 150px; overflow: hidden; border-radius: 8px; }
+.peek-code pre.lean { margin: 0; white-space: pre; overflow: hidden; }
+.peek-code::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 60px; background: linear-gradient(transparent, var(--surface)); }
+.side-act { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.side-act .btn { padding: 5px 10px; font-size: 12px; }
+.nlist { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.nlist button { all: unset; box-sizing: border-box; display: block; width: 100%; font: 12px/1.5 var(--mono); color: var(--accent-ink); cursor: pointer; padding: 2px 4px; border-radius: 4px; word-break: break-all; }
+.nlist button:hover { background: var(--surface-2); }
+
+/* Syntax Highlighting */
+.lk { color: var(--c3); }
+.lt { color: var(--c2); }
+.ly { color: var(--c4); }
+.ln { color: var(--c5); }
+.lc { color: var(--muted); font-style: italic; }
+.lself { font-weight: 700; color: var(--ink); }
+.ll { all: unset; color: var(--accent-ink); text-decoration: underline dotted; text-underline-offset: 3px; cursor: pointer; }
+.ll:hover { background: var(--accent-soft); }
+span.ll { cursor: default; }
+
+/* Full-Code Overlay Drawer (.cview) */
+.cview { position: absolute; left: 0; right: 0; bottom: 0; top: 94px; z-index: 6; display: flex; flex-direction: column; background: var(--surface); border-top: 1px solid var(--line); }
+.cv-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 10px 14px; border-bottom: 1px solid var(--line); background: var(--surface-2); }
+.cv-t { display: flex; flex-direction: column; min-width: 0; }
+.cv-t .nm { font: 600 14px var(--mono); word-break: break-all; }
+.cv-b { display: flex; gap: 6px; flex-wrap: wrap; }
+.cv-a { margin-left: auto; display: flex; gap: 6px; align-items: center; }
+.cv-a .btn { padding: 5px 10px; font-size: 12px; }
+.drawer-x { width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--line-2); background: var(--surface); color: var(--ink); font-size: 19px; line-height: 1; cursor: pointer; }
+.cv-body { flex: 1; overflow: auto; padding: 8px 0; font: 12.5px/1.6 var(--mono); color: var(--ink); }
+.cl { display: flex; min-width: max-content; }
+.cl i { flex: none; width: 56px; padding-right: 14px; text-align: right; color: var(--muted); opacity: .6; font-style: normal; user-select: none; font-variant-numeric: tabular-nums; }
+.cl > span { white-space: pre; padding-right: 16px; }
+.cl.hit { background: var(--accent-soft); }
+.cl .ll[data-n] { cursor: pointer; }
+
+/* Hover Card */
+.pop { position: fixed; z-index: 60; width: min(470px, calc(100vw - 24px)); background: var(--surface); border: 1px solid var(--line-2); border-radius: 12px; box-shadow: 0 18px 44px rgba(0,0,0,.22); padding: 12px 12px 10px; pointer-events: none; }
+.pop-h { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 8px; }
+.pop-n { font: 600 13px var(--mono); word-break: break-all; margin-right: 4px; }
+.pop-l { font: 500 10px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0 0 5px; }
+.pop pre.lean { font-size: 11.5px; padding: 10px; white-space: pre-wrap; overflow: hidden; }
+.pop-f2 { font: 11px var(--mono); color: var(--muted); margin-top: 8px; }
+
+/* Informal Proof & Lean Full Viewer */
+.doc-head { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: center; font-size: 12.5px; color: var(--muted); margin: 0 0 10px; }
+.prose { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: 10px 28px 26px; max-height: 820px; overflow: auto; font-size: 15px; line-height: 1.7; color: var(--ink); }
+.prose > * { max-width: 78ch; }
+.prose h1 { font-size: 24px; margin: 20px 0 12px; letter-spacing: -.015em; }
+.prose h2 { font-size: 19.5px; margin: 26px 0 10px; letter-spacing: -.01em; }
+.prose p, .prose li { color: var(--ink-2); }
+.prose blockquote { margin: 12px 0; padding: 6px 16px; border-left: 3px solid var(--accent); background: var(--surface-2); border-radius: 0 8px 8px 0; color: var(--ink-2); }
+.math-disp { background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; margin: 10px 0; font: 500 13.5px/1.6 var(--mono); color: var(--ink); overflow-x: auto; text-align: center; }
+.jchip { display: inline-flex; align-items: center; gap: 4px; font: 500 11.5px/1.5 var(--mono); padding: 1px 7px; border-radius: 5px; background: var(--accent-soft); color: var(--accent-ink); border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent); cursor: pointer; vertical-align: baseline; }
+.jchip:hover { border-color: var(--accent); }
+
+.lh { font-size: 15px; margin: 22px 0 8px; }
+.lh:first-child { margin-top: 0; }
+.lh span { font: 500 12px var(--mono); color: var(--muted); margin-left: 8px; }
+.proof-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 8px; font-size: 12.5px; color: var(--muted); }
+.proof-bar select { border: 1px solid var(--line-2); background: var(--surface); color: var(--ink); border-radius: 6px; padding: 4px 6px; font: 12px var(--mono); max-width: 100%; }
+.proof-bar .sp { flex: 1; }
+.code-view { position: relative; max-height: 72vh; overflow: auto; font: 12.5px/1.6 var(--mono); background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 8px 0; color: var(--ink); }
+
+footer { padding-block: 28px 48px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); }
+
+/* Embedded DAG/Outline mode (?embed=1 inside index.html) */
+html.embed body { overflow: hidden; background: transparent; }
+html.embed .nav, html.embed .page-head, html.embed #parts, html.embed .stabs, html.embed footer { display: none !important; }
+html.embed .page-body { padding: 0; }
+html.embed .wrap { max-width: none; padding: 0; }
+html.embed .xbox { height: 100vh; display: flex; flex-direction: column; border-radius: 12px; }
+html.embed .xmain { flex: 1; min-height: 0; grid-template-columns: minmax(0, 1fr) 298px; }
+html.embed .xmain > div { display: flex; flex-direction: column; min-height: 0; }
+html.embed .stage { flex: 1; height: auto; min-height: 0; }
+html.embed .side { height: 100%; max-height: none; }
+@media (max-width: 720px) {
+  html.embed body { overflow: auto; }
+  html.embed .xbox { height: auto; }
+  html.embed .xmain { grid-template-columns: 1fr; }
+  html.embed .stage { height: 460px; flex: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html">SAARI</a>
+    <nav aria-label="Site">
+      <a href="proof-outline.html" aria-current="page">Proof outline</a>
+      <a href="https://arxiv.org/pdf/2612.01111" target="_blank" rel="noopener">arXiv PDF ↗</a>
+      <a class="opt" href="deep-dive.html">Deep dive</a>
+      <a class="opt" href="animations/saari_proof_sieve.html">Sieve figure</a>
+      <a class="opt" href="https://github.com/am610/SAARI" target="_blank" rel="noopener">GitHub ↗</a>
+      <button class="theme-btn" id="themeBtn" type="button">Theme · light</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="page-head">
+  <div class="wrap">
+    <div class="crumbrow">
+      <nav class="crumb" aria-label="Breadcrumb">
+        <a href="index.html">The Impossible Dance</a>
+        <span>›</span>
+        <span>Saari’s Conjecture for Four Bodies</span>
+      </nav>
+      <div class="pager">
+        <a class="btn" href="index.html">← Overview</a>
+        <a class="btn" href="deep-dive.html">Technical Deep Dive →</a>
+      </div>
+    </div>
+
+    <div class="dhead">
+      <div>
+        <h1 class="ph">Saari’s Conjecture for Four Bodies</h1>
+        <p class="dsub">constant moment of inertia forces rigid rotation for four planar Newtonian masses</p>
+        <div class="dbadges">
+          <span class="bdg sh">★ open since 1969</span>
+          <span class="bdg">Celestial mechanics · Algebraic geometry</span>
+          <span class="bdg">Classic problems</span>
+          <span class="bdg acc">Mitra &amp; Cao · UIUC / NCSA</span>
+          <span class="bdg leaf">Lean 4 + Arb/CAS verified</span>
+        </div>
+      </div>
+      <div class="dstat">
+        <div class="loc" id="dLoc">~38.0K</div>
+        <div class="lbl" id="dLocL">lines of TeX &amp; Lean</div>
+      </div>
+    </div>
+
+    <div class="dbody">
+      <div class="prob">
+        <p>
+          In 1969, Donald Saari conjectured that every collision-free solution of the Newtonian <i>N</i>-body problem with constant center-of-mass polar moment of inertia must move as a rigid relative equilibrium. Moeckel settled the three-body case using BKK root bounds and computer algebra (2005, completed 2023), while the four-body problem remained open even for equal planar masses. Here we resolve the planar four-body conjecture for arbitrary positive masses by stratifying the complex Zariski closure of the six squared mutual distances across dimensions <i>d</i> &isin; {3, 2, 1, 0}, and establish a uniform single-instant derivative cutoff 14 &le; <i>N</i><sub>*</sub> &le; 2<sup>18</sup> &middot; 81<sup>17</sup>.
+        </p>
+        <div class="stmt">Let m₁, m₂, m₃, m₄ &gt; 0 be four Newtonian point masses moving without collision in the Euclidean plane ℝ² with center of mass c(t) and polar moment of inertia I(t) = ∑ᵢ mᵢ ‖qᵢ(t) − c(t)‖². If I(t) is constant, then qᵢ(t) − c(t) = R(ω t)(qᵢ(0) − c(0)) for a fixed nonzero frequency ω ≠ 0 and central configuration q(0). Moreover, there exists a least integer N_* ∈ [14, 2¹⁸ · 81¹⁷] such that I′(t₀) = … = I⁽ᴺ*⁾(t₀) = 0 at a single collision-free instant t₀ already forces relative equilibrium uniformly across all positive masses.</div>
+        <div class="note">
+          <h4>Verification Boundary · Lean 4.33.1 Kernel + Symbolic/Arb Certificates</h4>
+          <p>
+            <strong>Kernel-checked in Lean 4</strong> (<code>6,474</code> lines, <code>0 sorry</code>): analytical mechanics, similarity scaling, Sundman rigidity, <i>K</i> = <i>I U</i><sup>2</sup> &ge; 54, Hilbert Nullstellensatz <i>d</i> &le; 0 distance rigidity and global collinear rigidity for all <i>n</i> &ge; 2, square trajectory rigidity, 14-vertex <i>d</i> = 2 mass-equality forcing, <i>d</i> = 1 <i>r</i><sub>4</sub> sign contradiction, 17-variable polynomial jet flow, global &Ropf; gluing, and the <code>Nat.find</code> cutoff reduction. <strong>Manuscript &amp; CAS closure:</strong> <code>FourBodyPositiveDimClosure</code> and <code>FourBodyJetClosure</code> package the remaining <i>d</i> &isin; {1, 2, 3} complex algebraic-geometric and 160-bit FLINT Arb Krawczyk eliminations (<code>31,514</code> TeX lines + <code>144</code> verification scripts).
+          </p>
+        </div>
+      </div>
+
+      <aside class="dside">
+        <h4>Result</h4>
+        <dl class="kv">
+          <dt>Variant</dt><dd>all masses &gt; 0 (N = 4)</dd>
+          <dt>Lean 4</dt><dd>6,474 lines (0 sorry)</dd>
+          <dt>Manuscript</dt><dd>31,514 lines (main.tex)</dd>
+          <dt>Verifiers</dt><dd>112 Python/Arb · 32 .sing</dd>
+          <dt>Jet cutoff</dt><dd>14 ≤ N_* ≤ 2¹⁸ · 81¹⁷</dd>
+          <dt>Root</dt><dd>saari_planar_four_body</dd>
+          <dt>arXiv</dt><dd>2612.01111 (2026-12)</dd>
+          <dt>Hexagon</dt><dd>2612.00496v2</dd>
+        </dl>
+        <a class="btn primary" href="https://arxiv.org/abs/2612.01111" target="_blank" rel="noopener">Paper · arXiv:2612.01111 ↗</a>
+        <a class="btn" href="https://hexagonmath.org/2612.00496v2" target="_blank" rel="noopener">Hexagon Math · 2612.00496v2 ↗</a>
+        <a class="btn" href="lean/Saari/Spine.lean" download>Download the Lean spine</a>
+        <a class="btn" href="animations/proof_spine_sieve.pdf" download>Spine stratigraphy (PDF) ↓</a>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="page-body" id="sol">
+  <div class="wrap">
+    <div class="parts" id="parts">
+      <span class="mono">Part</span>
+      <div class="vtabs" role="tablist" aria-label="Part">
+        <button class="vtab" type="button" role="tab" data-part="blueprint" aria-selected="true">Full blueprint (8 pillars · Lean 4 + Manuscript + CAS)</button>
+        <button class="vtab" type="button" role="tab" data-part="lean" aria-selected="false">Lean 4 kernel only (246 declarations · 0 sorry)</button>
+      </div>
+    </div>
+
+    <div class="stabs" role="tablist" aria-label="Solution">
+      <button class="stab" role="tab" type="button" data-s="dag" aria-selected="true">Proof DAG<span class="n" id="nDag"></span></button>
+      <button class="stab" role="tab" type="button" data-s="informal" aria-selected="false">Informal proof</button>
+      <button class="stab" role="tab" type="button" data-s="lean" aria-selected="false">Lean proof</button>
+    </div>
+
+    <div id="sInformal" hidden>
+      <div class="doc-head">
+        <span class="mono">manuscript/main.tex</span>
+        <span>31,514 lines · 8 proof chapters</span>
+        <a href="https://arxiv.org/pdf/2612.01111" target="_blank" rel="noopener">Open arXiv preprint PDF ↗</a>
+        <a href="animations/proof_spine_sieve.pdf" target="_blank" rel="noopener">Open 1-page spine plate (PDF) ↗</a>
+      </div>
+      <article class="prose" id="informalArticle">
+        <h1>THE PLANAR FOUR-BODY SAARI CONJECTURE</h1>
+        <p><em>By Ayan Mitra and Phuong M. Cao · Architectural Proof Blueprint</em></p>
+
+        <h2>Contents</h2>
+        <ul>
+          <li><strong>1 Analytical mechanics and the squared-distance trap in &Copf;<sup>6</sup></strong> — <button type="button" class="jchip" data-jump="mechanics_and_zariski_trap">mechanics_and_zariski_trap</button></li>
+          <li><strong>2 Dimension <i>d</i> = 0: Hilbert’s Nullstellensatz and constant-distance rigidity</strong> — <button type="button" class="jchip" data-jump="dim_zero_distance_rigidity">dim_zero_distance_rigidity</button></li>
+          <li><strong>3 Dimension <i>d</i> = 3: Klein-four Gram squares and signed-potential conics</strong> — <button type="button" class="jchip" data-jump="no_dim_three_orbit_threefold">no_dim_three_orbit_threefold</button></li>
+          <li><strong>4 Dimension <i>d</i> = 2: Symplectic isotropy and the 14-vertex circular double cover</strong> — <button type="button" class="jchip" data-jump="no_dim_two_orbit_surface">no_dim_two_orbit_surface</button></li>
+          <li><strong>5 Dimension <i>d</i> = 1 (I): Equal-mass orbit curves across all degrees</strong> — <button type="button" class="jchip" data-jump="no_dim_one_equal_mass_curve">no_dim_one_equal_mass_curve</button></li>
+          <li><strong>6 Dimension <i>d</i> = 1 (II): Pole paths, doubled, equal-index, and triple masses</strong> — <button type="button" class="jchip" data-jump="no_dim_one_symmetric_mass_strata">no_dim_one_symmetric_mass_strata</button></li>
+          <li><strong>7 Dimension <i>d</i> = 1 (III): Distinct <i>J</i>-ties, single-repeated (<i>a,a,b,c</i>), and Arb grid</strong> — <button type="button" class="jchip" data-jump="no_dim_one_distinct_and_near_equal_masses">no_dim_one_distinct_and_near_equal_masses</button></li>
+          <li><strong>8 Global &Ropf; gluing and the uniform derivative cutoff <i>N</i><sub>*</sub></strong> — <button type="button" class="jchip" data-jump="global_gluing_and_uniform_jet_cutoff">global_gluing_and_uniform_jet_cutoff</button></li>
+        </ul>
+
+        <h2>1 Analytical mechanics and the squared-distance trap in &Copf;<sup>6</sup></h2>
+        <p>
+          <strong>(1.1)</strong> Absorbing <i>G</i> &gt; 0 into <i>m&prime;<sub>i</sub></i> = <i>G m<sub>i</sub></i> (<button type="button" class="jchip" data-jump="unit_gravity_reduction">unit_gravity_reduction</button>) and translating to the center-of-mass frame &Sigma;<sub><i>i</i>=1..4</sub> <i>m<sub>i</sub> z<sub>i</sub></i>(<i>t</i>) = 0 in &Ropf;<sup>2</sup> &simeq; &Copf; (<button type="button" class="jchip" data-jump="center_of_mass_reduction">center_of_mass_reduction</button>), differentiating <i>I</i>(<i>t</i>) = <i>I</i><sub>0</sub> twice via the Lagrange–Jacobi identity <i>I</i>&Prime; = 4<i>T</i> &minus; 2<i>U</i> locks kinetic and potential energy along the entire trajectory:
+        </p>
+        <div class="math-disp">2T(t) = U(t) = U₀ &gt; 0, &emsp; U′(t) = U″(t) = 0, &emsp; ‖zⱼ(t) − zᵢ(t)‖ ≥ (mᵢ mⱼ) / U₀</div>
+        <p>
+          <strong>(1.2)</strong> Minimizing rotating-frame kinetic energy &Sigma;<sub><i>i</i></sub> <i>m<sub>i</sub></i> &Vert;<i>w<sub>i</sub></i> &minus; <i>i&omega;z<sub>i</sub></i>&Vert;<sup>2</sup> = 2<i>T</i> &minus; 2<i>&omega;L</i> + <i>&omega;</i><sup>2</sup><i>I</i> &ge; 0 at <i>&omega;</i> = <i>L</i> / <i>I</i><sub>0</sub> gives Sundman’s inequality <i>J</i> := <i>U</i><sub>0</sub><i>L</i><sup>2</sup> &le; <i>I</i><sub>0</sub><i>U</i><sub>0</sub><sup>2</sup> =: <i>K</i>, with equality <i>J</i> = <i>K</i> if and only if <i>z<sub>i</sub></i>(<i>t</i>) = <i>e</i><sup><i>i&omega;t</i></sup><i>z<sub>i</sub></i>(0) (<button type="button" class="jchip" data-jump="relativeEquilibrium_of_J_eq_K">relativeEquilibrium_of_J_eq_K</button>). Mapping <i>t</i> &mapsto; <i>s</i>(<i>t</i>) = (&Vert;<i>z<sub>j</sub></i>(<i>t</i>) &minus; <i>z<sub>i</sub></i>(<i>t</i>)&Vert;<sup>2</sup>)<sub><i>i&lt;j</i></sub> &isin; &Copf;<sup>6</sup>, its Zariski closure <i>Z</i> lies on the Lagrange inertia hyperplane (<button type="button" class="jchip" data-jump="lagrangeInertiaMvPoly_mem_vanishingIdeal">lagrangeInertiaMvPoly_mem_vanishingIdeal</button>) and the planar 3&times;3 Cayley–Menger Gram cubic (<button type="button" class="jchip" data-jump="planarGramMvPoly_mem_vanishingIdeal">planarGramMvPoly_mem_vanishingIdeal</button>), and order-59 polynomial-jet rank bounds force dim<sub>&Copf;</sub> <i>Z</i> &le; 3.
+        </p>
+
+        <h2>2 Dimension <i>d</i> = 0: Hilbert’s Nullstellensatz and constant-distance rigidity</h2>
+        <p>
+          <strong>(2.1)</strong> When ringKrullDim(&Copf;[<i>s</i><sub>0</sub>, &hellip;, <i>s</i><sub>5</sub>] / <i>I</i>(<i>Z</i>)) &le; 0, every minimal prime over <i>I</i>(<i>Z</i>) is maximal, Noetherianity yields finitely many minimal primes, and Hilbert’s Nullstellensatz over &Copf; implies zeroLocus(<i>I</i>(<i>Z</i>)) &sube; &Copf;<sup>6</sup> is finite. Connectedness of (<i>a</i>, <i>b</i>) forces <i>s</i>(<i>t</i>) to be constant (<button type="button" class="jchip" data-jump="sqDistZariskiDim_le_zero_imp_constant_distances">sqDistZariskiDim_le_zero_imp_constant_distances</button>).
+        </p>
+        <p>
+          <strong>(2.2)</strong> Constant mutual distances lock every inner product &lang;<i>z<sub>i</sub></i>(<i>t</i>), <i>z<sub>j</sub></i>(<i>t</i>)&rang; via weighted Lagrange identities, saturating <i>J</i> = <i>K</i> unconditionally for all <i>n</i> &ge; 2 (<button type="button" class="jchip" data-jump="relativeEquilibrium_of_constant_distances">relativeEquilibrium_of_constant_distances</button>).
+        </p>
+
+        <h2>3 Dimension <i>d</i> = 3: Klein-four Gram squares and signed-potential conics</h2>
+        <p>
+          <strong>(3.1)</strong> On complementary edge sums <i>r<sub>j</sub></i> + <i>b<sub>j</sub></i> = <i>s<sub>j</sub></i> and products <i>r<sub>j</sub>b<sub>j</sub></i> = <i>s<sub>j</sub></i> / <i>C<sub>j</sub></i>, the Klein-four odd-cubic decomposition of the planar Gram determinant forces &Pi;<sub><i>j</i>=1..3</sub> <i>s<sub>j</sub></i>(<i>s<sub>j</sub></i> &minus; 4/<i>C<sub>j</sub></i>) = (8 <i>P</i><sub>even</sub> / (<i>s</i><sub>1</sub><i>s</i><sub>2</sub><i>s</i><sub>3</sub>))<sup>2</sup> (<button type="button" class="jchip" data-jump="planarGram_square_obstruction">planarGram_square_obstruction</button>). Smooth conic sections on signed-potential levels transport any 3D variety to a generic binary collision divisor <i>r<sub>ij</sub></i> = 0 (<button type="button" class="jchip" data-jump="no_dimension_three">no_dimension_three</button>), contradicting Newtonian force balance for <i>m<sub>i</sub></i> &gt; 0.
+        </p>
+
+        <h2>4 Dimension <i>d</i> = 2: Symplectic isotropy and the 14-vertex circular double cover</h2>
+        <p>
+          <strong>(4.1)</strong> On any 2D orbit surface <i>S</i>, Hamiltonian radical vanishing forces <i>&omega;</i>|<sub><i>S</i></sub> &equiv; 0 (<button type="button" class="jchip" data-jump="skewSymmetric_2D_eq_zero_of_kernel">skewSymmetric_2D_eq_zero_of_kernel</button>). Connectedness of the ample (1,1) pairing divisor on the 14-vertex circular double cover forces all three double-pair orthogonality relations simultaneously:
+        </p>
+        <div class="math-disp">m₁ m₄ = m₂ m₃, &emsp; m₁ m₃ = m₂ m₄, &emsp; m₁ m₂ = m₃ m₄ &emsp;⇒&emsp; m₁ = m₂ = m₃ = m₄</div>
+        <p>
+          (<button type="button" class="jchip" data-jump="seven_point_divisor_forces_equal_masses">seven_point_divisor_forces_equal_masses</button>), and equal-mass orbit surfaces fail Puiseux balance at the fixed double-pair boundary (<button type="button" class="jchip" data-jump="no_equal_mass_orbit_surface">no_equal_mass_orbit_surface</button>).
+        </p>
+
+        <h2>5–7 Dimension <i>d</i> = 1: Closing all eight algebraic curve strata</h2>
+        <blockquote>
+          Nearly three-quarters of the proof eliminates 1D algebraic orbit curves across every pole configuration and mass partition: equal masses via <i>K</i> &ge; 54 (<button type="button" class="jchip" data-jump="equal_mass_K_ge_54">equal_mass_K_ge_54</button>), square rigidity (<button type="button" class="jchip" data-jump="constant_inertia_through_square_is_relative_equilibrium">constant_inertia_through_square_is_relative_equilibrium</button>), char-0 CRT resultants, and the all-degree 4th-order <i>r</i><sub>4</sub> sign flip (<button type="button" class="jchip" data-jump="equal_mass_curve_r4_contradiction_from_indices">equal_mass_curve_r4_contradiction_from_indices</button>); doubled, equal-index, and triple masses via matched-binary Laurent series and 12 Singular Gröbner eliminations (<button type="button" class="jchip" data-jump="doubled_mass_saari">doubled_mass_saari</button>, <button type="button" class="jchip" data-jump="triple_mass_saari">triple_mass_saari</button>); and generic distinct / single-repeated / near-equal masses via three-partition <i>J</i>-ties, <code>ArbJet1</code> monotonicity, and 256 Krawczyk boxes (<button type="button" class="jchip" data-jump="near_equal_unequal_index">near_equal_unequal_index</button>).
+        </blockquote>
+
+        <h2>8 Global &Ropf; gluing and the uniform derivative cutoff <i>N</i><sub>*</sub></h2>
+        <p>
+          <strong>(8.1)</strong> Overlapping open intervals (&minus;<i>R</i>, <i>R</i>) glue to lock a single frequency <i>&omega;</i> &ne; 0 and uniform COM velocity across all <i>t</i> &isin; &Ropf; (<button type="button" class="jchip" data-jump="saariConjecturePlanar_imp_global">saariConjecturePlanar_imp_global</button>). Combining polynomial-flow Noetherian multiplicity <i>N</i> &le; 2<sup>18</sup> &middot; 81<sup>17</sup> (<button type="button" class="jchip" data-jump="finite_inertia_order">finite_inertia_order</button>) with the 160-bit Arb Krawczyk order-13 non-equilibrium witness (<button type="button" class="jchip" data-jump="inertia_jet_witness">inertia_jet_witness</button>) yields 14 &le; <i>N</i><sub>*</sub> &le; 2<sup>18</sup> &middot; 81<sup>17</sup> (<button type="button" class="jchip" data-jump="saari_uniform_jet_cutoff_of_positive_dim">saari_uniform_jet_cutoff_of_positive_dim</button>).
+        </p>
+      </article>
+    </div>
+
+    <div id="sLean" hidden></div>
+
+    <div id="sDag">
+      <div class="xbox">
+        <div class="xbar">
+          <div class="vtabs" role="tablist" aria-label="DAG view">
+            <button class="vtab" type="button" role="tab" data-v="dag" aria-selected="false">DAG</button>
+            <button class="vtab" type="button" role="tab" data-v="outline" aria-selected="true">Outline</button>
+          </div>
+          <input class="inp" id="nsearch" type="search" placeholder="Find lemma by name" aria-label="Find lemma by name">
+          <span id="nfound" class="mono" style="font-size:11.5px;color:var(--muted)"></span>
+          <button type="button" class="tbtn" id="bExpand2">Expand 2 levels</button>
+          <button type="button" class="tbtn" id="bCollapse1">Pillars only</button>
+          <span class="sp"></span>
+          <label id="auxWrap"><input type="checkbox" id="auxChk"> Auxiliary &amp; pilot checks</label>
+        </div>
+        <div class="xstats" id="xstats"></div>
+        <div class="cview" id="cview" hidden>
+          <header class="cv-head" id="cvHead"></header>
+          <div class="cv-body" id="cvBody"></div>
+        </div>
+        <div class="xmain">
+          <div>
+            <div class="stage" id="stage">
+              <canvas id="cv" hidden aria-label="Proof DAG"></canvas>
+              <div class="dtools" id="dtools" hidden>
+                <button type="button" id="bFold">Fold to depth 2</button>
+                <button type="button" id="bUnfold">Unfold all</button>
+              </div>
+              <div class="zoomctl" id="zoomctl" hidden>
+                <button type="button" data-z="in" aria-label="Zoom in">+</button>
+                <button type="button" data-z="out" aria-label="Zoom out">−</button>
+                <button type="button" data-z="fit" aria-label="Fit to view">⤢</button>
+              </div>
+              <canvas id="mini" hidden aria-label="Minimap"></canvas>
+              <div class="hint" id="hint" hidden>Drag to pan · Ctrl/⌘ + scroll to zoom · double-click to fold</div>
+              <div class="pane" id="outlinePane" role="tree" aria-label="Proof outline"></div>
+            </div>
+            <div class="legend" id="legend"></div>
+          </div>
+          <aside class="side" id="side" aria-live="polite"></aside>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    The Impossible Dance · Saari’s Conjecture for Four Bodies in the Plane (arXiv:2612.01111) · Ayan Mitra &amp; Phuong M. Cao · Built from <code>lean/Saari/*.lean</code>, <code>manuscript/main.tex</code>, and <code>animations/proof_graph.json</code>.
+  </div>
+</footer>
+
+<div class="pop" id="pop" hidden></div>
+
+<script src="animations/proof_outline_data.js"></script>
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const fmt = n => Number(n || 0).toLocaleString("en-US");
+  const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const ease = u => u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+
+  /* ---------- Theme (exact LEAP light / dark / auto cycle) ---------- */
+  const initParams = new URLSearchParams(location.search);
+  const EMBED = initParams.has("embed");
+  if (EMBED) document.documentElement.classList.add("embed");
+  const themeBtn = $("#themeBtn");
+  let themeMode = initParams.get("theme") || "light";
+  if (!initParams.get("theme")) {
+    try { themeMode = localStorage.getItem("saari-leap-theme") || "light"; } catch (e) {}
+  }
+  let TK = {};
+  function readTokens() {
+    const cs = getComputedStyle(document.documentElement);
+    ["bg","surface","surface-2","ink","ink-2","muted","line","line-2","accent","accent-ink","accent-soft","accent-2","warn","warn-soft","del","del-bg","pos","pos-soft","c1","c2","c3","c4","c5","c6","c7","c8"].forEach(k => {
+      TK[k] = cs.getPropertyValue("--" + k).trim();
+    });
+  }
+  const isDark = () => parseInt((TK.bg || "#fff").replace("#", "").slice(0, 2), 16) < 100;
+
+  /* ---------- Hydrate Data Bundle ---------- */
+  const DATA = window.SAARI_OUTLINE_DATA;
+  const modLines = new Map();
+  DATA.lean_modules.forEach(m => modLines.set(m.file, m.source.split("\n")));
+
+  function hydrateRawNodes(raw) {
+    raw.nodes.forEach(n => {
+      if (n.engine === "lean" && !n.code && n.file && modLines.has(n.file)) {
+        const lines = modLines.get(n.file);
+        const full = lines.slice(n.start_line - 1, n.end_line).join("\n");
+        n.code = full;
+        n.statement = full.split("\n").slice(0, n.stmt_lines || 6).join("\n");
+      } else if (!n.code && n.statement) {
+        n.code = n.body ? `${n.statement}\n\n${n.body}` : n.statement;
+      }
+    });
+  }
+  hydrateRawNodes(DATA.blueprint_dag);
+  hydrateRawNodes(DATA.lean_dag);
+
+  /* ---------- Build Enriched LEAP DAG Model (Same-Pillar Spanning Tree + Top-Level Colors) ---------- */
+  function buildDag(raw, includeAux) {
+    const allowed = i => i === raw.root || includeAux || !raw.nodes[i].aux;
+    const nodes = raw.nodes.map((r, i) => ({
+      ...r,
+      i,
+      parents: [],
+      children: [],
+      tk: [],
+      tp: null,
+      depth: -1,
+      br: -1,
+      sc: 1,
+      sl: r.lines || 1,
+      kind: "leaf",
+    }));
+
+    for (let i = 0; i < nodes.length; i++) {
+      if (!allowed(i)) continue;
+      for (const cIdx of raw.nodes[i].children || []) {
+        if (cIdx !== i && nodes[cIdx] && allowed(cIdx)) {
+          nodes[i].children.push(nodes[cIdx]);
+          nodes[cIdx].parents.push(nodes[i]);
+        }
+      }
+    }
+
+    // Spanning tree BFS from root, preferring same-pillar parents first so each top-level pillar keeps its stratum intact
+    const root = nodes[raw.root];
+    root.depth = 0;
+    root.br = -1;
+    const q = [root];
+    const pre = [];
+
+    while (q.length) {
+      const u = q.shift();
+      pre.push(u);
+      // Order children so same-pillar children claim tree-parent first
+      const sortedKids = [...u.children].sort((a, b) => {
+        const sa = (u === root || a.pillar === u.pillar) ? 0 : 1;
+        const sb = (u === root || b.pillar === u.pillar) ? 0 : 1;
+        return sa - sb;
+      });
+      for (const v of sortedKids) {
+        if (v.depth === -1 && (u === root || v.pillar === undefined || u.pillar === undefined || v.pillar === u.pillar)) {
+          v.depth = u.depth + 1;
+          v.tp = u;
+          v.br = u === root ? u.tk.length : u.br;
+          u.tk.push(v);
+          q.push(v);
+        }
+      }
+    }
+    // Second pass for any node only reachable across pillars (e.g. in lean_dag where pillar is unset)
+    const q2 = [...pre];
+    while (q2.length) {
+      const u = q2.shift();
+      for (const v of u.children) {
+        if (v.depth === -1) {
+          v.depth = u.depth + 1;
+          v.tp = u;
+          v.br = u === root ? u.tk.length : u.br;
+          u.tk.push(v);
+          pre.push(v);
+          q2.push(v);
+        }
+      }
+    }
+
+    // Recompute pre-order DFS walk & bottom-up subtree counts (exact LEAP common.js L190-198)
+    const dfs = [];
+    const st = [root];
+    while (st.length) {
+      const n = st.pop();
+      dfs.push(n);
+      for (let j = n.tk.length - 1; j >= 0; j--) {
+        const c = n.tk[j];
+        c.depth = n.depth + 1;
+        c.br = n === root ? j : n.br;
+        st.push(c);
+      }
+    }
+
+    for (let j = dfs.length - 1; j >= 0; j--) {
+      const n = dfs[j];
+      let sc = 1, sl = n.lines || 1, md = n.depth;
+      for (const c of n.tk) {
+        sc += c.sc;
+        sl += c.sl;
+        md = Math.max(md, c.md);
+      }
+      n.sc = sc;
+      n.sl = sl;
+      n.md = md;
+      n.kind = n.tk.length ? "composite" : "leaf";
+    }
+
+    const byName = new Map();
+    for (const n of dfs) {
+      byName.set(n.name, n);
+      const short = n.name.split(".").pop();
+      if (!byName.has(short)) byName.set(short, n);
+    }
+
+    return {
+      root,
+      nodes: dfs,
+      byI: nodes,
+      byName,
+      stats: {
+        lemmas: dfs.length,
+        leaves: dfs.filter(n => n.kind === "leaf").length,
+        shared: dfs.filter(n => n.parents.length > 1).length,
+        lean: dfs.filter(n => n.engine === "lean").length,
+        depth: root.md,
+        lines: root.sl,
+      }
+    };
+  }
+
+  /* Branch colors: exact LEAP common.js L202 — root is grey, each top-level child of root owns one hue c1..c8 */
+  const branchColor = n => n.br < 0 ? TK.muted : TK["c" + (n.br % 8 + 1)];
+  const branchVar = n => n.br < 0 ? "var(--muted)" : `var(--c${n.br % 8 + 1})`;
+  const pathTo = n => { const p = []; for (let c = n; c; c = c.tp) p.unshift(c); return p; };
+
+  /* ---------- Explorer State ---------- */
+  const S = {
+    part: "blueprint",
+    tab: "dag",
+    view: "outline", // Default to Weil-conjectures Outline tree!
+    showAux: false,
+    dag: null,
+    sel: null,
+    matches: new Set(),
+    mlist: [],
+    mi: 0,
+  };
+  const nodeAt = i => S.dag.byI[+i];
+  const popCache = new Map();
+  const expanded = new Set();
+
+  /* ---------- Syntax Highlighting ---------- */
+  const KW = new Set("import namespace open scoped section end variable noncomputable private protected theorem lemma def abbrev structure certificate where by have exact obtain intro intros fun calc show from at with using refine apply rcases rintro constructor use cases induction let if then else match do return rfl sorry classical ∀ ∃".split(" "));
+  const TAC = new Set("simp simp_all simpa simp_rw omega norm_num linarith nlinarith ring ring_nf linear_combination decide positivity aesop ext funext field_simp rw gcongr exact_mod_cast push_cast trivial only fin_cases contrapose by_contra by_cases".split(" "));
+
+  function hl(code, links, self) {
+    const re = /(--[^\n]*|#[^\n]*|%[^\n]*|\/\/[^\n]*)|([A-Za-z_][A-Za-z0-9_.'₀-₉]*)|(\d+)|([ℕℤℝℚℂℙ])|([\s\S])/gu;
+    let out = "", m;
+    while ((m = re.exec(code || ""))) {
+      if (m[1]) out += `<span class="lc">${esc(m[1])}</span>`;
+      else if (m[2]) {
+        const w = m[2];
+        const target = S.dag ? S.dag.byName.get(w) : null;
+        if (w === self) out += `<span class="lself">${esc(w)}</span>`;
+        else if (target && links) out += links === "span" ? `<span class="ll" data-n="${target.i}">${esc(w)}</span>` : `<button type="button" class="ll" data-n="${target.i}">${esc(w)}</button>`;
+        else if (KW.has(w)) out += `<span class="lk">${esc(w)}</span>`;
+        else if (TAC.has(w)) out += `<span class="lt">${esc(w)}</span>`;
+        else if (/^[A-Z]/.test(w)) out += `<span class="ly">${esc(w)}</span>`;
+        else out += esc(w);
+      } else if (m[3]) out += `<span class="ln">${m[3]}</span>`;
+      else if (m[4]) out += `<span class="ly">${m[4]}</span>`;
+      else out += esc(m[5]);
+    }
+    return out;
+  }
+
+  const codeOf = n => n.code || n.statement || `theorem ${n.name}`;
+  const stmtOf = n => n.statement || codeOf(n).split(/:=\s*by\b/)[0];
+  const bodyLinesOf = n => {
+    const c = codeOf(n).split("\n");
+    const s = stmtOf(n).split("\n");
+    const rest = c.slice(s.length).filter((ln, idx) => idx > 0 || ln.trim() !== "");
+    return rest.length ? rest : c;
+  };
+  function numbered(code, self, links = "span") {
+    return code.split("\n").map((l, i) => `<div class="cl"><i>${i + 1}</i><span>${hl(l, links, self) || " "}</span></div>`).join("");
+  }
+
+  function badges(n) {
+    const k = n.kind === "leaf" ? '<span class="bdg leaf">closed directly</span>' : '<span class="bdg">decomposed</span>';
+    const eng = n.engine === "lean" ? '<span class="bdg leaf">verified in Lean</span>'
+      : n.engine === "arb" ? '<span class="bdg acc">160-bit FLINT Arb</span>'
+      : n.engine === "sing" ? '<span class="bdg sh">Singular CAS</span>'
+      : n.engine === "py" ? '<span class="bdg acc">Python verifier</span>'
+      : '<span class="bdg">manuscript §</span>';
+    const sh = n.parents.length > 1 ? `<span class="bdg sh">shared · used by ${n.parents.length}</span>` : "";
+    return k + eng + sh;
+  }
+
+  /* ---------- Hover Card (#pop) ---------- */
+  const pop = $("#pop");
+  let popFor = null;
+  function popHTML(n) {
+    if (popCache.has(n.i)) return popCache.get(n.i);
+    const lines = stmtOf(n).split("\n"), MAX = 10;
+    const st = lines.length > MAX ? lines.slice(0, MAX).join("\n") + "\n  …" : lines.join("\n");
+    const meta = n.kind === "leaf" ? `${fmt(n.lines)} lines` : `${fmt(n.sc - 1)} lemmas below`;
+    const h = `<div class="pop-h"><span class="pop-n">${esc(n.name)}</span>${badges(n)}<span class="bdg">depth ${n.depth}</span><span class="bdg">${meta}</span></div>
+      <div class="pop-l">Statement</div><pre class="lean">${hl(st, false, n.name)}</pre>
+      <div class="pop-f2">Click to select · ${fmt(n.lines)} lines in ${esc(n.file || "source")}</div>`;
+    popCache.set(n.i, h);
+    return h;
+  }
+  function showPop(n, cx, cy) {
+    if (!n) return hidePop();
+    if (popFor !== n) { pop.innerHTML = popHTML(n); popFor = n; }
+    pop.hidden = false;
+    const w = pop.offsetWidth, h = pop.offsetHeight, vw = innerWidth, vh = innerHeight;
+    let x = cx + 18, y = cy + 18;
+    if (x + w > vw - 8) x = cx - w - 18;
+    if (x < 8) x = 8;
+    if (y + h > vh - 8) y = cy - h - 14;
+    if (y < 8) y = Math.max(8, vh - h - 8);
+    pop.style.left = x + "px";
+    pop.style.top = y + "px";
+  }
+  function hidePop() { pop.hidden = true; popFor = null; }
+
+  const stage = $("#stage");
+  $("#outlinePane").addEventListener("pointermove", e => {
+    if (e.pointerType === "touch") return;
+    const g = e.target.closest("[data-n]");
+    if (g && S.dag) showPop(nodeAt(g.dataset.n), e.clientX, e.clientY);
+    else hidePop();
+  });
+  stage.addEventListener("pointerleave", hidePop);
+  addEventListener("scroll", hidePop, { passive: true });
+
+  /* ---------- Full Lean 4 Proof Tab (#sLean — exact LEAP renderLean style) ---------- */
+  let proofIndex = new Map();
+  let curLeanMod = "all";
+  function renderLeanTab() {
+    const box = $("#sLean");
+    const mods = DATA.lean_modules;
+    const stmtMod = mods.find(m => m.file.endsWith("Definitions.lean"));
+    const spineMod = mods.find(m => m.file.endsWith("Spine.lean"));
+    const heroStmt = [
+      "-- lean/Saari/Definitions.lean & lean/Saari/Spine.lean",
+      "def SaariConjecturePlanarGlobal (n : ℕ) : Prop :=",
+      "  ∀ (G : ℝ) (m : Fin n → ℝ) (q v : ℝ → Fin n → Plane),",
+      "    IsNewtonianSolutionGlobal G m q v → HasConstantMomentOfInertiaGlobal m q →",
+      "    IsRelativeEquilibriumGlobal m q v",
+      "",
+      "theorem saari_planar_four_body_global_of_positive_dim",
+      "    (hPos : FourBodyPositiveDimClosure) : SaariConjecturePlanarGlobal 4",
+      "",
+      "theorem saari_uniform_jet_cutoff_of_positive_dim",
+      "    (hPos : FourBodyPositiveDimClosure) (hJet : FourBodyJetClosure) :",
+      "    SaariUniformJetCutoffFourBody"
+    ].join("\n");
+
+    const activeMods = curLeanMod === "all" ? mods : mods.filter(m => m.file === curLeanMod);
+    const combinedLines = [];
+    proofIndex = new Map();
+    for (const m of activeMods) {
+      combinedLines.push(`-- ====================================================================`);
+      combinedLines.push(`-- Module: ${m.module} (${m.file} · ${m.lines} lines)`);
+      combinedLines.push(`-- ====================================================================`);
+      const mls = m.source.split("\n");
+      mls.forEach(ln => {
+        const idx = combinedLines.length;
+        combinedLines.push(ln);
+        const match = ln.match(/^(?:noncomputable\s+)?(?:private\s+|protected\s+)?(?:theorem|lemma|def|abbrev|structure)\s+([^\s(:{\[]+)/);
+        if (match && !proofIndex.has(match[1])) {
+          proofIndex.set(match[1], idx);
+          const short = match[1].split(".").pop();
+          if (!proofIndex.has(short)) proofIndex.set(short, idx);
+        }
+      });
+      combinedLines.push("");
+    }
+
+    const modOpts = `<option value="all"${curLeanMod === "all" ? " selected" : ""}>All 8 Lean files (6,474 lines)</option>` +
+      mods.map(m => `<option value="${esc(m.file)}"${curLeanMod === m.file ? " selected" : ""}>${esc(m.module)} (${m.lines} lines)</option>`).join("");
+    const jumpOpts = [...proofIndex.keys()].filter(k => !k.includes(".") || proofIndex.size < 300).map(k => `<option value="${esc(k)}">${esc(k)}</option>`).join("");
+
+    box.innerHTML = `<h4 class="lh">The statement</h4><pre class="lean">${hl(heroStmt, false, "")}</pre>
+      <h4 class="lh">The verified Lean 4 suite <span>6,474 lines · 245 declarations · 0 sorry</span></h4>
+      <div class="proof-bar">
+        <label class="mono" for="modPick">File</label>
+        <select id="modPick">${modOpts}</select>
+        <label class="mono" for="jump">Jump to</label>
+        <select id="jump"><option value="">a declaration…</option>${jumpOpts}</select>
+        <span class="sp"></span>
+        <a class="btn" href="lean/Saari/Spine.lean" download>Download Spine.lean</a>
+      </div>
+      <div class="code-view" id="proofView"></div>`;
+
+    const view = $("#proofView");
+    let i = 0;
+    const CH = 900;
+    const pump = () => {
+      const end = Math.min(combinedLines.length, i + CH);
+      let html = "";
+      for (; i < end; i++) {
+        html += `<div class="cl" id="L${i + 1}"><i>${i + 1}</i><span>${hl(combinedLines[i], "span", "") || " "}</span></div>`;
+      }
+      view.insertAdjacentHTML("beforeend", html);
+      if (i < combinedLines.length) requestAnimationFrame(pump);
+      else if (pendingFind) { const target = pendingFind; pendingFind = null; findInProof(target); }
+    };
+    pump();
+
+    $("#modPick").addEventListener("change", e => { curLeanMod = e.target.value; renderLeanTab(); });
+    $("#jump").addEventListener("change", e => { if (e.target.value) findInProof(e.target.value); });
+  }
+
+  let pendingFind = null;
+  function findInProof(name) {
+    if (EMBED) {
+      window.open(`proof-outline.html?find=${encodeURIComponent(name)}#lean`, "_blank", "noopener");
+      return;
+    }
+    if (curLeanMod !== "all" && (!proofIndex || !proofIndex.has(name))) {
+      curLeanMod = "all";
+      pendingFind = name;
+      renderLeanTab();
+      setSTab("lean");
+      return;
+    }
+    if (!proofIndex || !proofIndex.has(name)) return;
+    closeCode();
+    setSTab("lean");
+    const line = proofIndex.get(name) + 1;
+    const el = document.getElementById("L" + line);
+    if (!el) { pendingFind = name; return; }
+    const view = $("#proofView");
+    view.querySelectorAll(".cl.hit").forEach(x => x.classList.remove("hit"));
+    for (let k = line; k < line + 600; k++) {
+      const r = document.getElementById("L" + k);
+      if (!r) break;
+      const t = r.querySelector("span").textContent;
+      if (k > line && t.trim() && !/^\s/.test(t) && !/^(by\b|:=|\||where\b)/.test(t)) break;
+      r.classList.add("hit");
+    }
+    view.scrollTop = el.offsetTop - 16;
+    $("#sLean").scrollIntoView({ block: "start", behavior: reduced() ? "auto" : "smooth" });
+    const j = $("#jump");
+    if (j) j.value = name;
+  }
+
+  $("#sLean").addEventListener("click", e => {
+    const l = e.target.closest(".ll[data-n]");
+    if (l && S.dag) { setSTab("dag"); select(nodeAt(l.dataset.n)); }
+  });
+
+  /* ---------- Right Side Panel (exact Weil-conjectures #side layout) ---------- */
+  const nodeBtn = n => `<li><button type="button" data-n="${n.i}">${esc(n.name)}</button></li>`;
+  function renderSide() {
+    const n = S.sel;
+    if (!n || !S.dag) return;
+    const ch = n.children;
+    const path = pathTo(n);
+    const body = bodyLinesOf(n);
+    const kindWord = n.kind === "leaf" ? "Proof" : "Sketch";
+    const kicker = n === S.dag.root ? "Root theorem" : n.depth === 1 ? `Pillar ${n.br + 1} of ${S.dag.root.tk.length}` : "Lemma";
+    const canFindLean = n.engine === "lean" && n.id !== "blueprint:root" && n.id !== "lean:root";
+
+    $("#side").innerHTML = `
+      <div class="kicker">${kicker}</div>
+      <div class="nm">${esc(n.name)}</div>
+      <div class="badges">${badges(n)}</div>
+      ${n.doc ? `<p style="font-size:13px;color:var(--ink-2);line-height:1.55;margin:8px 0 0">${esc(n.doc)}</p>` : ""}
+      <h5>Statement</h5>
+      <pre class="lean wrap">${hl(stmtOf(n), true, n.name)}</pre>
+      <h5>${kindWord} · ${fmt(n.lines)} lines${n.kind === "composite" ? ` · uses ${ch.length} lemmas` : ""}</h5>
+      <div class="peek-code"><pre class="lean">${hl(body.slice(0, 9).join("\n"), true, n.name)}</pre></div>
+      <div class="side-act">
+        <button type="button" class="btn primary" id="readCode">Read the full code</button>
+        ${canFindLean ? `<button type="button" class="btn" id="findProof">Find in the full proof</button>` : ""}
+      </div>
+      <h5>Numbers</h5>
+      <dl class="kv">
+        <dt>Depth</dt><dd>${n.depth}</dd>
+        <dt>${kindWord} lines</dt><dd>${fmt(n.lines)}</dd>
+        ${n.kind === "composite" ? `<dt>Lemmas below</dt><dd>${fmt(n.sc - 1)}</dd><dt>Lines below</dt><dd>${fmt(n.sl)}</dd>` : ""}
+        ${n.file ? `<dt>Source</dt><dd>${esc(n.file)}${n.start_line ? `:${n.start_line}` : ""}</dd>` : ""}
+      </dl>
+      ${path.length > 1 ? `<h5>Path from root</h5><ul class="nlist">${path.slice(0, -1).map(nodeBtn).join("")}</ul>` : ""}
+      ${ch.length ? `<h5>Needs (${ch.length})</h5><ul class="nlist">${ch.slice(0, 32).map(nodeBtn).join("")}</ul>` : ""}
+      ${n.parents.length > 1 ? `<h5>Used by (${n.parents.length})</h5><ul class="nlist">${n.parents.map(nodeBtn).join("")}</ul>` : ""}`;
+    if (cview.open) openCode(n);
+  }
+
+  $("#side").addEventListener("click", e => {
+    if (e.target.closest("#readCode")) return openCode(S.sel);
+    if (e.target.closest("#findProof")) return findInProof(S.sel.name);
+    const b = e.target.closest("[data-n]");
+    if (b) select(nodeAt(b.dataset.n));
+  });
+
+  /* ---------- Full-Code Overlay Viewer (#cview) ---------- */
+  const cview = { open: false };
+  function openCode(n) {
+    const v = $("#cview");
+    cview.open = true;
+    v.hidden = false;
+    const canFindLean = n.engine === "lean" && n.id !== "blueprint:root" && n.id !== "lean:root";
+    $("#cvHead").innerHTML = `<div class="cv-t"><span class="kicker">${n.kind === "leaf" ? "Proof" : "Sketch"} · ${fmt(codeOf(n).split("\n").length)} lines · ${esc(n.file || "")}</span><span class="nm">${esc(n.name)}</span></div>
+      <div class="cv-b">${badges(n)}</div>
+      <div class="cv-a">${canFindLean ? '<button type="button" class="btn" data-cv="find">Find in the full proof</button>' : ""}<button type="button" class="btn" data-cv="copy">Copy</button><button type="button" class="drawer-x" data-cv="close" aria-label="Close code">×</button></div>`;
+    $("#cvBody").innerHTML = numbered(codeOf(n), n.name);
+    $("#cvBody").scrollTop = 0;
+  }
+  function closeCode() { cview.open = false; $("#cview").hidden = true; }
+  $("#cview").addEventListener("click", async e => {
+    const b = e.target.closest("[data-cv]");
+    if (b && b.dataset.cv === "close") return closeCode();
+    if (b && b.dataset.cv === "find") return findInProof(S.sel.name);
+    if (b && b.dataset.cv === "copy") {
+      try { await navigator.clipboard.writeText(codeOf(S.sel)); b.textContent = "Copied"; } catch (err) { b.textContent = "Copy failed"; }
+      setTimeout(() => b.textContent = "Copy", 1400);
+      return;
+    }
+    const l = e.target.closest(".ll[data-n]");
+    if (l) select(nodeAt(l.dataset.n));
+  });
+  addEventListener("keydown", e => { if (e.key === "Escape" && cview.open) closeCode(); });
+
+  /* ---------- Weil-Conjectures Outline Tree (#outlinePane — exact problem.js L460-490) ---------- */
+  function expandPath(n) { if (!n) return; pathTo(n).forEach(p => expanded.add(p.i)); }
+  function seedDefaultOutlineExpansion() {
+    expanded.clear();
+    if (!S.dag) return;
+    expanded.add(S.dag.root.i);
+    // Expand compact multi-depth pillars so all 8 branch colors + proportional share bars + 3-level nested subtrees show in one frame (like weil-conjecture)
+    const topKids = S.dag.root.tk;
+    if (topKids[1]) {
+      expanded.add(topKids[1].i);
+      if (topKids[1].tk[0]) expanded.add(topKids[1].tk[0].i);
+    }
+    if (topKids[2]) {
+      expanded.add(topKids[2].i);
+      if (topKids[2].tk[0]) expanded.add(topKids[2].tk[0].i);
+    }
+  }
+
+  function renderOutline() {
+    if (!expanded.size) seedDefaultOutlineExpansion();
+    const out = [`<div class="ohead"><span>Lemma and statement</span><span class="hb" style="width:64px">share</span><span style="width:146px;text-align:right">size</span></div>`];
+    const walk = n => {
+      const ks = n.tk, open = expanded.has(n.i);
+      const cls = (n === S.sel ? " sel" : "") + (S.matches.has(n.i) ? " match" : "");
+      const meta = n.kind === "leaf" ? `${fmt(n.lines)} lines` : `${fmt(n.sc - 1)} below · ${fmt(n.sl)} ln`;
+      const share = n.tp ? Math.max(2, Math.round(100 * n.sl / Math.max(1, n.tp.sl))) : 100;
+      const col = branchVar(n);
+      out.push(`<div class="orow${cls}" role="treeitem" aria-level="${n.depth + 1}" ${ks.length ? `aria-expanded="${open}"` : ""} data-n="${n.i}">
+        ${'<span class="ig"></span>'.repeat(n.depth)}
+        <button type="button" class="tg" data-t="${n.i}" ${ks.length ? "" : "disabled"} aria-label="${open ? "Collapse" : "Expand"}">${ks.length ? (open ? "▾" : "▸") : ""}</button>
+        <span class="dot${n.kind === "composite" ? " comp" : ""}" style="background:${col};border-color:${col}"></span>
+        <span class="oc"><span class="on">${esc(n.name)}</span><span class="os">${esc(n.prop || "")}</span></span>
+        ${S.part === "blueprint" && n.engine === "lean" && n.depth > 0 ? '<span class="bdg leaf">Lean</span>' : ""}
+        ${n.parents.length > 1 ? `<span class="bdg sh">×${n.parents.length}</span>` : ""}
+        <span class="obar"><i style="width:${share}%;background:${col}"></i></span>
+        <span class="om">${meta}</span></div>`);
+      if (open) ks.forEach(walk);
+    };
+    walk(S.dag.root);
+    $("#outlinePane").innerHTML = out.join("");
+    const sel = $("#outlinePane .orow.sel");
+    if (sel) {
+      const p = $("#outlinePane");
+      if (sel.offsetTop < p.scrollTop + 30 || sel.offsetTop > p.scrollTop + p.clientHeight - 40) {
+        p.scrollTop = Math.max(0, sel.offsetTop - 100);
+      }
+    }
+    renderLegend();
+  }
+
+  $("#outlinePane").addEventListener("click", e => {
+    const t = e.target.closest("[data-t]");
+    if (t) {
+      const i = +t.dataset.t;
+      expanded.has(i) ? expanded.delete(i) : expanded.add(i);
+      renderOutline();
+      return;
+    }
+    const r = e.target.closest("[data-n]");
+    if (r) select(nodeAt(r.dataset.n));
+  });
+
+  $("#bExpand2").addEventListener("click", () => {
+    if (!S.dag) return;
+    expanded.clear();
+    S.dag.nodes.forEach(n => { if (n.depth <= 1 && n.tk.length) expanded.add(n.i); });
+    if (S.view !== "outline") setView("outline");
+    else renderOutline();
+  });
+  $("#bCollapse1").addEventListener("click", () => {
+    if (!S.dag) return;
+    expanded.clear();
+    expanded.add(S.dag.root.i);
+    if (S.view !== "outline") setView("outline");
+    else renderOutline();
+  });
+
+  /* ---------- Layered DAG Canvas (Rectilinear Cards/Bricks — Zero Circular Star Dots!) ---------- */
+  const cv = $("#cv"), ctx = cv.getContext("2d"), mini = $("#mini"), mctx = mini.getContext("2d");
+  let W = 0, H = 0, pend = false;
+  const MONO = () => getComputedStyle(document.body).getPropertyValue("--mono");
+  const NW = 172, NH = 46, SX = 188, SY = 118;
+
+  function trunc(text, px) {
+    if (ctx.measureText(text).width <= px) return text;
+    let lo = 0, hi = text.length;
+    while (lo < hi) {
+      const m = (lo + hi + 1) >> 1;
+      ctx.measureText(text.slice(0, m) + "…").width <= px ? lo = m : hi = m - 1;
+    }
+    return lo < 3 ? "" : text.slice(0, lo) + "…";
+  }
+
+  const bp = {
+    fold: new Set(), list: [], kx: 1, ky: 1, kyBase: 1, x: 0, y: 0, fitted: false, userMoved: false, anim: 0, camAnim: 0, W0: 1, H0: 1, hover: null, miniDirty: true, miniImg: null, miniMap: null,
+    reset() { this.fold = new Set(); this.list = []; this.fitted = false; this.userMoved = false; this.hover = null; },
+    layout() {
+      let slot = 0, md = 0;
+      const list = [];
+      const walk = n => {
+        list.push(n);
+        md = Math.max(md, n.depth);
+        const ks = this.fold.has(n.i) ? [] : n.tk;
+        n._bk = ks;
+        if (!ks.length) n._tx = slot++ * SX;
+        else { ks.forEach(walk); n._tx = (ks[0]._tx + ks[ks.length - 1]._tx) / 2; }
+        n._ty = n.depth * SY;
+      };
+      walk(S.dag.root);
+      this.list = list;
+      this.W0 = Math.max(1, slot) * SX - (SX - NW);
+      this.H0 = md * SY + NH;
+      this.miniDirty = true;
+    },
+    relayout(anim) {
+      if (!S.dag) return;
+      const prev = new Set(this.list.map(n => n.i));
+      this.layout();
+      const from = new Map();
+      for (const n of this.list) {
+        if (!prev.has(n.i) || n._x === undefined) {
+          const p = n.tp;
+          const ok = p && prev.has(p.i) && p._x !== undefined;
+          n._x = ok ? p._x : n._tx;
+          n._y = ok ? p._y : n._ty;
+        }
+        from.set(n, [n._x, n._y]);
+      }
+      cancelAnimationFrame(this.anim);
+      if (!anim || reduced() || !prev.size) {
+        for (const n of this.list) { n._x = n._tx; n._y = n._ty; }
+        return;
+      }
+      const t0 = performance.now();
+      const stepF = now => {
+        const u = ease(Math.min(1, (now - t0) / 450));
+        for (const [n, f] of from) { n._x = f[0] + (n._tx - f[0]) * u; n._y = f[1] + (n._ty - f[1]) * u; }
+        requestDraw();
+        if (u < 1) this.anim = requestAnimationFrame(stepF);
+      };
+      this.anim = requestAnimationFrame(stepF);
+    },
+    fit() {
+      const pw = Math.max(80, W - 40), ph = Math.max(80, H - 80);
+      this.kx = Math.min(1, pw / Math.max(1, this.W0));
+      this.kyBase = Math.min(1, ph / Math.max(1, this.H0));
+      this.ky = Math.max(this.kx, this.kyBase);
+      this.x = 20 + Math.max(0, (pw - this.W0 * this.kx) / 2);
+      this.y = 50;
+      this.fitted = true;
+      this.userMoved = false;
+    },
+    setK(kx) { kx = Math.max(.003, Math.min(kx, 2.5)); return [kx, Math.max(kx, this.kyBase)]; },
+    zoom(px, py, f) {
+      const [kx, ky] = this.setK(this.kx * f);
+      this.x = px - (px - this.x) * kx / this.kx;
+      this.y = py - (py - this.y) * ky / this.ky;
+      this.kx = kx; this.ky = ky; this.userMoved = true;
+      requestDraw();
+    },
+    pan(dx, dy) { this.x += dx; this.y += dy; this.userMoved = true; requestDraw(); },
+    focus(n, anim) {
+      if (!W || !this.list.length) return;
+      let changed = false;
+      for (const a of pathTo(n).slice(0, -1)) if (this.fold.delete(a.i)) changed = true;
+      if (changed) this.relayout(false);
+      if (!this.fitted) this.fit();
+      const [kx, ky] = this.setK(Math.max(this.kx, .85));
+      const tx = W / 2 - (n._tx + NW / 2) * kx, ty = H / 2 - (n._ty + NH / 2) * ky;
+      const s = { x: this.x, y: this.y, kx: this.kx, ky: this.ky };
+      this.userMoved = true;
+      cancelAnimationFrame(this.camAnim);
+      if (!anim || reduced()) { Object.assign(this, { x: tx, y: ty, kx, ky }); requestDraw(); return; }
+      const t0 = performance.now();
+      const stepF = now => {
+        const u = ease(Math.min(1, (now - t0) / 520));
+        this.x = s.x + (tx - s.x) * u;
+        this.y = s.y + (ty - s.y) * u;
+        this.kx = s.kx + (kx - s.kx) * u;
+        this.ky = s.ky + (ky - s.ky) * u;
+        requestDraw();
+        if (u < 1) this.camAnim = requestAnimationFrame(stepF);
+      };
+      this.camAnim = requestAnimationFrame(stepF);
+    },
+    mode() { return this.kx >= .6 ? "full" : this.kx >= .18 ? "box" : "brick"; },
+    cx(n) { return this.x + (n._x + NW / 2) * this.kx; },
+    cy(n) { return this.y + (n._y + NH / 2) * this.ky; },
+    draw() {
+      if (!this.list.length) return;
+      if (!this.fitted) this.fit();
+      const mode = this.mode(), s = this.kx, dark = isDark(), mono = MONO();
+      const bw = mode === "brick" ? Math.max(7, NW * s) : NW * s;
+      const bh = mode === "brick" ? 7 : NH * s;
+
+      ctx.font = "10px " + mono;
+      ctx.textBaseline = "middle";
+      const D = Math.round((this.H0 - NH) / SY);
+      for (let d = 0; d <= D; d++) {
+        const y = this.y + (d * SY + NH / 2) * this.ky;
+        if (y < -10 || y > H + 10) continue;
+        ctx.strokeStyle = TK.line;
+        ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+        if (SY * this.ky > 16) { ctx.fillStyle = TK.muted; ctx.fillText("depth " + d, 8, y - 8); }
+      }
+
+      const off = (x1, y1, x2, y2) => (x1 < -60 && x2 < -60) || (x1 > W + 60 && x2 > W + 60) || (y1 < -60 && y2 < -60) || (y1 > H + 60 && y2 > H + 60);
+      const curve = (p, a, b) => {
+        const x1 = this.cx(a), y1 = this.cy(a) + bh / 2, x2 = this.cx(b), y2 = this.cy(b) - bh / 2;
+        if (off(x1, y1, x2, y2)) return;
+        const my = (y1 + y2) / 2;
+        p.moveTo(x1, y1);
+        p.bezierCurveTo(x1, my, x2, my, x2, y2);
+      };
+
+      const by = new Map();
+      for (const n of this.list) {
+        for (const c of n._bk) {
+          const col = branchColor(c);
+          if (!by.has(col)) by.set(col, new Path2D());
+          curve(by.get(col), n, c);
+        }
+      }
+      ctx.lineWidth = mode === "brick" ? .9 : 1.3;
+      ctx.globalAlpha = dark ? .52 : .58;
+      for (const [col, p] of by) { ctx.strokeStyle = col; ctx.stroke(p); }
+
+      const shared = new Path2D(), shown = new Set(this.list.map(n => n.i));
+      for (const c of this.list) {
+        for (const pr of c.parents) {
+          if (pr !== c.tp && shown.has(pr.i)) curve(shared, pr, c);
+        }
+      }
+      ctx.strokeStyle = TK.warn;
+      ctx.globalAlpha = .72;
+      ctx.setLineDash([4, 4]);
+      ctx.stroke(shared);
+      ctx.setLineDash([]);
+      ctx.globalAlpha = 1;
+
+      const hot = new Path2D(), sel = S.sel, path = pathTo(sel);
+      for (let i = 1; i < path.length; i++) if (shown.has(path[i].i)) curve(hot, path[i - 1], path[i]);
+      if (shown.has(sel.i)) (sel._bk || []).forEach(c => curve(hot, sel, c));
+      const hv = this.hover;
+      if (hv && shown.has(hv.i)) {
+        (hv._bk || []).forEach(c => curve(hot, hv, c));
+        hv.parents.forEach(p => { if (shown.has(p.i)) curve(hot, p, hv); });
+      }
+      ctx.strokeStyle = TK.accent;
+      ctx.lineWidth = mode === "brick" ? 1.7 : 2.4;
+      ctx.stroke(hot);
+
+      const font1 = Math.max(9, Math.min(13, 11.5 * s)), font2 = Math.max(8.5, Math.min(12, 10.5 * s));
+      for (const n of this.list) {
+        const x = this.cx(n), y = this.cy(n);
+        if (x < -bw - 10 || x > W + bw + 10 || y < -bh - 10 || y > H + bh + 10) continue;
+        const folded = this.fold.has(n.i) && n.tk.length > 0;
+        const m = S.matches.has(n.i);
+
+        if (mode === "brick") {
+          const rw = n === S.dag.root ? Math.max(16, bw) : n.depth === 1 ? Math.max(12, bw) : bw;
+          const rh = n === S.dag.root ? 11 : n.depth === 1 ? 9 : 7;
+          const x0 = x - rw / 2, y0 = y - rh / 2;
+          ctx.fillStyle = n.kind === "leaf" ? branchColor(n) : TK.surface;
+          ctx.fillRect(x0, y0, rw, rh);
+          ctx.strokeStyle = n === S.sel ? TK.accent : m ? TK.warn : branchColor(n);
+          ctx.lineWidth = n === S.sel ? 2.2 : 1.3;
+          ctx.strokeRect(x0, y0, rw, rh);
+          if (folded) { ctx.strokeStyle = TK.ink; ctx.strokeRect(x0 + 2, y0 + 2, rw, rh); }
+          continue;
+        }
+
+        const x0 = x - bw / 2, y0 = y - bh / 2, rr = Math.min(9, 9 * s);
+        const rect = (dx, dy) => { ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(x0 + dx, y0 + dy, bw, bh, rr); else ctx.rect(x0 + dx, y0 + dy, bw, bh); };
+        if (folded) {
+          for (const o of [7, 3.5]) { rect(o * s, o * s); ctx.fillStyle = TK.surface; ctx.fill(); ctx.strokeStyle = TK["line-2"]; ctx.lineWidth = 1; ctx.stroke(); }
+        }
+        rect(0, 0);
+        ctx.fillStyle = m ? TK["warn-soft"] : n === S.sel ? TK["accent-soft"] : n.kind === "leaf" ? TK["pos-soft"] : TK.surface;
+        ctx.fill();
+        ctx.strokeStyle = n === S.sel ? TK.accent : m ? TK.warn : TK.pos;
+        ctx.lineWidth = n === S.sel ? 2.6 : n === this.hover ? 2.2 : 1.3;
+        ctx.stroke();
+
+        // Crisp left pillar stripe
+        ctx.fillStyle = branchColor(n);
+        ctx.fillRect(x0 + 1, y0 + 4 * s, Math.max(2.5, 4 * s), bh - 8 * s);
+
+        if (mode === "full") {
+          ctx.textBaseline = "middle";
+          ctx.font = `600 ${font1}px ${mono}`;
+          ctx.fillStyle = TK.ink;
+          ctx.fillText(trunc(n.name, bw - 22 * s), x0 + 12 * s, y0 + 16 * s);
+          ctx.font = `${font2}px ${mono}`;
+          ctx.fillStyle = folded ? TK["accent-ink"] : TK.muted;
+          const meta = folded ? `+${fmt(n.sc - 1)} lemmas, folded` : n.kind === "leaf" ? `closed · ${n.lines} lines` : `${n.tk.length} lemmas · ${fmt(n.sc - 1)} below`;
+          ctx.fillText(trunc(meta, bw - 20 * s), x0 + 12 * s, y0 + 33 * s);
+        }
+      }
+
+      if (mode === "brick") {
+        const pinned = new Set([S.dag.root, ...S.dag.root.tk, S.sel, this.hover]);
+        ctx.font = "600 10.5px " + mono;
+        ctx.textBaseline = "middle";
+        for (const n of pinned) {
+          if (!n || !shown.has(n.i)) continue;
+          // Only label pillars when spaced reasonably or selected/root
+          if (n.depth === 1 && n !== S.sel && n !== this.hover && W < 820) continue;
+          const x = this.cx(n) + 8, y = this.cy(n) - 10;
+          const tw = ctx.measureText(n.name).width;
+          ctx.fillStyle = TK.bg;
+          ctx.globalAlpha = .86;
+          ctx.fillRect(x - 3, y - 8, tw + 6, 15);
+          ctx.globalAlpha = 1;
+          ctx.fillStyle = n === S.sel ? TK["accent-ink"] : TK.ink;
+          ctx.fillText(n.name, x, y);
+        }
+      }
+    },
+    drawMini() {
+      if (mini.hidden || !this.list.length) return;
+      const w = 200, h = 100, pad = 6, sx = (w - 2 * pad) / Math.max(1, this.W0), sy = (h - 2 * pad) / Math.max(1, this.H0);
+      if (this.miniDirty) {
+        const c = this.miniImg || (this.miniImg = document.createElement("canvas")), dpr = devicePixelRatio || 1;
+        c.width = w * dpr; c.height = h * dpr;
+        const g = c.getContext("2d");
+        g.setTransform(dpr, 0, 0, dpr, 0, 0);
+        g.clearRect(0, 0, w, h);
+        for (const n of this.list) {
+          g.fillStyle = branchColor(n);
+          g.fillRect(pad + (n._tx + NW / 2) * sx - 1, pad + (n._ty + NH / 2) * sy - 1, 2, 2);
+        }
+        this.miniDirty = false;
+      }
+      mctx.clearRect(0, 0, w, h);
+      mctx.drawImage(this.miniImg, 0, 0, w, h);
+      const vx0 = -this.x / this.kx, vx1 = (W - this.x) / this.kx, vy0 = -this.y / this.ky, vy1 = (H - this.y) / this.ky;
+      const r = [pad + vx0 * sx, pad + vy0 * sy, (vx1 - vx0) * sx, (vy1 - vy0) * sy];
+      mctx.fillStyle = TK.accent; mctx.globalAlpha = .12; mctx.fillRect(...r); mctx.globalAlpha = 1;
+      mctx.strokeStyle = TK.accent; mctx.lineWidth = 1.5; mctx.strokeRect(...r);
+      this.miniMap = { pad, sx, sy };
+    },
+    hit(px, py) {
+      if (this.mode() === "brick") {
+        let best = null, bd = 120;
+        for (const n of this.list) {
+          const dx = this.cx(n) - px, dy = this.cy(n) - py, d = dx * dx + dy * dy;
+          if (d < bd) { bd = d; best = n; }
+        }
+        return best;
+      }
+      const bw = NW * this.kx, bh = NH * this.kx;
+      for (let i = this.list.length - 1; i >= 0; i--) {
+        const n = this.list[i];
+        if (Math.abs(px - this.cx(n)) <= bw / 2 && Math.abs(py - this.cy(n)) <= bh / 2) return n;
+      }
+      return null;
+    },
+    toggle(n) { if (!n.tk.length) return; this.fold.has(n.i) ? this.fold.delete(n.i) : this.fold.add(n.i); this.relayout(true); }
+  };
+
+  function resize() {
+    if (cv.hidden || $("#sDag").hidden) return;
+    const dpr = window.devicePixelRatio || 1;
+    const w = stage.clientWidth, h = stage.clientHeight;
+    if (!w) return;
+    if (w !== W || h !== H) { W = w; H = h; if (!bp.userMoved) bp.fitted = false; }
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    cv.style.width = W + "px"; cv.style.height = H + "px";
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    mini.width = 200 * dpr; mini.height = 100 * dpr;
+    mctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    bp.miniDirty = true;
+    redraw();
+  }
+  new ResizeObserver(() => resize()).observe(stage);
+
+  function renderLegend() {
+    const it = [];
+    if (S.view === "dag") {
+      it.push(
+        '<span><i class="sq" style="background:var(--surface);border:1.5px solid var(--pos)"></i>decomposed</span>',
+        '<span><i class="sq" style="background:var(--pos-soft);border:1.5px solid var(--pos)"></i>closed directly</span>',
+        '<span><i class="sq" style="background:var(--surface);border:1.5px solid var(--line-2);box-shadow:3px 3px 0 var(--line-2)"></i>folded</span>',
+        '<span><i class="sq" style="background:var(--warn);height:2px;width:14px;vertical-align:3px"></i>shared lemma</span>'
+      );
+    } else {
+      it.push(
+        '<span><i style="background:transparent;border:2.5px solid var(--ink-2)"></i>decomposed</span>',
+        '<span><i style="background:var(--ink-2)"></i>closed directly</span>'
+      );
+    }
+    it.push('<span style="margin-left:auto;color:var(--muted)">color = top-level pillar · hover for statement</span>');
+    $("#legend").innerHTML = it.join("");
+  }
+
+  function redraw() {
+    if (!S.dag) return;
+    if (S.view === "outline") return renderOutline();
+    if (!W) return;
+    ctx.clearRect(0, 0, W, H);
+    bp.draw();
+    bp.drawMini();
+    renderLegend();
+  }
+  function requestDraw() { if (pend) return; pend = true; requestAnimationFrame(() => { pend = false; redraw(); }); }
+
+  /* Canvas Interaction */
+  let drag = null;
+  cv.addEventListener("pointerdown", e => { drag = { x: e.offsetX, y: e.offsetY, moved: false }; cv.setPointerCapture(e.pointerId); hidePop(); });
+  cv.addEventListener("pointermove", e => {
+    if (!S.dag) return;
+    if (drag) {
+      const dx = e.offsetX - drag.x, dy = e.offsetY - drag.y;
+      if (Math.abs(dx) + Math.abs(dy) > 3) drag.moved = true;
+      if (drag.moved) { bp.pan(dx, dy); drag.x = e.offsetX; drag.y = e.offsetY; }
+      return;
+    }
+    const n = bp.hit(e.offsetX, e.offsetY);
+    if (n !== bp.hover) { bp.hover = n; requestDraw(); }
+    cv.style.cursor = n ? "pointer" : "grab";
+    if (n && e.pointerType !== "touch") showPop(n, e.clientX, e.clientY); else hidePop();
+  });
+  cv.addEventListener("pointerup", e => { if (drag && !drag.moved && S.dag) { const n = bp.hit(e.offsetX, e.offsetY); if (n) select(n, "dag"); } drag = null; });
+  cv.addEventListener("dblclick", e => { if (!S.dag) return; const n = bp.hit(e.offsetX, e.offsetY); if (n) bp.toggle(n); });
+  cv.addEventListener("pointerleave", () => { hidePop(); if (bp.hover) { bp.hover = null; requestDraw(); } });
+  cv.addEventListener("wheel", e => { if (!(e.ctrlKey || e.metaKey)) return; e.preventDefault(); bp.zoom(e.offsetX, e.offsetY, Math.exp(-e.deltaY * .004)); }, { passive: false });
+  $("#zoomctl").addEventListener("click", e => {
+    const b = e.target.closest("[data-z]");
+    if (!b) return;
+    if (b.dataset.z === "fit") { bp.fitted = false; requestDraw(); }
+    else bp.zoom(W / 2, H / 2, b.dataset.z === "in" ? 1.6 : 1 / 1.6);
+  });
+  $("#bFold").addEventListener("click", () => {
+    if (!S.dag) return;
+    bp.fold = new Set(S.dag.nodes.filter(n => n.depth === 2).map(n => n.i));
+    bp.relayout(true); bp.fitted = false; requestDraw();
+  });
+  $("#bUnfold").addEventListener("click", () => {
+    if (!S.dag) return;
+    bp.fold.clear(); bp.relayout(true); bp.fitted = false; requestDraw();
+  });
+
+  let miniDrag = false;
+  const miniGo = e => {
+    if (!bp.miniMap) return;
+    const { pad, sx, sy } = bp.miniMap;
+    bp.x = W / 2 - ((e.offsetX - pad) / sx) * bp.kx;
+    bp.y = H / 2 - ((e.offsetY - pad) / sy) * bp.ky;
+    bp.userMoved = true;
+    requestDraw();
+  };
+  mini.addEventListener("pointerdown", e => { miniDrag = true; mini.setPointerCapture(e.pointerId); miniGo(e); });
+  mini.addEventListener("pointermove", e => { if (miniDrag) miniGo(e); });
+  mini.addEventListener("pointerup", () => { miniDrag = false; });
+
+  /* ---------- View, Tab, Part & Search Controls ---------- */
+  function select(n, from) {
+    if (!n) return;
+    S.sel = n;
+    if (S.view === "outline") expandPath(n);
+    if (S.view === "dag" && from !== "dag") bp.focus(n, true);
+    redraw();
+    renderSide();
+  }
+
+  function setView(v) {
+    S.view = v;
+    hidePop();
+    document.querySelectorAll('.xbar [data-v]').forEach(b => b.setAttribute("aria-selected", b.dataset.v === v));
+    const dag = v === "dag";
+    cv.hidden = !dag; mini.hidden = !dag; $("#dtools").hidden = !dag; $("#zoomctl").hidden = !dag; $("#hint").hidden = !dag;
+    $("#outlinePane").hidden = dag;
+    $("#bExpand2").hidden = dag; $("#bCollapse1").hidden = dag;
+    if (!dag && S.sel) expandPath(S.sel);
+    if (dag) { resize(); if (S.dag && S.sel && S.sel !== S.dag.root) bp.focus(S.sel, true); }
+    else redraw();
+  }
+  document.querySelectorAll('.xbar [data-v]').forEach(b => b.addEventListener("click", () => setView(b.dataset.v)));
+
+  function setSTab(s) {
+    S.tab = s;
+    document.querySelectorAll(".stab").forEach(b => b.setAttribute("aria-selected", b.dataset.s === s));
+    $("#sDag").hidden = s !== "dag";
+    $("#sInformal").hidden = s !== "informal";
+    $("#sLean").hidden = s !== "lean";
+    if (s === "dag" && S.view === "dag") resize();
+  }
+  document.querySelectorAll(".stab").forEach(b => b.addEventListener("click", () => {
+    setSTab(b.dataset.s);
+    try { history.replaceState(null, "", "#" + b.dataset.s); } catch (e) {}
+  }));
+
+  function loadPart(part) {
+    S.part = part;
+    document.querySelectorAll('#parts [data-part]').forEach(b => b.setAttribute("aria-selected", b.dataset.part === part));
+    const raw = part === "lean" ? DATA.lean_dag : DATA.blueprint_dag;
+    const d = buildDag(raw, S.showAux);
+    S.dag = d;
+    S.sel = d.root;
+    S.matches = new Set();
+    S.mlist = [];
+    $("#nsearch").value = "";
+    $("#nfound").textContent = "";
+    popCache.clear();
+    seedDefaultOutlineExpansion();
+    bp.reset();
+
+    const st = d.stats;
+    $("#nDag").textContent = fmt(st.lemmas) + " lemmas";
+    $("#dLoc").textContent = part === "lean" ? "6,474" : "~38.0K";
+    $("#dLocL").textContent = part === "lean" ? "lines of Lean 4" : "lines of TeX & Lean";
+    $("#xstats").innerHTML = `<span><b>${fmt(st.lemmas)}</b> lemmas</span><span><b>${fmt(st.leaves)}</b> closed directly</span><span><b>${fmt(st.shared)}</b> shared</span><span><b>${fmt(st.lean)}</b> verified in Lean</span><span>max depth <b>${st.depth}</b></span><span><b>${fmt(st.lines)}</b> source lines</span>`;
+    bp.relayout(false);
+    if (S.view === "dag") resize(); else redraw();
+    renderSide();
+  }
+  $("#parts").addEventListener("click", e => {
+    const b = e.target.closest("[data-part]");
+    if (b && b.dataset.part !== S.part) loadPart(b.dataset.part);
+  });
+
+  $("#auxChk").addEventListener("change", e => {
+    S.showAux = e.target.checked;
+    loadPart(S.part);
+  });
+
+  $("#nsearch").addEventListener("input", e => {
+    const q = e.target.value.trim().toLowerCase();
+    S.mlist = q.length < 2 || !S.dag ? [] : S.dag.nodes.filter(n => n.name.toLowerCase().includes(q) || (n.prop || "").toLowerCase().includes(q));
+    S.matches = new Set(S.mlist.map(n => n.i));
+    S.mi = 0;
+    $("#nfound").textContent = q.length < 2 ? "" : S.mlist.length ? `${S.mlist.length} found · Enter to step` : "no match";
+    redraw();
+  });
+  $("#nsearch").addEventListener("keydown", e => {
+    if (e.key === "Enter" && S.mlist.length) {
+      e.preventDefault();
+      select(S.mlist[S.mi % S.mlist.length]);
+      S.mi++;
+    }
+  });
+
+  // Jump chips in Informal Proof
+  $("#informalArticle").addEventListener("click", e => {
+    const btn = e.target.closest("[data-jump]");
+    if (!btn) return;
+    const key = btn.dataset.jump;
+    if (S.part !== "blueprint") loadPart("blueprint");
+    setSTab("dag");
+    setView("outline");
+    const target = S.dag.byName.get(key);
+    if (target) {
+      expanded.add(target.i);
+      select(target);
+    }
+    $("#sol").scrollIntoView({ block: "start", behavior: reduced() ? "auto" : "smooth" });
+  });
+
+  /* ---------- Theme Apply & Boot ---------- */
+  function applyTheme() {
+    if (themeMode === "auto") document.documentElement.removeAttribute("data-theme");
+    else document.documentElement.setAttribute("data-theme", themeMode);
+    themeBtn.textContent = "Theme · " + themeMode;
+    readTokens();
+    if (S.dag) { bp.miniDirty = true; redraw(); }
+  }
+  themeBtn.addEventListener("click", () => {
+    themeMode = { light: "dark", dark: "auto", auto: "light" }[themeMode];
+    try { localStorage.setItem("saari-leap-theme", themeMode); } catch (e) {}
+    applyTheme();
+  });
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { readTokens(); if (S.dag) { bp.miniDirty = true; redraw(); } });
+
+  readTokens();
+  applyTheme();
+  if (!EMBED) renderLeanTab();
+  loadPart("blueprint");
+
+  const params = new URLSearchParams(location.search);
+  if (params.get("view") === "dag") setView("dag");
+  const hash = location.hash.slice(1);
+  if (!EMBED && ["informal", "lean", "dag"].includes(hash)) setSTab(hash);
+  if (!EMBED && params.get("find")) {
+    pendingFind = params.get("find");
+    findInProof(params.get("find"));
+  }
+})();
+</script>
+</body>
+</html>

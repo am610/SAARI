@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Independent Agent Verification Prompt · The Impossible Dance (Saari N = 4)</title>
+<meta name="description" content="Copy-paste referee prompt for Claude Code, Codex, Antigravity, or Gemini CLI to independently audit the Lean 4 formalization, symbolic scripts, and manuscript of arXiv:2612.01111.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f8f8f6;
+  --surface: #ffffff;
+  --ink: #131c26;
+  --soft: #46505d;
+  --muted: #646f7d;
+  --line: #dfe2e6;
+  --navy: #13294b;
+  --accent: #1d5bbf;
+  --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --serif: "Newsreader", Georgia, serif;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15.5px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+.wrap { max-width: 860px; margin: 0 auto; padding: 40px 24px 72px; }
+.crumb { font: 500 12.5px var(--mono); color: var(--muted); margin-bottom: 20px; }
+.crumb a { color: var(--accent); text-decoration: none; }
+h1 { font: 500 clamp(28px, 4vw, 40px)/1.12 var(--serif); margin: 0 0 12px; letter-spacing: -0.015em; }
+p.lede { color: var(--soft); font-size: 16.5px; margin: 0 0 24px; max-width: 64ch; }
+.pbox { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; box-shadow: 0 6px 24px rgba(19, 28, 38, 0.04); }
+.pbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 16px; background: #f1f2ee; border-bottom: 1px solid var(--line); font: 500 12px var(--mono); color: var(--muted); }
+.actions { display: flex; gap: 8px; align-items: center; }
+.btn { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 7px; border: 1px solid #c6ccd4; background: var(--surface); color: var(--ink); font: 600 12.5px var(--sans); text-decoration: none; cursor: pointer; }
+.btn.primary { background: var(--navy); border-color: var(--navy); color: #ffffff; }
+.btn.primary:hover { background: var(--accent); border-color: var(--accent); }
+pre { margin: 0; padding: 20px 22px; overflow-x: auto; white-space: pre-wrap; font: 400 13px/1.68 var(--mono); color: var(--ink); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="crumb"><a href="index.html">← Back to The Impossible Dance</a> · <a href="proof-outline.html">Proof Outline</a></div>
+  <h1>Independent Agent Verification Prompt</h1>
+  <p class="lede">Copy and paste the prompt below into any local coding agent (Claude Code, Codex, Antigravity, or Gemini CLI) to clone the repository, compile all 8 Lean&nbsp;4 modules from scratch, audit definitions and axioms for vacuity, and replay the Python/FLINT Arb and Singular certificates.</p>
+
+  <div class="pbox">
+    <div class="pbar">
+      <span>VERIFY_PROMPT.txt · Adversarial Referee Protocol</span>
+      <div class="actions">
+        <a class="btn" href="assets/saari_lean4_source.zip" download>Download Lean 4 Source (.zip)</a>
+        <a class="btn" href="VERIFY_PROMPT.txt" target="_blank" rel="noopener">Raw .txt ↗</a>
+        <button class="btn primary" id="copyBtn" type="button">Copy Prompt</button>
+      </div>
+    </div>
+<pre id="promptText">You are an independent, skeptical mathematical and formal-verification referee auditing the proposed planar four-body Saari conjecture proof ("The Impossible Dance", arXiv:2612.01111). Do not trust README claims or comments; verify every claim directly from source code, compiler output, and mathematical definitions.
+
+1. Clone and inspect the repository:
+   git clone https://github.com/am610/SAARI.git
+   cd SAARI
+
+2. Audit the Lean 4 formalization (lean/):
+   - Run `make lean-cache &amp;&amp; make lean-verify &amp;&amp; make lean-aiprover` (install elan first if `lake` is missing).
+   - Confirm all 8 Lean files (`Saari.lean` and `Saari/*.lean`) compile with 0 errors, 0 `sorry`, 0 `admit`, and 0 custom `axiom` declarations, and that `#print axioms` on every flagship theorem uses only `{propext, Classical.choice, Quot.sound}`.
+   - Read `lean/Saari/Definitions.lean` and `lean/Saari/Spine.lean` line by line. Check whether `IsNewtonianSolutionGlobal`, `HasConstantMomentOfInertiaGlobal`, `IsRelativeEquilibriumGlobal`, and `SaariUniformJetCutoffFourBody` faithfully encode the genuine Newtonian planar N-body equations without vacuous hypotheses, degenerate mass constraints, or hidden tautologies.
+   - Inspect `FourBodyPositiveDimClosure` and `FourBodyJetClosure` in `lean/Saari/Spine.lean` and list the exact mathematical statements that remain outside the Lean 4 kernel.
+
+3. Replay and audit the symbolic &amp; interval-arithmetic certificates (verification/):
+   - Run `cd verification &amp;&amp; python3 -m unittest discover -v`.
+   - Run the key ball-arithmetic and mass-stratum verifiers (`python3 inertia_jet_witness.py`, `python3 balanced_tie_exclusion.py`, `python3 single_repeated_tie_exclusion.py`, `python3 near_equal_unequal_index.py`).
+   - Inspect the Python and Singular (`verification/audit/*.sing`) sources to check whether claimed exact eliminations use true exact rational/modular-CRT/Gröbner arithmetic and whether claimed interval proofs use rigorous `python-flint` (`arb`/`acb`) Krawczyk/ball enclosures rather than uncertified floating-point approximations. If `Singular` is installed, re-run a sample of `.sing` scripts and compare against `verification/audit/*.log`.
+
+4. Cross-audit manuscript claims against code (`manuscript/main.tex`):
+   - Trace the top-level proof spine from `\label{sec:proof-of-main-theorem}` in `manuscript/main.tex` across Zariski dimensions d = 3, 2, 1, 0 and the single-instant derivative cutoff `14 &lt;= N_* &lt;= 2^18 * 81^17`.
+   - Pick at least three computational lemmas in `manuscript/main.tex` and check that the exact polynomial equations, parameter domains, and boundary regimes stated in the LaTeX match the equations encoded in the corresponding `verification/*.py`, `*.sing`, or `lean/Saari/*.lean` files.
+
+5. Produce a structured referee report with four sections:
+   (a) What compiled and passed independently on this machine;
+   (b) Fidelity of the Lean 4 definitions and exact boundary between Lean-proved theorems and conditional hypotheses;
+   (c) Soundness of the symbolic (SymPy/Singular/CRT) and 160-bit Arb interval scripts;
+   (d) Any discrepancies, unstated assumptions, edge cases, or potential mathematical gaps found.</pre>
+  </div>
+</div>
+<script>
+document.getElementById("copyBtn").addEventListener("click", async e => {
+  const b = e.currentTarget;
+  const txt = document.getElementById("promptText").textContent;
+  try {
+    await navigator.clipboard.writeText(txt);
+    b.textContent = "Copied to Clipboard ✓";
+  } catch (err) {
+    const r = document.createRange();
+    r.selectNodeContents(document.getElementById("promptText"));
+    const s = window.getSelection();
+    s.removeAllRanges();
+    s.addRange(r);
+    b.textContent = "Selected (⌘C to copy)";
+  }
+  setTimeout(() => { b.textContent = "Copy Prompt"; }, 1800);
+});
+</script>
+</body>
+</html>
