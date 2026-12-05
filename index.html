@@ -58,6 +58,8 @@ figure img,figure video,figure iframe{width:100%;height:auto;border-radius:16px}
 figure.narrow{max-width:640px;margin-left:auto;margin-right:auto}
 figcaption{font-size:14.5px;line-height:21px;color:var(--muted);font-style:italic;text-align:center;margin:10px auto 0;max-width:820px}
 figcaption b{font-weight:500}
+.viz figure{margin:32px 0}
+.viz video,.viz img{background:#05060a}
 .printonly{display:none}
 
 /* Saari */
@@ -159,7 +161,7 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:26px 0 56px;font
 <div class="bar"><div class="page">
   <a class="brand" href="#top">The Impossible Dance</a>
   <nav aria-label="Sections">
-    <a href="#animations">Animation</a><a href="#question">The question</a><a href="#saari">Saari</a><a href="#four">Three vs four</a><a href="#fakes">Near misses</a><a href="#proof">The proof</a><a href="#spine">Proof map</a><a href="#people">Team</a>
+    <a href="#animations">Animation</a><a href="#question">The question</a><a href="#saari">Saari</a><a href="#four">Three vs four</a><a href="#fakes">Near misses</a><a href="#proof">The proof</a><a href="#visualizations">Visualizations</a><a href="#spine">Proof map</a><a href="#people">Team</a>
   </nav>
   <a class="pill" href="https://arxiv.org/abs/2612.01111">Read the paper</a>
 </div></div>
@@ -180,7 +182,7 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:26px 0 56px;font
     <img src="animations/media/crossing_orbits_depth.gif" width="1056" height="578"
       alt="Four stellar trajectories shown from above and plotted against time. Two stars pass through the marked point on separate paths.">
   </picture>
-  <figcaption><b>Crossing orbits.</b> Star 4 reaches the marked point first. Star 1 passes through it later. Height in the left panel records elapsed time.</figcaption>
+  <figcaption><b>Crossing orbits.</b> Star 4 reaches the marked point first. Star 1 passes through it later. Height in the left panel records elapsed time. <a class="noprint" href="#visualizations">More animations below.</a></figcaption>
 </figure>
 
 <p>Since Newton, nobody has found a general formula for three bodies pulling on one another, and none is believed to exist. That is the chaos the series dramatises: calm eras end without warning and the planet burns or freezes.</p>
@@ -279,6 +281,38 @@ footer{border-top:1px solid var(--line);margin-top:80px;padding:26px 0 56px;font
   <iframe src="animations/saari_dependency_graph.html" title="Interactive proof dependency graph" loading="lazy"></iframe>
   <figcaption><b>The whole search, mapped.</b> Drag to pan, scroll to zoom, hover a node to see the manuscript lines or the verification script behind it. <a href="animations/saari_dependency_graph.html">Open full screen</a>.</figcaption>
 </figure>
+
+<section class="viz noprint" id="visualizations">
+<h2>Visualizations</h2>
+
+<p>Four short animations show the same story from different angles. Each one compares what gravity permits, a rigid carousel, with the shape-shifting dance that the proof rules out. Press play on a film to start it.</p>
+
+<figure>
+  <video controls muted loop playsinline preload="none" poster="animations/media/gravity_volume_poster.jpg">
+    <source src="animations/media/gravity_volume.mp4" type="video/mp4">
+  </video>
+  <figcaption><b>The shape of gravity.</b> Three stars orbit a fourth at the centre. The blue surface is a shared envelope of equal gravitational potential, and an orange shell surrounds each star. Thin lines trace the pull of gravity. Because the formation is rigid, the whole field turns with it and the spread never changes. Backdrop: Spitzer infrared image, NASA, Caltech, Susan Stolovy (SSC, Caltech). <a href="animations/gravity_volume.html">Open the 3D player</a>.</figcaption>
+</figure>
+
+<figure>
+  <video controls muted loop playsinline preload="none" poster="animations/media/potential_textbook_poster.jpg">
+    <source src="animations/media/potential_textbook.mp4" type="video/mp4">
+  </video>
+  <figcaption><b>Two launches from one starting shape.</b> Both motions begin as an equilateral triangle with a fourth mass at its centre. Only the launch velocities differ. On the left the triangle rotates rigidly, and its potential sheet turns with it while the spread stays at 1. On the right the formation deforms. Its first seven rates of change vanish at launch, the eighth is positive, and the spread drifts away. <a href="animations/potential_textbook.html">Open the player</a>.</figcaption>
+</figure>
+
+<figure>
+  <video controls muted loop playsinline preload="none" poster="animations/media/plate1_quartets_poster.jpg">
+    <source src="animations/media/plate1_quartets.mp4" type="video/mp4">
+  </video>
+  <figcaption><b>Rigid pinwheel and shape-shifting quartet.</b> Left: three stars hold an equilateral triangle around a fourth, and the cyan ring marks the fixed orbital radius of the outer stars. Right: an illustration of the dance Saari asked about. The warped ring and rippled mesh are a visual analogy for a changing shape, not a computed orbit. <a href="animations/plate1_quartets.html">Open the player</a>.</figcaption>
+</figure>
+
+<figure>
+  <img loading="lazy" src="animations/media/crossing_orbits.gif" width="1056" height="578" alt="Four equal-mass stars seen from 35 degrees above their orbital plane, with an overhead detail of the point that Star 4 and Star 1 each pass through.">
+  <figcaption><b>Crossing orbits, the flat view.</b> The flat companion to the animation at the top of the page. As the formation turns and changes shape, Star 4 reaches the marked point at model time 0.41926 and Star 1 passes through the same point at 0.52880. The two never meet. <a href="animations/crossing_orbits.html">Open the player</a>.</figcaption>
+</figure>
+</section>
 
 <h2 id="people">Two researchers, a team of machines</h2>
 
