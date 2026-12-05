@@ -14,7 +14,7 @@ This document records the verification, computational hardening, and partial for
 1. **Lean 4 Kernel-Verified Formalization (`lean/`):**
    - **Unconditionally proved in Lean 4 (`Definitions.lean`, `Conservation.lean`, `DimensionZero.lean`, `AlgebraicPillars.lean`):**
      - Canonical audited Euclidean (`Plane := EuclideanSpace ℝ (Fin 2)`) and complex (`ℂ`) formulations of Saari's conjecture and their isometric equivalence (`saariConjecturePlanar_iff_complex`),
-     - Internal force antisymmetry, center-of-mass reduction, angular momentum and energy conservation, Euler virial homogeneity, Lagrange–Jacobi identity, constant-inertia virial and separation lower bounds, Sundman inequality, $J = K$ relative-equilibrium rigidity, and the sharp four-equal-mass bound $K = I U^2 \ge 54$,
+     - Internal force antisymmetry, center-of-mass reduction, angular momentum and energy conservation, Euler virial homogeneity, Lagrange–Jacobi identity, constant-inertia virial and separation lower bounds, Sundman inequality, $J = K$ relative-equilibrium rigidity, and the lower bound $K = I U^2 \ge 54$ for four unit masses with $G=1$,
      - Complete trigonometry-free proof of **dimension-zero mutual-distance rigidity (`d = 0`) for all $n \ge 2$ and all positive masses** (`relativeEquilibrium_of_constant_distances`), covering both noncollinear and collinear configurations, and
      - Core algebraic, symplectic, and local obstruction lemmas across $d \in \{1, 2, 3\}$ (`planarGram_square_obstruction`, `square_jet_rigidity`, `skewSymmetric_2D_eq_zero_of_kernel`, `surface_divisor_forces_equal_masses`, `equal_mass_curve_r4_contradiction`, `finite_triangle_distinct_clearing`, `finite_triangle_degenerate_clearing`, and `finite_triangle_cubic_root_exclusion`).
    - **Conditional top-level proof spine (`Spine.lean`):**
@@ -72,7 +72,7 @@ Furthermore, `planeEquivComplex : Plane ≃ₗᵢ[ℝ] ℂ` establishes an expli
    - `constant_inertia_virial_and_bounds`: Constant $I(t) = I_0$ ($n \ge 2$) implies $I_0 > 0$, $2 T(t) = U(t) = U_0 > 0$, and uniform pairwise separation $r_{ij}(t) \ge G m_i m_j / U_0$.
    - `rotational_kinetic_identity` & `sundman_inequality`: $\sum_i m_i \|w_i - \omega i z_i\|^2 = 2 T - 2 \omega L + \omega^2 I$ and $L^2 \le 2 I T$ ($J \le K$).
    - `relativeEquilibrium_of_J_eq_K`: Equality $U_0 L_0^2 = I_0 U_0^2$ ($J = K$) along any constant-inertia $n$-body orbit ($n \ge 2$) forces uniform $\mathrm{SO}(2)$ rigid rotation $z_k(t) = e^{i\omega(t-t_0)} z_k(t_0)$.
-   - `equal_mass_K_ge_54`: Sharp physical invariant bound $I(z) U(z)^2 \ge 54$ for any collision-free planar 4-body configuration with unit masses.
+   - `equal_mass_K_ge_54`: $I(z) U(z)^2 \ge 54$ for every collision-free planar configuration of four unit masses with $G=1$.
 
 3. **Dimension-Zero Mutual-Distance Rigidity (`Saari/DimensionZero.lean` — Unconditional):**
    - `weighted_distance_sum_from_body`: $\sum_j m_j \|z_j - z_i\|^2 = I(z) + M \|z_i\|^2$ for centered $z$.

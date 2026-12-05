@@ -17,7 +17,7 @@ Root module importing the complete kernel-verified Lean 4 formalization library 
   center-of-mass reduction, angular momentum and energy conservation, Euler homogeneity,
   Lagrange–Jacobi identity, constant-inertia virial bounds, genuine `HasDerivAt` links for `U'` and
   `U''` (`constant_inertia_potential_derivs_zero`), Sundman inequality `L² ≤ 2 I T`, `J = K`
-  relative-equilibrium rigidity, sharp equal-mass bound `K = I U² ≥ 54`, and global `t ∈ ℝ` gluing
+  relative-equilibrium rigidity, `K = I U² ≥ 54` for four unit masses with `G = 1`, and global `t ∈ ℝ` gluing
   (`saariConjecturePlanar_imp_global`).
 - `Saari.DimensionZero`: Weighted single-body and pairwise Lagrange identities and the complete
   trig-free proof of dimension-zero mutual-distance rigidity (`relativeEquilibrium_of_constant_distances`)

@@ -21,7 +21,7 @@ Section 1 of both `manuscript/main.tex` and `saari_equal_mass.tex`, with zero `s
 5. **Sundman–Cauchy–Schwarz Inequality & `J = K` Relative-Equilibrium Theorem:**
    `L² ≤ 2 I T` (`J = U L² ≤ I U² = K`), and equality `J = K` on a constant-inertia orbit
    forces uniform `SO(2)` rigid rotation (`IsRelativeEquilibriumC`).
-6. **Sharp Equal-Mass Invariant Bound:** `K = I U² ≥ 54` for four equal masses (`saari_equal_mass.tex`
+6. **Lower bound for four unit masses.** `K = I U² ≥ 54` with `G = 1` (`saari_equal_mass.tex`
    L254, L4393, L4665).
 7. **Higher Potential Derivatives (`I''' = 2 U'`, `I⁽⁴⁾ = 2 U''`) & Global-Time (`t ∈ ℝ`) Gluing:**
    Genuine `HasDerivAt` differentiation of `U'(t)` and `U''(t)` proving `U' = U'' = 0` along any
@@ -823,7 +823,7 @@ theorem relativeEquilibrium_of_J_eq_K {n : ℕ} (hn : 2 ≤ n)
         rw [hexp0, Complex.exp_zero, one_mul]
     _ = Complex.exp (((ω * (t - t₀) : ℝ) : ℂ) * Complex.I) * z t₀ i := by rw [hg_eq]
 
-/-! ## 6. Sharp Equal-Mass Invariant Bound `K = I U² ≥ 54` -/
+/-! ## 6. Unit-mass lower bound `K = I U² ≥ 54` -/
 
 /-- Lagrange identity for unit masses: `∑ᵢ ∑_{j ≠ i} ‖zⱼ - zᵢ‖² = 2 n I(z)` when `c(z) = 0`. -/
 lemma sum_pair_sq_eq_inertia_unit_mass {n : ℕ} (z : Fin n → ℂ)

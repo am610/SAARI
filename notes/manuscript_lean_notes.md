@@ -19,8 +19,8 @@ Lean~4 unconditionally proves the equivalence between the Euclidean
 ($\mathbb{R}^2$) and complex ($\mathbb{C}$) formulations of Saari's
 conjecture, center-of-mass and unit-gravity reductions, conservation of
 energy and angular momentum, the Lagrange--Jacobi identity, Sundman's
-inequality, $J=K$ relative-equilibrium rigidity, the sharp four-equal-mass
-bound $K=IU^2\ge54$, complete dimension-zero mutual-distance rigidity
+inequality, $J=K$ relative-equilibrium rigidity, the lower bound $K=IU^2\ge54$
+for four unit masses with $G=1$, complete dimension-zero mutual-distance rigidity
 ($d=0$) for all $n\ge2$ and all positive masses, and five
 finite-dimensional algebraic and symplectic lemmas entering dimensions
 $d\in\{1,2,3\}$ (the planar Gram square obstruction, unit-square
