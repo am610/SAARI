@@ -216,7 +216,7 @@ def main() -> None:
 
     sdraw.text((54, 78), "NCSA  ·  UNIVERSITY OF ILLINOIS URBANA-CHAMPAIGN", fill=(182, 204, 235), font=f_kicker)
     ty = 126
-    for ln in ["Proving Saari’s", "Four-Body Conjecture", "After 56 Years"]:
+    for ln in ["The Impossible Dance:", "Proving Saari’s four-body", "conjecture after 56 years"]:
         sdraw.text((54, ty), ln, fill=(255, 255, 255), font=f_title)
         ty += 52
     ty += 18
