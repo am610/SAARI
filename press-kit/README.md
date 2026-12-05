@@ -35,7 +35,7 @@ Welcome to the official open-access media and press kit for ***The Impossible Da
 
 | File | Subject | Format & Dimensions | Size | Usage Credit |
 | --- | --- | --- | --- | --- |
-| [`photos/ayan_mitra.jpg`](photos/ayan_mitra.jpg) | **Dr. Ayan Mitra** (Primary vertical portrait) | JPEG · `1571 × 2795` px | 169 KB | Courtesy of Ayan Mitra / NCSA, University of Illinois Urbana-Champaign |
+| [`photos/ayan_mitra.jpg`](photos/ayan_mitra.jpg) | **Dr. Ayan Mitra** (Primary portrait) | JPEG · `2048 × 1536` px | 208 KB | Courtesy of Ayan Mitra / NCSA, University of Illinois Urbana-Champaign |
 | [`photos/ayan_mitra_ncsa_caps.jpg`](photos/ayan_mitra_ncsa_caps.jpg) | **Dr. Ayan Mitra** (Alternate NCSA CAPS portrait) | JPEG · `1000 × 1500` px | 88 KB | Center for Astrophysical Surveys (CAPS) / NCSA, UIUC |
 | [`photos/phuong_cao.jpg`](photos/phuong_cao.jpg) | **Dr. Phuong M. Cao** (Studio portrait) | JPEG · `1826 × 1826` px | 717 KB | Courtesy of Phuong M. Cao / NCSA, University of Illinois Urbana-Champaign |
 | [`photos/donald_saari_historical.png`](photos/donald_saari_historical.png) | **Prof. Donald G. Saari** (Archival lecture still, UC Irvine) | PNG · `312 × 345` px | 82 KB | Archival still via UC Irvine OpenCourseWare (for historical reference) |

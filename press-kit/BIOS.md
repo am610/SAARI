@@ -12,7 +12,7 @@
 - **Website:** <https://ayanmitra.com/>
 - **GitHub:** <https://github.com/am610>
 - **Portraits in Press Kit:**
-  - Primary vertical portrait: [`photos/ayan_mitra.jpg`](photos/ayan_mitra.jpg) (`1571 × 2795` px JPEG, 169 KB)
+  - Primary portrait: [`photos/ayan_mitra.jpg`](photos/ayan_mitra.jpg) (`2048 × 1536` px JPEG, 208 KB)
   - Alternate NCSA CAPS portrait: [`photos/ayan_mitra_ncsa_caps.jpg`](photos/ayan_mitra_ncsa_caps.jpg) (`1000 × 1500` px JPEG, 88 KB)
 
 ### Short Bio (55 words)

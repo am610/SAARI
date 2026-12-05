@@ -101,11 +101,11 @@ def main() -> None:
     left_bg = make_spitzer_backdrop(spitzer, LEFT_W, GH)
     static_base.paste(left_bg, (0, 0))
 
-    # Top-Right: Ayan Mitra (static)
-    mw = 900
-    mh = round(mw * CELL_H / RIGHT_W)
-    mx0 = max(0, min(mitra_src.width - mw, 862 - mw // 2))
-    my0 = 900
+    # Top-Right: Ayan Mitra (static, centered on subject at x=1618, y=365..915 in 2048x1536 photo)
+    mh = 550
+    mw = round(mh * RIGHT_W / CELL_H)
+    mx0 = max(0, min(mitra_src.width - mw, 1618 - mw // 2))
+    my0 = 365
     mitra_crop = mitra_src.crop((mx0, my0, mx0 + mw, my0 + mh)).resize(
         (RIGHT_W, CELL_H), Image.Resampling.LANCZOS
     )
