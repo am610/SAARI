@@ -1,7 +1,7 @@
 # FOR IMMEDIATE RELEASE
 
 **Media Contacts:**
-- **Dr. Ayan Mitra** · Lead Author · CAPS & NCSA, University of Illinois Urbana-Champaign · `ayan@illinois.edu`
+- **Dr. Ayan Mitra** · Lead Author · NSF/DOE Rubin LSST DESC Pipeline Scientist & CAPS Fellow, NCSA, University of Illinois Urbana-Champaign · `ayan@illinois.edu`
 - **Dr. Phuong M. Cao** · Collaborating Research Scientist (Formal Verification & HPC) · NCSA, University of Illinois Urbana-Champaign · `pcao3@illinois.edu`
 - **Press Kit & Multimedia:** <https://saariproject.web.illinois.edu/press-kit/> · <https://github.com/am610/SAARI>
 
@@ -27,7 +27,7 @@ The puzzle gained dramatic urgency in 2000 when mathematicians Alain Chenciner a
 
 Between 2004 and 2008, Christopher McCord and **Richard Moeckel** closed the door for **three bodies** of any positive masses, using computer-assisted algebraic geometry. Yet for the next two decades, **four bodies stood as a formidable wall**. Moving from three bodies to four doubles the number of mutual distances from three to six, replacing a single triangle with an intricate web of six coupled inverse-square forces constrained by a cubic Cayley–Menger determinant.
 
-“With three bodies, three mutual distances determine one triangle,” said **Dr. Ayan Mitra**, CAPS Fellow at NCSA and Pipeline Scientist for the Vera C. Rubin Observatory LSST Dark Energy Science Collaboration. “With four bodies, six distances can trade off against each other in complex algebraic surfaces of dimension one, two, or three. You can even configure four unequal masses so that the first *thirteen* time derivatives of their moment of inertia all vanish at once—looking frozen to remarkably high precision—before Newton’s law finally tears the constant-size illusion apart at the fourteenth derivative.”
+“With three bodies, three mutual distances determine one triangle,” said **Dr. Ayan Mitra**, NSF/DOE Vera C. Rubin Observatory LSST Dark Energy Science Collaboration Pipeline Scientist and CAPS Fellow at NCSA. “With four bodies, six distances can trade off against each other in complex algebraic surfaces of dimension one, two, or three. You can even configure four unequal masses so that the first *thirteen* time derivatives of their moment of inertia all vanish at once—looking frozen to remarkably high precision—before Newton’s law finally tears the constant-size illusion apart at the fourteenth derivative.”
 
 ---
 

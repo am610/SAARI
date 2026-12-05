@@ -7,14 +7,14 @@ All assets listed below are stored locally inside [`press-kit/`](.) for immediat
 ## 1. Researcher & Historical Photographs (`photos/`)
 
 ### [`photos/ayan_mitra.jpg`](photos/ayan_mitra.jpg) — Primary Portrait of Dr. Ayan Mitra
-- **Specs:** `1571 × 2795` px · JPEG · 169 KB
-- **Ready-to-Publish Caption:** Dr. Ayan Mitra, CAPS Fellow at the National Center for Supercomputing Applications (NCSA) and LSST Dark Energy Science Collaboration Pipeline Scientist at the University of Illinois Urbana-Champaign, lead author of *The Impossible Dance*.
-- **Alt Text:** Vertical outdoor portrait of astrophysicist Dr. Ayan Mitra wearing glasses, a dark navy blazer, and a white collared shirt.
+- **Specs:** `2048 × 1536` px · JPEG · 208 KB
+- **Ready-to-Publish Caption:** Dr. Ayan Mitra, NSF/DOE Vera C. Rubin Observatory LSST DESC Pipeline Scientist and CAPS Fellow at the National Center for Supercomputing Applications (NCSA), University of Illinois Urbana-Champaign, lead author of *The Impossible Dance*.
+- **Alt Text:** Outdoor coastal portrait of astrophysicist Dr. Ayan Mitra wearing glasses, a Panama hat, and a cream linen blazer.
 - **Credit:** Courtesy of Ayan Mitra / NCSA, University of Illinois Urbana-Champaign.
 
 ### [`photos/ayan_mitra_ncsa_caps.jpg`](photos/ayan_mitra_ncsa_caps.jpg) — Alternate NCSA CAPS Portrait of Dr. Ayan Mitra
 - **Specs:** `1000 × 1500` px · JPEG · 88 KB
-- **Ready-to-Publish Caption:** Dr. Ayan Mitra, Center for Astrophysical Surveys (CAPS) Fellow at the National Center for Supercomputing Applications (NCSA), University of Illinois Urbana-Champaign.
+- **Ready-to-Publish Caption:** Dr. Ayan Mitra, NSF/DOE Rubin LSST DESC Pipeline Scientist and Center for Astrophysical Surveys (CAPS) Fellow at the National Center for Supercomputing Applications (NCSA), University of Illinois Urbana-Champaign.
 - **Alt Text:** Portrait of Dr. Ayan Mitra in a dark winter blazer and tie with arms crossed along a snowy campus walkway.
 - **Credit:** Center for Astrophysical Surveys (CAPS) / NCSA, University of Illinois Urbana-Champaign.
 

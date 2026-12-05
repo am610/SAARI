@@ -17,7 +17,7 @@ Welcome to the official open-access media and press kit for ***The Impossible Da
 
 | Researcher | Role | Affiliation | Contact & Web |
 | --- | --- | --- | --- |
-| **Dr. Ayan Mitra** | Lead Author & Principal Researcher | Center for Astrophysical Surveys (CAPS) & NCSA, University of Illinois Urbana-Champaign; LSST DESC Pipeline Scientist | `ayan@illinois.edu` · <https://ayanmitra.com/> |
+| **Dr. Ayan Mitra** | Lead Author & Principal Researcher | NSF/DOE Rubin LSST DESC Pipeline Scientist & CAPS Fellow, NCSA & Center for Astrophysical Surveys (CAPS), University of Illinois Urbana-Champaign | `ayan@illinois.edu` · <https://ayanmitra.com/> |
 | **Dr. Phuong M. Cao** | Collaborating Research Scientist (Formal Verification, HPC & AI Audit) | National Center for Supercomputing Applications (NCSA), University of Illinois Urbana-Champaign | `pcao3@illinois.edu` · <https://pcao3.web.engr.illinois.edu/> |
 
 ---

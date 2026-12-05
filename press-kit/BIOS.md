@@ -6,7 +6,7 @@
 
 ## Dr. Ayan Mitra
 **Lead Author & Principal Researcher**
-*CAPS Fellow & LSST DESC Pipeline Scientist · Center for Astrophysical Surveys (CAPS) & National Center for Supercomputing Applications (NCSA), University of Illinois Urbana-Champaign*
+*NSF/DOE Rubin LSST DESC Pipeline Scientist & CAPS Fellow · National Center for Supercomputing Applications (NCSA) & Center for Astrophysical Surveys (CAPS), University of Illinois Urbana-Champaign*
 
 - **Email:** `ayan@illinois.edu`
 - **Website:** <https://ayanmitra.com/>
@@ -16,10 +16,10 @@
   - Alternate NCSA CAPS portrait: [`photos/ayan_mitra_ncsa_caps.jpg`](photos/ayan_mitra_ncsa_caps.jpg) (`1000 × 1500` px JPEG, 88 KB)
 
 ### Short Bio (55 words)
-**Dr. Ayan Mitra** is a CAPS Fellow at the National Center for Supercomputing Applications (NCSA) at the University of Illinois Urbana-Champaign and a Pipeline Scientist (Builder) for the Vera C. Rubin Observatory LSST Dark Energy Science Collaboration. His research spans observational cosmology, Type Ia supernovae, scientific machine learning, uncertainty quantification, and AI-assisted mathematical physics.
+**Dr. Ayan Mitra** is an NSF/DOE Vera C. Rubin Observatory LSST Dark Energy Science Collaboration (LSST DESC) Pipeline Scientist (Builder) and CAPS Fellow at the National Center for Supercomputing Applications (NCSA) at the University of Illinois Urbana-Champaign. His research spans observational cosmology, Type Ia supernovae, scientific machine learning, uncertainty quantification, and AI-assisted mathematical physics.
 
 ### Full Biography (185 words)
-**Dr. Ayan Mitra** is an astrophysicist, computational scientist, and CAPS Fellow at the Center for Astrophysical Surveys (CAPS) within the National Center for Supercomputing Applications (NCSA) at the University of Illinois Urbana-Champaign. He serves as a Pipeline Scientist and recognized Builder for the Vera C. Rubin Observatory Legacy Survey of Space and Time Dark Energy Science Collaboration (LSST DESC), where he develops reproducible high-performance computing workflows for Type Ia supernova cosmology, photometric classification, gravitational lensing, and Bayesian uncertainty quantification.
+**Dr. Ayan Mitra** is an astrophysicist and computational scientist at the National Center for Supercomputing Applications (NCSA) at the University of Illinois Urbana-Champaign, where he is a Pipeline Scientist and recognized Builder for the NSF and DOE Vera C. Rubin Observatory Legacy Survey of Space and Time Dark Energy Science Collaboration (LSST DESC) and a CAPS Fellow at the Center for Astrophysical Surveys (CAPS). He develops reproducible high-performance computing workflows for Type Ia supernova cosmology, photometric classification, gravitational lensing, and Bayesian uncertainty quantification.
 
 Dr. Mitra earned his B.Sc. (Hons) in Physics from St. Xavier’s College, University of Calcutta (2011), his M.Sc. from the University of Sussex, U.K. (2013), and his Ph.D. in Physics/Cosmology from Université Paris-Saclay (in cooperation with Sorbonne University / UPMC, Paris, 2016). Prior to joining UIUC and NCSA, he held postdoctoral appointments at the Inter-University Centre for Astronomy and Astrophysics (IUCAA, India, as a Rubin Postdoctoral Fellow), Nazarbayev University, and the Indian Statistical Institute. In 2026, he received support from Anthropic’s AI for Science program and serves as Principal Investigator on an NSF ACCESS Explore allocation on NCSA’s DeltaAI supercomputer.
 
