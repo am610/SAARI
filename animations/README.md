@@ -1,5 +1,7 @@
 # Visualizations of the equal-mass planar proof
 
+To recover a published version, edit an animation, and rebuild its exports, see the [animation archive guide](../archives/animations/README.md).
+
 The [scientific movie page](https://am610.github.io/saari/animations/saari_equal_mass.html) illustrates the orbital dynamics, the certified eighth-order inertia drift of a nonrigid example, and the three algebraic dimension reductions. The [interactive proof graph](https://am610.github.io/saari/animations/saari_dependency_graph.html) maps the manuscript's dependencies.
 
 For static hosting, keep the HTML pages and the `media/` directory together. The browser selects the supplied WebM or MP4. The page accepts direct chapter links, such as [The tangential divisor](https://am610.github.io/saari/animations/saari_equal_mass.html#d2).
