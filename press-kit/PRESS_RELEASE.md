@@ -3,7 +3,7 @@
 **Media Contacts:**
 - **Dr. Ayan Mitra** · Lead Author · CAPS & NCSA, University of Illinois Urbana-Champaign · `ayan@illinois.edu`
 - **Dr. Phuong M. Cao** · Collaborating Research Scientist (Formal Verification & HPC) · NCSA, University of Illinois Urbana-Champaign · `pcao3@illinois.edu`
-- **Press Kit & Multimedia:** <https://am610.github.io/saari/press-kit/> · <https://github.com/am610/SAARI>
+- **Press Kit & Multimedia:** <https://saariproject.web.illinois.edu/press-kit/> · <https://github.com/am610/SAARI>
 
 ---
 
@@ -62,8 +62,8 @@ While rooted in pure celestial mechanics, the theorem and its high-order Taylor/
 In keeping with open mathematical standards, *The Impossible Dance* is released as an **open-source working preprint** prior to formal journal peer review. All LaTeX manuscripts, 112 Python/Singular/Arb verification scripts, Singular audit logs, Lean 4 formalization files, 1080p scientific animations, and interactive dependency maps are publicly available today:
 
 - **Repository:** <https://github.com/am610/SAARI>
-- **Project Feature & Visuals:** <https://am610.github.io/saari/>
-- **Press Kit Downloads:** <https://am610.github.io/saari/press-kit/>
+- **Project Feature & Visuals:** <https://saariproject.web.illinois.edu/>
+- **Press Kit Downloads:** <https://saariproject.web.illinois.edu/press-kit/>
 
 *Mathematical scope note:* The release addresses the **unrestricted planar ($\mathbb{R}^2$) Newtonian four-body problem** for all strictly positive masses ($m_i > 0$). The spatial three-dimensional ($\mathbb{R}^3$) four-body constant-scalar-inertia conjecture and the $N \ge 5$ positive-mass conjecture remain open problems.
 

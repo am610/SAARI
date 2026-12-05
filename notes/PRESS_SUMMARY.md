@@ -7,7 +7,7 @@
 - **Author:** Ayan Mitra (University of Illinois Urbana-Champaign, IL, USA)
 - **Collaborating Verification & HPC Lead:** Phuong M. Cao (National Center for Supercomputing Applications, UIUC)
 - **Repository:** <https://github.com/am610/SAARI>
-- **Project Webpage & Visuals:** <https://am610.github.io/saari/>
+- **Project Webpage & Visuals:** <https://saariproject.web.illinois.edu/>
 - **Full Media & Press Kit (Photos, 1080p Video, Bios, FAQ, Print Figures):** [`../press-kit/`](../press-kit/) · [`../press-kit/index.html`](../press-kit/index.html)
 - **Primary Manuscripts:** [`../manuscript/main.tex`](../manuscript/main.tex) (all positive masses & derivative cutoff) · [`../saari_equal_mass.tex`](../saari_equal_mass.tex) / [`../manuscript/equal_mass_planar.tex`](../manuscript/equal_mass_planar.tex) (self-contained equal-mass proof)
 
