@@ -31,15 +31,16 @@ Dr. Mitra earned his B.Sc. (Hons) in Physics from St. Xavier’s College, Univer
 
 - **Email:** `pcao3@illinois.edu`
 - **Website:** <https://pcao3.web.engr.illinois.edu/>
+- **Lab:** [Cyber-physical Assurance & Operations (CAO)](https://www.linkedin.com/company/cyber-physical-assurance-operations)
 - **ORCID:** <https://orcid.org/0000-0001-6028-0583>
 - **Portrait in Press Kit:**
   - Studio headshot: [`photos/phuong_cao.jpg`](photos/phuong_cao.jpg) (`1826 × 1826` px JPEG, 717 KB)
 
 ### Short Bio (60 words)
-**Dr. Phuong M. Cao** is a Computer Scientist and Research Scientist at the National Center for Supercomputing Applications (NCSA) at the University of Illinois Urbana-Champaign, Deputy Executive Director of the Joint Laboratory for Extreme Scale Computing (JLESC), and an NSF Trusted CI Fellow. He specializes in formal verification, dependable supercomputing, GPU resilience, AI for Science, and AI security.
+**Dr. Phuong M. Cao** is a Computer Scientist and Research Scientist at the National Center for Supercomputing Applications (NCSA) at the University of Illinois Urbana-Champaign, where he leads the Cyber-physical Assurance & Operations (CAO) lab, Deputy Executive Director of the Joint Laboratory for Extreme Scale Computing (JLESC), and an NSF Trusted CI Fellow. He specializes in formal verification, dependable supercomputing, GPU resilience, AI for Science, and AI security.
 
 ### Full Biography (180 words)
-**Dr. Phuong M. Cao** (`Phuong Minh Cao`) is a Computer Scientist, Principal Investigator, and Research Scientist at the National Center for Supercomputing Applications (NCSA) at the University of Illinois Urbana-Champaign. He also serves as Deputy Executive Director of the international Joint Laboratory for Extreme Scale Computing (JLESC) and is an NSF Trusted CI Fellow.
+**Dr. Phuong M. Cao** (`Phuong Minh Cao`) is a Computer Scientist, Principal Investigator, and Research Scientist at the National Center for Supercomputing Applications (NCSA) at the University of Illinois Urbana-Champaign, where he leads the Cyber-physical Assurance & Operations (CAO) lab. He is also Deputy Executive Director of the international Joint Laboratory for Extreme Scale Computing (JLESC) and an NSF Trusted CI Fellow.
 
 Dr. Cao earned his Ph.D. in Electrical and Computer Engineering (with graduate training in Computer Science) from the University of Illinois Urbana-Champaign in 2020. His research bridges formal verification, dependable high-performance computing (HPC), GPU fault resilience, AI security, post-quantum cryptography, and trustworthy AI workflows for scientific discovery. On *The Impossible Dance*, Dr. Cao collaborated on rigorous computational auditing, high-precision characteristic-zero and ball-arithmetic certificate validation on NCSA computing systems, and the machine-checked Lean 4 formalization of the mechanical core, $d = 0$ mutual-distance rigidity theorem, algebraic obstructions, and dimension-stratified proof spine.
 
