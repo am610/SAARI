@@ -64,7 +64,9 @@ The fixed-potential parallelogram sweep represents a family of shapes. The divis
 
 [Crossing orbits](crossing_orbits.html) follows the smaller-root equal-mass launch from the reversing-sector certificate. Its two cameras stay fixed. The left panel shows the whole orbit, and the overhead detail follows the tracks of stars 4 and 1 near a selected crossing. The two visit buttons pause at the corresponding model times. The intersection and arrival times are numerical results for this launch. The manuscript’s theorem concerns collision-free orbits with constant inertia.
 
-Run `python -m animations.render_crossing_orbits` from the repository root to regenerate the embedded coordinates, [looping GIF](media/crossing_orbits.gif), and [three-replay MOV](media/crossing_orbits.mov). The [time-depth companion](crossing_orbits_depth.html) plots model time vertically so the two visits to the crossing appear at different heights. Both players use the Spitzer backdrop embedded in `gravity_volume.html`. Use `--view planar --gif-only` to regenerate just the original GIF or `--view depth` for the companion. The generator uses NumPy, SciPy, Matplotlib, Playwright with Chromium or Chrome, and FFmpeg.
+To rebuild **Constant inertia forces rigid rotation** from the repository root, run `python -m animations.render_crossing_orbits --view depth`. This writes the [depth player](crossing_orbits_depth.html), the [18-second looping GIF](media/crossing_orbits_depth.gif), and the [54-second 1080p MOV](media/crossing_orbits_depth.mov). The archive guide covers title and subtitle edits, the one-second crossing pauses, the separate print still, and playback checks. [Editing instructions](../archives/animations/README.md#edit-the-depth-animation) · [Export commands](../archives/animations/README.md#render-and-check-the-depth-exports)
+
+Use `--view planar` for the [planar GIF](media/crossing_orbits.gif) and [MOV](media/crossing_orbits.mov), or `--view both` to rebuild both players. The renderer takes the Spitzer backdrop from `gravity_volume.html` and embeds it in each player.
 
 ## The shape of gravity
 

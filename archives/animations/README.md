@@ -1,13 +1,13 @@
 # Rebuild and Edit the Saari Animations
 
-The homepage features `crossing_orbits_depth.gif`. To change its labels, colors, or camera, edit [crossing_orbits.html](../../animations/crossing_orbits.html). The renderer uses that file for both views and regenerates `crossing_orbits_depth.html` on every depth render.
+The homepage embeds [the depth GIF](../../animations/media/crossing_orbits_depth.gif). Its [HTML player](../../animations/crossing_orbits_depth.html) and [1080p MOV](../../animations/media/crossing_orbits_depth.mov) use the same simulated orbit. Run the commands below from the repository root.
 
-## Recover the Published Version
+## Recover the 1080p Version
 
-From a clone of the SAARI repository, these commands open the published December 3, 2026 sources and exports on a new local branch. You can edit this copy independently of your current checkout. To work on the latest sources instead, skip this step and run the remaining commands from your repository root. [Published source snapshot](https://github.com/am610/SAARI/tree/2410794c1c0fda83aeeaaef9e3224e2af8aff442)
+For a new edit, use your current checkout. To start from the exact version titled **Constant inertia forces rigid rotation**, open its December 5 sources and exports on a separate local branch. [1080p source snapshot](https://github.com/am610/SAARI/tree/de72e0693ccf4753cd643dbc549f15986f91bec6)
 
 ```sh
-git worktree add -b edit-saari-animation ../SAARI-animation-edit 2410794c1c0fda83aeeaaef9e3224e2af8aff442
+git worktree add -b edit-saari-animation ../SAARI-animation-edit de72e0693ccf4753cd643dbc549f15986f91bec6
 cd ../SAARI-animation-edit
 ```
 
@@ -24,28 +24,53 @@ python -m playwright install chromium
 
 The browser renderer also supports an installed Google Chrome when Playwright’s Chromium is absent. The gravity-volume renderer needs WebGL 2. For the Illinois film and textbook sheets, install the TeX Gyre Heros OpenType family. On macOS place the regular, bold, italic and bold-italic OTF files in `~/Library/Fonts/`. The sheet renderer also looks up the regular and bold files with `kpsewhich`.
 
-## Edit the Homepage Animation
+## Edit the Depth Animation
 
-1. Set the depth title in `render_variant()` in the [crossing renderer](../../animations/render_crossing_orbits.py). In [crossing_orbits.html](../../animations/crossing_orbits.html), edit `drawBase()` for the subtitle and animation credit, `C` and `colors` for the palette, or `spaceTime()` for the depth projection. The homepage caption is in [index.html](../../index.html). In the current depth player, `rampSeconds` sets the slowdown and restart time, and `arrivalHold` sets the pause at each visit. The photography credit below the canvas identifies the Spitzer backdrop.
-2. For the current 1080p MOV, run `python -m animations.render_crossing_orbits --view depth --mov-only`. It renders three 18-second cycles at 25 fps. Each arrival has a one-second slowdown, a one-second pause, and a one-second restart. To update the homepage GIF as well, run the commands below. At 14.5 seconds both visits have occurred. Use 9.5 seconds in the original 12-second snapshot.
+The title is **Constant inertia forces rigid rotation**. The subtitle occupies two lines.
 
-   ```sh
-   python -m animations.render_crossing_orbits --view depth
-   ffmpeg -v error -y -ss 14.5 -i animations/media/crossing_orbits_depth.gif \
-     -frames:v 1 -q:v 2 -update 1 animations/media/crossing_orbits_depth_still.jpg
-   ```
+> In the planar four-body orbit shown here, the formation changes shape.<br>
+> Its moment of inertia first departs from its initial value at order t⁸.
 
-3. Open `animations/crossing_orbits_depth.html` in a browser and use the two visit buttons. Star 4 reaches the marked position at model time 0.41926. Star 1 arrives at 0.52880. Both bodies move in the same plane. Height on the left records time. These values apply to the published launch. The [renderer](../../animations/render_crossing_orbits.py) recomputes both visits, checks their intersection, and reads the star background from the committed `gravity_volume.html`.
-4. Open `index.html#animations` to inspect the embedded GIF. The current MOV is 1920 × 1080 and lasts 54 seconds. The original snapshot MOV was 1440 × 788 and ran for 36 seconds. The homepage GIF is a separate 1056 × 578 export. Inspect either export with FFprobe.
+| To change | Edit |
+| --- | --- |
+| Title and cycle length | In the depth branch of `render_variant()`, set `title` and `model["duration"]`. The title supplies the browser tab, page heading, and text drawn in every frame. [Crossing renderer](../../animations/render_crossing_orbits.py) |
+| Subtitle, colors, camera, or credits | In `drawBase()`, the two depth-only `label()` calls place the subtitle below the title. Use the superscript `⁸` for the power in canvas text. The same file holds the palette (`C` and `colors`), depth projection (`spaceTime()`), animation credit, and Spitzer photo credit. Each render overwrites the generated depth HTML. [Editable player template](../../animations/crossing_orbits.html) |
+| Slowdown, pause, and restart | `rampSeconds` gives each depth arrival a one-second slowdown and a one-second restart. `arrivalHold` sets the one-second pause. `modelTime()` maps playback seconds to the simulated orbit. [Editable player template](../../animations/crossing_orbits.html) |
+| Homepage figure caption and alt text | Edit `<figure id="animations">`. It displays the GIF on screen and the JPEG in print. [Homepage](../../index.html) |
 
-   ```sh
-   ffprobe -v error -select_streams v:0 -show_entries stream=width,height:format=duration \
-     -of default=noprint_wrappers=1 animations/media/crossing_orbits_depth.mov
-   ```
+## Render and Check the Depth Exports
 
-For an exact reproduction, the published GIF’s SHA-256 is `4aec3da6d1636c5451bb285a5559091da06ffe1f12ee820bcb5ef3b2edcc62e5`. The archive check reproduced the GIF, MOV, and still byte for byte on macOS with Python 3.12.13, Chrome 158.0.8127.108, and FFmpeg 9.1.
+With the environment active, run both commands after a title, subtitle, or timing change. The first rebuilds the player, MOV, and GIF. The second refreshes the print still at 14.5 seconds, after both stars have passed the marker.
 
-Use `--view depth --gif-only` for a GIF-only revision, `--view planar` for the flat companion, or `--view both` to export both views after a shared edit. All three modes refresh the selected HTML players. The [shared exporter](../../animations/render_plate1.py) sets the recording rate (`FPS = 25`), default cycle length (`DURATION = 12` seconds), and MOV repeats (`REPLAYS = 3`). The [crossing renderer](../../animations/render_crossing_orbits.py) sets the depth cycle to 18 seconds.
+```sh
+python -m animations.render_crossing_orbits --view depth
+ffmpeg -v error -y -ss 14.5 -i animations/media/crossing_orbits_depth.gif \
+  -frames:v 1 -q:v 2 -update 1 animations/media/crossing_orbits_depth_still.jpg
+```
+
+For a single export, append `--mov-only` or `--gif-only` to the Python command. Both options refresh the depth HTML. Use `--view planar` for the flat companion or `--view both` after an edit shared by both players. The [shared exporter](../../animations/render_plate1.py) sets the MOV recording rate and replay count.
+
+| Output in `animations/media/` | Expected result |
+| --- | --- |
+| `crossing_orbits_depth.mov` | H.264, 1920 × 1080 at 25 fps. Three 18-second cycles, 54 seconds and 1,350 frames in total. |
+| `crossing_orbits_depth.gif` | 1056 × 578, 300 frames per 18-second cycle, looping indefinitely. |
+| `crossing_orbits_depth_still.jpg` | 1056 × 578. Both stars have passed the marked point. |
+
+```sh
+for file in animations/media/crossing_orbits_depth.mov animations/media/crossing_orbits_depth.gif; do
+  ffprobe -v error -select_streams v:0 \
+    -show_entries stream=codec_name,width,height,avg_frame_rate,nb_frames:format=duration \
+    -of compact "$file"
+done
+```
+
+Open the [depth player](../../animations/crossing_orbits_depth.html) and use the two visit buttons. Star 4 reaches the marker at model time 0.41926 and Star 1 at 0.52880. In either export, check the first pause at 8.1 **playback seconds** and the second at 11.7. Height in the left panel represents elapsed model time. Check that the title clears the model-time readout and the subtitle’s final `t⁸` is visible at GIF size.
+
+For byte-identical copies, use the files in `animations/media/` from the 1080p snapshot. A clean rebuild reproduced the HTML and JPEG exactly. Three of the 300 GIF frames and four frames per MOV cycle had pixel differences near the start. The crossing pauses matched in both formats.
+
+### Recover the Earlier 12-Second Cycle
+
+The December 3 version used a 12-second GIF cycle and a 1440 × 788 MOV with three replays. To reproduce it, check out `2410794c1c0fda83aeeaaef9e3224e2af8aff442` in a separate worktree, run `python -m animations.render_crossing_orbits --view depth`, and extract the still at 9.5 seconds. Its GIF SHA-256 is `4aec3da6d1636c5451bb285a5559091da06ffe1f12ee820bcb5ef3b2edcc62e5`. The original archive check used macOS, Python 3.12.13, Chrome 158.0.8127.108, and FFmpeg 9.1. [December 3 snapshot](https://github.com/am610/SAARI/tree/2410794c1c0fda83aeeaaef9e3224e2af8aff442)
 
 ## Rebuild the Other Animations
 
