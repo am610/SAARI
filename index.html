@@ -20,29 +20,26 @@
 <meta name="twitter:description" content="Continuing candidate four-body orbits into complex collision boundaries rules out every shape-shifting branch, collapsing constant-spread planar motion to rigid rotation across all positive masses (144 symbolic/Arb verifiers, 6,474 lines of Lean 4).">
 <meta name="twitter:image" content="https://saariproject.web.illinois.edu/assets/story_figures/social_preview_card.jpg">
 <meta name="theme-color" content="#13294B">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-/* Editorial design system: Illinois/NCSA academic palette, crisp Inter + Newsreader + JetBrains Mono */
+/* Typography matching Vega-Lite (vega.github.io/vega-lite): 'Helvetica Neue', Helvetica, sans-serif */
 :root {
   --bg: #ffffff;
   --paper: #f7f7f4;
-  --ink: #131c26;
-  --text: #1e2733;
-  --soft: #46505d;
-  --muted: #646f7d;
+  --ink: #000000;
+  --text: #373a3c;
+  --soft: #4a4f55;
+  --muted: #666c74;
   --line: #dfe2e6;
-  --line-strong: #c6ccd4;
+  --line-strong: #cccccc;
   --navy: #13294b;
   --accent: #1d5bbf;
   --accent-soft: #eaf1fc;
   --brick: #b83a24;
   --forest: #137547;
   --amber: #b87400;
-  --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  --serif: "Newsreader", Georgia, "Times New Roman", serif;
-  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --sans: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --serif: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
 * { box-sizing: border-box; }
@@ -51,15 +48,15 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font-family: var(--sans);
-  font-size: 17px;
-  line-height: 1.62;
-  -webkit-font-smoothing: antialiased;
+  font: 16px/1.5 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  text-rendering: optimizeLegibility;
 }
 img, video, canvas { max-width: 100%; display: block; }
 a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
 a:hover { color: var(--navy); }
-code { font-family: var(--mono); font-size: 0.88em; background: var(--paper); padding: 1px 5px; border-radius: 4px; }
+code { font-family: var(--mono); font-size: 0.85em; background: #f6f6f6; border: 1px solid #ddd; padding: 0 4px; border-radius: 3px; }
+pre code { background: transparent; border: 0; padding: 0; }
 .page { max-width: 1260px; margin: 0 auto; padding: 0 28px; }
 
 /* Sticky Illinois Navy Top Header (matching pcao3.web.engr.illinois.edu) */
@@ -157,21 +154,23 @@ code { font-family: var(--mono); font-size: 0.88em; background: var(--paper); pa
 }
 .crumbs span { margin: 0 8px; color: var(--line-strong); }
 h1 {
-  font-family: var(--serif);
-  font-size: clamp(38px, 5vw, 62px);
-  line-height: 1.06;
-  font-weight: 500;
-  letter-spacing: -0.02em;
-  margin: 0 0 18px;
-  max-width: 17em;
-  color: var(--ink);
+  font-family: var(--sans);
+  font-size: clamp(32px, 4vw, 42px);
+  line-height: 1.18;
+  font-weight: 300;
+  letter-spacing: -0.01em;
+  margin: 0 0 16px;
+  max-width: 24em;
+  color: #000000;
   text-wrap: balance;
 }
 .dek {
-  font-size: clamp(18px, 2vw, 22px);
-  line-height: 1.45;
-  color: var(--soft);
-  max-width: 44em;
+  font-family: var(--sans);
+  font-size: 1.3em;
+  font-weight: 300;
+  line-height: 1.48;
+  color: var(--text);
+  max-width: 46em;
   margin: 0 0 22px;
   text-wrap: pretty;
 }
@@ -241,26 +240,28 @@ aside .aside-meta {
 }
 
 .lede {
-  font-family: var(--serif);
-  font-size: 24px;
-  line-height: 1.45;
-  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 1.3em;
+  font-weight: 300;
+  line-height: 1.48;
+  color: var(--text);
   margin: 0 0 22px;
   text-wrap: pretty;
 }
 p { margin: 0 0 16px; text-wrap: pretty; }
 main h2 {
-  font-family: var(--serif);
-  font-size: clamp(30px, 3.6vw, 42px);
-  line-height: 1.12;
+  font-family: var(--sans);
+  font-size: 1.75em;
+  line-height: 1.25;
   font-weight: 500;
-  letter-spacing: -0.015em;
-  color: var(--ink);
-  margin: 64px 0 16px;
+  color: #000000;
+  border-bottom: 1px solid #cccccc;
+  padding-bottom: 4px;
+  margin: 48px 0 16px;
   text-wrap: balance;
   scroll-margin-top: 80px;
 }
-main h3 { font-size: 18px; line-height: 1.35; font-weight: 600; color: var(--ink); margin: 0 0 6px; }
+main h3 { font-family: var(--sans); font-size: 1.25em; line-height: 1.35; font-weight: 500; color: #000000; margin: 0 0 6px; }
 
 /* Media & Figures */
 figure { margin: 36px 0; }
@@ -300,12 +301,13 @@ figcaption b { color: var(--ink); font-weight: 600; }
   border-radius: 10px;
 }
 .saari blockquote {
-  font-family: var(--serif);
+  font-family: var(--sans);
+  font-weight: 300;
   font-style: italic;
   margin: 0;
-  font-size: 24px;
-  line-height: 1.4;
-  color: var(--ink);
+  font-size: 1.3em;
+  line-height: 1.45;
+  color: #000000;
 }
 .saari cite {
   display: block;
@@ -1416,9 +1418,9 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
     panels.forEach((p, n) => {
       const ox = n * PW, cx = ox + PW / 2, cy = 262, sc = 84;
       g.save(); g.beginPath(); g.rect(ox, 0, PW, H); g.clip();
-      g.textAlign = 'left'; g.fillStyle = p.tone; g.font = '700 30px Inter, Roboto, system-ui, sans-serif';
+      g.textAlign = 'left'; g.fillStyle = p.tone; g.font = "700 30px 'Helvetica Neue', Helvetica, Arial, sans-serif";
       g.fillText(p.title, ox + 34, 54);
-      g.fillStyle = '#5f6368'; g.font = '400 24px Inter, Roboto, system-ui, sans-serif';
+      g.fillStyle = '#5f6368'; g.font = "400 24px 'Helvetica Neue', Helvetica, Arial, sans-serif";
       g.fillText(p.sub, ox + 34, 88);
       p.trail.forEach((pt, i) => {
         g.globalAlpha = 0.6 * i / p.trail.length;
@@ -1436,7 +1438,7 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
         g.beginPath(); g.arc(x, y, 12, 0, 7); g.fill();
       }
       const mx = ox + 34, mw = PW - 68, my = 560, mh = 62;
-      g.fillStyle = '#5f6368'; g.font = '500 21px Inter, Roboto, system-ui, sans-serif';
+      g.fillStyle = '#5f6368'; g.font = "500 21px 'Helvetica Neue', Helvetica, Arial, sans-serif";
       g.fillText('SPREAD (moment of inertia) over time', mx, my - mh - 12);
       g.strokeStyle = 'rgba(60,64,67,.35)'; g.lineWidth = 1.5; g.setLineDash([6, 7]);
       g.beginPath(); g.moveTo(mx, my - 8); g.lineTo(mx + mw, my - 8); g.stroke(); g.setLineDash([]);
