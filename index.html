@@ -183,6 +183,7 @@ h1 {
   border-bottom: 1px solid var(--line);
 }
 .meta strong { color: var(--ink); font-weight: 700; }
+.meta > div + div { margin-top: 5px; }
 
 /* Two-Column Editorial Layout */
 .cols { display: grid; grid-template-columns: minmax(0, 822px) 330px; gap: 52px; align-items: start; }
@@ -964,7 +965,9 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
   <h1>The Impossible Dance: Proving Saari’s four-body conjecture after 56 years</h1>
   <p class="dek">Under Newton’s gravity, collision-free planar four-body motions with constant spread must rotate rigidly, even though six mutual distances can trade off at fixed potential. A proposed proof extends candidate orbits into complex space to singular collision boundaries where inverse-square forces contradict conservation, audited with computer algebra, 160-bit ball arithmetic, and 6,474 lines of Lean&nbsp;4.</p>
   <div class="meta">
-    December 2026 · Urbana, Illinois · <strong>Ayan Mitra</strong> and <strong>Phuong M. Cao</strong>, <i>National Center for Supercomputing Applications (NCSA), University of Illinois Urbana-Champaign</i> · Preprints: <a href="https://arxiv.org/abs/2612.01111">arXiv:2612.01111</a> · <a href="https://hexagonmath.org/2612.00496v2" target="_blank" rel="noopener">Hexagon Math (2612.00496v2)</a>
+    <div><strong>Ayan Mitra</strong>, <i>Pipeline Scientist and recognized Builder for the National Science Foundation (NSF) and U.S. Department of Energy (DOE) Vera C. Rubin Observatory Legacy Survey of Space and Time Dark Energy Science Collaboration (LSST DESC), CAPS Fellow at the Center for AstroPhysical Surveys (CAPS), National Center for Supercomputing Applications (NCSA), University of Illinois Urbana-Champaign</i></div>
+    <div><strong>Phuong M. Cao</strong>, <i>National Center for Supercomputing Applications (NCSA), University of Illinois Urbana-Champaign</i></div>
+    <div>December 2026 · Urbana, Illinois · Preprints: <a href="https://arxiv.org/abs/2612.01111">arXiv:2612.01111</a> · <a href="https://hexagonmath.org/2612.00496v2" target="_blank" rel="noopener">Hexagon Math (2612.00496v2)</a></div>
   </div>
 
   <div class="cols">
@@ -978,7 +981,7 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
   <figcaption><b>Live four-body comparison.</b> Left: a rigid square relative equilibrium holds constant spread. Right: a perturbed launch flexes and its moment of inertia drifts.</figcaption>
 </figure>
 
-<p class="nutgraf">Astrophysicist Ayan Mitra and computer scientist Phuong M. Cao at the National Center for Supercomputing Applications (NCSA) at the University of Illinois Urbana-Champaign have now released a proposed proof of <b>Saari’s conjecture for four bodies in the plane</b> across all positive masses. Mitra is a Pipeline Scientist and recognized Builder for the National Science Foundation (NSF) and U.S. Department of Energy (DOE) Vera C. Rubin Observatory Legacy Survey of Space and Time Dark Energy Science Collaboration (LSST DESC) and a CAPS Fellow at the Center for AstroPhysical Surveys (CAPS). Reported in preprints on arXiv (<a href="https://arxiv.org/abs/2612.01111">arXiv:2612.01111</a>) <a class="cite-ref" href="#ref-1">[1]</a> and Hexagon Math <a class="cite-ref" href="#ref-2">[2]</a>, the work combines human mathematical decomposition with AI proof search and machine verification. Under the proposed theorem, collision-free planar four-body motions with a constant polar moment of inertia rotate rigidly like horses fixed to a carousel. The researchers also establish a single-instant derivative test: if a finite number of initial time derivatives of the moment of inertia vanish, rigid rotation is already forced, with the threshold integer bounded between 14 and 2<sup>18</sup>&nbsp;&middot;&nbsp;81<sup>17</sup>.</p>
+<p class="nutgraf">Astrophysicist Ayan Mitra and computer scientist Phuong M. Cao at the National Center for Supercomputing Applications (NCSA) at the University of Illinois Urbana-Champaign have now released a proposed proof of <b>Saari’s conjecture for four bodies in the plane</b> across all positive masses. Reported in preprints on arXiv (<a href="https://arxiv.org/abs/2612.01111">arXiv:2612.01111</a>) <a class="cite-ref" href="#ref-1">[1]</a> and Hexagon Math <a class="cite-ref" href="#ref-2">[2]</a>, the work combines human mathematical decomposition with AI proof search and machine verification. Under the proposed theorem, collision-free planar four-body motions with a constant polar moment of inertia rotate rigidly like horses fixed to a carousel. The researchers also establish a single-instant derivative test: if a finite number of initial time derivatives of the moment of inertia vanish, rigid rotation is already forced, with the threshold integer bounded between 14 and 2<sup>18</sup>&nbsp;&middot;&nbsp;81<sup>17</sup>.</p>
 
 <figure class="wsj-triptych">
   <img src="assets/story_figures/authors_and_orbit_grid.gif" width="1080" height="630" alt="Animated editorial collage showing four planar stellar trajectories evolving through time on the left, alongside static portraits of Ayan Mitra at top right and Phuong M. Cao at bottom right.">
