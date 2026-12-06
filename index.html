@@ -950,12 +950,12 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
   <div class="cols">
   <main>
 
-<p class="lede">A civilization lives beneath three suns whose gravitational pull defies any closed-form formula, the premise brought to the screen in <i>3&nbsp;Body Problem</i>. Since Isaac Newton, mathematicians have known that three or more gravitating bodies admit chaotic trajectories where calm eras end without warning. Add a fourth body, however, and one elementary question about what gravity forbids stood open for 56 years.</p>
+<p class="lede">Since Donald G. Saari posed his constant-inertia conjecture in 1969 and Richard Moeckel settled the three-body case in 2005 to 2008, deciding whether four planar gravitating masses can change shape at constant overall spread stood open for two decades. Crossing from three bodies to four introduces three compounding challenges: i) <b>combinatorial distance growth</b>, which doubles pairwise distances from three to six under one planar coplanarity equation; ii) <b>high-order constant-inertia impostors</b>, which hold up to 13 initial time derivatives of spread at zero before drifting; and iii) <b>machine-verifiable proof scale</b>, which requires auditing 736 coupled algebraic and analytic steps without translation bugs between prose and code.</p>
 
 <figure id="live-sim">
   <canvas id="sim" width="1640" height="640" role="img"
     aria-label="Live simulation of two four-body systems. On the left, four equal masses rotate rigidly as a square and their spread stays constant. On the right, the same four masses are launched slightly differently, the square deforms, and the spread drifts."></canvas>
-  <figcaption><b>Live in your browser.</b> Two sets of four equal stars under Newton’s gravity. <b>Left:</b> a rigid pinwheel, whose overall spread never changes. <b>Right:</b> the same square with a slightly different push. The shape flexes and the spread meter starts to move. The new result shows that this drift always happens.</figcaption>
+  <figcaption><b>Live four-body comparison.</b> Left: a rigid square relative equilibrium holds constant spread. Right: a perturbed launch flexes and its moment of inertia drifts.</figcaption>
 </figure>
 
 <p>Astrophysicist Ayan Mitra and computer scientist Phuong M. Cao at the National Center for Supercomputing Applications (NCSA) at the University of Illinois Urbana-Champaign have now released a proposed proof of <b>Saari’s conjecture for four bodies in the plane</b> across all positive masses. Reported in preprints on arXiv (<a href="https://arxiv.org/abs/2612.01111">arXiv:2612.01111</a>) <a class="cite-ref" href="#ref-1">[1]</a> and Hexagon Math <a class="cite-ref" href="#ref-2">[2]</a>, the work combines human mathematical decomposition with AI proof search and machine verification. Under the proposed theorem, collision-free planar four-body motions with a constant polar moment of inertia rotate rigidly like horses fixed to a carousel. The researchers also establish a single-instant derivative test: if a finite number of initial time derivatives of the moment of inertia vanish, rigid rotation is already forced, with the threshold integer bounded between 14 and 2<sup>18</sup>&nbsp;&middot;&nbsp;81<sup>17</sup>.</p>
@@ -986,7 +986,7 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
 
 <figure class="wsj-triptych">
   <img src="assets/story_figures/authors_and_orbit_grid.gif" width="1080" height="630" alt="Animated editorial collage showing four planar stellar trajectories evolving through time on the left, alongside static portraits of Ayan Mitra at top right and Phuong M. Cao at bottom right.">
-  <figcaption>Four equal planar masses trace a seventh-order near-constant-inertia trajectory through time (left); NCSA researchers Ayan Mitra (top right) and Phuong M. Cao (bottom right) paired complex algebraic geometry with computer algebra, 160-bit interval arithmetic, and Lean&nbsp;4 formal verification to rule out non-rigid constant-inertia quartets. <span class="credit">NCSA / University of Illinois Urbana-Champaign stars trajectory calculations; backdrop illustration <a class="cite-ref" href="#ref-11">[11]</a>.</span></figcaption>
+  <figcaption><b>Near-constant-inertia four-body orbit and NCSA research team.</b> Four equal planar masses depart from constant spread at order <i>t</i><sup>8</sup> (left); Ayan Mitra (top right) and Phuong M. Cao (bottom right). <span class="credit">NCSA / UIUC stars trajectory calculations; backdrop <a class="cite-ref" href="#ref-11">[11]</a>.</span></figcaption>
 </figure>
 
 <div class="nasa-quotes">
@@ -1046,31 +1046,44 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
     <source src="press-kit/animations/saari_scifi_proof.webm" type="video/webm">
     <source src="press-kit/animations/saari_scifi_proof.mp4" type="video/mp4">
   </video>
-  <figcaption><b>The proof in 74 seconds.</b> Left and center: two four-body trajectories launched from the same centered equilateral triangle. One rotates rigidly with <i>I</i>(<i>t</i>)&nbsp;=&nbsp;1; the other holds seven derivatives of <i>I</i>(<i>t</i>) at zero before drifting away at order <i>t</i><sup>8</sup>. The sequence closes by eliminating dimensions three, two, and one in squared-distance space. <span class="noprint">Auto-playing silent loop, 1&nbsp;min 14&nbsp;s. (<a href="assets/story_figures/plate2_gravitational_telemetry.png" target="_blank" rel="noopener">View high-resolution derivative telemetry plot ↗</a>)</span></figcaption>
+  <figcaption><b>Dimension-by-dimension elimination (74&nbsp;s loop).</b> Compares rigid rotation (<i>I</i>(<i>t</i>)&nbsp;=&nbsp;1) against a seventh-order launch drifting at <i>t</i><sup>8</sup>, followed by the <i>d</i>&nbsp;=&nbsp;3, 2, 1, 0 exclusions. <span class="noprint">(<a href="assets/story_figures/plate2_gravitational_telemetry.png" target="_blank" rel="noopener">Telemetry plot ↗</a>)</span></figcaption>
 </figure>
+
+<p>In the hardest curve stratum (<i>d</i>&nbsp;=&nbsp;1 for four equal masses), complexified trajectories approach a coincident-center singular branch parameterized by a rotation residue <i>&theta;</i>. Expanding the local orbit to fourth order in radius exposes an outright sign conflict on the radial coefficient <i>r</i><sub>4</sub>: conservation of inertia and potential forces <i>r</i><sub>4</sub>(&theta;)&nbsp;&gt;&nbsp;0, whereas Newton’s inverse-square binary force balance forces <i>r</i><sub>4</sub>(&theta;)&nbsp;&lt;&nbsp;0 across the interval.</p>
 
 <figure class="plate-fig">
   <img src="assets/story_figures/plate5_force_contradiction.png" alt="Plot of fourth-order radial series coefficient r4 against rotation residue theta: the upper cyan curve from conservation of inertia and potential stays strictly positive, while the lower coral curve from Newton's binary force law stays strictly negative." loading="lazy">
-  <figcaption><b>Closing all-degree equal-mass curves via the fourth-order radial coefficient <i>r</i><sub>4</sub>.</b> Near a coincident-center singular branch parameterized by rotation residue <i>&theta;</i>, conservation of inertia and potential forces the fourth-order radial length correction <i>r</i><sub>4</sub> above zero (cyan curve). Newton’s binary force balance forces <i>r</i><sub>4</sub> below zero (coral curve). Because the two curves never meet, no such algebraic orbit curve exists.</figcaption>
+  <figcaption><b>Fourth-order radial sign contradiction at <i>d</i>&nbsp;=&nbsp;1.</b> Conservation of inertia and potential requires <i>r</i><sub>4</sub>&nbsp;&gt;&nbsp;0 (cyan), while Newton’s binary force law requires <i>r</i><sub>4</sub>&nbsp;&lt;&nbsp;0 (coral), excluding equal-mass curves of arbitrary degree.</figcaption>
 </figure>
+
+<p>Before reaching the <i>t</i><sup>8</sup> breakdown, the seventh-order equal-mass launch executes planar choreography in which distinct stars cross the same spatial coordinate at separate instants without colliding.</p>
 
 <figure id="animations">
   <img class="printonly" src="animations/media/crossing_orbits_depth_still.jpg" width="1056" height="578" alt="">
   <img class="noprint" loading="lazy" src="animations/media/crossing_orbits_depth.gif" width="1056" height="578"
     alt="Four equal-mass stellar trajectories plotted through time on the left and in an overhead detail on the right, showing two bodies passing through the same spatial point at separate times.">
-  <figcaption><b>An eighth-order near miss in motion.</b> Four equal planar masses launch with seven vanishing derivatives of the moment of inertia and depart from constant spread at order <i>t</i><sup>8</sup>. Left: orbital paths plotted vertically against elapsed time. Right: overhead detail showing Star&nbsp;4 (<i>t</i>&nbsp;=&nbsp;0.41926) and Star&nbsp;1 (<i>t</i>&nbsp;=&nbsp;0.52880) passing through the same planar point at separate times without colliding. <a class="noprint" href="#visualizations">See companion visualizations below.</a></figcaption>
+  <figcaption><b>Eighth-order near miss through time.</b> Left: planar orbits plotted vertically against time. Right: Star&nbsp;4 (<i>t</i>&nbsp;=&nbsp;0.41926) and Star&nbsp;1 (<i>t</i>&nbsp;=&nbsp;0.52880) cross the same point without colliding. <a class="noprint" href="#visualizations">See gallery below.</a></figcaption>
 </figure>
 
 <h2 id="spine">Deductive spine and verification architecture</h2>
 
-<p>Constructing and auditing the proof produced 736 linked manuscript sections and computational verifiers joined by 1,186 explicit dependency edges, paired with a 6,474-line formalization in the Lean&nbsp;4 theorem prover <a class="cite-ref" href="#ref-13">[13]</a>. To create the proof directed acyclic graph (DAG), Mitra and Cao used LEAP from Google and Google DeepMind (“LEAP: Supercharging LLMs for Formal Mathematics with Agentic Frameworks”) <a class="cite-ref" href="#ref-14">[14]</a>. LEAP turns a mathematical argument into a Lean proof that the kernel checks. Proposed lemmas, failed attempts, and repairs remain in a proof DAG that researchers can inspect, resume, and steer <a class="cite-ref" href="#ref-14">[14]</a>. Clicking any node in the explorer below displays its formal statement alongside its Lean&nbsp;4 source or computational certificate.</p>
+<p>Constructing and auditing the proof produced 736 linked manuscript sections and computational verifiers joined by 1,186 explicit dependency edges, paired with a 6,474-line formalization in the Lean&nbsp;4 theorem prover <a class="cite-ref" href="#ref-13">[13]</a>. To create the proof directed acyclic graph (DAG), Mitra and Cao used LEAP from Google and Google DeepMind (“LEAP: Supercharging LLMs for Formal Mathematics with Agentic Frameworks”) <a class="cite-ref" href="#ref-14">[14]</a>. LEAP turns a mathematical derivation into a Lean proof that the kernel checks. Proposed lemmas, failed attempts, and repairs remain in a proof DAG that researchers can inspect, resume, and steer <a class="cite-ref" href="#ref-14">[14]</a>. Two interactive explorers expose the formal eight-pillar Lean tree and the 736-node manuscript dependency graph.</p>
 
 <figure class="noprint">
   <iframe class="dag-embed" src="proof-outline.html?view=dag&amp;embed=1&amp;theme=light" title="Interactive 8-pillar proof DAG, hierarchical outline, and Lean 4 statement inspector"></iframe>
-  <figcaption><b>Interactive proof DAG and statement inspector.</b> Built using Google DeepMind’s LEAP proof-DAG architecture <a class="cite-ref" href="#ref-14">[14]</a>. Drag to pan, hold <code>Ctrl</code>/<code>⌘</code>&nbsp;+&nbsp;scroll to zoom, double-click any box to fold its subtree, toggle between <b>DAG</b> and <b>Outline</b>, or click any lemma to inspect its Lean&nbsp;4 and manuscript source.</figcaption>
+  <figcaption><b>Interactive LEAP proof DAG and Lean&nbsp;4 inspector.</b> Click any node across the eight proof pillars to inspect its formal Lean&nbsp;4 statement and manuscript source <a class="cite-ref" href="#ref-14">[14]</a>.</figcaption>
   <div class="spine-cta">
     <a class="btn-link primary" href="proof-outline.html">Open Full Proof Outline &amp; Lean Viewer →</a>
   </div>
+</figure>
+
+<figure class="noprint" id="verification-map">
+  <iframe class="map-embed" src="animations/saari_dependency_graph.html?v=compact-controls" title="Interactive map of manuscript sections and verification checks"></iframe>
+  <figcaption><b>Manuscript and verification dependency map (736 nodes, 1,186 edges).</b> Links the 56-section spine, 144 symbolic and ball-arithmetic verifiers, and 313 pruned search branches. <a href="animations/saari_dependency_graph.html?v=compact-controls">Open full screen ↗</a></figcaption>
+</figure>
+<figure class="printonly">
+  <img src="animations/proof_spine_sieve.svg" alt="Deductive spine and 736-node stratigraphic barcode of the proof.">
+  <figcaption><b>Research and verification map (print summary).</b> Deductive sieve and stratigraphic barcode across 736 manuscript sections and verification scripts.</figcaption>
 </figure>
 
 <section class="noprint" id="visualizations">
@@ -1086,19 +1099,10 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
 
   <figure>
     <img src="animations/media/crossing_orbits.gif" width="1056" height="578" alt="Planar 35-degree view and overhead detail of four equal-mass bodies where Star 4 and Star 1 pass through the same spatial point at distinct times.">
-    <figcaption><b>Planar projection of the non-colliding crossing.</b> Companion view to the seventh-order trajectory plot: Star&nbsp;4 crosses the marked point at <i>t</i>&nbsp;=&nbsp;0.41926 and Star&nbsp;1 crosses it at <i>t</i>&nbsp;=&nbsp;0.52880 without collision. <a href="animations/crossing_orbits.html">Open player</a>.</figcaption>
+    <figcaption><b>Planar projection of the non-colliding crossing.</b> Star&nbsp;4 crosses the marked coordinate at <i>t</i>&nbsp;=&nbsp;0.41926 and Star&nbsp;1 crosses it at <i>t</i>&nbsp;=&nbsp;0.52880 without collision. <a href="animations/crossing_orbits.html">Open player</a>.</figcaption>
   </figure>
 </div>
 </section>
-
-<figure class="noprint" id="verification-map">
-  <iframe class="map-embed" src="animations/saari_dependency_graph.html?v=compact-controls" title="Interactive map of manuscript sections and verification checks"></iframe>
-  <figcaption><b>Research and verification map.</b> Dots represent manuscript sections, computer checks, or exploratory routes, and lines show dependencies between them. Each dot marks a proof artifact instead of a celestial body. Drag to pan, scroll to zoom, or hover a node to inspect its manuscript lines or verification script. <a href="animations/saari_dependency_graph.html?v=compact-controls">Open full screen</a>.</figcaption>
-</figure>
-<figure class="printonly">
-  <img src="animations/proof_spine_sieve.svg" alt="Deductive spine and 736-node stratigraphic barcode of the proof.">
-  <figcaption><b>Research and verification map (print summary).</b> Deductive sieve and stratigraphic barcode across all 736 manuscript sections and verification scripts.</figcaption>
-</figure>
 
 <h2 id="people">Researchers and machine-auditable verification</h2>
 
@@ -1106,7 +1110,7 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
 
 <figure class="pipeline-fig">
   <img src="assets/story_figures/human_ai_pipeline.svg" width="1120" height="436" alt="Four-stage human-in-the-loop discovery and machine-verification pipeline: Human Architects (Mitra and Cao) formulate the squared-distance stratification, Parallel AI Agents explore 736 candidate lemmas and scripts, Go/No-Go Verifiers filter candidates through 32 Singular Gröbner scripts, 112 160-bit FLINT Arb ball enclosures, and 6,474 lines of Lean 4, and Human Audit synthesizes the 56-section spine and open referee suite.">
-  <figcaption><b>Human-in-the-loop discovery and verification workflow.</b> Human architects define the dimension decomposition and Lean&nbsp;4 specifications, AI agents explore candidate derivations in parallel, and three deterministic verifiers (Singular, 160-bit FLINT Arb, and Lean&nbsp;4.33.1) prune failed routes (313 unused nodes) before human audit and release.</figcaption>
+  <figcaption><b>Human-in-the-loop verification workflow.</b> Three independent verifiers (32 Singular scripts, 112 FLINT Arb enclosures, and 6,474 lines of Lean&nbsp;4.33.1) prune 313 failed search branches before human audit.</figcaption>
 </figure>
 
 <div class="nasa-quotes">
@@ -1127,7 +1131,7 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
   <blockquote class="nasa-quote">
     <span class="nasa-qmark" aria-hidden="true">“</span>
     <div>
-      <p class="nasa-qbody">When AI agents help construct a 31,000-line mathematical argument, verification has to come from executable artifacts. Kernel-checking the core mechanics and algebraic pillars in Lean&nbsp;4 while shipping deterministic symbolic and 160-bit interval scripts lets any researcher audit the proof independently.”</p>
+      <p class="nasa-qbody">When AI agents help construct a 31,514-line mathematical derivation, verification has to come from executable artifacts. Kernel-checking the core mechanics and algebraic pillars in Lean&nbsp;4 while shipping deterministic symbolic and 160-bit interval scripts lets any researcher audit the proof independently.”</p>
       <div class="nasa-qattr">
         <img src="assets/story_figures/avatar_cao.jpg" width="52" height="52" alt="Portrait of Phuong M. Cao">
         <div>
@@ -1140,7 +1144,7 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
 </div>
 
 <div class="status">
-  <b>Verification status and peer-review boundary.</b> Mitra and Cao release this work openly as preprints on arXiv (<a href="https://arxiv.org/abs/2612.01111">arXiv:2612.01111</a>) <a class="cite-ref" href="#ref-1">[1]</a> and Hexagon Math (<a href="https://hexagonmath.org/2612.00496v2" target="_blank" rel="noopener">2612.00496v2</a>) <a class="cite-ref" href="#ref-2">[2]</a> for independent scrutiny by the mathematics community. All 30 flagship theorems in the 6,474-line Lean&nbsp;4.33.1 library <a class="cite-ref" href="#ref-13">[13]</a> pass the type-correctness, completeness, axiom-footprint, and single-shot non-triviality checks of the Georgia Tech AIProver certificate harness (<code>lean/aiprover_harness.py</code>) <a class="cite-ref" href="#ref-15">[15]</a>. These Lean&nbsp;4 proofs unconditionally verify the Euclidean-to-complex reduction, similarity and center-of-mass scaling, virial and Sundman bounds, <i>K</i>&nbsp;=&nbsp;<i>I U</i><sup>2</sup>&nbsp;&ge;&nbsp;54, Hilbert Nullstellensatz <i>d</i>&nbsp;&le;&nbsp;0 rigidity, global collinear rigidity for all <i>n</i>&nbsp;&ge;&nbsp;2, square trajectory rigidity, the 14-vertex <i>d</i>&nbsp;=&nbsp;2 mass-equality theorem, the <i>d</i>&nbsp;=&nbsp;1 <i>r</i><sub>4</sub> sign contradiction, the 17-variable polynomial jet flow, global <b>R</b> gluing, and the uniform cutoff reduction. The remaining positive-dimension complex algebraic-geometric and 160-bit FLINT Arb eliminations appear as explicit Lean&nbsp;4 hypotheses (<code>FourBodyPositiveDimClosure</code> and <code>FourBodyJetClosure</code>), backed by <code>manuscript/main.tex</code> and 144 replayable verification scripts.
+  <b>Verification status and peer-review boundary.</b> Mitra and Cao release this work openly as preprints on arXiv (<a href="https://arxiv.org/abs/2612.01111">arXiv:2612.01111</a>) <a class="cite-ref" href="#ref-1">[1]</a> and Hexagon Math (<a href="https://hexagonmath.org/2612.00496v2" target="_blank" rel="noopener">2612.00496v2</a>) <a class="cite-ref" href="#ref-2">[2]</a> for independent scrutiny by the mathematics community. All 30 flagship theorems in the 6,474-line Lean&nbsp;4.33.1 library <a class="cite-ref" href="#ref-13">[13]</a> pass the type-correctness, completeness, axiom-footprint, and single-shot non-triviality checks of the Georgia Tech AIProver certificate harness (<code>lean/aiprover_harness.py</code>) <a class="cite-ref" href="#ref-15">[15]</a>. First, the Lean&nbsp;4 suite unconditionally verifies the Euclidean-to-complex reduction, similarity and center-of-mass scaling, virial and Sundman bounds, <i>K</i>&nbsp;=&nbsp;<i>I U</i><sup>2</sup>&nbsp;&ge;&nbsp;54, and global <b>R</b> gluing. Second, it kernel-checks Hilbert Nullstellensatz <i>d</i>&nbsp;&le;&nbsp;0 rigidity, global collinear rigidity for <i>n</i>&nbsp;&ge;&nbsp;2, square trajectory rigidity, the 14-vertex <i>d</i>&nbsp;=&nbsp;2 mass-equality theorem, the <i>d</i>&nbsp;=&nbsp;1 <i>r</i><sub>4</sub> sign contradiction, the 17-variable polynomial jet flow, and the uniform cutoff reduction. The remaining positive-dimension complex algebraic-geometric and 160-bit FLINT Arb eliminations appear as explicit Lean&nbsp;4 hypotheses (<code>FourBodyPositiveDimClosure</code> and <code>FourBodyJetClosure</code>), backed by <code>manuscript/main.tex</code> and 144 replayable verification scripts.
   <div class="verify-inline noprint" id="verify">
     <div class="verify-bar">
       <span class="verify-bar-label">Verify it yourself · Copy &amp; paste into Claude Code, Codex, or Gemini CLI</span>
@@ -1166,7 +1170,7 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
 3. Replay and audit the symbolic &amp; interval-arithmetic certificates (verification/):
    - Run `cd verification &amp;&amp; python3 -m unittest discover -v`.
    - Run the key ball-arithmetic and mass-stratum verifiers (`python3 inertia_jet_witness.py`, `python3 balanced_tie_exclusion.py`, `python3 single_repeated_tie_exclusion.py`, `python3 near_equal_unequal_index.py`).
-   - Inspect the Python and Singular (`verification/audit/*.sing`) sources to check whether claimed exact eliminations use true exact rational/modular-CRT/Gröbner arithmetic and whether claimed interval proofs use rigorous `python-flint` (`arb`/`acb`) Krawczyk/ball enclosures rather than uncertified floating-point approximations. If `Singular` is installed, re-run a sample of `.sing` scripts and compare against `verification/audit/*.log`.
+   - Inspect the Python and Singular (`verification/audit/*.sing`) sources to check whether claimed exact eliminations use true exact rational/modular-CRT/Gröbner arithmetic and whether claimed interval proofs use rigorous `python-flint` (`arb`/`acb`) Krawczyk/ball enclosures instead of uncertified floating-point approximations. If `Singular` is installed, re-run a sample of `.sing` scripts and compare against `verification/audit/*.log`.
 
 4. Cross-audit manuscript claims against code (`manuscript/main.tex`):
    - Trace the top-level proof spine from `\label{sec:proof-of-main-theorem}` in `manuscript/main.tex` across Zariski dimensions d = 3, 2, 1, 0 and the single-instant derivative cutoff `14 &lt;= N_* &lt;= 2^18 * 81^17`.
@@ -1180,9 +1184,9 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
   </div>
 </div>
 
-<h2 id="implications">Implications for celestial mechanics and verified discovery</h2>
+<h2 id="implications">Toward verified celestial mechanics and open horizons</h2>
 
-<p>For isolated self-gravitating planar four-body systems, such as compact quadruple star systems modeled as Newtonian point masses, the theorem sets a dynamical rigidity law. Mutual gravity never permits a collision-free quartet to deform its shape while keeping its center-of-mass moment of inertia constant. Checking finitely many derivatives at one instant suffices to detect non-rigid motion. Beyond celestial mechanics, the project provides an open, reproducible model for human and AI collaboration across algebraic geometry, computer algebra, rigorous ball arithmetic, and formal proof <a class="cite-ref" href="#ref-13">[13]</a>–<a class="cite-ref" href="#ref-15">[15]</a>.</p>
+<p>For isolated self-gravitating planar four-body systems, such as compact quadruple star systems modeled as Newtonian point masses, the theorem sets a dynamical rigidity law: collision-free quartets with constant center-of-mass moment of inertia rotate rigidly as relative equilibria, and checking finitely many derivatives at one instant suffices to detect non-rigid motion. Two classical generalizations remain open: the spatial three-dimensional (<b>R</b><sup>3</sup>) four-body constant-scalar-inertia conjecture and the unrestricted planar conjecture for <i>N</i>&nbsp;&ge;&nbsp;5 positive masses. Formalizing the remaining positive-dimension algebraic-geometry and interval-enclosure bridges (<code>FourBodyPositiveDimClosure</code> and <code>FourBodyJetClosure</code>) directly inside Lean&nbsp;4 defines the next milestone for machine-checked mathematical physics <a class="cite-ref" href="#ref-13">[13]</a>–<a class="cite-ref" href="#ref-15">[15]</a>.</p>
 
 <section class="boilerplate" id="about" aria-label="Publications, resources, and institutional profiles">
   <div class="boiler-block">
@@ -1305,11 +1309,10 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
 
     <nav aria-label="Site sections" class="footer-nav">
       <a class="footer-link-secondary" href="#top">Overview</a><span class="dot" aria-hidden="true">&middot;</span>
-      <a class="footer-link-secondary" href="#question">The Question</a><span class="dot" aria-hidden="true">&middot;</span>
-      <a class="footer-link-secondary" href="#proof">The Proof</a><span class="dot" aria-hidden="true">&middot;</span>
+      <a class="footer-link-secondary" href="#question">Four-Body Conjecture</a><span class="dot" aria-hidden="true">&middot;</span>
       <a class="footer-link-secondary" href="#spine">Proof Spine</a><span class="dot" aria-hidden="true">&middot;</span>
-      <a class="footer-link-secondary" href="proof-outline.html">Proof Outline &amp; Lean</a><span class="dot" aria-hidden="true">&middot;</span>
-      <a class="footer-link-secondary" href="#visualizations">Visualizations</a><span class="dot" aria-hidden="true">&middot;</span>
+      <a class="footer-link-secondary" href="proof-outline.html">Lean Viewer</a><span class="dot" aria-hidden="true">&middot;</span>
+      <a class="footer-link-secondary" href="#visualizations">Gallery</a><span class="dot" aria-hidden="true">&middot;</span>
       <a class="footer-link-secondary" href="#verify">Verify It Yourself</a><span class="dot" aria-hidden="true">&middot;</span>
       <a class="footer-link-secondary" href="#about">About</a><span class="dot" aria-hidden="true">&middot;</span>
       <a class="footer-link-secondary" href="#references">References</a><span class="dot" aria-hidden="true">&middot;</span>
@@ -1323,7 +1326,6 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
         <div style="font-weight:600; color:#ffffff; margin-bottom:4px;">&copy; 2026 <a href="https://ayanmitra.com/" target="_blank" rel="noopener">Ayan Mitra</a> (<a href="https://www.linkedin.com/in/ayan-mitra-supernova/" target="_blank" rel="noopener">LinkedIn</a>) and <a href="https://pcao3.web.engr.illinois.edu/" target="_blank" rel="noopener">Phuong M. Cao</a> (<a href="https://www.linkedin.com/in/phuong-m-cao/" target="_blank" rel="noopener">LinkedIn</a>)</div>
         <div>Preprints: <a href="https://arxiv.org/abs/2612.01111">arXiv:2612.01111</a> &middot; <a href="https://hexagonmath.org/2612.00496v2" target="_blank" rel="noopener">Hexagon Math (2612.00496v2)</a> &middot; <a href="https://github.com/am610/SAARI">GitHub</a></div>
         <div style="font-size:12.5px; color:#aab4c0; margin-top:6px; line-height:1.5;">Although proofs are checked by the Lean&nbsp;4 kernel (without sorry), definitions and theorem statements can still misstate, oversimplify, specialize, or otherwise diverge from the intended informal mathematics.</div>
-        <div style="font-size:12.5px; color:#aab4c0; margin-top:4px;"><i>3&nbsp;Body Problem</i> is referenced solely for scientific context and is unaffiliated with this research.</div>
       </div>
 
       <div class="footer-contact">
