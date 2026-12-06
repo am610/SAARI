@@ -662,12 +662,6 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
   margin: 0;
   padding: 4px 0;
 }
-.nasa-quote.nasa-quote-accent {
-  background: var(--accent-soft);
-  border: 1px solid #c9dcf8;
-  border-radius: 12px;
-  padding: 24px 26px;
-}
 .nasa-qmark {
   font-family: Georgia, "Times New Roman", serif;
   font-size: 68px;
@@ -911,7 +905,6 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
   .cards.c4, .stats, .timeline, .quotes-grid { grid-template-columns: 1fr 1fr; }
   .cards.c2, .people, .saari, .tierkey { grid-template-columns: 1fr; }
   .nasa-quote { grid-template-columns: 32px minmax(0, 1fr); gap: 8px; }
-  .nasa-quote.nasa-quote-accent { padding: 18px 18px; }
   .nasa-qmark { font-size: 52px; }
   .footer-bottom { flex-direction: column; text-align: center; }
   .footer-contact { text-align: center; }
@@ -1161,7 +1154,7 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
     </div>
   </blockquote>
 
-  <blockquote class="nasa-quote nasa-quote-accent">
+  <blockquote class="nasa-quote">
     <span class="nasa-qmark" aria-hidden="true">“</span>
     <div>
       <p class="nasa-qbody">When AI agents help construct a 31,514-line mathematical derivation, trustworthy verification has to come from executable artifacts. Kernel-checking the core mechanics and algebraic pillars in Lean&nbsp;4 while shipping deterministic symbolic and 160-bit interval scripts lets any researcher audit the proof independently.”</p>
