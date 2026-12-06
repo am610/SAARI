@@ -489,15 +489,15 @@ figcaption b { color: var(--ink); font-weight: 600; }
 .btn-link.primary { background: var(--accent); border-color: var(--accent); color: #ffffff; }
 .btn-link.primary:hover { background: var(--navy); border-color: var(--navy); color: #ffffff; }
 
-/* Companion Visualizations 2x2 Grid */
+/* Companion Visualizations Full-Width Stack */
 .viz-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 22px;
+  grid-template-columns: 1fr;
+  gap: 32px;
   margin: 24px 0 36px;
 }
 .viz-grid figure { margin: 0; display: flex; flex-direction: column; }
-.viz-grid video, .viz-grid img { background: #05060a; aspect-ratio: 16 / 9; object-fit: contain; }
+.viz-grid video, .viz-grid img { width: 100%; height: auto; background: #05060a; aspect-ratio: 16 / 9; object-fit: contain; }
 
 /* Team & WSJ Editorial Author Collage */
 figure.wsj-triptych { margin: 24px 0 32px; max-width: 820px; }
@@ -901,7 +901,7 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
 @media (max-width: 760px) {
   .page { padding: 0 18px; }
   .saari blockquote { font-size: 20px; }
-  .cards.c4, .stats, .timeline, .quotes-grid, .viz-grid { grid-template-columns: 1fr 1fr; }
+  .cards.c4, .stats, .timeline, .quotes-grid { grid-template-columns: 1fr 1fr; }
   .cards.c2, .people, .saari, .tierkey { grid-template-columns: 1fr; }
   .nasa-quote { grid-template-columns: 32px minmax(0, 1fr); gap: 8px; }
   .nasa-qmark { font-size: 52px; }
@@ -910,7 +910,7 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
   .footer-pills { justify-content: center; }
 }
 @media (max-width: 540px) {
-  .cards.c4, .stats, .timeline, .quotes-grid, .viz-grid { grid-template-columns: 1fr; }
+  .cards.c4, .stats, .timeline, .quotes-grid { grid-template-columns: 1fr; }
 }
 @media print {
   @page { size: letter; margin: 12mm; }
