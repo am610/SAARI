@@ -1237,6 +1237,24 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
       <li><b>Formal Proof &amp; Interactive Maps:</b> <a href="proof-outline.html">Interactive Proof Outline &amp; Lean 4 Viewer</a> · <a href="assets/saari_lean4_source.zip" download>Download Lean 4 Source (.zip)</a> · <a href="animations/saari_dependency_graph.html?v=compact-controls">Research &amp; Verification Map</a></li>
       <li><b>Independent Verification Protocol:</b> <a href="verify-prompt.html">Adversarial Agent Referee Prompt</a> (<a href="VERIFY_PROMPT.txt" target="_blank" rel="noopener">VERIFY_PROMPT.txt</a>) · <a href="press-kit/index.html">Media &amp; Press Kit</a></li>
     </ul>
+    <div class="verify-inline" id="bibtex">
+      <div class="verify-bar">
+        <span class="verify-bar-label">Cite This Preprint · BibTeX (arXiv:2612.01111)</span>
+        <div class="verify-actions">
+          <button type="button" class="copy-btn" id="copy-bibtex">Copy BibTeX</button>
+          <a class="verify-mini-link" href="https://arxiv.org/abs/2612.01111" target="_blank" rel="noopener">arXiv ↗</a>
+        </div>
+      </div>
+      <pre class="verify-pre" id="arxiv-bibtex">@misc{mitra2026saari,
+  title         = {Saari's Conjecture for Four Bodies in the Plane},
+  author        = {Ayan Mitra and Phuong M. Cao},
+  year          = {2026},
+  eprint        = {2612.01111},
+  archivePrefix = {arXiv},
+  primaryClass  = {math.DS},
+  url           = {https://arxiv.org/abs/2612.01111}
+}</pre>
+    </div>
   </div>
 
   <div class="boiler-block">
@@ -1500,28 +1518,32 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
 })();
 
 (() => {
-  const btn = document.getElementById('copy-inline-prompt');
-  const pre = document.getElementById('inline-verify-prompt');
-  if (!btn || !pre) return;
-  btn.addEventListener('click', async () => {
-    const txt = pre.textContent.trim();
-    try {
-      await navigator.clipboard.writeText(txt);
-    } catch (_) {
-      const ta = document.createElement('textarea');
-      ta.value = txt;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand('copy');
-      document.body.removeChild(ta);
-    }
-    btn.textContent = '✓ Copied Prompt';
-    btn.classList.add('copied');
-    setTimeout(() => {
-      btn.textContent = 'Copy Prompt';
-      btn.classList.remove('copied');
-    }, 2200);
-  });
+  function wireCopy(btnId, preId, idleText, copiedText) {
+    const btn = document.getElementById(btnId);
+    const pre = document.getElementById(preId);
+    if (!btn || !pre) return;
+    btn.addEventListener('click', async () => {
+      const txt = pre.textContent.trim();
+      try {
+        await navigator.clipboard.writeText(txt);
+      } catch (_) {
+        const ta = document.createElement('textarea');
+        ta.value = txt;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      }
+      btn.textContent = copiedText;
+      btn.classList.add('copied');
+      setTimeout(() => {
+        btn.textContent = idleText;
+        btn.classList.remove('copied');
+      }, 2200);
+    });
+  }
+  wireCopy('copy-inline-prompt', 'inline-verify-prompt', 'Copy Prompt', '✓ Copied Prompt');
+  wireCopy('copy-bibtex', 'arxiv-bibtex', 'Copy BibTeX', '✓ Copied BibTeX');
 })();
 
 (() => {
