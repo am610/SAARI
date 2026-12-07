@@ -4,27 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Technical Deep Dive · The Impossible Dance: Proving Saari’s four-body conjecture after 56 years</title>
-<meta name="description" content="Technical deep dive into the planar four-body Saari conjecture proof: 56-year history, Zariski dimension collapse from d = 3 to d = 0, interactive 736-node dependency graph, exact symbolic and 160-bit Arb verification figures, astrodynamics implications, and Lean 4 + SymLean audit commands.">
+<meta name="description" content="Supplemental technical companion to The Impossible Dance: equal-mass scientific walkthrough film, generic-vector-field counterexamples, algebraic equations and Lean 4 / SymLean kernel boundary, manuscript certificate plots, spacecraft formation-flight virial drift, and local CLI build commands.">
 <link rel="canonical" href="https://saariproject.web.illinois.edu/deep-dive.html">
 <link rel="icon" href="https://cdn.brand.illinois.edu/favicon.ico">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="NCSA · University of Illinois Urbana-Champaign">
 <meta property="og:url" content="https://saariproject.web.illinois.edu/deep-dive.html">
 <meta property="og:title" content="Technical Deep Dive · Proving Saari’s four-body conjecture after 56 years">
-<meta property="og:description" content="Academic walkthrough, 56-year history, dimension-stratified proof architecture, 736-node dependency graph, exact symbolic/Arb figures, and reproducible Lean 4 + SymLean verification.">
+<meta property="og:description" content="Supplemental equations, Lean 4 / SymLean kernel-boundary matrix, manuscript certificate plots, spacecraft formation-flight astrodynamics, and CLI replay commands complementing the main story.">
 <meta property="og:image" content="https://saariproject.web.illinois.edu/assets/story_figures/social_preview_card.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Technical Deep Dive · Proving Saari’s four-body conjecture after 56 years">
-<meta name="twitter:description" content="Academic walkthrough, 56-year history, dimension-stratified proof architecture, 736-node dependency graph, exact symbolic/Arb figures, and reproducible Lean 4 + SymLean verification.">
+<meta name="twitter:description" content="Supplemental equations, Lean 4 / SymLean kernel-boundary matrix, manuscript certificate plots, spacecraft formation-flight astrodynamics, and CLI replay commands complementing the main story.">
 <meta name="twitter:image" content="https://saariproject.web.illinois.edu/assets/story_figures/social_preview_card.jpg">
 <meta name="theme-color" content="#13294B">
 <link rel="preload" as="font" type="font/woff2" href="fonts/TeXGyreHeros-Regular.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="fonts/TeXGyreHeros-Bold.woff2" crossorigin>
 <link rel="stylesheet" href="fonts/stylesheet.css">
 <style>
-/* Typography & Theme: unified with index.html (self-hosted TeX Gyre Heros + Illinois Navy/Orange) */
+/* Typography & Theme: unified with index.html */
 :root {
   --bg: #ffffff;
   --paper: #f7f7f4;
@@ -79,7 +79,7 @@ pre code { background: transparent; border: 0; padding: 0; }
 }
 .skip-link:focus { left: 12px; top: 12px; }
 
-/* Sticky Illinois Navy Top Header (matching index.html, with prominent Back to Main Article CTA) */
+/* Sticky Illinois Navy Top Header with prominent Back to Main Article CTA */
 .site-header { position: sticky; top: 0; z-index: 1030; }
 .topnav {
   background-color: #13294B;
@@ -205,7 +205,7 @@ pre code { background: transparent; border: 0; padding: 0; }
   border-radius: 1px;
 }
 
-/* Header & Hero (matching index.html) */
+/* Header & Hero */
 .crumbs {
   font-family: var(--mono);
   font-size: 11.5px;
@@ -218,18 +218,18 @@ pre code { background: transparent; border: 0; padding: 0; }
 .crumbs span { margin: 0 8px; color: var(--line-strong); }
 h1 {
   font-family: var(--sans);
-  font-size: clamp(32px, 4vw, 42px);
+  font-size: clamp(30px, 3.8vw, 40px);
   line-height: 1.18;
   font-weight: 700;
   letter-spacing: -0.015em;
-  margin: 0 0 16px;
-  max-width: 25em;
+  margin: 0 0 14px;
+  max-width: 26em;
   color: #000000;
   text-wrap: balance;
 }
 .dek {
   font-family: var(--sans);
-  font-size: 1.25em;
+  font-size: 1.2em;
   font-weight: 300;
   line-height: 1.48;
   color: var(--text);
@@ -237,66 +237,15 @@ h1 {
   margin: 0 0 22px;
   text-wrap: pretty;
 }
-.hero-cta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin: 0 0 24px;
-}
-.btn-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 8px 15px;
-  border-radius: 8px;
-  border: 1px solid var(--line-strong);
-  background: var(--bg);
-  color: var(--ink);
-  font-size: 13.5px;
-  font-weight: 600;
-  text-decoration: none;
-  cursor: pointer;
-}
-.btn-link:hover { border-color: var(--navy); color: var(--navy); text-decoration: none; }
-.btn-link.primary { background: var(--accent); border-color: var(--accent); color: #ffffff; }
-.btn-link.primary:hover { background: var(--navy); border-color: var(--navy); color: #ffffff; }
 .meta {
   font-size: 14.5px;
   line-height: 1.55;
   color: var(--muted);
-  padding-bottom: 28px;
-  margin-bottom: 36px;
+  padding-bottom: 24px;
+  margin-bottom: 40px;
   border-bottom: 1px solid var(--line);
 }
 .meta strong { color: var(--ink); font-weight: 700; }
-.meta > div + div { margin-top: 10px; }
-
-/* Stats Strip (matching index.html .stats) */
-.stats {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 22px;
-  margin: 0 0 42px;
-  padding-bottom: 32px;
-  border-bottom: 1px solid var(--line);
-}
-.stats div { border-top: 2px solid var(--navy); padding-top: 12px; }
-.stats b {
-  display: block;
-  font-family: var(--mono);
-  font-size: 34px;
-  line-height: 1.12;
-  font-weight: 600;
-  color: var(--navy);
-  font-variant-numeric: tabular-nums;
-}
-.stats b small {
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--brick);
-  letter-spacing: 0.03em;
-}
-.stats span { font-size: 13.5px; line-height: 1.45; color: var(--soft); display: block; margin-top: 6px; }
 
 /* Two-Column Editorial Layout (matching index.html) */
 .cols { display: grid; grid-template-columns: minmax(0, 822px) 330px; gap: 52px; align-items: start; }
@@ -355,9 +304,18 @@ aside a svg {
 aside a:hover svg { color: var(--accent); }
 
 p { margin: 0 0 16px; text-wrap: pretty; }
+a.cite-ref {
+  font-family: var(--sans);
+  font-size: 0.86em;
+  font-weight: 500;
+  color: var(--accent);
+  text-decoration: none;
+  white-space: nowrap;
+}
+a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
 main h2 {
   font-family: var(--sans);
-  font-size: 1.75em;
+  font-size: 1.7em;
   line-height: 1.25;
   font-weight: 500;
   color: #000000;
@@ -367,19 +325,18 @@ main h2 {
   text-wrap: balance;
   scroll-margin-top: 84px;
 }
-main > section:first-child h2,
 main > h2:first-child { margin-top: 0; }
 main h3 {
   font-family: var(--sans);
-  font-size: 1.22em;
+  font-size: 1.18em;
   line-height: 1.35;
   font-weight: 600;
   color: #000000;
-  margin: 26px 0 8px;
+  margin: 24px 0 8px;
 }
 
 /* Media & Figures */
-figure { margin: 28px 0 34px; }
+figure { margin: 22px 0 34px; scroll-margin-top: 84px; }
 figure img, figure video { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); }
 figure video { background: #05060a; }
 figcaption {
@@ -390,21 +347,21 @@ figcaption {
 }
 figcaption b { color: var(--ink); font-weight: 600; }
 
-/* Saari Portrait + 1970 Archival Record (styled in index.html .saari aesthetic) */
+/* Saari Portrait + Supplemental Historical Notes */
 .saari-feature {
   display: grid;
-  grid-template-columns: 196px minmax(0, 1fr);
+  grid-template-columns: 184px minmax(0, 1fr);
   gap: 24px;
-  align-items: start;
-  margin: 28px 0 32px;
-  padding: 22px 24px;
+  align-items: center;
+  margin: 22px 0 26px;
+  padding: 20px 22px;
   background: var(--paper);
   border: 1px solid var(--line);
   border-radius: 14px;
 }
 .portrait-wrap img {
   width: 100%;
-  height: 208px;
+  height: 196px;
   object-fit: cover;
   object-position: top;
   background: #ffffff;
@@ -415,81 +372,29 @@ figcaption b { color: var(--ink); font-weight: 600; }
   font-size: 12.5px;
   color: var(--muted);
   margin-top: 8px;
-  line-height: 1.45;
+  line-height: 1.42;
 }
 .portrait-cap strong { color: var(--ink); }
-.archival-card {
-  background: #ffffff;
-  border: 1px solid var(--line);
-  border-left: 3.5px solid var(--navy);
-  border-radius: 0 10px 10px 0;
-  padding: 18px 20px;
-}
-.archival-kicker {
-  font-family: var(--mono);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--brick);
-  margin-bottom: 4px;
-}
-.archival-title {
-  font-size: 18px;
-  font-weight: 700;
-  color: var(--ink);
-  margin-bottom: 6px;
-  line-height: 1.3;
-}
-.archival-meta {
-  font-size: 13.5px;
-  color: var(--muted);
-  margin-bottom: 12px;
-}
-.archival-quote {
-  font-style: italic;
-  font-size: 16.5px;
-  line-height: 1.48;
-  color: var(--ink);
-  padding-left: 14px;
-  border-left: 2.5px solid #FF5F05;
-  margin: 0 0 12px;
-}
-.archival-foot {
-  font-size: 13.5px;
-  color: var(--soft);
-  margin: 0;
-}
 
-/* Detailed Chronological Timeline */
 .deep-timeline {
-  margin: 20px 0 10px;
+  margin: 16px 0 8px;
   border-top: 1px solid var(--line-strong);
 }
 .tl-item {
   display: grid;
   grid-template-columns: 124px minmax(0, 1fr);
   gap: 18px;
-  padding: 15px 0;
+  padding: 14px 0;
   border-bottom: 1px solid var(--line);
   align-items: baseline;
 }
-.tl-item.now {
-  background: var(--accent-soft);
-  border: 1px solid #c9dcf8;
-  border-left: 3.5px solid var(--accent);
-  border-radius: 0 10px 10px 0;
-  padding: 15px 16px;
-  margin-top: 6px;
-}
 .tl-year {
   font-family: var(--mono);
-  font-size: 14.5px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--navy);
   font-variant-numeric: tabular-nums;
 }
-.tl-item.now .tl-year { color: var(--accent); }
 .tl-title {
   font-size: 15.5px;
   font-weight: 600;
@@ -499,42 +404,76 @@ figcaption b { color: var(--ink); font-weight: 600; }
 .tl-desc {
   font-size: 14.5px;
   color: var(--soft);
-  line-height: 1.56;
+  line-height: 1.55;
 }
 
-/* Theorem Callout & Cards (matching index.html .status and .cards) */
-.theorem-box {
-  background: var(--accent-soft);
-  border: 1px solid #c9dcf8;
-  border-left: 4px solid var(--accent);
+/* Equations Box & Kernel-Boundary Matrix */
+.eq-box {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-left: 3.5px solid var(--navy);
   border-radius: 0 12px 12px 0;
-  padding: 20px 24px;
+  padding: 18px 22px;
   margin: 20px 0 24px;
+  font-size: 14.8px;
+  line-height: 1.65;
+  color: var(--ink);
 }
-.th-label {
+.eq-box ul { margin: 0; padding-left: 18px; }
+.eq-box li + li { margin-top: 8px; }
+
+.compare-wrap {
+  margin: 20px 0 28px;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #ffffff;
+}
+.compare-tbl {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  line-height: 1.48;
+  color: var(--text);
+}
+.compare-tbl th,
+.compare-tbl td {
+  padding: 11px 12px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+}
+.compare-tbl thead th {
   font-family: var(--mono);
-  font-size: 11.5px;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+  background: var(--paper);
+}
+.compare-tbl tbody tr:last-child td { border-bottom: 0; }
+.compare-tbl td:first-child { font-weight: 600; color: var(--ink); width: 24%; }
+
+/* Open Editorial Top-Rule Columns (no SaaS card boxes or pill badges) */
+.cards { display: grid; gap: 24px; margin: 24px 0 30px; }
+.cards.c3 { grid-template-columns: repeat(3, 1fr); }
+.card {
+  background: transparent;
+  border: 0;
+  border-top: 2px solid var(--navy);
+  border-radius: 0;
+  padding: 14px 0 0;
+}
+.card-kicker {
+  display: block;
+  font-family: var(--mono);
+  font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--navy);
+  color: var(--muted);
   margin-bottom: 6px;
-}
-.theorem-box p {
-  margin: 0;
-  font-size: 16px;
-  line-height: 1.6;
-  color: var(--ink);
-}
-
-.cards { display: grid; gap: 16px; margin: 24px 0 30px; }
-.cards.c4 { grid-template-columns: repeat(4, 1fr); }
-.cards.c3 { grid-template-columns: repeat(3, 1fr); }
-.card {
-  background: var(--paper);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 20px 18px;
 }
 .card h3 {
   font-size: 1.08em;
@@ -542,37 +481,14 @@ figcaption b { color: var(--ink); font-weight: 600; }
   color: var(--ink);
   margin: 0 0 8px;
 }
-.card p { font-size: 14px; line-height: 1.54; color: var(--soft); margin: 0; }
-.card .tag {
-  display: inline-block;
-  font-family: var(--mono);
-  font-size: 11px;
-  line-height: 1.7;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  border-radius: 5px;
-  padding: 0 8px;
-  margin-bottom: 10px;
-  color: #ffffff;
-}
+.card p { font-size: 14.2px; line-height: 1.56; color: var(--soft); margin: 0; }
 
-/* Embedded Proof Dependency Map */
-.map-embed {
-  width: 100%;
-  height: 580px;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  display: block;
-  background: #101923;
-}
-
-/* 2x2 Zoomable Verification Figure Grid */
+/* 2x2 Zoomable Manuscript Certificate Figures */
 .fig-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px;
-  margin: 24px 0 30px;
+  margin: 22px 0 28px;
 }
 .fig-card {
   background: var(--paper);
@@ -584,7 +500,7 @@ figcaption b { color: var(--ink); font-weight: 600; }
 }
 .fig-card img {
   width: 100%;
-  height: 270px;
+  height: 265px;
   object-fit: contain;
   background: #ffffff;
   padding: 12px;
@@ -639,9 +555,9 @@ figcaption b { color: var(--ink); font-weight: 600; }
   margin: 0;
 }
 
-/* Verification Command Box (matching index.html .verify-inline) */
+/* Verification Command Box */
 .verify-inline {
-  margin: 20px 0 22px;
+  margin: 18px 0 22px;
   background: #ffffff;
   border: 1px solid #bfd3f2;
   border-radius: 10px;
@@ -708,10 +624,10 @@ figcaption b { color: var(--ink); font-weight: 600; }
   white-space: pre;
 }
 
-/* IEEE References (matching index.html .ieee-refs) */
+/* IEEE References */
 .ieee-refs {
   list-style: none;
-  margin: 18px 0 0;
+  margin: 14px 0 0;
   padding: 0;
   font-size: 14.2px;
   line-height: 1.58;
@@ -732,6 +648,12 @@ figcaption b { color: var(--ink); font-weight: 600; }
   font-weight: 500;
   color: var(--navy);
   font-variant-numeric: tabular-nums;
+}
+.ieee-refs li:target {
+  background: var(--accent-soft);
+  border-radius: 6px;
+  padding-left: 6px;
+  padding-right: 6px;
 }
 
 /* Lightbox Overlay */
@@ -914,17 +836,13 @@ figcaption b { color: var(--ink); font-weight: 600; }
 @media (max-width: 760px) {
   .page { padding: 0 18px; }
   .topnav-back-btn { font-size: 14px; padding: 8px 14px; }
-  .cards.c4, .stats, .fig-grid { grid-template-columns: 1fr 1fr; }
+  .fig-grid { grid-template-columns: 1fr; }
   .saari-feature { grid-template-columns: 1fr; }
-  .portrait-wrap img { max-width: 196px; }
+  .portrait-wrap img { max-width: 184px; }
   .tl-item { grid-template-columns: 1fr; gap: 4px; }
-  .map-embed { height: 430px; }
   .footer-bottom { flex-direction: column; text-align: center; }
   .footer-contact { text-align: center; }
   .footer-pills { justify-content: center; }
-}
-@media (max-width: 540px) {
-  .cards.c4, .stats, .fig-grid { grid-template-columns: 1fr; }
 }
 </style>
 </head>
@@ -944,12 +862,12 @@ figcaption b { color: var(--ink); font-weight: 600; }
       </div>
       <div class="topnav-right">
         <div class="topnav-menu" id="topnavMenu" aria-label="Deep-dive sections">
-          <a class="topnav-link" href="#history">History</a>
-          <a class="topnav-link" href="#proof">Proof</a>
-          <a class="topnav-link" href="#graph">Proof Graph</a>
-          <a class="topnav-link" href="#figures">Figures</a>
-          <a class="topnav-link" href="#astronomy">Applications</a>
-          <a class="topnav-link" href="#verify">Verify</a>
+          <a class="topnav-link" href="#film">Film</a>
+          <a class="topnav-link" href="#history">Counterexamples</a>
+          <a class="topnav-link" href="#boundary">Equations &amp; Kernel</a>
+          <a class="topnav-link" href="#figures">Certificate Plots</a>
+          <a class="topnav-link" href="#astronomy">Astrodynamics</a>
+          <a class="topnav-link" href="#verify">CLI Replay</a>
         </div>
         <span class="brand-divider"></span>
         <a aria-label="National Center for Supercomputing Applications, University of Illinois Urbana-Champaign" class="topnav-logo-right" href="https://ncsa.illinois.edu/" rel="noopener" target="_blank">
@@ -966,62 +884,29 @@ figcaption b { color: var(--ink); font-weight: 600; }
 </header>
 
 <div class="page" id="top">
-  <div class="crumbs">University of Illinois Urbana-Champaign<span>·</span>National Center for Supercomputing Applications<span>·</span>Technical Deep Dive</div>
-  <h1>The Planar Four-Body Saari Conjecture: Mathematical Walkthrough &amp; Verification</h1>
-  <p class="dek">For 56 years, mathematicians asked whether four gravitating bodies in a plane could deform continuously while keeping their polar moment of inertia fixed. This companion walkthrough details the 1970 conjecture, the complex Zariski dimension collapse from <i>d</i>&nbsp;=&nbsp;3 to <i>d</i>&nbsp;=&nbsp;0, exact symbolic and 160-bit Arb verification plots, astrodynamics implications, and reproducible Lean&nbsp;4 and SymLean audit protocols.</p>
-
-  <div class="hero-cta">
-    <a class="btn-link primary" href="index.html">← Read Main Story Article</a>
-    <a class="btn-link" href="https://arxiv.org/abs/2612.01111" target="_blank" rel="noopener">arXiv:2612.01111 ↗</a>
-    <a class="btn-link" href="proof-outline.html">Proof Outline &amp; Lean 4 Viewer</a>
-    <a class="btn-link" href="https://github.com/am610/SAARI/blob/main/manuscript/main.tex" target="_blank" rel="noopener">Manuscript Source (LaTeX) ↗</a>
-    <a class="btn-link" href="verify-prompt.html">Adversarial Referee Prompt</a>
-  </div>
-
+  <div class="crumbs">University of Illinois Urbana-Champaign<span>·</span>National Center for Supercomputing Applications<span>·</span>Technical Supplement</div>
+  <h1>Technical Deep Dive: Supplemental Equations, Certificate Plots &amp; Astrodynamics</h1>
+  <p class="dek">This technical supplement collects material omitted from the <a href="index.html">main story article</a>: the equal-mass walkthrough film, generic-vector-field results and non-Newtonian counterexamples, explicit algebraic and kernel-boundary specifications across Lean&nbsp;4 and Caltech’s SymLean, four unabridged manuscript certificate plots, spacecraft formation-flight virial drift, and local CLI build commands.</p>
   <div class="meta">
-    <div>
-      <strong><a class="author-link" href="https://ayanmitra.com/" target="_blank" rel="noopener">Ayan Mitra, Ph.D.</a></strong> &amp; <strong><a class="author-link" href="https://pcao3.web.engr.illinois.edu/" target="_blank" rel="noopener">Phuong M. Cao, Ph.D.</a></strong><br>
-      <i>National Center for Supercomputing Applications (NCSA), University of Illinois Urbana-Champaign</i>
-    </div>
-    <div>December 2026 · Urbana, Illinois · Preprints: <a href="https://arxiv.org/abs/2612.01111">arXiv:2612.01111</a> · <a href="https://hexagonmath.org/2612.00496v2" target="_blank" rel="noopener">Hexagon Math (2612.00496v2)</a> · <a href="https://github.com/am610/SAARI" target="_blank" rel="noopener">github.com/am610/SAARI</a></div>
-  </div>
-
-  <div class="stats" aria-label="Key quantitative parameters">
-    <div>
-      <b>56 <small>YRS</small></b>
-      <span>Open since Donald G. Saari’s 1969/1970 formulation of the <i>n</i>-body constant-inertia problem.</span>
-    </div>
-    <div>
-      <b>31,514</b>
-      <span>Lines of LaTeX across <code>manuscript/main.tex</code> spanning 56 core proof spine sections.</span>
-    </div>
-    <div>
-      <b>8,656 <small>+ 639</small></b>
-      <span>Lines of Lean&nbsp;4.33.1 (51 flagship theorems, <code>0 sorry</code>) plus 639 lines of Caltech SymLean certificates.</span>
-    </div>
-    <div>
-      <b>144 <small>/ 736</small></b>
-      <span>Exact Python/Arb and Singular verifiers linked across 736 manuscript and discovery nodes.</span>
-    </div>
+    <strong><a class="author-link" href="https://ayanmitra.com/" target="_blank" rel="noopener">Ayan Mitra, Ph.D.</a></strong> &amp; <strong><a class="author-link" href="https://pcao3.web.engr.illinois.edu/" target="_blank" rel="noopener">Phuong M. Cao, Ph.D.</a></strong> · NCSA, University of Illinois Urbana-Champaign · Companion to <a href="https://arxiv.org/abs/2612.01111">arXiv:2612.01111</a>
   </div>
 
   <div class="cols">
   <main id="main-content">
+
+    <!-- SECTION 1: EQUAL-MASS WALKTHROUGH FILM -->
+    <h2 id="film">Equal-mass scientific walkthrough film</h2>
 
     <figure>
       <video controls playsinline preload="metadata" poster="animations/media/saari_equal_mass_poster.png">
         <source src="animations/media/saari_equal_mass.mp4" type="video/mp4">
         <source src="animations/media/saari_equal_mass.webm" type="video/webm">
       </video>
-      <figcaption><b>Rigid rotation versus a seventh-order false lead.</b> Both trajectories launch from the same centered equilateral triangle of four equal masses. The deforming orbit cancels the first seven time derivatives of <i>I</i>(<i>t</i>) before its certified positive eighth derivative pulls the system off the constant-inertia surface. <a href="animations/saari_equal_mass.html">Open interactive player →</a></figcaption>
+      <figcaption><b>Chaptered equal-mass walkthrough.</b> Traces the centered equilateral-triangle launch whose first seven inertia derivatives vanish while its certified positive eighth derivative pulls the orbit off the constant-inertia surface, followed by the complex tangential-divisor and coincident-center reductions. <a href="animations/saari_equal_mass.html">Open chaptered browser player →</a></figcaption>
     </figure>
 
-    <!-- SECTION 1: SAARI & THE 56-YEAR HISTORY -->
-    <h2 id="history">A deceptively simple question from 1970</h2>
-
-    <p>Consider four point masses moving in a flat plane under Newton’s inverse-square law of gravity. Their overall spatial spread about the center of mass is measured by a single scalar, the polar moment of inertia <code>I(t) = &Sigma; m<sub>i</sub> |q<sub>i</sub>(t)|<sup>2</sup></code>. If the bodies lock into a rigid configuration and rotate uniformly (a <i>relative equilibrium</i>), every pairwise distance stays fixed, so <i>I</i>(<i>t</i>) remains constant.</p>
-
-    <p>In 1969, and in print in 1970, mathematician <b>Donald G. Saari</b> asked the converse: if only the single aggregate scalar <i>I</i>(<i>t</i>) is held constant while individual pairs remain free to move closer and farther apart in compensation, must the motion still be a rigid relative equilibrium?</p>
+    <!-- SECTION 2: SUPPLEMENTAL HISTORICAL RESULTS & COUNTEREXAMPLES -->
+    <h2 id="history">Why pure symmetry fails: intermediate theorems and counterexamples</h2>
 
     <div class="saari-feature">
       <div class="portrait-wrap">
@@ -1031,223 +916,193 @@ figcaption b { color: var(--ink); font-weight: 600; }
           Distinguished Research Professor Emeritus, UC Irvine
         </div>
       </div>
-
-      <div class="archival-card">
-        <div class="archival-kicker">Original 1970 Publication</div>
-        <div class="archival-title">On bounded solutions of the <i>n</i>-body problem</div>
-        <div class="archival-meta">
-          <strong>Donald G. Saari</strong> · In G. E. O. Giacaglia (ed.), <i>Periodic Orbits, Stability and Resonances</i>, D. Reidel, Dordrecht (1970), pp. 76–81.
-        </div>
-        <blockquote class="archival-quote">
-          “In the Newtonian <i>n</i>-body problem, if the moment of inertia is constant, then the corresponding solution is a relative equilibrium.”
-        </blockquote>
-        <p class="archival-foot">
-          Saari later traced the geometric origins of the conjecture in his 2008 retrospective, <a href="https://doi.org/10.3934/dcdss.2008.1.653" target="_blank" rel="noopener"><i>Reflections on the “Saari conjecture” and several new ones</i> (<i>DCDS-S</i>, 2008)</a>.
-        </p>
+      <div>
+        <p style="margin-bottom:10px;">Beyond the headline milestones covered in the main article, four intermediate results explain why generic variational or symmetry arguments cannot settle Saari’s conjecture on their own, and why any valid four-body proof must exploit both <b>strictly positive masses</b> and the <b>exact inverse-square Newtonian exponent</b>.</p>
+        <p style="margin:0; font-size:14px; color:var(--muted);">Mutual-distance coordinates and central-configuration symmetries follow the foundational framework of Albouy and Chenciner <a class="cite-ref" href="#ref-1">[1]</a>.</p>
       </div>
     </div>
 
-    <h3>56 years of partial resolutions, counterexamples, and the four-body barrier</h3>
-    <p>Although the statement is elementary, the problem resisted general four-body proof for more than five decades:</p>
-
     <div class="deep-timeline">
       <div class="tl-item">
-        <div class="tl-year">1969–1970</div>
+        <div class="tl-year">1995–1998</div>
         <div>
-          <div class="tl-title">Donald G. Saari formulates the conjecture</div>
-          <div class="tl-desc">Posed in 1969 and published in the 1970 Giacaglia volume. Early variational arguments in subsequent decades encountered subtle singular-boundary obstructions and remained incomplete.</div>
+          <div class="tl-title">Mutual-distance reduction and four-equal-mass central configurations</div>
+          <div class="tl-desc">Alain Albouy and Alain Chenciner recast the <i>n</i>-body equations directly in mutual distances and Gram determinants, and Albouy classifies the four-equal-mass central configurations (square, equilateral triangle with center, concave/convex isosceles, and Moulton collinear) <a class="cite-ref" href="#ref-1">[1]</a>.</div>
         </div>
       </div>
 
       <div class="tl-item">
-        <div class="tl-year">2000</div>
+        <div class="tl-year">2002–2004</div>
         <div>
-          <div class="tl-title">The figure-eight choreography renews interest</div>
-          <div class="tl-desc">Alain Chenciner and Richard Montgomery prove the existence of the equal-mass three-body figure-eight orbit (<i>Ann. Math.</i>, 2000). Numerical integration reveals that its moment of inertia is nearly constant over a full period, reviving interest in whether an exact non-rigid constant-inertia orbit could exist.</div>
+          <div class="tl-title">Equal-mass planar three-body algebraic surfaces</div>
+          <div class="tl-desc">Christopher McCord proves Saari’s conjecture for three equal planar masses by intersecting the constant-inertia sphere and constant-potential surface directly in mutual-distance coordinates <a class="cite-ref" href="#ref-2">[2]</a> (with independent planar three-body analyses by Jaume Llibre and Eduardo Piña).</div>
         </div>
       </div>
 
       <div class="tl-item">
-        <div class="tl-year">2002–2005</div>
+        <div class="tl-year">2007</div>
         <div>
-          <div class="tl-title">Equal-mass three-body and collinear <i>n</i>-body cases settled</div>
-          <div class="tl-desc">Christopher McCord (and independently Jaume Llibre and Eduardo Piña) prove the equal-mass planar three-body case. Florin Diacu, Ernesto Pérez-Chavela, and Manuele Santoprete settle the persistently collinear case for arbitrary <i>n</i> in <i>Trans. AMS</i> (2005).</div>
-        </div>
-      </div>
-
-      <div class="tl-item">
-        <div class="tl-year">2005–2008</div>
-        <div>
-          <div class="tl-title">Richard Moeckel settles all three-body positive masses in <b>R</b><sup><i>d</i></sup></div>
-          <div class="tl-desc">Combining Bernstein–Kouchnirenko–Khovanskii root bounds with computer-assisted elimination, Moeckel proves Saari’s conjecture for three bodies of arbitrary positive masses in any Euclidean dimension (<i>Trans. AMS</i>, 2005; <i>DCDS-S</i>, 2008).</div>
+          <div class="tl-title">Circular restricted three-body amended potential</div>
+          <div class="tl-desc">Gareth Roberts and Lisa Melanson formulate and prove the restricted three-body analogue for a massless test particle in the co-rotating amended potential of two primaries <a class="cite-ref" href="#ref-3">[3]</a>, initiating the restricted-model line generalized to all <i>N</i>&nbsp;&ge;&nbsp;3 in November 2026.</div>
         </div>
       </div>
 
       <div class="tl-item">
         <div class="tl-year">2007–2013</div>
         <div>
-          <div class="tl-title">Generic vector fields and counterexamples to generalizations</div>
-          <div class="tl-desc">Tanya Schmah and Cristina Stoica prove generic truth across symmetric mechanical systems (2007), while Gareth Roberts and Manuele Santoprete construct counterexamples when negative masses or non-Newtonian power laws are permitted, isolating the role of positive Newtonian masses.</div>
-        </div>
-      </div>
-
-      <div class="tl-item">
-        <div class="tl-year">2022–2023</div>
-        <div>
-          <div class="tl-title">The <i>n</i> &ge; 4 barrier holds</div>
-          <div class="tl-desc">An attempted general-<i>n</i> positive-mass proof is withdrawn. Moving from three bodies to four doubles the pairwise mutual distances from three to six under only one planar Cayley–Menger coplanarity relation.</div>
-        </div>
-      </div>
-
-      <div class="tl-item">
-        <div class="tl-year">2026 (Nov)</div>
-        <div>
-          <div class="tl-title">Circular restricted <i>N</i>-body counterpart resolved</div>
-          <div class="tl-desc">Q. Zhou settles the planar circular restricted <i>N</i>-body amended-potential problem for all <i>N</i>&nbsp;&ge;&nbsp;3 (<code>arXiv:2611.33570</code>), where <i>N</i>&nbsp;&minus;&nbsp;1 primaries already rotate rigidly and one body is massless.</div>
-        </div>
-      </div>
-
-      <div class="tl-item now">
-        <div class="tl-year">2026 (Dec)</div>
-        <div>
-          <div class="tl-title">Proposed proof for the unrestricted planar four-body problem</div>
-          <div class="tl-desc"><a href="https://ayanmitra.com/" target="_blank" rel="noopener">Ayan Mitra</a> and <a href="https://pcao3.web.engr.illinois.edu/" target="_blank" rel="noopener">Phuong M. Cao</a> release a proposed complete proof for four free planar bodies across all positive masses (<a href="https://arxiv.org/abs/2612.01111">arXiv:2612.01111</a>), establish a single-instant derivative cutoff 14&nbsp;&le;&nbsp;<i>N</i><sub>*</sub>&nbsp;&le;&nbsp;2<sup>18</sup>&middot;81<sup>17</sup>, and ship 144 symbolic/Arb scripts alongside Lean&nbsp;4 and SymLean kernel formalizations.</div>
+          <div class="tl-title">Generic jet transversality versus negative-mass and non-Newtonian counterexamples</div>
+          <div class="tl-desc">Tanya Schmah and Cristina Stoica prove via jet transversality that Saari’s conjecture holds for <i>generic</i> symmetric potentials <a class="cite-ref" href="#ref-4">[4]</a>, which leaves open whether the specific Newtonian 1/<i>r</i> potential lies in the exceptional locus. Conversely, Roberts and Manuele Santoprete construct explicit non-rigid constant-inertia counterexamples when signed/negative masses or non-Newtonian mutual potentials are permitted, proving that positive-mass inverse-square algebra is indispensable.</div>
         </div>
       </div>
     </div>
 
-    <!-- SECTION 2: MAIN THEOREM & PROOF ARCHITECTURE -->
-    <h2 id="proof">How the proof collapses dimension from 3 to 0</h2>
+    <!-- SECTION 3: EXPLICIT ALGEBRAIC TRAP & KERNEL BOUNDARY -->
+    <h2 id="boundary">Algebraic trap equations and the Lean 4 / SymLean boundary</h2>
 
-    <div class="theorem-box">
-      <div class="th-label">Main Theorem (Proposed Proof · Open for Community Verification)</div>
-      <p>For every choice of four positive masses, every collision-free planar Newtonian solution with constant moment of inertia about its center of mass is a relative equilibrium. Moreover, there exists a uniform finite derivative order <i>N</i><sub>*</sub> (14&nbsp;&le;&nbsp;<i>N</i><sub>*</sub>&nbsp;&le;&nbsp;2<sup>18</sup>&middot;81<sup>17</sup>) such that vanishing of the first <i>N</i><sub>*</sub> inertia derivatives at a single collision-free instant forces rigid rotation.</p>
+    <p>In center-of-mass coordinates <code>&Sigma; m<sub>i</sub> q<sub>i</sub>(t) = 0</code> with polar inertia <code>I(t) = (1/M) &Sigma;<sub>i&lt;j</sub> m<sub>i</sub> m<sub>j</sub> r<sub>ij</sub>(t)<sup>2</sup></code>, constant inertia imposes four coupled algebraic-differential constraints on the six complexified squared distances <code>s<sub>ij</sub> = r<sub>ij</sub><sup>2</sup> &isin; <b>C</b><sup>6</sup></code>:</p>
+
+    <div class="eq-box">
+      <ul>
+        <li><b>Lagrange–Jacobi virial locking:</b> <code>I''(t) = 4T(t) &minus; 2U(t) &equiv; 0</code> together with total energy conservation <code>H = T &minus; U</code> freezes kinetic energy <code>T(t) &equiv; &minus;H</code> and Newtonian potential <code>U(t) &equiv; &minus;2H</code> along the entire trajectory.</li>
+        <li><b>Planar Cayley–Menger coplanarity &amp; order-59 velocity-fiber trap:</b> Vanishing of the 4-body planar Gram determinant in <code><b>C</b><sup>6</sup></code> paired with homogenized polynomial-jet rank bounds up to derivative order 59 restricts the irreducible Zariski closure <code>Z &sube; <b>C</b><sup>6</sup></code> of the squared-distance curve to <code>dim<sub><b>C</b></sub>(Z) &isin; {0, 1, 2, 3}</code>.</li>
+        <li><b>Minimal-degree &amp; divisor geometry at <i>d</i> = 2 and <i>d</i> = 1:</b> On surfaces (<i>d</i>&nbsp;=&nbsp;2), closedness of the canonical rotational momentum 1-form and connectedness of the ample (1,1) pairing divisor on <code><b>P</b><sup>2</sup> &times; <b>P</b><sup>2</sup></code> force <code>m<sub>1</sub> = m<sub>2</sub> = m<sub>3</sub> = m<sub>4</sub></code>; on curves (<i>d</i>&nbsp;=&nbsp;1), variety-of-minimal-degree bounds <a class="cite-ref" href="#ref-5">[5]</a> and Newton–Puiseux boundary series classify every pole partition at infinity.</li>
+        <li><b>17-variable polynomial rotating-frame lift:</b> Auxiliary reciprocal-distance and angular-rate variables lift the planar rotating-frame equations to a polynomial vector field of total degree 5 in 17 variables (with quadratic inertia polynomial), enabling Binyamini’s Morse-theoretic multiplicity bound <code>N<sub>*</sub> &le; 2<sup>18</sup> &middot; 81<sup>17</sup></code>.</li>
+      </ul>
     </div>
 
-    <p>If a non-rigid constant-inertia orbit existed, the Lagrange–Jacobi virial identity would lock both its kinetic energy <i>T</i> and Newtonian potential <i>U</i> to constants. Together with the planar Gram determinant and a homogenized order-59 velocity-fiber rank bound, conservation traps the complex Zariski closure of the six squared mutual distances inside an irreducible algebraic variety of dimension <i>d</i>&nbsp;&isin;&nbsp;{0, 1, 2, 3}. The proof eliminates each positive dimension by continuing candidate branches to complex singular collision boundaries:</p>
+    <p>The table below records how verification responsibilities split across the standalone <code>lean/</code> library (Lean&nbsp;4.33.1), the in-kernel <code>symlean/</code> certificate prototype (Lean&nbsp;4.36.0 + Caltech’s SymLean and FloatLib), and the external characteristic-zero and 160-bit FLINT Arb scripts in <code>verification/</code>:</p>
 
-    <div class="cards c4">
-      <div class="card">
-        <span class="tag" style="background:#b83a24">Eliminated · d = 3</span>
-        <h3>Forced Adjacent Collision</h3>
-        <p>Every 3D component of a fixed signed-potential fiber connects via smooth conic collar charts to a generic adjacent complex collision boundary, where rescaled Newton equations violate acceleration balance.</p>
-      </div>
-      <div class="card">
-        <span class="tag" style="background:#b83a24">Eliminated · d = 2</span>
-        <h3>Mass Equality &amp; Divisor</h3>
-        <p>Symplectic isotropy and connectedness of the ample (1,1) pairing divisor on the 14-vertex double cover force <i>m</i><sub>1</sub>&nbsp;=&nbsp;<i>m</i><sub>2</sub>&nbsp;=&nbsp;<i>m</i><sub>3</sub>&nbsp;=&nbsp;<i>m</i><sub>4</sub>, where binary boundary series fail.</p>
-      </div>
-      <div class="card">
-        <span class="tag" style="background:#b83a24">Eliminated · d = 1</span>
-        <h3>All-Degree Poles &amp; Ties</h3>
-        <p>Equal-mass curves fail by a fourth-order radial sign contradiction <i>r</i><sub>4</sub>(&theta;); unequal-mass strata close via exact Singular Gröbner eliminations, resultant root isolations, and 160-bit Arb enclosures.</p>
-      </div>
-      <div class="card">
-        <span class="tag" style="background:#137547">Survivor · d = 0</span>
-        <h3>Rigid Equilibrium</h3>
-        <p>With <i>d</i>&nbsp;=&nbsp;3, 2, 1 excluded, Hilbert’s Nullstellensatz fixes all six pairwise distances, saturates Sundman’s inequality, and locks the quartet into uniform rigid rotation.</p>
-      </div>
+    <div class="compare-wrap">
+      <table class="compare-tbl">
+        <thead>
+          <tr>
+            <th>Proof Layer</th>
+            <th>Lean 4.33.1 Kernel (<code>lean/</code>, 51 theorems)</th>
+            <th>SymLean Kernel (<code>symlean/</code>, 29 theorems)</th>
+            <th>External CAS &amp; 160-bit Arb (<code>verification/</code>, 144 scripts)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Mechanics, scaling &amp; <i>d</i> &le; 0 rigidity</td>
+            <td><b>Unconditional:</b> <b>R</b><sup>2</sup>&nbsp;&harr;&nbsp;<b>C</b> equivalence, virial/Sundman/Jensen bounds, <i>K</i>&nbsp;&ge;&nbsp;54, Hilbert Nullstellensatz <i>d</i>&nbsp;&le;&nbsp;0 rigidity, global collinear <i>n</i>&nbsp;&ge;&nbsp;2 rigidity, global <b>R</b> gluing.</td>
+            <td>Covered directly in <code>lean/</code>.</td>
+            <td>Cross-checked by unit tests.</td>
+          </tr>
+          <tr>
+            <td>Polynomial clearing, Gröbner bases &amp; ODEs</td>
+            <td>Square jet rigidity, 14-vertex <i>d</i>&nbsp;=&nbsp;2 mass forcing, <i>d</i>&nbsp;=&nbsp;2 half-harmonic mismatch, <i>d</i>&nbsp;=&nbsp;1 <i>r</i><sub>4</sub> sign conflict, finite-triangle cubic-root obstruction.</td>
+            <td><b>In-kernel <code>cas</code>:</b> degree-8/16 Heron clearing, lex Gröbner basis over <b>Q</b>[<i>x,y,z</i>], Rabinowitsch unit-ideal proof <code>1 &isin; I</code>, <code>iteratedDeriv 3</code> radial operator.</td>
+            <td>32 Singular 4.4 standard-basis eliminations (<code>verification/audit/*.sing</code>) across all mass chambers.</td>
+          </tr>
+          <tr>
+            <td>Resultant real-root counting &amp; isolation</td>
+            <td>Algebraic reduction to univariate/bivariate resultant hypotheses.</td>
+            <td><b>In-kernel <code>cas</code> Sturm chains:</b> certified root counts &amp; rational isolating intervals for degree-12, degree-15, and degree-30 resultants.</td>
+            <td>Exact <b>Q</b>, <b>Q</b>(<i>i</i>), <b>Q</b>(&phi;), and degree-3,412 number-field resultants (123 split primes, 7,258 CRT bits).</td>
+          </tr>
+          <tr>
+            <td>Multi-box parameter &amp; jet enclosures</td>
+            <td>5-stratum positive-mass exhaustion, near-equal center bound, 17-variable degree-5 jet lift, and <code>Nat.find</code> cutoff reduction.</td>
+            <td><b>In-kernel <code>cega</code> &amp; 96-bit <code>GridBall</code>:</b> 3D near-equal &amp; balanced-tie boxes, FloatLib <code>4^(1/3)</code> interval, 16-cell sharded mesh aggregator.</td>
+            <td>160-to-1,024-bit <code>python-flint</code> Arb Krawczyk enclosures (256-box near-equal sweep &amp; order-13 unequal-mass witness).</td>
+          </tr>
+          <tr>
+            <td>Remaining explicit kernel boundary</td>
+            <td colspan="3">Packaged as three explicit Lean&nbsp;4 structures in <code>lean/Saari/Spine.lean</code> (<code>FourBodyPositiveDimClosure</code>, <code>StratifiedFourBodyPositiveDimClosure</code>, and <code>FourBodyJetClosure</code>), discharged in <code>manuscript/main.tex</code> and <code>verification/</code>, with <code>symlean/</code> demonstrating the in-kernel path to end-to-end Lean closure.</td>
+          </tr>
+        </tbody>
+      </table>
     </div>
 
-    <!-- SECTION 3: INTERACTIVE PROOF DEPENDENCY GRAPH -->
-    <h2 id="graph">Inside the proof: 56 spine sections, 736 nodes, and Lean 4</h2>
+    <!-- SECTION 4: UNABRIDGED MANUSCRIPT CERTIFICATE PLOTS -->
+    <h2 id="figures">Unabridged manuscript certificate plots</h2>
 
-    <p>Reaching the final theorem required searching a much larger algebraic space than what survives in the clean deductive trunk. The interactive graph below is extracted automatically from <code>manuscript/main.tex</code> and all 144 symbolic and ball-arithmetic verifiers (112 Python/SymPy/Arb scripts and 32 Singular standard-basis scripts): the central trunk marks the 56-section deductive spine, joined by 1,186 explicit dependency edges, while 313 pruned search branches record exploratory dead ends audited and discarded along the way. For the eight-pillar formal Lean&nbsp;4 statement tree built with Google DeepMind’s LEAP framework, open the <a href="proof-outline.html">Interactive Proof Outline &amp; Lean&nbsp;4 Viewer</a>.</p>
-
-    <figure>
-      <iframe class="map-embed" src="animations/saari_dependency_graph.html?v=compact-controls" title="SAARI 736-Node Proof Dependency Graph" loading="lazy"></iframe>
-      <figcaption><b>Live manuscript and verification dependency graph (736 nodes, 1,186 edges).</b> Drag to pan, scroll to zoom, and click any node to inspect its <code>manuscript/main.tex</code> line range and verifier dependencies. <a href="animations/saari_dependency_graph.html?v=compact-controls" target="_blank" rel="noopener">Open full screen ↗</a></figcaption>
-    </figure>
-
-    <!-- SECTION 4: KEY VERIFICATION FIGURES -->
-    <h2 id="figures">Key figures from exact symbolic and Arb certificates</h2>
-
-    <p>Each diagnostic figure below is generated directly from exact polynomial, resultant, and 160-bit FLINT Arb ball-arithmetic certificates in <code>verification/</code> and corresponds to the proof plates in <code>manuscript/figures/</code>. Click any plot to inspect it full screen.</p>
+    <p>These four diagnostic figures from <code>manuscript/figures/</code> are generated directly from exact polynomial, Macaulay-matrix, resultant, and 160-bit Arb certificates in <code>verification/</code> and do not appear in the main story article. Click any figure to zoom full screen.</p>
 
     <div class="fig-grid">
       <article class="fig-card">
         <img class="zoomable" src="manuscript/figures/potential_connector.png" alt="Signed-potential connecting conic curve at dimension d = 3" loading="lazy">
         <div class="fig-body">
           <div class="fig-meta-row">
-            <span class="fig-kicker">Figure 01 · Dimension d = 3</span>
+            <span class="fig-kicker">Plate A · Dimension d = 3</span>
             <button type="button" class="fig-zoom-btn" data-zoom="manuscript/figures/potential_connector.png">Inspect</button>
           </div>
-          <h3>Signed-Potential Connector (<i>d</i> = 3)</h3>
-          <p>Real slice of the smooth Klein-four conic connecting candidate 3D fibers to excluded adjacent two-body collision boundaries.</p>
+          <h3>Signed-Potential Conic Connector</h3>
+          <p>Real slice in reciprocal-distance coordinates <code>(1/F, 1/G)</code> of the smooth Klein-four conic connecting disjoint limits to excluded adjacent collision boundaries for <code>H<sub>1</sub> &gt; 0</code> and <code>H<sub>1</sub> &lt; 0</code>.</p>
         </div>
       </article>
 
       <article class="fig-card">
-        <img class="zoomable" src="manuscript/figures/curve_force_signs.png" alt="Fourth-order radial force sign contradiction at dimension d = 1" loading="lazy">
+        <img class="zoomable" src="manuscript/figures/equal_mass_central_ranks.png" alt="Macaulay quotient-to-bound convergence across derivative orders 4 through 9" loading="lazy">
         <div class="fig-body">
           <div class="fig-meta-row">
-            <span class="fig-kicker">Figure 02 · Dimension d = 1</span>
-            <button type="button" class="fig-zoom-btn" data-zoom="manuscript/figures/curve_force_signs.png">Inspect</button>
+            <span class="fig-kicker">Plate B · Macaulay Jet Rank</span>
+            <button type="button" class="fig-zoom-btn" data-zoom="manuscript/figures/equal_mass_central_ranks.png">Inspect</button>
           </div>
-          <h3>All-Degree Sign Contradiction (<i>d</i> = 1)</h3>
-          <p>Strict sign conflict on the fourth-order radial series coefficient <i>r</i><sub>4</sub>(&theta;) between conservation laws (&gt;&nbsp;0) and binary Newton force balance (&lt;&nbsp;0).</p>
+          <h3>Central-Configuration Quotient Collapse</h3>
+          <p>Exact characteristic-zero Macaulay quotient-to-bound ratio from derivative order 4 down to 1 at order 9 for concave isosceles and collinear four-equal-mass central configurations.</p>
         </div>
       </article>
 
       <article class="fig-card">
-        <img class="zoomable" src="manuscript/figures/invariant_ties.png" alt="Distinct-mass invariant ties across competing partitions" loading="lazy">
+        <img class="zoomable" src="manuscript/figures/invariant_ties.png" alt="Distinct-mass asymptotic invariant ties across pair partitions" loading="lazy">
         <div class="fig-body">
           <div class="fig-meta-row">
-            <span class="fig-kicker">Figure 03 · Distinct Masses</span>
+            <span class="fig-kicker">Plate C · Distinct Masses (d = 1)</span>
             <button type="button" class="fig-zoom-btn" data-zoom="manuscript/figures/invariant_ties.png">Inspect</button>
           </div>
-          <h3>Distinct-Mass Invariant Ties</h3>
-          <p>Crossings of the conserved asymptotic invariant <i>J</i>&nbsp;=&nbsp;<i>U L</i><sup>2</sup> across competing pair partitions, ruled out by exact resultant and ball enclosures.</p>
+          <h3>Distinct-Mass Invariant Crossings</h3>
+          <p>Loci where the conserved boundary invariant <code>J = U L<sup>2</sup></code> ties across competing pair partitions, excluded by resultant elimination and ball enclosures.</p>
         </div>
       </article>
 
       <article class="fig-card">
-        <img class="zoomable" src="manuscript/figures/single_repeated_ties.png" alt="Single-repetition mass family exclusion curves" loading="lazy">
+        <img class="zoomable" src="manuscript/figures/single_repeated_ties.png" alt="Single-repetition mass family (a, a, b, c) exclusion curves" loading="lazy">
         <div class="fig-body">
           <div class="fig-meta-row">
-            <span class="fig-kicker">Figure 04 · Stratum (a, a, b, c)</span>
+            <span class="fig-kicker">Plate D · Stratum (a, a, b, c)</span>
             <button type="button" class="fig-zoom-btn" data-zoom="manuscript/figures/single_repeated_ties.png">Inspect</button>
           </div>
-          <h3>Single-Repetition Mass Family</h3>
-          <p>Certified mass-ratio exclusion locus across the <code>(a, a, b, c)</code> symmetry chamber over the full positive mass domain.</p>
+          <h3>Single-Repetition Mass Chamber</h3>
+          <p>Certified mass-ratio exclusion curves across the <code>(a, a, b, c)</code> symmetry stratum over the full positive mass domain (<code>single_repeated_tie_exclusion.py</code>).</p>
         </div>
       </article>
     </div>
 
-    <!-- SECTION 5: CONSEQUENCES FOR ASTRONOMY & SPACEFLIGHT -->
-    <h2 id="astronomy">Consequences for astronomy, spaceflight, and verified math</h2>
+    <!-- SECTION 5: ASTRODYNAMICS & SPACECRAFT FORMATION FLIGHT -->
+    <h2 id="astronomy">Astrodynamics, spacecraft formation flight, and co-orbital systems</h2>
 
-    <p>Saari’s conjecture originated in idealized Newtonian mechanics, yet its planar four-body resolution and finite-jet rigidity theorem connect directly to orbital engineering, compact stellar dynamics, and machine-checked mathematical physics:</p>
+    <p>Beyond idealized point-mass theory, the manuscript’s external-perturbation virial identity, local Macaulay rank bounds, and single-instant derivative cutoff apply to three operational regimes:</p>
 
     <div class="cards c3">
       <div class="card">
-        <span class="tag" style="background:#13294b">01 · Astrodynamics</span>
-        <h3>Formation-Flying Spacecraft</h3>
-        <p>Four-spacecraft constellations such as NASA’s <b>Magnetospheric Multiscale (MMS)</b> mission cannot rely on mutual gravity for propellant-free shape-shifting at constant spread. The external virial equation <code>I'' = 4T &minus; 2U + 2&Sigma; m<sub>i</sub>&rho;<sub>i</sub>&middot;a<sub>i</sub><sup>ext</sup></code> isolates the exact planetary gravity-gradient drift that station-keeping thrusters must counter.</p>
+        <span class="card-kicker">01 · Formation Flight</span>
+        <h3>MMS &amp; Orbital Clusters</h3>
+        <p>Four-satellite constellations such as NASA’s <b>Magnetospheric Multiscale (MMS)</b> mission <a class="cite-ref" href="#ref-6">[6]</a> and proposed dense optical-crosslink space computing clusters <a class="cite-ref" href="#ref-7">[7]</a> track all six pairwise separations during unpowered coast arcs. Because mutual gravity admits no shape-shifting constant-spread planar orbit, the perturbed virial identity <code>I'' = 4T &minus; 2U + 2&Sigma; m<sub>i</sub>&rho;<sub>i</sub>&middot;a<sub>i</sub><sup>ext</sup></code> isolates the exact planetary gravity-gradient drift requiring thruster station-keeping.</p>
       </div>
       <div class="card">
-        <span class="tag" style="background:#1d5bbf">02 · Celestial Mechanics</span>
-        <h3>Quadruple Stars &amp; Moons</h3>
-        <p>Isolated planar four-body systems, from compact quadruple stars to co-orbital moon families (such as Saturn, Tethys, Telesto, and Calypso), cannot sustain constant scalar inertia outside rigid central configurations. Open-neighborhood Macaulay rank bounds quantify how non-rigid perturbations force spread drift.</p>
+        <span class="card-kicker">02 · Co-Orbital Dynamics</span>
+        <h3>Moons &amp; Neighborhood Gap</h3>
+        <p>Compact planar four-body gravitational systems, including hierarchical quadruple stars and co-orbital moon quartets (such as Saturn, Tethys, Telesto, and Calypso), cannot sustain constant scalar inertia outside rigid central configurations. Open-neighborhood Macaulay rank bounds (Plate&nbsp;B) and the uniform angular-momentum gap quantify how strongly non-rigid perturbations force spread drift.</p>
       </div>
       <div class="card">
-        <span class="tag" style="background:#137547">03 · Formal Mathematics</span>
-        <h3>Single-Instant &amp; Kernel Audit</h3>
-        <p>The uniform cutoff 14&nbsp;&le;&nbsp;<i>N</i><sub>*</sub>&nbsp;&le;&nbsp;2<sup>18</sup>&middot;81<sup>17</sup> proves that rigidity is decided by a finite derivative jet at one collision-free instant instead of infinite-time observation, while Lean&nbsp;4, SymLean, and 144 deterministic scripts make every computational step locally replayable.</p>
+        <span class="card-kicker">03 · Short-Arc Observability</span>
+        <h3>Single-Instant Jet Test</h3>
+        <p>Classical definitions of constant inertia require monitoring a trajectory over an open time interval. The uniform derivative cutoff <code>14 &le; N<sub>*</sub> &le; 2<sup>18</sup> &middot; 81<sup>17</sup></code> proves that rigidity is observable from a bounded Taylor jet at a single collision-free epoch, while the order-13 Krawczyk witness proves that 13 vanishing derivatives are genuinely insufficient.</p>
       </div>
     </div>
 
-    <!-- SECTION 6: INDEPENDENT VERIFICATION & REPLAY -->
-    <h2 id="verify">Audit and replay the proof locally</h2>
+    <!-- SECTION 6: DIRECT CLI BUILD & REPLAY -->
+    <h2 id="verify">Developer CLI build and certificate replay</h2>
 
-    <p>Every computational certificate in this repository uses exact rational or number-field arithmetic, characteristic-zero Singular Gröbner bases, 160-bit FLINT Arb ball enclosures (<code>python-flint</code>), or kernel-checked Lean&nbsp;4 and Caltech SymLean theorems (<code>0 sorry</code>, <code>0</code> custom axioms). Run the complete verification stack locally:</p>
+    <p>While the main article provides a prompt for automated auditing via coding agents, researchers inspecting the repository directly from a terminal can compile the Lean&nbsp;4 and SymLean kernels, replay the mass-stratum exclusion scripts, and rebuild the manuscript with the commands below:</p>
 
     <div class="verify-inline">
       <div class="verify-bar">
-        <span class="verify-bar-label">Shell Protocol · Lean 4, SymLean, Symbolic/Arb Certificates &amp; Manuscript</span>
+        <span class="verify-bar-label">Terminal Commands · Lean 4.33.1, SymLean (Lean 4.36.0), Python/Singular/Arb &amp; LaTeX</span>
         <div class="verify-actions">
           <button type="button" class="copy-btn" id="copy-shell-protocol">Copy Commands</button>
-          <a class="verify-mini-link" href="verify-prompt.html">AI Referee Prompt →</a>
           <a class="verify-mini-link" href="https://github.com/am610/SAARI" target="_blank" rel="noopener">GitHub ↗</a>
         </div>
       </div>
@@ -1255,13 +1110,13 @@ figcaption b { color: var(--ink); font-weight: 600; }
 git clone https://github.com/am610/SAARI.git
 cd SAARI
 
-# 2. Kernel-check all 10 Lean 4.33.1 modules (8,656 lines, 51 flagship theorems, 0 sorry) + AIProver harness
+# 2. Compile all 10 Lean 4.33.1 modules (8,656 lines, 51 flagship theorems, 0 sorry) + AIProver harness
 make lean-cache &amp;&amp; make lean-verify &amp;&amp; make lean-aiprover
 
-# 3. Kernel-check the 4 Caltech SymLean in-kernel CAS &amp; interval modules (639 lines, 29 theorems, Lean 4.36.0)
+# 3. Compile the 4 Caltech SymLean in-kernel CAS &amp; interval modules (639 lines, 29 theorems, Lean 4.36.0)
 (cd symlean &amp;&amp; bash scripts/verify_symlean.sh)
 
-# 4. Run the Python/SymPy, Singular, and 160-bit FLINT Arb ball-arithmetic test &amp; exclusion suites
+# 4. Run the automated test suite and key symbolic / 160-bit FLINT Arb exclusion scripts
 (cd verification &amp;&amp; python3 -m unittest discover -v \
   &amp;&amp; python3 inertia_jet_witness.py \
   &amp;&amp; python3 critical_equal_index_exclusion.py \
@@ -1270,27 +1125,24 @@ make lean-cache &amp;&amp; make lean-verify &amp;&amp; make lean-aiprover
   &amp;&amp; python3 balanced_tie_exclusion.py \
   &amp;&amp; python3 single_repeated_tie_exclusion.py)
 
-# 5. Compile the 31,514-line LaTeX manuscript and regenerate the 736-node dependency graph
+# 5. Compile the 31,514-line LaTeX manuscript and regenerate the 736-node dependency graph JSON
 latexmk -cd -pdf manuscript/main.tex
 python3 animations/extract_proof_graph.py</pre>
     </div>
 
-    <!-- SECTION 7: REFERENCES -->
-    <h2 id="references">References</h2>
+    <!-- SECTION 7: SUPPLEMENTAL REFERENCES -->
+    <h2 id="references">Supplemental references</h2>
+
+    <p style="font-size:14.2px; color:var(--muted);">Additional works cited in this technical supplement; see the <a href="index.html#references">main article bibliography</a> for the primary 21-reference list.</p>
 
     <ol class="ieee-refs">
-      <li id="ref-1"><span class="rnum">[1]</span><span><a href="https://ayanmitra.com/" target="_blank" rel="noopener">A. Mitra</a> and <a href="https://pcao3.web.engr.illinois.edu/" target="_blank" rel="noopener">P. M. Cao</a>, “Saari’s conjecture for four bodies in the plane,” <i>arXiv preprint</i>, Dec. 2026, <a href="https://arxiv.org/abs/2612.01111">arXiv:2612.01111</a>; equal-mass companion, <i>Hexagon Math</i>, <a href="https://hexagonmath.org/2612.00496v2" target="_blank" rel="noopener">hexagon:2612.00496v2</a>.</span></li>
-      <li id="ref-2"><span class="rnum">[2]</span><span>D. G. Saari, “On bounded solutions of the <i>n</i>-body problem,” in <i>Periodic Orbits, Stability and Resonances</i>, G. E. O. Giacaglia, Ed. Dordrecht, Netherlands: D. Reidel, 1970, pp. 76–81, doi: <a href="https://doi.org/10.1007/978-94-010-3323-7_7" target="_blank" rel="noopener">10.1007/978-94-010-3323-7_7</a>.</span></li>
-      <li id="ref-3"><span class="rnum">[3]</span><span>D. G. Saari, “Reflections on the ‘Saari conjecture’ and several new ones,” <i>Discrete Contin. Dyn. Syst. Ser. S</i>, vol. 1, no. 4, pp. 653–665, Dec. 2008, doi: <a href="https://doi.org/10.3934/dcdss.2008.1.653" target="_blank" rel="noopener">10.3934/dcdss.2008.1.653</a>.</span></li>
-      <li id="ref-4"><span class="rnum">[4]</span><span>A. Chenciner and R. Montgomery, “A remarkable periodic solution of the three-body problem in the case of equal masses,” <i>Ann. Math.</i>, ser. 2, vol. 152, no. 3, pp. 881–901, Nov. 2000, doi: <a href="https://doi.org/10.2307/2661357" target="_blank" rel="noopener">10.2307/2661357</a>.</span></li>
-      <li id="ref-5"><span class="rnum">[5]</span><span>F. Diacu, E. Pérez-Chavela, and M. Santoprete, “Saari’s conjecture for the collinear <i>n</i>-body problem,” <i>Trans. Amer. Math. Soc.</i>, vol. 357, no. 10, pp. 4215–4223, Oct. 2005, doi: <a href="https://doi.org/10.1090/S0002-9947-04-03606-2" target="_blank" rel="noopener">10.1090/S0002-9947-04-03606-2</a>.</span></li>
-      <li id="ref-6"><span class="rnum">[6]</span><span>R. Moeckel, “A proof of Saari’s conjecture for the three-body problem in <b>R</b><sup><i>d</i></sup>,” <i>Discrete Contin. Dyn. Syst. Ser. S</i>, vol. 1, no. 4, pp. 631–646, Dec. 2008, doi: <a href="https://doi.org/10.3934/dcdss.2008.1.631" target="_blank" rel="noopener">10.3934/dcdss.2008.1.631</a>.</span></li>
-      <li id="ref-7"><span class="rnum">[7]</span><span>T. Schmah and C. Stoica, “Saari’s conjecture is true for generic vector fields,” <i>Trans. Amer. Math. Soc.</i>, vol. 359, no. 9, pp. 4429–4448, Sept. 2007, doi: <a href="https://doi.org/10.1090/S0002-9947-07-04287-0" target="_blank" rel="noopener">10.1090/S0002-9947-07-04287-0</a>.</span></li>
-      <li id="ref-8"><span class="rnum">[8]</span><span>J. K. Lawson and C. Stoica, “Constant locked inertia tensor trajectories for simple mechanical systems with symmetry,” <i>J. Geom. Phys.</i>, vol. 57, no. 4, pp. 1247–1258, Mar. 2007, doi: <a href="https://doi.org/10.1016/j.geomphys.2006.12.007" target="_blank" rel="noopener">10.1016/j.geomphys.2006.12.007</a>.</span></li>
-      <li id="ref-9"><span class="rnum">[9]</span><span>Q. Zhou, “Equilibrium finiteness and Saari’s conjecture for the planar circular restricted <i>N</i>-body problem,” <i>arXiv preprint</i>, Nov. 2026, <a href="https://arxiv.org/abs/2611.33570" target="_blank" rel="noopener">arXiv:2611.33570</a>.</span></li>
-      <li id="ref-10"><span class="rnum">[10]</span><span>G. Binyamini, “Multiplicity estimates: A Morse-theoretic approach,” <i>Duke Math. J.</i>, vol. 165, no. 1, pp. 95–128, Jan. 2016, doi: <a href="https://doi.org/10.1215/00127094-3165220" target="_blank" rel="noopener">10.1215/00127094-3165220</a>.</span></li>
-      <li id="ref-11"><span class="rnum">[11]</span><span>L. de Moura and S. Ullrich, “The Lean 4 theorem prover and programming language,” in <i>Automated Deduction – CADE 28</i>, LNCS, vol. 12699. Cham: Springer, 2021, pp. 625–635, doi: <a href="https://doi.org/10.1007/978-3-030-79876-5_37" target="_blank" rel="noopener">10.1007/978-3-030-79876-5_37</a>.</span></li>
-      <li id="ref-12"><span class="rnum">[12]</span><span>P.-N. Kung et al., “LEAP: Supercharging LLMs for Formal Mathematics with Agentic Frameworks,” Google and Google DeepMind, <i>arXiv preprint</i>, June 2026, <a href="https://arxiv.org/abs/2606.03303" target="_blank" rel="noopener">arXiv:2606.03303</a>; P. Jana et al., “AIProver,” Georgia Tech et al., Oct. 2026, <a href="https://arxiv.org/abs/2610.05367" target="_blank" rel="noopener">arXiv:2610.05367</a>; R. J. George, C. Yang, P. Song, T. Y. Hou, and A. Anandkumar, “Formalizing Leray–Hopf Nonuniqueness for the Unforced Navier–Stokes Equations” (SymLean / LeanPDE), Caltech, Dec. 2026, <a href="https://arxiv.org/abs/2612.04720" target="_blank" rel="noopener">arXiv:2612.04720</a>.</span></li>
+      <li id="ref-1"><span class="rnum">[1]</span><span>A. Albouy and A. Chenciner, “Le problème des <i>n</i> corps et les distances mutuelles,” <i>Invent. Math.</i>, vol. 131, pp. 151–184, 1998, doi: <a href="https://doi.org/10.1007/s002220050200" target="_blank" rel="noopener">10.1007/s002220050200</a>; A. Albouy, “The symmetric central configurations of four equal masses,” <i>Contemp. Math.</i>, vol. 198, pp. 131–135, 1996.</span></li>
+      <li id="ref-2"><span class="rnum">[2]</span><span>C. McCord, “Saari’s conjecture for the planar three-body problem with equal masses,” <i>Celest. Mech. Dyn. Astron.</i>, vol. 89, pp. 99–118, 2004, doi: <a href="https://doi.org/10.1023/B:CELE.0000034500.64355.f9" target="_blank" rel="noopener">10.1023/B:CELE.0000034500.64355.f9</a>.</span></li>
+      <li id="ref-3"><span class="rnum">[3]</span><span>G. E. Roberts and L. Melanson, “Saari’s conjecture for the restricted three-body problem,” <i>Celest. Mech. Dyn. Astron.</i>, vol. 97, pp. 211–223, 2007, doi: <a href="https://doi.org/10.1007/s10569-006-9061-6" target="_blank" rel="noopener">10.1007/s10569-006-9061-6</a>.</span></li>
+      <li id="ref-4"><span class="rnum">[4]</span><span>T. Schmah and C. Stoica, “Saari’s conjecture is true for generic vector fields,” <i>Trans. Amer. Math. Soc.</i>, vol. 359, no. 9, pp. 4429–4448, Sept. 2007, doi: <a href="https://doi.org/10.1090/S0002-9947-07-04287-0" target="_blank" rel="noopener">10.1090/S0002-9947-07-04287-0</a>.</span></li>
+      <li id="ref-5"><span class="rnum">[5]</span><span>D. Eisenbud, M. Green, K. Hulek, and S. Popescu, “Small schemes and varieties of minimal degree,” <i>Amer. J. Math.</i>, vol. 128, pp. 1363–1389, 2006, doi: <a href="https://doi.org/10.1353/ajm.2006.0043" target="_blank" rel="noopener">10.1353/ajm.2006.0043</a>.</span></li>
+      <li id="ref-6"><span class="rnum">[6]</span><span>T. Williams, E. Palmer, N. Ottenstein, and V. Santhosh, “Magnetospheric Multiscale Mission formation flight dynamics results: Tetrahedron and string of pearls formations,” in <i>Proc. SpaceOps</i>, 2025, paper 250. [Online]. Available: <a href="https://ntrs.nasa.gov/citations/20250002439" target="_blank" rel="noopener">ntrs.nasa.gov/citations/20250002439</a>.</span></li>
+      <li id="ref-7"><span class="rnum">[7]</span><span>B. Agüera y Arcas et al., “Toward a future space-based, highly scalable AI infrastructure system design,” <i>Joule</i>, art. 102678, 2026, doi: <a href="https://doi.org/10.1016/j.joule.2026.102678" target="_blank" rel="noopener">10.1016/j.joule.2026.102678</a>; J. Pénot and H. Balakrishnan, “Designing dense satellite clusters for distributed space-based datacenters,” in <i>AAS/AIAA Astrodynamics Specialist Conf.</i>, 2026, paper AAS 26-754, <a href="https://arxiv.org/abs/2605.15335v2" target="_blank" rel="noopener">arXiv:2605.15335v2</a>.</span></li>
     </ol>
 
   </main>
@@ -1351,13 +1203,12 @@ python3 animations/extract_proof_graph.py</pre>
 
     <nav aria-label="Site sections" class="footer-nav">
       <a class="footer-link-secondary" href="index.html">Main Story Article</a><span class="dot" aria-hidden="true">&middot;</span>
-      <a class="footer-link-secondary" href="#history">56-Year History</a><span class="dot" aria-hidden="true">&middot;</span>
-      <a class="footer-link-secondary" href="#proof">Proof Architecture</a><span class="dot" aria-hidden="true">&middot;</span>
-      <a class="footer-link-secondary" href="#graph">736-Node Graph</a><span class="dot" aria-hidden="true">&middot;</span>
-      <a class="footer-link-secondary" href="proof-outline.html">Lean Viewer</a><span class="dot" aria-hidden="true">&middot;</span>
-      <a class="footer-link-secondary" href="#figures">Figures</a><span class="dot" aria-hidden="true">&middot;</span>
-      <a class="footer-link-secondary" href="#astronomy">Applications</a><span class="dot" aria-hidden="true">&middot;</span>
-      <a class="footer-link-secondary" href="#verify">Verify Locally</a><span class="dot" aria-hidden="true">&middot;</span>
+      <a class="footer-link-secondary" href="#film">Walkthrough Film</a><span class="dot" aria-hidden="true">&middot;</span>
+      <a class="footer-link-secondary" href="#history">Counterexamples</a><span class="dot" aria-hidden="true">&middot;</span>
+      <a class="footer-link-secondary" href="#boundary">Equations &amp; Kernel</a><span class="dot" aria-hidden="true">&middot;</span>
+      <a class="footer-link-secondary" href="#figures">Certificate Plots</a><span class="dot" aria-hidden="true">&middot;</span>
+      <a class="footer-link-secondary" href="#astronomy">Astrodynamics</a><span class="dot" aria-hidden="true">&middot;</span>
+      <a class="footer-link-secondary" href="#verify">CLI Replay</a><span class="dot" aria-hidden="true">&middot;</span>
       <a class="footer-link-secondary" href="press-kit/index.html">Press Kit</a>
     </nav>
 
@@ -1431,7 +1282,6 @@ python3 animations/extract_proof_graph.py</pre>
     }));
   }
 
-  // Active section highlight in topnav
   const navLinks = Array.from(document.querySelectorAll('.topnav-menu .topnav-link'));
   const headings = navLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
   if ('IntersectionObserver' in window && headings.length) {
@@ -1446,7 +1296,6 @@ python3 animations/extract_proof_graph.py</pre>
     headings.forEach(h => obs.observe(h));
   }
 
-  // Copy button for shell protocol
   const copyBtn = document.getElementById('copy-shell-protocol');
   const pre = document.getElementById('shell-protocol-pre');
   if (copyBtn && pre) {
@@ -1471,7 +1320,6 @@ python3 animations/extract_proof_graph.py</pre>
     });
   }
 
-  // Fullscreen figure lightbox
   const lb = document.getElementById('lightbox');
   const lbImg = document.getElementById('lightbox-img');
   const openLightbox = (src, alt) => {
@@ -1490,7 +1338,6 @@ python3 animations/extract_proof_graph.py</pre>
     if (e.key === 'Escape' && lb) lb.classList.remove('open');
   });
 
-  // Floating back-to-top button
   const fbtn = document.getElementById('floatingBackToTopBtn');
   if (fbtn) {
     window.addEventListener('scroll', () => {

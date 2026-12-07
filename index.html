@@ -439,7 +439,6 @@ figure.landscape-fig img { width: 100%; height: auto; border: 1px solid var(--li
 /* Cards */
 .cards { display: grid; gap: 16px; margin: 28px 0; }
 .cards.c2 { grid-template-columns: 1fr 1fr; }
-.cards.c4 { grid-template-columns: repeat(4, 1fr); }
 .card {
   background: var(--paper);
   border: 1px solid var(--line);
@@ -448,20 +447,114 @@ figure.landscape-fig img { width: 100%; height: auto; border: 1px solid var(--li
 }
 .card svg { width: 148px; height: 108px; margin: 0 auto 10px; display: block; }
 .card p { font-size: 14px; line-height: 1.5; color: var(--soft); margin: 0; }
-.card .tag {
-  display: inline-block;
+.c2 .card { text-align: center; }
+
+/* Vertical Deductive Dimension Sieve (d = 3 -> 2 -> 1 -> 0) */
+.dim-sieve {
+  margin: 26px 0 34px;
+  border-top: 2px solid var(--navy);
+  border-bottom: 1.5px solid var(--navy);
+}
+.sieve-row {
+  display: grid;
+  grid-template-columns: 112px 194px minmax(0, 1fr);
+  gap: 18px 22px;
+  align-items: center;
+  padding: 17px 14px 17px 16px;
+  border-bottom: 1px solid var(--line);
+  position: relative;
+}
+.sieve-row:last-child { border-bottom: 0; }
+.sieve-row:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  left: 20.75px;
+  top: 50%;
+  height: calc(100% + 1px);
+  width: 1.5px;
+  background: #cfd5dd;
+  z-index: 1;
+}
+.sieve-dim {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: relative;
+  z-index: 2;
+}
+.sieve-node {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 1.8px solid var(--brick);
+  background: #ffffff;
+  flex: none;
+}
+.sieve-dim-num {
+  font-family: var(--sans);
+  font-size: 19.5px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.sieve-status {
+  display: block;
   font-family: var(--mono);
   font-size: 11px;
-  line-height: 1.7;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  border-radius: 5px;
-  padding: 0 8px;
-  margin-bottom: 10px;
-  color: #ffffff;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  color: var(--brick);
+  margin-top: 2px;
+  white-space: nowrap;
 }
-.c2 .card { text-align: center; }
+.sieve-geom {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+.sieve-glyph {
+  width: 46px;
+  height: 38px;
+  flex: none;
+  display: block;
+}
+.sieve-geom h3 {
+  font-size: 16.5px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--ink);
+  margin: 0;
+}
+.sieve-sub {
+  display: block;
+  font-size: 12.2px;
+  line-height: 1.35;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.sieve-desc {
+  font-size: 14.6px;
+  line-height: 1.54;
+  color: var(--soft);
+  margin: 0;
+}
+.sieve-row.survivor {
+  background: #f3f8f5;
+  box-shadow: inset 3.5px 0 0 var(--forest);
+}
+.sieve-row.survivor .sieve-node {
+  background: var(--forest);
+  border-color: var(--forest);
+}
+.sieve-row.survivor .sieve-status {
+  color: var(--forest);
+  font-weight: 600;
+}
+.sieve-row.survivor .sieve-desc {
+  color: var(--ink);
+}
 
 /* Stats */
 .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; margin: 36px 0; }
@@ -973,7 +1066,10 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
   .page { padding: 0 18px; }
   .saari blockquote { font-size: 20px; }
   .saari img { max-width: 380px; margin: 0 auto; }
-  .cards.c4, .stats, .timeline, .quotes-grid { grid-template-columns: 1fr 1fr; }
+  .stats, .timeline, .quotes-grid { grid-template-columns: 1fr 1fr; }
+  .sieve-row { grid-template-columns: 106px minmax(0, 1fr); gap: 8px 16px; align-items: start; }
+  .sieve-desc { grid-column: 1 / -1; padding-left: 23px; }
+  .sieve-row:not(:last-child)::before { display: none; }
   .cards.c2, .people, .saari, .tierkey { grid-template-columns: 1fr; }
   .nasa-quote { grid-template-columns: 32px minmax(0, 1fr); gap: 8px; }
   .nasa-qmark { font-size: 52px; }
@@ -982,7 +1078,9 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
   .footer-pills { justify-content: center; }
 }
 @media (max-width: 540px) {
-  .cards.c4, .stats, .timeline, .quotes-grid { grid-template-columns: 1fr; }
+  .stats, .timeline, .quotes-grid { grid-template-columns: 1fr; }
+  .sieve-row { grid-template-columns: 1fr; gap: 8px; }
+  .sieve-desc { padding-left: 0; }
 }
 @media print {
   @page { size: letter; margin: 12mm; }
@@ -997,7 +1095,7 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
   .nutgraf { font-size: 11pt; line-height: 15pt; margin-bottom: 10px; }
   p { margin-bottom: 6px; }
   main h2 { font-size: 15.5pt; margin: 14px 0 4px; break-after: avoid; }
-  figure, .stats, .status, .cards, .quotes-grid, .saari, .people, .timeline { break-inside: avoid; margin: 9px 0; }
+  figure, .stats, .status, .cards, .dim-sieve, .quotes-grid, .saari, .people, .timeline { break-inside: avoid; margin: 9px 0; }
   figure img { max-height: 55mm; width: auto !important; margin: 0 auto; }
   figure canvas { max-height: 46mm; width: auto; margin: 0 auto; }
   .printonly { display: block; }
@@ -1151,11 +1249,98 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
 
 <p>The proof maps each collision-free constant-inertia trajectory into six-dimensional complex squared-distance space <b>C</b><sup>6</sup> and studies its <b>Zariski closure</b> <i>Z</i> (the smallest complex algebraic variety containing the path). Polynomial-jet rank bounds up to order 59 restrict the complex dimension <i>d</i> of <i>Z</i> to three, two, one, or zero. Eliminating dimensions three, two, and one forces <i>d</i>&nbsp;=&nbsp;0, where the six mutual distances freeze.</p>
 
-<div class="cards c4">
-  <div class="card"><span class="tag" style="background:#b83a24">Eliminated · d = 3</span><h3>Threefolds</h3><p>A Klein-four square identity produces smooth conic sections on signed-potential fibers that drive candidate 3D branches into unbalanced two-body collisions.</p></div>
-  <div class="card"><span class="tag" style="background:#b83a24">Eliminated · d = 2</span><h3>Surfaces</h3><p>Symplectic isotropy and connectedness on a 14-vertex circular double cover force all four masses to be equal, where double-pair boundary series fail.</p></div>
-  <div class="card"><span class="tag" style="background:#b83a24">Eliminated · d = 1</span><h3>Curves</h3><p>Roughly 75% of the manuscript eliminates curves across eight mass-symmetry chambers via Newton–Puiseux series, 32 Singular scripts, and 160-bit Arb bounds.</p></div>
-  <div class="card"><span class="tag" style="background:#137547">Survivor · d = 0</span><h3>Single Point</h3><p>Hilbert’s Nullstellensatz fixes all six mutual distances, saturates Sundman’s inequality, and locks the quartet into uniform rigid rotation.</p></div>
+<div class="dim-sieve" role="list" aria-label="Dimension-by-dimension elimination from d = 3 to d = 0">
+  <div class="sieve-row" role="listitem">
+    <div class="sieve-dim">
+      <span class="sieve-node" aria-hidden="true"></span>
+      <div>
+        <span class="sieve-dim-num"><i>d</i>&nbsp;=&nbsp;3</span>
+        <span class="sieve-status">&times; Excluded</span>
+      </div>
+    </div>
+    <div class="sieve-geom">
+      <svg class="sieve-glyph" viewBox="0 0 46 38" aria-hidden="true">
+        <g fill="none" stroke="#5b6470" stroke-width="1.25" stroke-linejoin="round">
+          <polygon points="23,3 40,11 23,19 6,11" fill="#f5f6f8"/>
+          <polygon points="6,11 23,19 23,34 6,26" fill="#eceff3"/>
+          <polygon points="40,11 23,19 23,34 40,26"/>
+        </g>
+        <path d="M12,15 Q25,25 38,12" fill="none" stroke="#b83a24" stroke-width="1.5" stroke-dasharray="2.5 2"/>
+        <path d="M35.5,9.5 L40.5,14.5 M40.5,9.5 L35.5,14.5" stroke="#b83a24" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+      <div>
+        <h3>Threefolds</h3>
+        <span class="sieve-sub">3D variety in <b>C</b><sup>6</sup></span>
+      </div>
+    </div>
+    <p class="sieve-desc">A Klein-four square identity produces smooth conic sections on signed-potential fibers that drive candidate three-dimensional branches into unbalanced two-body collisions.</p>
+  </div>
+
+  <div class="sieve-row" role="listitem">
+    <div class="sieve-dim">
+      <span class="sieve-node" aria-hidden="true"></span>
+      <div>
+        <span class="sieve-dim-num"><i>d</i>&nbsp;=&nbsp;2</span>
+        <span class="sieve-status">&times; Excluded</span>
+      </div>
+    </div>
+    <div class="sieve-geom">
+      <svg class="sieve-glyph" viewBox="0 0 46 38" aria-hidden="true">
+        <path d="M4,25 Q15,7 26,17 T42,11 L38,29 Q24,35 15,25 T4,25 Z" fill="#eef1f5" stroke="#5b6470" stroke-width="1.25"/>
+        <path d="M11,17 Q22,25 39,19 M18,13 L14,28 M29,16 L26,31" fill="none" stroke="#8a93a0" stroke-width="0.95"/>
+        <line x1="7" y1="32" x2="39" y2="6" stroke="#b83a24" stroke-width="1.4" stroke-linecap="round" opacity="0.85"/>
+      </svg>
+      <div>
+        <h3>Surfaces</h3>
+        <span class="sieve-sub">2D double cover</span>
+      </div>
+    </div>
+    <p class="sieve-desc">Symplectic isotropy and connectedness on a 14-vertex circular double cover force all four masses to be equal, where double-pair boundary series fail.</p>
+  </div>
+
+  <div class="sieve-row" role="listitem">
+    <div class="sieve-dim">
+      <span class="sieve-node" aria-hidden="true"></span>
+      <div>
+        <span class="sieve-dim-num"><i>d</i>&nbsp;=&nbsp;1</span>
+        <span class="sieve-status">&times; Excluded</span>
+      </div>
+    </div>
+    <div class="sieve-geom">
+      <svg class="sieve-glyph" viewBox="0 0 46 38" aria-hidden="true">
+        <line x1="36" y1="4" x2="36" y2="34" stroke="#9aa2ae" stroke-width="1.1" stroke-dasharray="2.5 2.5"/>
+        <path d="M5,31 C16,30 24,22 33,7" fill="none" stroke="#3f4752" stroke-width="1.75" stroke-linecap="round"/>
+        <path d="M30.5,5.5 L35.5,10.5 M35.5,5.5 L30.5,10.5" stroke="#b83a24" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+      <div>
+        <h3>Curves</h3>
+        <span class="sieve-sub">~75% of manuscript</span>
+      </div>
+    </div>
+    <p class="sieve-desc">Ruled out across eight mass-symmetry chambers via Newton–Puiseux boundary series, 32 Singular Gröbner scripts, and 160-bit FLINT Arb enclosures.</p>
+  </div>
+
+  <div class="sieve-row survivor" role="listitem">
+    <div class="sieve-dim">
+      <span class="sieve-node" aria-hidden="true"></span>
+      <div>
+        <span class="sieve-dim-num"><i>d</i>&nbsp;=&nbsp;0</span>
+        <span class="sieve-status">&#10003; Sole survivor</span>
+      </div>
+    </div>
+    <div class="sieve-geom">
+      <svg class="sieve-glyph" viewBox="0 0 46 38" aria-hidden="true">
+        <circle cx="23" cy="19" r="13" fill="none" stroke="#137547" stroke-width="1.35" stroke-dasharray="3 2.2"/>
+        <path d="M33,10 L36.5,10.5 L35.5,14" fill="none" stroke="#137547" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="23" cy="19" r="4.2" fill="#137547"/>
+      </svg>
+      <div>
+        <h3>Single point</h3>
+        <span class="sieve-sub">Rigid rotation</span>
+      </div>
+    </div>
+    <p class="sieve-desc">Hilbert’s Nullstellensatz fixes all six mutual distances, saturates Sundman’s inequality, and locks the quartet into uniform rigid rotation.</p>
+  </div>
 </div>
 
 <figure>
