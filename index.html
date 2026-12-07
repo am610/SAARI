@@ -385,7 +385,7 @@ figcaption b { color: var(--ink); font-weight: 600; }
 }
 
 /* Four-Body Positioning Map & Comparison Matrix */
-figure.landscape-fig { margin: 20px 0 32px; }
+figure.landscape-fig { margin: 20px 0 32px; scroll-margin-top: 84px; }
 figure.landscape-fig img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; background: #ffffff; }
 .compare-wrap {
   margin: 22px 0 32px;
@@ -1112,9 +1112,9 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
 
 <h2 id="other-four-body">How this differs from other four-body problems</h2>
 
-<p>The Newtonian four-body problem is not one single question. Landmark results across celestial mechanics address distinct regimes, including periodic choreographies <a class="cite-ref" href="#ref-8">[8]</a>, counting already-rigid four-body shapes in Smale’s 6th Problem <a class="cite-ref" href="#ref-13">[13]</a>, <a class="cite-ref" href="#ref-14">[14]</a>, constant locked-inertia-tensor trajectories <a class="cite-ref" href="#ref-15">[15]</a>, Painlevé’s finite-time non-collision escapes <a class="cite-ref" href="#ref-16">[16]</a>, and circular restricted massless-body models <a class="cite-ref" href="#ref-12">[12]</a>.</p>
+<p>The Newtonian four-body problem is not one single question. Landmark results across celestial mechanics address distinct regimes, including periodic choreographies <a class="cite-ref" href="#ref-8">[8]</a>, counting already-rigid four-body shapes in Smale’s 6th Problem <a class="cite-ref" href="#ref-13">[13]</a>, <a class="cite-ref" href="#ref-14">[14]</a>, constant locked-inertia-tensor trajectories <a class="cite-ref" href="#ref-15">[15]</a>, Painlevé’s finite-time non-collision escapes <a class="cite-ref" href="#ref-16">[16]</a>, and circular restricted massless-body models <a class="cite-ref" href="#ref-12">[12]</a>. The <a href="#positioning-map">positioning map below</a> compares our unrestricted positive-mass proof against these milestones across dynamical generality and machine verification.</p>
 
-<figure class="landscape-fig">
+<figure class="landscape-fig" id="positioning-map">
   <img src="assets/story_figures/four_body_landscape.svg" width="960" height="612" alt="2D positioning plot comparing Mitra and Cao (Dec. 2026) against Diacu et al. (2005), Hampton and Moeckel (2006), Lawson and Stoica (2007), Moeckel (2005–2008), Xue (2020), and Zhou (Nov. 2026) along Dynamical and Mass Generality versus Formal and Machine Verification Depth." loading="lazy">
   <figcaption><b>Positioning map across dynamical generality and machine verification.</b> Prior milestones address constrained regimes, three bodies, rigid shape counts, or opposite blow-up dynamics; this work targets unrestricted planar four-body scalar-inertia rigidity with Lean&nbsp;4, SymLean, and replayable CAS/Arb checks. <a href="#comparison-table">See table: How this differs from other four-body problems.</a></figcaption>
 </figure>
