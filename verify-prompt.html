@@ -42,7 +42,7 @@ pre { margin: 0; padding: 20px 22px; overflow-x: auto; white-space: pre-wrap; fo
 <div class="wrap">
   <div class="crumb"><a href="index.html">← Back to The Impossible Dance</a> · <a href="proof-outline.html">Proof Outline</a></div>
   <h1>Independent Agent Verification Prompt</h1>
-  <p class="lede">Copy and paste the prompt below into any local coding agent (Claude Code, Codex, Antigravity, or Gemini CLI) to clone the repository, compile all 10 Lean&nbsp;4 modules from scratch, audit definitions and axioms for vacuity, and replay the Python/FLINT Arb and Singular certificates.</p>
+  <p class="lede">Copy and paste the prompt below into any local coding agent (Claude Code, Codex, Antigravity, or Gemini CLI) to clone the repository, compile all 10 Lean&nbsp;4 modules and the 4 SymLean kernel-certificate modules from scratch, audit definitions and axioms for vacuity, and replay the Python/FLINT Arb and Singular certificates.</p>
 
   <div class="pbox">
     <div class="pbar">
@@ -53,30 +53,35 @@ pre { margin: 0; padding: 20px 22px; overflow-x: auto; white-space: pre-wrap; fo
         <button class="btn primary" id="copyBtn" type="button">Copy Prompt</button>
       </div>
     </div>
-<pre id="promptText">You are an independent, skeptical mathematical and formal-verification referee auditing the proposed planar four-body Saari conjecture proof (arXiv:2612.01111). Do not trust README claims or comments; verify every claim directly from source code, compiler output, and mathematical definitions.
+<pre id="promptText">You are an independent, skeptical mathematical and formal-verification referee auditing the proposed planar four-body Saari conjecture proof (arXiv:2612.01111). Do not trust README claims or comments; verify each claim directly from source code, compiler output, and mathematical definitions.
 
 1. Clone and inspect the repository:
    git clone https://github.com/am610/SAARI.git
    cd SAARI
 
-2. Audit the Lean 4 formalization (lean/):
+2. Audit the Lean 4 formalization (lean/, Lean 4.33.1):
    - Run `make lean-cache &amp;&amp; make lean-verify &amp;&amp; make lean-aiprover` (install elan first if `lake` is missing).
-   - Confirm all 10 Lean files (`Saari.lean` and `Saari/*.lean`) compile with 0 errors, 0 `sorry`, 0 `admit`, and 0 custom `axiom` declarations, and that `#print axioms` on all 51 flagship theorems uses only `{propext, Classical.choice, Quot.sound}`.
+   - Confirm all 10 Lean files (`Saari.lean` and `Saari/*.lean`, including `MassStrata.lean` and `SurfaceAndRankOne.lean`, 8,656 lines) compile with 0 errors, 0 `sorry`, 0 `admit`, and 0 custom `axiom` declarations, and that `#print axioms` on all 51 flagship theorems uses only `{propext, Classical.choice, Quot.sound}`.
    - Read `lean/Saari/Definitions.lean` and `lean/Saari/Spine.lean` line by line. Check whether `IsNewtonianSolutionGlobal`, `HasConstantMomentOfInertiaGlobal`, `IsRelativeEquilibriumGlobal`, and `SaariUniformJetCutoffFourBody` faithfully encode the genuine Newtonian planar N-body equations without vacuous hypotheses, degenerate mass constraints, or hidden tautologies.
-   - Inspect `FourBodyPositiveDimClosure` and `FourBodyJetClosure` in `lean/Saari/Spine.lean` and list the exact mathematical statements that remain outside the Lean 4 kernel.
+   - Inspect `FourBodyPositiveDimClosure`, `StratifiedFourBodyPositiveDimClosure`, and `FourBodyJetClosure` in `lean/Saari/Spine.lean` and list the exact mathematical statements that remain outside the Lean 4 kernel.
 
-3. Replay and audit the symbolic &amp; interval-arithmetic certificates (verification/):
+3. Audit the SymLean in-kernel CAS &amp; interval suite (symlean/, Lean 4.36.0):
+   - Run `cd symlean &amp;&amp; bash scripts/verify_symlean.sh` (uses `leanprover/lean4:v4.36.0` with SymLean/FloatLib; see `symlean/README.md` if `scripts/lean-cc.sh` is needed on older Linux glibc hosts).
+   - Confirm all 4 SymLean files (`SaariSymLean.lean`, `SymbolicPillars.lean`, `RootIsolation.lean`, `BoxCertificates.lean`, 639 lines) build in kernel-certificate mode with 0 `sorry`, 0 `admit`, 0 custom `axiom`, and 0 `native_decide`, and that `#print axioms` on all 29 theorems uses only `{propext, Classical.choice, Quot.sound}`.
+   - Check that the `cas`, `cega`, and 96-bit sharded `GridBall` certificates genuinely verify the claimed symbolic ideal memberships, degree-12/15/30 resultant root isolations, and 3D parameter-box bounds inside Lean’s kernel.
+
+4. Replay and audit the symbolic &amp; interval-arithmetic certificates (verification/):
    - Run `cd verification &amp;&amp; python3 -m unittest discover -v`.
    - Run the key ball-arithmetic and mass-stratum verifiers (`python3 inertia_jet_witness.py`, `python3 balanced_tie_exclusion.py`, `python3 single_repeated_tie_exclusion.py`, `python3 near_equal_unequal_index.py`).
-   - Inspect the Python and Singular (`verification/audit/*.sing`) sources to check whether claimed exact eliminations use true exact rational/modular-CRT/Gröbner arithmetic and whether claimed interval proofs use rigorous `python-flint` (`arb`/`acb`) Krawczyk/ball enclosures rather than uncertified floating-point approximations. If `Singular` is installed, re-run a sample of `.sing` scripts and compare against `verification/audit/*.log`.
+   - Inspect the Python and Singular (`verification/audit/*.sing`) sources to check whether claimed exact eliminations use true exact rational/modular-CRT/Gröbner arithmetic and whether claimed interval proofs use rigorous `python-flint` (`arb`/`acb`) Krawczyk/ball enclosures instead of uncertified floating-point approximations. If `Singular` is installed, re-run a sample of `.sing` scripts and compare against `verification/audit/*.log`.
 
-4. Cross-audit manuscript claims against code (`manuscript/main.tex`):
+5. Cross-audit manuscript claims against code (`manuscript/main.tex`):
    - Trace the top-level proof spine from `\label{sec:proof-of-main-theorem}` in `manuscript/main.tex` across Zariski dimensions d = 3, 2, 1, 0 and the single-instant derivative cutoff `14 &lt;= N_* &lt;= 2^18 * 81^17`.
-   - Pick at least three computational lemmas in `manuscript/main.tex` and check that the exact polynomial equations, parameter domains, and boundary regimes stated in the LaTeX match the equations encoded in the corresponding `verification/*.py`, `*.sing`, or `lean/Saari/*.lean` files.
+   - Pick at least three computational lemmas in `manuscript/main.tex` and check that the exact polynomial equations, parameter domains, and boundary regimes stated in the LaTeX match the equations encoded in the corresponding `verification/*.py`, `*.sing`, `lean/Saari/*.lean`, or `symlean/SaariSymLean/*.lean` files.
 
-5. Produce a structured referee report with four sections:
-   (a) What compiled and passed independently on this machine;
-   (b) Fidelity of the Lean 4 definitions and exact boundary between Lean-proved theorems and conditional hypotheses;
+6. Produce a structured referee report with four sections:
+   (a) What compiled and passed independently on this machine (`lean/`, `symlean/`, and `verification/`);
+   (b) Fidelity of the Lean 4 and SymLean definitions and exact boundary between kernel-proved theorems and conditional hypotheses;
    (c) Soundness of the symbolic (SymPy/Singular/CRT) and 160-bit Arb interval scripts;
    (d) Any discrepancies, unstated assumptions, edge cases, or potential mathematical gaps found.</pre>
   </div>

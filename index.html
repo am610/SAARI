@@ -1042,12 +1042,12 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
 <div class="saari" id="saari">
   <img src="assets/story_figures/restricted_3body_contours.jpg" width="525" height="495" alt="Classical celestial-mechanics contour diagram showing zero-velocity curves and Lagrange relative-equilibrium points L1 through L5 around two primary masses m1 and m2.">
   <blockquote>“In the Newtonian <i>n</i>-body problem, if the moment of inertia is constant, then the corresponding solution is a relative equilibrium.”
-    <cite>Conjecture posed by Donald G. Saari in São Paulo (1969), published in <i>Periodic Orbits, Stability and Resonances</i> (1970) <a class="cite-ref" href="#ref-4">[4]</a>, and revisited in his 2008 retrospective <a class="cite-ref" href="#ref-5">[5]</a>. A relative equilibrium generalizes Joseph-Louis Lagrange’s classical rotating configurations <i>L</i><sub>1</sub> through <i>L</i><sub>5</sub> <a class="cite-ref" href="#ref-6">[6]</a>.</cite>
+    <cite>Conjecture posed by Donald G. Saari (1969), published in <i>Periodic Orbits, Stability and Resonances</i> (1970) <a class="cite-ref" href="#ref-4">[4]</a>, and revisited in his 2008 retrospective <a class="cite-ref" href="#ref-5">[5]</a>. A relative equilibrium generalizes Joseph-Louis Lagrange’s classical rotating configurations <i>L</i><sub>1</sub> through <i>L</i><sub>5</sub> <a class="cite-ref" href="#ref-6">[6]</a>.</cite>
   </blockquote>
 </div>
 
 <ul class="timeline">
-  <li><b>1969–1970</b>Donald G. Saari poses the conjecture in São Paulo and publishes it in <i>Periodic Orbits, Stability and Resonances</i> <a class="cite-ref" href="#ref-4">[4]</a>.</li>
+  <li><b>1969–1970</b>Donald G. Saari poses the conjecture and publishes it in <i>Periodic Orbits, Stability and Resonances</i> <a class="cite-ref" href="#ref-4">[4]</a>.</li>
   <li><b>2000</b>Chenciner and Montgomery discover the three-body figure-eight orbit <a class="cite-ref" href="#ref-7">[7]</a>; its nearly constant spread revives the problem.</li>
   <li><b>2005</b>Diacu, Pérez-Chavela, and Santoprete prove the conjecture for collinear configurations of any <i>n</i> <a class="cite-ref" href="#ref-8">[8]</a>.</li>
   <li><b>2005–2008</b>Moeckel proves the unrestricted three-body conjecture for all positive masses using Bernstein–Kouchnirenko–Khovanskii root bounds <a class="cite-ref" href="#ref-9">[9]</a>, <a class="cite-ref" href="#ref-10">[10]</a>.</li>
@@ -1206,24 +1206,29 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
    git clone https://github.com/am610/SAARI.git
    cd SAARI
 
-2. Audit the Lean 4 formalization (lean/):
+2. Audit the Lean 4 formalization (lean/, Lean 4.33.1):
    - Run `make lean-cache &amp;&amp; make lean-verify &amp;&amp; make lean-aiprover` (install elan first if `lake` is missing).
-   - Confirm all 10 Lean files (`Saari.lean` and `Saari/*.lean`) compile with 0 errors, 0 `sorry`, 0 `admit`, and 0 custom `axiom` declarations, and that `#print axioms` on the 51 flagship theorems uses only `{propext, Classical.choice, Quot.sound}`.
+   - Confirm all 10 Lean files (`Saari.lean` and `Saari/*.lean`, including `MassStrata.lean` and `SurfaceAndRankOne.lean`, 8,656 lines) compile with 0 errors, 0 `sorry`, 0 `admit`, and 0 custom `axiom` declarations, and that `#print axioms` on the 51 flagship theorems uses only `{propext, Classical.choice, Quot.sound}`.
    - Read `lean/Saari/Definitions.lean` and `lean/Saari/Spine.lean` line by line. Check whether `IsNewtonianSolutionGlobal`, `HasConstantMomentOfInertiaGlobal`, `IsRelativeEquilibriumGlobal`, and `SaariUniformJetCutoffFourBody` faithfully encode the genuine Newtonian planar N-body equations without vacuous hypotheses, degenerate mass constraints, or hidden tautologies.
-   - Inspect `FourBodyPositiveDimClosure` and `FourBodyJetClosure` in `lean/Saari/Spine.lean` and list the exact mathematical statements that remain outside the Lean 4 kernel.
+   - Inspect `FourBodyPositiveDimClosure`, `StratifiedFourBodyPositiveDimClosure`, and `FourBodyJetClosure` in `lean/Saari/Spine.lean` and list the exact mathematical statements that remain outside the Lean 4 kernel.
 
-3. Replay and audit the symbolic &amp; interval-arithmetic certificates (verification/):
+3. Audit the SymLean in-kernel CAS &amp; interval suite (symlean/, Lean 4.36.0):
+   - Run `cd symlean &amp;&amp; bash scripts/verify_symlean.sh` (uses `leanprover/lean4:v4.36.0` with SymLean/FloatLib; see `symlean/README.md` if `scripts/lean-cc.sh` is needed on older Linux glibc hosts).
+   - Confirm all 4 SymLean files (`SaariSymLean.lean`, `SymbolicPillars.lean`, `RootIsolation.lean`, `BoxCertificates.lean`, 639 lines) build in kernel-certificate mode with 0 `sorry`, 0 `admit`, 0 custom `axiom`, and 0 `native_decide`, and that `#print axioms` on all 29 theorems uses only `{propext, Classical.choice, Quot.sound}`.
+   - Check that the `cas`, `cega`, and 96-bit sharded `GridBall` certificates genuinely verify the claimed symbolic ideal memberships, degree-12/15/30 resultant root isolations, and 3D parameter-box bounds inside Lean’s kernel.
+
+4. Replay and audit the symbolic &amp; interval-arithmetic certificates (verification/):
    - Run `cd verification &amp;&amp; python3 -m unittest discover -v`.
    - Run the key ball-arithmetic and mass-stratum verifiers (`python3 inertia_jet_witness.py`, `python3 balanced_tie_exclusion.py`, `python3 single_repeated_tie_exclusion.py`, `python3 near_equal_unequal_index.py`).
    - Inspect the Python and Singular (`verification/audit/*.sing`) sources to check whether claimed exact eliminations use true exact rational/modular-CRT/Gröbner arithmetic and whether claimed interval proofs use rigorous `python-flint` (`arb`/`acb`) Krawczyk/ball enclosures instead of uncertified floating-point approximations. If `Singular` is installed, re-run a sample of `.sing` scripts and compare against `verification/audit/*.log`.
 
-4. Cross-audit manuscript claims against code (`manuscript/main.tex`):
+5. Cross-audit manuscript claims against code (`manuscript/main.tex`):
    - Trace the top-level proof spine from `\label{sec:proof-of-main-theorem}` in `manuscript/main.tex` across Zariski dimensions d = 3, 2, 1, 0 and the single-instant derivative cutoff `14 &lt;= N_* &lt;= 2^18 * 81^17`.
-   - Pick at least three computational lemmas in `manuscript/main.tex` and check that the exact polynomial equations, parameter domains, and boundary regimes stated in the LaTeX match the equations encoded in the corresponding `verification/*.py`, `*.sing`, or `lean/Saari/*.lean` files.
+   - Pick at least three computational lemmas in `manuscript/main.tex` and check that the exact polynomial equations, parameter domains, and boundary regimes stated in the LaTeX match the equations encoded in the corresponding `verification/*.py`, `*.sing`, `lean/Saari/*.lean`, or `symlean/SaariSymLean/*.lean` files.
 
-5. Produce a structured referee report with four sections:
-   (a) What compiled and passed independently on this machine;
-   (b) Fidelity of the Lean 4 definitions and exact boundary between Lean-proved theorems and conditional hypotheses;
+6. Produce a structured referee report with four sections:
+   (a) What compiled and passed independently on this machine (`lean/`, `symlean/`, and `verification/`);
+   (b) Fidelity of the Lean 4 and SymLean definitions and exact boundary between kernel-proved theorems and conditional hypotheses;
    (c) Soundness of the symbolic (SymPy/Singular/CRT) and 160-bit Arb interval scripts;
    (d) Any discrepancies, unstated assumptions, edge cases, or potential mathematical gaps found.</pre>
   </div>
@@ -1289,7 +1294,7 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
   <li id="ref-1"><span class="rnum">[1]</span><span><a href="https://ayanmitra.com/" target="_blank" rel="noopener">A. Mitra</a> and <a href="https://pcao3.web.engr.illinois.edu/" target="_blank" rel="noopener">P. M. Cao</a>, “Saari’s conjecture for four bodies in the plane,” <i>arXiv preprint</i>, Dec. 2026, <a href="https://arxiv.org/abs/2612.01111">arXiv:2612.01111</a>. Repository and formalization: <a href="https://github.com/am610/SAARI">github.com/am610/SAARI</a>.</span></li>
   <li id="ref-2"><span class="rnum">[2]</span><span><a href="https://ayanmitra.com/" target="_blank" rel="noopener">A. Mitra</a> and <a href="https://pcao3.web.engr.illinois.edu/" target="_blank" rel="noopener">P. M. Cao</a>, “Saari’s conjecture for four equal masses in the plane,” <i>Hexagon Math</i>, Dec. 2026, record <a href="https://hexagonmath.org/2612.00496v2" target="_blank" rel="noopener">hexagon:2612.00496v2</a>.</span></li>
   <li id="ref-3"><span class="rnum">[3]</span><span>NASA / JPL-Caltech and S. Stolovy (Spitzer Science Center, Caltech), “Infrared dark cloud toward the Galactic center (Spitzer Space Telescope IRAC/MIPS composite, PIA08653),” <i>NASA/JPL Photojournal</i>, 2006. [Online]. Available: <a href="https://photojournal.jpl.nasa.gov/catalog/PIA08653" target="_blank" rel="noopener">photojournal.jpl.nasa.gov/catalog/PIA08653</a>.</span></li>
-  <li id="ref-4"><span class="rnum">[4]</span><span>D. G. Saari, “On bounded solutions of the <i>n</i>-body problem,” in <i>Periodic Orbits, Stability and Resonances</i> (Proc. Symp., São Paulo, Brazil, Sept. 1969), G. E. O. Giacaglia, Ed. Dordrecht, Netherlands: D. Reidel, 1970, pp. 76–81, doi: <a href="https://doi.org/10.1007/978-94-010-3323-7_7" target="_blank" rel="noopener">10.1007/978-94-010-3323-7_7</a>.</span></li>
+  <li id="ref-4"><span class="rnum">[4]</span><span>D. G. Saari, “On bounded solutions of the <i>n</i>-body problem,” in <i>Periodic Orbits, Stability and Resonances</i>, G. E. O. Giacaglia, Ed. Dordrecht, Netherlands: D. Reidel, 1970, pp. 76–81, doi: <a href="https://doi.org/10.1007/978-94-010-3323-7_7" target="_blank" rel="noopener">10.1007/978-94-010-3323-7_7</a>.</span></li>
   <li id="ref-5"><span class="rnum">[5]</span><span>D. G. Saari, “Reflections on the ‘Saari conjecture’ and several new ones,” <i>Discrete Contin. Dyn. Syst. Ser. S</i>, vol. 1, no. 4, pp. 653–665, Dec. 2008, doi: <a href="https://doi.org/10.3934/dcdss.2008.1.653" target="_blank" rel="noopener">10.3934/dcdss.2008.1.653</a>.</span></li>
   <li id="ref-6"><span class="rnum">[6]</span><span>Rudrene, “Contour plot of the effective potential of a two-body system due to gravity and centrifugal force in a co-rotating frame (Lagrange points <i>L</i><sub>1</sub>–<i>L</i><sub>5</sub>),” <i>Wikimedia Commons</i>, licensed under CC BY-SA 3.0, 2009. [Online]. Available: <a href="https://commons.wikimedia.org/wiki/File:Lagrange_points2.svg" target="_blank" rel="noopener">commons.wikimedia.org/wiki/File:Lagrange_points2.svg</a>.</span></li>
   <li id="ref-7"><span class="rnum">[7]</span><span>A. Chenciner and R. Montgomery, “A remarkable periodic solution of the three-body problem in the case of equal masses,” <i>Ann. Math.</i>, ser. 2, vol. 152, no. 3, pp. 881–901, Nov. 2000, doi: <a href="https://doi.org/10.2307/2661357" target="_blank" rel="noopener">10.2307/2661357</a>.</span></li>
