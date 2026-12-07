@@ -98,6 +98,11 @@ def render_collage(base, output, crop, size, offset):
         page.wait_for_function("typeof plateFrame === 'function'")
         page.evaluate("""([x, y, width, height]) => {
           ctx.clearRect(0, -marginY, 1440, frameHeight);
+          // Cover the nebula behind the four star labels, including the bright star below Star 4.
+          ctx.fillStyle = '#0b1520';
+          ctx.beginPath();
+          ctx.roundRect(48, 584, 400, 46, 6);
+          ctx.fill();
           drawBase(false);
           const cache = background.getContext('2d');
           cache.clearRect(0, 0, background.width, background.height);
