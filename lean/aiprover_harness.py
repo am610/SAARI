@@ -12,7 +12,7 @@ for the `SAARI` Lean 4 library:
       1. Comment-stripped source scan across `lean/Saari.lean` and `lean/Saari/*.lean`
          for placeholders (`sorry`, `admit`), custom `axiom` declarations,
          trust-bypassing `native_decide`, `maxHeartbeats 0`, and bare `trivial` proofs.
-      2. Kernel `#print axioms` audit on all 30 flagship theorems, verifying that
+      2. Kernel `#print axioms` audit on all 51 flagship theorems, verifying that
          dependencies lie strictly in `{propext, Classical.choice, Quot.sound}`.
   (b+) Automation Non-Triviality Probe (`xi_probe`):
       In-kernel `CommandElabM` / `MVarId` probe attempting to close each flagship
@@ -62,13 +62,33 @@ FLAGSHIP_THEOREMS = [
     "Saari.seven_point_divisor_forces_equal_masses",
     "Saari.equal_mass_curve_r4_contradiction_from_indices",
     "Saari.finite_triangle_cubic_root_exclusion_complex",
+    # Saari.MassStrata
+    "Saari.weighted_jensen_K_lower_bound",
+    "Saari.near_equal_box_center_gt_16",
+    "Saari.newtonian_perm_reduction",
+    "Saari.four_body_mass_strata_exhaustion",
+    "Saari.two_orientation_pole_cancellation_obstruction",
+    "Saari.distinct_partitions_equal_slow_pairs_force_triple",
+    "Saari.partition_pairVal_product_strict_anti",
+    "Saari.doubly_oriented_partition_must_be_outer",
+    "Saari.balanced_tie_window_bounds",
+    # Saari.SurfaceAndRankOne
+    "Saari.antipodal_crossing_squares_and_reciprocals",
+    "Saari.surface_crossing_force_potential_identity",
+    "Saari.equal_mass_surface_half_harmonic_contradiction",
+    "Saari.rank_one_residual_forces_collinear",
+    "Saari.rank_one_virial_and_rel_accel",
+    "Saari.rank_one_determinant_pos",
     # Saari.JetFlow
     "Saari.jetFlow17MvPoly_totalDegree_le_five",
     "Saari.jetInertia17MvPoly_totalDegree_le_two",
     "Saari.newtonian_lifts_to_jetFlow17",
     "Saari.upper_jet_stabilization_of_binyamini17",
+    "Saari.polyFlow_const_of_equilibrium",
+    "Saari.upper_jet_stabilization_of_nonSingular_binyamini17",
     # Saari.Spine
     "Saari.sqDistZariskiDim_similarity_eq",
+    "Saari.sqDistZariskiDim_perm_eq",
     "Saari.sqDistZariskiDim_le_zero_imp_constant_distances",
     "Saari.saari_planar_four_equal_mass_of_positive_dim",
     "Saari.saari_planar_four_equal_mass_global_of_positive_dim",
@@ -76,6 +96,9 @@ FLAGSHIP_THEOREMS = [
     "Saari.saari_planar_four_body_global_of_positive_dim",
     "Saari.saari_uniform_jet_cutoff_of_positive_dim",
     "Saari.saari_uniform_jet_cutoff_of_binyamini17",
+    "Saari.saari_planar_four_body_of_stratified_closure",
+    "Saari.saari_planar_four_body_global_of_stratified_closure",
+    "Saari.saari_uniform_jet_cutoff_of_stratified_nonSingular_binyamini17",
 ]
 
 

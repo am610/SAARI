@@ -1,6 +1,8 @@
 import Saari.AlgebraicPillars
 import Saari.Collinear
 import Saari.JetFlow
+import Saari.MassStrata
+import Saari.SurfaceAndRankOne
 import Mathlib.RingTheory.Nullstellensatz
 import Mathlib.RingTheory.KrullDimension.Basic
 import Mathlib.RingTheory.KrullDimension.Zero
@@ -308,6 +310,139 @@ theorem sqDistZariskiDim_similarity_eq {a b r α : ℝ} (hr : 0 < r) (hα : 0 < 
       exact (hmem f).mp hf
   exact ringKrullDim_eq_of_ringEquiv
     (Ideal.quotientEquiv (sqDistVanishingIdeal (a * α) (b * α) Z)
+      (sqDistVanishingIdeal a b z) φ.toRingEquiv hmap)
+
+/-! ### Body-Label Permutation Invariance of `sqDistZariskiDim` (`0 sorry`) -/
+
+/-- Symmetric edge-index lookup sending any pair `(i, j)` of distinct bodies in `Fin 4` to its
+canonical edge index in `Fin 6`. -/
+def sqDistEdgeIdx (i j : Fin 4) : Fin 6 :=
+  match i, j with
+  | 0, 1 | 1, 0 => 0
+  | 0, 2 | 2, 0 => 1
+  | 0, 3 | 3, 0 => 2
+  | 1, 2 | 2, 1 => 3
+  | 1, 3 | 3, 1 => 4
+  | 2, 3 | 3, 2 => 5
+  | _, _ => 0
+
+private lemma sqDistPair_fst_ne_snd (e : Fin 6) : (sqDistPair e).1 ≠ (sqDistPair e).2 := by
+  fin_cases e <;> decide
+
+private lemma sqDistEdgeIdx_sqDistPair (e : Fin 6) :
+    sqDistEdgeIdx (sqDistPair e).1 (sqDistPair e).2 = e ∧
+    sqDistEdgeIdx (sqDistPair e).2 (sqDistPair e).1 = e := by
+  fin_cases e <;> decide
+
+private lemma sqDistPair_sqDistEdgeIdx {i j : Fin 4} (hij : i ≠ j) :
+    ((sqDistPair (sqDistEdgeIdx i j)).1 = i ∧ (sqDistPair (sqDistEdgeIdx i j)).2 = j) ∨
+    ((sqDistPair (sqDistEdgeIdx i j)).1 = j ∧ (sqDistPair (sqDistEdgeIdx i j)).2 = i) := by
+  fin_cases i <;> fin_cases j <;> simp_all [sqDistEdgeIdx, sqDistPair]
+
+/-- Induced permutation of the 6 unordered edges `Fin 6` under relabeling the four bodies by
+`σ : Equiv.Perm (Fin 4)`. -/
+def sqDistEdgePerm (σ : Equiv.Perm (Fin 4)) : Equiv.Perm (Fin 6) where
+  toFun e := sqDistEdgeIdx (σ (sqDistPair e).1) (σ (sqDistPair e).2)
+  invFun e := sqDistEdgeIdx (σ.symm (sqDistPair e).1) (σ.symm (sqDistPair e).2)
+  left_inv e := by
+    dsimp only
+    have hne : σ (sqDistPair e).1 ≠ σ (sqDistPair e).2 :=
+      σ.injective.ne (sqDistPair_fst_ne_snd e)
+    rcases sqDistPair_sqDistEdgeIdx hne with ⟨h1, h2⟩ | ⟨h1, h2⟩
+    · rw [h1, h2, σ.symm_apply_apply, σ.symm_apply_apply]
+      exact (sqDistEdgeIdx_sqDistPair e).1
+    · rw [h1, h2, σ.symm_apply_apply, σ.symm_apply_apply]
+      exact (sqDistEdgeIdx_sqDistPair e).2
+  right_inv e := by
+    dsimp only
+    have hne : σ.symm (sqDistPair e).1 ≠ σ.symm (sqDistPair e).2 :=
+      σ.symm.injective.ne (sqDistPair_fst_ne_snd e)
+    rcases sqDistPair_sqDistEdgeIdx hne with ⟨h1, h2⟩ | ⟨h1, h2⟩
+    · rw [h1, h2, σ.apply_symm_apply, σ.apply_symm_apply]
+      exact (sqDistEdgeIdx_sqDistPair e).1
+    · rw [h1, h2, σ.apply_symm_apply, σ.apply_symm_apply]
+      exact (sqDistEdgeIdx_sqDistPair e).2
+
+private noncomputable def permSqDistAlgEquiv (π : Equiv.Perm (Fin 6)) :
+    MvPolynomial (Fin 6) ℂ ≃ₐ[ℂ] MvPolynomial (Fin 6) ℂ :=
+  AlgEquiv.ofAlgHom
+    (MvPolynomial.aeval (fun e : Fin 6 => MvPolynomial.X (π e)))
+    (MvPolynomial.aeval (fun e : Fin 6 => MvPolynomial.X (π.symm e)))
+    (MvPolynomial.algHom_ext fun e => by
+      rw [AlgHom.comp_apply, MvPolynomial.aeval_X, MvPolynomial.aeval_X,
+          π.apply_symm_apply, AlgHom.id_apply])
+    (MvPolynomial.algHom_ext fun e => by
+      rw [AlgHom.comp_apply, MvPolynomial.aeval_X, MvPolynomial.aeval_X,
+          π.symm_apply_apply, AlgHom.id_apply])
+
+private lemma aeval_permSqDistAlgEquiv (π : Equiv.Perm (Fin 6)) (x : Fin 6 → ℂ)
+    (f : MvPolynomial (Fin 6) ℂ) :
+    MvPolynomial.aeval x (permSqDistAlgEquiv π f) =
+      MvPolynomial.aeval (fun e => x (π e)) f := by
+  have hhom : (MvPolynomial.aeval x).comp (permSqDistAlgEquiv π).toAlgHom =
+      MvPolynomial.aeval (fun e => x (π e)) := by
+    apply MvPolynomial.algHom_ext
+    intro e
+    change MvPolynomial.aeval x
+        (MvPolynomial.aeval (fun e' : Fin 6 => MvPolynomial.X (π e')) (MvPolynomial.X e)) =
+      MvPolynomial.aeval (fun e' : Fin 6 => x (π e')) (MvPolynomial.X e)
+    rw [MvPolynomial.aeval_X, MvPolynomial.aeval_X, MvPolynomial.aeval_X]
+  exact DFunLike.congr_fun hhom f
+
+private lemma sqDistVec_perm (σ : Equiv.Perm (Fin 4)) (z : Fin 4 → ℂ) (e : Fin 6) :
+    sqDistVec (fun i => z (σ i)) e = sqDistVec z (sqDistEdgePerm σ e) := by
+  simp only [sqDistVec, sqDistEdgePerm, Equiv.coe_fn_mk]
+  have hne : σ (sqDistPair e).1 ≠ σ (sqDistPair e).2 :=
+    σ.injective.ne (sqDistPair_fst_ne_snd e)
+  rcases sqDistPair_sqDistEdgeIdx hne with ⟨h1, h2⟩ | ⟨h1, h2⟩
+  · rw [h1, h2]
+  · rw [h1, h2, norm_sub_rev]
+
+/-- **Body-Label Permutation Invariance of Squared-Distance Zariski Dimension (`0 sorry`):**
+Relabeling the four bodies by any `σ : Equiv.Perm (Fin 4)` induces a coordinate permutation
+`sqDistEdgePerm σ : Equiv.Perm (Fin 6)` on `ℂ[s₀, …, s₅]` identifying the squared-distance
+vanishing ideals and preserving `sqDistZariskiDim` identically. -/
+theorem sqDistZariskiDim_perm_eq (σ : Equiv.Perm (Fin 4)) (a b : ℝ)
+    (z : ℝ → Fin 4 → ℂ) :
+    sqDistZariskiDim a b (fun t i => z t (σ i)) = sqDistZariskiDim a b z := by
+  let Z : ℝ → Fin 4 → ℂ := fun t i => z t (σ i)
+  let π := sqDistEdgePerm σ
+  let φ := permSqDistAlgEquiv π
+  have hmem : ∀ f : MvPolynomial (Fin 6) ℂ,
+      f ∈ sqDistVanishingIdeal a b Z ↔ φ f ∈ sqDistVanishingIdeal a b z := by
+    intro f
+    rw [sqDistVanishingIdeal, MvPolynomial.mem_vanishingIdeal_iff,
+        sqDistVanishingIdeal, MvPolynomial.mem_vanishingIdeal_iff]
+    constructor
+    · rintro hf x ⟨t, ht, rfl⟩
+      dsimp only [Function.comp_apply]
+      rw [aeval_permSqDistAlgEquiv]
+      have hvec : (fun e => sqDistVec (z t) (π e)) = sqDistVec (Z t) := by
+        ext e; exact (sqDistVec_perm σ (z t) e).symm
+      rw [hvec]
+      exact hf (sqDistVec (Z t)) ⟨t, ht, rfl⟩
+    · rintro hf x ⟨t, ht, rfl⟩
+      dsimp only [Function.comp_apply]
+      have hvec : sqDistVec (Z t) = fun e => sqDistVec (z t) (π e) := by
+        ext e; exact sqDistVec_perm σ (z t) e
+      rw [hvec, ← aeval_permSqDistAlgEquiv π]
+      exact hf (sqDistVec (z t)) ⟨t, ht, rfl⟩
+  have hmap : sqDistVanishingIdeal a b z =
+      (sqDistVanishingIdeal a b Z).map
+        (φ.toRingEquiv : MvPolynomial (Fin 6) ℂ →+* MvPolynomial (Fin 6) ℂ) := by
+    ext g
+    rw [Ideal.mem_map_iff_of_surjective
+      (φ.toRingEquiv : MvPolynomial (Fin 6) ℂ →+* MvPolynomial (Fin 6) ℂ)
+      φ.toRingEquiv.surjective]
+    constructor
+    · intro hg
+      refine ⟨φ.symm g, ?_, φ.apply_symm_apply g⟩
+      rw [hmem]
+      simpa using hg
+    · rintro ⟨f, hf, rfl⟩
+      exact (hmem f).mp hf
+  exact ringKrullDim_eq_of_ringEquiv
+    (Ideal.quotientEquiv (sqDistVanishingIdeal a b Z)
       (sqDistVanishingIdeal a b z) φ.toRingEquiv hmap)
 
 /-! ### Unconditional Proof of Dimension Zero (`sqDistZariskiDim ≤ 0 → HasConstantMutualDistancesC`) -/
@@ -936,5 +1071,199 @@ theorem saari_uniform_jet_cutoff_of_binyamini17
     (hNot13 : ¬ IsUniformInertiaJetOrder 4 13) :
     SaariUniformJetCutoffFourBody :=
   saari_uniform_jet_cutoff_of_positive_dim H (FourBodyJetClosure.of_binyamini17 hBin hNot13)
+
+/-! ## 5. Mass-Stratified Positive-Dimension Closure & Non-Singular Jet Boundary (`0 sorry`)
+
+In `manuscript/main.tex` Section `sec:proof-of-main-theorem` (L65–90), the `d = 1` unequal-mass
+exclusion is not proved uniformly over unordered mass tuples; instead, up to body-label
+permutation (`Equiv.Perm (Fin 4)`), positive four-body masses decompose into **four canonical
+ordered unequal-mass strata**:
+1. Triple-equal (`(a, a, a, b)` with `a ≠ b`: `sec:three-equal-masses`),
+2. Doubled-pair (`(a, a, b, b)` with `a < b`: `sec:doubled-mass-strata`),
+3. Single-repeated (`(a, a, b, c)` with `a ≠ b`, `a ≠ c`, `b < c`: `sec:single-repeated-mass`),
+4. Strictly distinct (`a < b < c < d`: `sec:distinct-mass-exclusion`),
+and on every stratum `weighted_jensen_K_lower_bound` supplies the physical lower bound
+`(pairMassWeightSum m)^3 ≤ U(z(t))^2` at `G = 1, totalMass m = 1, I(z(t)) = 1`.
+
+Below we formalize `StratifiedFourBodyPositiveDimClosure` matching those exact four canonical
+ordered strata (with the automatic Jensen bound) and prove inside Lean that it implies
+`FourBodyPositiveDimClosure`, `SaariPlanarFourBody`, `SaariConjecturePlanarGlobal 4`, and
+(together with `BinyaminiNonSingularJetBound17`) `SaariUniformJetCutoffFourBody`. -/
+
+/-- Refined positive-dimension closure interface matching the exact five-stratum proof architecture
+of `manuscript/main.tex` Section `sec:proof-of-main-theorem` (L65–90), where each unequal-mass
+`d = 1` stratum is assumed **only** in its canonical ordered mass presentation and automatically
+receives the proved weighted Jensen lower bound `(pairMassWeightSum m)^3 ≤ U(z(t))^2`. -/
+structure StratifiedFourBodyPositiveDimClosure : Prop where
+  /-- Velocity-fiber Zariski dimension bound `dim_ℂ Z ≤ 3` (`sec:zariski-closure`) under `G = 1`,
+  `totalMass m = 1`, `c(z) = 0`, `I(z) = 1`. -/
+  dim_le_three : ∀ (m : Fin 4 → ℝ) (a b : ℝ) (z w : ℝ → Fin 4 → ℂ),
+    totalMass m = 1 →
+    IsNewtonianSolutionC 1 m a b z w →
+    (∀ t, centerOfMassC m (z t) = 0) →
+    (∀ t ∈ Ioo a b, momentOfInertiaC m (z t) = 1) →
+    sqDistZariskiDim a b z ≤ 3
+  /-- Stratum (1): Equal unit masses `(1, 1, 1, 1)` (`sec:equal-mass-no-orbit-curve`), receiving
+  `54 ≤ U(z(t))^2` automatically. -/
+  no_dim_one_equal_mass : ∀ (a b : ℝ) (z w : ℝ → Fin 4 → ℂ),
+    IsNewtonianSolutionC 1 (fun _ => (1 : ℝ)) a b z w →
+    (∀ t, centerOfMassC (fun _ => (1 : ℝ)) (z t) = 0) →
+    (∀ t ∈ Ioo a b, momentOfInertiaC (fun _ => (1 : ℝ)) (z t) = 1) →
+    (∀ t ∈ Ioo a b, 54 ≤ potentialEnergyC 1 (fun _ => (1 : ℝ)) (z t) ^ 2) →
+    sqDistZariskiDim a b z = 1 → False
+  /-- Stratum (2): Three equal masses and one distinct mass `m 0 = m 1 = m 2 ≠ m 3`
+  (`sec:three-equal-masses`), receiving `(pairMassWeightSum m)^3 ≤ U(z(t))^2` automatically. -/
+  no_dim_one_triple_mass : ∀ (m : Fin 4 → ℝ) (a b : ℝ) (z w : ℝ → Fin 4 → ℂ),
+    totalMass m = 1 →
+    m 0 = m 1 ∧ m 1 = m 2 ∧ m 2 ≠ m 3 →
+    IsNewtonianSolutionC 1 m a b z w →
+    (∀ t, centerOfMassC m (z t) = 0) →
+    (∀ t ∈ Ioo a b, momentOfInertiaC m (z t) = 1) →
+    (∀ t ∈ Ioo a b, (pairMassWeightSum m) ^ 3 ≤ potentialEnergyC 1 m (z t) ^ 2) →
+    sqDistZariskiDim a b z = 1 → False
+  /-- Stratum (3): Two distinct equal-mass pairs `m 0 = m 1 < m 2 = m 3`
+  (`sec:doubled-mass-strata`), receiving `(pairMassWeightSum m)^3 ≤ U(z(t))^2` automatically. -/
+  no_dim_one_doubled_mass : ∀ (m : Fin 4 → ℝ) (a b : ℝ) (z w : ℝ → Fin 4 → ℂ),
+    totalMass m = 1 →
+    m 0 = m 1 ∧ m 1 < m 2 ∧ m 2 = m 3 →
+    IsNewtonianSolutionC 1 m a b z w →
+    (∀ t, centerOfMassC m (z t) = 0) →
+    (∀ t ∈ Ioo a b, momentOfInertiaC m (z t) = 1) →
+    (∀ t ∈ Ioo a b, (pairMassWeightSum m) ^ 3 ≤ potentialEnergyC 1 m (z t) ^ 2) →
+    sqDistZariskiDim a b z = 1 → False
+  /-- Stratum (4): Single repeated mass `m 0 = m 1`, `m 0 ≠ m 2`, `m 0 ≠ m 3`, `m 2 < m 3`
+  (`sec:single-repeated-mass`), receiving `(pairMassWeightSum m)^3 ≤ U(z(t))^2` automatically. -/
+  no_dim_one_single_repeated : ∀ (m : Fin 4 → ℝ) (a b : ℝ) (z w : ℝ → Fin 4 → ℂ),
+    totalMass m = 1 →
+    m 0 = m 1 ∧ m 0 ≠ m 2 ∧ m 0 ≠ m 3 ∧ m 2 < m 3 →
+    IsNewtonianSolutionC 1 m a b z w →
+    (∀ t, centerOfMassC m (z t) = 0) →
+    (∀ t ∈ Ioo a b, momentOfInertiaC m (z t) = 1) →
+    (∀ t ∈ Ioo a b, (pairMassWeightSum m) ^ 3 ≤ potentialEnergyC 1 m (z t) ^ 2) →
+    sqDistZariskiDim a b z = 1 → False
+  /-- Stratum (5): Strictly ordered distinct positive masses `m 0 < m 1 < m 2 < m 3`
+  (`sec:distinct-mass-exclusion`), receiving `(pairMassWeightSum m)^3 ≤ U(z(t))^2` automatically. -/
+  no_dim_one_distinct_ordered : ∀ (m : Fin 4 → ℝ) (a b : ℝ) (z w : ℝ → Fin 4 → ℂ),
+    totalMass m = 1 →
+    m 0 < m 1 ∧ m 1 < m 2 ∧ m 2 < m 3 →
+    IsNewtonianSolutionC 1 m a b z w →
+    (∀ t, centerOfMassC m (z t) = 0) →
+    (∀ t ∈ Ioo a b, momentOfInertiaC m (z t) = 1) →
+    (∀ t ∈ Ioo a b, (pairMassWeightSum m) ^ 3 ≤ potentialEnergyC 1 m (z t) ^ 2) →
+    sqDistZariskiDim a b z = 1 → False
+  /-- Existence of a nonempty conjugation-invariant `m`-orthogonally connected pairing divisor
+  `D ⊆ Bool × CircularMultiEdge` on the 14-vertex double cover of all 7 multi-edge circular points
+  (`sec:orbit-surface-circular-projections` + `sec:surface-forces-equal-masses`). -/
+  dim_two_pairing_divisor : ∀ (m : Fin 4 → ℝ) (a b : ℝ) (z w : ℝ → Fin 4 → ℂ),
+    totalMass m = 1 →
+    IsNewtonianSolutionC 1 m a b z w →
+    (∀ t, centerOfMassC m (z t) = 0) →
+    (∀ t ∈ Ioo a b, momentOfInertiaC m (z t) = 1) →
+    sqDistZariskiDim a b z = 2 →
+    ∃ D : Set (Bool × CircularMultiEdge), D.Nonempty ∧ (∀ x ∈ D, (!x.1, x.2) ∈ D) ∧
+      (∀ x ∈ D, ∀ y ∈ D, Relation.ReflTransGen
+        (doubleCoverAdj (fun c₁ c₂ => c₁ ≠ c₂ ∧
+          massInner m (massCenteredInd m (circularMultiEdgeSet c₁))
+            (massCenteredInd m (circularMultiEdgeSet c₂)) = 0)) x y)
+  /-- Exclusion of `d = 2` at equal unit masses (`sec:no-equal-mass-orbit-surface`). -/
+  no_dim_two_equal_mass : ∀ (a b : ℝ) (z w : ℝ → Fin 4 → ℂ),
+    IsNewtonianSolutionC 1 (fun _ => (1 : ℝ)) a b z w →
+    (∀ t, centerOfMassC (fun _ => (1 : ℝ)) (z t) = 0) →
+    (∀ t ∈ Ioo a b, momentOfInertiaC (fun _ => (1 : ℝ)) (z t) = 1) →
+    sqDistZariskiDim a b z = 2 → False
+  /-- Exclusion of `d = 3` for all positive masses (`sec:no-dimension-three`). -/
+  no_dim_three : ∀ (m : Fin 4 → ℝ) (a b : ℝ) (z w : ℝ → Fin 4 → ℂ),
+    totalMass m = 1 →
+    IsNewtonianSolutionC 1 m a b z w →
+    (∀ t, centerOfMassC m (z t) = 0) →
+    (∀ t ∈ Ioo a b, momentOfInertiaC m (z t) = 1) →
+    sqDistZariskiDim a b z = 3 → False
+
+/-- **Exhaustive Five-Stratum Reduction (`manuscript/main.tex` L65–90, `0 sorry`):**
+Combines `four_body_mass_strata_exhaustion`, `newtonian_perm_reduction`,
+`sqDistZariskiDim_perm_eq`, and `weighted_jensen_K_lower_bound` to reduce arbitrary positive-mass
+vectors to the four canonical ordered unequal-mass strata of `StratifiedFourBodyPositiveDimClosure`. -/
+theorem StratifiedFourBodyPositiveDimClosure.toFourBodyPositiveDimClosure
+    (H : StratifiedFourBodyPositiveDimClosure) :
+    FourBodyPositiveDimClosure where
+  dim_le_three := H.dim_le_three
+  no_dim_one_equal_mass := H.no_dim_one_equal_mass
+  no_dim_one_unequal_mass m a b z w htot hneq hSol hcent hI hd1 := by
+    obtain ⟨σ, hstrata⟩ := four_body_mass_strata_exhaustion m
+    let m' : Fin 4 → ℝ := fun i => m (σ i)
+    let z' : ℝ → Fin 4 → ℂ := fun t i => z t (σ i)
+    let w' : ℝ → Fin 4 → ℂ := fun t i => w t (σ i)
+    obtain ⟨htot_eq, hcm_eq, hI_eq, _, hSol', _⟩ := newtonian_perm_reduction σ hSol
+    have htot' : totalMass m' = 1 := htot_eq.trans htot
+    have hcent' : ∀ t, centerOfMassC m' (z' t) = 0 := fun t => (hcm_eq (z t)).trans (hcent t)
+    have hI' : ∀ t ∈ Ioo a b, momentOfInertiaC m' (z' t) = 1 :=
+      fun t ht => (hI_eq (z t)).trans (hI t ht)
+    have hd1' : sqDistZariskiDim a b z' = 1 := (sqDistZariskiDim_perm_eq σ a b z).trans hd1
+    have hJensen' : ∀ t ∈ Ioo a b,
+        (pairMassWeightSum m') ^ 3 ≤ potentialEnergyC 1 m' (z' t) ^ 2 := by
+      intro t ht
+      have hK := weighted_jensen_K_lower_bound (by decide : 2 ≤ 4) zero_lt_one hSol'.hm
+        (z' t) (hSol'.collisionFree t ht)
+      rw [one_pow, one_mul, htot', hI' t ht, one_mul, one_mul] at hK
+      exact hK
+    cases hstrata with
+    | equal h01 h12 h23 =>
+      have hall : ∀ i : Fin 4, m' i = m' 0 := by
+        intro i
+        fin_cases i
+        · rfl
+        · exact h01.symm
+        · exact h12.symm.trans h01.symm
+        · exact h23.symm.trans (h12.symm.trans h01.symm)
+      have hm_const : ∀ j : Fin 4, m j = m' 0 := fun j => by
+        have h := hall (σ.symm j)
+        dsimp only [m'] at h
+        rwa [σ.apply_symm_apply] at h
+      exact hneq ⟨(hm_const 0).trans (hm_const 1).symm,
+        (hm_const 1).trans (hm_const 2).symm,
+        (hm_const 2).trans (hm_const 3).symm⟩
+    | triple h01 h12 h23 =>
+      exact H.no_dim_one_triple_mass m' a b z' w' htot' ⟨h01, h12, h23⟩ hSol' hcent' hI'
+        hJensen' hd1'
+    | doubled h01 h23 h02 =>
+      exact H.no_dim_one_doubled_mass m' a b z' w' htot' ⟨h01, h01.symm.trans_lt h02, h23⟩ hSol'
+        hcent' hI' hJensen' hd1'
+    | singleRepeated h01 h02 h03 h23 =>
+      exact H.no_dim_one_single_repeated m' a b z' w' htot' ⟨h01, h02, h03, h23⟩ hSol' hcent' hI'
+        hJensen' hd1'
+    | distinctOrdered h01 h12 h23 =>
+      exact H.no_dim_one_distinct_ordered m' a b z' w' htot' ⟨h01, h12, h23⟩ hSol' hcent' hI'
+        hJensen' hd1'
+  dim_two_pairing_divisor := H.dim_two_pairing_divisor
+  no_dim_two_equal_mass := H.no_dim_two_equal_mass
+  no_dim_three := H.no_dim_three
+
+/-- **Planar Four-Body Saari Theorem from Stratified Positive-Dimension Closure (`0 sorry`):**
+Establishes `SaariPlanarFourBody` directly from `StratifiedFourBodyPositiveDimClosure`. -/
+theorem saari_planar_four_body_of_stratified_closure
+    (H : StratifiedFourBodyPositiveDimClosure) :
+    SaariPlanarFourBody :=
+  saari_planar_four_body_of_positive_dim H.toFourBodyPositiveDimClosure
+
+/-- **Global (`t ∈ ℝ`) Planar Four-Body Saari Theorem from Stratified Closure (`0 sorry`):**
+Establishes `SaariConjecturePlanarGlobal 4` directly from `StratifiedFourBodyPositiveDimClosure`. -/
+theorem saari_planar_four_body_global_of_stratified_closure
+    (H : StratifiedFourBodyPositiveDimClosure) :
+    SaariConjecturePlanarGlobal 4 :=
+  saari_planar_four_body_global_of_positive_dim H.toFourBodyPositiveDimClosure
+
+/-- **Refined Uniform Derivative-Test Corollary (`14 ≤ N_* ≤ 2^18 * 81^17`, `0 sorry`):**
+Establishes `SaariUniformJetCutoffFourBody` from the minimal external boundary:
+`StratifiedFourBodyPositiveDimClosure`, `BinyaminiNonSingularJetBound17` (non-singular points only),
+and the order-13 non-equilibrium witness `¬ IsUniformInertiaJetOrder 4 13`. -/
+theorem saari_uniform_jet_cutoff_of_stratified_nonSingular_binyamini17
+    (H : StratifiedFourBodyPositiveDimClosure)
+    (hNonSing : BinyaminiNonSingularJetBound17)
+    (hNot13 : ¬ IsUniformInertiaJetOrder 4 13) :
+    SaariUniformJetCutoffFourBody :=
+  saari_uniform_jet_cutoff_of_binyamini17
+    H.toFourBodyPositiveDimClosure
+    (binyaminiPolyJetBound17_of_nonSingular hNonSing)
+    hNot13
 
 end Saari

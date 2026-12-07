@@ -3,6 +3,8 @@ import Saari.Conservation
 import Saari.DimensionZero
 import Saari.Collinear
 import Saari.AlgebraicPillars
+import Saari.MassStrata
+import Saari.SurfaceAndRankOne
 import Saari.JetFlow
 import Saari.Spine
 
@@ -36,15 +38,36 @@ Root module importing the complete kernel-verified Lean 4 formalization library 
   4th-order sign contradiction (`equal_mass_curve_r4_contradiction_from_indices`), and
   finite-triangle clearing identities and complex-equation cubic-root exclusion
   (`finite_triangle_cubic_root_exclusion_complex`).
+- `Saari.MassStrata`: General `n`-body weighted Jensen bound (`weighted_jensen_K_lower_bound`),
+  certified `16 < C` physical center bound across the entire 256-box near-equal domain
+  (`near_equal_box_center_gt_16`), body-label permutation symmetry (`newtonian_perm_reduction`),
+  exhaustive five-stratum positive-mass classification (`four_body_mass_strata_exhaustion`),
+  two-orientation pole-cancellation obstruction (`two_orientation_pole_cancellation_obstruction`),
+  equal-mass slow-pair triple-mass forcing (`distinct_partitions_equal_slow_pairs_force_triple`),
+  and distinct-mass three-partition tie ordering and search-window bounds
+  (`partition_pairVal_product_strict_anti`, `doubly_oriented_partition_must_be_outer`,
+  `balanced_tie_window_bounds`).
+- `Saari.SurfaceAndRankOne`: Equal-mass `d = 2` antipodal crossing-square non-cancellation
+  (`antipodal_crossing_squares_and_reciprocals`), external relative force-potential identity
+  (`surface_crossing_force_potential_identity`), half-harmonic `(3/8)λ³` vs `(3/4)λ³` radial-operator
+  contradiction (`equal_mass_surface_half_harmonic_contradiction`), and persistent rank-one static
+  torque vanishing, collinear residual force reduction, Euler–virial identity, and strict `(λ, p)`
+  determinant positivity (`rank_one_residual_forces_collinear`, `rank_one_virial_and_rel_accel`,
+  `rank_one_determinant_pos`).
 - `Saari.JetFlow`: Explicit 17-variable rotating-frame polynomial vector field (`jetFlow17MvPoly`,
   degree `≤ 5`) and quadratic inertia observable (`jetInertia17MvPoly`, degree `≤ 2`), smooth
-  lifting of collision-free Newtonian four-body trajectories (`newtonian_lifts_to_jetFlow17`), and
-  reduction of `upper_jet_stabilization` to Binyamini's Corollary 1 (`2^18 * 81^17`).
+  lifting of collision-free Newtonian four-body trajectories (`newtonian_lifts_to_jetFlow17`),
+  unconditional autonomous polynomial-ODE equilibrium uniqueness (`polyFlow_const_of_equilibrium`),
+  and reduction of `upper_jet_stabilization` to non-singular points in Binyamini's Corollary 1
+  (`upper_jet_stabilization_of_nonSingular_binyamini17`, `2^18 * 81^17`).
 - `Saari.Spine`: Canonical complex Zariski squared-distance vanishing ideal (`sqDistVanishingIdeal`),
-  Krull dimension (`sqDistZariskiDim`), similarity-scaling invariance (`sqDistZariskiDim_similarity_eq`),
-  unconditional Nullstellensatz dimension-zero bridge (`sqDistZariskiDim_le_zero_imp_constant_distances`),
-  normalized (`G = 1, I = 1, c = 0`) dimension-stratified top-level reductions
+  Krull dimension (`sqDistZariskiDim`), similarity and body-permutation invariance
+  (`sqDistZariskiDim_similarity_eq`, `sqDistZariskiDim_perm_eq`), unconditional Nullstellensatz
+  dimension-zero bridge (`sqDistZariskiDim_le_zero_imp_constant_distances`), normalized (`G = 1,
+  I = 1, c = 0`) and canonical five-stratum top-level reductions
   (`saari_planar_four_equal_mass_of_positive_dim`, `saari_planar_four_body_of_positive_dim`,
-  `saari_planar_four_body_global_of_positive_dim`), and the Uniform Derivative-Test Corollary
-  (`saari_uniform_jet_cutoff_of_positive_dim`, `saari_uniform_jet_cutoff_of_binyamini17`).
+  `saari_planar_four_body_of_stratified_closure`, `saari_planar_four_body_global_of_stratified_closure`),
+  and the Uniform Derivative-Test Corollary (`saari_uniform_jet_cutoff_of_positive_dim`,
+  `saari_uniform_jet_cutoff_of_binyamini17`,
+  `saari_uniform_jet_cutoff_of_stratified_nonSingular_binyamini17`).
 -/

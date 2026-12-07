@@ -2,6 +2,8 @@ import Saari.DimensionZero
 import Mathlib.Algebra.MvPolynomial.Degrees
 import Mathlib.Algebra.MvPolynomial.CommRing
 import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
+import Mathlib.Analysis.Calculus.Deriv.Prod
+import Mathlib.Analysis.ODE.Gronwall
 
 /-!
 # 17-Variable Rotating-Frame Polynomial Flow & Binyamini Jet Reduction (`0 sorry`)
@@ -780,5 +782,185 @@ theorem upper_jet_stabilization_of_binyamini17
   have hsub : momentOfInertia m (q t) - I₀ = 0 :=
     (mul_eq_zero.mp ht_eq).resolve_left hc₁_pos.ne'
   linarith
+
+/-! ## 5. Unconditional Equilibrium Uniqueness & Non-Singular Binyamini Reduction (`0 sorry`)
+
+In `manuscript/main.tex` L29853–29855 (and Binyamini 2016, *arXiv:1406.1858*, Corollary 1),
+Binyamini's trajectory multiplicity bound applies at **non-singular points** `V(γ(t₀)) ≠ 0`, while
+singular points `V(γ(t₀)) = 0` are stationary equilibria `γ(t) = γ(t₀)` by autonomous polynomial
+ODE uniqueness. Below we prove `polyFlow_const_of_equilibrium` unconditionally via Grönwall's
+inequality (`eq_zero_of_abs_deriv_le_mul_abs_self_of_eq_zero_right`), strictly refining the external
+jet assumption from `BinyaminiPolyJetBound17` to `BinyaminiNonSingularJetBound17`. -/
+
+private lemma aeval_lipschitz_at_point {n : ℕ} (p : MvPolynomial (Fin n) ℝ)
+    (x₀ : Fin n → ℝ) (R : ℝ) (hR : 0 ≤ R) :
+    ∃ K : ℝ, 0 ≤ K ∧ ∀ x : Fin n → ℝ, ‖x - x₀‖ ≤ R →
+      |aeval x p - aeval x₀ p| ≤ K * ‖x - x₀‖ := by
+  induction p using MvPolynomial.induction_on with
+  | C c =>
+    exact ⟨0, le_rfl, fun x _ => by simp⟩
+  | add p q ihp ihq =>
+    rcases ihp with ⟨Kp, hKp, hp⟩
+    rcases ihq with ⟨Kq, hKq, hq⟩
+    refine ⟨Kp + Kq, add_nonneg hKp hKq, fun x hx => ?_⟩
+    have hsplit : aeval x (p + q) - aeval x₀ (p + q) =
+        (aeval x p - aeval x₀ p) + (aeval x q - aeval x₀ q) := by
+      simp only [map_add]; ring
+    rw [hsplit, add_mul]
+    exact (abs_add_le _ _).trans (add_le_add (hp x hx) (hq x hx))
+  | mul_X p i ihp =>
+    rcases ihp with ⟨Kp, hKp, hp⟩
+    let M : ℝ := ‖x₀‖ + R
+    have hM_nonneg : 0 ≤ M := add_nonneg (norm_nonneg x₀) hR
+    refine ⟨Kp * M + |aeval x₀ p|,
+      add_nonneg (mul_nonneg hKp hM_nonneg) (abs_nonneg _), fun x hx => ?_⟩
+    have hxi_diff : |x i - x₀ i| ≤ ‖x - x₀‖ := norm_le_pi_norm (x - x₀) i
+    have hxi_bound : |x i| ≤ M := by
+      have htri : |x i| ≤ |x₀ i| + |x i - x₀ i| := by
+        simpa using abs_add_le (x₀ i) (x i - x₀ i)
+      have hx0_le : |x₀ i| ≤ ‖x₀‖ := norm_le_pi_norm x₀ i
+      linarith
+    have hsplit : aeval x (p * X i) - aeval x₀ (p * X i) =
+        (aeval x p - aeval x₀ p) * x i + aeval x₀ p * (x i - x₀ i) := by
+      simp only [map_mul, aeval_X]; ring
+    rw [hsplit]
+    calc |(aeval x p - aeval x₀ p) * x i + aeval x₀ p * (x i - x₀ i)|
+      _ ≤ |(aeval x p - aeval x₀ p) * x i| + |aeval x₀ p * (x i - x₀ i)| := abs_add_le _ _
+      _ = |aeval x p - aeval x₀ p| * |x i| + |aeval x₀ p| * |x i - x₀ i| := by
+            rw [abs_mul, abs_mul]
+      _ ≤ (Kp * ‖x - x₀‖) * M + |aeval x₀ p| * ‖x - x₀‖ :=
+            add_le_add
+              (mul_le_mul (hp x hx) hxi_bound (abs_nonneg _)
+                (mul_nonneg hKp (norm_nonneg _)))
+              (mul_le_mul_of_nonneg_left hxi_diff (abs_nonneg _))
+      _ = (Kp * M + |aeval x₀ p|) * ‖x - x₀‖ := by ring
+
+private lemma polyVec_norm_le_of_equilibrium {n : ℕ}
+    (V : Fin n → MvPolynomial (Fin n) ℝ) (x₀ : Fin n → ℝ)
+    (heq : ∀ k : Fin n, aeval x₀ (V k) = 0) (R : ℝ) (hR : 0 ≤ R) :
+    ∃ K : ℝ, 0 ≤ K ∧ ∀ x : Fin n → ℝ, ‖x - x₀‖ ≤ R →
+      ‖fun k : Fin n => aeval x (V k)‖ ≤ K * ‖x - x₀‖ := by
+  classical
+  let K_of : Fin n → ℝ := fun k => Classical.choose (aeval_lipschitz_at_point (V k) x₀ R hR)
+  have hK_spec : ∀ k : Fin n, 0 ≤ K_of k ∧ ∀ x : Fin n → ℝ, ‖x - x₀‖ ≤ R →
+      |aeval x (V k) - aeval x₀ (V k)| ≤ K_of k * ‖x - x₀‖ :=
+    fun k => Classical.choose_spec (aeval_lipschitz_at_point (V k) x₀ R hR)
+  let K : ℝ := ∑ k : Fin n, K_of k
+  have hK_nonneg : 0 ≤ K := sum_nonneg fun k _ => (hK_spec k).1
+  refine ⟨K, hK_nonneg, fun x hx => ?_⟩
+  refine (pi_norm_le_iff_of_nonneg (mul_nonneg hK_nonneg (norm_nonneg _))).mpr fun k => ?_
+  have hk_le : K_of k ≤ K := single_le_sum (fun j _ => (hK_spec j).1) (mem_univ k)
+  have hval : ‖aeval x (V k)‖ = |aeval x (V k) - aeval x₀ (V k)| := by
+    rw [Real.norm_eq_abs, heq k, sub_zero]
+  rw [hval]
+  exact ((hK_spec k).2 x hx).trans (mul_le_mul_of_nonneg_right hk_le (norm_nonneg _))
+
+private lemma polyFlow_const_forward {n : ℕ} {a b : ℝ}
+    {V : Fin n → MvPolynomial (Fin n) ℝ} {γ : ℝ → Fin n → ℝ} {t₀ : ℝ}
+    (hd : ∀ t ∈ Ioo a b, ∀ k : Fin n, HasDerivAt (fun s => γ s k) (aeval (γ t) (V k)) t)
+    (ht₀ : t₀ ∈ Ioo a b) (heq : ∀ k : Fin n, aeval (γ t₀) (V k) = 0)
+    {t₁ : ℝ} (ht₁ : t₁ ∈ Ioo a b) (hle : t₀ ≤ t₁) :
+    γ t₁ = γ t₀ := by
+  have hsub_Ioo : Icc t₀ t₁ ⊆ Ioo a b := fun s hs =>
+    ⟨lt_of_lt_of_le ht₀.1 hs.1, lt_of_le_of_lt hs.2 ht₁.2⟩
+  let f : ℝ → Fin n → ℝ := fun s => γ s - γ t₀
+  let f' : ℝ → Fin n → ℝ := fun s k => aeval (γ s) (V k)
+  have hf_deriv : ∀ s ∈ Icc t₀ t₁, HasDerivAt f (f' s) s := by
+    intro s hs
+    have hd_γ : HasDerivAt γ (f' s) s :=
+      hasDerivAt_pi.mpr fun k => hd s (hsub_Ioo hs) k
+    simpa [f] using hd_γ.sub_const (γ t₀)
+  have hf_cont : ContinuousOn f (Icc t₀ t₁) :=
+    fun s hs => (hf_deriv s hs).continuousAt.continuousWithinAt
+  obtain ⟨C, hC⟩ := isCompact_Icc.exists_bound_of_continuousOn hf_cont
+  let R : ℝ := max C 0
+  have hR_nonneg : 0 ≤ R := le_max_right C 0
+  have hf_R : ∀ s ∈ Icc t₀ t₁, ‖f s‖ ≤ R :=
+    fun s hs => (hC s hs).trans (le_max_left C 0)
+  obtain ⟨K, _, hK_bound⟩ := polyVec_norm_le_of_equilibrium V (γ t₀) heq R hR_nonneg
+  have hzero := eq_zero_of_abs_deriv_le_mul_abs_self_of_eq_zero_right
+    hf_cont
+    (fun s hs => (hf_deriv s ⟨hs.1, hs.2.le⟩).hasDerivWithinAt)
+    (sub_self (γ t₀))
+    (fun s hs => hK_bound (γ s) (hf_R s ⟨hs.1, hs.2.le⟩))
+    t₁ ⟨hle, le_rfl⟩
+  exact sub_eq_zero.mp hzero
+
+/-- **Autonomous Polynomial-ODE Equilibrium Uniqueness (`manuscript/main.tex` L29853–29855,
+`0 sorry`):**
+For any autonomous polynomial vector field `V : Fin n → ℝ[X₀, …, X_{n-1}]` and any trajectory
+`γ : ℝ → Fin n → ℝ` solving `γ'(t) = V(γ(t))` on `(a, b)`, if `V(γ(t₀)) = 0` at some `t₀ ∈ (a, b)`,
+then `γ(t) = γ(t₀)` for all `t ∈ (a, b)`. -/
+theorem polyFlow_const_of_equilibrium {n : ℕ} {a b : ℝ}
+    {V : Fin n → MvPolynomial (Fin n) ℝ} {γ : ℝ → Fin n → ℝ} {t₀ : ℝ}
+    (hd : ∀ t ∈ Ioo a b, ∀ k : Fin n, HasDerivAt (fun s => γ s k) (aeval (γ t) (V k)) t)
+    (ht₀ : t₀ ∈ Ioo a b) (heq : ∀ k : Fin n, aeval (γ t₀) (V k) = 0) :
+    ∀ t ∈ Ioo a b, γ t = γ t₀ := by
+  intro t ht
+  rcases le_total t₀ t with hle | hle
+  · exact polyFlow_const_forward hd ht₀ heq ht hle
+  · let γ_rev : ℝ → Fin n → ℝ := fun s => γ (-s)
+    let V_rev : Fin n → MvPolynomial (Fin n) ℝ := fun k => -V k
+    have hd_rev : ∀ s ∈ Ioo (-b) (-a), ∀ k : Fin n,
+        HasDerivAt (fun u => γ_rev u k) (aeval (γ_rev s) (V_rev k)) s := by
+      intro s hs k
+      have hms : -s ∈ Ioo a b := ⟨by linarith [hs.2], by linarith [hs.1]⟩
+      have hcomp := (hd (-s) hms k).comp s (hasDerivAt_id s).neg
+      refine hcomp.congr_deriv ?_
+      dsimp only [γ_rev, V_rev]
+      rw [map_neg]
+      ring
+    have ht₀_rev : -t₀ ∈ Ioo (-b) (-a) := ⟨neg_lt_neg ht₀.2, neg_lt_neg ht₀.1⟩
+    have ht_rev : -t ∈ Ioo (-b) (-a) := ⟨neg_lt_neg ht.2, neg_lt_neg ht.1⟩
+    have heq_rev : ∀ k : Fin n, aeval (γ_rev (-t₀)) (V_rev k) = 0 := by
+      intro k
+      dsimp only [γ_rev, V_rev]
+      rw [neg_neg, map_neg, heq k, neg_zero]
+    have hrev := polyFlow_const_forward hd_rev ht₀_rev heq_rev ht_rev (neg_le_neg hle)
+    simpa [γ_rev] using hrev
+
+/-- **Non-Singular Binyamini Polynomial-ODE Trajectory Multiplicity Theorem in `ℝ¹⁷`
+(Binyamini 2016, *arXiv:1406.1858*, Corollary 1; `manuscript/main.tex` L29842–29855):**
+Matches Binyamini's Corollary 1 literally by requiring `t₀` to be a **non-singular** point of the
+vector field (`∃ k : Fin 17, aeval (γ t₀) (V k) ≠ 0`). Singular points `V(γ(t₀)) = 0` are
+discharged unconditionally in Lean via `polyFlow_const_of_equilibrium`. -/
+def BinyaminiNonSingularJetBound17 : Prop :=
+  ∀ (a b : ℝ) (V : Fin 17 → MvPolynomial (Fin 17) ℝ) (P : MvPolynomial (Fin 17) ℝ)
+    (γ : ℝ → Fin 17 → ℝ) (t₀ : ℝ),
+    (∀ k : Fin 17, (V k).totalDegree ≤ 5) →
+    P.totalDegree ≤ 17 →
+    (∀ t ∈ Ioo a b, ∀ k : Fin 17, HasDerivAt (fun s => γ s k) (aeval (γ t) (V k)) t) →
+    t₀ ∈ Ioo a b →
+    (∃ k : Fin 17, aeval (γ t₀) (V k) ≠ 0) →
+    aeval (γ t₀) P = 0 →
+    (∀ k : ℕ, 1 ≤ k → k ≤ 2 ^ 18 * 81 ^ 17 →
+      iteratedDeriv k (fun s => aeval (γ s) P) t₀ = 0) →
+    ∀ t ∈ Ioo a b, aeval (γ t) P = 0
+
+/-- **Reduction from Full `BinyaminiPolyJetBound17` to Non-Singular Points (`0 sorry`):**
+Combines `polyFlow_const_of_equilibrium` (`V(γ(t₀)) = 0`) with `BinyaminiNonSingularJetBound17`
+(`V(γ(t₀)) ≠ 0`) to establish `BinyaminiPolyJetBound17`. -/
+theorem binyaminiPolyJetBound17_of_nonSingular
+    (hNonSing : BinyaminiNonSingularJetBound17) :
+    BinyaminiPolyJetBound17 := by
+  intro a b V P γ t₀ hdegV hdegP hd ht₀ hP0 hjet
+  by_cases hsing : ∃ k : Fin 17, aeval (γ t₀) (V k) ≠ 0
+  · exact hNonSing a b V P γ t₀ hdegV hdegP hd ht₀ hsing hP0 hjet
+  · have hsing' : ∀ k : Fin 17, aeval (γ t₀) (V k) = 0 :=
+      fun k => Classical.not_not.mp fun hne => hsing ⟨k, hne⟩
+    have hconst := polyFlow_const_of_equilibrium hd ht₀ hsing'
+    intro t ht
+    rw [hconst t ht, hP0]
+
+/-- **Upper Jet Stabilization from Non-Singular Binyamini Bound (`0 sorry`):**
+Discharges equilibrium points via `polyFlow_const_of_equilibrium` and reduces four-body inertia
+jet stabilization directly to `BinyaminiNonSingularJetBound17`. -/
+theorem upper_jet_stabilization_of_nonSingular_binyamini17
+    (hNonSing : BinyaminiNonSingularJetBound17) :
+    ∀ (G : ℝ) (m : Fin 4 → ℝ) (a b : ℝ) (q v : ℝ → Fin 4 → Plane),
+      IsNewtonianSolution G m a b q v →
+      (∃ t₀ ∈ Ioo a b, HasVanishingInertiaJet m (2 ^ 18 * 81 ^ 17) t₀ q) →
+      HasConstantMomentOfInertia m a b q :=
+  upper_jet_stabilization_of_binyamini17 (binyaminiPolyJetBound17_of_nonSingular hNonSing)
 
 end Saari
