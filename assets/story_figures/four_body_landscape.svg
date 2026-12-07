@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 546" width="960" height="546" role="img" aria-labelledby="plot-title plot-desc">
+  <title id="plot-title">Four-Body Celestial Mechanics Positioning Map: Machine Verification vs. Dynamical Generality</title>
+  <desc id="plot-desc">2D scatter plot comparing Mitra and Cao (Dec. 2026) against prior Saari and four-body milestones along Machine and Formal Verification Depth on the horizontal axis and Dynamical and Mass Generality on the vertical axis.</desc>
+  <defs>
+    <style>
+      text { font-family: 'TeXGyreHeros', 'Helvetica Neue', Helvetica, Arial, sans-serif; }
+      .bg { fill: #ffffff; }
+      .plot-area { fill: #fafbfd; stroke: #d8dee8; stroke-width: 1.2; }
+      .grid { stroke: #e7ecf3; stroke-width: 1; }
+      .grid-dash { stroke: #d7e0ec; stroke-width: 1; stroke-dasharray: 4 4; }
+      .axis { stroke: #13294b; stroke-width: 1.6; }
+      .title { font-size: 16px; font-weight: 700; fill: #000000; }
+      .subtitle { font-size: 12.5px; fill: #545d68; }
+      .axis-label { font-size: 12.5px; font-weight: 700; fill: #13294b; letter-spacing: 0.03em; }
+      .tick { font-size: 11px; fill: #5b6572; }
+      .tick-bold { font-size: 11px; font-weight: 600; fill: #2b3544; }
+      .zone-lbl { font-size: 10.5px; font-weight: 600; fill: #1d5bbf; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.85; }
+      .pt-title { font-size: 12px; font-weight: 700; fill: #1c2635; }
+      .pt-sub { font-size: 11px; fill: #545d68; }
+      .pt-ours { font-size: 13px; font-weight: 700; fill: #13294b; }
+      .pt-ours-sub { font-size: 11.2px; fill: #1d5bbf; font-weight: 600; }
+      .frontier-lbl { font-size: 11px; font-style: italic; fill: #697586; }
+    </style>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#13294b"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#1d5bbf"/>
+    </marker>
+  </defs>
+
+  <!-- Outer card -->
+  <rect class="bg" x="0" y="0" width="960" height="546" rx="12"/>
+
+  <!-- Header -->
+  <text class="title" x="28" y="34">Positioning Map: Dynamical Generality vs. Formal &amp; Machine Verification</text>
+  <text class="subtitle" x="28" y="54">Unrestricted planar four-body Saari’s conjecture compared against prior four-body and constant-inertia milestones</text>
+
+  <!-- Plot area: x in [204, 926] (width 722), y in [78, 444] (height 366) -->
+  <rect class="plot-area" x="204" y="78" width="722" height="366" rx="6"/>
+
+  <!-- Soft highlight quadrant (top-right: Unrestricted N=4 + Formal/Machine verified) -->
+  <rect x="646" y="78" width="280" height="142" fill="#eaf1fc" opacity="0.65"/>
+  <text class="zone-lbl" x="786" y="96" text-anchor="middle">Formalized N = 4 Frontier</text>
+
+  <!-- Open horizon band at very top -->
+  <line class="grid-dash" x1="204" y1="112" x2="926" y2="112"/>
+  <text class="frontier-lbl" x="216" y="102">Open frontier: Spatial R³ (N = 4) &amp; Planar N ≥ 5</text>
+
+  <!-- Horizontal gridlines for Y-axis tiers -->
+  <line class="grid" x1="204" y1="164" x2="926" y2="164"/>
+  <line class="grid" x1="204" y1="240" x2="926" y2="240"/>
+  <line class="grid" x1="204" y1="314" x2="926" y2="314"/>
+  <line class="grid" x1="204" y1="388" x2="926" y2="388"/>
+
+  <!-- Vertical gridlines for X-axis verification tiers -->
+  <!-- X=282: Prose Only | X=466: Computer-Assisted | X=634: Replayable Suite | X=786: Lean 4 + SymLean | X=900: 100% Lean -->
+  <line class="grid" x1="282" y1="78" x2="282" y2="444"/>
+  <line class="grid" x1="466" y1="78" x2="466" y2="444"/>
+  <line class="grid" x1="634" y1="78" x2="634" y2="444"/>
+  <line class="grid" x1="786" y1="78" x2="786" y2="444"/>
+  <line class="grid-dash" x1="900" y1="78" x2="900" y2="444"/>
+
+  <!-- Axes with arrows -->
+  <line class="axis" x1="204" y1="444" x2="932" y2="444" marker-end="url(#arrow-navy)"/>
+  <line class="axis" x1="204" y1="444" x2="204" y2="72" marker-end="url(#arrow-navy)"/>
+
+  <!-- Y-axis tick labels (plenty of left margin from rotated title at x=20) -->
+  <g text-anchor="end">
+    <text class="tick-bold" x="192" y="160">Unrestricted Planar N = 4</text>
+    <text class="tick" x="192" y="174">all positive masses mᵢ &gt; 0</text>
+
+    <text class="tick-bold" x="192" y="236">Unrestricted N = 3</text>
+    <text class="tick" x="192" y="250">all positive masses (R², Rᵈ)</text>
+
+    <text class="tick-bold" x="192" y="310">N = 4 Static / Special Mass</text>
+    <text class="tick" x="192" y="324">rigid shapes or escape regime</text>
+
+    <text class="tick-bold" x="192" y="384">Constrained / Restricted</text>
+    <text class="tick" x="192" y="398">1D line, tensor, or m₄ = 0</text>
+  </g>
+
+  <!-- Y-axis main label (rotated) -->
+  <text class="axis-label" transform="translate(20, 262) rotate(-90)" text-anchor="middle">DYNAMICAL &amp; MASS GENERALITY</text>
+
+  <!-- X-axis tick labels -->
+  <g text-anchor="middle">
+    <text class="tick-bold" x="282" y="464">Prose Proof Only</text>
+    <text class="tick" x="282" y="478">hand-checked manuscript</text>
+
+    <text class="tick-bold" x="466" y="464">Computer-Assisted</text>
+    <text class="tick" x="466" y="478">symbolic / BKK bounds</text>
+
+    <text class="tick-bold" x="634" y="464">Replayable Suite</text>
+    <text class="tick" x="634" y="478">144 CAS + 160-bit Arb</text>
+
+    <text class="tick-bold" x="786" y="464">Lean 4 + SymLean</text>
+    <text class="tick" x="786" y="478">8,656 L + 639 L + CAS/Arb</text>
+
+    <text class="tick-bold" x="900" y="464">100% Lean</text>
+    <text class="tick" x="900" y="478">(next goal)</text>
+  </g>
+
+  <!-- X-axis main label -->
+  <text class="axis-label" x="565" y="508" text-anchor="middle">FORMAL &amp; MACHINE VERIFICATION DEPTH</text>
+
+  <!-- Data Points -->
+
+  <!-- 1. Diacu et al. (2005) — Collinear N-body -->
+  <circle cx="270" cy="410" r="6.5" fill="#64748b" stroke="#ffffff" stroke-width="2"/>
+  <text class="pt-title" x="282" y="407">Diacu et al. (2005)</text>
+  <text class="pt-sub" x="282" y="421">Collinear N-body (1D line)</text>
+
+  <!-- 2. Lawson & Stoica (2007) — Locked inertia tensor -->
+  <circle cx="286" cy="370" r="6.5" fill="#64748b" stroke="#ffffff" stroke-width="2"/>
+  <text class="pt-title" x="298" y="367">Lawson &amp; Stoica (2007)</text>
+  <text class="pt-sub" x="298" y="381">Constant locked inertia tensor</text>
+
+  <!-- 3. Zhou (Nov. 2026) — Circular restricted N >= 3 -->
+  <circle cx="330" cy="340" r="6.5" fill="#b87400" stroke="#ffffff" stroke-width="2"/>
+  <text class="pt-title" x="342" y="337">Zhou (Nov. 2026)</text>
+  <text class="pt-sub" x="342" y="351">Restricted N ≥ 3 (massless test body)</text>
+
+  <!-- 4. Xue (2020) — Painleve non-collision singularities -->
+  <circle cx="282" cy="296" r="6.5" fill="#b83a24" stroke="#ffffff" stroke-width="2"/>
+  <text class="pt-title" x="294" y="292">Xue (2020) · Painlevé</text>
+  <text class="pt-sub" x="294" y="306">Opposite regime: escape I(t) → ∞</text>
+
+  <!-- 5. Hampton & Moeckel (2006) — Smale's 6th Problem N=4 -->
+  <circle cx="466" cy="314" r="7" fill="#64748b" stroke="#ffffff" stroke-width="2"/>
+  <text class="pt-title" x="478" y="310">Hampton &amp; Moeckel (2006)</text>
+  <text class="pt-sub" x="478" y="324">Smale’s 6th: finitely many rigid N = 4 shapes</text>
+
+  <!-- 6. Moeckel (2005–2008) — Saari N=3 -->
+  <circle cx="466" cy="240" r="7.5" fill="#475569" stroke="#ffffff" stroke-width="2"/>
+  <text class="pt-title" x="454" y="236" text-anchor="end">Moeckel (2005–2008)</text>
+  <text class="pt-sub" x="454" y="250" text-anchor="end">Saari N = 3 (all mᵢ &gt; 0, CAS/BKK)</text>
+
+  <!-- Dashed progression arrow sweeping cleanly through open middle space from Moeckel to Mitra & Cao -->
+  <path d="M 476 238 C 580 236, 700 222, 774 176" fill="none" stroke="#1d5bbf" stroke-width="1.6" stroke-dasharray="5 4" opacity="0.6" marker-end="url(#arrow-blue)"/>
+
+  <!-- 7. Mitra & Cao (Dec. 2026, this work) — label stack cleanly above-left of dot, zero arrow collision -->
+  <circle cx="786" cy="164" r="17" fill="#1d5bbf" opacity="0.16"/>
+  <circle cx="786" cy="164" r="9.5" fill="#1d5bbf" stroke="#ffffff" stroke-width="2.5"/>
+  <text class="pt-ours" x="762" y="135" text-anchor="end">Mitra &amp; Cao (Dec. 2026, this work)</text>
+  <text class="pt-ours-sub" x="762" y="150" text-anchor="end">Planar N = 4, all mᵢ &gt; 0 + jet cutoff</text>
+  <text class="pt-sub" x="762" y="165" text-anchor="end">8,656 L Lean 4 · 639 L SymLean · 144 CAS/Arb</text>
+
+  <!-- Small dashed arrow to 100% end-to-end Lean milestone -->
+  <line x1="804" y1="164" x2="890" y2="164" stroke="#1d5bbf" stroke-width="1.3" stroke-dasharray="3 3" opacity="0.7" marker-end="url(#arrow-blue)"/>
+
+  <!-- Legend at bottom -->
+  <g transform="translate(28, 532)">
+    <circle cx="6" cy="-4" r="5" fill="#1d5bbf"/>
+    <text class="tick" x="16" y="0">This work (proposed proof, preprint)</text>
+    <circle cx="226" cy="-4" r="5" fill="#475569"/>
+    <text class="tick" x="236" y="0">Prior Saari / rigid N-body milestones</text>
+    <circle cx="452" cy="-4" r="5" fill="#b87400"/>
+    <text class="tick" x="462" y="0">Restricted massless-body variant</text>
+    <circle cx="654" cy="-4" r="5" fill="#b83a24"/>
+    <text class="tick" x="664" y="0">Opposite blow-up regime (I → ∞)</text>
+  </g>
+</svg>
