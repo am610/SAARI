@@ -384,9 +384,57 @@ figcaption b { color: var(--ink); font-weight: 600; }
   margin: -14px 0 28px;
 }
 
-/* Four-Body Positioning Map */
+/* Four-Body Positioning Map & Comparison Matrix */
 figure.landscape-fig { margin: 20px 0 32px; }
 figure.landscape-fig img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; background: #ffffff; }
+.compare-wrap {
+  margin: 22px 0 32px;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #ffffff;
+}
+.compare-tbl {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--text);
+}
+.compare-tbl th,
+.compare-tbl td {
+  padding: 11px 10px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+}
+.compare-tbl th.c,
+.compare-tbl td.c {
+  text-align: center;
+  vertical-align: middle;
+}
+.compare-tbl thead th {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+  background: var(--paper);
+}
+.compare-tbl tbody tr:last-child td { border-bottom: 0; }
+.compare-tbl td:first-child { font-weight: 600; color: var(--ink); min-width: 170px; }
+.compare-tbl .work-sub { display: block; font-size: 11.5px; font-weight: 400; color: var(--muted); margin-top: 2px; }
+.compare-tbl tr.row-ours td {
+  background: var(--accent-soft);
+  border-top: 2px solid var(--accent);
+  color: var(--ink);
+}
+.mk { display: inline-block; font-size: 16px; font-weight: 700; line-height: 1; }
+.mk-yes { color: var(--forest); }
+.mk-part { color: var(--amber); }
+.mk-no { color: var(--brick); opacity: 0.78; }
+.mk-note { display: block; font-size: 10.5px; font-weight: 400; color: var(--muted); margin-top: 3px; line-height: 1.25; }
 
 /* Cards */
 .cards { display: grid; gap: 16px; margin: 28px 0; }
@@ -1067,7 +1115,7 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
 
 <figure class="landscape-fig">
   <img src="assets/story_figures/four_body_landscape.svg" width="960" height="546" alt="2D positioning plot comparing Mitra and Cao (Dec. 2026) against Diacu et al. (2005), Hampton and Moeckel (2006), Lawson and Stoica (2007), Moeckel (2005–2008), Xue (2020), and Zhou (Nov. 2026) along Dynamical and Mass Generality versus Formal and Machine Verification Depth." loading="lazy">
-  <figcaption><b>Positioning map across dynamical generality and machine verification.</b> Prior milestones address constrained regimes, three bodies, rigid shape counts, or opposite blow-up dynamics; this work targets unrestricted planar four-body scalar-inertia rigidity with Lean&nbsp;4, SymLean, and replayable CAS/Arb checks.</figcaption>
+  <figcaption><b>Positioning map across dynamical generality and machine verification.</b> Prior milestones address constrained regimes, three bodies, rigid shape counts, or opposite blow-up dynamics; this work targets unrestricted planar four-body scalar-inertia rigidity with Lean&nbsp;4, SymLean, and replayable CAS/Arb checks. <a href="#comparison-table">See table: How this differs from other four-body problems.</a></figcaption>
 </figure>
 
 <h2 id="four">From three distances to six</h2>
@@ -1299,6 +1347,82 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
     <p>This work was supported in part by Google Gemini for Science (Google AI), Google TPU Awards, a National Science Foundation (NSF) ACCESS allocation, and Lumen and the Illinois Computes Research Notebooks (ICRN) at the National Center for Supercomputing Applications (NCSA), University of Illinois Urbana-Champaign. Any opinions, findings, and conclusions or recommendations expressed in this material are those of the authors and do not necessarily reflect the views of the sponsors or the U.S. government.</p>
   </div>
 </section>
+
+<h2 id="comparison-table">Table: How this differs from other four-body problems</h2>
+
+<p>Side-by-side comparison of this work against five recent celestial-mechanics milestones across dynamical generality, mass assumptions, single-instant derivative bounds, and formal or symbolic verification.</p>
+
+<div class="compare-wrap">
+  <table class="compare-tbl">
+    <thead>
+      <tr>
+        <th>Work (chronological)</th>
+        <th class="c">Four bodies<br>(<i>N</i>&nbsp;=&nbsp;4)</th>
+        <th class="c">All bodies<br>free</th>
+        <th class="c">All masses<br><i>m<sub>i</sub></i>&nbsp;&gt;&nbsp;0</th>
+        <th class="c">Scalar <i>I</i>(<i>t</i>)<br>rigidity</th>
+        <th class="c">Single-instant<br>cutoff <i>N</i><sub>*</sub></th>
+        <th class="c">Lean&nbsp;4 /<br>CAS audit</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Hampton &amp; Moeckel (2006) <a class="cite-ref" href="#ref-13">[13]</a><span class="work-sub">Smale’s 6th Problem (<i>Invent. Math.</i>)</span></td>
+        <td class="c"><span class="mk mk-yes">✓</span></td>
+        <td class="c"><span class="mk mk-no">✗</span><span class="mk-note">rigid shapes</span></td>
+        <td class="c"><span class="mk mk-yes">✓</span></td>
+        <td class="c"><span class="mk mk-no">✗</span><span class="mk-note">counts shapes</span></td>
+        <td class="c"><span class="mk mk-no">✗</span></td>
+        <td class="c"><span class="mk mk-part">◐</span><span class="mk-note">CAS only</span></td>
+      </tr>
+      <tr>
+        <td>Lawson &amp; Stoica (2007) <a class="cite-ref" href="#ref-14">[14]</a><span class="work-sub">Locked inertia tensor (<i>J. Geom. Phys.</i>)</span></td>
+        <td class="c"><span class="mk mk-yes">✓</span><span class="mk-note">general <i>N</i></span></td>
+        <td class="c"><span class="mk mk-yes">✓</span></td>
+        <td class="c"><span class="mk mk-yes">✓</span></td>
+        <td class="c"><span class="mk mk-no">✗</span><span class="mk-note">full tensor</span></td>
+        <td class="c"><span class="mk mk-no">✗</span></td>
+        <td class="c"><span class="mk mk-no">✗</span><span class="mk-note">prose</span></td>
+      </tr>
+      <tr>
+        <td>Moeckel (2005–2008) <a class="cite-ref" href="#ref-9">[9]</a>, <a class="cite-ref" href="#ref-10">[10]</a><span class="work-sub">Three-body Saari (<i>Trans. AMS</i> / <i>DCDS-S</i>)</span></td>
+        <td class="c"><span class="mk mk-no">✗</span><span class="mk-note"><i>N</i>&nbsp;=&nbsp;3</span></td>
+        <td class="c"><span class="mk mk-yes">✓</span></td>
+        <td class="c"><span class="mk mk-yes">✓</span></td>
+        <td class="c"><span class="mk mk-yes">✓</span><span class="mk-note"><b>R</b><sup><i>d</i></sup></span></td>
+        <td class="c"><span class="mk mk-no">✗</span></td>
+        <td class="c"><span class="mk mk-part">◐</span><span class="mk-note">CAS (2005)</span></td>
+      </tr>
+      <tr>
+        <td>Xue (2020) <a class="cite-ref" href="#ref-15">[15]</a><span class="work-sub">Painlevé conjecture (<i>Acta Math.</i>)</span></td>
+        <td class="c"><span class="mk mk-yes">✓</span></td>
+        <td class="c"><span class="mk mk-yes">✓</span></td>
+        <td class="c"><span class="mk mk-no">✗</span><span class="mk-note">specific masses</span></td>
+        <td class="c"><span class="mk mk-no">✗</span><span class="mk-note">escape <i>I</i>&rarr;&infin;</span></td>
+        <td class="c"><span class="mk mk-no">✗</span></td>
+        <td class="c"><span class="mk mk-no">✗</span><span class="mk-note">prose</span></td>
+      </tr>
+      <tr>
+        <td>Zhou (Nov. 2026) <a class="cite-ref" href="#ref-11">[11]</a><span class="work-sub">Circular restricted <i>N</i>-body (arXiv)</span></td>
+        <td class="c"><span class="mk mk-yes">✓</span><span class="mk-note">all <i>N</i>&nbsp;&ge;&nbsp;3</span></td>
+        <td class="c"><span class="mk mk-no">✗</span><span class="mk-note">fixed primaries</span></td>
+        <td class="c"><span class="mk mk-no">✗</span><span class="mk-note">one <i>m</i>&nbsp;=&nbsp;0</span></td>
+        <td class="c"><span class="mk mk-part">◐</span><span class="mk-note">restricted</span></td>
+        <td class="c"><span class="mk mk-no">✗</span></td>
+        <td class="c"><span class="mk mk-no">✗</span><span class="mk-note">prose</span></td>
+      </tr>
+      <tr class="row-ours">
+        <td><a href="https://ayanmitra.com/" target="_blank" rel="noopener">Mitra</a> &amp; <a href="https://pcao3.web.engr.illinois.edu/" target="_blank" rel="noopener">Cao</a> (Dec. 2026) <a class="cite-ref" href="#ref-1">[1]</a>, <a class="cite-ref" href="#ref-2">[2]</a><span class="work-sub">Planar four-body Saari (this work, preprints)</span></td>
+        <td class="c"><span class="mk mk-yes">✓</span><span class="mk-note">planar</span></td>
+        <td class="c"><span class="mk mk-yes">✓</span></td>
+        <td class="c"><span class="mk mk-yes">✓</span></td>
+        <td class="c"><span class="mk mk-yes">✓</span><span class="mk-note">proposed</span></td>
+        <td class="c"><span class="mk mk-yes">✓</span><span class="mk-note">14&ndash;2<sup>18</sup>&middot;81<sup>17</sup></span></td>
+        <td class="c"><span class="mk mk-yes">✓</span><span class="mk-note">Lean&nbsp;4 + SymLean + 144 CAS/Arb</span></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
 
 <h2 id="references">References</h2>
 
