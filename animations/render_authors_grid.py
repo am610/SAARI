@@ -83,6 +83,49 @@ def load_font(size: int, bold: bool = False) -> ImageFont.FreeTypeFont | ImageFo
     return ImageFont.load_default()
 
 
+def _setup_orbit_cutout(page, crop):
+    page.goto((ROOT / "animations/crossing_orbits_depth.html").as_uri())
+    page.wait_for_function("typeof plateFrame === 'function'")
+    page.evaluate("""([x, y, width, height]) => {
+      ctx.clearRect(0, -marginY, 1440, frameHeight);
+      // Cover the nebula behind the four star labels, including the bright star below Star 4.
+      ctx.fillStyle = '#0b1520';
+      ctx.beginPath();
+      ctx.roundRect(48, 584, 400, 46, 6);
+      ctx.fill();
+      drawBase(false);
+      const cache = background.getContext('2d');
+      cache.clearRect(0, 0, background.width, background.height);
+      cache.drawImage(canvas, 0, 0);
+      const cutout = document.createElement('canvas');
+      cutout.width = width;
+      cutout.height = height;
+      const cut = cutout.getContext('2d');
+      cut.globalCompositeOperation = 'copy';
+      window.orbitCutout = seconds => {
+        ctx.clearRect(0, -marginY, 1440, frameHeight);
+        plateFrame(seconds);
+        cut.drawImage(canvas, x, y, width, height, 0, 0, width, height);
+        return cutout.toDataURL('image/png').split(',')[1];
+      };
+    }""", crop)
+
+
+def render_orbit_still(crop, seconds: float = 17.5) -> Image.Image:
+    """Render a single transparent RGBA cutout from the depth player for the static social card."""
+    from playwright.sync_api import sync_playwright
+
+    with sync_playwright() as playwright:
+        chromium = playwright.chromium
+        browser = (chromium.launch() if pathlib.Path(chromium.executable_path).is_file()
+                   else chromium.launch(channel="chrome"))
+        page = browser.new_page(reduced_motion="reduce")
+        _setup_orbit_cutout(page, crop)
+        png_b64 = page.evaluate("t => orbitCutout(t)", seconds)
+        browser.close()
+    return Image.open(io.BytesIO(base64.b64decode(png_b64))).convert("RGBA")
+
+
 def render_collage(base, output, crop, size, offset):
     """Composite transparent frames from the depth player over the static photo and portraits."""
     from playwright.sync_api import sync_playwright
@@ -94,31 +137,7 @@ def render_collage(base, output, crop, size, offset):
         browser = (chromium.launch() if pathlib.Path(chromium.executable_path).is_file()
                    else chromium.launch(channel="chrome"))
         page = browser.new_page(reduced_motion="reduce")
-        page.goto((ROOT / "animations/crossing_orbits_depth.html").as_uri())
-        page.wait_for_function("typeof plateFrame === 'function'")
-        page.evaluate("""([x, y, width, height]) => {
-          ctx.clearRect(0, -marginY, 1440, frameHeight);
-          // Cover the nebula behind the four star labels, including the bright star below Star 4.
-          ctx.fillStyle = '#0b1520';
-          ctx.beginPath();
-          ctx.roundRect(48, 584, 400, 46, 6);
-          ctx.fill();
-          drawBase(false);
-          const cache = background.getContext('2d');
-          cache.clearRect(0, 0, background.width, background.height);
-          cache.drawImage(canvas, 0, 0);
-          const cutout = document.createElement('canvas');
-          cutout.width = width;
-          cutout.height = height;
-          const cut = cutout.getContext('2d');
-          cut.globalCompositeOperation = 'copy';
-          window.orbitCutout = seconds => {
-            ctx.clearRect(0, -marginY, 1440, frameHeight);
-            plateFrame(seconds);
-            cut.drawImage(canvas, x, y, width, height, 0, 0, width, height);
-            return cutout.toDataURL('image/png').split(',')[1];
-          };
-        }""", crop)
+        _setup_orbit_cutout(page, crop)
 
         filters = (
             f"[0:v]fps=15,scale={size[0]}:{size[1]}:flags=lanczos,format=rgba[orbit];"
@@ -179,44 +198,29 @@ def main() -> None:
     oy = (GH - sc_h) // 2                      # 130
 
     out_gif = ROOT / "assets/story_figures/authors_and_orbit_grid.gif"
-    mov_in = ROOT / "animations/media/crossing_orbits_depth.mov"
+
+    # At 355 px wide, Cao's eye spacing matches Mitra's in the panel.
+    # Widen only the outer strips to fill the tile, preserving the face's proportions.
+    with Image.open(ROOT / "press-kit/photos/phuong_cao_wide.jpg") as photo:
+        portrait = photo.convert("RGB").resize((355, 355), Image.Resampling.LANCZOS)
+    margin = (RIGHT_W - portrait.width) // 2
+    edge = 48
+    cao_tile = Image.new("RGB", (RIGHT_W, CELL_H))
+    cao_tile.paste(portrait, (margin, 0))
+    for src_x, dst_x in ((0, 0), (portrait.width - edge, RIGHT_W - edge - margin)):
+        strip = portrait.crop((src_x, 0, src_x + edge, CELL_H))
+        cao_tile.paste(strip.resize((edge + margin, CELL_H), Image.Resampling.LANCZOS), (dst_x, 0))
+
+    with Image.open(ROOT / "nancy-grace-roman-space-telescope-carina-nebula-complex.png") as carina:
+        rotated_carina = carina.convert("RGB").transpose(Image.Transpose.ROTATE_90)
 
     if not args.social_only:
-        # At 355 px wide, Cao's eye spacing matches Mitra's in the panel.
-        # Widen only the outer strips to fill the tile, preserving the face's proportions.
-        with Image.open(ROOT / "press-kit/photos/phuong_cao_wide.jpg") as photo:
-            portrait = photo.convert("RGB").resize((355, 355), Image.Resampling.LANCZOS)
-        margin = (RIGHT_W - portrait.width) // 2
-        edge = 48
-        cao_tile = Image.new("RGB", (RIGHT_W, CELL_H))
-        cao_tile.paste(portrait, (margin, 0))
-        for src_x, dst_x in ((0, 0), (portrait.width - edge, RIGHT_W - edge - margin)):
-            strip = portrait.crop((src_x, 0, src_x + edge, CELL_H))
-            cao_tile.paste(strip.resize((edge + margin, CELL_H), Image.Resampling.LANCZOS), (dst_x, 0))
         static_base.paste(cao_tile, (LEFT_W + G, CELL_H + G))
-        with Image.open(ROOT / "nancy-grace-roman-space-telescope-carina-nebula-complex.png") as carina:
-            rotated = carina.convert("RGB").transpose(Image.Transpose.ROTATE_90)
-            left_bg = make_backdrop(rotated, LEFT_W, GH, brightness=0.66, blend_alpha=0.94)
+        left_bg = make_backdrop(rotated_carina, LEFT_W, GH, brightness=0.66, blend_alpha=0.94)
         static_base.paste(left_bg, (0, 0))
         render_collage(static_base, out_gif, [CROP_X, CROP_Y, CROP_W, CROP_H], (sc_w, sc_h), (ox, oy))
     if args.gif_only:
         return
-
-    with tempfile.TemporaryDirectory() as tmp:
-        tmp_path = pathlib.Path(tmp)
-        frame_png = tmp_path / "hero_frame.png"
-
-        # Extract single HD frame at t=16.0s for the static Open Graph social card
-        subprocess.run(
-            [
-                "ffmpeg", "-y", "-ss", "16.0", "-i", str(mov_in),
-                "-frames:v", "1", str(frame_png),
-            ],
-            check=True,
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL,
-        )
-        anim_hd = Image.open(frame_png).convert("RGB")
 
     # Remove superseded static authors_and_orbit_grid.jpg if present
     old_jpg = ROOT / "assets/story_figures/authors_and_orbit_grid.jpg"
@@ -225,27 +229,35 @@ def main() -> None:
 
     # --- 2. Open Graph / LinkedIn / X Social Preview Card (1200 x 630, static JPEG required by LinkedIn/X) ---
     SW, SH = 1200, 630
-    spitzer = load_spitzer()
-    social = make_backdrop(spitzer, SW, SH, brightness=0.38, blend_alpha=0.85)
+    social = make_backdrop(rotated_carina, SW, SH, brightness=0.34, blend_alpha=0.86)
 
-    right_orbit = make_backdrop(spitzer, 596, 490)
-    sculpt_hd = anim_hd.crop((CROP_X, CROP_Y, CROP_X + CROP_W, CROP_Y + CROP_H))
-    r_scale = min(568 / CROP_W, 450 / CROP_H)
-    rw, rh = round(CROP_W * r_scale), round(CROP_H * r_scale)
-    right_orbit.paste(
-        sculpt_hd.resize((rw, rh), Image.Resampling.LANCZOS),
-        ((596 - rw) // 2, (490 - rh) // 2),
-        make_feathered_mask(rw, rh, 28, 16, 16),
-    )
-    social.paste(right_orbit, (588, 70), make_feathered_mask(596, 490, 40, 40, 64))
+    # Frame the glowing Carina cavity directly behind the right-side four-body trajectories (matching the 685x630 GIF panel)
+    right_bg = make_backdrop(rotated_carina, LEFT_W, SH, brightness=0.64, blend_alpha=0.94)
+    right_mask = Image.new("L", (LEFT_W, SH), 255)
+    feather_w = 180
+    for x in range(feather_w):
+        alpha = int(255 * ((x / feather_w) ** 1.4))
+        for y in range(SH):
+            right_mask.putpixel((x, y), alpha)
+    social.paste(right_bg, (SW - LEFT_W, 0), right_mask)
 
     overlay = Image.new("RGBA", (SW, SH), (0, 0, 0, 0))
     odraw = ImageDraw.Draw(overlay)
-    for x in range(650):
-        t = max(0.0, min(1.0, (x - 470) / 180))
-        alpha = int(205 * (1.0 - (t ** 1.3)))
+    for x in range(660):
+        t = max(0.0, min(1.0, (x - 455) / 205))
+        alpha = int(212 * (1.0 - (t ** 1.35)))
         odraw.line([(x, 0), (x, SH)], fill=(9, 17, 32, alpha))
-    social = Image.alpha_composite(social.convert("RGBA"), overlay).convert("RGB")
+    social_rgba = Image.alpha_composite(social.convert("RGBA"), overlay)
+
+    orbit_rgba = render_orbit_still([CROP_X, CROP_Y, CROP_W, CROP_H], seconds=17.5)
+    r_scale = min(610 / CROP_W, 430 / CROP_H)
+    rw, rh = round(CROP_W * r_scale), round(CROP_H * r_scale)
+    orbit_scaled = orbit_rgba.resize((rw, rh), Image.Resampling.LANCZOS)
+    orbit_layer = Image.new("RGBA", (SW, SH), (0, 0, 0, 0))
+    orbit_x = SW - LEFT_W + (LEFT_W - rw) // 2 + 18
+    orbit_y = (SH - rh) // 2 + 6
+    orbit_layer.paste(orbit_scaled, (orbit_x, orbit_y), orbit_scaled)
+    social = Image.alpha_composite(social_rgba, orbit_layer).convert("RGB")
 
     sdraw = ImageDraw.Draw(social)
     sdraw.rectangle([54, 58, 110, 64], fill=(255, 95, 5))
@@ -260,18 +272,12 @@ def main() -> None:
         sdraw.text((54, ty), ln, fill=(255, 255, 255), font=f_title)
         ty += 52
     ty += 18
-    for ln in ["All positive planar masses  ·  144 CAS & Arb verifiers", "6,474 lines of Lean 4 (0 sorry)  ·  arXiv:2612.01111"]:
+    for ln in ["All positive planar masses  ·  144 CAS & Arb verifiers", "8,656 lines of Lean 4 (0 sorry)  ·  arXiv:2612.01111"]:
         sdraw.text((54, ty), ln, fill=(205, 218, 236), font=f_sub)
         ty += 30
 
     av_size = 64
-    # The social card uses the original close crop for its 64-pixel avatar.
-    with Image.open(ROOT / "press-kit/photos/phuong_cao.jpg") as photo:
-        crop_height = round(1826 * CELL_H / RIGHT_W)
-        cao_crop = photo.convert("RGB").crop((0, 24, 1826, 24 + crop_height)).resize(
-            (RIGHT_W, CELL_H), Image.Resampling.LANCZOS
-        )
-    for idx, crop_img in enumerate([mitra_crop, cao_crop]):
+    for idx, crop_img in enumerate([mitra_crop, cao_tile]):
         sq = min(crop_img.width, crop_img.height)
         sx = (crop_img.width - sq) // 2
         av = crop_img.crop((sx, 0, sx + sq, sq)).resize((av_size, av_size), Image.Resampling.LANCZOS)
