@@ -17,7 +17,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 from animations.animate_saari import integrate_control, rotate, TIME_MAX
-from animations.render_plate1 import MEDIA, DURATION, FPS, export_loop
+from animations.render_plate1 import MEDIA, DURATION, FPS, export_gif, export_loop
 
 NAME = "potential_textbook"
 SIZE = (1920, 1080)
@@ -33,12 +33,14 @@ H = 0.22
 ANGLE = np.radians(-54)
 ELEV = np.radians(47)
 PAIRS = list(combinations(range(4), 2))
-POLAR_R = np.linspace(0, 1.76, 49)
+VIEW_RADIUS = 1.10
+LIGHT_FALLOFF_RADIUS = 1.76
+POLAR_R = np.linspace(0, VIEW_RADIUS, 49)
 POLAR_A = np.linspace(0, 2*np.pi, 109)
 R, A = np.meshgrid(POLAR_R, POLAR_A)
 X, Y = R*np.cos(A), R*np.sin(A)
-CAMERA_Y = 486
-PIXELS = 211
+CAMERA_Y = 462
+PIXELS = 350
 
 
 @lru_cache
@@ -69,7 +71,7 @@ def sheet(x, y, q):
     return .131*(potential+2.25)
 
 
-def glossy_sphere(d, x, y, radius=15):
+def glossy_sphere(d, x, y, radius=19):
     for r in range(radius, 0, -1):
         s = 1-r/radius
         cx = x-2.8*s
@@ -97,7 +99,7 @@ def draw_bowl(d, cx, q, history, rigid):
         nx-=dx*inv
         ny-=dy*inv
     light = np.clip((-.42*nx+.32*ny+.85)/np.sqrt(nx*nx+ny*ny+1),.05,1)
-    value = np.clip((.15+.85*light)*(.26+.74*(1-(R/1.76)**1.35)),0,1)
+    value = np.clip((.15+.85*light)*(.26+.74*(1-(R/LIGHT_FALLOFF_RADIUS)**1.35)),0,1)
     v=cells(value).mean(axis=2).ravel()
     stops=np.array([0,.25,.55,.78,1])
     ramp=np.array([[3,13,29],[6,35,63],[9,78,119],[20,135,180],[121,215,238]])
@@ -177,7 +179,7 @@ def frame(base,control,t):
         q=motion[-1]
         nodes=draw_bowl(d,cx,q,motion,k==0)
         text(d,(cx-397,388),str(k+1),86,INK,True)
-        tip=project(.62,1.22,sheet(.62,1.22,q),cx)
+        tip=project(.48,.84,sheet(.48,.84,q),cx)
         if k==0:
             callout(d,cx-135,282,"Relative equilibrium","Six fixed separations",nodes[3]+[-9,-13])
             callout(d,cx+206,321,"Co-rotating potential sheet","Fixed shape",tip,True)
@@ -200,7 +202,9 @@ def model_time(s):
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--preview",type=Path)
+    output=parser.add_mutually_exclusive_group()
+    output.add_argument("--preview",type=Path)
+    output.add_argument("--gif-only",action="store_true",help="Regenerate only the looping GIF.")
     parser.add_argument("--time",type=float,default=.62)
     args=parser.parse_args()
     control=integrate_control()
@@ -224,6 +228,10 @@ def main():
                 prev_t=t
             enc.stdin.close()
             if enc.wait():raise RuntimeError("Textbook film encoder failed")
+        if args.gif_only:
+            export_gif(movie,work,NAME,1200)
+            (work/f"{NAME}.gif").replace(MEDIA/f"{NAME}.gif")
+            return
         frame(base,control,.62).save(work/f"{NAME}_poster.jpg", quality=93)
         export_loop(movie,work,NAME,1200)
         for ext in (".gif",".mov",".mp4","_poster.jpg"):
