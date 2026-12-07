@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Independent Agent Verification Prompt · The Impossible Dance: Proving Saari’s four-body conjecture after 56 years</title>
 <meta name="description" content="Copy-paste referee prompt for Claude Code, Codex, Antigravity, or Gemini CLI to independently audit the Lean 4 formalization, symbolic scripts, and manuscript of arXiv:2612.01111.">
+<link rel="preload" as="font" type="font/woff2" href="fonts/TeXGyreHeros-Regular.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/TeXGyreHeros-Bold.woff2" crossorigin>
+<link rel="stylesheet" href="fonts/stylesheet.css">
 <style>
 :root {
   --bg: #f8f8f6;
@@ -15,12 +18,12 @@
   --line: #dfe2e6;
   --navy: #13294b;
   --accent: #1d5bbf;
-  --sans: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  --serif: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --sans: 'TeXGyreHeros', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --serif: 'TeXGyreHeros', 'Helvetica Neue', Helvetica, Arial, sans-serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--soft); font: 16px/1.5 'Helvetica Neue', Helvetica, Arial, sans-serif; text-rendering: optimizeLegibility; }
+body { margin: 0; background: var(--bg); color: var(--soft); font: 16px/1.5 var(--sans); text-rendering: optimizeLegibility; }
 .wrap { max-width: 860px; margin: 0 auto; padding: 40px 24px 72px; }
 .crumb { font: 500 12.5px var(--mono); color: var(--muted); margin-bottom: 20px; }
 .crumb a { color: var(--accent); text-decoration: none; }

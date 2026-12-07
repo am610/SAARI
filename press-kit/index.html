@@ -19,8 +19,11 @@
 <meta name="twitter:description" content="Press release, high-resolution portraits, 1080p orbital animations, print-ready vector figures, and fact-checking guardrails from NCSA / UIUC.">
 <meta name="twitter:image" content="https://saariproject.web.illinois.edu/assets/story_figures/social_preview_card.jpg">
 <meta name="theme-color" content="#13294B">
+<link rel="preload" as="font" type="font/woff2" href="../fonts/TeXGyreHeros-Regular.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="../fonts/TeXGyreHeros-Bold.woff2" crossorigin>
+<link rel="stylesheet" href="../fonts/stylesheet.css">
 <style>
-/* Typography matching Vega-Lite (vega.github.io/vega-lite): 'Helvetica Neue', Helvetica, sans-serif */
+/* Typography: self-hosted TeX Gyre Heros matching pcao3.web.engr.illinois.edu */
 :root {
   --bg: #ffffff;
   --paper: #f7f7f4;
@@ -35,8 +38,8 @@
   --accent-soft: #eaf1fc;
   --brick: #b83a24;
   --forest: #137547;
-  --sans: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  --serif: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --sans: 'TeXGyreHeros', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --serif: 'TeXGyreHeros', 'Helvetica Neue', Helvetica, Arial, sans-serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
@@ -46,7 +49,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font: 16px/1.5 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font: 16px/1.5 var(--sans);
   line-height: 1.5;
   text-rendering: optimizeLegibility;
 }

@@ -20,8 +20,11 @@
 <meta name="twitter:description" content="Continuing candidate four-body orbits into complex collision boundaries rules out shape-shifting branches, collapsing constant-spread planar motion to rigid rotation across positive masses (144 symbolic/Arb verifiers, 6,474 lines of Lean 4).">
 <meta name="twitter:image" content="https://saariproject.web.illinois.edu/assets/story_figures/social_preview_card.jpg">
 <meta name="theme-color" content="#13294B">
+<link rel="preload" as="font" type="font/woff2" href="fonts/TeXGyreHeros-Regular.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/TeXGyreHeros-Bold.woff2" crossorigin>
+<link rel="stylesheet" href="fonts/stylesheet.css">
 <style>
-/* Typography matching Vega-Lite (vega.github.io/vega-lite): 'Helvetica Neue', Helvetica, sans-serif */
+/* Typography: self-hosted TeX Gyre Heros matching pcao3.web.engr.illinois.edu */
 :root {
   --bg: #ffffff;
   --paper: #f7f7f4;
@@ -37,8 +40,8 @@
   --brick: #b83a24;
   --forest: #137547;
   --amber: #b87400;
-  --sans: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  --serif: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --sans: 'TeXGyreHeros', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --serif: 'TeXGyreHeros', 'Helvetica Neue', Helvetica, Arial, sans-serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
@@ -48,7 +51,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font: 16px/1.5 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font: 16px/1.5 var(--sans);
   line-height: 1.5;
   text-rendering: optimizeLegibility;
 }
@@ -1468,9 +1471,9 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
     panels.forEach((p, n) => {
       const ox = n * PW, cx = ox + PW / 2, cy = 262, sc = 84;
       g.save(); g.beginPath(); g.rect(ox, 0, PW, H); g.clip();
-      g.textAlign = 'left'; g.fillStyle = p.tone; g.font = "700 30px 'Helvetica Neue', Helvetica, Arial, sans-serif";
+      g.textAlign = 'left'; g.fillStyle = p.tone; g.font = "700 30px 'TeXGyreHeros', 'Helvetica Neue', Helvetica, Arial, sans-serif";
       g.fillText(p.title, ox + 34, 54);
-      g.fillStyle = '#5f6368'; g.font = "400 24px 'Helvetica Neue', Helvetica, Arial, sans-serif";
+      g.fillStyle = '#5f6368'; g.font = "400 24px 'TeXGyreHeros', 'Helvetica Neue', Helvetica, Arial, sans-serif";
       g.fillText(p.sub, ox + 34, 88);
       p.trail.forEach((pt, i) => {
         g.globalAlpha = 0.6 * i / p.trail.length;
@@ -1488,7 +1491,7 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
         g.beginPath(); g.arc(x, y, 12, 0, 7); g.fill();
       }
       const mx = ox + 34, mw = PW - 68, my = 560, mh = 62;
-      g.fillStyle = '#5f6368'; g.font = "500 21px 'Helvetica Neue', Helvetica, Arial, sans-serif";
+      g.fillStyle = '#5f6368'; g.font = "500 21px 'TeXGyreHeros', 'Helvetica Neue', Helvetica, Arial, sans-serif";
       g.fillText('SPREAD (moment of inertia) over time', mx, my - mh - 12);
       g.strokeStyle = 'rgba(60,64,67,.35)'; g.lineWidth = 1.5; g.setLineDash([6, 7]);
       g.beginPath(); g.moveTo(mx, my - 8); g.lineTo(mx + mw, my - 8); g.stroke(); g.setLineDash([]);
