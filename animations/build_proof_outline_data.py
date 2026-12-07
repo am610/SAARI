@@ -31,6 +31,8 @@ LEAN_MODULES = [
     ("DimensionZero.lean", "Saari.DimensionZero"),
     ("Collinear.lean", "Saari.Collinear"),
     ("AlgebraicPillars.lean", "Saari.AlgebraicPillars"),
+    ("MassStrata.lean", "Saari.MassStrata"),
+    ("SurfaceAndRankOne.lean", "Saari.SurfaceAndRankOne"),
     ("JetFlow.lean", "Saari.JetFlow"),
     ("Spine.lean", "Saari.Spine"),
 ]
@@ -645,6 +647,8 @@ def build_unified_blueprint_dag(decls: list[dict], lean_children: list[list[int]
         "lean/Saari/DimensionZero.lean": 2,
         "lean/Saari/Collinear.lean": 2,
         "lean/Saari/AlgebraicPillars.lean": 5,
+        "lean/Saari/MassStrata.lean": 6,
+        "lean/Saari/SurfaceAndRankOne.lean": 4,
         "lean/Saari/JetFlow.lean": 8,
         "lean/Saari/Spine.lean": 8,
     }

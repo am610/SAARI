@@ -6,7 +6,7 @@ You are an independent, skeptical mathematical and formal-verification referee a
 
 2. Audit the Lean 4 formalization (lean/):
    - Run `make lean-cache && make lean-verify && make lean-aiprover` (install elan first if `lake` is missing).
-   - Confirm all 8 Lean files (`Saari.lean` and `Saari/*.lean`) compile with 0 errors, 0 `sorry`, 0 `admit`, and 0 custom `axiom` declarations, and that `#print axioms` on every flagship theorem uses only `{propext, Classical.choice, Quot.sound}`.
+   - Confirm all 10 Lean files (`Saari.lean` and `Saari/*.lean`) compile with 0 errors, 0 `sorry`, 0 `admit`, and 0 custom `axiom` declarations, and that `#print axioms` on all 51 flagship theorems uses only `{propext, Classical.choice, Quot.sound}`.
    - Read `lean/Saari/Definitions.lean` and `lean/Saari/Spine.lean` line by line. Check whether `IsNewtonianSolutionGlobal`, `HasConstantMomentOfInertiaGlobal`, `IsRelativeEquilibriumGlobal`, and `SaariUniformJetCutoffFourBody` faithfully encode the genuine Newtonian planar N-body equations without vacuous hypotheses, degenerate mass constraints, or hidden tautologies.
    - Inspect `FourBodyPositiveDimClosure` and `FourBodyJetClosure` in `lean/Saari/Spine.lean` and list the exact mathematical statements that remain outside the Lean 4 kernel.
 

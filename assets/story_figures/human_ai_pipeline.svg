@@ -135,7 +135,7 @@
     <!-- Gate C -->
     <rect class="gate-box" x="14" y="204" width="248" height="62" rx="7"/>
     <text class="gate-h" x="24" y="223">Lean 4.33.1 Kernel + Audit Harness</text>
-    <text class="gate-p" x="24" y="239">6,474 lines · 0 sorry · 0 custom axioms</text>
+    <text class="gate-p" x="24" y="239">8,656 lines · 0 sorry · 0 custom axioms</text>
     <text class="gate-p" x="24" y="253">aiprover_harness.py checks non-vacuity</text>
   </g>
 
