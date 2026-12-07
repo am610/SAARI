@@ -661,7 +661,7 @@ figure.landscape-fig img { width: 100%; height: auto; border: 1px solid var(--li
   margin: 24px 0 36px;
 }
 .viz-grid figure { margin: 0; display: flex; flex-direction: column; }
-.viz-grid video, .viz-grid img { width: 100%; height: auto; background: #05060a; aspect-ratio: 16 / 9; object-fit: contain; }
+.viz-grid video, .viz-grid img { width: 100%; height: auto; background: #05060a; }
 
 /* Team & WSJ Editorial Author Collage */
 figure.wsj-triptych { margin: 24px 0 32px; max-width: 820px; }
@@ -1234,13 +1234,11 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
 
 <h2 id="fakes">High-order impostors and the single-instant cutoff</h2>
 
-<p>Newtonian gravity admits deforming orbits whose moment of inertia stays flat through many initial derivatives. Launching four equal masses from a centered equilateral triangle with chosen non-rigid velocities holds the first seven time derivatives of <i>I</i>(<i>t</i>) at zero. The spread breaks away only at order <i>t</i><sup>8</sup>. Before reaching that <i>t</i><sup>8</sup> breakdown, the seventh-order equal-mass launch executes planar choreography in which distinct stars cross the same spatial coordinate at separate instants without colliding. Unequal positive masses push that disguise further: using a certified 160-bit Krawczyk interval enclosure (rigorous ball arithmetic that tracks exact rounding bounds), <a href="https://ayanmitra.com/" target="_blank" rel="noopener">Mitra</a> and <a href="https://pcao3.web.engr.illinois.edu/" target="_blank" rel="noopener">Cao</a> construct a collision-free launch whose first 13 inertia derivatives vanish at one instant before the 14th derivative turns nonzero.</p>
+<p>Newtonian gravity admits deforming orbits whose moment of inertia stays flat through many initial derivatives. Launching four equal masses from a centered equilateral triangle with chosen non-rigid velocities holds the first seven time derivatives of <i>I</i>(<i>t</i>) at zero. The spread breaks away only at order <i>t</i><sup>8</sup>. Unequal positive masses push that disguise further: using a certified 160-bit Krawczyk interval enclosure (rigorous ball arithmetic that tracks exact rounding bounds), <a href="https://ayanmitra.com/" target="_blank" rel="noopener">Mitra</a> and <a href="https://pcao3.web.engr.illinois.edu/" target="_blank" rel="noopener">Cao</a> construct a collision-free launch whose first 13 inertia derivatives vanish at one instant before the 14th derivative turns nonzero.</p>
 
-<figure id="animations">
-  <img class="printonly" src="animations/media/crossing_orbits_depth_still.jpg" width="1056" height="578" alt="">
-  <img class="noprint" loading="lazy" src="animations/media/crossing_orbits_depth.gif" width="1056" height="578"
-    alt="Four equal-mass stellar trajectories plotted through time on the left and in an overhead detail on the right, showing two bodies passing through the same spatial point at separate times.">
-  <figcaption><b>Eighth-order near miss through time.</b> Left: planar orbits plotted vertically against time. Right: Star&nbsp;4 (<i>t</i>&nbsp;=&nbsp;0.41926) and Star&nbsp;1 (<i>t</i>&nbsp;=&nbsp;0.52880) cross the same point without colliding. <a class="noprint" href="animations/crossing_orbits_depth.html">Open player</a>.</figcaption>
+<figure class="noprint">
+  <img loading="lazy" src="animations/media/potential_textbook.gif" width="1200" height="676" alt="Animated side-by-side comparison of uniform four-body rotation with rigid gravitational potential sheet on the left and a seventh-order deforming launch drifting at eighth order on the right.">
+  <figcaption><b>Identical initial shape, diverging fates.</b> Left: uniform rotation keeps the potential surface rigid and <i>I</i>(<i>t</i>)&nbsp;=&nbsp;1. Right: a seventh-order flat launch deforms the potential sheet and drifts at order <i>t</i><sup>8</sup>. <a href="animations/potential_textbook.html">Open player</a>.</figcaption>
 </figure>
 
 <p>Finite-precision numerical simulations cannot rule out arbitrarily flat impostors across continuous families of mass ratios, so settling Saari’s conjecture requires an exact algebraic proof. Once global constant-inertia non-rigid motions are excluded, <a href="https://ayanmitra.com/" target="_blank" rel="noopener">Mitra</a> and <a href="https://pcao3.web.engr.illinois.edu/" target="_blank" rel="noopener">Cao</a> lift the rotating-frame equations to a 17-variable polynomial vector field of degree five. Applying Gavril Binyamini’s Morse-theoretic multiplicity bound <a class="cite-ref" href="#ref-17">[17]</a> then yields a universal integer cutoff <i>N</i><sub>*</sub> between 14 and 2<sup>18</sup>&nbsp;&middot;&nbsp;81<sup>17</sup>: if the first <i>N</i><sub>*</sub> derivatives of <i>I</i>(<i>t</i>) vanish at one instant, rigid rotation follows across positive mass vectors.</p>
@@ -1472,12 +1470,13 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
 <section class="noprint" id="visualizations">
 <h2>Companion visualization</h2>
 
-<p>This auto-playing animation compares the equal-mass seventh-order launch against exact rigid rotation on its gravitational potential surface.</p>
+<p>Before reaching the <i>t</i><sup>8</sup> breakdown, the seventh-order equal-mass launch executes planar choreography in which distinct stars cross the same spatial coordinate at separate instants without colliding.</p>
 
 <div class="viz-grid">
-  <figure>
-    <img src="animations/media/potential_textbook.gif" width="1200" height="676" alt="Animated side-by-side comparison of uniform four-body rotation with rigid gravitational potential sheet on the left and a seventh-order deforming launch drifting at eighth order on the right.">
-    <figcaption><b>Identical initial shape, diverging fates.</b> Left: uniform rotation keeps the potential surface rigid and <i>I</i>(<i>t</i>)&nbsp;=&nbsp;1. Right: a seventh-order flat launch deforms the potential sheet and drifts at order <i>t</i><sup>8</sup>. <a href="animations/potential_textbook.html">Open player</a>.</figcaption>
+  <figure id="animations">
+    <img loading="lazy" src="animations/media/crossing_orbits_depth.gif" width="1056" height="578"
+      alt="Four equal-mass stellar trajectories plotted through time on the left and in an overhead detail on the right, showing two bodies passing through the same spatial point at separate times.">
+    <figcaption><b>Eighth-order near miss through time.</b> Left: planar orbits plotted vertically against time. Right: Star&nbsp;4 (<i>t</i>&nbsp;=&nbsp;0.41926) and Star&nbsp;1 (<i>t</i>&nbsp;=&nbsp;0.52880) cross the same point without colliding. <a href="animations/crossing_orbits_depth.html">Open player</a>.</figcaption>
   </figure>
 </div>
 </section>
