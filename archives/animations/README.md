@@ -76,6 +76,8 @@ The December 3 version used a 12-second GIF cycle and a 1440 × 788 MOV with thr
 
 Run these commands from the repository root with the virtual environment active. The short renderers write their finished exports into `animations/media/`.
 
+For the **authors and orbit collage**, run `python -m animations.render_authors_grid --gif-only`. The bottom-right panel uses the [wider studio portrait of Phuong Cao](../../press-kit/photos/phuong_cao_wide.jpg) from the [PQSee team page](https://pqsee.com/expertise/), scaled to match Ayan Mitra’s face size. The renderer combines both portraits with the depth player’s transparent orbit layer and the supplied `nancy-grace-roman-space-telescope-carina-nebula-complex.png` at the repository root. It rotates the Carina image 90° counterclockwise before center-cropping it to the left panel. It writes the 1080 × 630 loop to [authors_and_orbit_grid.gif](../../assets/story_figures/authors_and_orbit_grid.gif). [Roman image credits](https://science.nasa.gov/asset/roman/carina-nebula-complex/)
+
 | Animation | What to edit | Render command and outputs |
 | --- | --- | --- |
 | Rotating Plate 1 | [Plate geometry and camera defaults](../../assets/generate_plate1_what_is_saari.py) in `Plate1Config` and `plate1_geometry()`. Edit [the player](../../animations/plate1_quartets.html) for panel labels and drawing. | `python -m animations.render_plate1` regenerates the HTML data and three GIF/MOV pairs named `plate1_quartets`, `plate1_rigid_pinwheel`, and `plate1_shape_shifting_quartet`. |

@@ -1,21 +1,21 @@
 #!/usr/bin/env python3
 """Render:
 1. Animated WSJ-style editorial collage GIF (assets/story_figures/authors_and_orbit_grid.gif, 1080x630):
-   - Left (1x2, 685 x 630): Animated 4-star 3D trajectory sculpture over Spitzer infrared nebula
+   - Left (685 x 630): Four-body space-time diagram over the supplied Roman Carina Nebula image
    - Top-Right (385 x 310): Static portrait of Ayan Mitra (press-kit/photos/ayan_mitra.jpg)
-   - Bottom-Right (385 x 310): Static portrait of Phuong M. Cao (press-kit/photos/phuong_cao.jpg)
+   - Bottom-Right (385 x 310): Wider studio portrait of Phuong M. Cao (press-kit/photos/phuong_cao_wide.jpg)
 2. 1200x630 Open Graph / LinkedIn / X preview card (assets/story_figures/social_preview_card.jpg).
 """
 
 from __future__ import annotations
 
+import argparse
 import base64
 import io
 import json
 import pathlib
 import re
 import subprocess
-import sys
 import tempfile
 from PIL import Image, ImageDraw, ImageEnhance, ImageFont
 
@@ -32,17 +32,17 @@ def load_spitzer() -> Image.Image:
     return Image.open(io.BytesIO(base64.b64decode(raw_b64))).convert("RGB")
 
 
-def make_spitzer_backdrop(spitzer: Image.Image, w: int, h: int, brightness: float = 0.42, blend_alpha: float = 0.88) -> Image.Image:
-    sp_ratio = max(w / spitzer.width, h / spitzer.height)
-    sp_scaled = spitzer.resize(
-        (round(spitzer.width * sp_ratio), round(spitzer.height * sp_ratio)),
+def make_backdrop(photo: Image.Image, w: int, h: int, brightness: float = 0.42, blend_alpha: float = 0.88) -> Image.Image:
+    ratio = max(w / photo.width, h / photo.height)
+    scaled = photo.resize(
+        (round(photo.width * ratio), round(photo.height * ratio)),
         Image.Resampling.LANCZOS,
     )
-    sx0 = (sp_scaled.width - w) // 2
-    sy0 = (sp_scaled.height - h) // 2
-    sp_crop = sp_scaled.crop((sx0, sy0, sx0 + w, sy0 + h))
+    x = (scaled.width - w) // 2
+    y = (scaled.height - h) // 2
+    crop = scaled.crop((x, y, x + w, y + h))
     dark_floor = Image.new("RGB", (w, h), (5, 8, 15))
-    return Image.blend(dark_floor, ImageEnhance.Brightness(sp_crop).enhance(brightness), blend_alpha)
+    return Image.blend(dark_floor, ImageEnhance.Brightness(crop).enhance(brightness), blend_alpha)
 
 
 def make_feathered_mask(w: int, h: int, top_f: int = 30, bot_f: int = 18, side_f: int = 18) -> Image.Image:
@@ -83,13 +83,69 @@ def load_font(size: int, bold: bool = False) -> ImageFont.FreeTypeFont | ImageFo
     return ImageFont.load_default()
 
 
+def render_collage(base, output, crop, size, offset):
+    """Composite transparent frames from the depth player over the static photo and portraits."""
+    from playwright.sync_api import sync_playwright
+
+    with tempfile.TemporaryDirectory(dir=output.parent) as tmp, sync_playwright() as playwright:
+        work = pathlib.Path(tmp)
+        base.save(work / "base.png")
+        chromium = playwright.chromium
+        browser = (chromium.launch() if pathlib.Path(chromium.executable_path).is_file()
+                   else chromium.launch(channel="chrome"))
+        page = browser.new_page(reduced_motion="reduce")
+        page.goto((ROOT / "animations/crossing_orbits_depth.html").as_uri())
+        page.wait_for_function("typeof plateFrame === 'function'")
+        page.evaluate("""([x, y, width, height]) => {
+          ctx.clearRect(0, -marginY, 1440, frameHeight);
+          drawBase(false);
+          const cache = background.getContext('2d');
+          cache.clearRect(0, 0, background.width, background.height);
+          cache.drawImage(canvas, 0, 0);
+          const cutout = document.createElement('canvas');
+          cutout.width = width;
+          cutout.height = height;
+          const cut = cutout.getContext('2d');
+          cut.globalCompositeOperation = 'copy';
+          window.orbitCutout = seconds => {
+            ctx.clearRect(0, -marginY, 1440, frameHeight);
+            plateFrame(seconds);
+            cut.drawImage(canvas, x, y, width, height, 0, 0, width, height);
+            return cutout.toDataURL('image/png').split(',')[1];
+          };
+        }""", crop)
+
+        filters = (
+            f"[0:v]fps=15,scale={size[0]}:{size[1]}:flags=lanczos,format=rgba[orbit];"
+            f"[1:v][orbit]overlay={offset[0]}:{offset[1]},split[s0][s1];"
+            "[s0]palettegen=max_colors=256:stats_mode=full[pal];"
+            "[s1][pal]paletteuse=dither=bayer:bayer_scale=4:diff_mode=rectangle"
+        )
+        cmd = ["ffmpeg", "-loglevel", "error", "-y", "-f", "image2pipe", "-framerate", "25",
+               "-c:v", "png", "-i", "-", "-i", str(work / "base.png"), "-filter_complex",
+               filters, "-loop", "0", str(work / output.name)]
+        with subprocess.Popen(cmd, stdin=subprocess.PIPE) as encoder:
+            for frame in range(round(page.evaluate("duration") * 25)):
+                png = page.evaluate("t => orbitCutout(t)", frame / 25)
+                encoder.stdin.write(base64.b64decode(png))
+            encoder.stdin.close()
+            if encoder.wait():
+                raise RuntimeError("Could not encode the authors and orbit GIF")
+        browser.close()
+        (work / output.name).replace(output)
+    print(f"Wrote {output}")
+
+
 def main() -> None:
-    spitzer = load_spitzer()
+    parser = argparse.ArgumentParser(description=__doc__)
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--gif-only", action="store_true", help="Render the animated authors collage")
+    modes.add_argument("--social-only", action="store_true", help="Render the static social card")
+    args = parser.parse_args()
     mitra_src = Image.open(ROOT / "press-kit/photos/ayan_mitra.jpg").convert("RGB")
-    cao_src = Image.open(ROOT / "press-kit/photos/phuong_cao.jpg").convert("RGB")
 
     # --- 1. Animated GIF Collage (1080 x 630) ---
-    # Left (685 x 630): animated 4-star trajectory on Spitzer nebula
+    # Left (685 x 630): animated four-star trajectory on the Carina Nebula Complex
     # Right (385 x 310 x 2): static portraits of Mitra (top) and Cao (bottom), 10px white gutters
     GW, GH = 1080, 630
     G = 10
@@ -98,8 +154,6 @@ def main() -> None:
     CELL_H = (GH - G) // 2      # 310 (aspect ratio 1.242 : 1)
 
     static_base = Image.new("RGB", (GW, GH), (255, 255, 255))
-    left_bg = make_spitzer_backdrop(spitzer, LEFT_W, GH)
-    static_base.paste(left_bg, (0, 0))
 
     # Top-Right: Ayan Mitra (static, centered on subject at x=1618, y=365..915 in 2048x1536 photo)
     mh = 550
@@ -110,15 +164,6 @@ def main() -> None:
         (RIGHT_W, CELL_H), Image.Resampling.LANCZOS
     )
     static_base.paste(mitra_crop, (LEFT_W + G, 0))
-
-    # Bottom-Right: Phuong M. Cao (static)
-    cw = 1826
-    ch = round(cw * CELL_H / RIGHT_W)
-    cy0 = 24
-    cao_crop = cao_src.crop((0, cy0, cw, cy0 + ch)).resize(
-        (RIGHT_W, CELL_H), Image.Resampling.LANCZOS
-    )
-    static_base.paste(cao_crop, (LEFT_W + G, CELL_H + G))
 
     # Crop dimensions from 1920x1080 crossing_orbits_depth.mov: x=24..1032 (1008), y=298..858 (560)
     CROP_X, CROP_Y, CROP_W, CROP_H = 24, 298, 1008, 560
@@ -131,41 +176,30 @@ def main() -> None:
     out_gif = ROOT / "assets/story_figures/authors_and_orbit_grid.gif"
     mov_in = ROOT / "animations/media/crossing_orbits_depth.mov"
 
+    if not args.social_only:
+        # At 355 px wide, Cao's eye spacing matches Mitra's in the panel.
+        # Widen only the outer strips to fill the tile, preserving the face's proportions.
+        with Image.open(ROOT / "press-kit/photos/phuong_cao_wide.jpg") as photo:
+            portrait = photo.convert("RGB").resize((355, 355), Image.Resampling.LANCZOS)
+        margin = (RIGHT_W - portrait.width) // 2
+        edge = 48
+        cao_tile = Image.new("RGB", (RIGHT_W, CELL_H))
+        cao_tile.paste(portrait, (margin, 0))
+        for src_x, dst_x in ((0, 0), (portrait.width - edge, RIGHT_W - edge - margin)):
+            strip = portrait.crop((src_x, 0, src_x + edge, CELL_H))
+            cao_tile.paste(strip.resize((edge + margin, CELL_H), Image.Resampling.LANCZOS), (dst_x, 0))
+        static_base.paste(cao_tile, (LEFT_W + G, CELL_H + G))
+        with Image.open(ROOT / "nancy-grace-roman-space-telescope-carina-nebula-complex.png") as carina:
+            rotated = carina.convert("RGB").transpose(Image.Transpose.ROTATE_90)
+            left_bg = make_backdrop(rotated, LEFT_W, GH, brightness=0.66, blend_alpha=0.94)
+        static_base.paste(left_bg, (0, 0))
+        render_collage(static_base, out_gif, [CROP_X, CROP_Y, CROP_W, CROP_H], (sc_w, sc_h), (ox, oy))
+    if args.gif_only:
+        return
+
     with tempfile.TemporaryDirectory() as tmp:
         tmp_path = pathlib.Path(tmp)
-        base_png = tmp_path / "static_base.png"
-        mask_png = tmp_path / "sculpt_mask.png"
         frame_png = tmp_path / "hero_frame.png"
-
-        if "--social-only" not in sys.argv:
-            static_base.save(base_png)
-            make_feathered_mask(sc_w, sc_h, top_f=28, bot_f=16, side_f=16).save(mask_png)
-
-            # Render seamless 18-second cycle GIF: animated left stars + rock-solid static right portraits
-            filter_complex = (
-                f"[0:v]fps=15,crop={CROP_W}:{CROP_H}:{CROP_X}:{CROP_Y},"
-                f"scale={sc_w}:{sc_h}:flags=lanczos,format=rgb24[anim];"
-                f"[2:v]format=gray[msk];"
-                f"[anim][msk]alphamerge[anim_a];"
-                f"[1:v][anim_a]overlay={ox}:{oy}:shortest=0,split[s0][s1];"
-                f"[s0]palettegen=max_colors=256:stats_mode=full[pal];"
-                f"[s1][pal]paletteuse=dither=bayer:bayer_scale=4:diff_mode=rectangle"
-            )
-            subprocess.run(
-                [
-                    "ffmpeg", "-y",
-                    "-t", "18.0", "-i", str(mov_in),
-                    "-i", str(base_png),
-                    "-i", str(mask_png),
-                    "-filter_complex", filter_complex,
-                    "-loop", "0",
-                    str(out_gif),
-                ],
-                check=True,
-                stdout=subprocess.DEVNULL,
-                stderr=subprocess.DEVNULL,
-            )
-            print(f"Wrote {out_gif} ({GW}x{GH}, {out_gif.stat().st_size / (1024 * 1024):.2f} MB)")
 
         # Extract single HD frame at t=16.0s for the static Open Graph social card
         subprocess.run(
@@ -186,9 +220,10 @@ def main() -> None:
 
     # --- 2. Open Graph / LinkedIn / X Social Preview Card (1200 x 630, static JPEG required by LinkedIn/X) ---
     SW, SH = 1200, 630
-    social = make_spitzer_backdrop(spitzer, SW, SH, brightness=0.38, blend_alpha=0.85)
+    spitzer = load_spitzer()
+    social = make_backdrop(spitzer, SW, SH, brightness=0.38, blend_alpha=0.85)
 
-    right_orbit = make_spitzer_backdrop(spitzer, 596, 490)
+    right_orbit = make_backdrop(spitzer, 596, 490)
     sculpt_hd = anim_hd.crop((CROP_X, CROP_Y, CROP_X + CROP_W, CROP_Y + CROP_H))
     r_scale = min(568 / CROP_W, 450 / CROP_H)
     rw, rh = round(CROP_W * r_scale), round(CROP_H * r_scale)
@@ -225,6 +260,12 @@ def main() -> None:
         ty += 30
 
     av_size = 64
+    # The social card uses the original close crop for its 64-pixel avatar.
+    with Image.open(ROOT / "press-kit/photos/phuong_cao.jpg") as photo:
+        crop_height = round(1826 * CELL_H / RIGHT_W)
+        cao_crop = photo.convert("RGB").crop((0, 24, 1826, 24 + crop_height)).resize(
+            (RIGHT_W, CELL_H), Image.Resampling.LANCZOS
+        )
     for idx, crop_img in enumerate([mitra_crop, cao_crop]):
         sq = min(crop_img.width, crop_img.height)
         sx = (crop_img.width - sq) // 2

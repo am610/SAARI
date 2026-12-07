@@ -139,13 +139,16 @@ function spatialGrid(){
   }
   label('time',65,258,15,C.muted);marker(...spaceTime(crossing,0),6,C.muted);
 }
-function drawBase(){
+function drawSky(){
   ctx.fillStyle=C.bg;ctx.fillRect(0,-marginY,1440,frameHeight);
   ctx.save();ctx.filter='saturate(.68) brightness(.75)';
   ctx.drawImage(starField,0,-marginY,1440,frameHeight);ctx.restore();
   const shade=ctx.createLinearGradient(0,0,0,788);
   [[0,'#030912e8'],[.20,'#050b13b6'],[.4,'#050d1852'],[.72,'#03091391'],[1,'#030912f2']].forEach(([k,c])=>shade.addColorStop(k,c));
   ctx.fillStyle=shade;ctx.fillRect(0,-marginY,1440,frameHeight);
+}
+function drawBase(withSky=true){
+  if(withSky)drawSky();
   label('Animation by Ayan Mitra, Phuong Cao NCSA',1393,36,16,C.muted,sans,400,'right');
   line([[43,34],[76,34]],C.cyan,3);label('SAARI’S CONJECTURE   /   FOUR EQUAL MASSES',90,40,16,C.cyan,mono);
   label(document.querySelector('h1').textContent,40,depthView?96:108,depthView?60:65,C.ink,sans,670);
