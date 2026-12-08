@@ -909,6 +909,23 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
 }
 .boiler-list li { margin-bottom: 5px; }
 .boiler-list b { color: var(--ink); font-weight: 600; }
+.ack-fig { margin: 16px 0 0; }
+.ack-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.ack-pair img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 900 / 530;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+}
+@media (max-width: 640px) {
+  .ack-pair { grid-template-columns: 1fr; }
+}
 
 /* Illinois Navy Footer & Back-to-Top (matching pcao3.web.engr.illinois.edu) */
 .illinois-footer {
@@ -1601,9 +1618,16 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
     <p>The National Center for Supercomputing Applications at the University of Illinois Urbana-Champaign provides supercomputing, expertise, and advanced digital resources for the nation’s science enterprise. At NCSA, University of Illinois faculty, staff, students, and collaborators from around the globe use supercomputing and data resources to address research challenges for the benefit of science and society. NCSA has assisted industry partners and academic teams for over 35 years by bringing industry, researchers, and students together to solve grand challenges at scale.</p>
   </div>
 
-    <div class="boiler-block">
+  <div class="boiler-block">
     <h3>Acknowledgments</h3>
-    <p>This work was supported in part by Google Gemini for Science (Google AI), Google TPU Awards, a National Science Foundation (NSF) ACCESS allocation, and Lumen and the Illinois Computes Research Notebooks (ICRN) at the National Center for Supercomputing Applications (NCSA), University of Illinois Urbana-Champaign. Any opinions, findings, and conclusions or recommendations expressed in this material are those of the authors and do not necessarily reflect the views of the sponsors or the U.S. government.</p>
+    <p>This work was supported in part by Google Gemini for Science (Google AI), Google TPU Awards, a National Science Foundation (NSF) ACCESS allocation, the <a href="https://www.ncsa.illinois.edu/research/project-highlights/delta/" target="_blank" rel="noopener">Delta</a> (NSF award OAC&nbsp;2005572) and <a href="https://www.ncsa.illinois.edu/research/project-highlights/deltaai/" target="_blank" rel="noopener">DeltaAI</a> (NSF award OAC&nbsp;2320345) advanced computing and data resources supported by the NSF and the State of Illinois <a class="cite-ref" href="#ref-22">[22]</a>, and Lumen and the Illinois Computes Research Notebooks (ICRN) at the National Center for Supercomputing Applications (NCSA), University of Illinois Urbana-Champaign. Any opinions, findings, and conclusions or recommendations expressed in this material are those of the authors and do not necessarily reflect the views of the sponsors or the U.S. government.</p>
+    <figure class="ack-fig">
+      <div class="ack-pair">
+        <img src="assets/story_figures/ncsa_delta.jpg" width="900" height="533" loading="lazy" alt="The NSF-funded Delta supercomputer cabinets at the National Center for Supercomputing Applications, University of Illinois Urbana-Champaign.">
+        <img src="assets/story_figures/ncsa_deltaai.jpg" width="900" height="530" loading="lazy" alt="Liquid-cooled HPE Cray GH200 Grace Hopper racks of the DeltaAI supercomputer at NCSA's National Petascale Computing Facility.">
+      </div>
+      <figcaption><b>Delta and DeltaAI supercomputers at NCSA.</b> Left: the NSF-supported Delta advanced computing system (OAC&nbsp;2005572). Right: liquid-cooled HPE Cray GH200 Grace Hopper racks of DeltaAI (OAC&nbsp;2320345) at the National Petascale Computing Facility, University of Illinois Urbana-Champaign. Photos: NCSA / University of Illinois <a class="cite-ref" href="#ref-22">[22]</a>.</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -1631,6 +1655,7 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
   <li id="ref-19"><span class="rnum">[19]</span><span>P.-N. Kung, L. Song, D. Hwang, J. Yoon, C.-L. Li, S. Severini, M. Olšák, E. Lockhart, Q. V. Le, B. Gokturk, T. Luong, T. Pfister, and N. Peng, “LEAP: Supercharging LLMs for Formal Mathematics with Agentic Frameworks,” Google and Google DeepMind, <i>arXiv preprint</i>, June 2026, <a href="https://arxiv.org/abs/2606.03303" target="_blank" rel="noopener">arXiv:2606.03303</a>.</span></li>
   <li id="ref-20"><span class="rnum">[20]</span><span>P. Jana, V. B. Hoang, L. Luna, V. Pati, A. Singirikonda, C. Xie, L. Carbone, W. Chen, W. Moreira, J. Stubbs, S. Vishwanath, and V. Ganesh, “AIProver: Agentic Auto-Formalization of Mathematical Research via Certificate-Driven Evolving Harness,” Georgia Institute of Technology et al., <i>arXiv preprint</i>, Oct. 2026, <a href="https://arxiv.org/abs/2610.05367" target="_blank" rel="noopener">arXiv:2610.05367</a>.</span></li>
   <li id="ref-21"><span class="rnum">[21]</span><span>R. J. George, C. Yang, P. Song, T. Y. Hou, and A. Anandkumar, “Formalizing Leray–Hopf Nonuniqueness for the Unforced Navier–Stokes Equations,” California Institute of Technology, <i>arXiv preprint</i>, Dec. 2026, <a href="https://arxiv.org/abs/2612.04720" target="_blank" rel="noopener">arXiv:2612.04720</a>. SymLean (LeanPDE): <a href="https://github.com/lean-dojo/SymLean" target="_blank" rel="noopener">github.com/lean-dojo/SymLean</a>.</span></li>
+  <li id="ref-22"><span class="rnum">[22]</span><span>National Center for Supercomputing Applications (NCSA), “Delta and DeltaAI advanced computing and data resources (NSF awards OAC 2005572 and OAC 2320345),” University of Illinois Urbana-Champaign. [Online]. Available: <a href="https://www.ncsa.illinois.edu/research/project-highlights/deltaai/" target="_blank" rel="noopener">ncsa.illinois.edu/research/project-highlights/deltaai/</a> and <a href="https://www.ncsa.illinois.edu/research/project-highlights/delta/" target="_blank" rel="noopener">ncsa.illinois.edu/research/project-highlights/delta/</a>.</span></li>
 </ol>
 
   </main>
