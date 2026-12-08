@@ -1,0 +1,16 @@
+import SaariVerification.FiniteTriangleIndependentScale1Angle0JetPotential3Data
+import SaariVerification.FiniteTriangleIndependentCommonDenominatorCheck
+import SaariVerification.FiniteTriangleIndependentCompactArchive
+
+namespace SaariVerification.IndependentPhysicalShape.IntegerGrid.Scale1Angle0
+open TriangleJetCoefficients
+noncomputable section
+set_option maxHeartbeats 0
+set_option maxRecDepth 1000000
+
+theorem potential3_Archive : compactRhs 1 0 0 = denseArchive3 := by
+  apply eq_of_equalWithDen denseDen denseDen_eq
+  decide +kernel
+
+end
+end SaariVerification.IndependentPhysicalShape.IntegerGrid.Scale1Angle0

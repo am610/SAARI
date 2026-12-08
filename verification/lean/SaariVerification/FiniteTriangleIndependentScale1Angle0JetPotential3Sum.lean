@@ -1,0 +1,16 @@
+import SaariVerification.FiniteTriangleIndependentScale1Angle0JetHighData
+import SaariVerification.FiniteTriangleIndependentScale1Angle0JetPotential3Data
+import SaariVerification.FiniteTriangleIndependentCommonDenominatorCheck
+
+namespace SaariVerification.IndependentPhysicalShape.IntegerGrid.Scale1Angle0
+open TriangleJetCoefficients
+noncomputable section
+set_option maxHeartbeats 0
+set_option maxRecDepth 1000000
+
+theorem potential3_Sum : (ofReplayTable highTable).potentialCoeff 3 = densePotential3 := by
+  apply eq_of_equalWithDen denseDen denseDen_eq
+  decide +kernel
+
+end
+end SaariVerification.IndependentPhysicalShape.IntegerGrid.Scale1Angle0

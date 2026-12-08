@@ -1,0 +1,12 @@
+import SaariVerification.FiniteTriangleIndependentPotentialPrefix
+import SaariVerification.FiniteTriangleIndependentScale1Angle0JetHighPrefix5
+import SaariVerification.FiniteTriangleIndependentScale1Angle0JetLocal6DensePositions
+import SaariVerification.FiniteTriangleIndependentScale1Angle0JetLocal6DenseInner
+import SaariVerification.FiniteTriangleIndependentScale1Angle0JetPotential5Assembly
+
+namespace SaariVerification.IndependentPhysicalShape.IntegerGrid
+open TriangleJetCoefficients
+open Scale1Angle0
+theorem prefix_order5_scale1_angle0 : lhs 3 0 0 = rhs 3 0 0 :=
+  cell_of_inner_prefix 3 0 0 highTable high_prefix5 staged6_x staged6_y staged6_r potential5_assembled
+end SaariVerification.IndependentPhysicalShape.IntegerGrid

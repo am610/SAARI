@@ -1,0 +1,17 @@
+import SaariVerification.FiniteTrueTripleSymbolicReduction
+import SaariVerification.TrueTripleOneNegativeCheckedEight
+import SaariVerification.TrueTripleOneNegativeCheckedTen
+import SaariVerification.TrueTripleOneNegativeCheckedEleven
+import SaariVerification.TrueTripleOneNegativeCheckedTwelve
+
+namespace SaariVerification.TrueTripleCoefficientTable.Symbolic
+
+/-- The mixed exterior sign profile has all its required inertia identities. -/
+theorem oneNegative_replay_certified : OneNegativeReplayChecks :=
+  ⟨oneNegativeEight_checked, oneNegativeTen_checked, oneNegativeEleven_checked, oneNegativeTwelve_checked⟩
+
+theorem normalized_true_triple_obstruction_of_uniform_replay (h : PositiveReplayChecks) :
+    NormalizedTrueTripleJetObstruction :=
+  normalized_true_triple_obstruction_of_symbolic_replay oneNegative_replay_certified h
+
+end SaariVerification.TrueTripleCoefficientTable.Symbolic

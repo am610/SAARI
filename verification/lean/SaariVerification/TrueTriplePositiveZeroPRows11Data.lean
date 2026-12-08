@@ -1,0 +1,32 @@
+import SaariVerification.TrueTriplePositiveZeroPRows10
+
+namespace SaariVerification.TrueTripleCoefficientTable.Symbolic.PositiveZeroP
+
+noncomputable section
+
+noncomputable def row11 : Row Ring :=
+  ⟨((fromBasis 0 (polySpin [0, polyQ [polyP [polyX [(1 / 252 : ℚ), (2 / 1323 : ℚ), (-5 / 252 : ℚ)]]], 0, polyQ [polyP [polyX [0, (-1 / 196 : ℚ)]]]]) (polySpin [0, polyQ [polyP [polyX [(4 / 4455 : ℚ), (-1 / 72 : ℚ), (-8 / 4455 : ℚ), (5 / 264 : ℚ)]]], 0, polyQ [polyP [polyX [(-1 / 330 : ℚ), 0, (1 / 165 : ℚ)]]]]) 0 0 (polySpin [0, polyQ [polyP [polyX [(1 / 252 : ℚ), (-2 / 3969 : ℚ), (-5 / 252 : ℚ)]]], 0, polyQ [polyP [polyX [0, (1 / 588 : ℚ)]]]]) (polySpin [0, polyQ [polyP [polyX [(-4 / 13365 : ℚ), (-1 / 72 : ℚ), (8 / 13365 : ℚ), (5 / 264 : ℚ)]]], 0, polyQ [polyP [polyX [(1 / 990 : ℚ), 0, (-1 / 495 : ℚ)]]]]) 0),
+    (fromBasis 0 (polySpin [0, polyQ [polyP [polyX [(1 / 252 : ℚ), (-2 / 1323 : ℚ), (-5 / 252 : ℚ)]]], 0, polyQ [polyP [polyX [0, (1 / 196 : ℚ)]]]]) (polySpin [0, polyQ [polyP [polyX [(-4 / 4455 : ℚ), (-1 / 72 : ℚ), (8 / 4455 : ℚ), (5 / 264 : ℚ)]]], 0, polyQ [polyP [polyX [(1 / 330 : ℚ), 0, (-1 / 165 : ℚ)]]]]) 0 0 (polySpin [0, polyQ [polyP [polyX [(-1 / 252 : ℚ), (-2 / 3969 : ℚ), (5 / 252 : ℚ)]]], 0, polyQ [polyP [polyX [0, (1 / 588 : ℚ)]]]]) (polySpin [0, polyQ [polyP [polyX [(-4 / 13365 : ℚ), (1 / 72 : ℚ), (8 / 13365 : ℚ), (-5 / 264 : ℚ)]]], 0, polyQ [polyP [polyX [(1 / 990 : ℚ), 0, (-1 / 495 : ℚ)]]]]) 0),
+    (fromBasis 0 (polySpin [0, polyQ [polyP [polyX [(-1 / 126 : ℚ), 0, (5 / 126 : ℚ)]]]]) (polySpin [0, polyQ [polyP [polyX [0, (1 / 36 : ℚ), 0, (-5 / 132 : ℚ)]]]]) 0 0 (polySpin [0, polyQ [polyP [polyX [0, (4 / 3969 : ℚ)]]], 0, polyQ [polyP [polyX [0, (-1 / 294 : ℚ)]]]]) (polySpin [0, polyQ [polyP [polyX [(8 / 13365 : ℚ), 0, (-16 / 13365 : ℚ)]]], 0, polyQ [polyP [polyX [(-1 / 495 : ℚ), 0, (2 / 495 : ℚ)]]]]) 0)),
+   ((fromBasis 0 (polySpin [0, polyQ [polyP [polyX [(1 / 252 : ℚ), (2 / 1323 : ℚ), (-5 / 252 : ℚ)]]], 0, polyQ [polyP [polyX [0, (-1 / 196 : ℚ)]]]]) (polySpin [0, polyQ [polyP [polyX [(-4 / 4455 : ℚ), (1 / 72 : ℚ), (8 / 4455 : ℚ), (-5 / 264 : ℚ)]]], 0, polyQ [polyP [polyX [(1 / 330 : ℚ), 0, (-1 / 165 : ℚ)]]]]) 0 0 (polySpin [0, polyQ [polyP [polyX [(1 / 252 : ℚ), (-2 / 3969 : ℚ), (-5 / 252 : ℚ)]]], 0, polyQ [polyP [polyX [0, (1 / 588 : ℚ)]]]]) (polySpin [0, polyQ [polyP [polyX [(4 / 13365 : ℚ), (1 / 72 : ℚ), (-8 / 13365 : ℚ), (-5 / 264 : ℚ)]]], 0, polyQ [polyP [polyX [(-1 / 990 : ℚ), 0, (1 / 495 : ℚ)]]]]) 0),
+    (fromBasis 0 (polySpin [0, polyQ [polyP [polyX [(1 / 252 : ℚ), (-2 / 1323 : ℚ), (-5 / 252 : ℚ)]]], 0, polyQ [polyP [polyX [0, (1 / 196 : ℚ)]]]]) (polySpin [0, polyQ [polyP [polyX [(4 / 4455 : ℚ), (1 / 72 : ℚ), (-8 / 4455 : ℚ), (-5 / 264 : ℚ)]]], 0, polyQ [polyP [polyX [(-1 / 330 : ℚ), 0, (1 / 165 : ℚ)]]]]) 0 0 (polySpin [0, polyQ [polyP [polyX [(-1 / 252 : ℚ), (-2 / 3969 : ℚ), (5 / 252 : ℚ)]]], 0, polyQ [polyP [polyX [0, (1 / 588 : ℚ)]]]]) (polySpin [0, polyQ [polyP [polyX [(4 / 13365 : ℚ), (-1 / 72 : ℚ), (-8 / 13365 : ℚ), (5 / 264 : ℚ)]]], 0, polyQ [polyP [polyX [(-1 / 990 : ℚ), 0, (1 / 495 : ℚ)]]]]) 0),
+    (fromBasis 0 (polySpin [0, polyQ [polyP [polyX [(-1 / 126 : ℚ), 0, (5 / 126 : ℚ)]]]]) (polySpin [0, polyQ [polyP [polyX [0, (-1 / 36 : ℚ), 0, (5 / 132 : ℚ)]]]]) 0 0 (polySpin [0, polyQ [polyP [polyX [0, (4 / 3969 : ℚ)]]], 0, polyQ [polyP [polyX [0, (-1 / 294 : ℚ)]]]]) (polySpin [0, polyQ [polyP [polyX [(-8 / 13365 : ℚ), 0, (16 / 13365 : ℚ)]]], 0, polyQ [polyP [polyX [(1 / 495 : ℚ), 0, (-2 / 495 : ℚ)]]]]) 0)),
+   0,
+   0,
+   ((fromBasis 0 (polySpin [0, polyQ [polyP [polyX [0, (-8 / 147 : ℚ)]]], 0, polyQ [polyP [polyX [0, (9 / 49 : ℚ)]]]]) 0 0 0 (polySpin [0, polyQ [polyP [polyX [(1 / 42 : ℚ), 0, (-5 / 42 : ℚ)]]]]) 0 0),
+    (fromBasis 0 (polySpin [0, polyQ [polyP [polyX [(-1 / 28 : ℚ), (4 / 147 : ℚ), (5 / 28 : ℚ)]]], 0, polyQ [polyP [polyX [0, (-9 / 98 : ℚ)]]]]) 0 0 0 (polySpin [0, polyQ [polyP [polyX [(-1 / 84 : ℚ), (-4 / 147 : ℚ), (5 / 84 : ℚ)]]], 0, polyQ [polyP [polyX [0, (9 / 98 : ℚ)]]]]) 0 0),
+    (fromBasis 0 (polySpin [0, polyQ [polyP [polyX [(1 / 28 : ℚ), (4 / 147 : ℚ), (-5 / 28 : ℚ)]]], 0, polyQ [polyP [polyX [0, (-9 / 98 : ℚ)]]]]) 0 0 0 (polySpin [0, polyQ [polyP [polyX [(-1 / 84 : ℚ), (4 / 147 : ℚ), (5 / 84 : ℚ)]]], 0, polyQ [polyP [polyX [0, (-9 / 98 : ℚ)]]]]) 0 0)),
+   ((fromBasis 0 (polySpin [0, polyQ [polyP [polyX [(13699 / 21870 : ℚ), (-955 / 324 : ℚ), (44 / 15 : ℚ), (35 / 4 : ℚ)]]], 0, polyQ [polyP [polyX [(-2029 / 864 : ℚ), (5 / 24 : ℚ), (-315 / 32 : ℚ)]]], 0, polyQ [polyP [polyX [(1 / 64 : ℚ), (-45 / 128 : ℚ)]]], 0, polyQ [polyP [polyX [(-9 / 512 : ℚ)]]]]) 0 0 0 (polySpin [0, polyQ [polyP [polyX [(13699 / 65610 : ℚ), (955 / 324 : ℚ), (44 / 45 : ℚ), (-35 / 4 : ℚ)]]], 0, polyQ [polyP [polyX [(-2029 / 2592 : ℚ), (-5 / 24 : ℚ), (-105 / 32 : ℚ)]]], 0, polyQ [polyP [polyX [(1 / 192 : ℚ), (45 / 128 : ℚ)]]], 0, polyQ [polyP [polyX [(-3 / 512 : ℚ)]]]]) 0 0),
+    (fromBasis 0 (polySpin [0, polyQ [polyP [polyX [(-13699 / 21870 : ℚ), (-955 / 324 : ℚ), (-44 / 15 : ℚ), (35 / 4 : ℚ)]]], 0, polyQ [polyP [polyX [(2029 / 864 : ℚ), (5 / 24 : ℚ), (315 / 32 : ℚ)]]], 0, polyQ [polyP [polyX [(-1 / 64 : ℚ), (-45 / 128 : ℚ)]]], 0, polyQ [polyP [polyX [(9 / 512 : ℚ)]]]]) 0 0 0 (polySpin [0, polyQ [polyP [polyX [(13699 / 65610 : ℚ), (-955 / 324 : ℚ), (44 / 45 : ℚ), (35 / 4 : ℚ)]]], 0, polyQ [polyP [polyX [(-2029 / 2592 : ℚ), (5 / 24 : ℚ), (-105 / 32 : ℚ)]]], 0, polyQ [polyP [polyX [(1 / 192 : ℚ), (-45 / 128 : ℚ)]]], 0, polyQ [polyP [polyX [(-3 / 512 : ℚ)]]]]) 0 0),
+    (fromBasis 0 (polySpin [0, polyQ [polyP [polyX [0, (955 / 162 : ℚ), 0, (-35 / 2 : ℚ)]]], 0, polyQ [polyP [polyX [0, (-5 / 12 : ℚ)]]], 0, polyQ [polyP [polyX [0, (45 / 64 : ℚ)]]]]) 0 0 0 (polySpin [0, polyQ [polyP [polyX [(-13699 / 32805 : ℚ), 0, (-88 / 45 : ℚ)]]], 0, polyQ [polyP [polyX [(2029 / 1296 : ℚ), 0, (105 / 16 : ℚ)]]], 0, polyQ [polyP [polyX [(-1 / 96 : ℚ)]]], 0, polyQ [polyP [polyX [(3 / 256 : ℚ)]]]]) 0 0))⟩
+
+noncomputable def prior11 : Array (Row Ring) := #[row0, row1, row2, row3, row4, row5, row6, row7, row8, row9, row10]
+noncomputable def position11 : Row Ring :=
+  (stepPositionsWith (initial.scalars rational) (initial.resonance rational) (ofRows prior11) 10).rowAt 11
+
+noncomputable def completed11 : Row Ring :=
+  (stepCubesWith (initial.scalars rational) (ofRows prior11) (ofRows (prior11.push row11)) 10).rowAt 11
+
+end
+
+end SaariVerification.TrueTripleCoefficientTable.Symbolic.PositiveZeroP

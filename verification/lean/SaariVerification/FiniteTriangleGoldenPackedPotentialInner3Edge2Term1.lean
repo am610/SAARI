@@ -1,0 +1,14 @@
+import SaariVerification.FiniteTriangleGoldenPackedPotentialInner3Edge2Parts
+
+namespace SaariVerification.GoldenConicPolynomials.PackedJet.SecondPotentialPrefix.InnerEdge2
+
+open TriangleJetCoefficients
+open scoped SparseJet
+
+set_option maxRecDepth 55000
+set_option maxHeartbeats 46000000
+
+theorem term1_checked : (-scalars.half * coefficients.r 2 0) * (square3 * (coefficients.r 2 0 * coefficients.r 2 0)) = term1 := by
+  decide +kernel
+
+end SaariVerification.GoldenConicPolynomials.PackedJet.SecondPotentialPrefix.InnerEdge2

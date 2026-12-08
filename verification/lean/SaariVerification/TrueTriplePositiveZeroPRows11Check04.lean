@@ -1,0 +1,19 @@
+import SaariVerification.TrueTriplePositiveZeroPRows11Forces
+
+namespace SaariVerification.TrueTripleCoefficientTable.Symbolic.PositiveZeroP
+
+noncomputable section
+
+set_option maxRecDepth 24000 in
+set_option maxHeartbeats 16000000 in
+theorem position11y1 : position11.y.2.1 = row11.y.2.1 := by
+  have h := stepPositionsWith_xy_of_innerEdges (initial.scalars rational) (initial.resonance rational)
+    (ofRows prior11) 10 (by decide) innerForce11x innerForce11y
+    innerForce11x_checked innerForce11y_checked (1 : Fin 3)
+  change (stepPositionsWith (initial.scalars rational) (initial.resonance rational) (ofRows prior11) 10).y 1 11 = _
+  refine (congrArg Prod.snd h).trans ?_
+  decide +kernel
+
+end
+
+end SaariVerification.TrueTripleCoefficientTable.Symbolic.PositiveZeroP

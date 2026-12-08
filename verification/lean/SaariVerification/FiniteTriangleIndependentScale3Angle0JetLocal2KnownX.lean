@@ -1,0 +1,23 @@
+import SaariVerification.FiniteTriangleIndependentScale3Angle0JetRow0
+import SaariVerification.FiniteTriangleIndependentScale3Angle0JetLocal1
+import SaariVerification.FiniteTriangleIndependentScale3Angle0JetLocal2NonresonantPositions
+import SaariVerification.FiniteTriangleIndependentCheckedResonance
+
+namespace SaariVerification.IndependentPhysicalShape.IntegerGrid.Scale3Angle0
+open TriangleJetCoefficients
+set_option maxHeartbeats 0
+set_option maxRecDepth 1000000
+
+theorem prefix1_checked : AgreeThrough 1 (ofReplayTable table) (calculateWith scalars (seedAt 2 0) 1) := by
+  apply replay_of_rows 2 0 table 1 row0_check
+  intro m hm
+  interval_cases m
+  exact local1_row
+
+theorem known_local2_x (i : Fin 3) :
+    (localTerms scalars (seedAt 2 0) (ofReplayTable table) 1).x i = (ofReplayTable table).x i 2 := by
+  change (seedAt 2 0).x₂ i = _
+  rw [seedAt_x2_of_table 2 0 table prefix1_checked local2_y local2_wPlus local2_wMinus]
+  fin_cases i <;> apply eq_of_equalWithDen denseDen denseDen_eq <;> decide +kernel
+
+end SaariVerification.IndependentPhysicalShape.IntegerGrid.Scale3Angle0
