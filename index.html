@@ -913,81 +913,65 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
 }
 .person p { font-size: 13.8px; line-height: 1.5; color: var(--soft); margin: 0; }
 
-.status {
-  background: #fafbfc;
+/* Article quotations and the note on the formal proof. */
+.paper-quotes, .verification-note {
+  font-family: "Latin Modern Roman", "CMU Serif", "STIX Two Text", "Times New Roman", serif;
+  color: #242321;
+  font-size: 1.08rem;
+  line-height: 1.5;
+  margin: 2em 0;
+}
+.paper-quotes blockquote p, .verification-note > p {
+  text-align: justify;
+  hyphens: auto;
+}
+.paper-quotes figure { margin: 0; }
+.paper-quotes figure + figure { margin-top: 1.4em; }
+.paper-quotes blockquote, .paper-quotes p { margin: 0; }
+.paper-quotes figcaption {
+  margin: .35em 0 0;
+  padding: 0;
   border: 0;
-  border-left: 3px solid var(--navy);
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  border-radius: 0;
-  padding: 18px 22px;
-  margin: 34px 0;
-  font-size: 15px;
-  line-height: 1.6;
-  color: var(--ink);
+  background: none;
+  text-align: right;
+  color: inherit;
+  font: inherit;
+  font-size: .88em;
 }
-.status b { font-weight: 600; color: var(--navy); }
-
-/* Federal / DOE Left-Rule Technical Quotes */
-.nasa-quotes { display: flex; flex-direction: column; gap: 18px; margin: 28px 0; }
-.nasa-quote {
-  display: block;
-  margin: 0;
-  padding: 16px 20px;
-  background: #f4f6f9;
-  border-left: 4px solid var(--navy);
+.paper-quotes figcaption span { display: block; font-style: italic; }
+.verification-note {
+  padding-top: 1em;
+  border-top: 1px solid #aca9a2;
 }
-.nasa-qbody {
-  font-family: var(--sans);
-  font-weight: 400;
-  font-size: 16px;
-  line-height: 1.58;
-  color: var(--ink);
-  margin: 0;
-}
-.nasa-qattr {
-  margin-top: 10px;
-  font-size: 13.5px;
-  line-height: 1.45;
-  color: var(--muted);
-}
-.nasa-qname {
-  display: inline;
-  font-family: var(--sans);
-  font-size: 13.5px;
-  font-weight: 700;
-  letter-spacing: 0;
-  text-transform: none;
-  color: var(--ink);
-}
-.nasa-qrole { display: inline; font-size: 13.5px; color: var(--muted); }
-.nasa-qattr img {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  object-fit: cover;
+.verification-note > p { margin: 0; }
+.verification-note > p + p { text-indent: 1.3em; margin-top: .22em; }
+.verification-note > p code {
+  padding: 0;
+  background: none;
   border: 0;
-  flex: none;
+  font-size: .81em;
+  overflow-wrap: anywhere;
 }
-.nasa-avatars { display: flex; align-items: center; flex: none; }
-.nasa-avatars img + img { margin-left: -12px; box-shadow: 0 0 0 2.5px #ffffff; }
-.nasa-qname {
-  display: block;
-  font-family: var(--sans);
-  font-size: 13.5px;
-  font-weight: 700;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-  color: #3c434a;
-  line-height: 1.35;
+.verification-note > p a, .paper-quotes .author-link { color: inherit; text-decoration-color: #9b9890; }
+.verification-note > p a:hover, .paper-quotes .author-link:hover { text-decoration: underline; }
+.verification-note > p .cite-ref { white-space: nowrap; font: inherit; font-size: .83em; }
+.verification-note .verify-details { border: 0; background: none; }
+.verification-note .verify-details > summary {
+  display: list-item;
+  list-style: disclosure-closed inside;
+  background: none;
+  padding: .2em 0;
+  color: inherit;
+  font: italic .95em/1.5 "Times New Roman", serif;
 }
-.nasa-qrole {
-  display: block;
-  font-family: var(--sans);
-  font-size: 14px;
-  font-weight: 400;
-  color: #5f666e;
-  line-height: 1.4;
+.verification-note .verify-details[open] > summary { list-style-type: disclosure-open; border: 0; }
+.verification-note .verify-details > summary::-webkit-details-marker { display: inline; }
+.verification-note .verify-details > summary::after { content: none; }
+@media print {
+  .paper-quotes, .verification-note { font-size: 10pt; line-height: 1.4; }
+  .paper-quotes { margin: 1.2em 0; }
+  .paper-quotes figure { break-inside: avoid; }
+  .verification-note p { orphans: 3; widows: 3; }
 }
 
 /* NCSA Press-Release Boilerplate & Resources */
@@ -1194,8 +1178,6 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
   .sieve-desc { grid-column: 1 / -1; padding-left: 23px; }
   .sieve-row:not(:last-child)::before { display: none; }
   .cards.c2, .people, .saari, .tierkey { grid-template-columns: 1fr; }
-  .nasa-quote { grid-template-columns: 26px minmax(0, 1fr); gap: 8px; }
-  .nasa-qmark { font-size: 38px; }
   .footer-bottom { flex-direction: column; text-align: center; }
   .footer-contact { text-align: center; }
   .footer-pills { justify-content: center; }
@@ -1218,7 +1200,7 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
   .nutgraf { font-size: 11pt; line-height: 15pt; margin-bottom: 10px; }
   p { margin-bottom: 6px; }
   main h2 { font-size: 15.5pt; margin: 14px 0 4px; break-after: avoid; }
-  figure, .stats, .status, .cards, .dim-sieve, .quotes-grid, .saari, .people, .timeline { break-inside: avoid; margin: 9px 0; }
+  figure, .stats, .cards, .dim-sieve, .quotes-grid, .saari, .people, .timeline { break-inside: avoid; margin: 9px 0; }
   figure img { max-height: 55mm; width: auto !important; margin: 0 auto; }
   figure canvas { max-height: 46mm; width: auto; margin: 0 auto; }
   .printonly { display: block; }
@@ -1456,26 +1438,25 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
   <figcaption><b>Human-in-the-loop verification workflow.</b> Three independent verifiers (32 Singular scripts, 112 FLINT Arb enclosures, and 8,656 lines of Lean&nbsp;4.33.1) prune 313 failed search branches before human audit.</figcaption>
 </figure>
 
-<div class="nasa-quotes">
-  <blockquote class="nasa-quote">
-    <p class="nasa-qbody">“Direct symbolic elimination hits a wall as soon as four bodies allow six mutual distances to trade off in complex space. Following those complex varieties out to singular collision boundaries gave Newton’s equations a clean place to rule out non-rigid branches.”</p>
-    <div class="nasa-qattr">
-      <strong class="nasa-qname"><a class="author-link" href="https://ayanmitra.com/" target="_blank" rel="noopener">Ayan Mitra, Ph.D.</a></strong>, <span class="nasa-qrole">NSF/DOE Rubin LSST DESC Pipeline Scientist &amp; CAPS Fellow, NCSA</span>
-    </div>
-  </blockquote>
-
-  <blockquote class="nasa-quote">
-    <p class="nasa-qbody">“When AI agents help construct a 31,514-line mathematical derivation, trustworthy verification has to come from executable artifacts. Kernel-checking the core mechanics and algebraic pillars in 8,656 lines of Lean&nbsp;4 while shipping deterministic symbolic and 160-bit interval scripts lets any researcher audit the proof independently.”</p>
-    <div class="nasa-qattr">
-      <strong class="nasa-qname"><a class="author-link" href="https://pcao3.web.engr.illinois.edu/" target="_blank" rel="noopener">Phuong M. Cao, Ph.D.</a></strong>, <span class="nasa-qrole">Research Scientist &amp; NSF Trusted CI Fellow, NCSA</span>
-    </div>
-  </blockquote>
+<div class="paper-quotes">
+  <figure>
+    <blockquote><p>“Direct symbolic elimination hits a wall as soon as four bodies allow six mutual distances to trade off in complex space. Following those complex varieties out to singular collision boundaries gave Newton’s equations a clean place to rule out non-rigid branches.”</p></blockquote>
+    <figcaption><a class="author-link" href="https://ayanmitra.com/" target="_blank" rel="noopener">Ayan Mitra, Ph.D.</a><span>NSF/DOE Rubin LSST DESC Pipeline Scientist &amp; CAPS Fellow, NCSA</span></figcaption>
+  </figure>
+  <figure>
+    <blockquote><p>“When AI agents help construct a 31,514-line mathematical derivation, trustworthy verification has to come from executable artifacts. Kernel-checking the core mechanics and algebraic pillars in 8,656 lines of Lean&nbsp;4 while shipping deterministic symbolic and 160-bit interval scripts lets any researcher audit the proof independently.”</p></blockquote>
+    <figcaption><a class="author-link" href="https://pcao3.web.engr.illinois.edu/" target="_blank" rel="noopener">Phuong M. Cao, Ph.D.</a><span>Research Scientist &amp; NSF Trusted CI Fellow, NCSA</span></figcaption>
+  </figure>
 </div>
 
-<div class="status">
-  <b>Verification status and peer-review boundary.</b> <a href="https://ayanmitra.com/" target="_blank" rel="noopener">Mitra</a> and <a href="https://pcao3.web.engr.illinois.edu/" target="_blank" rel="noopener">Cao</a> release this work openly as preprints on arXiv (<a href="https://arxiv.org/abs/2612.01111">arXiv:2612.01111</a>) <a class="cite-ref" href="#ref-1">[1]</a> and Hexagon Math (<a href="https://hexagonmath.org/2612.00496v2" target="_blank" rel="noopener">2612.00496v2</a>) <a class="cite-ref" href="#ref-2">[2]</a> for independent scrutiny by the mathematics community. All 51 checked theorems in the 8,656-line Lean&nbsp;4.33.1 library <a class="cite-ref" href="#ref-17">[17]</a> pass the type-correctness, completeness, axiom-footprint, and single-shot non-triviality checks of the Georgia Tech AIProver certificate harness (<code>lean/aiprover_harness.py</code>) <a class="cite-ref" href="#ref-19">[19]</a>. First, the Lean&nbsp;4 suite unconditionally verifies the Euclidean-to-complex reduction, similarity and body-permutation scaling, virial and Sundman bounds, weighted Jensen bounds, <i>K</i>&nbsp;=&nbsp;<i>I U</i><sup>2</sup>&nbsp;&ge;&nbsp;54, and global <b>R</b> gluing. Second, it kernel-checks Hilbert Nullstellensatz <i>d</i>&nbsp;&le;&nbsp;0 rigidity, global collinear rigidity for <i>n</i>&nbsp;&ge;&nbsp;2, square trajectory rigidity, the 14-vertex <i>d</i>&nbsp;=&nbsp;2 mass-equality and crossing-mechanics theorems, the five-stratum positive-mass classification and <i>d</i>&nbsp;=&nbsp;1 <i>r</i><sub>4</sub> sign contradiction, the 17-variable polynomial jet flow, and the uniform cutoff reduction (complemented by a 639-line SymLean <a class="cite-ref" href="#ref-20">[20]</a> in-kernel CAS/interval prototype in <code>symlean/</code> with 29 theorems). The remaining positive-dimension complex algebraic-geometric and 160-bit FLINT Arb eliminations appear as explicit Lean&nbsp;4 hypotheses (<code>FourBodyPositiveDimClosure</code>, <code>StratifiedFourBodyPositiveDimClosure</code>, and <code>FourBodyJetClosure</code>), backed by <code>manuscript/main.tex</code> and 144 replayable verification scripts.
+<div class="verification-note">
+  <p><em>Note on verification.</em> <a href="https://ayanmitra.com/" target="_blank" rel="noopener">Mitra</a> and <a href="https://pcao3.web.engr.illinois.edu/" target="_blank" rel="noopener">Cao</a> give the proposed proof in preprints on arXiv (<a href="https://arxiv.org/abs/2612.01111">arXiv:2612.01111</a>) <a class="cite-ref" href="#ref-1">[1]</a> and Hexagon Math (<a href="https://hexagonmath.org/2612.00496v2" target="_blank" rel="noopener">2612.00496v2</a>) <a class="cite-ref" href="#ref-2">[2]</a>.</p>
+  <p>All 51 checked theorems in the 8,656-line Lean&nbsp;4.33.1 library <a class="cite-ref" href="#ref-17">[17]</a> pass the type-correctness, completeness, axiom-footprint, and single-shot non-triviality checks of the Georgia Tech AIProver certificate harness (<code>lean/aiprover_harness.py</code>) <a class="cite-ref" href="#ref-19">[19]</a>.</p>
+  <p>The Lean&nbsp;4 library proves unconditionally the Euclidean-to-complex reduction, similarity and body-permutation scaling, virial and Sundman bounds, weighted Jensen bounds, <i>K</i>&nbsp;=&nbsp;<i>I U</i><sup>2</sup>&nbsp;&ge;&nbsp;54, and global <b>R</b> gluing. Its kernel also checks Hilbert Nullstellensatz <i>d</i>&nbsp;&le;&nbsp;0 rigidity, global collinear rigidity for <i>n</i>&nbsp;&ge;&nbsp;2, square trajectory rigidity, the 14-vertex <i>d</i>&nbsp;=&nbsp;2 mass-equality and crossing-mechanics theorems, the five-stratum positive-mass classification and <i>d</i>&nbsp;=&nbsp;1 <i>r</i><sub>4</sub> sign contradiction, the 17-variable polynomial jet flow, and the uniform cutoff reduction.</p>
+  <p>A 639-line SymLean <a class="cite-ref" href="#ref-20">[20]</a> in-kernel CAS/interval prototype in <code>symlean/</code> contains 29 theorems.</p>
+  <p>The remaining positive-dimension complex algebraic-geometric and 160-bit FLINT Arb eliminations appear as explicit Lean&nbsp;4 hypotheses (<code>FourBodyPositiveDimClosure</code>, <code>StratifiedFourBodyPositiveDimClosure</code>, and <code>FourBodyJetClosure</code>), backed by <code>manuscript/main.tex</code> and 144 replayable verification scripts.</p>
   <details class="verify-details noprint" id="verify">
-    <summary>Independent verification prompt &amp; downloads (Lean&nbsp;4, SymLean, Singular, Arb)</summary>
+    <summary>Verification materials and instructions (Lean&nbsp;4, SymLean, Singular, Arb)</summary>
     <div class="verify-inline">
       <div class="verify-bar">
         <span class="verify-bar-label">Verify it yourself · Copy &amp; paste into Claude Code, Codex, or Gemini CLI</span>
