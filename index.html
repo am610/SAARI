@@ -41,7 +41,7 @@
   --forest: #137547;
   --amber: #b87400;
   --sans: 'TeXGyreHeros', 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  --serif: 'TeXGyreHeros', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --serif: Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
@@ -159,10 +159,10 @@ pre code { background: transparent; border: 0; padding: 0; }
 }
 .crumbs span { margin: 0 8px; color: var(--line-strong); }
 h1 {
-  font-family: var(--sans);
-  font-size: clamp(32px, 4vw, 42px);
-  line-height: 1.18;
-  font-weight: 700;
+  font-family: var(--serif);
+  font-size: clamp(32px, 4vw, 43px);
+  line-height: 1.16;
+  font-weight: 600;
   letter-spacing: -0.015em;
   margin: 0 0 16px;
   max-width: 24em;
@@ -213,14 +213,12 @@ aside h2 {
   margin: 0 0 12px;
 }
 aside a {
-  display: flex;
-  align-items: center;
-  gap: 13px;
-  padding: 12px 0;
+  display: block;
+  padding: 9px 0;
   color: var(--ink);
   text-decoration: none;
-  font-size: 16.5px;
-  line-height: 1.38;
+  font-size: 14.5px;
+  line-height: 1.4;
   font-weight: 500;
 }
 aside > a,
@@ -276,13 +274,13 @@ aside a:hover svg { color: var(--accent); }
 .nutgraf a.cite-ref { font-style: normal; }
 p { margin: 0 0 16px; text-wrap: pretty; }
 main h2 {
-  font-family: var(--sans);
-  font-size: 1.75em;
+  font-family: var(--serif);
+  font-size: 1.65em;
   line-height: 1.25;
-  font-weight: 500;
+  font-weight: 600;
   color: #000000;
   border-bottom: 1px solid #cccccc;
-  padding-bottom: 4px;
+  padding-bottom: 5px;
   margin: 48px 0 16px;
   text-wrap: balance;
   scroll-margin-top: 80px;
@@ -349,38 +347,40 @@ figcaption b { color: var(--ink); font-weight: 600; }
 
 .timeline {
   list-style: none;
-  margin: 30px 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 8px 22px;
+  margin: 26px 0 32px;
+  padding: 0 0 0 18px;
+  border-left: 2px solid var(--line-strong);
+  display: block;
 }
 .timeline li {
-  border-top: 1px solid var(--line-strong);
-  padding: 12px 0 18px;
-  font-size: 14px;
-  line-height: 1.48;
+  border-top: 0;
+  border-bottom: 1px solid #eef0f3;
+  padding: 8px 0;
+  font-size: 14.5px;
+  line-height: 1.52;
   color: var(--soft);
 }
+.timeline li:last-child { border-bottom: 0; }
 .timeline b {
-  display: block;
+  display: inline-block;
+  min-width: 96px;
+  margin-right: 10px;
   font-family: var(--mono);
-  font-size: 18px;
+  font-size: 13px;
   line-height: 1.4;
   font-weight: 600;
   color: var(--ink);
-  margin-bottom: 4px;
   font-variant-numeric: tabular-nums;
 }
 .timeline li.now {
-  background: #f6f8fb;
+  background: transparent;
   border: 0;
-  border-top: 2.5px solid var(--navy);
+  border-bottom: 1px solid #eef0f3;
   border-radius: 0;
-  padding: 11px 12px 16px;
+  padding: 8px 0;
   color: var(--ink);
 }
-.timeline li.now b { color: var(--accent); }
+.timeline li.now b { color: var(--navy); }
 .timeline-note {
   font-size: 12px;
   line-height: 1.5;
@@ -444,12 +444,10 @@ figure.landscape-fig img { width: 100%; height: auto; border: 1px solid var(--li
 .cards { display: grid; gap: 16px; margin: 28px 0; }
 .cards.c2 { grid-template-columns: 1fr 1fr; }
 .card {
-  background: #ffffff;
+  background: transparent;
   border: 0;
-  border-top: 1px solid var(--line-strong);
-  border-bottom: 1px solid var(--line);
   border-radius: 0;
-  padding: 20px 16px;
+  padding: 8px 12px;
 }
 .card svg { width: 148px; height: 108px; margin: 0 auto 10px; display: block; }
 .card p { font-size: 14px; line-height: 1.5; color: var(--soft); margin: 0; }
@@ -1031,26 +1029,24 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
-  gap: 8px;
+  gap: 6px 14px;
   margin-top: 10px;
+  font-size: 13px;
 }
 .footer-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 14px;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.4);
-  color: #ffffff !important;
-  font-size: 12.8px;
-  font-weight: 500;
-  text-decoration: none !important;
-  transition: all 0.2s ease;
+  display: inline;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #d0d7de !important;
+  font-size: 13px;
+  font-weight: 400;
+  text-decoration: underline !important;
+  text-underline-offset: 2px;
 }
 .footer-pill:hover {
-  border-color: #FF5F05;
-  background: rgba(255, 95, 5, 0.16);
-  color: #ffffff !important;
+  color: #FF5F05 !important;
 }
 .footer-top-wrap { text-align: center; margin-top: 26px; }
 .back-to-top-btn {
@@ -1123,7 +1119,7 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
   .page { padding: 0 18px; }
   .saari blockquote { font-size: 17px; }
   .saari img { max-width: 380px; margin: 0 auto; }
-  .stats, .timeline, .quotes-grid { grid-template-columns: 1fr 1fr; }
+  .stats, .quotes-grid { grid-template-columns: 1fr 1fr; }
   .sieve-row { grid-template-columns: 106px minmax(0, 1fr); gap: 8px 16px; align-items: start; }
   .sieve-desc { grid-column: 1 / -1; padding-left: 23px; }
   .sieve-row:not(:last-child)::before { display: none; }
@@ -1135,7 +1131,7 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
   .footer-pills { justify-content: center; }
 }
 @media (max-width: 540px) {
-  .stats, .timeline, .quotes-grid { grid-template-columns: 1fr; }
+  .stats, .quotes-grid { grid-template-columns: 1fr; }
   .sieve-row { grid-template-columns: 1fr; gap: 8px; }
   .sieve-desc { padding-left: 0; }
 }
@@ -1429,13 +1425,9 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
   <figcaption><b>Human-in-the-loop verification workflow.</b> Three independent verifiers (32 Singular scripts, 112 FLINT Arb enclosures, and 8,656 lines of Lean&nbsp;4.33.1) prune 313 failed search branches before human audit.</figcaption>
 </figure>
 
-<figure class="noprint" id="verification-map">
-  <iframe class="map-embed" src="animations/saari_dependency_graph.html?v=compact-controls" title="Interactive map of manuscript sections and verification checks"></iframe>
-  <figcaption><b>Manuscript and verification dependency map (736 nodes, 1,186 edges).</b> Links the 56-section spine, 144 symbolic and ball-arithmetic verifiers, and 313 pruned search branches. <a href="animations/saari_dependency_graph.html?v=compact-controls">Open full screen ↗</a></figcaption>
-</figure>
-<figure class="printonly">
-  <img src="animations/proof_spine_sieve.svg" alt="Deductive spine and 736-node stratigraphic barcode of the proof.">
-  <figcaption><b>Research and verification map (print summary).</b> Deductive sieve and stratigraphic barcode across 736 manuscript sections and verification scripts.</figcaption>
+<figure id="verification-map">
+  <img loading="lazy" src="animations/proof_spine_sieve.svg" alt="Deductive spine and 736-node stratigraphic barcode of the proof.">
+  <figcaption><b>Manuscript and verification dependency map (736 nodes, 1,186 edges).</b> Links the 56-section spine, 144 symbolic and ball-arithmetic verifiers, and 313 pruned search branches. <a class="noprint" href="animations/saari_dependency_graph.html?v=compact-controls">Open interactive dependency map →</a></figcaption>
 </figure>
 
 <div class="nasa-quotes">
@@ -1683,33 +1675,15 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
   </main>
 
   <aside>
-    <h2>Project Dossier</h2>
+    <h2>Resources</h2>
     <div class="aside-group">
-      <a href="https://arxiv.org/abs/2612.01111">
-        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg>
-        arXiv Preprint (2612.01111)
-      </a>
-      <a href="https://hexagonmath.org/2612.00496v2" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24"><polygon points="12 2 20.66 7 20.66 17 12 22 3.34 17 3.34 7"/></svg>
-        Hexagon Math (2612.00496v2)
-      </a>
+      <a href="https://arxiv.org/abs/2612.01111">arXiv Preprint (2612.01111)</a>
+      <a href="https://hexagonmath.org/2612.00496v2" target="_blank" rel="noopener">Hexagon Math (2612.00496v2)</a>
     </div>
-    <a href="#spine">
-      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="5" rx="1"/><rect x="14" y="10" width="7" height="5" rx="1"/><rect x="14" y="17" width="7" height="4" rx="1"/><path d="M6.5 8v11h7.5M6.5 12.5H14"/></svg>
-      Proof Outline &amp; Lean Tree
-    </a>
-    <a href="deep-dive.html">
-      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></svg>
-      Technical Deep Dive
-    </a>
-    <a href="#verify">
-      <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-      Independent Agentic AI Verification
-    </a>
-    <a href="press-kit/index.html">
-      <svg viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19h14"/></svg>
-      Media &amp; Press Kit
-    </a>
+    <a href="#spine">Proof Outline &amp; Lean 4 Tree</a>
+    <a href="deep-dive.html">Technical Deep Dive</a>
+    <a href="#verify">Verification Prompt &amp; Code</a>
+    <a href="press-kit/index.html">Media &amp; Press Kit</a>
   </aside>
   </div>
 </div>
@@ -1761,23 +1735,11 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
         </div>
         <div class="footer-pills">
           <a class="footer-pill" href="https://ayanmitra.com/" rel="noopener" target="_blank">Ayan Mitra Website</a>
-          <a class="footer-pill" href="https://www.linkedin.com/in/ayan-mitra-supernova/" rel="noopener" target="_blank">
-            <svg fill="currentColor" height="13" viewBox="0 0 16 16" width="13"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854V1.146zm4.943 12.248V6.169H2.542v7.225h2.401zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248-.822 0-1.359.54-1.359 1.248 0 .694.521 1.248 1.327 1.248h.016zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016a5.54 5.54 0 0 1 .016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225h2.4z"/></svg>
-            Ayan Mitra LinkedIn
-          </a>
+          <a class="footer-pill" href="https://www.linkedin.com/in/ayan-mitra-supernova/" rel="noopener" target="_blank">Ayan Mitra LinkedIn</a>
           <a class="footer-pill" href="https://pcao3.web.engr.illinois.edu/" rel="noopener" target="_blank">Phuong Cao Website</a>
-          <a class="footer-pill" href="https://www.linkedin.com/in/phuong-m-cao/" rel="noopener" target="_blank">
-            <svg fill="currentColor" height="13" viewBox="0 0 16 16" width="13"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854V1.146zm4.943 12.248V6.169H2.542v7.225h2.401zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248-.822 0-1.359.54-1.359 1.248 0 .694.521 1.248 1.327 1.248h.016zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016a5.54 5.54 0 0 1 .016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225h2.4z"/></svg>
-            Phuong Cao LinkedIn
-          </a>
-          <a class="footer-pill" href="https://www.linkedin.com/company/cyber-physical-assurance-operations" rel="noopener" target="_blank">
-            <svg fill="currentColor" height="13" viewBox="0 0 16 16" width="13"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854V1.146zm4.943 12.248V6.169H2.542v7.225h2.401zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248-.822 0-1.359.54-1.359 1.248 0 .694.521 1.248 1.327 1.248h.016zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016a5.54 5.54 0 0 1 .016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225h2.4z"/></svg>
-            Cyber-physical Assurance &amp; Operations (CAO)
-          </a>
-          <a class="footer-pill" href="https://www.linkedin.com/company/ncsaatillinois" rel="noopener" target="_blank">
-            <svg fill="currentColor" height="13" viewBox="0 0 16 16" width="13"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854V1.146zm4.943 12.248V6.169H2.542v7.225h2.401zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248-.822 0-1.359.54-1.359 1.248 0 .694.521 1.248 1.327 1.248h.016zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016a5.54 5.54 0 0 1 .016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225h2.4z"/></svg>
-            NCSA LinkedIn
-          </a>
+          <a class="footer-pill" href="https://www.linkedin.com/in/phuong-m-cao/" rel="noopener" target="_blank">Phuong Cao LinkedIn</a>
+          <a class="footer-pill" href="https://www.linkedin.com/company/cyber-physical-assurance-operations" rel="noopener" target="_blank">CAO Lab</a>
+          <a class="footer-pill" href="https://www.linkedin.com/company/ncsaatillinois" rel="noopener" target="_blank">NCSA LinkedIn</a>
         </div>
       </div>
     </div>
@@ -1790,10 +1752,6 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
     </div>
   </div>
 </footer>
-
-<button aria-label="Back to top" id="floatingBackToTopBtn" data-scroll-top title="Back to top" type="button">
-  <svg fill="currentColor" height="18" viewBox="0 0 16 16" width="18"><path d="M8 12a.5.5 0 0 0 .5-.5V5.707l2.146 2.147a.5.5 0 0 0 .708-.708l-3-3a.5.5 0 0 0-.708 0l-3 3a.5.5 0 1 0 .708.708L7.5 5.707V11.5a.5.5 0 0 0 .5.5z" fill-rule="evenodd"/></svg>
-</button>
 
 <script>
 (() => {
