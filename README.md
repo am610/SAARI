@@ -1,7 +1,7 @@
 # The Impossible Dance
 
-**Saari’s conjecture for four bodies in the plane · Mitra + AI-assisted proof draft**
-*Ayan Mitra · University of Illinois Urbana-Champaign, IL, USA*
+**Saari’s conjecture for four bodies in the plane · Mitra, Cao + AI-assisted proof draft**
+*Ayan Mitra · Phuong M. Cao · University of Illinois Urbana-Champaign, IL, USA*
 
 Can four gravitating bodies keep the same moment of inertia while changing shape? This working manuscript gives a proof that every collision-free planar Newtonian four-body solution with constant center-of-mass inertia must rotate uniformly as a rigid configuration—covering every positive choice of the four masses.
 
@@ -89,6 +89,7 @@ The interactive [**proof dependency graph**](https://saariproject.web.illinois.e
 | [**Project webpage**](https://saariproject.web.illinois.edu/) | Full editorial walkthrough, Donald Saari's 1970 archival card, embedded animation, and interactive proof graph. |
 | [**Media & Press Kit**](press-kit/) | Full press release ([`PRESS_RELEASE.md`](press-kit/PRESS_RELEASE.md)), FAQ, researcher bios & high-res portraits of Dr. Ayan Mitra and Dr. Phuong M. Cao, 1080p videos, vector figures, and [press portal](press-kit/index.html). |
 | [**Manuscripts**](manuscript/) | Full all-mass manuscript, short equal-mass article, combined Overleaf source [`saari_equal_mass.tex`](saari_equal_mass.tex), and supplement. See [build instructions](manuscript/README.md). |
+| [**Equal-mass Lean checkpoint**](verification/lean/) | Independent Lean 4.19.0 proof sources, exact coefficient data and recorded verification status. |
 | [**Lean 4 Formalization**](lean/) | 8,656-line kernel-verified Lean 4 suite (`0 sorry`, Mathlib `v4.33.1`, AIProver certificate gate in [`lean/aiprover_harness.py`](lean/aiprover_harness.py)) unconditionally proving mechanics, similarity & body-permutation reductions, general $n$-body weighted Jensen & certified $16 < C$ near-equal bounds, exhaustive 5-stratum mass classification & $d = 1$ tie-window obstructions, equal-mass $d = 2$ half-harmonic crossing contradiction, persistent rank-one reduction, Nullstellensatz Zariski $d \le 0$ distance rigidity, global collinear rigidity, full square trajectory rigidity, and the 17-variable rotating-frame polynomial jet flow with equilibrium uniqueness, plus stratified local/global proof spines and the uniform jet cutoff ($14 \le N_* \le 2^{18}81^{17}$) modulo positive-dimension closure hypotheses. See [`lean/README.md`](lean/README.md). |
 | [**SymLean (`LeanPDE`) Verification**](symlean/) | Standalone `leanprover/lean4:v4.36.0` + [SymLean](https://leandojo.org/leanpde.html) kernel-certificate suite (`0 sorry`, `0` custom axioms, `0 native_decide`, 29 theorems) modeling in-kernel Gröbner/ideal eliminations (`cas`), degree-12/15/30 resultant root isolations, 3D parameter-box exclusions (`cega`, `interval`), and sharded 96-bit `GridBall` mesh verifiers (`cert_shard` + `cert_aggregate`). See [`symlean/README.md`](symlean/README.md). |
 | [**Verification**](verification/) | 112 exact Python, Singular, and Arb checks, input certificates, and [detailed research notes](verification/research-notes.md). |

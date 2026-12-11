@@ -1,0 +1,13 @@
+import SaariVerification.FiniteTriangleIndependentScale1Angle4JetHighRow4
+import SaariVerification.FiniteTriangleIndependentScale1Angle4JetHighRow5
+import SaariVerification.FiniteTriangleIndependentScale1Angle4JetHighRow6
+
+namespace SaariVerification.IndependentPhysicalShape.IntegerGrid.Scale1Angle4
+open TriangleJetCoefficients
+noncomputable section
+set_option maxRecDepth 1000000
+set_option maxHeartbeats 0
+
+def highTable : Array (Row Frac) := table ++ #[row4,row5,row6]
+end
+end SaariVerification.IndependentPhysicalShape.IntegerGrid.Scale1Angle4
