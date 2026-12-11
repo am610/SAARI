@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 612" width="960" height="612" role="img" aria-labelledby="plot-title plot-desc">
   <title id="plot-title">Four-Body Celestial Mechanics Positioning Map: Machine Verification vs. Dynamical Generality</title>
-  <desc id="plot-desc">2D scatter plot comparing Mitra and Cao (Dec. 2026) against prior Saari and four-body milestones along Machine and Formal Verification Depth on the horizontal axis and Dynamical and Mass Generality on the vertical axis.</desc>
+  <desc id="plot-desc">2D scatter plot comparing Mitra and Cao (Dec. 2026) against prior Saari and four-body milestones along Machine and Formal Verification Depth on the horizontal axis and Dynamical and Mass Generality on the vertical axis. This work appears twice: the planar four-body theorem for all positive masses, supported by a replayable computer-algebra suite and conditional Lean 4 reductions, and its four-equal-mass case, which is fully proved in Lean 4.</desc>
   <defs>
     <style>
       text { font-family: 'TeXGyreHeros', 'Helvetica Neue', Helvetica, Arial, sans-serif; }
@@ -41,7 +41,7 @@
   <rect class="plot-area" x="242" y="82" width="696" height="406" rx="6"/>
 
   <!-- Soft highlight quadrant (top-right: Unrestricted N=4 + Formal/Machine verified) -->
-  <rect x="652" y="82" width="286" height="162" fill="#eaf1fc" opacity="0.68"/>
+  <rect x="652" y="82" width="286" height="186" fill="#eaf1fc" opacity="0.68"/>
   <text class="zone-lbl" x="795" y="103" text-anchor="middle">Formalized N = 4 Frontier</text>
 
   <!-- Open horizon band at very top -->
@@ -94,11 +94,11 @@
     <text class="tick-bold" x="652" y="510">Replayable Suite</text>
     <text class="tick" x="652" y="527">144 CAS + Arb</text>
 
-    <text class="tick-bold" x="798" y="510">Lean 4</text>
-    <text class="tick" x="798" y="527">157,627 L</text>
+    <text class="tick-bold" x="798" y="510">Partial Lean 4</text>
+    <text class="tick" x="798" y="527">reductions</text>
 
-    <text class="tick-bold" x="908" y="510">100% Lean</text>
-    <text class="tick" x="908" y="527">(next goal)</text>
+    <text class="tick-bold" x="908" y="510">Full Lean 4</text>
+    <text class="tick" x="908" y="527">no hypotheses</text>
   </g>
 
   <!-- X-axis main label -->
@@ -137,17 +137,24 @@
   <text class="pt-sub" x="468" y="280" text-anchor="end">Saari N = 3 (all mᵢ &gt; 0, CAS/BKK)</text>
 
   <!-- Dashed progression arrow sweeping cleanly through open middle space -->
-  <path d="M 493 266 C 600 264, 714 246, 785 200" fill="none" stroke="#1d5bbf" stroke-width="1.8" stroke-dasharray="5 4" opacity="0.62" marker-end="url(#arrow-blue)"/>
+  <path d="M 493 266 C 540 215, 640 196, 776 192" fill="none" stroke="#1d5bbf" stroke-width="1.8" stroke-dasharray="5 4" opacity="0.62" marker-end="url(#arrow-blue)"/>
 
-  <!-- 7. Mitra & Cao (Dec. 2026, this work) -->
+  <!-- 7. Mitra & Cao (Dec. 2026, this work): all positive masses -->
   <circle cx="798" cy="186" r="19" fill="#1d5bbf" opacity="0.16"/>
   <circle cx="798" cy="186" r="10.5" fill="#1d5bbf" stroke="#ffffff" stroke-width="2.5"/>
   <text class="pt-ours" x="772" y="148" text-anchor="end">Mitra &amp; Cao (Dec. 2026, this work)</text>
   <text class="pt-ours-sub" x="772" y="166" text-anchor="end">Planar N = 4, all mᵢ &gt; 0 + jet cutoff</text>
-  <text class="pt-sub" x="772" y="184" text-anchor="end">157,627 L Lean 4 · 144 CAS/Arb</text>
+  <text class="pt-sub" x="772" y="184" text-anchor="end">144 CAS/Arb · Lean 4 reductions (conditional)</text>
 
-  <!-- Small dashed arrow to 100% end-to-end Lean milestone -->
+  <!-- Small dashed arrow: full Lean proof for all masses is the next goal -->
   <line x1="818" y1="186" x2="898" y2="186" stroke="#1d5bbf" stroke-width="1.5" stroke-dasharray="3 3" opacity="0.72" marker-end="url(#arrow-blue)"/>
+  <text class="frontier-lbl" x="858" y="176" text-anchor="middle">next goal</text>
+
+  <!-- 8. Mitra & Cao (Dec. 2026, this work): four equal masses, fully proved in Lean 4 -->
+  <circle cx="908" cy="228" r="16" fill="#1d5bbf" opacity="0.16"/>
+  <circle cx="908" cy="228" r="9" fill="#1d5bbf" stroke="#ffffff" stroke-width="2.5"/>
+  <text class="pt-ours-sub" x="890" y="224" text-anchor="end">Planar N = 4, equal masses (this work)</text>
+  <text class="pt-sub" x="890" y="241" text-anchor="end">Complete Lean 4 proof · 157,627 L</text>
 
   <!-- Clean 2x2 Legend at bottom -->
   <g transform="translate(242, 582)">
