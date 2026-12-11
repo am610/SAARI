@@ -51,7 +51,7 @@ Welcome to the official open-access media and press kit for ***The Impossible Da
 | [`animations/saari_equal_mass.webm`](animations/saari_equal_mass.webm) | VP9 WebM version of the classic 1080p scientific animation | VP9 WebM · `1920 × 1080` · 1m 32s | 3.0 MB |
 | [`animations/saari_equal_mass_poster.png`](animations/saari_equal_mass_poster.png) | High-resolution 1080p still frame / video poster (classic edition) | PNG · `1920 × 1080` px | 144 KB |
 | [`animations/saari_equal_mass_diagnostics.json`](animations/saari_equal_mass_diagnostics.json) | Numerical conservation & step-refinement certificate for the rendered orbital trajectories | JSON | 775 B |
-| [`animations/saari_dependency_graph.html`](animations/saari_dependency_graph.html) | Interactive bioluminescent proof dependency graph (`736` manuscript & verifier nodes, `56` spine sections, `1,186` edges; includes built-in 4K PNG export button) | Standalone HTML5 Canvas | 390 KB |
+| [`animations/saari_dependency_graph.html`](animations/saari_dependency_graph.html) | Interactive bioluminescent proof dependency graph (`744` manuscript & verifier nodes, `73` spine sections, `1,226` edges; includes built-in 4K PNG export button) | Standalone HTML5 Canvas | 390 KB |
 
 ### 4. Sci-Fi & Textbook Pure-Math Proof Illustrations (`figures/`)
 

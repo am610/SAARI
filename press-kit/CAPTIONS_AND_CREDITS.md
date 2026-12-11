@@ -53,8 +53,8 @@ All assets listed below are stored locally inside [`press-kit/`](.) for immediat
 - **Credit:** Ayan Mitra & Phuong M. Cao / NCSA, University of Illinois Urbana-Champaign.
 
 ### [`animations/saari_dependency_graph.html`](animations/saari_dependency_graph.html) — Interactive Proof Dependency Graph
-- **Specs:** Standalone HTML5 interactive canvas (`736` nodes, `56` spine sections, `1,186` directed edges; built-in 4K PNG export button in top-right toolbar)
-- **Ready-to-Publish Caption:** Interactive dependency map of *The Impossible Dance* generated directly from the LaTeX manuscript and 112 verification scripts. The bright white-magenta trunk traces the 56-section main proof spine; violet filaments represent supporting lemmas and symbolic/interval verifiers; faint gray background nodes show the ~40% of exploratory derivations traversed during human–AI discovery that were ultimately pruned from the final theorem.
+- **Specs:** Standalone HTML5 interactive canvas (`744` nodes, `73` spine sections, `1,226` directed edges; built-in 4K PNG export button in top-right toolbar)
+- **Ready-to-Publish Caption:** Interactive dependency map of *The Impossible Dance* generated directly from the LaTeX manuscript and 112 verification scripts. The bright white-magenta trunk traces the 73-section main proof spine; violet filaments represent supporting lemmas and symbolic/interval verifiers; faint gray background nodes show the ~40% of exploratory derivations traversed during human–AI discovery that were ultimately pruned from the final theorem.
 - **Credit:** Ayan Mitra et al. / NCSA, University of Illinois Urbana-Champaign.
 
 ---

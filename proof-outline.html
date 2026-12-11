@@ -912,20 +912,9 @@ html.embed .side { height: 100%; max-height: none; }
     const mods = DATA.lean_modules;
     const stmtMod = mods.find(m => m.file.endsWith("Definitions.lean"));
     const spineMod = mods.find(m => m.file.endsWith("Spine.lean"));
-    const heroStmt = [
-      "-- lean/Saari/Definitions.lean & lean/Saari/Spine.lean",
-      "def SaariConjecturePlanarGlobal (n : ℕ) : Prop :=",
-      "  ∀ (G : ℝ) (m : Fin n → ℝ) (q v : ℝ → Fin n → Plane),",
-      "    IsNewtonianSolutionGlobal G m q v → HasConstantMomentOfInertiaGlobal m q →",
-      "    IsRelativeEquilibriumGlobal m q v",
-      "",
-      "theorem saari_planar_four_body_global_of_positive_dim",
-      "    (hPos : FourBodyPositiveDimClosure) : SaariConjecturePlanarGlobal 4",
-      "",
-      "theorem saari_uniform_jet_cutoff_of_positive_dim",
-      "    (hPos : FourBodyPositiveDimClosure) (hJet : FourBodyJetClosure) :",
-      "    SaariUniformJetCutoffFourBody"
-    ].join("\n");
+    const hero = DATA.lean_hero;
+    const heroHTML = hero ? ["proved", "conditional"].map(k =>
+      `<h4 class="lh">${esc(hero[k].title)} <span>${esc(hero[k].note)}</span></h4><pre class="lean">${hl(hero[k].code, false, "")}</pre>`).join("") : "";
 
     const activeMods = curLeanMod === "all" ? mods : mods.filter(m => m.file === curLeanMod);
     const combinedLines = [];
@@ -938,7 +927,7 @@ html.embed .side { height: 100%; max-height: none; }
       mls.forEach(ln => {
         const idx = combinedLines.length;
         combinedLines.push(ln);
-        const match = ln.match(/^(?:noncomputable\s+)?(?:private\s+|protected\s+)?(?:theorem|lemma|def|abbrev|structure)\s+([^\s(:{\[]+)/);
+        const match = ln.match(/^(?:@\[[^\]]*\]\s*)?(?:noncomputable\s+)?(?:private\s+|protected\s+)?(?:theorem|lemma|def|abbrev|structure)\s+([^\s(:{\[]+)/);
         if (match && !proofIndex.has(match[1])) {
           proofIndex.set(match[1], idx);
           const short = match[1].split(".").pop();
@@ -952,7 +941,7 @@ html.embed .side { height: 100%; max-height: none; }
       mods.map(m => `<option value="${esc(m.file)}"${curLeanMod === m.file ? " selected" : ""}>${esc(m.module)} (${m.lines} lines)</option>`).join("");
     const jumpOpts = [...proofIndex.keys()].filter(k => !k.includes(".") || proofIndex.size < 300).map(k => `<option value="${esc(k)}">${esc(k)}</option>`).join("");
 
-    box.innerHTML = `<h4 class="lh">The statement</h4><pre class="lean">${hl(heroStmt, false, "")}</pre>
+    box.innerHTML = `${heroHTML}
       <h4 class="lh">Modules of the Lean 4 suite embedded here <span>19,310 lines in 26 files · 647 declarations · 0 sorry · full suite 157,627 lines in 327 modules</span></h4>
       <div class="proof-bar">
         <label class="mono" for="modPick">File</label>
@@ -981,6 +970,30 @@ html.embed .side { height: 100%; max-height: none; }
 
     $("#modPick").addEventListener("change", e => { curLeanMod = e.target.value; renderLeanTab(); });
     $("#jump").addEventListener("change", e => { if (e.target.value) findInProof(e.target.value); });
+  }
+
+  /* "Find in the full proof" control: a declaration is looked up in the embedded modules; a
+     group summary node opens its first module if embedded, otherwise links to GitHub. */
+  function findCtl(n, attr) {
+    if (n.engine !== "lean" || n.id === "blueprint:root" || n.id === "lean:root") return "";
+    if (n.decl_kind === "group") {
+      if (n.first_module && modLines.has(n.first_module)) return `<button type="button" class="btn" ${attr}>Open the first module</button>`;
+      const tip = `summary node: ${fmt(n.n_modules)} module${n.n_modules === 1 ? "" : "s"}, ${fmt(n.lines)} lines; browse on GitHub`;
+      return `<button type="button" class="btn" disabled title="${esc(tip)}">Sources not embedded</button>` +
+        (n.github ? `<a class="btn" href="${esc(n.github)}" target="_blank" rel="noopener" title="${esc(tip)}">Browse on GitHub</a>` : "");
+    }
+    return `<button type="button" class="btn" ${attr}>Find in the full proof</button>`;
+  }
+  function findNode(n) {
+    if (!n) return;
+    if (n.decl_kind !== "group") return findInProof(n.name);
+    if (!n.first_module || !modLines.has(n.first_module)) return;
+    if (EMBED) { window.open("proof-outline.html#lean", "_blank", "noopener"); return; }
+    closeCode();
+    curLeanMod = n.first_module;
+    renderLeanTab();
+    setSTab("lean");
+    $("#sLean").scrollIntoView({ block: "start", behavior: reduced() ? "auto" : "smooth" });
   }
 
   let pendingFind = null;
@@ -1032,7 +1045,6 @@ html.embed .side { height: 100%; max-height: none; }
     const body = bodyLinesOf(n);
     const kindWord = n.kind === "leaf" ? "Proof" : "Sketch";
     const kicker = n === S.dag.root ? "Root theorem" : n.depth === 1 ? `Pillar ${n.br + 1} of ${S.dag.root.tk.length}` : "Lemma";
-    const canFindLean = n.engine === "lean" && n.id !== "blueprint:root" && n.id !== "lean:root";
 
     $("#side").innerHTML = `
       <div class="kicker">${kicker}</div>
@@ -1045,7 +1057,7 @@ html.embed .side { height: 100%; max-height: none; }
       <div class="peek-code"><pre class="lean">${hl(body.slice(0, 9).join("\n"), true, n.name)}</pre></div>
       <div class="side-act">
         <button type="button" class="btn primary" id="readCode">Read the full code</button>
-        ${canFindLean ? `<button type="button" class="btn" id="findProof">Find in the full proof</button>` : ""}
+        ${findCtl(n, 'id="findProof"')}
       </div>
       <h5>Numbers</h5>
       <dl class="kv">
@@ -1062,7 +1074,7 @@ html.embed .side { height: 100%; max-height: none; }
 
   $("#side").addEventListener("click", e => {
     if (e.target.closest("#readCode")) return openCode(S.sel);
-    if (e.target.closest("#findProof")) return findInProof(S.sel.name);
+    if (e.target.closest("#findProof")) return findNode(S.sel);
     const b = e.target.closest("[data-n]");
     if (b) select(nodeAt(b.dataset.n));
   });
@@ -1073,10 +1085,9 @@ html.embed .side { height: 100%; max-height: none; }
     const v = $("#cview");
     cview.open = true;
     v.hidden = false;
-    const canFindLean = n.engine === "lean" && n.id !== "blueprint:root" && n.id !== "lean:root";
     $("#cvHead").innerHTML = `<div class="cv-t"><span class="kicker">${n.kind === "leaf" ? "Proof" : "Sketch"} · ${fmt(codeOf(n).split("\n").length)} lines · ${esc(n.file || "")}</span><span class="nm">${esc(n.name)}</span></div>
       <div class="cv-b">${badges(n)}</div>
-      <div class="cv-a">${canFindLean ? '<button type="button" class="btn" data-cv="find">Find in the full proof</button>' : ""}<button type="button" class="btn" data-cv="copy">Copy</button><button type="button" class="drawer-x" data-cv="close" aria-label="Close code">×</button></div>`;
+      <div class="cv-a">${findCtl(n, 'data-cv="find"')}<button type="button" class="btn" data-cv="copy">Copy</button><button type="button" class="drawer-x" data-cv="close" aria-label="Close code">×</button></div>`;
     $("#cvBody").innerHTML = numbered(codeOf(n), n.name);
     $("#cvBody").scrollTop = 0;
   }
@@ -1084,7 +1095,7 @@ html.embed .side { height: 100%; max-height: none; }
   $("#cview").addEventListener("click", async e => {
     const b = e.target.closest("[data-cv]");
     if (b && b.dataset.cv === "close") return closeCode();
-    if (b && b.dataset.cv === "find") return findInProof(S.sel.name);
+    if (b && b.dataset.cv === "find") return findNode(S.sel);
     if (b && b.dataset.cv === "copy") {
       try { await navigator.clipboard.writeText(codeOf(S.sel)); b.textContent = "Copied"; } catch (err) { b.textContent = "Copy failed"; }
       setTimeout(() => b.textContent = "Copy", 1400);

@@ -12,7 +12,7 @@
 | **Equal-mass false-lead order** | **7 zero derivatives** ($I^{(8)}(0) > 0$) | Certified in `central_triangle_reversing_certificate.json` and animated in 1080p |
 | **Open-source verifier scripts** | **112 scripts** (`20,187` lines of code) | SymPy, FLINT/Arb (160–1,024 bit), Singular (`61/61` unit tests across `10` test suites) |
 | **Largest exact resultant degree** | **Degree `3,412`** over $\mathbb{Q}[A]/(P)$ (`deg 12`) | Reconstructed across `123` split primes (`7,258` CRT bits) + mod-`113` cross-check |
-| **Proof dependency graph** | **`736` nodes · `56` spine sections · `1,186` edges** | Extracted automatically via `animations/extract_proof_graph.py` |
+| **Proof dependency graph** | **`744` nodes · `73` spine sections · `1,226` edges** | Extracted automatically via `animations/extract_proof_graph.py` |
 | **Lean 4 formalization** | **`157,627` lines · `327` modules · `0 sorry` · `0` custom axioms** | `leanprover/lean4:v4.35.0` + Mathlib `v4.35.0` (`lean/`); proves the four-equal-mass theorem with no hypothesis |
 
 ---
@@ -51,7 +51,7 @@ For four *equal* masses starting from an equilateral triangle with a fourth mass
 2. **Right:** A certified "false lead" whose initial velocities cancel the first **7** derivatives of $I(t)$. For a remarkably long initial arc, the four bodies visibly deform while $I(t)$ appears flat—until the certified positive **8th** derivative ($I^{(8)}(0) > 0$) bends the inertia curve upward.
 
 ### 6. How were AI agents used, and why shouldn't readers worry about "AI hallucinations"?
-Large language model agents were used as high-throughput mathematical collaborators to explore candidate algebraic eliminations, coordinate systems, and case splits (40% of which turned out to be exploratory dead ends documented openly in the 736-node dependency graph). Crucially, **no computational step relies on trusting an LLM’s prose or floating-point guesswork**:
+Large language model agents were used as high-throughput mathematical collaborators to explore candidate algebraic eliminations, coordinate systems, and case splits (40% of which turned out to be exploratory dead ends documented openly in the 744-node dependency graph). Crucially, **no computational step relies on trusting an LLM’s prose or floating-point guesswork**:
 - Symbolic eliminations are replayed deterministically in SymPy, FLINT (`fmpz_mpoly` / `nmod_poly`), and Singular over exact number fields.
 - Numerical root exclusions use outward-rounded 160-to-1,024-bit FLINT/Arb interval ball arithmetic (which tracks rigorous mathematical error bounds at every operation).
 - Foundational mechanics, $d = 0$ mutual-distance rigidity for all $n \ge 2$, selected $d = 1, 2, 3$ algebraic obstructions, and the top-level proof reduction are compiled inside the **Lean 4 theorem prover** (`0 sorry`, `0` custom axioms); the case of four equal masses is proved in Lean 4 in full.

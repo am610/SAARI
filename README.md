@@ -13,7 +13,7 @@ https://github.com/user-attachments/assets/7ea2a574-f1d5-489e-a216-2fd5a0910bd3
 
 | Open since | Manuscript | Verifiers | Lean 4 Core | Proof graph |
 | --- | --- | --- | --- | --- |
-| **56 years** (1969/1970) | **31,514** lines (`manuscript/main.tex`) | **112** Python, Singular & Arb scripts | **157,627** lines, 327 modules (no `sorry`, no custom axioms): four-equal-mass theorem proved | **56** core spine / **736** total nodes |
+| **56 years** (1969/1970) | **31,514** lines (`manuscript/main.tex`) | **112** Python, Singular & Arb scripts | **157,627** lines, 327 modules (no `sorry`, no custom axioms): four-equal-mass theorem proved | **73** core spine / **744** total nodes |
 
 ## The question & 56-year timeline
 
@@ -47,7 +47,7 @@ The manuscript also proves that vanishing of a uniform finite number $N_*$ of in
 
 ## Key visuals & proof graph
 
-The interactive [**proof dependency graph**](https://saariproject.web.illinois.edu/animations/saari_dependency_graph.html) maps **736** nodes and **1,186** edges from the full manuscript and verification code. The core proof has **56** sections. Four figures from the exact arithmetic and interval certificates are shown below. [Verification files](verification/)
+The interactive [**proof dependency graph**](https://saariproject.web.illinois.edu/animations/saari_dependency_graph.html) maps **744** nodes and **1,226** edges from the full manuscript and verification code. The core proof has **56** sections. Four figures from the exact arithmetic and interval certificates are shown below. [Verification files](verification/)
 
 <table>
   <tr>

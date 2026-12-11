@@ -23,7 +23,8 @@ Output (`window.SAARI_OUTLINE_DATA`):
    headers, because proof_graph.json may be older than main.tex.
 3. `lean_modules`: full source of the root module and of every parsed module, for the
    Lean viewer.
-4. `meta`: the measured counts.
+4. `meta`: the measured counts. 5. `lean_hero`: the headline of the Lean viewer (real text
+   of the equal-mass theorem and its unfolded statement, then the conditional reductions).
 """
 
 from __future__ import annotations
@@ -161,6 +162,8 @@ EQUAL_MASS_ASSEMBLY = [
     "equal_mass_no_dim_two",
     "equal_mass_no_dim_one",
 ]
+
+GITHUB_TREE = "https://github.com/am610/SAARI/tree/main"
 
 DECL_RE = re.compile(
     r"^(?:@\[[^\]]*\]\s*)?(?:noncomputable\s+)?(?:private\s+|protected\s+)?(theorem|lemma|def|abbrev|structure)\s+([^\s(:{\[⦃]+)"
@@ -671,6 +674,8 @@ def measure_cert_groups(decls: list[dict], lean_children: list[list[int]]) -> li
             "lines": g["lines"],
             "n_modules": len(stems),
             "n_decls": g["n_decls"],
+            "first_module": f"{rel_dir}{g['members'][0].name}",
+            "github": f"{GITHUB_TREE}/{rel_dir.rstrip('/')}",
             "doc": (
                 f"Summary node for {len(stems)} {mod_word} of {rel_dir} ({fmt_int(g['lines'])} lines, "
                 f"{fmt_int(g['n_decls'])} declarations): {g['content']}. {how}"
@@ -698,6 +703,8 @@ def lean_item_node(d: dict, children: list[int]) -> dict:
             "end_line": 0,
             "lines": d["lines"],
             "n_modules": d["n_modules"],
+            "first_module": d["first_module"],
+            "github": d["github"],
             "statement": d["statement"],
             "aux": False,
             "children": children,
@@ -717,6 +724,43 @@ def lean_item_node(d: dict, children: list[int]) -> dict:
         "stmt_lines": d["stmt_lines"],
         "aux": False,
         "children": children,
+    }
+
+
+def build_lean_hero(decls: list[dict]) -> dict:
+    """Headline of the Lean tab, assembled from real source text: the theorem proved with no
+    hypothesis (with its unfolded statement), then the conditional all-masses reductions."""
+    by_name = {d["name"]: d for d in decls}
+
+    def need(nm: str) -> dict:
+        if nm not in by_name:
+            raise SystemExit(f"headline declaration {nm} not found in the parsed Lean modules")
+        return by_name[nm]
+
+    def stmt_of(d: dict) -> str:
+        return re.sub(r"\s*:=(\s*by)?\s*$", "", "\n".join(d["code"].splitlines()[: d["stmt_lines"]]))
+
+    thm = need(EQUAL_MASS_ROOT)
+    dfn = need("SaariPlanarFourEqualMass")
+    cond = [need(nm) for nm in (
+        "saari_planar_four_body_of_stratified_closure",
+        "saari_planar_four_body_global_of_positive_dim",
+        "saari_uniform_jet_cutoff_of_positive_dim",
+    )]
+    return {
+        "proved": {
+            "title": "The theorem proved in Lean",
+            "note": "Saari.saari_planar_four_equal_mass · four equal masses · no hypothesis",
+            "code": (
+                f"-- {thm['file']}:{thm['start_line']}\n{thm['code']}\n\n"
+                f"-- {dfn['file']}:{dfn['start_line']} (the statement, unfolded)\n{dfn['code']}"
+            ),
+        },
+        "conditional": {
+            "title": "Arbitrary masses: conditional reductions only",
+            "note": "each takes a hypothesis structure that Lean does not prove",
+            "code": "\n\n".join(f"-- {d['file']}:{d['start_line']}\n{stmt_of(d)}" for d in cond),
+        },
     }
 
 
@@ -973,7 +1017,7 @@ def build_unified_blueprint_dag(decls: list[dict], lean_children: list[list[int]
         (
             "dim_zero_distance_rigidity",
             "∀ (n : ℕ), 2 ≤ n → sqDistZariskiDim n q a b ≤ 0 → IsRelativeEquilibrium m q v a b",
-            "Unconditional in Lean 4 (0 sorry): Hilbert's Nullstellensatz + Noetherian minimal primes + connectedness of (a,b) force constant mutual distances r_ij(t) ≡ r_ij, locking inner products via weighted Lagrange identities and saturating J = K.",
+            "Blueprint pillar whose content is proved in Lean for all n ≥ 2 (sqDistZariskiDim_le_zero_imp_constant_distances, relativeEquilibrium_of_constant_distances; see the child nodes): Hilbert's Nullstellensatz + Noetherian minimal primes + connectedness of (a,b) force constant mutual distances r_ij(t) ≡ r_ij, locking inner products via weighted Lagrange identities and saturating J = K.",
             "lean/Saari/DimensionZero.lean + lean/Saari/Spine.lean",
         ),
         (
@@ -1066,7 +1110,8 @@ def build_unified_blueprint_dag(decls: list[dict], lean_children: list[list[int]
             "name": pname,
             "prop": pprop,
             "doc": pdoc,
-            "engine": "lean" if idx_p == 2 else "spine",
+            # Pillars are blueprint nodes, not Lean declarations; their Lean children carry the Lean tag.
+            "engine": "spine",
             "decl_kind": "pillar",
             "file": pfile,
             "start_line": 1,
@@ -1135,20 +1180,50 @@ def build_unified_blueprint_dag(decls: list[dict], lean_children: list[list[int]
 
     # Classify each manuscript tex_* node into one of the 8 pillars (1..8) by its position in manuscript/main.tex,
     # then inherit pillar for Python / Singular verifiers from the manuscript sections that invoke them!
+    # The strata are intervals of main.tex delimited by section headers. Each boundary is the
+    # first header of a stratum, named by its label or by (kind, title), so that the
+    # classification follows the manuscript when lines are inserted.
+    PILLAR_ANCHORS = {
+        "cutoff_intro": ("tex_paragraph", "Corollary. A uniform derivative test."),
+        "square": "sec:square",
+        "rect68": ("tex_section", "Exclusion at a rectangle with sides 6 and 8"),
+        "equal_central": "sec:equal-central",
+        "adjacent_boundary": "sec:higher-dimensional-adjacent-boundary",
+        "bounded_infinity_surface": "sec:no-single-bounded-infinity-surface",
+        "dim_three": "sec:no-dimension-three",
+        "unequal_degree_bound": "sec:unequal-curve-degree-bound",
+        "degree_sixteen_surface": "sec:no-degree-sixteen-surface",
+        "count_poles": "sec:count-poles-infinity",
+        "unequal_index_degree": "sec:unequal-index-degree",
+        "repeated_poles": "sec:repeated-complementary-poles",
+        "extremal_infinity": "sec:extremal-infinity-zero-orders",
+        "isolated_binary": "sec:isolated-binary",
+        "gram_flow": "sec:gram-flow",
+    }
+    A: dict[str, int] = {}
+    for aname, akey in PILLAR_ANCHORS.items():
+        if isinstance(akey, str):
+            hits = [n for n in raw_nodes if n["id"] == akey]
+        else:
+            hits = [n for n in raw_nodes if n["kind"] == akey[0] and n["title"] == akey[1]]
+        if len(hits) != 1:
+            raise SystemExit(f"pillar anchor {akey!r}: {len(hits)} matching nodes in proof_graph.json")
+        A[aname] = hits[0]["start_line"]
+
     def classify_tex_pillar(n: dict) -> int:
         s = n.get("start_line", 0)
         nid = n["id"]
-        if "jet" in nid or "inertia-order" in nid or "witness" in nid or s >= 29660 or (98 <= s <= 244):
+        if "jet" in nid or "inertia-order" in nid or "witness" in nid or s >= A["gram_flow"] or (A["cutoff_intro"] <= s < A["square"]):
             return 8
-        if (2855 <= s <= 3302) or (4370 <= s <= 4545) or "dimension-three" in nid:
+        if (A["adjacent_boundary"] <= s < A["bounded_infinity_surface"]) or (A["dim_three"] <= s < A["unequal_degree_bound"]) or "dimension-three" in nid:
             return 3
-        if 2670 <= s <= 4880:
+        if A["adjacent_boundary"] <= s < A["degree_sixteen_surface"]:
             return 4
-        if (12540 <= s < 15001) or (9911 <= s < 12540) or (27480 <= s < 28465):
+        if (A["count_poles"] <= s < A["unequal_index_degree"]) or (A["extremal_infinity"] <= s < A["isolated_binary"]):
             return 6
-        if (15001 <= s < 20241) or (28465 <= s < 29660):
+        if (A["unequal_index_degree"] <= s < A["repeated_poles"]) or (A["isolated_binary"] <= s < A["gram_flow"]):
             return 7
-        if (4881 <= s < 9911) or (20241 <= s < 27480) or (390 <= s < 1633):
+        if (A["degree_sixteen_surface"] <= s < A["count_poles"]) or (A["repeated_poles"] <= s < A["extremal_infinity"]) or (A["rect68"] <= s < A["equal_central"]):
             return 5
         return 1
 
@@ -1455,6 +1530,7 @@ def main() -> None:
 
     payload = {
         "meta": meta,
+        "lean_hero": build_lean_hero(lean_decls),
         "blueprint_dag": blueprint_dag,
         "lean_dag": lean_dag,
         "lean_modules": lean_modules,
