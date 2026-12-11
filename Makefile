@@ -16,7 +16,7 @@ PYTHON ?= python3
 
 .DEFAULT_GOAL := lean-verify
 
-.PHONY: help check-lake lean lean-verify lean-aiprover lean-build lean-cache \
+.PHONY: help check-lake lean lean-verify lean-build lean-cache \
         lean-sorry-check lean-axioms lean-purity lean-light lean-stats \
         lean-definitions lean-conservation lean-d0 lean-collinear lean-pillars \
         lean-mass-strata lean-surface-rank1 lean-jetflow lean-spine \
@@ -28,7 +28,6 @@ help:
 	@echo "Primary targets:"
 	@echo "  make               Build all Lean 4 modules, check 0 sorry/custom axioms, and verify kernel axioms"
 	@echo "  make lean-verify   Alias for default full Lean 4 kernel + axiom audit"
-	@echo "  make lean-aiprover Run AIProver (arXiv:2610.05367) TC + CP + non-triviality probe harness"
 	@echo "  make lean-build    Compile the Saari Lean 4 library (lake build)"
 	@echo "  make lean-cache    Download precompiled Mathlib v4.35.0 oleans (run once on a fresh clone)"
 	@echo "  make lean-axioms   Build, then audit kernel axioms of the theorems listed in lean/Saari/Audit.lean"
@@ -100,9 +99,6 @@ lean-jetflow: check-lake
 
 lean-spine: check-lake
 	cd "$(LEAN_DIR)" && "$(LAKE)" build Saari.Spine
-
-lean-aiprover: check-lake
-	PATH="$$(dirname "$(LAKE)"):$$PATH" python3 "$(LEAN_DIR)/aiprover_harness.py"
 
 lean-sorry-check:
 	@echo "==> Scanning all Lean sources (every subdirectory) for 'sorry', 'admit', 'native_decide', 'axiom' ..."

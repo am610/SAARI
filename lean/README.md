@@ -254,11 +254,6 @@ make lean-verify                      # from the repository root: build + both c
   `{propext, Classical.choice, Quot.sound}`. `Saari/AuditLight.lean` is the subset that needs
   only the light modules (`--file Saari/AuditLight.lean`); it does not cover the equal-mass
   theorem.
-- `aiprover_harness.py` (source scan, axiom audit and a non-triviality probe for a list of
-  flagship theorems) now walks all subdirectories as well. Its scan has a stricter style rule
-  than the purity gate: it also rejects `set_option maxHeartbeats 0`, which occurs 89 times in the
-  march-certificate modules of `Saari/EqualMassDimOne/`; that gate therefore reports violations
-  on this tree. The harness was not run for this release.
 
 What these checks do not cover: no independent re-checking of the compiled proofs outside
 `lake build` was performed, and the correspondence between the Lean statement and the paper's

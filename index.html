@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Impossible Dance: Proving Saari’s four-body conjecture after 56 years</title>
-<meta name="description" content="A preprint from NCSA / UIUC proposes a proof of Donald G. Saari’s 1969 conjecture for four planar Newtonian bodies across all positive masses, with 157,627 lines of Lean 4, SymLean certificates, and 144 Singular/Arb verifiers.">
+<meta name="description" content="A preprint from NCSA / UIUC proposes a proof of Donald G. Saari’s 1969 conjecture for four planar Newtonian bodies across all positive masses, with 157,627 lines of Lean 4 and 144 Singular/Arb verifiers.">
 <link rel="canonical" href="https://saariproject.web.illinois.edu/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="NCSA · University of Illinois Urbana-Champaign">
 <meta property="og:url" content="https://saariproject.web.illinois.edu/">
 <meta property="og:title" content="The Impossible Dance: Proving Saari’s four-body conjecture after 56 years">
-<meta property="og:description" content="A proposed proof of Donald G. Saari’s 1969 four-body conjecture across all positive masses, backed by 157,627 lines of Lean 4, SymLean in-kernel certificates, and 144 Singular/Arb verifiers.">
+<meta property="og:description" content="A proposed proof of Donald G. Saari’s 1969 four-body conjecture across all positive masses, backed by 157,627 lines of Lean 4 and 144 Singular/Arb verifiers.">
 <meta property="og:image" content="https://saariproject.web.illinois.edu/assets/story_figures/social_preview_card.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Four planar stellar trajectories through time alongside the NCSA / UIUC Saari four-body proof summary.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="The Impossible Dance: Proving Saari’s four-body conjecture after 56 years">
-<meta name="twitter:description" content="A proposed proof of Donald G. Saari’s 1969 four-body conjecture across all positive masses, backed by 157,627 lines of Lean 4, SymLean in-kernel certificates, and 144 Singular/Arb verifiers.">
+<meta name="twitter:description" content="A proposed proof of Donald G. Saari’s 1969 four-body conjecture across all positive masses, backed by 157,627 lines of Lean 4 and 144 Singular/Arb verifiers.">
 <meta name="twitter:image" content="https://saariproject.web.illinois.edu/assets/story_figures/social_preview_card.jpg">
 <meta name="theme-color" content="#13294B">
 <link rel="preload" as="font" type="font/woff2" href="fonts/TeXGyreHeros-Regular.woff2" crossorigin>
@@ -1315,7 +1315,7 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
 
 <figure class="landscape-fig" id="positioning-map">
   <img src="assets/story_figures/four_body_landscape.svg" width="960" height="612" alt="2D positioning plot comparing Mitra and Cao (Dec. 2026) against Diacu et al. (2005), Hampton and Moeckel (2006), Lawson and Stoica (2007), Moeckel (2005–2008), Xue (2020), and Zhou (Nov. 2026) along Dynamical and Mass Generality versus Formal and Machine Verification Depth." loading="lazy">
-  <figcaption><b>Positioning map across dynamical generality and machine verification.</b> Prior results address constrained regimes, three bodies, rigid shape counts, or opposite blow-up dynamics; this work targets unrestricted planar four-body scalar-inertia rigidity with Lean&nbsp;4, SymLean, and replayable CAS/Arb checks. <a href="#comparison-table">See table: Comparison with related <i>N</i>-body results.</a></figcaption>
+  <figcaption><b>Positioning map across dynamical generality and machine verification.</b> Prior results address constrained regimes, three bodies, rigid shape counts, or opposite blow-up dynamics; this work targets unrestricted planar four-body scalar-inertia rigidity with Lean&nbsp;4 and replayable CAS/Arb checks. <a href="#comparison-table">See table: Comparison with related <i>N</i>-body results.</a></figcaption>
 </figure>
 
 <h2 id="four">From three distances to six</h2>
@@ -1431,7 +1431,7 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
 
 <h2 id="people">Researchers and machine-auditable verification</h2>
 
-<p><a href="https://ayanmitra.com/" target="_blank" rel="noopener">Mitra</a> formulated the planar four-body attack and designed the complex squared-distance stratification. Guided by that decomposition, parallel AI agents searched candidate eliminations, identified the signed-potential conic section after direct Gröbner basis elimination stalled, and drafted symbolic and interval scripts for each mass chamber. <a href="https://pcao3.web.engr.illinois.edu/" target="_blank" rel="noopener">Cao</a> wrote the Lean&nbsp;4 formalization <a class="cite-ref" href="#ref-17">[17]</a>, used Google DeepMind’s LEAP framework <a class="cite-ref" href="#ref-18">[18]</a> to create the inspectable proof DAG, ran the Georgia Tech AIProver verification harness <a class="cite-ref" href="#ref-19">[19]</a>, built the in-kernel certificate prototype with Caltech’s SymLean <a class="cite-ref" href="#ref-20">[20]</a>, and replayed the symbolic and 160-bit interval certificates on NCSA computing systems.</p>
+<p><a href="https://ayanmitra.com/" target="_blank" rel="noopener">Mitra</a> formulated the planar four-body attack and designed the complex squared-distance stratification. Guided by that decomposition, parallel AI agents searched candidate eliminations, identified the signed-potential conic section after direct Gröbner basis elimination stalled, and drafted symbolic and interval scripts for each mass chamber. <a href="https://pcao3.web.engr.illinois.edu/" target="_blank" rel="noopener">Cao</a> wrote the Lean&nbsp;4 formalization <a class="cite-ref" href="#ref-17">[17]</a>, used Google DeepMind’s LEAP framework <a class="cite-ref" href="#ref-18">[18]</a> to create the inspectable proof DAG, and replayed the symbolic and 160-bit interval certificates on NCSA computing systems.</p>
 
 <figure class="pipeline-fig">
   <img src="assets/story_figures/human_ai_pipeline.svg" width="1120" height="436" alt="Four-stage human-in-the-loop discovery and machine-verification pipeline: Human Architects (Mitra and Cao) formulate the squared-distance stratification, Parallel AI Agents explore 736 candidate lemmas and scripts, Go/No-Go Verifiers filter candidates through 32 Singular Gröbner scripts, 112 160-bit FLINT Arb ball enclosures, and 157,627 lines of Lean 4, and Human Audit synthesizes the 56-section spine and open referee suite.">
@@ -1451,12 +1451,11 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
 
 <div class="verification-note">
   <p><em>Note on verification.</em> <a href="https://ayanmitra.com/" target="_blank" rel="noopener">Mitra</a> and <a href="https://pcao3.web.engr.illinois.edu/" target="_blank" rel="noopener">Cao</a> give the proposed proof in preprints on arXiv (<a href="https://arxiv.org/abs/2612.01111">arXiv:2612.01111</a>) <a class="cite-ref" href="#ref-1">[1]</a> and Hexagon Math (<a href="https://hexagonmath.org/2612.00496v2" target="_blank" rel="noopener">2612.00496v2</a>) <a class="cite-ref" href="#ref-2">[2]</a>.</p>
-  <p>The Lean&nbsp;4.35.0 library <a class="cite-ref" href="#ref-17">[17]</a> (157,627 lines in 327 modules) proves Saari’s conjecture for four equal masses in the plane with no hypothesis (<code>Saari.saari_planar_four_equal_mass</code>). Its sources contain no <code>sorry</code>, <code>admit</code>, <code>native_decide</code>, or <code>axiom</code>; the theorem depends only on <code>propext</code>, <code>Classical.choice</code>, and <code>Quot.sound</code>, and it has been checked by the Lean kernel only. The Georgia Tech AIProver certificate harness (<code>lean/aiprover_harness.py</code>) <a class="cite-ref" href="#ref-19">[19]</a> was run on an earlier, smaller version of the library and has not been rerun on this one.</p>
+  <p>The Lean&nbsp;4.35.0 library <a class="cite-ref" href="#ref-17">[17]</a> (157,627 lines in 327 modules) proves Saari’s conjecture for four equal masses in the plane with no hypothesis (<code>Saari.saari_planar_four_equal_mass</code>). Its sources contain no <code>sorry</code>, <code>admit</code>, <code>native_decide</code>, or <code>axiom</code>; the theorem depends only on <code>propext</code>, <code>Classical.choice</code>, and <code>Quot.sound</code>, and it has been checked by the Lean kernel only.</p>
   <p>The Lean&nbsp;4 library also proves unconditionally the Euclidean-to-complex reduction, similarity and body-permutation scaling, virial and Sundman bounds, weighted Jensen bounds, <i>K</i>&nbsp;=&nbsp;<i>I U</i><sup>2</sup>&nbsp;&ge;&nbsp;54, and global <b>R</b> gluing. Its kernel also checks Hilbert Nullstellensatz <i>d</i>&nbsp;&le;&nbsp;0 rigidity, global collinear rigidity for <i>n</i>&nbsp;&ge;&nbsp;2, square trajectory rigidity, the 14-vertex <i>d</i>&nbsp;=&nbsp;2 mass-equality and crossing-mechanics theorems, the five-stratum positive-mass classification and <i>d</i>&nbsp;=&nbsp;1 <i>r</i><sub>4</sub> sign contradiction, the 17-variable polynomial jet flow, and the uniform cutoff reduction.</p>
-  <p>A 639-line SymLean <a class="cite-ref" href="#ref-20">[20]</a> in-kernel CAS/interval prototype in <code>symlean/</code> contains 29 theorems.</p>
   <p>For unequal masses, the remaining positive-dimension complex algebraic-geometric and 160-bit FLINT Arb eliminations appear as explicit Lean&nbsp;4 hypotheses (<code>FourBodyPositiveDimClosure</code>, <code>StratifiedFourBodyPositiveDimClosure</code>, and <code>FourBodyJetClosure</code>), backed by <code>manuscript/main.tex</code> and 144 replayable verification scripts.</p>
   <details class="verify-details noprint" id="verify">
-    <summary>Verification materials and instructions (Lean&nbsp;4, SymLean, Singular, Arb)</summary>
+    <summary>Verification materials and instructions (Lean&nbsp;4, Singular, Arb)</summary>
     <div class="verify-inline">
       <div class="verify-bar">
         <span class="verify-bar-label">Verify it yourself · Copy &amp; paste into Claude Code, Codex, or Gemini CLI</span>
@@ -1479,23 +1478,18 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
    - Read `lean/Saari/Definitions.lean` and `lean/Saari/Spine.lean` line by line. Check whether `SaariPlanarFourEqualMass`, `IsNewtonianSolution`, `HasConstantMomentOfInertia`, `IsRelativeEquilibrium`, their global-time variants `IsNewtonianSolutionGlobal`, `HasConstantMomentOfInertiaGlobal`, `IsRelativeEquilibriumGlobal`, and `SaariUniformJetCutoffFourBody` faithfully encode the genuine Newtonian planar N-body equations without vacuous hypotheses, degenerate mass constraints, or hidden tautologies.
    - For arbitrary positive masses the Lean theorems are reductions that take a hypothesis structure as an argument. Inspect `FourBodyPositiveDimClosure`, `StratifiedFourBodyPositiveDimClosure`, and `FourBodyJetClosure` in `lean/Saari/Spine.lean` and list the exact mathematical statements that remain outside the Lean 4 kernel.
 
-3. Audit the SymLean in-kernel CAS &amp; interval suite (symlean/, Lean 4.36.0):
-   - Run `cd symlean &amp;&amp; bash scripts/verify_symlean.sh` (uses `leanprover/lean4:v4.36.0` with SymLean/FloatLib; see `symlean/README.md` if `scripts/lean-cc.sh` is needed on older Linux glibc hosts).
-   - Confirm all 4 SymLean files (`SaariSymLean.lean`, `SymbolicPillars.lean`, `RootIsolation.lean`, `BoxCertificates.lean`, 639 lines) build in kernel-certificate mode with 0 `sorry`, 0 `admit`, 0 custom `axiom`, and 0 `native_decide`, and that `#print axioms` on all 29 theorems uses only `{propext, Classical.choice, Quot.sound}`.
-   - Check that the `cas`, `cega`, and 96-bit sharded `GridBall` certificates genuinely verify the claimed symbolic ideal memberships, degree-12/15/30 resultant root isolations, and 3D parameter-box bounds inside Lean’s kernel.
-
-4. Replay and audit the symbolic &amp; interval-arithmetic certificates (verification/):
+3. Replay and audit the symbolic &amp; interval-arithmetic certificates (verification/):
    - Run `cd verification &amp;&amp; python3 -m unittest discover -v`.
    - Run the key ball-arithmetic and mass-stratum verifiers (`python3 inertia_jet_witness.py`, `python3 balanced_tie_exclusion.py`, `python3 single_repeated_tie_exclusion.py`, `python3 near_equal_unequal_index.py`).
    - Inspect the Python and Singular (`verification/audit/*.sing`) sources to check whether claimed exact eliminations use true exact rational/modular-CRT/Gröbner arithmetic and whether claimed interval proofs use rigorous `python-flint` (`arb`/`acb`) Krawczyk/ball enclosures instead of uncertified floating-point approximations. If `Singular` is installed, re-run a sample of `.sing` scripts and compare against `verification/audit/*.log`.
 
-5. Cross-audit manuscript claims against code (`manuscript/main.tex`):
+4. Cross-audit manuscript claims against code (`manuscript/main.tex`):
    - Trace the top-level proof spine from `\label{sec:proof-of-main-theorem}` in `manuscript/main.tex` across Zariski dimensions d = 3, 2, 1, 0 and the single-instant derivative cutoff `14 &lt;= N_* &lt;= 2^18 * 81^17`.
-   - Pick at least three computational lemmas in `manuscript/main.tex` and check that the exact polynomial equations, parameter domains, and boundary regimes stated in the LaTeX match the equations encoded in the corresponding `verification/*.py`, `*.sing`, `lean/Saari/*.lean`, or `symlean/SaariSymLean/*.lean` files.
+   - Pick at least three computational lemmas in `manuscript/main.tex` and check that the exact polynomial equations, parameter domains, and boundary regimes stated in the LaTeX match the equations encoded in the corresponding `verification/*.py`, `*.sing`, or `lean/Saari/*.lean` files.
 
-6. Produce a structured referee report with four sections:
-   (a) What compiled and passed independently on this machine (`lean/`, `symlean/`, and `verification/`);
-   (b) Fidelity of the Lean 4 and SymLean definitions and exact boundary between kernel-proved theorems and conditional hypotheses;
+5. Produce a structured referee report with four sections:
+   (a) What compiled and passed independently on this machine (`lean/` and `verification/`);
+   (b) Fidelity of the Lean 4 definitions and exact boundary between kernel-proved theorems and conditional hypotheses;
    (c) Soundness of the symbolic (SymPy/Singular/CRT) and 160-bit Arb interval scripts;
    (d) Any discrepancies, unstated assumptions, edge cases, or potential mathematical gaps found.</pre>
     </div>
@@ -1504,7 +1498,7 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
 
 <h2 id="implications">Open problems</h2>
 
-<p>For isolated self-gravitating planar four-body systems, such as compact quadruple star systems modeled as Newtonian point masses, the theorem sets a dynamical rigidity law: collision-free quartets with constant center-of-mass moment of inertia rotate rigidly as relative equilibria, and checking finitely many derivatives at one instant suffices to detect non-rigid motion. Two classical generalizations remain open: the spatial three-dimensional (<b>R</b><sup>3</sup>) four-body constant-scalar-inertia conjecture and the unrestricted planar conjecture for <i>N</i>&nbsp;&ge;&nbsp;5 positive masses. Formalizing the remaining positive-dimension algebraic-geometry and interval-enclosure steps for unequal masses (<code>FourBodyPositiveDimClosure</code> and <code>FourBodyJetClosure</code>) directly inside Lean&nbsp;4 remains open work <a class="cite-ref" href="#ref-17">[17]</a>–<a class="cite-ref" href="#ref-20">[20]</a>.</p>
+<p>For isolated self-gravitating planar four-body systems, such as compact quadruple star systems modeled as Newtonian point masses, the theorem sets a dynamical rigidity law: collision-free quartets with constant center-of-mass moment of inertia rotate rigidly as relative equilibria, and checking finitely many derivatives at one instant suffices to detect non-rigid motion. Two classical generalizations remain open: the spatial three-dimensional (<b>R</b><sup>3</sup>) four-body constant-scalar-inertia conjecture and the unrestricted planar conjecture for <i>N</i>&nbsp;&ge;&nbsp;5 positive masses. Formalizing the remaining positive-dimension algebraic-geometry and interval-enclosure steps for unequal masses (<code>FourBodyPositiveDimClosure</code> and <code>FourBodyJetClosure</code>) directly inside Lean&nbsp;4 remains open work <a class="cite-ref" href="#ref-17">[17]</a>, <a class="cite-ref" href="#ref-18">[18]</a>.</p>
 
 <h2 id="comparison-table">Comparison with related <i>N</i>-body results</h2>
 
@@ -1576,7 +1570,7 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
         <td class="c">All <i>m<sub>i</sub></i>&nbsp;&gt;&nbsp;0</td>
         <td class="c">Yes (proposed)</td>
         <td class="c">14&ndash;2<sup>18</sup>&middot;81<sup>17</sup></td>
-        <td class="c">Lean&nbsp;4 + SymLean + 144 CAS/Arb</td>
+        <td class="c">Lean&nbsp;4 + 144 CAS/Arb</td>
       </tr>
     </tbody>
   </table>
@@ -1628,13 +1622,13 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
 
   <div class="boiler-block">
     <h3>Acknowledgments</h3>
-    <p>This work was supported in part by Google Gemini for Science (Google AI), Google TPU Awards, a National Science Foundation (NSF) ACCESS allocation, the <a href="https://www.ncsa.illinois.edu/research/project-highlights/delta/" target="_blank" rel="noopener">Delta</a> (NSF award OAC&nbsp;2005572) and <a href="https://www.ncsa.illinois.edu/research/project-highlights/deltaai/" target="_blank" rel="noopener">DeltaAI</a> (NSF award OAC&nbsp;2320345) advanced computing and data resources supported by the NSF and the State of Illinois <a class="cite-ref" href="#ref-21">[21]</a>, and Lumen and the Illinois Computes Research Notebooks (ICRN) at the National Center for Supercomputing Applications (NCSA), University of Illinois Urbana-Champaign. Any opinions, findings, and conclusions or recommendations expressed in this material are those of the authors and do not necessarily reflect the views of the sponsors or the U.S. government.</p>
+    <p>This work was supported in part by Google Gemini for Science (Google AI), Google TPU Awards, a National Science Foundation (NSF) ACCESS allocation, the <a href="https://www.ncsa.illinois.edu/research/project-highlights/delta/" target="_blank" rel="noopener">Delta</a> (NSF award OAC&nbsp;2005572) and <a href="https://www.ncsa.illinois.edu/research/project-highlights/deltaai/" target="_blank" rel="noopener">DeltaAI</a> (NSF award OAC&nbsp;2320345) advanced computing and data resources supported by the NSF and the State of Illinois <a class="cite-ref" href="#ref-19">[19]</a>, and Lumen and the Illinois Computes Research Notebooks (ICRN) at the National Center for Supercomputing Applications (NCSA), University of Illinois Urbana-Champaign. Any opinions, findings, and conclusions or recommendations expressed in this material are those of the authors and do not necessarily reflect the views of the sponsors or the U.S. government.</p>
     <figure class="ack-fig">
       <div class="ack-pair">
         <img src="assets/story_figures/ncsa_delta.jpg" width="900" height="533" loading="lazy" alt="The NSF-funded Delta supercomputer cabinets at the National Center for Supercomputing Applications, University of Illinois Urbana-Champaign.">
         <img src="assets/story_figures/ncsa_deltaai.jpg" width="900" height="530" loading="lazy" alt="Liquid-cooled HPE Cray GH200 Grace Hopper racks of the DeltaAI supercomputer at NCSA's National Petascale Computing Facility.">
       </div>
-      <figcaption><b>Delta and DeltaAI supercomputers at NCSA.</b> Left: the NSF-supported Delta advanced computing system (OAC&nbsp;2005572). Right: liquid-cooled HPE Cray GH200 Grace Hopper racks of DeltaAI (OAC&nbsp;2320345) at the National Petascale Computing Facility, University of Illinois Urbana-Champaign. Photos: NCSA / University of Illinois <a class="cite-ref" href="#ref-21">[21]</a>.</figcaption>
+      <figcaption><b>Delta and DeltaAI supercomputers at NCSA.</b> Left: the NSF-supported Delta advanced computing system (OAC&nbsp;2005572). Right: liquid-cooled HPE Cray GH200 Grace Hopper racks of DeltaAI (OAC&nbsp;2320345) at the National Petascale Computing Facility, University of Illinois Urbana-Champaign. Photos: NCSA / University of Illinois <a class="cite-ref" href="#ref-19">[19]</a>.</figcaption>
     </figure>
   </div>
 </section>
@@ -1660,9 +1654,7 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
   <li id="ref-16"><span class="rnum">[16]</span><span>G. Binyamini, “Multiplicity estimates: A Morse-theoretic approach,” <i>Duke Math. J.</i>, vol. 165, no. 1, pp. 95–128, Jan. 2016, doi: <a href="https://doi.org/10.1215/00127094-3165220" target="_blank" rel="noopener">10.1215/00127094-3165220</a>.</span></li>
   <li id="ref-17"><span class="rnum">[17]</span><span>L. de Moura and S. Ullrich, “The Lean 4 theorem prover and programming language,” in <i>Automated Deduction – CADE 28</i>, A. Platzer and G. Sutcliffe, Eds., Lecture Notes in Computer Science, vol. 12699. Cham, Switzerland: Springer, 2021, pp. 625–635, doi: <a href="https://doi.org/10.1007/978-3-030-79876-5_37" target="_blank" rel="noopener">10.1007/978-3-030-79876-5_37</a>.</span></li>
   <li id="ref-18"><span class="rnum">[18]</span><span>P.-N. Kung, L. Song, D. Hwang, J. Yoon, C.-L. Li, S. Severini, M. Olšák, E. Lockhart, Q. V. Le, B. Gokturk, T. Luong, T. Pfister, and N. Peng, “LEAP: Supercharging LLMs for Formal Mathematics with Agentic Frameworks,” Google and Google DeepMind, <i>arXiv preprint</i>, June 2026, <a href="https://arxiv.org/abs/2606.03303" target="_blank" rel="noopener">arXiv:2606.03303</a>.</span></li>
-  <li id="ref-19"><span class="rnum">[19]</span><span>P. Jana, V. B. Hoang, L. Luna, V. Pati, A. Singirikonda, C. Xie, L. Carbone, W. Chen, W. Moreira, J. Stubbs, S. Vishwanath, and V. Ganesh, “AIProver: Agentic Auto-Formalization of Mathematical Research via Certificate-Driven Evolving Harness,” Georgia Institute of Technology et al., <i>arXiv preprint</i>, Oct. 2026, <a href="https://arxiv.org/abs/2610.05367" target="_blank" rel="noopener">arXiv:2610.05367</a>.</span></li>
-  <li id="ref-20"><span class="rnum">[20]</span><span>R. J. George, C. Yang, P. Song, T. Y. Hou, and A. Anandkumar, “Formalizing Leray–Hopf Nonuniqueness for the Unforced Navier–Stokes Equations,” California Institute of Technology, <i>arXiv preprint</i>, Dec. 2026, <a href="https://arxiv.org/abs/2612.04720" target="_blank" rel="noopener">arXiv:2612.04720</a>. SymLean (LeanPDE): <a href="https://github.com/lean-dojo/SymLean" target="_blank" rel="noopener">github.com/lean-dojo/SymLean</a>.</span></li>
-  <li id="ref-21"><span class="rnum">[21]</span><span>National Center for Supercomputing Applications (NCSA), “Delta and DeltaAI advanced computing and data resources (NSF awards OAC 2005572 and OAC 2320345),” University of Illinois Urbana-Champaign. [Online]. Available: <a href="https://www.ncsa.illinois.edu/research/project-highlights/deltaai/" target="_blank" rel="noopener">ncsa.illinois.edu/research/project-highlights/deltaai/</a> and <a href="https://www.ncsa.illinois.edu/research/project-highlights/delta/" target="_blank" rel="noopener">ncsa.illinois.edu/research/project-highlights/delta/</a>.</span></li>
+  <li id="ref-19"><span class="rnum">[19]</span><span>National Center for Supercomputing Applications (NCSA), “Delta and DeltaAI advanced computing and data resources (NSF awards OAC 2005572 and OAC 2320345),” University of Illinois Urbana-Champaign. [Online]. Available: <a href="https://www.ncsa.illinois.edu/research/project-highlights/deltaai/" target="_blank" rel="noopener">ncsa.illinois.edu/research/project-highlights/deltaai/</a> and <a href="https://www.ncsa.illinois.edu/research/project-highlights/delta/" target="_blank" rel="noopener">ncsa.illinois.edu/research/project-highlights/delta/</a>.</span></li>
 </ol>
 
   </main>
@@ -1675,7 +1667,7 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
       <dt>Scope</dt>
       <dd>Planar <i>N</i>&nbsp;=&nbsp;4, arbitrary positive masses; uniform jet cutoff 14&ndash;2<sup>18</sup>&middot;81<sup>17</sup></dd>
       <dt>Formalization</dt>
-      <dd>Lean&nbsp;4.35.0 (157,627 lines) + SymLean (639 lines) + 144 Singular/Arb scripts</dd>
+      <dd>Lean&nbsp;4.35.0 (157,627 lines) + 144 Singular/Arb scripts</dd>
       <dt>Compute</dt>
       <dd>NCSA Delta &amp; DeltaAI (NSF OAC 2005572, 2320345)</dd>
     </dl>

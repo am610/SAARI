@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Technical Deep Dive · The Impossible Dance: Proving Saari’s four-body conjecture after 56 years</title>
-<meta name="description" content="Supplemental technical companion to The Impossible Dance: equal-mass scientific walkthrough film, generic-vector-field counterexamples, algebraic equations and Lean 4 / SymLean kernel boundary, manuscript certificate plots, spacecraft formation-flight virial drift, and local CLI build commands.">
+<meta name="description" content="Supplemental technical companion to The Impossible Dance: equal-mass scientific walkthrough film, generic-vector-field counterexamples, algebraic equations and Lean 4 kernel boundary, manuscript certificate plots, spacecraft formation-flight virial drift, and local CLI build commands.">
 <link rel="canonical" href="https://saariproject.web.illinois.edu/deep-dive.html">
 <link rel="icon" href="https://cdn.brand.illinois.edu/favicon.ico">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="NCSA · University of Illinois Urbana-Champaign">
 <meta property="og:url" content="https://saariproject.web.illinois.edu/deep-dive.html">
 <meta property="og:title" content="Technical Deep Dive · Proving Saari’s four-body conjecture after 56 years">
-<meta property="og:description" content="Supplemental equations, Lean 4 / SymLean kernel-boundary matrix, manuscript certificate plots, spacecraft formation-flight astrodynamics, and CLI replay commands complementing the main story.">
+<meta property="og:description" content="Supplemental equations, Lean 4 kernel-boundary matrix, manuscript certificate plots, spacecraft formation-flight astrodynamics, and CLI replay commands complementing the main story.">
 <meta property="og:image" content="https://saariproject.web.illinois.edu/assets/story_figures/social_preview_card.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Technical Deep Dive · Proving Saari’s four-body conjecture after 56 years">
-<meta name="twitter:description" content="Supplemental equations, Lean 4 / SymLean kernel-boundary matrix, manuscript certificate plots, spacecraft formation-flight astrodynamics, and CLI replay commands complementing the main story.">
+<meta name="twitter:description" content="Supplemental equations, Lean 4 kernel-boundary matrix, manuscript certificate plots, spacecraft formation-flight astrodynamics, and CLI replay commands complementing the main story.">
 <meta name="twitter:image" content="https://saariproject.web.illinois.edu/assets/story_figures/social_preview_card.jpg">
 <meta name="theme-color" content="#13294B">
 <link rel="preload" as="font" type="font/woff2" href="fonts/TeXGyreHeros-Regular.woff2" crossorigin>
@@ -886,7 +886,7 @@ figcaption b { color: var(--ink); font-weight: 600; }
 <div class="page" id="top">
   <div class="crumbs">University of Illinois Urbana-Champaign<span>·</span>National Center for Supercomputing Applications<span>·</span>Technical Supplement</div>
   <h1>Technical Deep Dive: Supplemental Equations, Certificate Plots &amp; Astrodynamics</h1>
-  <p class="dek">This technical supplement collects material omitted from the <a href="index.html">main story article</a>: the equal-mass walkthrough film, generic-vector-field results and non-Newtonian counterexamples, explicit algebraic and kernel-boundary specifications across Lean&nbsp;4 and Caltech’s SymLean, four unabridged manuscript certificate plots, spacecraft formation-flight virial drift, and local CLI build commands.</p>
+  <p class="dek">This technical supplement collects material omitted from the <a href="index.html">main story article</a>: the equal-mass walkthrough film, generic-vector-field results and non-Newtonian counterexamples, explicit algebraic and kernel-boundary specifications for Lean&nbsp;4, four unabridged manuscript certificate plots, spacecraft formation-flight virial drift, and local CLI build commands.</p>
   <div class="meta">
     <strong><a class="author-link" href="https://ayanmitra.com/" target="_blank" rel="noopener">Ayan Mitra, Ph.D.</a></strong> &amp; <strong><a class="author-link" href="https://pcao3.web.engr.illinois.edu/" target="_blank" rel="noopener">Phuong M. Cao, Ph.D.</a></strong> · NCSA, University of Illinois Urbana-Champaign · Companion to <a href="https://arxiv.org/abs/2612.01111">arXiv:2612.01111</a>
   </div>
@@ -957,7 +957,7 @@ figcaption b { color: var(--ink); font-weight: 600; }
     </div>
 
     <!-- SECTION 3: EXPLICIT ALGEBRAIC TRAP & KERNEL BOUNDARY -->
-    <h2 id="boundary">Algebraic trap equations and the Lean 4 / SymLean boundary</h2>
+    <h2 id="boundary">Algebraic trap equations and the Lean 4 boundary</h2>
 
     <p>In center-of-mass coordinates <code>&Sigma; m<sub>i</sub> q<sub>i</sub>(t) = 0</code> with polar inertia <code>I(t) = (1/M) &Sigma;<sub>i&lt;j</sub> m<sub>i</sub> m<sub>j</sub> r<sub>ij</sub>(t)<sup>2</sup></code>, constant inertia imposes four coupled algebraic-differential constraints on the six complexified squared distances <code>s<sub>ij</sub> = r<sub>ij</sub><sup>2</sup> &isin; <b>C</b><sup>6</sup></code>:</p>
 
@@ -970,7 +970,7 @@ figcaption b { color: var(--ink); font-weight: 600; }
       </ul>
     </div>
 
-    <p>The table below records how verification responsibilities split across the standalone <code>lean/</code> library (Lean&nbsp;4.35.0; it proves the four-equal-mass theorem <code>Saari.saari_planar_four_equal_mass</code> with no hypothesis, and the table describes its general-mass content), the in-kernel <code>symlean/</code> certificate prototype (Lean&nbsp;4.36.0 + Caltech’s SymLean and FloatLib), and the external characteristic-zero and 160-bit FLINT Arb scripts in <code>verification/</code>:</p>
+    <p>The table below records how verification responsibilities split across the standalone <code>lean/</code> library (Lean&nbsp;4.35.0; it proves the four-equal-mass theorem <code>Saari.saari_planar_four_equal_mass</code> with no hypothesis, and the table describes its general-mass content) and the external characteristic-zero and 160-bit FLINT Arb scripts in <code>verification/</code>:</p>
 
     <div class="compare-wrap">
       <table class="compare-tbl">
@@ -978,7 +978,6 @@ figcaption b { color: var(--ink); font-weight: 600; }
           <tr>
             <th>Proof Layer</th>
             <th>Lean 4.35.0 Kernel (<code>lean/</code>, 327 modules)</th>
-            <th>SymLean Kernel (<code>symlean/</code>, 29 theorems)</th>
             <th>External CAS &amp; 160-bit Arb (<code>verification/</code>, 144 scripts)</th>
           </tr>
         </thead>
@@ -986,30 +985,26 @@ figcaption b { color: var(--ink); font-weight: 600; }
           <tr>
             <td>Mechanics, scaling &amp; <i>d</i> &le; 0 rigidity</td>
             <td><b>Unconditional:</b> <b>R</b><sup>2</sup>&nbsp;&harr;&nbsp;<b>C</b> equivalence, virial/Sundman/Jensen bounds, <i>K</i>&nbsp;&ge;&nbsp;54, Hilbert Nullstellensatz <i>d</i>&nbsp;&le;&nbsp;0 rigidity, global collinear <i>n</i>&nbsp;&ge;&nbsp;2 rigidity, global <b>R</b> gluing.</td>
-            <td>Covered directly in <code>lean/</code>.</td>
             <td>Cross-checked by unit tests.</td>
           </tr>
           <tr>
             <td>Polynomial clearing, Gröbner bases &amp; ODEs</td>
             <td>Square jet rigidity, 14-vertex <i>d</i>&nbsp;=&nbsp;2 mass forcing, <i>d</i>&nbsp;=&nbsp;2 half-harmonic mismatch, <i>d</i>&nbsp;=&nbsp;1 <i>r</i><sub>4</sub> sign conflict, finite-triangle cubic-root obstruction.</td>
-            <td><b>In-kernel <code>cas</code>:</b> degree-8/16 Heron clearing, lex Gröbner basis over <b>Q</b>[<i>x,y,z</i>], Rabinowitsch unit-ideal proof <code>1 &isin; I</code>, <code>iteratedDeriv 3</code> radial operator.</td>
             <td>32 Singular 4.4 standard-basis eliminations (<code>verification/audit/*.sing</code>) across all mass chambers.</td>
           </tr>
           <tr>
             <td>Resultant real-root counting &amp; isolation</td>
             <td>Algebraic reduction to univariate/bivariate resultant hypotheses.</td>
-            <td><b>In-kernel <code>cas</code> Sturm chains:</b> certified root counts &amp; rational isolating intervals for degree-12, degree-15, and degree-30 resultants.</td>
             <td>Exact <b>Q</b>, <b>Q</b>(<i>i</i>), <b>Q</b>(&phi;), and degree-3,412 number-field resultants (123 split primes, 7,258 CRT bits).</td>
           </tr>
           <tr>
             <td>Multi-box parameter &amp; jet enclosures</td>
             <td>5-stratum positive-mass exhaustion, near-equal center bound, 17-variable degree-5 jet lift, and <code>Nat.find</code> cutoff reduction.</td>
-            <td><b>In-kernel <code>cega</code> &amp; 96-bit <code>GridBall</code>:</b> 3D near-equal &amp; balanced-tie boxes, FloatLib <code>4^(1/3)</code> interval, 16-cell sharded mesh aggregator.</td>
             <td>160-to-1,024-bit <code>python-flint</code> Arb Krawczyk enclosures (256-box near-equal sweep &amp; order-13 unequal-mass witness).</td>
           </tr>
           <tr>
             <td>Remaining explicit kernel boundary</td>
-            <td colspan="3">Packaged as three explicit Lean&nbsp;4 structures in <code>lean/Saari/Spine.lean</code> (<code>FourBodyPositiveDimClosure</code>, <code>StratifiedFourBodyPositiveDimClosure</code>, and <code>FourBodyJetClosure</code>), discharged in <code>manuscript/main.tex</code> and <code>verification/</code>, with <code>symlean/</code> demonstrating the in-kernel path to end-to-end Lean closure.</td>
+            <td colspan="2">Packaged as three explicit Lean&nbsp;4 structures in <code>lean/Saari/Spine.lean</code> (<code>FourBodyPositiveDimClosure</code>, <code>StratifiedFourBodyPositiveDimClosure</code>, and <code>FourBodyJetClosure</code>), discharged in <code>manuscript/main.tex</code> and <code>verification/</code>.</td>
           </tr>
         </tbody>
       </table>
@@ -1096,11 +1091,11 @@ figcaption b { color: var(--ink); font-weight: 600; }
     <!-- SECTION 6: DIRECT CLI BUILD & REPLAY -->
     <h2 id="verify">Developer CLI build and certificate replay</h2>
 
-    <p>While the main article provides a prompt for automated auditing via coding agents, researchers inspecting the repository directly from a terminal can compile the Lean&nbsp;4 and SymLean kernels, replay the mass-stratum exclusion scripts, and rebuild the manuscript with the commands below:</p>
+    <p>While the main article provides a prompt for automated auditing via coding agents, researchers inspecting the repository directly from a terminal can compile the Lean&nbsp;4 library, replay the mass-stratum exclusion scripts, and rebuild the manuscript with the commands below:</p>
 
     <div class="verify-inline">
       <div class="verify-bar">
-        <span class="verify-bar-label">Terminal Commands · Lean 4.35.0, SymLean (Lean 4.36.0), Python/Singular/Arb &amp; LaTeX</span>
+        <span class="verify-bar-label">Terminal Commands · Lean 4.35.0, Python/Singular/Arb &amp; LaTeX</span>
         <div class="verify-actions">
           <button type="button" class="copy-btn" id="copy-shell-protocol">Copy Commands</button>
           <a class="verify-mini-link" href="https://github.com/am610/SAARI" target="_blank" rel="noopener">GitHub ↗</a>
@@ -1113,10 +1108,7 @@ cd SAARI
 # 2. Build the 327 Lean 4.35.0 modules (157,627 lines, 0 sorry) and audit axioms; needs hours of CPU and a large-memory machine, see lean/README.md
 make lean-cache &amp;&amp; make lean-verify
 
-# 3. Compile the 4 Caltech SymLean in-kernel CAS &amp; interval modules (639 lines, 29 theorems, Lean 4.36.0)
-(cd symlean &amp;&amp; bash scripts/verify_symlean.sh)
-
-# 4. Run the automated test suite and key symbolic / 160-bit FLINT Arb exclusion scripts
+# 3. Run the automated test suite and key symbolic / 160-bit FLINT Arb exclusion scripts
 (cd verification &amp;&amp; python3 -m unittest discover -v \
   &amp;&amp; python3 inertia_jet_witness.py \
   &amp;&amp; python3 critical_equal_index_exclusion.py \
@@ -1125,7 +1117,7 @@ make lean-cache &amp;&amp; make lean-verify
   &amp;&amp; python3 balanced_tie_exclusion.py \
   &amp;&amp; python3 single_repeated_tie_exclusion.py)
 
-# 5. Compile the 31,514-line LaTeX manuscript and regenerate the 736-node dependency graph JSON
+# 4. Compile the 31,514-line LaTeX manuscript and regenerate the 736-node dependency graph JSON
 latexmk -cd -pdf manuscript/main.tex
 python3 animations/extract_proof_graph.py</pre>
     </div>

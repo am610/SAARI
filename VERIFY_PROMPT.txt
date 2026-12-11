@@ -11,22 +11,17 @@ You are an independent, skeptical mathematical and formal-verification referee a
    - Read `lean/Saari/Definitions.lean` and `lean/Saari/Spine.lean` line by line. Check whether `SaariPlanarFourEqualMass`, `IsNewtonianSolution`, `HasConstantMomentOfInertia`, `IsRelativeEquilibrium`, their global-time variants `IsNewtonianSolutionGlobal`, `HasConstantMomentOfInertiaGlobal`, `IsRelativeEquilibriumGlobal`, and `SaariUniformJetCutoffFourBody` faithfully encode the genuine Newtonian planar N-body equations without vacuous hypotheses, degenerate mass constraints, or hidden tautologies.
    - For arbitrary positive masses the Lean theorems are reductions that take a hypothesis structure as an argument. Inspect `FourBodyPositiveDimClosure`, `StratifiedFourBodyPositiveDimClosure`, and `FourBodyJetClosure` in `lean/Saari/Spine.lean` and list the exact mathematical statements that remain outside the Lean 4 kernel.
 
-3. Audit the SymLean in-kernel CAS & interval suite (symlean/, Lean 4.36.0):
-   - Run `cd symlean && bash scripts/verify_symlean.sh` (uses `leanprover/lean4:v4.36.0` with SymLean/FloatLib; see `symlean/README.md` if `scripts/lean-cc.sh` is needed on older Linux glibc hosts).
-   - Confirm all 4 SymLean files (`SaariSymLean.lean`, `SymbolicPillars.lean`, `RootIsolation.lean`, `BoxCertificates.lean`, 639 lines) build in kernel-certificate mode with 0 `sorry`, 0 `admit`, 0 custom `axiom`, and 0 `native_decide`, and that `#print axioms` on all 29 theorems uses only `{propext, Classical.choice, Quot.sound}`.
-   - Check that the `cas`, `cega`, and 96-bit sharded `GridBall` certificates genuinely verify the claimed symbolic ideal memberships, degree-12/15/30 resultant root isolations, and 3D parameter-box bounds inside Lean's kernel.
-
-4. Replay and audit the symbolic & interval-arithmetic certificates (verification/):
+3. Replay and audit the symbolic & interval-arithmetic certificates (verification/):
    - Run `cd verification && python3 -m unittest discover -v`.
    - Run the key ball-arithmetic and mass-stratum verifiers (`python3 inertia_jet_witness.py`, `python3 balanced_tie_exclusion.py`, `python3 single_repeated_tie_exclusion.py`, `python3 near_equal_unequal_index.py`).
    - Inspect the Python and Singular (`verification/audit/*.sing`) sources to check whether claimed exact eliminations use true exact rational/modular-CRT/Gröbner arithmetic and whether claimed interval proofs use rigorous `python-flint` (`arb`/`acb`) Krawczyk/ball enclosures instead of uncertified floating-point approximations. If `Singular` is installed, re-run a sample of `.sing` scripts and compare against `verification/audit/*.log`.
 
-5. Cross-audit manuscript claims against code (`manuscript/main.tex`):
+4. Cross-audit manuscript claims against code (`manuscript/main.tex`):
    - Trace the top-level proof spine from `\label{sec:proof-of-main-theorem}` in `manuscript/main.tex` across Zariski dimensions d = 3, 2, 1, 0 and the single-instant derivative cutoff `14 <= N_* <= 2^18 * 81^17`.
-   - Pick at least three computational lemmas in `manuscript/main.tex` and check that the exact polynomial equations, parameter domains, and boundary regimes stated in the LaTeX match the equations encoded in the corresponding `verification/*.py`, `*.sing`, `lean/Saari/*.lean`, or `symlean/SaariSymLean/*.lean` files.
+   - Pick at least three computational lemmas in `manuscript/main.tex` and check that the exact polynomial equations, parameter domains, and boundary regimes stated in the LaTeX match the equations encoded in the corresponding `verification/*.py`, `*.sing`, or `lean/Saari/*.lean` files.
 
-6. Produce a structured referee report with four sections:
-   (a) What compiled and passed independently on this machine (`lean/`, `symlean/`, and `verification/`);
-   (b) Fidelity of the Lean 4 and SymLean definitions and exact boundary between kernel-proved theorems and conditional hypotheses;
+5. Produce a structured referee report with four sections:
+   (a) What compiled and passed independently on this machine (`lean/` and `verification/`);
+   (b) Fidelity of the Lean 4 definitions and exact boundary between kernel-proved theorems and conditional hypotheses;
    (c) Soundness of the symbolic (SymPy/Singular/CRT) and 160-bit Arb interval scripts;
    (d) Any discrepancies, unstated assumptions, edge cases, or potential mathematical gaps found.
