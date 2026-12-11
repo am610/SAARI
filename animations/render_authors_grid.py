@@ -266,7 +266,7 @@ def main() -> None:
     f_sub = load_font(19, bold=False)
     f_meta = load_font(17, bold=True)
 
-    sdraw.text((54, 78), "NCSA  ·  UNIVERSITY OF ILLINOIS URBANA-CHAMPAIGN", fill=(182, 204, 235), font=f_kicker)
+    sdraw.text((54, 78), "UNIVERSITY OF ILLINOIS URBANA-CHAMPAIGN", fill=(182, 204, 235), font=f_kicker)
     ty = 126
     for ln in ["The Impossible Dance:", "Proving Saari’s four-body", "conjecture after 56 years"]:
         sdraw.text((54, ty), ln, fill=(255, 255, 255), font=f_title)
