@@ -1,6 +1,0 @@
-{"platform": "x86_64-unknown-linux-gnu",
- "options": {"certificates": "kernel"},
- "name": "SymLean",
- "leanHash": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
- "idx": 3,
- "configHash": "f9d7ac3a61ae7240"}
