@@ -36,7 +36,7 @@ Size: 327 modules, 157,627 lines (root module included; the two audit files are 
 > three standard axioms `propext`, `Classical.choice` and `Quot.sound`. Caveats: the proof has
 > been checked by the Lean 4 kernel only (no independent proof checker was run); several modules
 > verify exact computational certificates inside the kernel (`decide`), and a full build needs
-> about 5.5 hours of single-job build time, 18 GiB of resident memory for the heaviest module, and
+> about 4.4 hours of summed per-module build time (about 2 hours wall-clock on 8 cores), 18 GiB of resident memory for the heaviest module, and
 > a 60 GB address-space allowance for seven modules (see "Resource requirements").
 
 The Lean statement is local in time (an arbitrary open interval; completeness of the orbit is not
