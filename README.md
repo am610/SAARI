@@ -13,7 +13,7 @@ https://github.com/user-attachments/assets/7ea2a574-f1d5-489e-a216-2fd5a0910bd3
 
 | Open since | Manuscript | Verifiers | Lean 4 Core | Proof graph |
 | --- | --- | --- | --- | --- |
-| **56 years** (1969/1970) | **31,514** lines (`manuscript/main.tex`) | **112** Python, Singular & Arb scripts | **8,656** lines (`0 sorry`, `0` custom axioms) | **56** core spine / **736** total nodes |
+| **56 years** (1969/1970) | **31,514** lines (`manuscript/main.tex`) | **112** Python, Singular & Arb scripts | **157,627** lines, 327 modules (no `sorry`, no custom axioms): four-equal-mass theorem proved | **56** core spine / **736** total nodes |
 
 ## The question & 56-year timeline
 
@@ -28,7 +28,7 @@ In center-of-mass coordinates, the moment of inertia $I(t)=\sum_i m_i|q_i(t)|^2$
 | **2007–2013** | **Schmah & Stoica** establish generic truth, **Roberts & Melanson** ([*Celest. Mech. Dyn. Astron.*](https://doi.org/10.1007/s10569-006-9061-6)) formulate and prove the circular restricted three-body amended-potential analogue, while **Lawson & Stoica** ([*J. Geom. Phys.*](https://doi.org/10.1016/j.geomphys.2006.10.003)), Roberts, and Santoprete show how sharp the Newtonian positive-mass hypothesis is via counterexamples to generalizations. |
 | **2022–2023** | The $n \ge 4$ positive-mass barrier holds after an attempted general-$n$ proof is withdrawn; moving from three to four bodies doubles the mutual distances from 3 to 6. |
 | **2026** | **Qinglong Zhou** ([arXiv:2611.33570](https://arxiv.org/abs/2611.33570v1)) resolves the planar circular restricted $N$-body amended-potential counterpart for all $N \ge 3$. |
-| **2026** | **Mitra, Cao, manuscript proof with a Lean 4-verified reduction spine** ([arXiv:2612.01111](https://arxiv.org/abs/2612.01111), [Lean 4](lean/README.md): supporting theorems and top-level reductions are kernel-checked; the positive-dimension exclusions enter Lean as hypotheses) resolves the unrestricted planar Newtonian four-body conjecture for all positive masses and proves a uniform finite single-instant derivative cutoff. |
+| **2026** | **Mitra, Cao, manuscript proof with a Lean 4-verified reduction spine** ([arXiv:2612.01111](https://arxiv.org/abs/2612.01111), [Lean 4](lean/README.md): the four-equal-mass theorem is proved in Lean 4 with no hypothesis (`Saari.saari_planar_four_equal_mass`); for unequal masses the supporting theorems and top-level reductions are kernel-checked, and the positive-dimension exclusions enter Lean as hypotheses) resolves the unrestricted planar Newtonian four-body conjecture for all positive masses and proves a uniform finite single-instant derivative cutoff. |
 
 ## The proof in outline
 
@@ -89,7 +89,7 @@ The interactive [**proof dependency graph**](https://saariproject.web.illinois.e
 | [**Project webpage**](https://saariproject.web.illinois.edu/) | Full editorial walkthrough, Donald Saari's 1970 archival card, embedded animation, and interactive proof graph. |
 | [**Media & Press Kit**](press-kit/) | Full press release ([`PRESS_RELEASE.md`](press-kit/PRESS_RELEASE.md)), FAQ, researcher bios & high-res portraits of Dr. Ayan Mitra and Dr. Phuong M. Cao, 1080p videos, vector figures, and [press portal](press-kit/index.html). |
 | [**Manuscripts**](manuscript/) | Full all-mass manuscript, short equal-mass article, combined Overleaf source [`saari_equal_mass.tex`](saari_equal_mass.tex), and supplement. See [build instructions](manuscript/README.md). |
-| [**Lean 4 Formalization**](lean/) | 8,656-line kernel-verified Lean 4 suite (`0 sorry`, Mathlib `v4.33.1`, AIProver certificate gate in [`lean/aiprover_harness.py`](lean/aiprover_harness.py)) unconditionally proving mechanics, similarity & body-permutation reductions, general $n$-body weighted Jensen & certified $16 < C$ near-equal bounds, exhaustive 5-stratum mass classification & $d = 1$ tie-window obstructions, equal-mass $d = 2$ half-harmonic crossing contradiction, persistent rank-one reduction, Nullstellensatz Zariski $d \le 0$ distance rigidity, global collinear rigidity, full square trajectory rigidity, and the 17-variable rotating-frame polynomial jet flow with equilibrium uniqueness, plus stratified local/global proof spines and the uniform jet cutoff ($14 \le N_* \le 2^{18}81^{17}$) modulo positive-dimension closure hypotheses. See [`lean/README.md`](lean/README.md). |
+| [**Lean 4 Formalization**](lean/) | 157,627-line Lean 4 suite (327 modules; Lean `v4.35.0`, Mathlib `v4.35.0`, Apache 2.0) that proves Saari's conjecture for four equal masses in the plane with no hypothesis: `Saari.saari_planar_four_equal_mass : SaariPlanarFourEqualMass`. No `sorry`, `admit`, `native_decide` or `axiom` in the sources; the theorem depends only on `propext`, `Classical.choice`, `Quot.sound`. Checked by the Lean kernel only; a full build takes about 5.5 hours of single-job build time and up to 18 GiB of memory for one module. The suite also contains mechanics, dimension-zero and collinear rigidity, and, for arbitrary positive masses, reductions that are conditional on explicit hypothesis structures (not part of the equal-mass result). See [`lean/README.md`](lean/README.md) and [`lean/STATEMENT_MAP.md`](lean/STATEMENT_MAP.md). |
 | [**SymLean (`LeanPDE`) Verification**](symlean/) | Standalone `leanprover/lean4:v4.36.0` + [SymLean](https://leandojo.org/leanpde.html) kernel-certificate suite (`0 sorry`, `0` custom axioms, `0 native_decide`, 29 theorems) modeling in-kernel Gröbner/ideal eliminations (`cas`), degree-12/15/30 resultant root isolations, 3D parameter-box exclusions (`cega`, `interval`), and sharded 96-bit `GridBall` mesh verifiers (`cert_shard` + `cert_aggregate`). See [`symlean/README.md`](symlean/README.md). |
 | [**Verification**](verification/) | 112 exact Python, Singular, and Arb checks, input certificates, and [detailed research notes](verification/research-notes.md). |
 | [**Animation source**](animations/) | Rendering scripts, video files, and visualization source. |
@@ -99,7 +99,7 @@ The interactive [**proof dependency graph**](https://saariproject.web.illinois.e
 latexmk -cd -pdf manuscript/main.tex
 latexmk -pdf saari_equal_mass.tex
 
-# Build and kernel-audit the Lean 4 formalization suite (0 sorry, 0 custom axioms)
+# Build and audit the Lean 4 suite (hours; needs a large-memory machine, see lean/README.md)
 make
 
 # Replay the mass-stratum and equal-mass finite-triangle exclusion certificates

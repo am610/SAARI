@@ -1017,7 +1017,7 @@ theorem isUniformInertiaJetOrder_mono {n M N : ℕ} (hMN : M ≤ N)
     hM G m a b q v hSol ⟨t₀, ht₀, hasVanishingInertiaJet_anti hMN hJetN⟩
 
 /-- Explicit interface for the two jet-level ingredients of the Uniform Derivative-Test Corollary
-(`manuscript/main.tex` L98–107 & Section `sec:jet-cutoff`):
+(`manuscript/main.tex` L98–107 & Section `sec:finite-inertia-order`):
 1. Gabrielov–Vorobjov / polynomial-vector-field Noetherian jet stabilization at order
    `2 ^ 18 * 81 ^ 17` (`upper_jet_stabilization`), and
 2. Existence of a collision-free positive-mass four-body initial state with
@@ -1078,9 +1078,9 @@ In `manuscript/main.tex` Section `sec:proof-of-main-theorem` (L65–90), the `d 
 exclusion is not proved uniformly over unordered mass tuples; instead, up to body-label
 permutation (`Equiv.Perm (Fin 4)`), positive four-body masses decompose into **four canonical
 ordered unequal-mass strata**:
-1. Triple-equal (`(a, a, a, b)` with `a ≠ b`: `sec:three-equal-masses`),
-2. Doubled-pair (`(a, a, b, b)` with `a < b`: `sec:doubled-mass-strata`),
-3. Single-repeated (`(a, a, b, c)` with `a ≠ b`, `a ≠ c`, `b < c`: `sec:single-repeated-mass`),
+1. Triple-equal (`(a, a, a, b)` with `a ≠ b`: `sec:triple-mass-saari`),
+2. Doubled-pair (`(a, a, b, b)` with `a < b`: `sec:doubled-mass-saari`),
+3. Single-repeated (`(a, a, b, c)` with `a ≠ b`, `a ≠ c`, `b < c`: `sec:single-repetition-completion`),
 4. Strictly distinct (`a < b < c < d`: `sec:distinct-mass-exclusion`),
 and on every stratum `weighted_jensen_K_lower_bound` supplies the physical lower bound
 `(pairMassWeightSum m)^3 ≤ U(z(t))^2` at `G = 1, totalMass m = 1, I(z(t)) = 1`.
@@ -1112,7 +1112,7 @@ structure StratifiedFourBodyPositiveDimClosure : Prop where
     (∀ t ∈ Ioo a b, 54 ≤ potentialEnergyC 1 (fun _ => (1 : ℝ)) (z t) ^ 2) →
     sqDistZariskiDim a b z = 1 → False
   /-- Stratum (2): Three equal masses and one distinct mass `m 0 = m 1 = m 2 ≠ m 3`
-  (`sec:three-equal-masses`), receiving `(pairMassWeightSum m)^3 ≤ U(z(t))^2` automatically. -/
+  (`sec:triple-mass-saari`), receiving `(pairMassWeightSum m)^3 ≤ U(z(t))^2` automatically. -/
   no_dim_one_triple_mass : ∀ (m : Fin 4 → ℝ) (a b : ℝ) (z w : ℝ → Fin 4 → ℂ),
     totalMass m = 1 →
     m 0 = m 1 ∧ m 1 = m 2 ∧ m 2 ≠ m 3 →
@@ -1122,7 +1122,7 @@ structure StratifiedFourBodyPositiveDimClosure : Prop where
     (∀ t ∈ Ioo a b, (pairMassWeightSum m) ^ 3 ≤ potentialEnergyC 1 m (z t) ^ 2) →
     sqDistZariskiDim a b z = 1 → False
   /-- Stratum (3): Two distinct equal-mass pairs `m 0 = m 1 < m 2 = m 3`
-  (`sec:doubled-mass-strata`), receiving `(pairMassWeightSum m)^3 ≤ U(z(t))^2` automatically. -/
+  (`sec:doubled-mass-saari`), receiving `(pairMassWeightSum m)^3 ≤ U(z(t))^2` automatically. -/
   no_dim_one_doubled_mass : ∀ (m : Fin 4 → ℝ) (a b : ℝ) (z w : ℝ → Fin 4 → ℂ),
     totalMass m = 1 →
     m 0 = m 1 ∧ m 1 < m 2 ∧ m 2 = m 3 →
@@ -1132,7 +1132,7 @@ structure StratifiedFourBodyPositiveDimClosure : Prop where
     (∀ t ∈ Ioo a b, (pairMassWeightSum m) ^ 3 ≤ potentialEnergyC 1 m (z t) ^ 2) →
     sqDistZariskiDim a b z = 1 → False
   /-- Stratum (4): Single repeated mass `m 0 = m 1`, `m 0 ≠ m 2`, `m 0 ≠ m 3`, `m 2 < m 3`
-  (`sec:single-repeated-mass`), receiving `(pairMassWeightSum m)^3 ≤ U(z(t))^2` automatically. -/
+  (`sec:single-repetition-completion`), receiving `(pairMassWeightSum m)^3 ≤ U(z(t))^2` automatically. -/
   no_dim_one_single_repeated : ∀ (m : Fin 4 → ℝ) (a b : ℝ) (z w : ℝ → Fin 4 → ℂ),
     totalMass m = 1 →
     m 0 = m 1 ∧ m 0 ≠ m 2 ∧ m 0 ≠ m 3 ∧ m 2 < m 3 →

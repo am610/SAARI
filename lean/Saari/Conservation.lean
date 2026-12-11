@@ -206,13 +206,13 @@ lemma sum_erase_swap {n : ℕ} {M : Type*} [AddCommMonoid M] (F : Fin n → Fin 
     intro i g
     rw [← sum_erase_add univ (fun j => if j = i then 0 else g j) (mem_univ i)]
     simp only [↓reduceIte, add_zero]
-    exact sum_congr rfl fun j hj => (if_neg (ne_of_mem_erase hj)).symm
+    exact sum_congr rfl fun j hj => (ite_eq_right (ne_of_mem_erase hj)).symm
   simp_rw [herase]
   rw [sum_comm]
   refine sum_congr rfl fun i _ => sum_congr rfl fun j _ => ?_
   by_cases h : i = j
   · subst h; simp
-  · rw [if_neg h, if_neg (Ne.symm h)]
+  · rw [ite_eq_right h, ite_eq_right (Ne.symm h)]
 
 /-- Double sum over `i` and `j ∈ univ.erase i` vanishes whenever `F i j + F j i = 0`. -/
 lemma sum_erase_eq_zero_of_antisymm {n : ℕ} {M : Type*} [AddCommGroup M] [Module ℚ M]

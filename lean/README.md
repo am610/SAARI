@@ -1,53 +1,269 @@
-# Lean 4 Formalization (`Saari`)
+# Lean 4 formalization (`Saari`): Saari's conjecture for four equal masses in the plane
 
-This directory contains an 8,656-line kernel-verified Lean 4 formalization suite (`leanprover/lean4:v4.33.1`, Mathlib `v4.33.1`) for the planar Newtonian four-body Saari problem (`manuscript/main.tex` and `saari_equal_mass.tex`), compiled with **zero `sorry`s, zero compiler warnings, and zero custom axioms**, and checked by the AIProver (`arXiv:2610.05367`) mechanical certificate and single-shot automation non-triviality gate [`aiprover_harness.py`](aiprover_harness.py).
+This directory is the Lean 4 companion of the paper *Saari's conjecture for four equal masses in
+the plane* (`saari_equal_mass.tex`, arXiv:2612.01111). Its headline result is
 
-## Scope: Unconditional Theorems vs. Conditional Top-Level Reduction
-
-- **Unconditionally proved in Lean 4 (`Definitions.lean`, `Conservation.lean`, `DimensionZero.lean`, `Collinear.lean`, `AlgebraicPillars.lean`, `MassStrata.lean`, `SurfaceAndRankOne.lean`, `JetFlow.lean`, and Zariski `d ≤ 0` + similarity/permutation invariance in `Spine.lean`):**
-  - Isometric equivalence between the Euclidean (`Plane := EuclideanSpace ℝ (Fin 2)`) and complex (`ℂ`) formulations of Saari's conjecture (`saariConjecturePlanar_iff_complex`) and bounded-interval-to-global (`t ∈ ℝ`) gluing (`saariConjecturePlanar_imp_global`, `saariPlanarFourEqualMass_imp_global`) with `ω ≠ 0` and uniform linear center-of-mass motion,
-  - Unit-gravity scaling (`unit_gravity_reduction`), general spatiotemporal-mass similarity scaling (`similarity_reduction`), center-of-mass reduction, conservation of angular momentum and energy, Euler virial homogeneity, Lagrange–Jacobi identity, constant-inertia virial, separation lower bounds & position/velocity upper bounds (`constant_inertia_phase_bounds`), genuine `HasDerivAt` links for `U'` and `U''` (`constant_inertia_potential_derivs_zero`), Sundman inequality, $J = K$ relative-equilibrium rigidity, central-configuration force law with $\omega \ne 0$ for every local relative equilibrium (`relativeEquilibrium_is_central_configuration`), and the lower bound $K = I U^2 \ge 54$ for four unit masses with $G=1$,
-  - **Canonical complex Zariski vanishing ideal, similarity & body-permutation invariance (`sqDistZariskiDim_similarity_eq`, `sqDistZariskiDim_perm_eq`) & Nullstellensatz dimension-zero bridge (`sqDistZariskiDim_le_zero_imp_constant_distances`)** in `MvPolynomial (Fin 6) ℂ` together with **complete dimension-zero mutual-distance rigidity (`d = 0`)** (`relativeEquilibrium_of_constant_distances`) and **global persistent-collinearity Saari rigidity (`saari_collinear_global`, Diacu–Pérez-Chavela–Santoprete 2005)** for every $n \ge 2$ and every positive mass vector,
-  - **Exhaustive five-stratum positive-mass classification, weighted Jensen $n$-body bound, and unequal-mass $d = 1$ boundary exclusions (`MassStrata.lean`):** general $n$-body weighted Jensen bound $G^2 (\sum_{i<j} m_i m_j)^3 \le M I U^2$ (`weighted_jensen_K_lower_bound`), certified physical center bound $16 < C$ across the entire 256-box near-equal domain (`near_equal_box_center_gt_16`), body-label permutation reduction (`newtonian_perm_reduction`), exhaustive five-stratum mass theorem (`four_body_mass_strata_exhaustion`), two-orientation leading pole cancellation & fast-resonance contradiction (`two_orientation_pole_cancellation_obstruction`), equal-mass slow-pair triple-mass forcing (`distinct_partitions_equal_slow_pairs_force_triple`), and distinct-mass three-partition tie monotonicity, outer-partition uniqueness, and balanced search-window bounds (`partition_pairVal_product_strict_anti`, `doubly_oriented_partition_must_be_outer`, `balanced_tie_window_bounds`),
-  - **Equal-mass $d = 2$ crossing mechanics & persistent rank-one static reduction (`SurfaceAndRankOne.lean`):** antipodal crossing-square non-cancellation (`antipodal_crossing_squares_and_reciprocals`), external relative force-potential identity (`surface_crossing_force_potential_identity`), half-harmonic $(3/8)\lambda^3$ vs $(3/4)\lambda^3$ radial-operator contradiction (`equal_mass_surface_half_harmonic_contradiction`), and static torque vanishing, collinear residual force reduction, Euler–virial identity, and strict $(\lambda, p)$ determinant positivity (`rank_one_residual_forces_collinear`, `rank_one_virial_and_rel_accel`, `rank_one_determinant_pos`),
-  - **End-to-end trajectory rigidity through any square** (`constant_inertia_through_square_is_relative_equilibrium`) for four identical positive masses at any scale, orientation, and center-of-mass state,
-  - **17-variable rotating-frame polynomial ODE flow, autonomous equilibrium uniqueness & non-singular Binyamini jet reduction (`JetFlow.lean`):** explicit polynomials `jetFlow17MvPoly` (degree $\le 5$, `jetFlow17MvPoly_totalDegree_le_five`) and `jetInertia17MvPoly` (degree $\le 2$, `jetInertia17MvPoly_totalDegree_le_two`), `HasDerivAt` lifting of every collision-free planar four-body solution (`newtonian_lifts_to_jetFlow17`), unconditional autonomous polynomial-ODE equilibrium uniqueness (`polyFlow_const_of_equilibrium`), and reduction of `upper_jet_stabilization` at order $2^{18} 81^{17}$ to non-singular points in Binyamini's Corollary 1 (`upper_jet_stabilization_of_nonSingular_binyamini17`), and
-  - Strengthened algebraic, symplectic, and local obstruction pillars across $d \in \{1, 2, 3\}$ (`planarGram_square_obstruction`, `square_jet_rigidity`, `seven_point_divisor_forces_equal_masses` on the full 14-vertex double cover of all 7 circular multi-edge points, `equal_mass_curve_r4_contradiction_from_indices`, and `finite_triangle_cubic_root_exclusion_complex`).
-- **Conditional top-level reductions (`Spine.lean`):**
-  - `saari_planar_four_equal_mass_of_positive_dim`, `saari_planar_four_equal_mass_global_of_positive_dim`, `saari_planar_four_body_of_positive_dim`, `saari_planar_four_body_global_of_positive_dim`, `saari_planar_four_body_of_stratified_closure`, and `saari_planar_four_body_global_of_stratified_closure` prove both local `(a, b)` and global `t ∈ ℝ` planar four-body Saari theorems **conditionally** on the normalized ($G = 1, I = 1, c = 0$) typed hypothesis structures `EqualMassPositiveDimClosure`, `FourBodyPositiveDimClosure`, and the canonical five-stratum `StratifiedFourBodyPositiveDimClosure` (with arbitrary $G, M, I_0$, body-label permutations, and weighted Jensen lower bounds discharged unconditionally inside Lean).
-  - `saari_uniform_jet_cutoff_of_positive_dim`, `saari_uniform_jet_cutoff_of_binyamini17`, and `saari_uniform_jet_cutoff_of_stratified_nonSingular_binyamini17` prove `SaariUniformJetCutoffFourBody` ($14 \le N_* \le 2^{18} 81^{17}$) via `Nat.find`.
-
-## Module Structure
-
-| Module | Lines | Summary |
-|---|---:|---|
-| [`Saari/Definitions.lean`](Saari/Definitions.lean) | 354 | Audited local `(a, b)` and global `ℝ` collision-free `HasDerivAt` Newtonian $n$-body trajectories, center-of-mass `momentOfInertia`, uniform $\mathrm{SO}(2)$ `IsRelativeEquilibrium` / `IsRelativeEquilibriumGlobal` ($\omega \ne 0$, linear CoM motion), `iteratedDeriv` jet-cutoff predicates (`SaariUniformJetCutoffFourBody`), and `saariConjecturePlanar_iff_complex` |
-| [`Saari/Conservation.lean`](Saari/Conservation.lean) | 1,692 | Force antisymmetry, `unit_gravity_reduction`, `similarity_reduction`, center-of-mass reduction, angular momentum & energy conservation, Euler virial pairing, Lagrange–Jacobi identity, constant-inertia virial & phase bounds (`constant_inertia_phase_bounds`), `HasDerivAt` links for $U'$ and $U''$, Sundman inequality $L^2 \le 2 I T$, $J = K$ rigidity, central-configuration force law (`relativeEquilibrium_is_central_configuration`), $K = I U^2 \ge 54$, and global `ℝ` gluing (`saariConjecturePlanar_imp_global`) |
-| [`Saari/DimensionZero.lean`](Saari/DimensionZero.lean) | 417 | Single-body and pairwise weighted Lagrange identities and complete branch-cut-free proof of `relativeEquilibrium_of_constant_distances` ($d = 0$ mutual-distance rigidity for all $n \ge 2$ and all positive masses $m_i > 0$) |
-| [`Saari/Collinear.lean`](Saari/Collinear.lean) | 659 | Complete branch-cut-free proof of `saari_collinear_global` (global collinear Saari rigidity for all $n \ge 2$ and all positive masses $m_i > 0$) |
-| [`Saari/AlgebraicPillars.lean`](Saari/AlgebraicPillars.lean) | 1,578 | Planar 4-body Gram odd-cubic identity & rational square obstruction ($d = 3, 2$), exact square central configuration, `HasDerivAt` 4th-derivative bridge & full trajectory rigidity (`constant_inertia_through_square_is_relative_equilibrium`), 2D symplectic isotropicity, full 14-vertex 7-point circular pairing divisor equal-mass theorem (`seven_point_divisor_forces_equal_masses`), equal-mass $d = 1$ index bound & $r_4$ sign contradiction, and complex-equation finite-triangle $q = 0$ exclusion |
-| [`Saari/MassStrata.lean`](Saari/MassStrata.lean) | 1,219 | General $n$-body weighted Jensen bound (`weighted_jensen_K_lower_bound`), certified $16 < C$ bound across the 256-box near-equal domain (`near_equal_box_center_gt_16`), body-permutation symmetry (`newtonian_perm_reduction`), exhaustive five-stratum classification (`four_body_mass_strata_exhaustion`), two-orientation pole-cancellation obstruction, slow-pair triple-mass forcing, and distinct-mass three-partition tie ordering & window bounds |
-| [`Saari/SurfaceAndRankOne.lean`](Saari/SurfaceAndRankOne.lean) | 429 | Equal-mass $d = 2$ antipodal crossing-square non-cancellation, external relative force-potential identity (`surface_crossing_force_potential_identity`), half-harmonic $(3/8)\lambda^3$ vs $(3/4)\lambda^3$ radial-operator contradiction (`equal_mass_surface_half_harmonic_contradiction`), and persistent rank-one static torque vanishing, collinear residual force reduction, Euler–virial identity, and $(\lambda, p)$ determinant positivity (`rank_one_determinant_pos`) |
-| [`Saari/JetFlow.lean`](Saari/JetFlow.lean) | 966 | Explicit 17-variable rotating-frame polynomial vector field (`jetFlow17MvPoly`, degree $\le 5$) and quadratic inertia observable (`jetInertia17MvPoly`, degree $\le 2$), `HasDerivAt` trajectory lifting (`newtonian_lifts_to_jetFlow17`), autonomous polynomial-ODE equilibrium uniqueness (`polyFlow_const_of_equilibrium`), and non-singular Binyamini jet reduction (`upper_jet_stabilization_of_nonSingular_binyamini17`) |
-| [`Saari/Spine.lean`](Saari/Spine.lean) | 1,269 | Canonical `MvPolynomial (Fin 6) ℂ` Zariski vanishing ideal (`sqDistVanishingIdeal`), Krull dimension (`sqDistZariskiDim`), similarity & body-permutation invariance (`sqDistZariskiDim_similarity_eq`, `sqDistZariskiDim_perm_eq`), unconditional Nullstellensatz $d \le 0$ bridge, normalized & canonical five-stratum local/global reductions (`StratifiedFourBodyPositiveDimClosure`), and `saari_uniform_jet_cutoff_of_stratified_nonSingular_binyamini17` ($14 \le N_* \le 2^{18} 81^{17}$) |
-| [`Saari.lean`](Saari.lean) | 73 | Root module importing the full library |
-| **Total** | **8,656** | **0 errors, 0 warnings, 0 `sorry`, 0 custom axioms (51/51 flagship theorems pass AIProver non-triviality probe)** |
-
-## Build & Verify Axioms
-
-From the repository root, run `make` (or `make lean-aiprover`) to compile the full Lean 4 library, scan all sources for disqualified constructs, audit kernel axiom dependencies of all 51 flagship theorems, and run the single-shot automation non-triviality probe:
-
-```sh
-make               # full build + 0-sorry scan + kernel #print axioms audit
-make lean-aiprover # full AIProver (arXiv:2610.05367) TC + CP + non-triviality probe harness
-make lean-rebuild  # clean Saari build outputs and re-verify from scratch against Mathlib
-make lean-cache    # optional on a fresh clone: download precompiled Mathlib v4.33.1 oleans
+```lean
+theorem Saari.saari_planar_four_equal_mass : SaariPlanarFourEqualMass   -- Saari/EqualMassTheorem.lean
 ```
 
-Or invoke [`lake`](https://github.com/leanprover/elan) directly:
+proved with no hypothesis, where (`Saari/Definitions.lean`)
+
+```lean
+def SaariPlanarFourEqualMass : Prop :=
+  ∀ (G m₀ : ℝ) (a b : ℝ) (q v : ℝ → Fin 4 → Plane),
+    IsNewtonianSolution G (fun _ => m₀) a b q v →
+    HasConstantMomentOfInertia (fun _ => m₀) a b q →
+    IsRelativeEquilibrium (fun _ => m₀) a b q
+```
+
+Toolchain: `leanprover/lean4:v4.35.0`, Mathlib `v4.35.0`
+(commit `56a005855ea17e0b0958f73ec801ae140b0a1679`).
+Size: 327 modules, 157,627 lines (root module included; the two audit files are not counted).
+
+## For the paper: what is proved, in one paragraph
+
+> The theorem is formalized in Lean 4 (v4.35.0) with Mathlib (v4.35.0): 327 modules, about
+> 158,000 lines. The Lean statement `Saari.saari_planar_four_equal_mass` says: for every
+> gravitational constant `G > 0`, every common mass `m₀ > 0`, every open time interval `(a, b)`
+> and every pair of functions `q, v : ℝ → (ℝ²)⁴` such that on `(a, b)` the four positions are
+> pairwise distinct, `q' = v` and `v'` is the Newtonian acceleration, if the moment of inertia
+> about the center of mass is constant on `(a, b)`, then there are `t₀ ∈ (a, b)` and `ω ∈ ℝ` such
+> that for all `t ∈ (a, b)` the configuration relative to the center of mass is the rotation by
+> the angle `ω (t − t₀)` of the configuration at `t₀`. "Unconditional" means that this theorem has
+> no hypothesis beyond those in its statement: the Lean sources contain no `sorry`, `admit`,
+> `native_decide` or `axiom` declaration, and Lean reports that the theorem depends only on the
+> three standard axioms `propext`, `Classical.choice` and `Quot.sound`. Caveats: the proof has
+> been checked by the Lean 4 kernel only (no independent proof checker was run); several modules
+> verify exact computational certificates inside the kernel (`decide`), and a full build needs
+> about 5.5 hours of single-job build time, 18 GiB of resident memory for the heaviest module, and
+> a 60 GB address-space allowance for seven modules (see "Resource requirements").
+
+The Lean statement is local in time (an arbitrary open interval; completeness of the orbit is not
+assumed) and does not normalize `G`, the mass, the center of mass or the inertia; those reductions
+are proved in Lean (`Saari/Conservation.lean`, `Saari/Spine.lean`). The global-time form
+`SaariPlanarFourEqualMassGlobal` follows from the same exclusions
+(`saari_planar_four_equal_mass_global_of_exclusions equalMassExclusions`; checked in
+`Saari/Audit.lean`). A row-by-row comparison of the paper with the Lean declarations is in
+`STATEMENT_MAP.md` (at the top of the release, next to this directory).
+
+## What is unconditional
+
+Everything in the import closure of `Saari.EqualMassTheorem` that is stated without a hypothesis
+structure is proved outright. The assembly:
+
+| Statement | Declaration | Module |
+|---|---|---|
+| Equal-mass theorem | `saari_planar_four_equal_mass : SaariPlanarFourEqualMass` | `Saari/EqualMassTheorem.lean` |
+| Closure structure, all four fields | `equalMassPositiveDimClosure : EqualMassPositiveDimClosure`, `equalMassExclusions : EqualMassExclusions` | `Saari/EqualMassTheorem.lean` |
+| `d ≤ 3` | `equal_mass_sqDistZariskiDim_le_three` | `Saari/EqualMassDimBound.lean` |
+| `d ≠ 1` (given `54 ≤ U²`, supplied by the reduction) | `equal_mass_no_dim_one` | `Saari/EqualMassDimOne/Interface/NoDimOne.lean` |
+| `d ≠ 2` | `equal_mass_no_dim_two` | `Saari/EqualMassDimTwo.lean` |
+| `d ≠ 3` | `equal_mass_no_dim_three` | `Saari/EqualMassDimThree.lean` |
+| `d ≤ 0` ⇒ constant distances ⇒ relative equilibrium | `sqDistZariskiDim_le_zero_imp_constant_distances`, `relativeEquilibrium_of_constant_distances` | `Saari/Spine.lean`, `Saari/DimensionZero.lean` |
+| Reduction to `G = 1`, unit masses, centered, `I = 1` | `saari_planar_four_equal_mass_of_positive_dim` | `Saari/Spine.lean` |
+
+Here `d = sqDistZariskiDim a b z` is the Krull dimension of `ℂ[s₀, …, s₅]` modulo the vanishing
+ideal of the squared-distance trajectory. The exclusion of `d = 2` uses the exclusion of `d = 1`
+twice (once for the trajectory, once as a local statement over every algebraically closed field
+containing `ℂ`: `EqualMass.FiniteInertialLaurentModel.no_three_or_more_zeros`).
+
+The supporting modules (`Definitions`, `Conservation`, `DimensionZero`, `Collinear`,
+`AlgebraicPillars`, `SurfaceAndRankOne`, `JetFlow`, and the unconditional part of `Spine`:
+Zariski dimension, similarity and permutation invariance, the dimension-zero bridge) are also
+proved outright; their flagship theorems are listed in `Saari/Audit.lean`.
+
+## Also contained, conditional, not part of this paper's claim
+
+`Saari/Spine.lean` and `Saari/MassStrata.lean` predate the equal-mass proof and also contain
+material on arbitrary positive masses. The all-masses theorems there are **reductions**: they take
+a hypothesis structure as an argument and nothing in this suite proves that structure.
+`saari_planar_four_body_of_stratified_closure (H : StratifiedFourBodyPositiveDimClosure) :
+SaariPlanarFourBody` has nine hypothesis fields: `dim_le_three`, `no_dim_one_equal_mass`,
+`no_dim_one_triple_mass`, `no_dim_one_doubled_mass`, `no_dim_one_single_repeated`,
+`no_dim_one_distinct_ordered`, `dim_two_pairing_divisor`, `no_dim_two_equal_mass`, `no_dim_three`
+(likewise `FourBodyPositiveDimClosure`, and `InertiaJetCutoffClosure` /
+`BinyaminiNonSingularJetBound17` for the jet-cutoff corollaries). No claim about unequal masses is
+made by this release. These modules stay because the equal-mass proof imports them.
+
+## Module map
+
+| Path | Modules | Lines | Content |
+|---|---:|---:|---|
+| `Saari.lean` | 1 | 119 | Root module (imports the nine supporting modules and `Saari.EqualMassTheorem`) |
+| `Saari/EqualMassTheorem.lean` | 1 | 32 | Final assembly |
+| `Saari/EqualMassDimBound.lean` | 1 | 1,122 | `d ≤ 3`; the interface `EqualMassExclusions` |
+| `Saari/EqualMassHaar.lean`, `Saari/EqualMassJetFlow.lean` | 2 | 3,097 | Shared base of the exclusions: Haar coordinates, rectangle family, 17-variable polynomial jet flow, Lie-derivative tower |
+| `Saari/EqualMassDimThree.lean` + `Saari/EqualMassDimThree/` | 1 + 19 | 53 + 24,166 | Exclusion of dimension three |
+| `Saari/EqualMassDimOne/` | 174 | 70,607 | Algebraic core of the exclusion of dimension one |
+| `Saari/EqualMassDimOne/Interface/` | 6 | 4,444 | From a trajectory to the algebraic model; `equal_mass_no_dim_one` |
+| `Saari/EqualMassDimTwo.lean` + `Saari/EqualMassDimTwo/` | 1 + 112 | 48 + 45,356 | Exclusion of dimension two |
+| Supporting modules (below) | 9 | 8,583 | Mechanics, dimension zero, reductions |
+| **Total** | **327** | **157,627** | |
+
+Not counted: `Saari/Audit.lean` (138 lines) and `Saari/AuditLight.lean` (91 lines), which are not
+imported by the root.
+
+### `Saari/EqualMassDimThree/` (19 modules, 24,166 lines; `namespace Saari.EqualMass`)
+
+| Modules | Lines | Content |
+|---|---:|---|
+| `Kronecker` | 988 | Kronecker-packed polynomial verifier and mod-`p` common-root exclusion |
+| `RectFlow` | 5,452 | The jet flow on the unit-inertia rectangle family; the homogeneous velocity system |
+| `RectModBridge`, `RectCertHelpers`, `RectShared` | 1,808 | From certificates modulo a prime to statements over `ℂ` |
+| `RectCertsBase`, `RectCertsP`, `RectCertsQ` | 4,334 | Exact elimination certificates for the rectangle charts (`decide`) |
+| `RectElim` | 1,000 | `no_projective_velocity_at_nonsquare_unitRect` |
+| `RuppertDefs`, `RuppertCerts`, `Ruppert` | 3,599 | Irreducibility of a slice pencil by Ruppert's criterion |
+| `FastPack`, `FastSound`, `FastGen`, `FastCert`, `FastDet` | 1,272 | Verified modular elimination; the 430 × 430 determinant (`Fast.m430C_det_ne_zero`) |
+| `Irred` | 4,390 | `irreducible_gKPoly`: the complex potential level is irreducible |
+| `Closure` | 1,323 | `EqualMass.no_dim_three` |
+
+### `Saari/EqualMassDimOne/` (174 modules, 70,607 lines; `namespace Saari.EqualMass`)
+
+| Modules | Count | Lines | Content |
+|---|---:|---:|---|
+| `Prelude`, `Laurent`, `Normalize` | 3 | 4,936 | Complexified jet polynomials, Laurent phase arcs, time normalization |
+| `Infinity`, `InfinityBase`, `InfinityStar`, `InfinityZerosBase`, `InfinityZeros` | 5 | 9,285 | Shape infinity: no distance zero there; the conic elimination identity |
+| `LocalBase`, `Local`, `ThreeFive` | 3 | 11,778 | Local finite-time collision analysis: exclusion of four and five vanishing distances, reduction of three |
+| `TrueTriple`, `TrueTripleJets`, `TTBase`, `TTGen`, `TTUnifP0`, `TTUnifQ0` | 6 | 11,534 | Exclusion of finite complex true-triple collisions |
+| `Triangle*` except `TriangleElim*`, `TriangleMarch*` | 33 | 9,947 | Nontrue triangles: charts, gauges, the two profiles, coprimality, classification (`TrianglesCore`, `TriangleNoDimOneCondCore`) |
+| `TriangleElim*` | 37 | 8,352 | Elimination link for both profiles (resultants, packed-integer certificates) |
+| `TriangleMarch*` | 86 | 14,742 | The march certificates: generic checker, golden profile (27 node modules), independent profile (27 node modules) |
+| `NoThreeOrMoreZeros` | 1 | 33 | `FiniteInertialLaurentModel.no_three_or_more_zeros` |
+
+`Saari/EqualMassDimOne/Interface/` (6 modules, 4,444 lines): `Field` (prime differential jet
+ideal on a subinterval), `Curve` (`exists_dimOneCurveModel`), `Laurent`, `Infinity`
+(a finite place with three zeros), `Triangles`, `NoDimOne` (`equal_mass_no_dim_one`).
+
+### `Saari/EqualMassDimTwo/` (112 modules, 45,356 lines; `namespace Saari.EqualMass`)
+
+| Modules | Count | Lines | Content |
+|---|---:|---:|---|
+| `Surface`, `Bridge`, `Indep`, `Quadric`, `Graphs` | 5 | 1,720 | Surface model; the quadric obstruction (not all complementary potentials are constant); collision-graph census |
+| `Trdeg*` | 5 | 1,706 | Transcendence degree of the phase field |
+| `Divisor*`, `Transverse*`, `FlowBox*` | 10 | 3,930 | Divisorial places, transverse divisors, formal flow box |
+| `Tan*` (`TanAlgebra`, `TanOscillator`, `TanPoly`) and `Tangent*` except `TangentSeries*` | 43 | 18,051 | Tangential divisors: coefficient-level exclusions for each limiting collision graph, critical systems |
+| `TangentSeries*` | 47 | 19,493 | Series-level exclusions |
+| `Closure`, `Exclusion` | 2 | 456 | `DimTwoClosure.no_dim_two_of_dim_one` |
+
+### Supporting modules
+
+| Module | Lines | Content |
+|---|---:|---|
+| `Saari/Definitions.lean` | 354 | Newtonian solutions, moment of inertia, relative equilibrium; real and complex formulations and their equivalence |
+| `Saari/Conservation.lean` | 1,692 | Scaling and center-of-mass reductions, conservation laws, Lagrange–Jacobi, constant-inertia virial and bounds, `K = I U² ≥ 54` |
+| `Saari/DimensionZero.lean` | 417 | Constant mutual distances imply relative equilibrium |
+| `Saari/Collinear.lean` | 659 | Collinear rigidity (`saari_collinear_global`) |
+| `Saari/AlgebraicPillars.lean` | 1,578 | Planar Gram identities, square configuration, auxiliary obstructions |
+| `Saari/MassStrata.lean` | 1,219 | Mass strata and weighted Jensen bound (all-masses material) |
+| `Saari/SurfaceAndRankOne.lean` | 429 | Auxiliary dimension-two and rank-one identities |
+| `Saari/JetFlow.lean` | 966 | 17-variable polynomial jet flow for general masses |
+| `Saari/Spine.lean` | 1,269 | Zariski dimension of the squared-distance closure, dimension-zero bridge, top-level reductions |
+
+## Building
 
 ```sh
 cd lean
-lake exe cache get   # optional: download precompiled Mathlib v4.33.1 oleans
-lake build
+lake exe cache get      # precompiled Mathlib v4.35.0 (needs network; once)
+lake build              # everything; see the resource requirements first
 ```
+
+`lakefile.toml` requires Mathlib as `scope = "leanprover-community"`, `rev = "v4.35.0"`;
+`lake-manifest.json` pins the exact commits. Light subset only (minutes, a few GB):
+`make lean-light` from the repository root, or `lake build Saari.Spine Saari.EqualMassDimBound
+Saari.EqualMassHaar`.
+
+### Resource requirements
+
+Measured on one Linux x86-64 host (56 cores, 125 GB RAM, shared with other jobs), one
+`lake build <Module>` per module, `LEAN_NUM_THREADS=4`. Mathlib itself was not built (cache).
+
+- **Time.** The per-module build times add up to about 19,500 s (5.4 h): dimension one 12,600 s,
+  dimension two 3,500 s, dimension three 3,100 s, the rest under 300 s. Slowest modules:
+  `EqualMassDimOne.TTGen` 1,095 s, `TTUnifP0` 970 s, `InfinityZeros` 734 s,
+  `EqualMassDimThree.RectCertsQ` 689 s, `RectCertsP` 632 s, `RuppertCerts` 436–535 s,
+  `EqualMassDimOne.TriangleMarchGoldenYOkR` 467 s, `TriangleProfile` 440 s.
+- **Memory (peak resident set of one Lean process).** `EqualMassDimOne.TTUnifP0` 18.0 GiB;
+  `TTGen` 14.0; `TriangleMarchIndepOkR` 13.5; `TriangleElimMemK5b` 13.0, `K5a` 12.7, `K4a`/`K4b`
+  12.0; `EqualMassDimThree.RuppertCerts` 13.0; `RectCertsQ` 11.4; `RectCertsP` 11.3; the 27
+  modules `TriangleMarchIndepYNode00..26` 8.6–8.7 each; `TriangleElimMemK3` 8.3;
+  `TriangleMarchGoldenYOkR` 8.2; `EqualMassDimThree.FastCert` 8.0;
+  `TriangleElimGoldenHeavy5` 8.0. Every other module stays below 8 GiB, and all of
+  `EqualMassDimTwo/` below 4 GiB. A plain `lake build` runs several modules at once: three of
+  the certificate modules together can exceed 36 GiB. On a machine with less than 64 GB build
+  the heavy modules one at a time (`lake build Saari.EqualMassDimOne.TTUnifP0`, …).
+- **Address space.** Lean reserves far more virtual memory than it touches (about 1 GiB of stack
+  per thread). Under `ulimit -v 40000000` (40 GB) the modules `EqualMassDimThree.RectFlow`,
+  `EqualMassDimOne.TTUnifP0`, `TTGen` and `TriangleMarchIndep` fail with "failed to create
+  thread" or "out of memory" at 3–8 GiB resident; they build under `ulimit -v 60000000`.
+  `TriangleMarchIndepOkR`, `TriangleMarchIndepNodeDefs` and `TriangleMarchIndepSplitDefs` were
+  only built under the 60 GB limit. Without an address-space limit none of this applies.
+- **Threads.** With `LEAN_NUM_THREADS=8` and the 40 GB limit, `Saari.EqualMassJetFlow` fails with
+  "failed to create thread"; it builds with 4. If the per-user process limit (`ulimit -u`) is
+  low, Lean can fail with "failed to create thread: Resource temporarily unavailable";
+  rebuilding the module is enough.
+- **Disk.** About 3.6 GB of build products for this library, plus Mathlib.
+
+### Warnings
+
+The build is **not** warning-free. Lake prints an advisory for every Mathlib import of every file
+("… designed for use with the module system …"); these are not Lean diagnostics. In addition
+some Lean linter and deprecation warnings remain, in modules that were left untouched because
+rebuilding them is expensive, or of kinds that cannot be fixed without changing a proof or a
+signature.
+
+## `autoImplicit` policy
+
+`lakefile.toml` sets `autoImplicit = false` and `relaxedAutoImplicit = false` for the whole
+library, and new code must not rely on auto-bound implicits. 59 modules of
+`Saari/EqualMassDimOne/` still open with
+
+```lean
+set_option autoImplicit true
+set_option relaxedAutoImplicit true
+```
+
+for one of two reasons. (1) `TriangleRPAlg` needs it (it uses auto-bound variables; without the
+option it fails at line 479). (2) The other 58 are certificate-heavy modules (build time above
+80 s or more than 8 GiB) whose need for the option was not tested, because each test is a full
+elaboration of the module: the 27 `TriangleMarchIndepYNode*` modules, `TTGen`, `TTUnifP0`,
+`TTUnifQ0`, `TriangleElimMemK3`/`K4a`/`K4b`/`K5a`/`K5b`, `TriangleElimGoldenHeavy4`/`5`,
+`TriangleElimGoldenC`, `TriangleElimCostIndepD4`/`D5`, `TriangleMarchGoldenYDefs`/`Glue`/`OkR`,
+`TriangleMarchIndep`/`OkR`/`SplitDefs`, `TriangleCoprimeIndep`, `TriangleProfile`, `TrueTriple`,
+`TrueTripleJets`, `InfinityStar`, `InfinityZeros`, `Laurent`, `Local`, `LocalBase`, `Normalize`,
+`ThreeFive`, `Interface/Curve`. In the 230 other modules that carried the option it was removed
+after checking that the module elaborates without it. `grep -rl "autoImplicit true" Saari`
+lists the current set.
+
+## Purity gate and axiom audit
+
+```sh
+python3 scripts/purity_scan.py        # no build needed
+python3 scripts/audit_axioms.py       # after `lake build`
+make lean-verify                      # from the repository root: build + both checks
+```
+
+- `scripts/purity_scan.py` scans `Saari.lean` and every `.lean` file below `Saari/`, in all
+  subdirectories, with comments and string literals removed, for `sorry`, `admit`,
+  `native_decide` and `axiom`, and fails if it finds one.
+- `Saari/Audit.lean` (not imported by the root) contains `#print axioms` for 90 theorems: the
+  equal-mass theorem and its assembly, the main intermediate results of the three exclusions, and
+  the flagship theorems of the supporting modules (including the conditional reductions, for
+  which the audit only says that the reduction itself is axiom-free). `scripts/audit_axioms.py`
+  elaborates it and fails unless every report is a subset of
+  `{propext, Classical.choice, Quot.sound}`. `Saari/AuditLight.lean` is the subset that needs
+  only the light modules (`--file Saari/AuditLight.lean`); it does not cover the equal-mass
+  theorem.
+- `aiprover_harness.py` (source scan, axiom audit and a non-triviality probe for a list of
+  flagship theorems) now walks all subdirectories as well. Its scan has a stricter style rule
+  than the purity gate: it also rejects `set_option maxHeartbeats 0`, which occurs 89 times in the
+  march-certificate modules of `Saari/EqualMassDimOne/`; that gate therefore reports violations
+  on this tree. The harness was not run for this release.
+
+What these checks do not cover: no independent re-checking of the compiled proofs outside
+`lake build` was performed, and the correspondence between the Lean statement and the paper's
+theorem is a matter of reading the definitions in `Saari/Definitions.lean` (354 lines).
+
+## Licence
+
+The Lean sources in this directory are released under the Apache License 2.0 (see [`LICENSE`](LICENSE)).

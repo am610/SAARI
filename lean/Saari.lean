@@ -7,11 +7,52 @@ import Saari.MassStrata
 import Saari.SurfaceAndRankOne
 import Saari.JetFlow
 import Saari.Spine
+import Saari.EqualMassTheorem
 
 /-!
-# Saari Planar Four-Body Formalization Suite (`0 sorry`, `0 axiom`)
+# Saari's Conjecture for Four Equal Masses in the Plane (`0 sorry`, `0 axiom`)
 
-Root module importing the complete kernel-verified Lean 4 formalization library for `SAARI`:
+Root module of the Lean 4 companion to `saari_equal_mass.tex`. The headline result is
+
+  `Saari.saari_planar_four_equal_mass : SaariPlanarFourEqualMass`  (`Saari/EqualMassTheorem.lean`),
+
+proved with no hypothesis: every collision-free planar Newtonian four-body solution with four equal
+positive masses and constant moment of inertia about the center of mass, on any open time interval,
+is a relative equilibrium there.
+
+## The equal-mass proof
+
+- `Saari.EqualMassTheorem`: final assembly (`equalMassExclusions`, `equalMassPositiveDimClosure`,
+  `saari_planar_four_equal_mass`).
+- `Saari.EqualMassDimBound`: Unconditional equal-mass velocity-fiber bound
+  `sqDistZariskiDim a b z ≤ 3` (`equal_mass_sqDistZariskiDim_le_three`, the former hypothesis
+  `EqualMassPositiveDimClosure.dim_le_three`) via the inertia hyperplane, the fraction-free planar
+  Gram cubic (`planarGramClearedMvPoly6`, `irreducible_gramMonicPoly`) and the quadratic-tower
+  potential-clearing polynomial (`potentialClearingMvPoly6`); the three-field interface
+  `EqualMassExclusions` and `saari_planar_four_equal_mass_of_exclusions`.
+- `Saari.EqualMassHaar` (`namespace Saari.EqualMass`): Haar coordinates, global square potential
+  minimum `4√2 + 2 ≤ U` (`unit_inertia_four_equal_U_ge_square`), unit-inertia rectangle family
+  (`exists_nonsquare_unitRect_of_gt_square_potential`), projective Nullstellensatz minor
+  elimination, and rectangle velocity reductions for the `d = 3` exclusion.
+- `Saari.EqualMassJetFlow` (`namespace Saari.EqualMass`): unit-mass 17-variable rotating-frame
+  polynomial jet flow (`unit_inertia_lifts_to_jetFlow17`), Lie-derivative tower
+  (`aeval_jetInertiaDeriv_eq_zero`) and velocity-homogenized systems (`homogJetPoly`,
+  `homogJetPoly_zero_dichotomy`) for the `d = 3` exclusion.
+- `Saari.EqualMassDimThree` and `Saari/EqualMassDimThree/*.lean` (`namespace Saari.EqualMass`):
+  exclusion of dimension three (`equal_mass_no_dim_three`): rectangle flow and its exact
+  elimination certificates, absolute irreducibility of the potential-level pencil, and the
+  430 × 430 determinant certificate.
+- `Saari/EqualMassDimOne/*.lean` (`namespace Saari.EqualMass`): the algebraic core of the
+  dimension-one exclusion over an arbitrary algebraically closed field
+  (`FiniteInertialLaurentModel.no_three_or_more_zeros`), including the exact march certificates
+  for the two triangular profiles.
+- `Saari/EqualMassDimOne/Interface/*.lean`: passage from a trajectory with a one-dimensional
+  squared-distance closure to a Laurent model, and `equal_mass_no_dim_one`.
+- `Saari.EqualMassDimTwo` and `Saari/EqualMassDimTwo/*.lean` (`namespace Saari.EqualMass`):
+  exclusion of dimension two (`equal_mass_no_dim_two`).
+
+## Supporting modules (shared with the all-masses reduction)
+
 - `Saari.Definitions`: Audited Euclidean `Plane = ℝ²` and Complex `ℂ` definitions of local `(a, b)`
   and global (`t ∈ ℝ`) Newtonian `n`-body solutions, constant moment of inertia about the center of
   mass, uniform `SO(2)` relative equilibrium (with `ω ≠ 0` and linear center-of-mass motion in the
@@ -70,4 +111,9 @@ Root module importing the complete kernel-verified Lean 4 formalization library 
   and the Uniform Derivative-Test Corollary (`saari_uniform_jet_cutoff_of_positive_dim`,
   `saari_uniform_jet_cutoff_of_binyamini17`,
   `saari_uniform_jet_cutoff_of_stratified_nonSingular_binyamini17`).
+
+Every module above is in the import closure of `Saari.EqualMassTheorem`. The all-masses statements
+of `Saari.Spine` (and the mass-stratum material of `Saari.MassStrata` that feeds them) are
+reductions conditional on explicit hypothesis structures (`FourBodyPositiveDimClosure`,
+`StratifiedFourBodyPositiveDimClosure`); they are not part of the equal-mass result.
 -/

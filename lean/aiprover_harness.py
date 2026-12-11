@@ -9,10 +9,10 @@ for the `SAARI` Lean 4 library:
   (a) Type-Correctness (`xi_TC`):
       Full `lake build` compilation under the pinned `lean-toolchain`.
   (b) Completeness & Disqualified-Construct Gate (`xi_CP`):
-      1. Comment-stripped source scan across `lean/Saari.lean` and `lean/Saari/*.lean`
+      1. Comment-stripped source scan across `lean/Saari.lean` and `lean/Saari/**/*.lean`
          for placeholders (`sorry`, `admit`), custom `axiom` declarations,
          trust-bypassing `native_decide`, `maxHeartbeats 0`, and bare `trivial` proofs.
-      2. Kernel `#print axioms` audit on all 51 flagship theorems, verifying that
+      2. Kernel `#print axioms` audit on all flagship theorems (`FLAGSHIP_THEOREMS`), verifying that
          dependencies lie strictly in `{propext, Classical.choice, Quot.sound}`.
   (b+) Automation Non-Triviality Probe (`xi_probe`):
       In-kernel `CommandElabM` / `MVarId` probe attempting to close each flagship
@@ -39,6 +39,15 @@ import time
 ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 
 FLAGSHIP_THEOREMS = [
+    # Equal-mass theorem and its assembly (Saari/EqualMassTheorem.lean and the three exclusions)
+    "Saari.saari_planar_four_equal_mass",
+    "Saari.equalMassPositiveDimClosure",
+    "Saari.equalMassExclusions",
+    "Saari.equal_mass_sqDistZariskiDim_le_three",
+    "Saari.equal_mass_no_dim_one",
+    "Saari.equal_mass_no_dim_two",
+    "Saari.equal_mass_no_dim_three",
+    # Supporting modules
     # Saari.Definitions
     "Saari.saariConjecturePlanar_iff_complex",
     # Saari.Conservation
@@ -173,9 +182,15 @@ def strip_lean_comments(text):
 
 
 def collect_lean_files(lean_dir):
+    """Root module plus every `.lean` file below `Saari/`, at any depth
+    (`Saari/*.lean`, `Saari/EqualMassDimOne/*.lean`, `Saari/EqualMassDimOne/Interface/*.lean`, ...)."""
     root = os.path.join(lean_dir, "Saari.lean")
-    sub = sorted(glob.glob(os.path.join(lean_dir, "Saari", "*.lean")))
-    return [root] + sub
+    sub = []
+    for dirpath, _dirnames, filenames in os.walk(os.path.join(lean_dir, "Saari")):
+        for name in filenames:
+            if name.endswith(".lean"):
+                sub.append(os.path.join(dirpath, name))
+    return [root] + sorted(sub)
 
 
 def export_stripped_files(lean_dir, out_dir):
@@ -192,6 +207,8 @@ def export_stripped_files(lean_dir, out_dir):
         stripped = strip_lean_comments(raw)
         compact_lines = [ln.rstrip() for ln in stripped.splitlines() if ln.strip()]
         dst = os.path.join(out_dir, rel)
+        if not os.path.exists(os.path.dirname(dst)):
+            os.makedirs(os.path.dirname(dst))
         with open(dst, "w", encoding="utf-8") as fh:
             fh.write("\n".join(compact_lines) + "\n")
         exported.append(dst)

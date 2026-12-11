@@ -78,7 +78,7 @@ lemma pairMassWeightSum_four_eq (m : Fin 4 → ℝ) :
     intro i
     rw [← sum_erase_add univ (fun j => if j = i then 0 else m i * m j) (mem_univ i)]
     simp only [↓reduceIte, add_zero]
-    exact sum_congr rfl fun j hj => (if_neg (ne_of_mem_erase hj)).symm
+    exact sum_congr rfl fun j hj => (ite_eq_right (ne_of_mem_erase hj)).symm
   simp_rw [herase, Fin.sum_univ_four]
   simp
   ring
@@ -543,7 +543,7 @@ theorem newtonian_perm_reduction {n : ℕ} (σ : Equiv.Perm (Fin n))
       intro k g
       rw [← sum_erase_add univ (fun j => if j = k then 0 else g j) (mem_univ k)]
       simp only [↓reduceIte, add_zero]
-      exact sum_congr rfl fun j hj => (if_neg (ne_of_mem_erase hj)).symm
+      exact sum_congr rfl fun j hj => (ite_eq_right (ne_of_mem_erase hj)).symm
     rw [herase, herase]
     refine (Equiv.sum_comp σ fun j =>
       if j = σ i then 0 else G * m (σ i) * m j * (‖f j - f (σ i)‖)⁻¹).symm.trans ?_
@@ -559,7 +559,7 @@ theorem newtonian_perm_reduction {n : ℕ} (σ : Equiv.Perm (Fin n))
       intro k g
       rw [← sum_erase_add univ (fun j => if j = k then 0 else g j) (mem_univ k)]
       simp only [↓reduceIte, add_zero]
-      exact sum_congr rfl fun j hj => (if_neg (ne_of_mem_erase hj)).symm
+      exact sum_congr rfl fun j hj => (ite_eq_right (ne_of_mem_erase hj)).symm
     rw [herase, herase]
     refine (sum_congr rfl fun j _ => ?_).trans
       (Equiv.sum_comp σ fun j =>
