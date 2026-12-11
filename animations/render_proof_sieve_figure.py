@@ -276,7 +276,7 @@ def build_svg() -> str:
     svg.append(
         f'  <text x="48" y="81" font-size="12.2" fill="{INK_MUTED}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">'
         f'MACRO FLOW: Zariski dimension trap d ∈ {{3, 2, 1, 0}} &amp; mass-stratum elimination  │  '
-        f'MICRO BARCODE: 736 nodes · 31,464 TeX lines · 112 Py/Arb · 32 Singular · 4,370 Lean 4 lines'
+        f'MICRO BARCODE: 736 nodes · 31,464 TeX lines · 112 Py/Arb · 32 Singular · 8,656 Lean 4 lines'
         f'</text>'
     )
     svg.append(
@@ -289,7 +289,7 @@ def build_svg() -> str:
     svg.append(f'  <line x1="1624" y1="30" x2="1624" y2="104" stroke="{BORDER}" stroke-width="1.2"/>')
 
     legend_items = [
-        (TEAL_LEAN, "Lean 4 Kernel (4,370L · 0 sorry)", False),
+        (TEAL_LEAN, "Lean 4 Kernel (8,656L · 0 sorry)", False),
         (NAVY_SPINE, "Core Spine Section (56)", False),
         (SLATE_LEMMA, "Supporting TeX Block (536)", False),
         (AMBER_CAS, "Singular / Resultant CAS (106)", False),
@@ -403,12 +403,12 @@ def build_svg() -> str:
          "Center-of-Mass & Virial Lock",
          "I'' = 4T − 2U = 0 ⇒ 2T = U₀ > 0",
          "Sundman: J = UL² ≤ IU² = K",
-         "Saari/Conservation.lean (1,339L)"),
+         "Saari/Conservation.lean (1,692L)"),
         ("GATE 0.2 · ALGEBRAIC IDEAL", "Lean 4", TEAL_LEAN, TEAL_BG,
          "Squared-Distance Map to ℂ⁶",
          "sᵢⱼ = ‖zⱼ − zᵢ‖² ∈ ℂ⁶ (6 edges)",
          "Lagrange + 3×3 Gram cubic ∈ I(Z)",
-         "Saari/Spine.lean (643L)"),
+         "Saari/Spine.lean (1,269L)"),
         ("GATE 0.3 · DIMENSION BOUND", "Py + Prose", NAVY_SPINE, "#E8EEF7",
          "Order-59 Velocity-Fiber Rank",
          "Jet derivatives bound dim_ℂ Z",
@@ -778,7 +778,7 @@ def build_svg() -> str:
     stack_stats = [
         ("31,464", "Manuscript TeX lines (main.tex)", NAVY_SPINE),
         ("736 / 1,186", "Extracted proof nodes / ref edges", SLATE_LEMMA),
-        ("4,370", "Lean 4 lines (0 sorry · 0 custom axioms)", TEAL_LEAN),
+        ("8,656", "Lean 4 lines (0 sorry · 0 custom axioms)", TEAL_LEAN),
         ("20,187", "Python symbolic & test suite lines (112 files)", AMBER_CAS),
         ("32 + CRT", "Singular Gröbner (.sing) + char-0 resultants", AMBER_CAS),
         ("160-bit", "FLINT Arb Krawczyk & ArbJet1 enclosures", CRIMSON_ARB),
