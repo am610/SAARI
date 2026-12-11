@@ -1,2 +1,0 @@
-import SaariVerification.TrueTripleOneNegativeInertia
-import SaariVerification.TrueTripleTwoNegativeInertia

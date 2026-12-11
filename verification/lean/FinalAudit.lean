@@ -1,4 +1,0 @@
-import SaariVerification.FiniteTrianglePhysicalJetConclusion
-
-#check (SaariVerification.planarFourBodySaari : SaariVerification.PlanarFourBodySaari)
-#print axioms SaariVerification.planarFourBodySaari

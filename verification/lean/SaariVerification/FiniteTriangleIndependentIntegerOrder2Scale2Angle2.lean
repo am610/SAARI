@@ -1,5 +1,0 @@
-import SaariVerification.FiniteTriangleIndependentIntegerOrder2Scale2Angle2DensePrefix
-
-namespace SaariVerification.IndependentPhysicalShape.IntegerGrid
-theorem order2_scale2_angle2 : lhs 0 1 2 = rhs 0 1 2 := dense_prefix_order2_scale2_angle2
-end SaariVerification.IndependentPhysicalShape.IntegerGrid
