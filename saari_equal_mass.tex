@@ -632,6 +632,9 @@ write the large components of $q_2-q_1$ and $q_3-q_1$ as $h,k$
 at the divisor. Their small components have order $2n$,
 where the signed lengths have common order $n$ and opposite
 leading coefficients. Put $\delta=2m-3n$ as before.
+Again $m>0$: a holomorphic $X$ would give bounded inertial
+accelerations, while the force of edge $12$ on body two
+diverges in its large component.
 
 The force from the other vanishing edge appears in the small
 component equation at order $\delta$ after multiplying the
@@ -911,13 +914,15 @@ two-zero pattern still capable of giving a pole of $C_j$
 is adjacent, and the adjacent tangential exclusion above
 rules it out. Thus at least three distances vanish. At
 infinite shape at least two distances have maximal pole
-order by inertia, and at least two others vanish by potential. In the case
+order by inertia. The pole of $C_j$ gives a zero in its pair,
+and potential then gives a zero outside that pair. In the case
 of two maximal poles, only their two coordinates survive
 in the projective distance image. Their ratio must be
 $\pm\mathrm i$ by the leading inertia equation. This gives
 a finite set of projective distance images, incompatible
-with a divisor of the finite model. Thus there are three
-or four maximal poles. With four, the two zeros must be
+with a divisor of the finite model. Thus there are at least
+three maximal poles, and at most four since two lengths vanish.
+With four, the two zeros must be
 adjacent by the partial-potential selection.
 
 \subsection{Four maximal poles with complementary zeros.}
@@ -1190,7 +1195,8 @@ with four maximal poles.
 \subsection{The critical fast system at a star of poles.}
 \label{sec:d2-tangent-star}
 The remaining infinite tangential case has three maximal
-pole lengths of order $n$. Their support is a star by the
+pole lengths of order $n$ and at least two vanishing lengths,
+by Section~\ref{sec:d2-forced-tangency}. Their support is a star by the
 leading Gram and inertia equations in
 Section~\ref{sec:three-maximal-poles}. Its opposite triangle has
 three zeros of a common order $s$. On a divisor with a curve
@@ -2871,7 +2877,13 @@ viewed as polynomials in \(t^2\), gives an irreducible factor of degree
 37 for \(z\). Its physical root is in \((1.714000,1.714001)\). The linear
 subresultant determines \(t^2\) in \(\mathbb Q(z)\). Rational root
 isolation gives \(t\in(2.114748,2.114750)\) and verifies the signs of both
-inverse cubes recovered from the squared equations. At the simple
+inverse cubes recovered from the squared equations. In detail, the
+factor has three real roots by Sturm's theorem, and only the one in
+the stated interval has \(z>0\) and \(t^2>0\). The leading
+coefficient of the linear subresultant is prime to the factor, and
+rational interval evaluation gives the positive values
+\(0.9359\ldots\) and \(0.1780\ldots\) for the two inverse cubes.
+At the simple
 residue root \(z=94\pmod{103}\), \(t^2\) reduces to the nonsquare 40.
 Hensel lifting into \(\mathbb Q_{103}\) then proves that adjoining
 \(t\) doubles the coefficient-field degree. The matrix calculation uses
@@ -2938,7 +2950,11 @@ shape directions and their quarter turns, the signs of the
 diagonal pivots in the symmetric Hessian factorization are
 \((+,+,-,-)\) for the collinear shape and \((+,+,+,-)\) for the kite.
 The enclosed leading principal minors are all nonzero, which certifies
-the stated indices and nondegeneracy. Thus all minima are among the
+the stated indices and nondegeneracy. The same indices are those of
+the Hessian of the scale-invariant function \(U^2I\) on a complement
+of the translation, rotation and scaling directions, and a rational
+interval enclosure of its leading principal minors gives the same
+signs. Thus all minima are among the
 six labeled squares modulo rotation, on which \(S_4\) acts
 transitively. Their common value \(U_\square=4\sqrt 2+2\) is
 the global minimum.
@@ -4550,6 +4566,13 @@ of $K$ or $J$.
 
 \paragraph{The golden-ratio profile is impossible.}
 Work over $\mathbb Q(\varphi)$, with $\varphi^2-\varphi-1=0$.
+For leading reciprocals proportional to $1,A,-1-A$ the profile
+condition $q^3+8s^2=0$ reads
+$(A^2-A-1)(A^2+A-1)(A^2+3A+1)=0$. Its six roots are the
+orderings of one triple. After relabelling the three
+colliding bodies we may fix one ordering, and an exclusion
+for that ordering over $\mathbb Q(\varphi)$ covers all
+label choices.
 For $j=3,4,5$ form
 \[
  G_j=\operatorname{Res}_w(F_2,F_j)\quad
@@ -4656,10 +4679,16 @@ To perform the exact divisions with integral monic
 factors, the replay rescales the slope by the integer
 $9$. This change of variable is invertible. After
 division the quotient degrees are $2304,2496$.
-Reduction at $113$ with $A\mapsto100$ preserves both
+The integer $100$ is a root of $P$ modulo $113$, so
+$A\mapsto100$ is a ring homomorphism from $\mathbb Z[A]/(P)$
+to $\mathbb F_{113}$, and after the rescaling both quotients
+have coefficients in $\mathbb Z[A]/(P)$.
+This reduction preserves both
 degrees and gives gcd one. As in the golden case the
-degree-preserving check proves characteristic-zero
-coprimality, and all factors removed are nonzero at
+degree-preserving check shows that the resultant of the two
+quotients is nonzero in $\mathbb Q[A]/(P)$. This ring is a
+field because $P$ is irreducible, so the resultant is nonzero
+at every root of $P$. All factors removed are nonzero at
 an admissible slope. This excludes both independent
 leading configurations.
 
