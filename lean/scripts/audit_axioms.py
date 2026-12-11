@@ -26,7 +26,11 @@ def main():
     out = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8")
     src = open(os.path.join(lean_dir, audit_file), encoding="utf-8").read()
     wanted = re.findall(r"^#print axioms (\S+)", src, flags=re.M)
-    proc = subprocess.run([os.environ.get("LAKE", "lake"), "env", "lean", audit_file],
+    # `-DElab.async=false`: elaborate the `#print axioms` commands one after another.  With the
+    # default (asynchronous) elaboration Lean starts one thread per command, which fails with
+    # "failed to create thread" under an address-space limit (`ulimit -v`).
+    proc = subprocess.run([os.environ.get("LAKE", "lake"), "env", "lean", "-DElab.async=false",
+                           audit_file],
                           cwd=lean_dir, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
     txt = proc.stdout.decode("utf-8", errors="replace")
     if log:

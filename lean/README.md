@@ -183,6 +183,10 @@ Measured on one Linux x86-64 host (56 cores, 125 GB RAM, shared with other jobs)
   `EqualMassDimOne.TTGen` 1,095 s, `TTUnifP0` 970 s, `InfinityZeros` 734 s,
   `EqualMassDimThree.RectCertsQ` 689 s, `RectCertsP` 632 s, `RuppertCerts` 436–535 s,
   `EqualMassDimOne.TriangleMarchGoldenYOkR` 467 s, `TriangleProfile` 440 s.
+  The published tree was rebuilt from the first changed module in dependency order (all 327
+  modules, at most 8 cores, 2-4 threads per module): 1 h 52 min elapsed for the last 307 modules,
+  per-module times adding up to 15,900 s (4.4 h), 22,900 s of CPU time. A final `lake build Saari`
+  then completed with no errors (9,374 jobs), and the axiom audit passed for all 90 theorems.
 - **Memory (peak resident set of one Lean process).** `EqualMassDimOne.TTUnifP0` 18.0 GiB;
   `TTGen` 14.0; `TriangleMarchIndepOkR` 13.5; `TriangleElimMemK5b` 13.0, `K5a` 12.7, `K4a`/`K4b`
   12.0; `EqualMassDimThree.RuppertCerts` 13.0; `RectCertsQ` 11.4; `RectCertsP` 11.3; the 27
@@ -208,7 +212,7 @@ Measured on one Linux x86-64 host (56 cores, 125 GB RAM, shared with other jobs)
 
 The build is **not** warning-free. Lake prints an advisory for every Mathlib import of every file
 ("… designed for use with the module system …"); these are not Lean diagnostics. In addition
-some Lean linter and deprecation warnings remain, in modules that were left untouched because
+298 Lean linter and deprecation warnings remain (in 50 modules), in modules that were left untouched because
 rebuilding them is expensive, or of kinds that cannot be fixed without changing a proof or a
 signature.
 
