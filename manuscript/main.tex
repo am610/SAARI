@@ -72,8 +72,15 @@ give dimension at most three.
 Dimension zero gives fixed distances and a relative equilibrium.
 The \hyperref[sec:no-dimension-three]{adjacent boundary argument}
 excludes dimension three.
-In dimension two the closed momentum form and connected infinity
-divisor \hyperref[sec:surface-forces-equal-masses]{force the masses to be equal}.
+In dimension two the closed momentum form, the local exclusions
+at the infinity divisor and an elementary comparison of orders along
+its components
+\hyperref[sec:surface-forces-equal-masses]{force the masses to be equal}.
+This step is proved in
+Section~\ref{sec:surface-unequal-masses-elementary} without the
+Hodge index theorem. Connectedness of the infinity divisor gives an
+\hyperref[sec:pairing-divisor-connected]{alternative proof}, which
+is not needed.
 The \hyperref[sec:no-equal-mass-orbit-surface]{two binary equations}
 then exclude the surface.
 
@@ -124,10 +131,16 @@ equations exclude. Section~\ref{sec:no-dimension-three} gives the
 component argument for every positive mass vector.
 
 In dimension two the canonical momentum one-form is closed. The
-local boundary exclusions and connectedness of the pairing divisor
-force the three double-pair points and equality of the masses
-in Section~\ref{sec:surface-forces-equal-masses}. At equal masses
-the last infinity profiles at those points contradict the two
+local boundary exclusions confine the pairing divisor to lines
+fixed at the points with at least two vanishing circular
+differences. An elementary comparison of orders along these lines,
+together with the exclusion of a weaker pole at a fixed double-pair
+line, forces equality of the masses in
+Sections~\ref{sec:surface-forces-equal-masses}
+and~\ref{sec:surface-unequal-masses-elementary}. Connectedness of
+the pairing divisor gives a second proof in
+Section~\ref{sec:pairing-divisor-connected}. At equal masses
+the last infinity profiles at the double-pair points contradict the two
 binary equations in Section~\ref{sec:no-equal-mass-orbit-surface}.
 
 For a one-dimensional equal-mass closure, the normalized curve must
@@ -1306,6 +1319,7 @@ matrix for the open dense argument and a projective system in which to
 study the surviving real directions on the exceptional set.
 
 \paragraph{A uniform bound for the zero-kinetic complex directions.}
+\label{sec:zero-kinetic-directions}
 At any real collision-free configuration with positive masses, a
 nonzero complex centered velocity with $B=0$ fails the homogenized
 inertia conditions by order 59. Thus a homogeneous elimination
@@ -3375,7 +3389,7 @@ $P_j/\alpha_i$, $i=1,2$, $j=3,4$, are distinct for
 $\alpha_1=-m_2/\gamma$, $\alpha_2=m_1/\gamma$. The four
 crossing squares after rescaling by $z^{2n}$ have limits
 \[
- (P_j F-\alpha_i x_0)Q_jG,qquad i=1,2,\quad j=3,4,
+ (P_j F-\alpha_i x_0)Q_jG,\qquad i=1,2,\quad j=3,4,
 \]
 where $x_0$ is the leading function of $x$ in $\tau$.
 The last squared distance is $(P_4-P_3)(Q_4-Q_3)FG$.
@@ -4084,21 +4098,37 @@ of the two circular projective planes (established directly from
 the centered circular coordinates in
 Section~\ref{sec:orbit-surface-circular-projections}). The two projections are
 dominant. The homogeneous pairing $P$ cuts a nonempty ample
-divisor on $Y$ of class $(1,1)$. Its support is connected.
-For instance, if it split into disjoint nonempty divisors,
-pull them back to a smooth projective resolution. They remain
-disjoint, and their sum is big and nef. Each part has positive
-intersection with the sum, since its strict transform has
-positive degree for the ample class on $Y$. Hence both parts
-have positive square, contradicting the Hodge index theorem
-for their orthogonal classes~\cite[Theorem V.1.9]{hartshorne}.
+divisor on $Y$ of class $(1,1)$. We call it the pairing divisor.
+The claim of this section is that such a surface can exist only
+if the four masses are equal.
+
+Two proofs are given, and both start from the census of the
+components of the pairing divisor in the next three paragraphs.
+The proof used for the theorem of this paper is elementary. It
+consists of \hyperref[sec:pairing-divisor-isolated-line]{Lemma~Z},
+\hyperref[sec:pairing-divisor-leaf]{Lemma~Z$'$}, the exclusion of
+a weaker pole in Section~\ref{sec:no-weaker-pole-double-pair},
+\hyperref[sec:pairing-divisor-hub]{Proposition~B} and the case
+analysis of Section~\ref{sec:surface-unequal-masses-elementary}.
+It uses neither the connectedness of the pairing divisor nor
+the Hodge index theorem. The original proof, by connectedness
+of the support of the pairing divisor, is kept as an alternative
+in Section~\ref{sec:pairing-divisor-connected}. Nothing else in
+the paper depends on that alternative.
 
 On any component of this divisor at least one edge product
 must vanish identically. Otherwise all six physical distances
 diverge and the potential tends to zero. To apply the phase
 arguments to a component, normalize $Y$ in the finite phase
 function field~\cite[Proposition~10.162.16]{stacks-normalization} and take
-a divisor above it. A generic branch
+a divisor above it. The phase function field is finite over
+the function field of $Y$ because the velocity fibers are finite,
+by Section~\ref{sec:zero-kinetic-directions}. Here a divisor above
+a component means a prime divisor of this normalization whose
+image in $Y$ is that component. The normalization is finite
+over $Y$, so every component has such a divisor, and its local
+ring is a discrete valuation ring of the phase function
+field~\cite[Theorem I.6.2A]{hartshorne}. A generic branch
 there has an algebraic expansion in a uniformizer as used
 above. If the projection with a vanishing circular difference
 varies along the component, it dominates that edge line.
@@ -4139,6 +4169,599 @@ counterpart in the other plane, since the seven points are
 real. These counterparts are distinct and disjoint because
 $\langle e_S,e_S\rangle_m>0$.
 
+We fix names for the rest of this section. Call the first
+circular plane the plus plane, with coordinate $p$, and the
+second the minus plane, with coordinate $q$. For each of the
+seven points put
+\[
+ \ell_S=\{x:\langle e_S,x\rangle_m=0\},
+\]
+the pairing line of $e_S$, in either plane. A component of
+the pairing divisor whose plus projection is fixed at $e_S$
+is an irreducible curve contained in the line
+$\{e_S\}\times\ell_S$, so it is equal to that line. We say
+that it has type $(+,S)$. A component whose minus projection
+is fixed at $e_S$ is the line $\ell_S\times\{e_S\}$, of type
+$(-,S)$. By the census just given, every component of the
+pairing divisor is one of these fourteen lines, and each type
+is carried by at most one component. A type is called present
+if its line is a component. Two different lines of the same
+sign are disjoint. For any $S$ and $T$ among the seven
+subsets, the lines of types $(+,S)$ and $(-,T)$ meet exactly
+when $\langle e_S,e_T\rangle_m=0$, and then their only common
+point is $(e_S,e_T)$. In particular the two lines of types
+$(+,S)$ and $(-,S)$ are disjoint. A singleton representative is
+orthogonal to none of the seven points: for a singleton
+$S=\{i\}$ the pairing $\langle e_S,e_T\rangle_m$ equals
+$m_i(M-m(T))/M>0$ if $i\in T$ and $-m_im(T)/M<0$ otherwise.
+Denote the three double-pair types by $A=12|34$, $B=13|24$
+and $C=14|23$, with representatives $e_{\{1,2\}}$,
+$e_{\{1,3\}}$ and $e_{\{1,4\}}$. Their pairings are
+\[
+ \langle e_A,e_B\rangle_m=\frac{m_1m_4-m_2m_3}{M},\qquad
+ \langle e_A,e_C\rangle_m=\frac{m_1m_3-m_2m_4}{M},\qquad
+ \langle e_B,e_C\rangle_m=\frac{m_1m_2-m_3m_4}{M}.
+\]
+
+\paragraph{Places of the pairing divisor.}
+\label{sec:pairing-divisor-places}
+% TODO: the theorem numbers cited from Hartshorne in this and the
+% following paragraphs (I.1.11A, I.3.4, I.3.9A, I.6.2A, II.6.3A)
+% should be checked once against the book.
+Let $\nu\colon\widetilde Y\to Y$ be the normalization of $Y$.
+The map $\nu$ is finite~\cite[Theorem I.3.9A]{hartshorne}, so
+$\widetilde Y$ is a normal projective surface with the same
+function field $K$ as $Y$. An infinity place of $Y$ is a prime
+divisor of $\widetilde Y$, that is, an irreducible curve
+$C\subset\widetilde Y$, whose image $\nu(C)$ is a component
+$\Gamma$ of the pairing divisor. We then say that $C$ lies over
+$\Gamma$. The local ring of $\widetilde Y$ along $C$ is a
+discrete valuation ring of $K$~\cite[Theorem I.6.2A]{hartshorne},
+with valuation $v_C$. Since $\nu$ is finite and surjective, the
+set of infinity places over a given component is finite and
+nonempty. A valuation of $K$ whose center on $Y$ is a point is
+not an infinity place, even if $P$ has positive order there.
+Only prime divisors of $\widetilde Y$ are used below.
+
+Let $F$ be a bihomogeneous form in $(p,q)$ and let $C$ be an
+irreducible curve in $\widetilde Y$. Choose a form $F'$ of the
+same bidegree which does not vanish identically on $\nu(C)$, and
+put $v_C(F)=v_C(F/F')$. This does not depend on $F'$, because the
+quotient of two such choices is a unit of the local ring along
+$C$. The order is additive in $F$. It is zero if $F$ does not
+vanish identically on $\nu(C)$, and it is a positive integer if
+$F$ vanishes identically on $\nu(C)$ but not on $Y$. In particular
+$v_C(P)$ is a positive integer at every infinity place.
+
+Three standard facts are used. First, let $R$ be a Noetherian
+integrally closed domain with fraction field $K$. Then $R$ is the
+intersection in $K$ of its localizations at the prime ideals of
+height one~\cite[Proposition II.6.3A]{hartshorne}. For the local
+ring of $\widetilde Y$ at a point $y$, the prime ideals of height
+one are the ideals of the irreducible curves through $y$, and the
+localizations are the valuation rings of those curves. Thus a
+rational function $f$ on $Y$ with $v_C(f)\ge0$ for every
+irreducible curve $C\subset\widetilde Y$ through $y$ is regular
+at $y$. This is the algebraic form of Hartogs' extension theorem.
+Second, a nonzero element of the maximal ideal of that local ring
+lies in a prime ideal of height one, by Krull's principal ideal
+theorem~\cite[Theorem I.1.11A]{hartshorne}. Thus a nonzero regular
+function vanishing at $y$ has positive order along some
+irreducible curve through $y$. Third, a function which is regular
+at every point of an irreducible projective variety is
+constant~\cite[Theorem I.3.4]{hartshorne}. This is applied to
+$\widetilde Y$ and to an irreducible curve in $\widetilde Y$.
+
+\paragraph{Lemma Z. No isolated line in the pairing divisor.}
+\label{sec:pairing-divisor-isolated-line}
+For any positive masses, let $Y$ be as above, with dominant
+first projection. Let $e$ be a point of the plus plane, let
+$\ell=\{q:P(e,q)=0\}$, and suppose that the line
+$\Gamma=\{e\}\times\ell$ is a component of the pairing divisor.
+Then $\Gamma$ meets at least one other component of the pairing
+divisor. The same statement holds with the two planes exchanged.
+
+For the proof, suppose that $\Gamma$ meets no other component.
+Choose linear forms $l,l'$ on the plus plane with $l(e)=0$ and
+$l'(e)\ne0$, and put $g=l(p)/l'(p)$. This rational function on
+$Y$ is nonzero because the first projection is dominant. Choose a
+linear form $\lambda_0$ on the minus plane that is not
+proportional to $P(e,q)$. It vanishes at exactly one point $x_0$
+of $\ell$. Put $P_0=l'(p)\lambda_0(q)$. This form does not vanish
+identically on $\Gamma$. At every infinity place $C$ over $\Gamma$
+the orders $v_C(g)=v_C(l)$ and $v_C(P/P_0)=v_C(P)$ are positive
+integers, since $l$ and $P$ vanish on $\Gamma$. Among these
+finitely many places choose $C_0$ so that $v_C(g)/v_C(P)$ is
+smallest. Put $a=v_{C_0}(g)$, $n=v_{C_0}(P)$ and
+\[
+ \varphi=g^n(P_0/P)^a .
+\]
+Then $v_{C_0}(\varphi)=0$, and
+$v_C(\varphi)=n\,v_C(g)-a\,v_C(P)\ge0$ at every infinity place
+$C$ over $\Gamma$, by the choice of $C_0$.
+
+We claim that $\varphi$ is regular at every point $y$ of
+$\widetilde Y$ with $\nu(y)\in\Gamma$. Write $\nu(y)=(e,x)$ and
+choose a linear form $\lambda_x$ on the minus plane with
+$\lambda_x(x)\ne0$. Put $P_x=l'(p)\lambda_x(q)$. The three
+functions
+\[
+ g,\qquad k=P_0/P_x=\lambda_0(q)/\lambda_x(q),\qquad h=P/P_x
+\]
+are regular on $Y$ at $(e,x)$, hence regular at $y$, and
+$\varphi=g^nk^a/h^a$. Let $C'$ be an irreducible curve in
+$\widetilde Y$ through $y$. Its image $\nu(C')$ is an irreducible
+curve through $(e,x)$, because $\nu$ is finite. If $\nu(C')=\Gamma$,
+then $v_{C'}(\varphi)\ge0$ was shown above. If
+$\nu(C')\ne\Gamma$, then $\nu(C')$ is not contained in the pairing
+divisor. Otherwise it would be a component other than $\Gamma$
+that meets $\Gamma$. Hence $h$ does not vanish identically on
+$C'$, so $v_{C'}(h)=0$ and
+\[
+ v_{C'}(\varphi)=n\,v_{C'}(g)+a\,v_{C'}(k)\ge0 .
+\]
+By the first standard fact $\varphi$ is regular at $y$.
+
+Consequently $\varphi$ restricts to a regular function on the
+irreducible projective curve $C_0$. The restriction is constant
+by the third standard fact, and the constant is nonzero because
+$v_{C_0}(\varphi)=0$. Now choose $y\in C_0$ with
+$\nu(y)=(e,x_0)$. Such a point exists because $\nu$ maps $C_0$
+onto $\Gamma$. The function $k$ is regular at $y$ and vanishes
+there, and it is not zero because $\lambda_0$ does not vanish
+identically on $\ell$. By the second standard fact there is an
+irreducible curve $C'$ through $y$ with $v_{C'}(k)>0$. Its
+image is not $\Gamma$, since $k$ does not vanish identically on
+$\Gamma$. The last display then gives
+$v_{C'}(\varphi)\ge a\,v_{C'}(k)>0$. A function regular at $y$
+with positive order along a curve through $y$ vanishes at $y$.
+Thus $\varphi(y)=0$, contrary to the nonzero constant value of
+$\varphi$ on $C_0$. This proves Lemma~Z. The proof with the two
+planes exchanged is the same and uses the dominance of the
+second projection.
+
+\paragraph{Corollary Z. Orthogonal partners.}
+\label{sec:pairing-divisor-partners}
+For any positive masses, equal or not, let $(s,S)$ be a present
+type, with $s$ a sign and $S$ one of the seven subsets. Then
+there is a present type $(-s,T)$ with
+$\langle e_S,e_T\rangle_m=0$. We call it a partner of $(s,S)$.
+Indeed the line of type $(s,S)$ meets another component by
+Lemma~Z, every component is one of the fourteen lines, and two of
+these lines meet only if they have opposite signs and orthogonal
+representatives. Necessarily $T\ne S$, since
+$\langle e_S,e_S\rangle_m>0$.
+
+No singleton type is present, because a singleton representative
+is orthogonal to none of the seven points. So every component of
+the pairing divisor is one of the six lines of types $(\pm,A)$,
+$(\pm,B)$, $(\pm,C)$, and every partner is again a double-pair
+type. By the three pairings displayed above, $A$ and $B$ can be
+partners only if $m_1m_4=m_2m_3$, $A$ and $C$ only if
+$m_1m_3=m_2m_4$, and $B$ and $C$ only if $m_1m_2=m_3m_4$. If none
+of these three relations holds, no type is present and the pairing
+divisor is empty. This contradicts its nonemptiness, so an orbit
+surface requires at least one of the three relations.
+
+\paragraph{Lemma Z$'$. The order inequality at a leaf.}
+\label{sec:pairing-divisor-leaf}
+For any positive masses, let $Y$ be as above with both
+projections dominant. Let $A$ and $T$ be two of the seven subsets
+with $\langle e_A,e_T\rangle_m=0$. Suppose that the lines
+$\Gamma=\{e_A\}\times\ell_A$ of type $(+,A)$ and
+$\Gamma'=\ell_T\times\{e_T\}$ of type $(-,T)$ are both components
+of the pairing divisor, and that $\Gamma$ is the only component
+other than $\Gamma'$ that meets $\Gamma'$. Write $\ell_A(q)$ for
+the linear form $P(e_A,q)$ on the minus plane. Then
+\[
+ \min_{C\ \mathrm{over}\ \Gamma}\frac{v_C(\ell_A)}{v_C(P)}
+ \;<\;
+ \min_{C'\ \mathrm{over}\ \Gamma'}\frac{v_{C'}(\ell_A)}{v_{C'}(P)} ,
+\]
+where the minima run over the infinity places over the two
+lines. The same statement holds with the two planes exchanged,
+for types $(-,A)$ and $(+,T)$ and the linear form $P(p,e_A)$.
+
+All four orders in the statement are positive integers. Indeed
+$\ell_A(q)$ vanishes identically on both lines, on $\Gamma'$
+because $\ell_A(e_T)=\langle e_A,e_T\rangle_m=0$, and it does not
+vanish identically on $Y$ because the second projection is
+dominant.
+
+For the proof, suppose the inequality fails. Let $C_0'$ be a
+place over $\Gamma'$ at which the right-hand minimum is attained,
+and put $b=v_{C_0'}(\ell_A)$ and $n=v_{C_0'}(P)$. Choose a linear
+form $\lambda'$ on the minus plane with $\lambda'(e_T)\ne0$, and
+put $h=\ell_A(q)/\lambda'(q)$. Then $\lambda'$ is not proportional
+to $\ell_A$, so $v(h)=v(\ell_A)$ at every infinity place over
+$\Gamma$ or $\Gamma'$. Choose a linear form $\lambda_0$ on the
+plus plane with $\lambda_0(e_A)\ne0$ that is not proportional to
+$P(p,e_T)$. It vanishes at exactly one point $x_0$ of $\ell_T$, and
+$x_0\ne e_A$. Put $P_0=\lambda_0(p)\lambda'(q)$. This form
+vanishes identically on neither $\Gamma$ nor $\Gamma'$. Put
+\[
+ \psi=h^n(P_0/P)^b .
+\]
+Then $v_{C_0'}(\psi)=0$. At every place $C'$ over $\Gamma'$,
+$v_{C'}(\psi)=n\,v_{C'}(\ell_A)-b\,v_{C'}(P)\ge0$ by the choice
+of $C_0'$. At every place $C$ over $\Gamma$,
+$v_C(\psi)=n\,v_C(\ell_A)-b\,v_C(P)\ge0$, because the failure of
+the inequality means $v_C(\ell_A)/v_C(P)\ge b/n$.
+
+We claim that $\psi$ is regular at every point $y$ of
+$\widetilde Y$ with $\nu(y)\in\Gamma'$. Write $\nu(y)=(x,e_T)$,
+choose a linear form $\lambda_x$ on the plus plane with
+$\lambda_x(x)\ne0$, and put $P_x=\lambda_x(p)\lambda'(q)$. The
+functions $h$, $k=P_0/P_x=\lambda_0(p)/\lambda_x(p)$ and
+$f=P/P_x$ are regular on $Y$ at $(x,e_T)$, and
+$\psi=h^nk^b/f^b$. Let $C''$ be an irreducible curve in
+$\widetilde Y$ through $y$. If $\nu(C'')$ is contained in the
+pairing divisor, it is a component through a point of $\Gamma'$,
+so it is $\Gamma'$ or $\Gamma$ by hypothesis, and
+$v_{C''}(\psi)\ge0$ by the preceding paragraph. Otherwise
+$v_{C''}(f)=0$ and
+\[
+ v_{C''}(\psi)=n\,v_{C''}(h)+b\,v_{C''}(k)\ge0 .
+\]
+By the first standard fact $\psi$ is regular at $y$.
+
+Hence $\psi$ restricts to a regular function on the irreducible
+projective curve $C_0'$, which is a nonzero constant as in the
+proof of Lemma~Z. Choose $y\in C_0'$ with $\nu(y)=(x_0,e_T)$. The
+function $k$ is regular at $y$, vanishes there, and is not zero
+since $\lambda_0$ does not vanish identically on $\ell_T$. By the
+second standard fact there is an irreducible curve $C''$ through
+$y$ with $v_{C''}(k)>0$. Its image is not $\Gamma'$, because $k$
+does not vanish identically on $\Gamma'$. Its image is not
+$\Gamma$ either, because it contains the point $(x_0,e_T)$ and
+$x_0\ne e_A$. So $\nu(C'')$ is not contained in the pairing
+divisor, and the last display gives
+$v_{C''}(\psi)\ge b\,v_{C''}(k)>0$. Then $\psi(y)=0$, contrary to
+the nonzero constant value of $\psi$ on $C_0'$. This proves
+Lemma~Z$'$. The proof with the two planes exchanged is the same.
+
+\paragraph{No weaker pole at a fixed double-pair divisor.}
+\label{sec:no-weaker-pole-double-pair}
+For any positive masses, with no relation among them assumed,
+let $E$ be a prime divisor of the normalization of $Y$ in the
+phase function field whose image in $Y$ is the line of type
+$(+,A)$, $A=12|34$. Thus the plus projection is fixed at
+$p_1=p_2$, $p_3=p_4$ and the minus projection runs over the
+orthogonal line. Then neither $r_{12}^2$ nor $r_{34}^2$ has a
+pole along $E$. In terms of the valuation $v_E$ of the phase
+function field,
+\[
+ v_E(r_{12}^2)\ge0,\qquad v_E(r_{34}^2)\ge0 .
+\]
+The same holds for the type $(-,A)$ by exchanging the two
+circular planes, and for the types $(\pm,B)$ and $(\pm,C)$,
+with their own two internal edges, by relabeling the bodies.
+
+Put $u=q_2-q_1$, $v=q_4-q_3$, let $W$ be the difference of
+the two pair centers, and keep $\gamma_a,\gamma_b$, $w_a,w_b$
+and the offsets $\alpha_1=-m_2/\gamma_a$, $\alpha_2=m_1/\gamma_a$,
+$\beta_3=-m_4/\gamma_b$, $\beta_4=m_3/\gamma_b$ of
+Section~\ref{sec:no-distinct-centers-infinity}. With
+$\mu_a=w_a/\gamma_a$, $\mu_b=w_b/\gamma_b$ and
+$\mu=\gamma_a\gamma_b/M$, the centered inertia is
+\[
+ I=\mu_a u^+u^-+\mu_b v^+v^-+\mu W^+W^- ,
+\]
+and the four crossing vectors are $W+\beta_jv-\alpha_iu$ for
+$i=1,2$, $j=3,4$. The mass pairing of the representative $e_A$
+of the fixed point with a centered minus vector is
+$-\mu W^-$, so the orthogonal line is $W^-=0$. Let $z$ be a
+uniformizer and $n>0$ the pole order of the symmetric frame
+scale, after a finite base change. The large components are
+$u^-,v^-,W^+$, with leading coefficients $A_0,B_0,Z_0$ after
+multiplying by $z^n$, and $u^+,v^+,W^-$ have order greater than
+$-n$. Here $Z_0\ne0$, since the fixed plus point has
+$u^+=v^+=0$ and $W^+$ is its only nonzero coordinate. The line
+$W^-=0$ is not an edge line
+and the minus projection dominates it, so at a generic point
+$A_0B_0\ne0$ and $A_0/B_0$ differs from the four numbers
+$\beta_j/\alpha_i$. The crossing squares then have pole order
+exactly $2n$, with leading coefficients
+$Z_0(\beta_jB_0-\alpha_iA_0)$, and both internal squares have
+order greater than $-2n$. The crossing reciprocals vanish at
+the divisor, so $w_a/r_{12}+w_b/r_{34}$ tends to $U\ne0$.
+If one internal length had a pole, its order $m$ would satisfy
+$0<m<n$ and the other length would tend to a finite nonzero
+limit. The statement is symmetric in the two pairs. Suppose
+therefore that $b=r_{34}$ has pole order $m$ and that
+$r=r_{12}$ tends to $R=w_a/U$.
+
+Scale
+\[
+ A=z^nu^-,\quad X=z^{-n}u^+,\qquad
+ B=z^nv^-,\quad Y=z^{2m-n}v^+,\qquad
+ Z=z^nW^+,\quad T=z^{2m-n}W^- .
+\]
+In this proof $Y$ denotes the scaled coordinate, as in the
+earlier local arguments, and not the surface.
+Then $AX=r^2$ and $BY=z^{2m}b^2$ have finite nonzero limits.
+The inertia identity multiplied by $z^{2m}$ gives
+$\mu_bB_0Y_0+\mu Z_0T_0=0$ for the leading coefficients, so $T$
+is bounded with nonzero limit. Choose time $t=z^a\tau$, with $a$
+the maximum of zero and the pole orders of the physical
+derivatives of the six scaled initial coordinates. Using the
+relative and center equations, the scaled system is
+\[
+ \begin{aligned}
+ A''&=-\gamma_az^{2a}A/r^3+O(z^{2a+3n}),&
+ X''&=-\gamma_az^{2a}X/r^3+z^{2a+n}E_u,\\
+ B''&=-\gamma_bz^{2a+3m}B/(BY)^{3/2}+O(z^{2a+3n}),&
+ Y''&=-\gamma_bz^{2a+3m}Y/(BY)^{3/2}+O(z^{2a+n+2m}),\\
+ Z''&=O(z^{2a+3n}),&
+ T''&=O(z^{2a+n+2m}).
+ \end{aligned}
+\]
+Here $E_u$ is $z^{-2n}$ times the plus component of the external
+relative force on the pair $12$. If $\rho_{ij}$ denotes $z^n$
+times the signed crossing length, then
+\[
+ \rho_{ij}^2=(Z+\beta_jz^{2n-2m}Y-\alpha_iz^{2n}X)
+             (\beta_jB-\alpha_iA+z^{2n-2m}T),
+ \qquad
+ E_u=Z\sum_{j=3}^4m_j\bigl(\rho_{2j}^{-3}-\rho_{1j}^{-3}\bigr)
+     +O(z^{2n-2m}).
+\]
+All exponents of $z$ are nonnegative because $0<m<n$, and
+$AX$, $BY$ and the four $\rho_{ij}^2$ are nonzero at the initial
+state. The right-hand sides are therefore regular there. As in
+Section~\ref{sec:higher-dimensional-adjacent-boundary}, the
+solution has a convergent expansion in $z$ and $\tau$ after a
+finite base change, by holomorphic dependence of the solution of
+a holomorphic system on its initial data and parameters
+[REF NEEDED: holomorphic dependence on initial data and
+parameters], and the inertia and potential identities hold
+% TODO[REF NEEDED]: precise reference for holomorphic dependence of
+% solutions of a holomorphic ODE system on initial data and
+% parameters. Candidates named in the review, numbering not checked:
+% Coddington--Levinson, ch. 1, sec. 8; Ilyashenko--Yakovenko, sec. 1.
+along it. Only the following consequences are used. The
+coefficient of each power of $z$ is an analytic germ in $\tau$
+at zero. These germs satisfy the equations obtained from the
+scaled system and from the conserved identities order by order.
+Each of them solves a linear equation with explicit coefficients,
+which determines its continuation.
+
+At leading order $B_0,Y_0,Z_0,T_0$ are affine in $\tau$, since
+their accelerations have positive order for every $a\ge0$.
+The potential gives $A_0X_0=R^2$. If $a=0$, the two internal
+equations with constant radius make $A_0,X_0$ opposite
+exponentials $e^{\pm\lambda\tau}$ with $\lambda^2=-\gamma_a/R^3$.
+If $a>0$ they are affine with constant nonzero product, hence
+constant.
+
+The coefficients of $A,X$ at orders below $n$ continue as
+entire functions of $\tau$. Indeed their external forces start
+at order $2a+n\ge n$. For $a=0$ the relative coefficients satisfy
+the constant linear system of
+Section~\ref{sec:disjoint-finite-transverse} with inhomogeneous
+terms polynomial in earlier coefficients, and for $a>0$ they are
+obtained by integrating polynomials. Hence the coefficients of
+$r$ below order $n$ are entire. The potential at order $m<n$
+gives the coefficient $R^2w_b/(w_a\widehat b_0)$ of $r$, where
+$\widehat b_0^2=B_0Y_0$. Thus $(B_0Y_0)^{-1/2}$ is entire. A
+polynomial whose reciprocal root is entire has no zero, so
+$B_0Y_0$ is constant, and the affine functions $B_0,Y_0$ are
+constant. Then $Z_0T_0=-(\mu_b/\mu)B_0Y_0$ is a nonzero
+constant and $Z_0,T_0$ are constant. If $a>0$, all six leading
+scaled velocities vanish, contrary to the choice of $a$.
+Therefore $a=0$, and $A_0/B_0$ is a nonconstant exponential.
+
+The exponential $A_0/B_0$ takes each of the four nonzero values
+$\beta_j/\alpha_i$ at infinitely many points, all simple. The
+values $\beta_3/\alpha_1$ and $\beta_4/\alpha_2$ are positive
+and the values $\beta_4/\alpha_1$ and $\beta_3/\alpha_2$ are
+negative. The first two agree exactly when $m_1m_4=m_2m_3$, and
+the last two exactly when $m_1m_3=m_2m_4$. Fix a point $\tau_*$
+where $A_0/B_0$ equals one of these values $\kappa$. Either one
+leading crossing square vanishes there, simply, or exactly two
+do, namely $Z_0\alpha_1(\kappa B_0-A_0)$ and
+$Z_0\alpha_2(\kappa B_0-A_0)$. In the second case the ratio of
+the two squares is $\alpha_1/\alpha_2=-m_2/m_1$, negative real.
+The two weighted reciprocal roots then have a purely imaginary
+ratio and cannot cancel, for any signs. The other crossing
+squares are nonzero at $\tau_*$. In either case the leading
+crossing potential $H_0$, the sum of the four $m_im_j/\rho_{ij}$
+at $z=0$ with their continued signs, is a nonzero multiple of
+$(\tau-\tau_*)^{-1/2}$ plus higher powers of
+$(\tau-\tau_*)^{1/2}$.
+
+Now compare order $n$. The coefficients of $B,Y$ below order
+$n+2m$ are polynomials in $\tau$: their internal force has the
+positive factor $z^{3m}$ with constant nonzero $\widehat b_0$,
+and their external forces start at orders $3n$ and $n+2m$.
+Hence the coefficient of $w_b/b$ at order $n$ is a polynomial.
+Write $S_1$ for the sum of the two relative corrections of
+$A,X$ at order $n$. The potential at order $n$ gives
+\[
+ w_aS_1/(2R)=H_0+\text{an entire function}.
+\]
+The radial equation of Section~\ref{sec:no-distinct-centers-infinity}
+holds with the same derivation,
+\[
+ (\partial_\tau^3-\lambda^2\partial_\tau)S_1
+       =(\partial_\tau+2\lambda)f+G_a,
+ \qquad f=E_{u,0}/X_0,
+\]
+where $G_a$ is entire and $E_{u,0}$ is the value of $E_u$ at
+$z=0$. At $\tau_*$ the left side has a pole of order exactly
+$7/2$. The inverse cubes in $E_{u,0}$ have order at worst $-3/2$
+and $X_0$ does not vanish, so the right side has pole order at
+most $5/2$. This contradiction proves the claim.
+
+Equivalently, the squared distance
+$W^+W^-=(I-\mu_ar_{12}^2-\mu_br_{34}^2)/\mu$ of the two pair
+centers has no pole along such a divisor. The positivity of the
+masses enters through $U\ne0$, $\lambda\ne0$, the nonvanishing of
+the offsets, and the sign of $\alpha_1/\alpha_2$.
+
+\paragraph{Proposition B. A hub of the pairing divisor.}
+\label{sec:pairing-divisor-hub}
+For any positive masses, let $Y$ be the image of an orbit
+surface as above, and let $H$ be one of the three double-pair
+types. Suppose that every component of the pairing divisor of a
+type $(s,T)$ with $T\ne H$ meets no other component, except
+possibly the line of type $(-s,H)$. Then we reach a
+contradiction. Thus no orbit surface has a pairing divisor of
+this shape.
+
+By relabeling the bodies take $H=A=12|34$, and keep the constants
+$\mu_a,\mu_b,\mu$ of Section~\ref{sec:no-weaker-pole-double-pair}.
+For centered vectors $p,q$ one has $P(e_A,q)=m_1q_1+m_2q_2$, and
+the decomposition of the mass pairing into the two pairs and
+their centers reads
+\[
+ P(p,q)=\mu_a(p_2-p_1)(q_2-q_1)+\mu_b(p_4-p_3)(q_4-q_3)
+        +\mu^{-1}P(p,e_A)P(e_A,q) .
+\]
+Multiply by $I/P$ and use $r_{ij}^2=I(p_j-p_i)(q_j-q_i)/P$. The
+rational function
+\[
+ G_A=\frac{I\,P(p,e_A)\,P(e_A,q)}{P}
+\]
+on $Y$ therefore satisfies
+\[
+ G_A=\mu\bigl(I-\mu_ar_{12}^2-\mu_br_{34}^2\bigr).
+\]
+It is $\mu^2$ times the squared distance $W^+W^-$ of the two
+pair centers.
+
+First consider an infinity place $C$ over the line of type
+$(+,A)$ or $(-,A)$. The normalization of $Y$ in the phase function
+field is finite over $\widetilde Y$, so it has a prime divisor
+$E$ mapping onto $C$. The valuation ring of $v_E$ meets the
+function field $K$ of $Y$ in the local ring along $C$, so
+$v_E=\varepsilon\,v_C$ on $K$ for a positive integer
+$\varepsilon$. By Section~\ref{sec:no-weaker-pole-double-pair},
+$v_E(r_{12}^2)\ge0$ and $v_E(r_{34}^2)\ge0$. Since $I$ is a
+nonzero constant, $v_C(G_A)\ge0$.
+
+Next let $\Gamma'$ be a component of type $(-,T)$ with $T\ne A$.
+By Lemma~Z it meets another component, which by hypothesis is the
+line $\Gamma$ of type $(+,A)$. Hence $\Gamma$ is a component,
+$\langle e_A,e_T\rangle_m=0$, and the hypotheses of Lemma~Z$'$
+hold. In terms of the orders of forms,
+\[
+ v(G_A)=v\bigl(P(p,e_A)\bigr)+v(\ell_A)-v(P)
+\]
+at every infinity place, with $\ell_A(q)=P(e_A,q)$. At a place
+$C$ over $\Gamma$ the form $P(p,e_A)$ has order zero, because
+its value at $e_A$ is $\langle e_A,e_A\rangle_m>0$. The first
+step gives $v_C(\ell_A)\ge v_C(P)$. So the left-hand minimum in
+Lemma~Z$'$ is at least one, and the right-hand minimum is
+greater than one: $v_{C'}(\ell_A)>v_{C'}(P)$ at every place $C'$
+over $\Gamma'$. The form $P(p,e_A)$ does not vanish identically on
+$\ell_T$, because $e_A$ and $e_T$ are different points and the
+mass pairing is nondegenerate on centered vectors. Its order at
+$C'$ is zero, and therefore $v_{C'}(G_A)>0$. The same argument
+with the two planes exchanged gives $v_{C'}(G_A)>0$ at every
+place $C'$ over a component of type $(+,T)$ with $T\ne A$.
+
+Thus $v_C(G_A)\ge0$ at every infinity place. Let $y$ be any
+point of $\widetilde Y$ and $C$ an irreducible curve through
+$y$ whose image is not contained in the pairing divisor. Then
+$v_C(P)=0$ and the two linear forms have nonnegative order, so
+$v_C(G_A)\ge0$ again. By the first standard fact of
+Section~\ref{sec:pairing-divisor-places}, $G_A$ is regular at
+every point of the projective surface $\widetilde Y$, and so it
+is constant by the third. The pairing divisor is nonempty. If it
+has a component of type $(s,A)$, Lemma~Z gives another component
+meeting it, and that component has a type $(-s,T)$ with $T\ne A$.
+So in every case there is a component of a type other than
+$(\pm,A)$, and $G_A$ has positive order at a place over it. The
+constant is therefore zero. Then $P(p,e_A)P(e_A,q)$ vanishes on
+the irreducible surface $Y$, so one projection of $Y$ lies in a
+line. This contradicts the dominance of both projections and
+proves Proposition~B.
+
+\paragraph{Unequal masses: no orbit surface, without the Hodge index theorem.}
+\label{sec:surface-unequal-masses-elementary}
+For every vector of four positive masses that are not all equal,
+the squared-distance closure of a collision-free planar solution
+with constant inertia does not have dimension two. Equivalently,
+a two-dimensional closure forces $m_1=m_2=m_3=m_4$. The proof
+uses the dominance of the two projections
+(Section~\ref{sec:orbit-surface-circular-projections}), the
+finiteness of the phase function field
+(Section~\ref{sec:zero-kinetic-directions}), the census of the
+components above, Lemma~Z, Lemma~Z$'$,
+Section~\ref{sec:no-weaker-pole-double-pair} and Proposition~B.
+It does not use the connectedness of the pairing divisor, a
+resolution of singularities, or the Hodge index theorem. This is
+the proof of the dimension-two step cited in
+Section~\ref{sec:proof-of-main-theorem}.
+
+Suppose an orbit surface exists and count how many of the
+three relations
+\[
+ m_1m_4=m_2m_3,\qquad m_1m_3=m_2m_4,\qquad m_1m_2=m_3m_4
+\]
+hold. They express the orthogonality of the pairs of types
+$A,B$, then $A,C$, then $B,C$.
+
+If none holds, Corollary~Z gives a contradiction.
+
+If exactly one holds, relabel so that it is the first. By
+Corollary~Z a present type has a present partner, and the only
+orthogonal pair of types is $A,B$. So every component has type
+$(\pm,A)$ or $(\pm,B)$, and a component of type $(s,B)$ can meet
+only the line of type $(-s,A)$. This is the hypothesis of
+Proposition~B with hub $A$.
+
+If exactly two hold, they share one type. Relabel so that they
+are the first two, with common type $A$. Multiplying them gives
+$m_1^2m_3m_4=m_2^2m_3m_4$, so $m_1=m_2$ and then $m_3=m_4$. The
+masses are $(a,a,b,b)$ with $a\ne b$, and $B,C$ are not
+orthogonal. By Corollary~Z every component has type $(\pm,A)$,
+$(\pm,B)$ or $(\pm,C)$. A component of type $(s,B)$ or $(s,C)$
+can meet only the line of type $(-s,A)$. This is again the
+hypothesis of Proposition~B with hub $A$.
+
+If all three hold, the first two give $m_1=m_2$ and $m_3=m_4$,
+and the third gives $m_1^2=m_3^2$. The masses are then equal.
+In each case with unequal masses Proposition~B or Corollary~Z
+gives a contradiction. This proves that an unequal-mass
+counterexample can only have a one-dimensional squared-distance
+closure.
+
+At equal masses all three relations hold, the six double-pair
+lines form a hexagon without a leaf, and Proposition~B does
+not apply. Corollary~Z still shows that every component of the
+pairing divisor has a double-pair type.
+
+\paragraph{Alternative proof by connectedness of the pairing divisor.}
+\label{sec:pairing-divisor-connected}
+This is the original proof that a two-dimensional closure forces
+equal masses. It uses the same census, but none of Lemma~Z,
+Lemma~Z$'$, Section~\ref{sec:no-weaker-pole-double-pair} and
+Proposition~B. Instead it uses the Hodge index theorem, or the
+connectedness theorem for ample divisors. The theorem of this
+paper does not depend on it.
+
+The support of the pairing divisor is connected.
+For instance, if it split into disjoint nonempty divisors,
+pull them back to a smooth projective resolution. They remain
+disjoint, and their sum is big and nef. Each part has positive
+intersection with the sum, since its strict transform has
+positive degree for the ample class on $Y$. Hence both parts
+have positive square, contradicting the Hodge index theorem
+for their orthogonal classes~\cite[Theorem V.1.9 and
+Remark V.1.9.1]{hartshorne}. This uses a resolution of the
+singularities of the surface $Y$ [REF NEEDED: resolution of
+singularities of a projective surface]. No resolution is
+% TODO[REF NEEDED]: reference for resolution of singularities of a
+% projective surface over the complex numbers, used in the
+% Hodge index argument above.
+needed for the conclusion: the pull-back of the divisor to the
+normalization of $Y$ is an effective ample divisor on a normal
+projective surface, because the normalization map is finite. Its
+support is connected~\cite[Corollary III.7.9]{hartshorne}, and
+so is the image of that support in $Y$.
+
 A singleton representative is orthogonal to none of the
 seven points, so such a group and its conjugate would
 disconnect the divisor. Only the three double-pair types
@@ -4158,7 +4781,7 @@ orthogonal. For the partitions $12|34$, $13|24$, and
 $14|23$, their three pairings give respectively
 $m_1m_4=m_2m_3$, $m_1m_3=m_2m_4$, and $m_1m_2=m_3m_4$.
 With positive masses these equations imply
-$m_1=m_2=m_3=m_4$. This proves that an unequal-mass
+$m_1=m_2=m_3=m_4$. This proves again that an unequal-mass
 counterexample can only have a one-dimensional squared-distance
 closure. At equal masses the same argument requires the
 three double-pair types to occur as fixed-point groups in
@@ -4271,6 +4894,10 @@ start at positive scaled order. The third derivative of the
 crossing potential has pole order $7/2$, greater than the
 order $5/2$ possible from one derivative of the external
 force. This excludes either ordering of the two pairs.
+This paragraph is the unit-mass case of
+Section~\ref{sec:no-weaker-pole-double-pair}, which proves the same
+exclusion for all positive masses. There the crossing values
+$\pm1$ become the four numbers $\beta_j/\alpha_i$.
 
 Finally, if both internal lengths vanish, they have the
 same order $e>0$ and opposite leading signed values. Use the
@@ -4314,7 +4941,10 @@ $W^+$ is constant at leading rescaled order. This last
 contradiction exhausts the permitted limiting potentials.
 
 Thus none of the fixed double-pair types can support an
-equal-mass infinity divisor. The ample pairing divisor of
+equal-mass infinity divisor. No other type occurs, by
+\hyperref[sec:pairing-divisor-partners]{Corollary~Z} or
+alternatively by Section~\ref{sec:pairing-divisor-connected}.
+The ample pairing divisor of
 an orbit surface is nonempty, so the two-dimensional case
 is excluded as well. With dimension three excluded and
 the equal-mass curve theorem, this proves the planar
@@ -4854,7 +5484,11 @@ infinity in modulus. This follows from
 $r_{ij}^2=I l_{ij}(p)l_{ij}(q)/P$. Their reciprocals tend to
 zero, independently of the signs chosen. Properness of the
 compactified finite cover ensures there is such a limit of the
-orbit closure. This contradicts its positive constant potential.
+orbit closure. In algebraic terms, the local ring of $Y$ at that
+point is dominated by a valuation ring of the function field of
+the signed cover~\cite[Theorem I.6.1A]{hartshorne}. The six signed
+reciprocals lie in its maximal ideal, while their weighted sum $U$
+is a nonzero constant. This contradicts its positive constant potential.
 Dimension zero for both projections is also impossible, so each
 circular projection is dominant and generically finite.
 
@@ -31275,7 +31909,8 @@ in-kernel single-shot automation non-triviality gate in
   nonzero radical vector, singleton non-orthogonality, and the full
   $14$-vertex seven-point circular double-cover theorem forcing
   $m_1=m_2=m_3=m_4$ on a connected pairing divisor
-  (Section~\ref{sec:surface-forces-equal-masses}); the fourth-order
+  (Sections~\ref{sec:surface-forces-equal-masses}
+  and~\ref{sec:pairing-divisor-connected}); the fourth-order
   sign contradiction $r_4 > 0$ versus $r_4 < 0$ at a coincident-center
   pole for $\theta \in (3/4,1)$
   (Section~\ref{sec:equal-mass-no-orbit-curve}); and the
