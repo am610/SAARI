@@ -28,7 +28,7 @@ In center-of-mass coordinates, the moment of inertia $I(t)=\sum_i m_i|q_i(t)|^2$
 | **2007–2013** | **Schmah & Stoica** establish generic truth, **Roberts & Melanson** ([*Celest. Mech. Dyn. Astron.*](https://doi.org/10.1007/s10569-006-9061-6)) formulate and prove the circular restricted three-body amended-potential analogue, while **Lawson & Stoica** ([*J. Geom. Phys.*](https://doi.org/10.1016/j.geomphys.2006.10.003)), Roberts, and Santoprete show how sharp the Newtonian positive-mass hypothesis is via counterexamples to generalizations. |
 | **2022–2023** | The $n \ge 4$ positive-mass barrier holds after an attempted general-$n$ proof is withdrawn; moving from three to four bodies doubles the mutual distances from 3 to 6. |
 | **2026** | **Qinglong Zhou** ([arXiv:2611.33570](https://arxiv.org/abs/2611.33570v1)) resolves the planar circular restricted $N$-body amended-potential counterpart for all $N \ge 3$. |
-| **2026** | **Mitra, Cao, AI-assisted Lean proof** ([arXiv:2612.01111](https://arxiv.org/abs/2612.01111), [Lean 4](lean/README.md)) resolves the unrestricted planar Newtonian four-body conjecture for all positive masses and proves a uniform finite single-instant derivative cutoff. |
+| **2026** | **Mitra, Cao, manuscript proof with a Lean 4-verified reduction spine** ([arXiv:2612.01111](https://arxiv.org/abs/2612.01111), [Lean 4](lean/README.md): supporting theorems and top-level reductions are kernel-checked; the positive-dimension exclusions enter Lean as hypotheses) resolves the unrestricted planar Newtonian four-body conjecture for all positive masses and proves a uniform finite single-instant derivative cutoff. |
 
 ## The proof in outline
 
