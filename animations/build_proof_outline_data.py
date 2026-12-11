@@ -1,20 +1,35 @@
 #!/usr/bin/env python3
 """Build animations/proof_outline_data.js for proof-outline.html.
 
-Produces two complete LEAP-style proof DAGs from 100% real repository artifacts:
-1. `blueprint_dag`: Unified 8-pillar proof DAG uniting the 314 Lean 4 declarations of the nine
-   supporting modules of lean/Saari (8,583 lines, 0 sorry; the equal-mass modules of
-   the 157,627-line suite are not included) with all 736 manuscript/Python-Arb/Singular nodes from
-   manuscript/main.tex (31,464 lines) and verification/ (144 scripts).
-   Every node has a clean snake_case identifier, a concise one-line mathematical
-   preview (.prop) for the Weil-conjectures-style Outline tree, a clean Statement
-   block, and real source lines for the Side Panel and Full-Code Drawer.
-2. `lean_dag`: Pure kernel-verified Lean 4 DAG (315 nodes, 8,583 lines, 0 sorry)
-   with exact identifier call-graph edges across Saari/*.lean.
+Everything is read from the repository; no number in the output is typed in by hand.
+All counts (modules, lines, declarations, nodes) are measured at run time, stored in
+`payload["meta"]`, and printed, so that the count strings of proof-outline.html can be
+set from the printed values.
+
+Output (`window.SAARI_OUTLINE_DATA`):
+
+1. `lean_dag`: the Lean 4 declarations of the modules listed in `SUPPORT_MODULES` and
+   `EQUAL_MASS_MODULES` (the nine supporting modules, and the assembly, shared-base and
+   interface modules of the equal-mass proof), with identifier call-graph edges, plus one
+   "group" summary node per README-listed group of the deep certificate directories
+   (`CERT_GROUPS`; measured file and line counts, no embedded code). The root is the root
+   module `Saari`; its first child is the real theorem `saari_planar_four_equal_mass`
+   (lean/Saari/EqualMassTheorem.lean, proved with no hypothesis). The all-masses theorems
+   of lean/Saari/Spine.lean are reductions conditional on hypothesis structures.
+2. `blueprint_dag`: the 8-pillar blueprint of the all-masses manuscript argument
+   (root and pillars tagged "spine": conditional, not a Lean theorem), uniting the same
+   Lean nodes with the manuscript / Python / Singular nodes of animations/proof_graph.json.
+   Manuscript nodes are re-anchored to the current manuscript/main.tex by their section
+   headers, because proof_graph.json may be older than main.tex.
+3. `lean_modules`: full source of the root module and of every parsed module, for the
+   Lean viewer.
+4. `meta`: the measured counts.
 """
 
 from __future__ import annotations
 
+import difflib
+import fnmatch
 import json
 import pathlib
 import re
@@ -26,21 +41,136 @@ TEX_FILE = ROOT / "manuscript" / "main.tex"
 LEAN_DIR = ROOT / "lean" / "Saari"
 OUT_JS = ROOT / "animations" / "proof_outline_data.js"
 
-LEAN_MODULES = [
-    ("Definitions.lean", "Saari.Definitions"),
-    ("Conservation.lean", "Saari.Conservation"),
-    ("DimensionZero.lean", "Saari.DimensionZero"),
-    ("Collinear.lean", "Saari.Collinear"),
-    ("AlgebraicPillars.lean", "Saari.AlgebraicPillars"),
-    ("MassStrata.lean", "Saari.MassStrata"),
-    ("SurfaceAndRankOne.lean", "Saari.SurfaceAndRankOne"),
-    ("JetFlow.lean", "Saari.JetFlow"),
-    ("Spine.lean", "Saari.Spine"),
+# (path below lean/Saari, module name, blueprint pillar)
+SUPPORT_MODULES = [
+    ("Definitions.lean", "Saari.Definitions", 1),
+    ("Conservation.lean", "Saari.Conservation", 1),
+    ("DimensionZero.lean", "Saari.DimensionZero", 2),
+    ("Collinear.lean", "Saari.Collinear", 2),
+    ("AlgebraicPillars.lean", "Saari.AlgebraicPillars", 5),
+    ("MassStrata.lean", "Saari.MassStrata", 6),
+    ("SurfaceAndRankOne.lean", "Saari.SurfaceAndRankOne", 4),
+    ("JetFlow.lean", "Saari.JetFlow", 8),
+    ("Spine.lean", "Saari.Spine", 8),
+]
+
+# Assembly, shared-base and interface modules of the equal-mass proof (lean/README.md, module
+# map), in an order compatible with their imports. Pillars: 1 = bound d <= 3, 3 = dimension
+# three (lean/Saari.lean describes EqualMassHaar and EqualMassJetFlow as the base of the d = 3
+# exclusion), 5 = dimension one, 4 = dimension two, 8 = final assembly.
+EQUAL_MASS_MODULES = [
+    ("EqualMassDimBound.lean", "Saari.EqualMassDimBound", 1),
+    ("EqualMassHaar.lean", "Saari.EqualMassHaar", 3),
+    ("EqualMassJetFlow.lean", "Saari.EqualMassJetFlow", 3),
+    ("EqualMassDimThree/Closure.lean", "Saari.EqualMassDimThree.Closure", 3),
+    ("EqualMassDimThree.lean", "Saari.EqualMassDimThree", 3),
+    ("EqualMassDimOne/Interface/Field.lean", "Saari.EqualMassDimOne.Interface.Field", 5),
+    ("EqualMassDimOne/Interface/Curve.lean", "Saari.EqualMassDimOne.Interface.Curve", 5),
+    ("EqualMassDimOne/Interface/Laurent.lean", "Saari.EqualMassDimOne.Interface.Laurent", 5),
+    ("EqualMassDimOne/Interface/Infinity.lean", "Saari.EqualMassDimOne.Interface.Infinity", 5),
+    ("EqualMassDimOne/Interface/Triangles.lean", "Saari.EqualMassDimOne.Interface.Triangles", 5),
+    ("EqualMassDimOne/NoThreeOrMoreZeros.lean", "Saari.EqualMassDimOne.NoThreeOrMoreZeros", 5),
+    ("EqualMassDimOne/Interface/NoDimOne.lean", "Saari.EqualMassDimOne.Interface.NoDimOne", 5),
+    ("EqualMassDimTwo/Closure.lean", "Saari.EqualMassDimTwo.Closure", 4),
+    ("EqualMassDimTwo/Exclusion.lean", "Saari.EqualMassDimTwo.Exclusion", 4),
+    ("EqualMassDimTwo.lean", "Saari.EqualMassDimTwo", 4),
+    ("EqualMassTheorem.lean", "Saari.EqualMassTheorem", 8),
+]
+LEAN_MODULES = SUPPORT_MODULES + EQUAL_MASS_MODULES
+SUPPORT_FILES = {f"lean/Saari/{f}" for f, _, _ in SUPPORT_MODULES}
+MODULE_PILLAR = {f"lean/Saari/{f}": p for f, _, p in LEAN_MODULES}
+
+# Summary groups of the certificate directories, following the tables of lean/README.md.
+# (directory below lean/Saari, label, fnmatch patterns on the module stem, excluded patterns,
+#  content as described in lean/README.md). Modules of these directories that are parsed in
+# full (EQUAL_MASS_MODULES) are not part of any group. Every other module of a directory must
+# fall in exactly one group; `measure_cert_groups` checks this.
+CERT_GROUPS = [
+    ("EqualMassDimThree", "Kronecker", ["Kronecker"], [],
+     "Kronecker-packed polynomial verifier and mod-p common-root exclusion"),
+    ("EqualMassDimThree", "RectFlow", ["RectFlow"], [],
+     "The jet flow on the unit-inertia rectangle family; the homogeneous velocity system"),
+    ("EqualMassDimThree", "RectModBridge, RectCertHelpers, RectShared",
+     ["RectModBridge", "RectCertHelpers", "RectShared"], [],
+     "From certificates modulo a prime to statements over ℂ"),
+    ("EqualMassDimThree", "RectCerts*", ["RectCertsBase", "RectCertsP", "RectCertsQ"], [],
+     "Exact elimination certificates for the rectangle charts (decide)"),
+    ("EqualMassDimThree", "RectElim", ["RectElim"], [],
+     "Projective velocity elimination at every nonsquare unit rectangle"),
+    ("EqualMassDimThree", "Ruppert*", ["RuppertDefs", "RuppertCerts", "Ruppert"], [],
+     "Irreducibility of a slice pencil by Ruppert's criterion"),
+    ("EqualMassDimThree", "Fast*", ["Fast*"], [],
+     "Verified modular elimination; the 430 × 430 determinant"),
+    ("EqualMassDimThree", "Irred", ["Irred"], [],
+     "The complex potential level is irreducible"),
+    ("EqualMassDimOne", "Prelude, Laurent, Normalize", ["Prelude", "Laurent", "Normalize"], [],
+     "Complexified jet polynomials, Laurent phase arcs, time normalization"),
+    ("EqualMassDimOne", "Infinity*", ["Infinity*"], [],
+     "Shape infinity: no distance zero there; the conic elimination identity"),
+    ("EqualMassDimOne", "LocalBase, Local, ThreeFive", ["LocalBase", "Local", "ThreeFive"], [],
+     "Local finite-time collision analysis: exclusion of four and five vanishing distances, reduction of three"),
+    ("EqualMassDimOne", "TrueTriple*, TT*", ["TrueTriple*", "TT*"], [],
+     "Exclusion of finite complex true-triple collisions"),
+    ("EqualMassDimOne", "Triangle* (charts, profiles, classification)", ["Triangle*"],
+     ["TriangleElim*", "TriangleMarch*"],
+     "Nontrue triangles: charts, gauges, the two profiles, coprimality, classification"),
+    ("EqualMassDimOne", "TriangleElim*", ["TriangleElim*"], [],
+     "Elimination link for both profiles (resultants, packed-integer certificates)"),
+    ("EqualMassDimOne", "TriangleMarch*", ["TriangleMarch*"], [],
+     "The march certificates: generic checker, golden profile, independent profile"),
+    ("EqualMassDimTwo", "Surface, Bridge, Indep, Quadric, Graphs",
+     ["Surface", "Bridge", "Indep", "Quadric", "Graphs"], [],
+     "Surface model; the quadric obstruction (not all complementary potentials are constant); collision-graph census"),
+    ("EqualMassDimTwo", "Trdeg*", ["Trdeg*"], [],
+     "Transcendence degree of the phase field"),
+    ("EqualMassDimTwo", "Divisor*, Transverse*, FlowBox*", ["Divisor*", "Transverse*", "FlowBox*"], [],
+     "Divisorial places, transverse divisors, formal flow box"),
+    ("EqualMassDimTwo", "Tan*, Tangent* (coefficient level)", ["Tan*"], ["TangentSeries*"],
+     "Tangential divisors: coefficient-level exclusions for each limiting collision graph, critical systems"),
+    ("EqualMassDimTwo", "TangentSeries*", ["TangentSeries*"], [],
+     "Series-level exclusions"),
+]
+# Blueprint pillar and assembly-level declaration of each certificate directory.
+CERT_DIR_INFO = {
+    "EqualMassDimThree": (3, "equal_mass_no_dim_three", "dimension three"),
+    "EqualMassDimOne": (5, "equal_mass_no_dim_one", "dimension one"),
+    "EqualMassDimTwo": (4, "equal_mass_no_dim_two", "dimension two"),
+}
+# Directories whose groups a parsed module may refer to (import closure, by directory).
+CERT_DIRS_VISIBLE = {
+    "EqualMassDimThree": ["EqualMassDimThree"],
+    "EqualMassDimOne": ["EqualMassDimOne"],
+    "EqualMassDimTwo": ["EqualMassDimTwo", "EqualMassDimOne"],
+}
+# Parsed modules whose declarations a certificate group may refer to (they are imported by
+# all three certificate directories and import none of them).
+CERT_BASE_FILES = {
+    "lean/Saari/EqualMassDimBound.lean",
+    "lean/Saari/EqualMassHaar.lean",
+    "lean/Saari/EqualMassJetFlow.lean",
+}
+
+# The assembly of lean/Saari/EqualMassTheorem.lean, as listed in its module docstring and in
+# lean/README.md ("What is unconditional"). These become the first children of the theorem.
+EQUAL_MASS_ROOT = "saari_planar_four_equal_mass"
+EQUAL_MASS_ASSEMBLY = [
+    "equalMassExclusions",
+    "equalMassPositiveDimClosure",
+    "equal_mass_sqDistZariskiDim_le_three",
+    "equal_mass_no_dim_three",
+    "equal_mass_no_dim_two",
+    "equal_mass_no_dim_one",
 ]
 
 DECL_RE = re.compile(
-    r"^(?:noncomputable\s+)?(?:private\s+|protected\s+)?(theorem|lemma|def|abbrev|structure)\s+([A-Za-z0-9_'.]+)"
+    r"^(?:@\[[^\]]*\]\s*)?(?:noncomputable\s+)?(?:private\s+|protected\s+)?(theorem|lemma|def|abbrev|structure)\s+([^\s(:{\[⦃]+)"
 )
+# Top-level commands that end the preceding declaration.
+DECL_END_RE = re.compile(
+    r"^(?:/--|/-!|end\b|section\b|namespace\b|open\b|variable\b|universe\b|set_option\b|attribute\b"
+    r"|instance\b|example\b|@\[|omit\b|include\b|local\b|scoped\b|noncomputable\s+section\b)"
+)
+NS_RE = re.compile(r"^(namespace|section|end)\b\s*([A-Za-z0-9_'.]*)")
 
 STOPWORDS = {
     "a", "an", "the", "of", "for", "in", "on", "at", "by", "to", "from", "with",
@@ -205,12 +335,29 @@ def make_snake_name(nid: str, title: str, kind: str, used: set[str]) -> str:
     return cand
 
 
+def fmt_int(n: int) -> str:
+    return f"{n:,}"
+
+
+def measure_suite() -> dict:
+    """Module and line counts of the Lean library, measured as lean/README.md counts them:
+    the root module and every module below lean/Saari, except the two audit files."""
+    files = [ROOT / "lean" / "Saari.lean"] + sorted(
+        p for p in LEAN_DIR.rglob("*.lean") if p.name not in ("Audit.lean", "AuditLight.lean")
+    )
+    return {
+        "modules": len(files),
+        "lines": sum(len(p.read_text(encoding="utf-8").splitlines()) for p in files),
+    }
+
+
 def parse_lean_declarations() -> tuple[list[dict], list[dict]]:
-    """Extract all declarations across Saari/*.lean and root Saari.lean."""
+    """Extract the declarations of the modules in LEAN_MODULES, and the root Saari.lean."""
     modules_out: list[dict] = []
     decls: list[dict] = []
+    used_ids: set[str] = set()
 
-    for fname, mod_name in LEAN_MODULES:
+    for fname, mod_name, _pil in LEAN_MODULES:
         fpath = LEAN_DIR / fname
         text = fpath.read_text(encoding="utf-8")
         lines = text.splitlines()
@@ -221,6 +368,22 @@ def parse_lean_declarations() -> tuple[list[dict], list[dict]]:
             "source": text,
         })
 
+        # Namespace in force at each line (sections are tracked only to match their `end`).
+        ns_at: list[str] = []
+        stack: list[tuple[str, str]] = []
+        for ln in lines:
+            m = NS_RE.match(ln)
+            if m:
+                kw, nm = m.group(1), m.group(2)
+                if kw == "end":
+                    if stack and (stack[-1][1] == nm or not nm):
+                        stack.pop()
+                elif kw == "namespace" and nm:
+                    stack.append(("namespace", nm))
+                elif kw == "section":
+                    stack.append(("section", nm))
+            ns_at.append(".".join(nm for kw, nm in stack if kw == "namespace"))
+
         i = 0
         n = len(lines)
         while i < n:
@@ -230,14 +393,18 @@ def parse_lean_declarations() -> tuple[list[dict], list[dict]]:
                 continue
             kind, raw_name = m.group(1), m.group(2)
 
-            # Preceding /-- ... -/ docstring
+            # Preceding /-- ... -/ docstring (attribute and `set_option … in` lines may sit between)
             doc_lines: list[str] = []
             j = i - 1
-            while j >= 0 and not lines[j].strip():
+            while j >= 0 and (
+                not lines[j].strip()
+                or lines[j].startswith("@[")
+                or (lines[j].startswith("set_option") and lines[j].rstrip().endswith(" in"))
+            ):
                 j -= 1
             if j >= 0 and lines[j].rstrip().endswith("-/"):
                 k = j
-                while k >= 0 and "/--" not in lines[k]:
+                while k >= 0 and "/--" not in lines[k] and "/-!" not in lines[k]:
                     k -= 1
                 if k >= 0 and "/--" in lines[k]:
                     raw_doc = "\n".join(lines[k : j + 1])
@@ -249,14 +416,7 @@ def parse_lean_declarations() -> tuple[list[dict], list[dict]]:
             k = i + 1
             while k < n:
                 s = lines[k]
-                if (
-                    DECL_RE.match(s)
-                    or s.startswith("/--")
-                    or s.startswith("/-!")
-                    or s.startswith("end Saari")
-                    or s.startswith("section ")
-                    or s.startswith("end ")
-                ):
+                if DECL_RE.match(s) or DECL_END_RE.match(s):
                     break
                 k += 1
             end_idx = k - 1
@@ -282,7 +442,7 @@ def parse_lean_declarations() -> tuple[list[dict], list[dict]]:
             # Extract concise one-line goal conclusion after the outer ':' following binders (not inside '∃ x : T')
             stmt_flat = " ".join(ln.strip() for ln in stmt.splitlines())
             after_head = re.sub(
-                r"^(?:noncomputable\s+)?(?:private\s+|protected\s+)?(?:theorem|lemma|def|abbrev|structure)\s+[^\s(:{\[⦃]+\s*",
+                r"^(?:@\[[^\]]*\]\s*)?(?:noncomputable\s+)?(?:private\s+|protected\s+)?(?:theorem|lemma|def|abbrev|structure)\s+[^\s(:{\[⦃]+\s*",
                 "",
                 stmt_flat,
             )
@@ -301,9 +461,22 @@ def parse_lean_declarations() -> tuple[list[dict], list[dict]]:
             else:
                 prop_preview = after_head.strip() or stmt_flat
 
+            # Fully qualified name: enclosing namespaces + the name as written.
+            ns = ns_at[start_idx]
+            if raw_name.startswith("_root_."):
+                qual = raw_name[len("_root_."):]
+            else:
+                qual = f"{ns}.{raw_name}" if ns else raw_name
+            uid = qual[len("Saari."):] if qual.startswith("Saari.") else qual
+            if uid in used_ids:
+                uid = f"{qual}@{mod_name}:{start_idx + 1}"
+            used_ids.add(uid)
+
             short_name = raw_name.split(".")[-1]
             decls.append({
                 "name": raw_name,
+                "qual": qual,
+                "uid": uid,
                 "short": short_name,
                 "decl_kind": kind,
                 "module": mod_name,
@@ -329,21 +502,33 @@ def parse_lean_declarations() -> tuple[list[dict], list[dict]]:
     return modules_out, decls
 
 
+IDENT_RE = re.compile(r"(\.?)\b([A-Za-z_][A-Za-z0-9_']*)\b")
+# A declaration whose last name component is one of these words is linked only when it is
+# written with a dot in front (`hN.false`), never from a bare occurrence of the word.
+GENERIC_SHORT = {"false", "true", "mk", "trans", "symm", "refl", "intro", "elim", "ne", "le", "lt", "eq", "of", "comp", "map", "id", "zero", "one"}
+
+
 def compute_lean_callgraph(decls: list[dict]) -> list[list[int]]:
+    """Identifier call graph: declaration i -> every earlier declaration whose name occurs in
+    the source text of i (comments included). Exact for names that are unique among the
+    earlier declarations; an ambiguous last component gives no edge."""
     by_name = {d["name"]: i for i, d in enumerate(decls)}
     by_short: dict[str, list[int]] = defaultdict(list)
     for i, d in enumerate(decls):
         by_short[d["short"]].append(i)
 
-    ident_re = re.compile(r"\b([A-Za-z_][A-Za-z0-9_']*)\b")
     children: list[list[int]] = [[] for _ in decls]
     for i, d in enumerate(decls):
         seen: set[int] = set()
-        for tok in ident_re.findall(d["code"]):
+        for dot, tok in IDENT_RE.findall(d["code"]):
+            if len(tok) < 2:
+                continue  # one-letter names (e.g. `DimOneCurveModel.d`) cannot be told from binders and fields
             cand = None
             if tok in by_name and by_name[tok] < i:
                 cand = by_name[tok]
             elif tok in by_short:
+                if (tok in GENERIC_SHORT or len(tok) < 3) and not dot:
+                    continue
                 earlier = [j for j in by_short[tok] if j < i]
                 if len(earlier) == 1:
                     cand = earlier[0]
@@ -353,10 +538,205 @@ def compute_lean_callgraph(decls: list[dict]) -> list[list[int]]:
     return children
 
 
-def build_lean_only_dag(decls: list[dict], lean_children: list[list[int]]) -> dict:
-    """Build the 315-node Lean 4 kernel DAG of the supporting modules organized under clean top-level theorems."""
-    by_name = {d["name"]: i for i, d in enumerate(decls)}
+def measure_cert_groups(decls: list[dict], lean_children: list[list[int]]) -> list[dict]:
+    """One summary item per README-listed group of the certificate directories.
+
+    Appends the groups to the call graph: a parsed declaration gets an edge to a group when
+    its source names a declaration that only that group defines; a group gets edges to the
+    declarations of the shared base modules (CERT_BASE_FILES) that its sources name. Groups
+    that no parsed declaration names are attached to the assembly-level declaration of their
+    directory. Returns the group items; `lean_children` is extended in place (group g has
+    item index len(decls) + g)."""
+    parsed_files = {d["file"] for d in decls}
+    groups: list[dict] = []
+    for sub in CERT_DIR_INFO:
+        d = LEAN_DIR / sub
+        files = sorted(p for p in d.glob("*.lean") if f"lean/Saari/{sub}/{p.name}" not in parsed_files)
+        claimed: dict[str, int] = {}
+        for label_dir, label, pats, excl, content in CERT_GROUPS:
+            if label_dir != sub:
+                continue
+            members = [
+                p for p in files
+                if any(fnmatch.fnmatchcase(p.stem, pt) for pt in pats)
+                and not any(fnmatch.fnmatchcase(p.stem, ex) for ex in excl)
+            ]
+            if not members:
+                raise SystemExit(f"certificate group {sub}/{label}: no module matches")
+            for p in members:
+                if p.name in claimed:
+                    raise SystemExit(f"{sub}/{p.name} is in two certificate groups")
+                claimed[p.name] = len(groups)
+            groups.append({"dir": sub, "label": label, "content": content, "members": members})
+        missing = [p.name for p in files if p.name not in claimed]
+        if missing:
+            raise SystemExit(f"modules of {sub}/ in no certificate group: {missing}")
+
+    # Names defined in each group (names only; the sources are not embedded).
+    defined_in: dict[str, set[int]] = defaultdict(set)
+    texts: list[str] = []
+    for gi, g in enumerate(groups):
+        n_lines = 0
+        n_decls = 0
+        chunks = []
+        for p in g["members"]:
+            txt = p.read_text(encoding="utf-8")
+            chunks.append(txt)
+            ls = txt.splitlines()
+            n_lines += len(ls)
+            for ln in ls:
+                m = DECL_RE.match(ln)
+                if m:
+                    n_decls += 1
+                    defined_in[m.group(2).split(".")[-1]].add(gi)
+        g["lines"] = n_lines
+        g["n_decls"] = n_decls
+        texts.append("\n".join(chunks))
+
+    parsed_shorts = {d["short"] for d in decls}
+    n0 = len(decls)
+    by_dir_assembly = {d["name"]: i for i, d in enumerate(decls)}
+    referenced: set[int] = set()
+    for i, d in enumerate(decls):
+        mdir = d["file"][len("lean/Saari/"):].split("/")[0].replace(".lean", "")
+        visible = CERT_DIRS_VISIBLE.get(mdir)
+        if not visible:
+            continue
+        seen: set[int] = set()
+        for _dot, tok in IDENT_RE.findall(d["code"]):
+            if len(tok) < 6 or tok in parsed_shorts or tok in GENERIC_SHORT:
+                continue
+            gs = defined_in.get(tok)
+            if gs and len(gs) == 1:
+                gi = next(iter(gs))
+                if groups[gi]["dir"] in visible and gi not in seen:
+                    seen.add(gi)
+                    lean_children[i].append(n0 + gi)
+                    referenced.add(gi)
+
+    base_short: dict[str, list[int]] = defaultdict(list)
+    for i, d in enumerate(decls):
+        if d["file"] in CERT_BASE_FILES:
+            base_short[d["short"]].append(i)
+    # The certificate directories are in `namespace Saari.EqualMass`, like the base modules, so a
+    # name of a base module is resolved there before a homonym of the supporting modules.
+    for gi, g in enumerate(groups):
+        toks = {tok for _dot, tok in IDENT_RE.findall(texts[gi])}
+        kids = sorted(
+            js[0] for sh, js in base_short.items()
+            if len(js) == 1 and len(sh) >= 6 and sh in toks and sh not in defined_in
+        )
+        lean_children.append(kids)
+        if gi not in referenced:
+            parent = by_dir_assembly[CERT_DIR_INFO[g["dir"]][1]]
+            lean_children[parent].append(n0 + gi)
+            g["attached"] = True
+
+    items: list[dict] = []
+    for g in groups:
+        pil, assembly, dim_word = CERT_DIR_INFO[g["dir"]]
+        stems = [p.stem for p in g["members"]]
+        rel_dir = f"lean/Saari/{g['dir']}/"
+        mod_word = "module" if len(stems) == 1 else "modules"
+        wrapped: list[str] = []
+        cur = "--   "
+        for st in stems:
+            if len(cur) + len(st) + 2 > 92:
+                wrapped.append(cur.rstrip())
+                cur = "--   "
+            cur += st + ", "
+        wrapped.append(cur.rstrip().rstrip(","))
+        statement = "\n".join([
+            f"-- {rel_dir} · group summary (not a single declaration; sources not embedded)",
+            f"-- {len(stems)} {mod_word} · {fmt_int(g['lines'])} lines · {fmt_int(g['n_decls'])} declarations",
+            f"-- Part of the exclusion of {dim_word} (`{assembly}`).",
+            f"-- {g['content']}",
+            "-- Modules:",
+        ] + wrapped)
+        how = (
+            f"Attached to {assembly} at module level (no parsed declaration names a declaration of this group directly)."
+            if g.get("attached") else
+            "Edges to this node come from parsed declarations that name a declaration defined only in these modules."
+        )
+        items.append({
+            "name": f"{g['dir']}/{g['label']}",
+            "qual": f"{g['dir']}/{g['label']}",
+            "uid": f"group:{g['dir']}/{g['label']}",
+            "short": "",
+            "decl_kind": "group",
+            "module": f"Saari.{g['dir']}",
+            "file": rel_dir,
+            "start_line": 0,
+            "end_line": 0,
+            "lines": g["lines"],
+            "n_modules": len(stems),
+            "n_decls": g["n_decls"],
+            "doc": (
+                f"Summary node for {len(stems)} {mod_word} of {rel_dir} ({fmt_int(g['lines'])} lines, "
+                f"{fmt_int(g['n_decls'])} declarations): {g['content']}. {how}"
+            ),
+            "prop": f"{g['content']} ({len(stems)} {mod_word}, {fmt_int(g['lines'])} lines)",
+            "stmt_lines": 0,
+            "statement": statement,
+            "pillar": pil,
+        })
+    return items
+
+
+def lean_item_node(d: dict, children: list[int]) -> dict:
+    """Output node of a parsed declaration or of a certificate group."""
+    if d["decl_kind"] == "group":
+        return {
+            "id": d["uid"],
+            "name": d["name"],
+            "prop": d["prop"],
+            "doc": d["doc"],
+            "engine": "lean",
+            "decl_kind": "group",
+            "file": d["file"],
+            "start_line": 0,
+            "end_line": 0,
+            "lines": d["lines"],
+            "n_modules": d["n_modules"],
+            "statement": d["statement"],
+            "aux": False,
+            "children": children,
+        }
+    return {
+        "id": f"lean:{d['uid']}",
+        "name": d["name"],
+        "qual": d["qual"],
+        "prop": d["prop"],
+        "doc": d["doc"],
+        "engine": "lean",
+        "decl_kind": d["decl_kind"],
+        "file": d["file"],
+        "start_line": d["start_line"],
+        "end_line": d["end_line"],
+        "lines": d["lines"],
+        "stmt_lines": d["stmt_lines"],
+        "aux": False,
+        "children": children,
+    }
+
+
+def add_assembly_edges(items: list[dict], lean_children: list[list[int]]) -> None:
+    """Make the assembly-level declarations the first children of the equal-mass theorem."""
+    by_name = {d["name"]: i for i, d in enumerate(items)}
+    missing = [nm for nm in [EQUAL_MASS_ROOT] + EQUAL_MASS_ASSEMBLY if nm not in by_name]
+    if missing:
+        raise SystemExit(f"assembly declarations not found in the parsed modules: {missing}")
+    r = by_name[EQUAL_MASS_ROOT]
+    first = [by_name[nm] for nm in EQUAL_MASS_ASSEMBLY]
+    lean_children[r] = first + [c for c in lean_children[r] if c not in first]
+
+
+def build_lean_only_dag(items: list[dict], lean_children: list[list[int]], meta: dict) -> dict:
+    """Lean DAG: root module `Saari`, then the equal-mass theorem and the top-level theorems
+    of the supporting modules."""
+    by_name = {d["name"]: i for i, d in enumerate(items)}
     top_theorems = [
+        EQUAL_MASS_ROOT,
         "saari_planar_four_body_global_of_positive_dim",
         "saari_uniform_jet_cutoff_of_binyamini17",
         "saari_collinear_global",
@@ -369,61 +749,46 @@ def build_lean_only_dag(decls: list[dict], lean_children: list[list[int]]) -> di
     ]
     root_kids = [by_name[t] + 1 for t in top_theorems if t in by_name]
 
-    root_stmt = (
-        "theorem saari_lean4_kernel_suite\n"
-        "    (hPos : FourBodyPositiveDimClosure) (hJet : FourBodyJetClosure) :\n"
-        "    SaariConjecturePlanarGlobal 4 ∧ SaariUniformJetCutoffFourBody"
-    )
-    root_code = (
-        root_stmt + " := by\n"
-        "  -- Supporting modules of the kernel-verified Lean 4.35.0 suite (8,583 lines · 0 sorry · 0 custom axioms)\n"
-        "  have h_global := saari_planar_four_body_global_of_positive_dim hPos\n"
-        "  have h_jet    := saari_uniform_jet_cutoff_of_positive_dim hPos hJet\n"
-        "  have h_d0     := @sqDistZariskiDim_le_zero_imp_constant_distances\n"
-        "  have h_rig    := @relativeEquilibrium_of_constant_distances\n"
-        "  have h_d2     := @seven_point_divisor_forces_equal_masses\n"
-        "  have h_sq     := @constant_inertia_through_square_is_relative_equilibrium\n"
-        "  have h_r4     := @equal_mass_curve_r4_contradiction_from_indices\n"
-        "  have h_gram   := @planarGram_square_obstruction\n"
-        "  exact ⟨h_global, h_jet⟩"
-    )
+    root_src = (ROOT / "lean" / "Saari.lean").read_text(encoding="utf-8").splitlines()
+    n_imports = 0
+    while n_imports < len(root_src) and root_src[n_imports].startswith("import "):
+        n_imports += 1
 
     nodes_out: list[dict] = [{
         "id": "lean:root",
-        "name": "saari_lean4_kernel_suite",
-        "prop": "SaariConjecturePlanarGlobal 4 ∧ SaariUniformJetCutoffFourBody",
-        "doc": "Nine supporting modules (Saari/*.lean, 8,583 lines) of the Lean 4.35.0 formalization suite (157,627 lines in 327 modules; 0 sorry, standard axioms propext, Classical.choice, Quot.sound only). The suite also proves the four-equal-mass theorem Saari.saari_planar_four_equal_mass with no hypothesis; the equal-mass modules are not shown in this DAG.",
+        "name": "Saari",
+        "prop": (
+            "Root module: saari_planar_four_equal_mass : SaariPlanarFourEqualMass (no hypothesis); "
+            "all-masses statements are conditional reductions"
+        ),
+        "doc": (
+            f"Root module lean/Saari.lean of the Lean 4.35.0 library ({fmt_int(meta['suite_lines'])} lines in "
+            f"{fmt_int(meta['suite_modules'])} modules, counted as in lean/README.md). Its headline theorem "
+            "Saari.saari_planar_four_equal_mass (first child) is proved with no hypothesis. The all-masses "
+            "theorems of Saari/Spine.lean shown next to it are reductions that take a hypothesis structure as "
+            "an argument; no claim about unequal masses is proved in Lean. This DAG shows the "
+            f"{fmt_int(meta['parsed_decls'])} declarations of {fmt_int(meta['parsed_modules'])} modules "
+            f"({fmt_int(meta['parsed_lines'])} lines: the nine supporting modules and the assembly, shared-base "
+            f"and interface modules of the equal-mass proof) and {fmt_int(meta['group_nodes'])} summary nodes for "
+            f"the remaining {fmt_int(meta['group_modules'])} modules ({fmt_int(meta['group_lines'])} lines) of the "
+            "certificate directories, whose sources are not embedded here."
+        ),
         "engine": "lean",
-        "decl_kind": "theorem",
+        "decl_kind": "module",
         "file": "lean/Saari.lean",
         "start_line": 1,
-        "end_line": 39,
-        "lines": 39,
-        "statement": root_stmt,
-        "code": root_code,
+        "end_line": len(root_src),
+        "lines": len(root_src),
+        "stmt_lines": n_imports,
         "aux": False,
         "children": list(root_kids),
     }]
 
-    for i, d in enumerate(decls):
-        nodes_out.append({
-            "id": f"lean:{d['name']}",
-            "name": d["name"],
-            "prop": d["prop"],
-            "doc": d["doc"],
-            "engine": "lean",
-            "decl_kind": d["decl_kind"],
-            "file": d["file"],
-            "start_line": d["start_line"],
-            "end_line": d["end_line"],
-            "lines": d["lines"],
-            "stmt_lines": d["stmt_lines"],
-            "aux": False,
-            "children": [c + 1 for c in lean_children[i]],
-        })
+    for i, d in enumerate(items):
+        nodes_out.append(lean_item_node(d, [c + 1 for c in lean_children[i]]))
 
-    # Attach any standalone lemmas (e.g. finite_triangle_cubic_root_exclusion_complex, skewSymmetric_2D_eq_zero_of_kernel)
-    # under the closest pillar or mark as auxiliary if unreferenced
+    # Declarations not reachable from the top-level theorems are marked auxiliary and attached
+    # to the root.
     reached = {0}
     q = deque([0])
     while q:
@@ -447,6 +812,70 @@ def build_lean_only_dag(decls: list[dict], lean_children: list[list[int]]) -> di
                         q.append(v)
 
     return {"root": 0, "nodes": nodes_out}
+
+
+def reanchor_tex_nodes(raw_nodes: list[dict], tex_lines: list[str]) -> dict[str, tuple[int, int]]:
+    """Current (start_line, end_line) in manuscript/main.tex of the tex nodes of
+    proof_graph.json, found by their labels and section headers (same block rule as
+    animations/extract_proof_graph.py). Nodes whose header is no longer in main.tex are
+    absent from the result."""
+    header_re = re.compile(r"^\\(section|subsection|paragraph)\*?\{([^}]*)\}")
+    label_re = re.compile(r"\\label\{([^}]+)\}")
+
+    def clean_title(raw: str) -> str:
+        s = re.sub(r"\$([^$]*)\$", r"\1", raw)
+        s = re.sub(r"\\[a-zA-Z]+\{([^}]*)\}", r"\1", s)
+        s = s.replace("\\", "").replace("{", "").replace("}", "")
+        return " ".join(s.split()).strip()
+
+    blocks: list[dict] = []
+    cur = None
+    for idx, line in enumerate(tex_lines, start=1):
+        m = header_re.match(line.strip())
+        if m:
+            if cur is not None:
+                cur["end"] = idx - 1
+                blocks.append(cur)
+            cur = {"kind": f"tex_{m.group(1)}", "title": clean_title(m.group(2)), "start": idx, "labels": []}
+        if cur is not None:
+            cur["labels"].extend(label_re.findall(line))
+    if cur is not None:
+        cur["end"] = len(tex_lines)
+        blocks.append(cur)
+
+    tex_nodes = sorted(
+        (n for n in raw_nodes if n["kind"].startswith("tex_")),
+        key=lambda x: (x.get("start_line", 0), x["id"]),
+    )
+    out: dict[str, tuple[int, int]] = {}
+    used_blocks: set[int] = set()
+    by_label: dict[str, int] = {}
+    for bi, b in enumerate(blocks):
+        for lab in b["labels"]:
+            by_label.setdefault(lab, bi)
+    pending: list[dict] = []
+    for n in tex_nodes:
+        bi = None
+        for lab in n.get("labels") or []:
+            cand = by_label.get(lab)
+            if cand is not None and cand not in used_blocks and blocks[cand]["kind"] == n["kind"]:
+                bi = cand
+                break
+        if bi is None:
+            pending.append(n)
+        else:
+            used_blocks.add(bi)
+            out[n["id"]] = (blocks[bi]["start"], blocks[bi]["end"])
+    # Unlabelled (or relabelled) nodes: order-preserving alignment of (kind, title).
+    free = [bi for bi in range(len(blocks)) if bi not in used_blocks]
+    a = [(n["kind"], n["title"]) for n in pending]
+    b_keys = [(blocks[bi]["kind"], blocks[bi]["title"]) for bi in free]
+    sm = difflib.SequenceMatcher(a=a, b=b_keys, autojunk=False)
+    for blk in sm.get_matching_blocks():
+        for k in range(blk.size):
+            bi = free[blk.b + k]
+            out[pending[blk.a + k]["id"]] = (blocks[bi]["start"], blocks[bi]["end"])
+    return out
 
 
 def clean_tex_node(lines: list[str], start: int, end: int, snake_name: str, title: str, file_label: str) -> tuple[str, str, str]:
@@ -491,10 +920,12 @@ def clean_tex_node(lines: list[str], start: int, end: int, snake_name: str, titl
     return prop_line, stmt_block, raw_excerpt
 
 
-def build_unified_blueprint_dag(decls: list[dict], lean_children: list[list[int]]) -> dict:
-    """Build the Weil-conjectures-style 8-pillar unified DAG (Lean 4 + Manuscript + CAS)."""
+def build_unified_blueprint_dag(decls: list[dict], lean_children: list[list[int]], meta: dict) -> dict:
+    """Build the 8-pillar unified DAG (Lean 4 + Manuscript + CAS). `decls` holds the parsed
+    declarations followed by the certificate-group items."""
     g = json.load(open(GRAPH_JSON, encoding="utf-8"))
     tex_lines = TEX_FILE.read_text(encoding="utf-8", errors="replace").splitlines()
+    tex_anchor = reanchor_tex_nodes(g["nodes"], tex_lines)
 
     arb_files: set[str] = set()
     py_info: dict[str, tuple[str, str]] = {}
@@ -536,7 +967,7 @@ def build_unified_blueprint_dag(decls: list[dict], lean_children: list[list[int]
         (
             "mechanics_and_zariski_trap",
             "∀ m q v, IsNewtonianSolution G m q v a b → HasConstantMomentOfInertia m q a b → sqDistZariskiDim 4 q a b ≤ 3",
-            "Analytical mechanics, Galilean & unit-G reductions, Lagrange–Jacobi 2T = U = U₀ > 0, Sundman inequality J ≤ K, planar 3×3 Cayley–Menger Gram ideal, and the order-59 jet rank bound dim_ℂ Z ≤ 3.",
+            "Analytical mechanics, Galilean & unit-G reductions, Lagrange–Jacobi 2T = U = U₀ > 0, Sundman inequality J ≤ K, planar 3×3 Cayley–Menger Gram ideal, and the order-59 jet rank bound dim_ℂ Z ≤ 3. Lean counterpart for four equal masses: equal_mass_sqDistZariskiDim_le_three (lean/Saari/EqualMassDimBound.lean).",
             "lean/Saari/Conservation.lean + manuscript/main.tex",
         ),
         (
@@ -548,19 +979,19 @@ def build_unified_blueprint_dag(decls: list[dict], lean_children: list[list[int]
         (
             "no_dim_three_orbit_threefold",
             "∀ Z ⊆ ℂ⁶, IsFourBodyConstantInertiaVariety m Z → ¬ (dim_ℂ Z = 3)",
-            "Dimension d = 3 exclusion: Klein-four odd-cubic planar Gram square law forces smooth conic sections on signed-potential fibers, transporting branches to an adjacent binary collision r_ij = 0 where singular Newton forces fail.",
+            "Dimension d = 3 exclusion: Klein-four odd-cubic planar Gram square law forces smooth conic sections on signed-potential fibers, transporting branches to an adjacent binary collision r_ij = 0 where singular Newton forces fail. Lean counterpart, for four equal masses only: equal_mass_no_dim_three (lean/Saari/EqualMassDimThree.lean), verified in Lean.",
             "lean/Saari/AlgebraicPillars.lean + manuscript/main.tex §no-dimension-three",
         ),
         (
             "no_dim_two_orbit_surface",
             "∀ S ⊆ ℂ⁶, IsFourBodyConstantInertiaSurface m S → m 0 = m 1 ∧ m 1 = m 2 ∧ m 2 = m 3 ∧ False",
-            "Dimension d = 2 exclusion: Hamiltonian radical vanishing makes S symplectically isotropic; connectedness of the (1,1) pairing divisor on the 14-vertex circular double cover forces equal masses (proved in Lean 4), where double-pair Puiseux series fail.",
+            "Dimension d = 2 exclusion: Hamiltonian radical vanishing makes S symplectically isotropic; connectedness of the (1,1) pairing divisor on the 14-vertex circular double cover forces equal masses (proved in Lean 4), where double-pair Puiseux series fail. Lean counterpart, for four equal masses only: equal_mass_no_dim_two (lean/Saari/EqualMassDimTwo.lean), verified in Lean.",
             "lean/Saari/AlgebraicPillars.lean + manuscript/main.tex §no-equal-mass-orbit-surface",
         ),
         (
             "no_dim_one_equal_mass_curve",
             "∀ C ⊆ ℂ⁶, EqualMasses m → IsFourBodyConstantInertiaCurve m C → False",
-            "Dimension d = 1 equal-mass exclusion: physical bound K = I U² ≥ 54, square trajectory rigidity, complex q = 0 finite-triangle root exclusion, char-0 CRT resultants over ℚ(φ) and ℚ[A]/(P), and the all-degree coincident-center 4th-order r₄ sign contradiction.",
+            "Dimension d = 1 equal-mass exclusion: physical bound K = I U² ≥ 54, square trajectory rigidity, complex q = 0 finite-triangle root exclusion, char-0 CRT resultants over ℚ(φ) and ℚ[A]/(P), and the all-degree coincident-center 4th-order r₄ sign contradiction. Lean counterpart: equal_mass_no_dim_one (lean/Saari/EqualMassDimOne/Interface/NoDimOne.lean), verified in Lean by a different route (Laurent models and exact march certificates).",
             "lean/Saari/AlgebraicPillars.lean + manuscript/main.tex §§equal-mass-curves",
         ),
         (
@@ -578,7 +1009,7 @@ def build_unified_blueprint_dag(decls: list[dict], lean_children: list[list[int]
         (
             "global_gluing_and_uniform_jet_cutoff",
             "SaariConjecturePlanarGlobal 4 ∧ (∃ N_star : ℕ, IsUniformInertiaJetOrder 4 N_star ∧ 14 ≤ N_star ∧ N_star ≤ 2^18 * 81^17)",
-            "Global t ∈ ℝ interval gluing (locking a single ω ≠ 0 and linear COM drift in Lean 4) together with polynomial-flow Noetherian multiplicity N ≤ 2^18 · 81^17 and the 160-bit Arb Krawczyk order-13 non-equilibrium witness proving N_* ≥ 14.",
+            "Global t ∈ ℝ interval gluing (locking a single ω ≠ 0 and linear COM drift in Lean 4) together with polynomial-flow Noetherian multiplicity N ≤ 2^18 · 81^17 and the 160-bit Arb Krawczyk order-13 non-equilibrium witness proving N_* ≥ 14. The four-equal-mass theorem is assembled in Lean with no hypothesis: saari_planar_four_equal_mass (lean/Saari/EqualMassTheorem.lean).",
             "lean/Saari/Spine.lean + verification/inertia_jet_witness.py",
         ),
     ]
@@ -592,7 +1023,8 @@ def build_unified_blueprint_dag(decls: list[dict], lean_children: list[list[int]
     )
     root_code = (
         root_stmt + " := by\n"
-        "  -- Architectural blueprint uniting Lean 4.35.0 supporting modules (8,583 ln, 0 sorry) + Manuscript/CAS\n"
+        "  -- Blueprint sketch of the manuscript argument for all positive masses (not a Lean proof).\n"
+        "  -- In Lean, only the four-equal-mass case is proved with no hypothesis: saari_planar_four_equal_mass.\n"
         "  have h_trap := mechanics_and_zariski_trap G m q v hSol hI\n"
         "  have h_d3   := no_dim_three_orbit_threefold m q v h_trap\n"
         "  have h_d2   := no_dim_two_orbit_surface m q v h_trap\n"
@@ -603,17 +1035,23 @@ def build_unified_blueprint_dag(decls: list[dict], lean_children: list[list[int]
         "  exact (global_gluing_and_uniform_jet_cutoff G m q v hSol hI h_d0).1"
     )
 
+    spine_decls = [d for d in decls if d["name"] in (
+        "saari_planar_four_body_of_stratified_closure",
+        "saari_planar_four_body_global_of_stratified_closure",
+    )]
+    if not spine_decls:
+        raise SystemExit("saari_planar_four_body_of_stratified_closure not found in lean/Saari/Spine.lean")
     nodes_out: list[dict] = [{
         "id": "blueprint:root",
         "name": "saari_planar_four_body",
         "prop": "∀ (G : ℝ) (m : Fin 4 → ℝ) (q v : ℝ → Fin 4 → Plane), IsNewtonianSolutionGlobal G m q v → HasConstantMomentOfInertiaGlobal m q → IsRelativeEquilibriumGlobal m q v",
-        "doc": "Main Theorem (Saari's Conjecture for Four Planar Bodies, All Positive Masses): Every global collision-free planar 4-body Newtonian solution with constant polar moment of inertia rotates rigidly as a uniform SO(2) relative equilibrium, with uniform single-instant derivative cutoff 14 ≤ N_* ≤ 2^18 · 81^17.",
+        "doc": "Main Theorem (Saari's Conjecture for Four Planar Bodies, All Positive Masses): Every global collision-free planar 4-body Newtonian solution with constant polar moment of inertia rotates rigidly as a uniform SO(2) relative equilibrium, with uniform single-instant derivative cutoff 14 ≤ N_* ≤ 2^18 · 81^17. Status: manuscript statement. In Lean, the four-equal-mass case is proved with no hypothesis (Saari.saari_planar_four_equal_mass, lean/Saari/EqualMassTheorem.lean); for arbitrary masses Lean contains only reductions conditional on hypothesis structures (saari_planar_four_body_of_stratified_closure, lean/Saari/Spine.lean).",
         "engine": "spine",
         "decl_kind": "theorem",
-        "file": "lean/Saari/Spine.lean",
-        "start_line": 511,
-        "end_line": 643,
-        "lines": 58,
+        "file": spine_decls[0]["file"],
+        "start_line": min(d["start_line"] for d in spine_decls),
+        "end_line": max(d["end_line"] for d in spine_decls),
+        "lines": len(root_code.splitlines()),
         "pillar": 0,
         "statement": root_stmt,
         "code": root_code,
@@ -641,48 +1079,30 @@ def build_unified_blueprint_dag(decls: list[dict], lean_children: list[list[int]
             "children": [],
         })
 
-    # Add all 314 Lean declarations starting at offset 9
-    lean_mod_pil = {
-        "lean/Saari/Definitions.lean": 1,
-        "lean/Saari/Conservation.lean": 1,
-        "lean/Saari/DimensionZero.lean": 2,
-        "lean/Saari/Collinear.lean": 2,
-        "lean/Saari/AlgebraicPillars.lean": 5,
-        "lean/Saari/MassStrata.lean": 6,
-        "lean/Saari/SurfaceAndRankOne.lean": 4,
-        "lean/Saari/JetFlow.lean": 8,
-        "lean/Saari/Spine.lean": 8,
-    }
+    # Add the Lean declarations and certificate groups starting at offset 9
     lean_offset = len(nodes_out)
     lean_by_name: dict[str, int] = {}
     for i, d in enumerate(decls):
         nid = lean_offset + i
-        lean_by_name[d["name"]] = nid
-        pil_l = lean_mod_pil.get(d["file"], 1)
-        if "planarGram_square" in d["name"] or "SignedElem" in d["name"] or "kleinFour" in d["name"]:
-            pil_l = 3
-        elif "seven_point" in d["name"] or "skewSymmetric_2D" in d["name"] or "MultiEdge" in d["name"] or "SheetVertex" in d["name"] or "mOrthogonal" in d["name"]:
-            pil_l = 4
-        elif "planarGramMvPoly" in d["name"] or "lagrangeInertiaMvPoly" in d["name"]:
-            pil_l = 1
-        elif "sqDistZariskiDim_le_zero" in d["name"] or "saari_dimension_zero" in d["name"]:
-            pil_l = 2
-        nodes_out.append({
-            "id": f"lean:{d['name']}",
-            "name": d["name"],
-            "prop": d["prop"],
-            "doc": d["doc"],
-            "engine": "lean",
-            "decl_kind": d["decl_kind"],
-            "file": d["file"],
-            "start_line": d["start_line"],
-            "end_line": d["end_line"],
-            "lines": d["lines"],
-            "pillar": pil_l,
-            "stmt_lines": d["stmt_lines"],
-            "aux": False,
-            "children": [lean_offset + c for c in lean_children[i]],
-        })
+        lean_by_name.setdefault(d["name"], nid)
+        if d["decl_kind"] == "group":
+            pil_l = d["pillar"]
+        else:
+            pil_l = MODULE_PILLAR.get(d["file"], 1)
+            if d["file"] in SUPPORT_FILES:
+                if "planarGram_square" in d["name"] or "SignedElem" in d["name"] or "kleinFour" in d["name"]:
+                    pil_l = 3
+                elif "seven_point" in d["name"] or "skewSymmetric_2D" in d["name"] or "MultiEdge" in d["name"] or "SheetVertex" in d["name"] or "mOrthogonal" in d["name"]:
+                    pil_l = 4
+                elif "planarGramMvPoly" in d["name"] or "lagrangeInertiaMvPoly" in d["name"]:
+                    pil_l = 1
+                elif "sqDistZariskiDim_le_zero" in d["name"] or "saari_dimension_zero" in d["name"]:
+                    pil_l = 2
+            elif d["name"] in ("EqualMassExclusions", "EqualMassExclusions.toEqualMassPositiveDimClosure") or "_of_exclusions" in d["name"]:
+                pil_l = 8
+        node = lean_item_node(d, [lean_offset + c for c in lean_children[i]])
+        node["pillar"] = pil_l
+        nodes_out.append(node)
 
     # Add manuscript & CAS nodes from proof_graph.json (excluding sec:proof-of-main-theorem which is represented by root,
     # or keeping its outgoing edges to route core reachability!)
@@ -777,14 +1197,31 @@ def build_unified_blueprint_dag(decls: list[dict], lean_children: list[list[int]
         s_line = n.get("start_line", 1)
         e_line = n.get("end_line", s_line + max(1, n.get("line_count", 1)))
         l_cnt = n.get("line_count", max(1, e_line - s_line + 1))
+        if kind.startswith("tex_"):
+            # Line numbers of proof_graph.json may be stale: use the current position of the header.
+            if nid in tex_anchor:
+                s_line, e_line = tex_anchor[nid]
+                l_cnt = e_line - s_line + 1
+            else:
+                s_line = e_line = 0
         snake = make_snake_name(nid, n["title"], kind, used_names)
         pil = classify_ms_pillar(n)
         ms_pillar_of[node_idx] = pil
 
         if kind.startswith("tex_"):
-            prop_line, stmt_block, code_body = clean_tex_node(
-                tex_lines, s_line, e_line, snake, n["title"], n.get("file", "manuscript/main.tex")
-            )
+            if s_line:
+                prop_line, stmt_block, code_body = clean_tex_node(
+                    tex_lines, s_line, e_line, snake, n["title"], n.get("file", "manuscript/main.tex")
+                )
+            else:
+                clean_t = latex_to_unicode(n["title"])
+                prop_line = trim_words(clean_t, 128)
+                stmt_block = (
+                    f"-- {n.get('file', 'manuscript/main.tex')} · {clean_t}\n"
+                    f"-- (this heading of animations/proof_graph.json is not in the current main.tex)\n"
+                    f"lemma {snake} :\n    {clean_t}"
+                )
+                code_body = ""
             eng = "spine" if n.get("tier") == "spine" else "tex"
             doc_str = latex_to_unicode(n["title"])
         elif kind == "python":
@@ -831,6 +1268,7 @@ def build_unified_blueprint_dag(decls: list[dict], lean_children: list[list[int]
     # Attach flagship Lean 4 declarations to their respective architectural pillars (1..8)
     PILLAR_LEAN_ROOTS = {
         1: [
+            "equal_mass_sqDistZariskiDim_le_three",
             "constant_inertia_virial_and_bounds",
             "relativeEquilibrium_of_J_eq_K",
             "planarGramMvPoly_mem_vanishingIdeal",
@@ -843,16 +1281,18 @@ def build_unified_blueprint_dag(decls: list[dict], lean_children: list[list[int]
             "sqDistZariskiDim_le_zero_imp_constant_distances",
             "relativeEquilibrium_of_constant_distances",
             "saari_collinear_global",
-            "saari_dimension_zero_branch",
         ],
         3: [
+            "equal_mass_no_dim_three",
             "planarGram_square_obstruction",
         ],
         4: [
+            "equal_mass_no_dim_two",
             "seven_point_divisor_forces_equal_masses",
             "skewSymmetric_2D_eq_zero_of_kernel",
         ],
         5: [
+            "equal_mass_no_dim_one",
             "constant_inertia_through_square_is_relative_equilibrium",
             "equal_mass_K_ge_54",
             "finite_triangle_cubic_root_exclusion_complex",
@@ -861,6 +1301,7 @@ def build_unified_blueprint_dag(decls: list[dict], lean_children: list[list[int]
         6: [],
         7: [],
         8: [
+            EQUAL_MASS_ROOT,
             "saari_planar_four_body_global_of_positive_dim",
             "saari_planar_four_equal_mass_global_of_positive_dim",
             "saari_uniform_jet_cutoff_of_binyamini17",
@@ -871,8 +1312,9 @@ def build_unified_blueprint_dag(decls: list[dict], lean_children: list[list[int]
     }
     for pil, lnames in PILLAR_LEAN_ROOTS.items():
         for ln in lnames:
-            if ln in lean_by_name:
-                nodes_out[pil]["children"].append(lean_by_name[ln])
+            if ln not in lean_by_name:
+                raise SystemExit(f"flagship declaration {ln} not found in the parsed Lean modules")
+            nodes_out[pil]["children"].append(lean_by_name[ln])
 
     # Attach root's direct manuscript children from sec:proof-of-main-theorem to their respective pillars!
     for tgt in ms_adj_raw.get(root_ms_id, []):
@@ -949,11 +1391,12 @@ def build_unified_blueprint_dag(decls: list[dict], lean_children: list[list[int]
             pnode["statement"] + " := by",
             f"  -- Pillar {pil}/8 · {len(core_kids)} direct sub-goals ({pnode['file']})",
         ]
-        for j, ck in enumerate(core_kids[:24], start=1):
+        named_kids = [ck for ck in core_kids if ck["decl_kind"] != "group"]
+        for j, ck in enumerate(named_kids[:24], start=1):
             sketch_lines.append(f"  have h_{j} := {ck['name']}")
-        if len(core_kids) > 24:
-            sketch_lines.append(f"  -- ... plus {len(core_kids) - 24} further lemmas in this stratum")
-        sketch_lines.append("  exact close_stratum_goal")
+        if len(core_kids) > min(24, len(named_kids)):
+            sketch_lines.append(f"  -- ... plus {len(core_kids) - min(24, len(named_kids))} further items in this stratum")
+        sketch_lines.append("  exact close_stratum_goal  -- placeholder: this sketch is not Lean code")
         pnode["code"] = "\n".join(sketch_lines)
         pnode["lines"] = len(sketch_lines)
 
@@ -963,10 +1406,55 @@ def build_unified_blueprint_dag(decls: list[dict], lean_children: list[list[int]
 def main() -> None:
     lean_modules, lean_decls = parse_lean_declarations()
     lean_children = compute_lean_callgraph(lean_decls)
-    lean_dag = build_lean_only_dag(lean_decls, lean_children)
-    blueprint_dag = build_unified_blueprint_dag(lean_decls, lean_children)
+    groups = measure_cert_groups(lean_decls, lean_children)
+    n_parsed = len(lean_decls)
+    items = lean_decls + groups
+    add_assembly_edges(items, lean_children)
+
+    suite = measure_suite()
+    support_lines = sum(m["lines"] for m in lean_modules if m["file"] in SUPPORT_FILES)
+    parsed_lines = sum(m["lines"] for m in lean_modules if m["file"] != "lean/Saari.lean")
+    tex_line_count = len(TEX_FILE.read_text(encoding="utf-8", errors="replace").splitlines())
+    meta = {
+        "suite_modules": suite["modules"],
+        "suite_lines": suite["lines"],
+        "support_modules": len(SUPPORT_MODULES),
+        "support_lines": support_lines,
+        "support_decls": sum(1 for d in lean_decls if d["file"] in SUPPORT_FILES),
+        "parsed_modules": len(LEAN_MODULES),
+        "parsed_lines": parsed_lines,
+        "parsed_decls": n_parsed,
+        "embedded_files": len(lean_modules),
+        "embedded_lines": sum(m["lines"] for m in lean_modules),
+        "group_nodes": len(groups),
+        "group_modules": sum(g["n_modules"] for g in groups),
+        "group_lines": sum(g["lines"] for g in groups),
+        "tex_lines": tex_line_count,
+    }
+    covered = meta["embedded_files"] + meta["group_modules"]
+    covered_lines = meta["embedded_lines"] + meta["group_lines"]
+    if (covered, covered_lines) != (suite["modules"], suite["lines"]):
+        raise SystemExit(
+            f"embedded + grouped modules ({covered} modules, {covered_lines} lines) do not cover the "
+            f"suite ({suite['modules']} modules, {suite['lines']} lines)"
+        )
+
+    lean_dag = build_lean_only_dag(items, lean_children, meta)
+    blueprint_dag = build_unified_blueprint_dag(items, lean_children, meta)
+
+    bp = blueprint_dag["nodes"]
+    meta.update({
+        "lean_dag_nodes": len(lean_dag["nodes"]),
+        "lean_dag_core_nodes": sum(1 for n in lean_dag["nodes"] if not n.get("aux")),
+        "blueprint_nodes": len(bp),
+        "blueprint_core_nodes": sum(1 for n in bp if not n.get("aux")),
+        "blueprint_lean_nodes": sum(1 for n in bp if n["engine"] == "lean"),
+        "blueprint_manuscript_cas_nodes": sum(1 for n in bp if n["engine"] != "lean" and n["decl_kind"] != "pillar" and n["id"] != "blueprint:root"),
+        "blueprint_tex_nodes_not_in_current_tex": sum(1 for n in bp if n["file"].endswith(".tex") and n["start_line"] == 0),
+    })
 
     payload = {
+        "meta": meta,
         "blueprint_dag": blueprint_dag,
         "lean_dag": lean_dag,
         "lean_modules": lean_modules,
@@ -976,12 +1464,12 @@ def main() -> None:
     OUT_JS.write_text(js, encoding="utf-8")
     size_kb = OUT_JS.stat().st_size / 1024.0
 
-    core_cnt = sum(1 for n in blueprint_dag["nodes"] if not n.get("aux"))
-    print(
-        f"Wrote {OUT_JS} ({size_kb:.1f} KB)\n"
-        f"  Blueprint DAG: {core_cnt} core nodes / {len(blueprint_dag['nodes'])} total (8 top-level pillars)\n"
-        f"  Lean 4 Kernel DAG: {len(lean_dag['nodes'])} nodes across {len(lean_modules)} files ({sum(m['lines'] for m in lean_modules)} lines)"
-    )
+    print(f"Wrote {OUT_JS.relative_to(ROOT)} ({size_kb:.1f} KB)")
+    for k, v in meta.items():
+        print(f"  {k}: {v:,}")
+    print("\nCertificate groups (modules / lines / declarations):")
+    for gnode in groups:
+        print(f"  {gnode['name']}: {gnode['n_modules']} / {gnode['lines']:,} / {gnode['n_decls']:,}")
     print("\nTop-level pillars under saari_planar_four_body:")
     for c in blueprint_dag["nodes"][0]["children"]:
         nd = blueprint_dag["nodes"][c]
