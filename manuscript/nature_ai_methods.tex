@@ -139,9 +139,9 @@ argument via an affine degree bound.
 
 To eliminate statement-level ambiguity and mechanically check the
 analytical mechanics and core algebraic obstructions, the audit also
-added an $8{,}656$-line Lean~4 formalization (\texttt{lean/}, built on
-Mathlib~\texttt{v4.33.1} with zero \texttt{sorry}s and zero custom
-axioms). The Lean kernel unconditionally verifies the isometric equivalence between the
+added the first version of a Lean~4 formalization (\texttt{lean/}, with
+zero \texttt{sorry}s and zero custom
+axioms). In that version the Lean kernel unconditionally verifies the isometric equivalence between the
 Euclidean and complex formulations, similarity reductions, conservation laws, the
 Lagrange--Jacobi and Sundman inequalities, $J=K$ relative-equilibrium
 rigidity, the lower bound $K=IU^2\ge54$ for four unit masses with $G=1$,
@@ -154,6 +154,9 @@ identities and cubic-root exclusion, and the $17$-variable degree-$\le 5$
 rotating-frame polynomial jet lift, while \texttt{Spine.lean} proves
 normalized ($G=1,I=1,c=0$) conditional top-level dimension-stratified
 reductions modulo explicit positive-dimension closure hypotheses.
+Those hypotheses have since been proved in Lean for four equal masses:
+the current formalization ($327$ modules, $157{,}627$ lines) proves the
+equal-mass theorem with no hypothesis, checked by the Lean kernel only.
 
 \begin{table}[ht]
 \centering
@@ -170,9 +173,9 @@ Recorded replay & 65 tests plus the global rectangle, interval-Hessian and exact
 triangular calculations passed in the integrated repository replay. \\
 Model criticism & The revisions address locality, holomorphic continuation,
 an affine degree bound and the hypotheses used in finite collision cases. \\
-Formal kernel check & 8,656 lines of Lean~4 (\texttt{0 sorry}, no custom axioms)
-unconditionally verify mechanics, Zariski $d\le0$ and global collinear rigidity,
-and selected $d=1,2,3$ and jet-flow lemmas, plus a normalized conditional spine reduction. \\
+Formal kernel check & 157,627 lines of Lean~4 (\texttt{0 sorry}, no custom axioms)
+prove the equal-mass theorem with no hypothesis, including mechanics, Zariski $d\le0$ and
+global collinear rigidity and the exclusions of $d=1,2,3$. \\
 \bottomrule
 \end{tabular}
 \caption{Checks recorded for the equal-mass case study. Each row concerns a
@@ -196,8 +199,8 @@ documents the velocity projection, \texttt{5c2327a} the forced divisor,
 and \texttt{4b28e35} and \texttt{0943aa7} the model review and ensuing
 clarifications. The arithmetic replay used Python 3.12, SymPy 1.14,
 python-flint 0.9.0, NumPy 1.26.4 and Singular 4.4.1, and the formal
-verification used Lean 4 (\texttt{v4.33.1}) with Mathlib
-(\texttt{v4.33.1}). The 65 tests and
+verification used Lean 4 (\texttt{v4.35.0}) with Mathlib
+(\texttt{v4.35.0}). The 65 tests and
 extended replay were recorded in Slurm job 61984886 and re-verified
 independently alongside the finite-triangle and Lean~4 checks.
 

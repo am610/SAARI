@@ -2,7 +2,7 @@
 
 This directory installs **SymLean** ([`lean-dojo/SymLean`](https://github.com/lean-dojo/SymLean), part of [**LeanPDE**](https://leandojo.org/leanpde.html), *arXiv:2612.04720*) on `leanprover/lean4:v4.36.0` alongside **FloatLib** and **Mathlib `v4.36.0`**, and models how SymLean replaces external untrusted computer-algebra and interval-arithmetic scripts (`verification/*.py`, `verification/audit/*.sing`) with **proofs and numerical certificates checked directly inside Lean 4's kernel**.
 
-Note: the main `SAARI` formalization in [`../lean/`](../lean/) remains pinned independently to `leanprover/lean4:v4.33.1`.
+Note: the main `SAARI` formalization in [`../lean/`](../lean/) remains pinned independently to `leanprover/lean4:v4.35.0`.
 
 ---
 
@@ -54,7 +54,7 @@ lake build
 
 To close the remaining positive-dimension hypotheses of `StratifiedFourBodyPositiveDimClosure` in [`../lean/Saari/Spine.lean`](../lean/Saari/Spine.lean) using the `LeanPDE` / `SymLean` paradigm:
 
-1. **Port `lean/Saari/*.lean` from `v4.33.1` to `v4.36.0`** so `Saari` and `CAS` share one Lake workspace.
+1. **Port the `lean/` suite from `v4.35.0` to `v4.36.0`** so `Saari` and `CAS` share one Lake workspace.
 2. **Discharge univariate & bivariate resultant exclusions via `RootIsolation` (`cas` / `of_exprRootCheck`):**
    - `fifth_equal_index_exclusion.py` & `one_equal_cycle.py` (degree-30 and degree-63 resultant root isolations, following `one_equal_cycle_deg30_*`).
    - `critical_equal_index_exclusion.py` & `triple_mass_elimination_*.sing` (lexicographic elimination ideals + Sturm/Descartes root certificates).

@@ -31853,13 +31853,15 @@ line-of-sight geometry to enforce illumination and occultation limits.
 
 To complement the symbolic and interval-arithmetic verifiers in
 \path{verification/}, the repository includes a kernel-verified Lean~4
-formalization library in \path{lean/} ($8{,}656$ lines across ten
-Lean files, built on Lean~\texttt{v4.33.1} and Mathlib~\texttt{v4.33.1}
-with zero \texttt{sorry}s and zero custom axioms; every theorem depends
-only on Lean's standard foundational axioms \texttt{propext},
-\texttt{Classical.choice}, and \texttt{Quot.sound}, and passes an
-in-kernel single-shot automation non-triviality gate in
-\path{lean/aiprover_harness.py}):
+formalization library in \path{lean/} ($157{,}627$ lines across $327$
+Lean modules, built on Lean~\texttt{v4.35.0} and Mathlib~\texttt{v4.35.0}
+with zero \texttt{sorry}s and zero custom axioms; the audited theorems
+depend only on Lean's standard foundational axioms \texttt{propext},
+\texttt{Classical.choice}, and \texttt{Quot.sound}). For four equal
+masses the library proves Saari's conjecture with no hypothesis
+(\texttt{Saari.saari\_planar\_four\_equal\_mass} in
+\path{Saari/EqualMassTheorem.lean}), checked by the Lean kernel only.
+Its supporting modules are as follows:
 \begin{itemize}
 \item \path{Saari/Definitions.lean} formalizes local $(a,b)$ and
   complete global-time ($\mathbb{R}$) collision-free planar Newtonian
@@ -31942,9 +31944,11 @@ in-kernel single-shot automation non-triviality gate in
   \texttt{saari\_uniform\_jet\_cutoff\_of\_binyamini17}) to normalized
   ($G=1$, $I=1$, $c=0$) typed hypothesis structures
   (\texttt{EqualMassPositiveDimClosure} and
-  \texttt{FourBodyPositiveDimClosure}) packaging the remaining
+  \texttt{FourBodyPositiveDimClosure}) packaging the
   positive-dimension ($d \in \{1,2,3\}$) exclusions proved in this
-  manuscript.
+  manuscript; the equal-mass structure is proved in Lean
+  (\texttt{equalMassPositiveDimClosure}), and the general-mass
+  structure remains a hypothesis.
 \end{itemize}
 Thus the Euclidean-to-complex equivalence, the analytical mechanics,
 similarity reductions, central-configuration and $J=K$ rigidity theorems,
@@ -31953,7 +31957,8 @@ rigidity ($d \le 0$) and global collinear rigidity for all $n\ge2$ and
 all positive masses, end-to-end equal-mass square rigidity, the
 $17$-variable degree-$\le 5$ polynomial jet lift, and the algebraic,
 symplectic, and local obstruction lemmas listed above are proved
-unconditionally in Lean~4, while the global positive-dimension closure
+unconditionally in Lean~4, as is the complete theorem for four equal
+masses, while for unequal masses the global positive-dimension closure
 ($d\in\{1,2,3\}$) and general $17$-variable Binyamini multiplicity
 estimate remain prose and computational-certificate arguments awaiting
 full formalization and independent human peer review.

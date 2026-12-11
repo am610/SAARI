@@ -1,6 +1,6 @@
 # LaTeX Notes to Add to Ayan’s Original Manuscripts
 
-These LaTeX blocks document the `8,656`-line Lean 4 formalization ([`../lean/`](../lean/README.md)), its exact unconditional-vs-conditional scope, and collaborator/NCSA acknowledgements without Modifying the manuscript files automatically. Raw `.tex` versions are also saved beside this file in [`lean_note_short.tex`](lean_note_short.tex) and [`lean_section_full.tex`](lean_section_full.tex).
+These LaTeX blocks document the `157,627`-line Lean 4 formalization ([`../lean/`](../lean/README.md)), its exact unconditional-vs-conditional scope, and collaborator/NCSA acknowledgements without Modifying the manuscript files automatically. Raw `.tex` versions are also saved beside this file in [`lean_note_short.tex`](lean_note_short.tex) and [`lean_section_full.tex`](lean_section_full.tex).
 
 ---
 
@@ -11,11 +11,13 @@ These LaTeX blocks document the `8,656`-line Lean 4 formalization ([`../lean/`](
 \paragraph{Note on Lean~4 formal verification.}
 Alongside the $112$ exact symbolic and interval-arithmetic verification
 scripts in \path{verification/}, this work is accompanied by an
-$8{,}656$-line kernel-verified Lean~4 library (\path{lean/}, built on
-Lean~\texttt{v4.33.1} and Mathlib~\texttt{v4.33.1} with zero
+$157{,}627$-line kernel-verified Lean~4 library (\path{lean/}, built on
+Lean~\texttt{v4.35.0} and Mathlib~\texttt{v4.35.0} with zero
 \texttt{sorry}s and zero custom axioms, reproducible via \texttt{make}
 at \href{https://github.com/am610/SAARI}{\texttt{github.com/am610/SAARI}}).
-Lean~4 unconditionally proves the equivalence between the Euclidean
+For four equal masses Lean~4 proves Saari's conjecture with no
+hypothesis (\texttt{Saari.saari\_planar\_four\_equal\_mass}), checked by
+the Lean kernel only. Lean~4 also unconditionally proves the equivalence between the Euclidean
 ($\mathbb{R}^2$) and complex ($\mathbb{C}$) formulations of Saari's
 conjecture, center-of-mass and unit-gravity reductions, conservation of
 energy and angular momentum, the Lagrange--Jacobi identity, Sundman's
@@ -26,12 +28,13 @@ finite-dimensional algebraic and symplectic lemmas entering dimensions
 $d\in\{1,2,3\}$ (the planar Gram square obstruction, unit-square
 fourth-order velocity rigidity, the $d=2$ connected pairing-divisor
 theorem forcing $m_1=m_2=m_3=m_4$, the equal-mass $d=1$ fourth-order
-pole sign contradiction, and finite-triangle $q=0$ exclusion). The
+pole sign contradiction, and finite-triangle $q=0$ exclusion). For
+unequal masses, the
 remaining global positive-dimension ($d\in\{1,2,3\}$) complex
 algebraic-geometric and computer-assisted exclusions proved in this
 manuscript enter the top-level Lean~4 reduction (\path{Saari/Spine.lean})
-as explicit typed hypotheses (\texttt{EqualMassPositiveDimClosure} and
-\texttt{FourBodyPositiveDimClosure}), providing a machine-checked
+as explicit typed hypotheses (\texttt{FourBodyPositiveDimClosure} and
+\texttt{StratifiedFourBodyPositiveDimClosure}), providing a machine-checked
 boundary between kernel-verified mechanics/algebra and the analytic and
 symbolic-interval proof.
 ```
@@ -46,11 +49,14 @@ symbolic-interval proof.
 
 To complement the $112$ exact symbolic and ball-arithmetic scripts in
 \path{verification/} ($20{,}187$ lines of Python, Singular, and
-FLINT/Arb code), the repository includes an $8{,}656$-line Lean~4
-formalization in \path{lean/} (\texttt{leanprover/lean4:v4.33.1},
-Mathlib~\texttt{v4.33.1}, zero \texttt{sorry}s, zero custom axioms;
-every theorem depends strictly on \texttt{propext},
-\texttt{Classical.choice}, and \texttt{Quot.sound}):
+FLINT/Arb code), the repository includes a $157{,}627$-line Lean~4
+formalization in \path{lean/} (\texttt{leanprover/lean4:v4.35.0},
+Mathlib~\texttt{v4.35.0}, $327$ modules, zero \texttt{sorry}s, zero custom axioms;
+the audited theorems depend only on \texttt{propext},
+\texttt{Classical.choice}, and \texttt{Quot.sound}). For four equal
+masses it proves Saari's conjecture with no hypothesis
+(\texttt{Saari.saari\_planar\_four\_equal\_mass}), checked by the Lean
+kernel only. Its supporting modules include:
 \begin{enumerate}
 \item \emph{Problem specification (\path{Saari/Definitions.lean}):}
   Formalizes collision-free planar Newtonian $n$-body solutions in
@@ -73,9 +79,11 @@ every theorem depends strictly on \texttt{propext},
   Proves conditional top-level reductions from the equal-mass and
   general positive-mass planar four-body conjectures to explicit
   structures (\texttt{EqualMassPositiveDimClosure} and
-  \texttt{FourBodyPositiveDimClosure}) packaging the remaining
+  \texttt{FourBodyPositiveDimClosure}) packaging the
   $d\in\{1,2,3\}$ complex-boundary and computer-algebra exclusions
-  established in this manuscript.
+  established in this manuscript. The equal-mass structure is proved
+  in Lean (\texttt{equalMassPositiveDimClosure}); the general-mass
+  structure remains a hypothesis.
 \end{enumerate}
 
 \paragraph{AI use declaration and acknowledgements.}
@@ -83,8 +91,8 @@ OpenAI Codex contributed to the mathematical exploration, exact symbolic
 and interval-arithmetic verification scripts, and manuscript drafting.
 Google Antigravity performed an independent mathematical and
 computational audit, implemented characteristic-zero resultant
-reconstructions and interval monotonicity checks, and constructed the
-Lean~4 formalization in \path{lean/}. The author thanks Phuong~M.~Cao
+reconstructions and interval monotonicity checks, and constructed the first
+version of the Lean~4 formalization in \path{lean/}. The author thanks Phuong~M.~Cao
 (National Center for Supercomputing Applications, University of Illinois
 Urbana-Champaign) for collaboration on high-performance computational
 auditing and formal verification infrastructure. Computations were

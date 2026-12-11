@@ -3,7 +3,7 @@
 **Date:** December 5, 2026  
 **Protocol Reference:** *AIProver: Agentic Auto-Formalization of Mathematical Research via Certificate-Driven Evolving Harness* (`arXiv:2610.05367`, Sec. 3, Sec. 4.2.1, App. A.4, App. B, App. F)  
 **Toolchain:** `leanprover/lean4:v4.33.1`, Mathlib `v4.33.1`  
-**Snapshot note:** All file, line, and theorem counts below record the suite as audited on this date (`8` Lean files, `6,474` lines, `30` flagship theorems). The current [`../lean/`](../lean/README.md) directory has `10` Lean files, `8,656` lines, and `51` flagship theorems (adding `MassStrata.lean` and `SurfaceAndRankOne.lean`); see [`../lean/README.md`](../lean/README.md) for the current inventory.
+**Snapshot note:** All file, line, and theorem counts below record the suite as audited on this date (`8` Lean files, `6,474` lines, `30` flagship theorems). The current [`../lean/`](../lean/README.md) directory is a larger suite (`327` modules, `157,627` lines, Lean `v4.35.0`, Mathlib `v4.35.0`) that proves the four-equal-mass theorem with no hypothesis (`Saari.saari_planar_four_equal_mass`); the harness was not rerun on it, and its build is not warning-free. See [`../lean/README.md`](../lean/README.md) for the current inventory.
 
 ---
 

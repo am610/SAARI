@@ -229,8 +229,8 @@ replay cannot reach.
 Google Antigravity then audited the proof end to end. It reimplemented
 the polynomial computations independently with the FLINT library and
 reproduced every degree, the exact divisions and the
-coprimality. It also wrote an 8,656-line Lean~4 formalization with no
-unproved steps and no added axioms. The Lean kernel verifies the
+coprimality. It also wrote the first version of a Lean~4 formalization with no
+unproved steps and no added axioms. In that version the Lean kernel verifies the
 conservation laws, similarity reductions, the complete Zariski $d\le0$
 and global collinear cases for arbitrary positive masses, the
 $17$-variable polynomial jet flow, and selected algebraic steps of the
@@ -238,7 +238,7 @@ other cases, including equal-mass square rigidity, the Gram square
 obstruction, $d=2$ seven-point pairing-divisor mass equality, and the
 exclusion of one $d=1$ profile. It also proves that the theorem follows
 \emph{if} the normalized positive-dimensional cases are excluded. Those
-exclusions enter Lean as explicit hypotheses and are not yet formalized. Table~\ref{tab:evidence} summarizes what each layer of
+exclusions entered that version as explicit hypotheses. They have since been proved in Lean: the current formalization (327 modules, 157,627 lines) proves the equal-mass theorem with no hypothesis, checked by the Lean kernel only. Table~\ref{tab:evidence} summarizes what each layer of
 evidence does and does not show.
 
 \begin{table}[t]
@@ -266,9 +266,10 @@ Missing hypotheses on locality, continuation and collision cases were
 found and repaired. &
 Completeness: a review can miss a gap. \\
 Lean~4 kernel &
-Mechanics, $d=0$ rigidity, selected lemmas, and the reduction of the
-theorem to explicit hypotheses. &
-The exclusions for $d=1,2,3$ themselves. \\
+The equal-mass theorem as stated in Lean, with no hypothesis: mechanics,
+$d=0$ rigidity and the exclusions for $d=1,2,3$. &
+Whether the Lean statement matches the intended theorem; no independent
+proof checker was run. \\
 Human expert review & Pending. & \\
 \bottomrule
 \end{tabular}
@@ -302,7 +303,7 @@ revision \texttt{81037c5} documents the velocity elimination,
 \texttt{0943aa7} the model review and ensuing clarifications. % CHECK 2
 The replay used Python~3.12, SymPy~1.14, python-flint~0.9.0, NumPy~1.26.4
 and Singular~4.4.1; the formalization used Lean~4 and Mathlib
-(both \texttt{v4.33.1}). The tests and extended replay were recorded in
+(both \texttt{v4.35.0}). The tests and extended replay were recorded in
 Slurm job 61984886 and repeated independently with the finite-triangle
 and Lean checks.
 

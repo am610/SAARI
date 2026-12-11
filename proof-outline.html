@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Saari’s Conjecture for Four Bodies · Proof Outline</title>
-<meta name="description" content="Interactive proof outline, 8-pillar proof tree, dependency DAG, informal blueprint, and 8,656-line Lean 4 formalization for the planar four-body Saari conjecture.">
+<meta name="description" content="Interactive proof outline, 8-pillar proof tree, dependency DAG, informal blueprint, and 157,627-line Lean 4 formalization for the planar four-body Saari conjecture.">
 <link rel="preload" as="font" type="font/woff2" href="fonts/TeXGyreHeros-Regular.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="fonts/TeXGyreHeros-Bold.woff2" crossorigin>
 <link rel="stylesheet" href="fonts/stylesheet.css">
@@ -454,9 +454,9 @@ html.embed .side { height: 100%; max-height: none; }
         </p>
         <div class="stmt">Let m₁, m₂, m₃, m₄ &gt; 0 be four Newtonian point masses moving without collision in the Euclidean plane ℝ² with center of mass c(t) and polar moment of inertia I(t) = ∑ᵢ mᵢ ‖qᵢ(t) − c(t)‖². If I(t) is constant, then qᵢ(t) − c(t) = R(ω t)(qᵢ(0) − c(0)) for a fixed nonzero frequency ω ≠ 0 and central configuration q(0). Moreover, there exists a least integer N_* ∈ [14, 2¹⁸ · 81¹⁷] such that I′(t₀) = … = I⁽ᴺ*⁾(t₀) = 0 at a single collision-free instant t₀ already forces relative equilibrium uniformly across all positive masses.</div>
         <div class="note">
-          <h4>Verification Boundary · Lean 4.33.1 Kernel + Symbolic/Arb Certificates</h4>
+          <h4>Verification Boundary · Lean 4.35.0 Kernel + Symbolic/Arb Certificates</h4>
           <p>
-            <strong>Kernel-checked in Lean 4</strong> (<code>8,656</code> lines across 10 files, <code>51</code> flagship theorems, <code>0 sorry</code>): analytical mechanics, similarity and permutation scaling, Sundman and weighted Jensen rigidity, <i>K</i> = <i>I U</i><sup>2</sup> &ge; 54, Hilbert Nullstellensatz <i>d</i> &le; 0 distance rigidity and global collinear rigidity for all <i>n</i> &ge; 2, square trajectory rigidity, 14-vertex <i>d</i> = 2 mass-equality and crossing-mechanics theorems, five-stratum positive-mass classification and <i>d</i> = 1 <i>r</i><sub>4</sub> sign contradiction, 17-variable polynomial jet flow, global &Ropf; gluing, and the <code>Nat.find</code> cutoff reduction (plus a <code>639</code>-line SymLean in-kernel CAS/interval prototype in <code>symlean/</code>). <strong>Manuscript &amp; CAS closure:</strong> <code>FourBodyPositiveDimClosure</code>, <code>StratifiedFourBodyPositiveDimClosure</code>, and <code>FourBodyJetClosure</code> package the remaining <i>d</i> &isin; {1, 2, 3} complex algebraic-geometric and 160-bit FLINT Arb Krawczyk eliminations (<code>31,514</code> TeX lines + <code>144</code> verification scripts).
+            <strong>Kernel-checked in Lean 4</strong> (<code>157,627</code> lines across 327 modules, <code>0 sorry</code>): Saari’s conjecture for four equal masses with no hypothesis (<code>Saari.saari_planar_four_equal_mass</code>, checked by the Lean kernel only); and, for arbitrary positive masses, analytical mechanics, similarity and permutation scaling, Sundman and weighted Jensen rigidity, <i>K</i> = <i>I U</i><sup>2</sup> &ge; 54, Hilbert Nullstellensatz <i>d</i> &le; 0 distance rigidity and global collinear rigidity for all <i>n</i> &ge; 2, square trajectory rigidity, 14-vertex <i>d</i> = 2 mass-equality and crossing-mechanics theorems, five-stratum positive-mass classification and <i>d</i> = 1 <i>r</i><sub>4</sub> sign contradiction, 17-variable polynomial jet flow, global &Ropf; gluing, and the <code>Nat.find</code> cutoff reduction (plus a <code>639</code>-line SymLean in-kernel CAS/interval prototype in <code>symlean/</code>). <strong>Manuscript &amp; CAS closure (unequal masses):</strong> <code>FourBodyPositiveDimClosure</code>, <code>StratifiedFourBodyPositiveDimClosure</code>, and <code>FourBodyJetClosure</code> package the remaining <i>d</i> &isin; {1, 2, 3} complex algebraic-geometric and 160-bit FLINT Arb Krawczyk eliminations (<code>31,514</code> TeX lines + <code>144</code> verification scripts).
           </p>
         </div>
       </div>
@@ -465,7 +465,7 @@ html.embed .side { height: 100%; max-height: none; }
         <h4>Result</h4>
         <dl class="kv">
           <dt>Variant</dt><dd>all masses &gt; 0 (N = 4)</dd>
-          <dt>Lean 4</dt><dd>8,656 lines (0 sorry)</dd>
+          <dt>Lean 4</dt><dd>157,627 lines (0 sorry)</dd>
           <dt>Manuscript</dt><dd>31,514 lines (main.tex)</dd>
           <dt>Verifiers</dt><dd>112 Python/Arb · 32 .sing</dd>
           <dt>Jet cutoff</dt><dd>14 ≤ N_* ≤ 2¹⁸ · 81¹⁷</dd>
@@ -476,7 +476,6 @@ html.embed .side { height: 100%; max-height: none; }
         <a class="btn primary" href="https://arxiv.org/abs/2612.01111" target="_blank" rel="noopener">Paper · arXiv:2612.01111 ↗</a>
         <a class="btn" href="https://hexagonmath.org/2612.00496v2" target="_blank" rel="noopener">Hexagon Math · 2612.00496v2 ↗</a>
         <a class="btn" href="lean/Saari/Spine.lean" download>Download the Lean spine</a>
-        <a class="btn" href="animations/proof_spine_sieve.pdf" download>Spine stratigraphy (PDF) ↓</a>
       </aside>
     </div>
   </div>
@@ -488,7 +487,7 @@ html.embed .side { height: 100%; max-height: none; }
       <span class="mono">Part</span>
       <div class="vtabs" role="tablist" aria-label="Part">
         <button class="vtab" type="button" role="tab" data-part="blueprint" aria-selected="true">Full blueprint (8 pillars · Lean 4 + Manuscript + CAS)</button>
-        <button class="vtab" type="button" role="tab" data-part="lean" aria-selected="false">Lean 4 kernel only (314 declarations · 0 sorry)</button>
+        <button class="vtab" type="button" role="tab" data-part="lean" aria-selected="false">Lean 4 supporting modules (314 declarations · 0 sorry)</button>
       </div>
     </div>
 
@@ -503,7 +502,6 @@ html.embed .side { height: 100%; max-height: none; }
         <span class="mono">manuscript/main.tex</span>
         <span>31,514 lines · 8 proof chapters</span>
         <a href="https://arxiv.org/pdf/2612.01111" target="_blank" rel="noopener">Open arXiv preprint PDF ↗</a>
-        <a href="animations/proof_spine_sieve.pdf" target="_blank" rel="noopener">Open 1-page spine plate (PDF) ↗</a>
       </div>
       <article class="prose" id="informalArticle">
         <h1>THE PLANAR FOUR-BODY SAARI CONJECTURE</h1>
@@ -950,12 +948,12 @@ html.embed .side { height: 100%; max-height: none; }
       combinedLines.push("");
     }
 
-    const modOpts = `<option value="all"${curLeanMod === "all" ? " selected" : ""}>All 10 Lean files (8,656 lines)</option>` +
+    const modOpts = `<option value="all"${curLeanMod === "all" ? " selected" : ""}>All 10 Lean files shown here (root + 9 supporting modules)</option>` +
       mods.map(m => `<option value="${esc(m.file)}"${curLeanMod === m.file ? " selected" : ""}>${esc(m.module)} (${m.lines} lines)</option>`).join("");
     const jumpOpts = [...proofIndex.keys()].filter(k => !k.includes(".") || proofIndex.size < 300).map(k => `<option value="${esc(k)}">${esc(k)}</option>`).join("");
 
     box.innerHTML = `<h4 class="lh">The statement</h4><pre class="lean">${hl(heroStmt, false, "")}</pre>
-      <h4 class="lh">The verified Lean 4 suite <span>8,656 lines · 314 declarations · 0 sorry</span></h4>
+      <h4 class="lh">Supporting modules of the Lean 4 suite <span>8,583 lines · 314 declarations · 0 sorry · full suite 157,627 lines</span></h4>
       <div class="proof-bar">
         <label class="mono" for="modPick">File</label>
         <select id="modPick">${modOpts}</select>
@@ -1608,7 +1606,7 @@ html.embed .side { height: 100%; max-height: none; }
 
     const st = d.stats;
     $("#nDag").textContent = fmt(st.lemmas) + " lemmas";
-    $("#dLoc").textContent = part === "lean" ? "8,656" : "~40.2K";
+    $("#dLoc").textContent = part === "lean" ? "8,583" : "~40.2K";
     $("#dLocL").textContent = part === "lean" ? "lines of Lean 4" : "lines of TeX & Lean";
     $("#xstats").innerHTML = `<span><b>${fmt(st.lemmas)}</b> lemmas</span><span><b>${fmt(st.leaves)}</b> closed directly</span><span><b>${fmt(st.shared)}</b> shared</span><span><b>${fmt(st.lean)}</b> verified in Lean</span><span>max depth <b>${st.depth}</b></span><span><b>${fmt(st.lines)}</b> source lines</span>`;
     bp.relayout(false);

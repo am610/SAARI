@@ -272,7 +272,7 @@ def main() -> None:
         sdraw.text((54, ty), ln, fill=(255, 255, 255), font=f_title)
         ty += 52
     ty += 18
-    for ln in ["All positive planar masses  ·  144 CAS & Arb verifiers", "8,656 lines of Lean 4 (0 sorry)  ·  arXiv:2612.01111"]:
+    for ln in ["All positive planar masses  ·  144 CAS & Arb verifiers", "157,627 lines of Lean 4 (0 sorry)  ·  arXiv:2612.01111"]:
         sdraw.text((54, ty), ln, fill=(205, 218, 236), font=f_sub)
         ty += 30
 

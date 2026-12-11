@@ -95,7 +95,7 @@
     <text class="tick" x="652" y="527">144 CAS + Arb</text>
 
     <text class="tick-bold" x="798" y="510">Lean 4 + SymLean</text>
-    <text class="tick" x="798" y="527">8,656 L + 639 L</text>
+    <text class="tick" x="798" y="527">157,627 L + 639 L</text>
 
     <text class="tick-bold" x="908" y="510">100% Lean</text>
     <text class="tick" x="908" y="527">(next goal)</text>
@@ -144,7 +144,7 @@
   <circle cx="798" cy="186" r="10.5" fill="#1d5bbf" stroke="#ffffff" stroke-width="2.5"/>
   <text class="pt-ours" x="772" y="148" text-anchor="end">Mitra &amp; Cao (Dec. 2026, this work)</text>
   <text class="pt-ours-sub" x="772" y="166" text-anchor="end">Planar N = 4, all mᵢ &gt; 0 + jet cutoff</text>
-  <text class="pt-sub" x="772" y="184" text-anchor="end">8,656 L Lean 4 · 639 L SymLean · 144 CAS/Arb</text>
+  <text class="pt-sub" x="772" y="184" text-anchor="end">157,627 L Lean 4 · 639 L SymLean · 144 CAS/Arb</text>
 
   <!-- Small dashed arrow to 100% end-to-end Lean milestone -->
   <line x1="818" y1="186" x2="898" y2="186" stroke="#1d5bbf" stroke-width="1.5" stroke-dasharray="3 3" opacity="0.72" marker-end="url(#arrow-blue)"/>

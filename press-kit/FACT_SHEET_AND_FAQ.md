@@ -13,7 +13,7 @@
 | **Open-source verifier scripts** | **112 scripts** (`20,187` lines of code) | SymPy, FLINT/Arb (160–1,024 bit), Singular (`61/61` unit tests across `10` test suites) |
 | **Largest exact resultant degree** | **Degree `3,412`** over $\mathbb{Q}[A]/(P)$ (`deg 12`) | Reconstructed across `123` split primes (`7,258` CRT bits) + mod-`113` cross-check |
 | **Proof dependency graph** | **`736` nodes · `56` spine sections · `1,186` edges** | Extracted automatically via `animations/extract_proof_graph.py` |
-| **Lean 4 formalization** | **`8,656` lines · `0 sorry` · `0` custom axioms** | `leanprover/lean4:v4.33.1` + Mathlib `v4.33.1` (`lean/`) |
+| **Lean 4 formalization** | **`157,627` lines · `327` modules · `0 sorry` · `0` custom axioms** | `leanprover/lean4:v4.35.0` + Mathlib `v4.35.0` (`lean/`); proves the four-equal-mass theorem with no hypothesis |
 
 ---
 
@@ -54,7 +54,7 @@ For four *equal* masses starting from an equilateral triangle with a fourth mass
 Large language model agents were used as high-throughput mathematical collaborators to explore candidate algebraic eliminations, coordinate systems, and case splits (40% of which turned out to be exploratory dead ends documented openly in the 736-node dependency graph). Crucially, **no computational step relies on trusting an LLM’s prose or floating-point guesswork**:
 - Symbolic eliminations are replayed deterministically in SymPy, FLINT (`fmpz_mpoly` / `nmod_poly`), and Singular over exact number fields.
 - Numerical root exclusions use outward-rounded 160-to-1,024-bit FLINT/Arb interval ball arithmetic (which tracks rigorous mathematical error bounds at every operation).
-- Foundational mechanics, $d = 0$ mutual-distance rigidity for all $n \ge 2$, selected $d = 1, 2, 3$ algebraic obstructions, and the top-level proof reduction are compiled inside the **Lean 4 theorem prover** (`0 sorry`, `0` custom axioms).
+- Foundational mechanics, $d = 0$ mutual-distance rigidity for all $n \ge 2$, selected $d = 1, 2, 3$ algebraic obstructions, and the top-level proof reduction are compiled inside the **Lean 4 theorem prover** (`0 sorry`, `0` custom axioms); the case of four equal masses is proved in Lean 4 in full.
 
 ### 7. Does this have real-world connections to astronomy or spaceflight?
 Yes, in three ways:
@@ -68,4 +68,4 @@ Yes, in three ways:
 
 1. **Spatial & $N \ge 5$ Scope:** This proof settles the **planar ($\mathbb{R}^2$) four-body** problem for all positive masses. The three-dimensional spatial ($\mathbb{R}^3$) four-body constant-scalar-inertia conjecture and the general $N \ge 5$ positive-mass conjecture remain open.
 2. **Peer-Review Status:** Released as an **open-source working preprint** with complete reproducible code certificates; independent human mathematical peer review by a journal is pending.
-3. **Exact Lean 4 Boundary:** Lean 4 (`8,656` lines, `0 sorry`) **unconditionally** verifies the $\mathbb{R}^2 \leftrightarrow \mathbb{C}$ equivalence, conservation laws, $J = K$ rigidity, $K = I U^2 \ge 54$, arbitrary-$n$ $d = 0$ mutual-distance rigidity, and selected $d = 1, 2, 3$ algebraic/symplectic lemmas, while `Saari/Spine.lean` proves a **conditional** top-level reduction modulo explicit structures (`EqualMassPositiveDimClosure` and `FourBodyPositiveDimClosure`) representing the remaining positive-dimension complex-analytic and computer-algebra exclusions proved in the prose manuscript and Python/Singular/Arb verifiers.
+3. **Exact Lean 4 Boundary:** Lean 4 (`157,627` lines, `0 sorry`) **unconditionally** proves Saari's conjecture for four equal masses in the plane (`Saari.saari_planar_four_equal_mass`, checked by the Lean kernel only), together with the $\mathbb{R}^2 \leftrightarrow \mathbb{C}$ equivalence, conservation laws, $J = K$ rigidity, $K = I U^2 \ge 54$, arbitrary-$n$ $d = 0$ mutual-distance rigidity, and selected $d = 1, 2, 3$ algebraic/symplectic lemmas, while for arbitrary positive masses `Saari/Spine.lean` proves a **conditional** top-level reduction modulo explicit structures (`FourBodyPositiveDimClosure` and `StratifiedFourBodyPositiveDimClosure`) representing the remaining positive-dimension complex-analytic and computer-algebra exclusions proved in the prose manuscript and Python/Singular/Arb verifiers.

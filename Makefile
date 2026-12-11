@@ -1,5 +1,4 @@
 # Makefile for kernel-checking the Lean 4 formalization of Saari's conjecture for four equal masses
-# (DRAFT for the release candidate; replaces the repository-root Makefile)
 
 SHELL := /bin/bash
 LEAN_DIR := lean

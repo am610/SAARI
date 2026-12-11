@@ -808,7 +808,7 @@ table.fact-table tr:last-child td { border-bottom: 0; }
     <div class="crumbs">Media &amp; Press Package<span>·</span>NCSA<span>·</span>University of Illinois Urbana-Champaign</div>
     <h1>The Impossible Dance: Proving Saari’s four-body conjecture after 56 years</h1>
     <p class="dek">
-      Downloadable press release, high-resolution researcher portraits, 1080p orbital animations, 300 DPI and vector figures, Lean&nbsp;4 formalization archives, and technical fact-checking documentation for the UIUC / NCSA preprint on Donald G. Saari’s 1969/1970 four-body conjecture.
+      Downloadable press release, high-resolution researcher portraits, 1080p orbital animations, 300 DPI and vector figures, Lean&nbsp;4 formalization sources, and technical fact-checking documentation for the UIUC / NCSA preprint on Donald G. Saari’s 1969/1970 four-body conjecture.
     </p>
     <div class="cta-row">
       <a class="btn btn-primary" href="../index.html">← Back to Main Feature Story</a>
@@ -843,8 +843,8 @@ table.fact-table tr:last-child td { border-bottom: 0; }
         <div class="stat-lbl">112 Python / 160-bit FLINT Arb scripts and 32 Singular Gröbner scripts</div>
       </div>
       <div class="stat-card">
-        <div class="stat-val">8,656 <span>lines</span></div>
-        <div class="stat-lbl">Lean 4.33.1 formalization across 10 files (<code>0 sorry</code>, <code>0</code> custom axioms)</div>
+        <div class="stat-val">157,627 <span>lines</span></div>
+        <div class="stat-lbl">Lean 4.35.0 formalization across 327 modules (<code>0 sorry</code>, <code>0</code> custom axioms)</div>
       </div>
     </div>
 
@@ -858,7 +858,7 @@ table.fact-table tr:last-child td { border-bottom: 0; }
           Posed by mathematician Donald G. Saari in 1969/1970 and settled for three bodies by Richard Moeckel two decades ago, the planar four-body conjecture remained open because moving from three to four bodies doubles the mutual distances from three to six.
         </p>
         <p>
-          In preprints posted to arXiv (<a href="https://arxiv.org/abs/2612.01111">arXiv:2612.01111</a>) and Hexagon Math (<a href="https://hexagonmath.org/2612.00496v2" target="_blank" rel="noopener">2612.00496v2</a>), astrophysicist <strong>Dr. Ayan Mitra</strong> and computer scientist <strong>Dr. Phuong M. Cao</strong> at the National Center for Supercomputing Applications (NCSA) at the University of Illinois Urbana-Champaign present a proposed proof that <strong>every collision-free planar Newtonian four-body motion with constant center-of-mass moment of inertia rotates rigidly as a relative equilibrium, for every positive choice of the four masses</strong>. Pairing human mathematical decomposition with parallel AI proof exploration, 144 symbolic and 160-bit ball-arithmetic verifiers, Google DeepMind’s LEAP proof-DAG architecture, Georgia Tech’s AIProver verification harness, and 8,656 lines of Lean&nbsp;4, the work also establishes a <strong>single-instant derivative cutoff</strong> between <strong>14</strong> and <strong>2<sup>18</sup>&middot;81<sup>17</sup></strong>.
+          In preprints posted to arXiv (<a href="https://arxiv.org/abs/2612.01111">arXiv:2612.01111</a>) and Hexagon Math (<a href="https://hexagonmath.org/2612.00496v2" target="_blank" rel="noopener">2612.00496v2</a>), astrophysicist <strong>Dr. Ayan Mitra</strong> and computer scientist <strong>Dr. Phuong M. Cao</strong> at the National Center for Supercomputing Applications (NCSA) at the University of Illinois Urbana-Champaign present a proposed proof that <strong>every collision-free planar Newtonian four-body motion with constant center-of-mass moment of inertia rotates rigidly as a relative equilibrium, for every positive choice of the four masses</strong>. Pairing human mathematical decomposition with parallel AI proof exploration, 144 symbolic and 160-bit ball-arithmetic verifiers, Google DeepMind’s LEAP proof-DAG architecture, Georgia Tech’s AIProver verification harness, and 157,627 lines of Lean&nbsp;4, the work also establishes a <strong>single-instant derivative cutoff</strong> between <strong>14</strong> and <strong>2<sup>18</sup>&middot;81<sup>17</sup></strong>.
         </p>
 
         <div class="nasa-quotes">
@@ -1089,7 +1089,6 @@ table.fact-table tr:last-child td { border-bottom: 0; }
             </div>
             <div class="dl-row">
               <a class="btn btn-primary btn-sm" href="../assets/story_figures/human_ai_pipeline.svg" download>Vector SVG</a>
-              <a class="btn btn-sm" href="../animations/proof_spine_sieve.pdf" download>Proof Sieve PDF</a>
             </div>
           </div>
         </div>
@@ -1287,13 +1286,13 @@ table.fact-table tr:last-child td { border-bottom: 0; }
           <tr>
             <th>Unconditional Lean 4 Theorems</th>
             <td>
-              <code>lean/</code> (<code>8,656</code> lines across 10 files in Lean&nbsp;4.33.1, <code>51</code> flagship theorems, <code>0 sorry</code>, <code>0</code> custom axioms, audited by <code>lean/aiprover_harness.py</code>) unconditionally verifies: (1) <b>R</b><sup>2</sup> &harr; <b>C</b> problem equivalence and global <b>R</b> gluing, (2) center-of-mass, similarity, and body-permutation scaling, conservation laws, Sundman’s and weighted Jensen’s inequalities, <em>J = K</em> rigidity, and <em>K = IU<sup>2</sup> &ge; 54</em>, (3) <strong>complete dimension-zero mutual-distance rigidity (<em>d &le; 0</em>) and global collinear rigidity for all <em>n &ge; 2</em> and all positive masses</strong>, and (4) full square trajectory rigidity, the 14-vertex <em>d = 2</em> mass-equality and crossing-mechanics theorems, five-stratum positive-mass classification, the <em>d = 1</em> <em>r</em><sub>4</sub> sign contradiction, finite-triangle cubic-root exclusion, the 17-variable degree-five rotating-frame jet flow, and the uniform cutoff reduction (plus a <code>639</code>-line SymLean in-kernel CAS/interval prototype in <code>symlean/</code> with 29 theorems).
+              <code>lean/</code> (<code>157,627</code> lines across 327 modules in Lean&nbsp;4.35.0, <code>0 sorry</code>, <code>0</code> custom axioms) proves Saari’s conjecture for four equal masses in the plane with no hypothesis (<code>Saari.saari_planar_four_equal_mass</code>; checked by the Lean kernel only) and also unconditionally verifies: (1) <b>R</b><sup>2</sup> &harr; <b>C</b> problem equivalence and global <b>R</b> gluing, (2) center-of-mass, similarity, and body-permutation scaling, conservation laws, Sundman’s and weighted Jensen’s inequalities, <em>J = K</em> rigidity, and <em>K = IU<sup>2</sup> &ge; 54</em>, (3) <strong>complete dimension-zero mutual-distance rigidity (<em>d &le; 0</em>) and global collinear rigidity for all <em>n &ge; 2</em> and all positive masses</strong>, and (4) full square trajectory rigidity, the 14-vertex <em>d = 2</em> mass-equality and crossing-mechanics theorems, five-stratum positive-mass classification, the <em>d = 1</em> <em>r</em><sub>4</sub> sign contradiction, finite-triangle cubic-root exclusion, the 17-variable degree-five rotating-frame jet flow, and the uniform cutoff reduction (plus a <code>639</code>-line SymLean in-kernel CAS/interval prototype in <code>symlean/</code> with 29 theorems).
             </td>
           </tr>
           <tr>
             <th>Conditional Lean 4 Spine</th>
             <td>
-              <code>lean/Saari/Spine.lean</code> proves the top-level implication from explicit hypothesis structures (<code>FourBodyPositiveDimClosure</code> and <code>FourBodyJetClosure</code>) that package the remaining positive-dimension complex algebraic-geometric and 160-bit ball-arithmetic exclusions established in <code>manuscript/main.tex</code> and <code>verification/</code>.
+              For arbitrary positive masses, <code>lean/Saari/Spine.lean</code> proves the top-level implication from explicit hypothesis structures (<code>FourBodyPositiveDimClosure</code> and <code>FourBodyJetClosure</code>) that package the remaining positive-dimension complex algebraic-geometric and 160-bit ball-arithmetic exclusions established in <code>manuscript/main.tex</code> and <code>verification/</code>.
             </td>
           </tr>
         </tbody>

@@ -8,7 +8,11 @@ Design constraints:
   radial halos, or dark space backgrounds — cannot be mistaken for stars/planets).
 - Reads real node/edge/line-count data directly from animations/proof_graph.json
   and verification/*.py.
-- Outputs SVG + vector PDF + high-res PNG via rsvg-convert.
+- Writes SVG + vector PDF + high-res PNG via rsvg-convert when run; these outputs are
+  not committed to the repository. The maintained sieve figure is the interactive page
+  animations/saari_proof_sieve.html.
+- The Lean bars model only the supporting modules of lean/Saari (all-masses material);
+  the equal-mass modules of the 157,627-line suite are not drawn.
 """
 
 from __future__ import annotations
@@ -194,13 +198,13 @@ def build_svg() -> str:
 
     lean_modules = [
         {"id": "lean:Definitions.lean", "line_count": 354, "start_line": 1, "engine": "lean"},
-        {"id": "lean:Conservation.lean", "line_count": 1339, "start_line": 2, "engine": "lean"},
+        {"id": "lean:Conservation.lean", "line_count": 1692, "start_line": 2, "engine": "lean"},
         {"id": "lean:DimensionZero.lean", "line_count": 417, "start_line": 3, "engine": "lean"},
         {"id": "lean:AlgebraicPillars_d3", "line_count": 155, "start_line": 4, "engine": "lean"},
         {"id": "lean:AlgebraicPillars_d2", "line_count": 450, "start_line": 5, "engine": "lean"},
         {"id": "lean:AlgebraicPillars_d1", "line_count": 570, "start_line": 6, "engine": "lean"},
         {"id": "lean:AlgebraicPillars_sq", "line_count": 403, "start_line": 7, "engine": "lean"},
-        {"id": "lean:Spine.lean", "line_count": 643, "start_line": 8, "engine": "lean"},
+        {"id": "lean:Spine.lean", "line_count": 1269, "start_line": 8, "engine": "lean"},
     ]
     track_nodes["intake"].extend(lean_modules[:2])
     track_nodes["d3"].append(lean_modules[3])
@@ -276,7 +280,7 @@ def build_svg() -> str:
     svg.append(
         f'  <text x="48" y="81" font-size="12.2" fill="{INK_MUTED}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">'
         f'MACRO FLOW: Zariski dimension trap d ∈ {{3, 2, 1, 0}} &amp; mass-stratum elimination  │  '
-        f'MICRO BARCODE: 736 nodes · 31,464 TeX lines · 112 Py/Arb · 32 Singular · 8,656 Lean 4 lines'
+        f'MICRO BARCODE: 736 nodes · 31,464 TeX lines · 112 Py/Arb · 32 Singular · 157,627 Lean 4 lines'
         f'</text>'
     )
     svg.append(
@@ -289,7 +293,7 @@ def build_svg() -> str:
     svg.append(f'  <line x1="1624" y1="30" x2="1624" y2="104" stroke="{BORDER}" stroke-width="1.2"/>')
 
     legend_items = [
-        (TEAL_LEAN, "Lean 4 Kernel (8,656L · 0 sorry)", False),
+        (TEAL_LEAN, "Lean 4 Kernel (157,627L · 0 sorry)", False),
         (NAVY_SPINE, "Core Spine Section (56)", False),
         (SLATE_LEMMA, "Supporting TeX Block (536)", False),
         (AMBER_CAS, "Singular / Resultant CAS (106)", False),
@@ -778,7 +782,7 @@ def build_svg() -> str:
     stack_stats = [
         ("31,464", "Manuscript TeX lines (main.tex)", NAVY_SPINE),
         ("736 / 1,186", "Extracted proof nodes / ref edges", SLATE_LEMMA),
-        ("8,656", "Lean 4 lines (0 sorry · 0 custom axioms)", TEAL_LEAN),
+        ("157,627", "Lean 4 lines (0 sorry · 0 custom axioms)", TEAL_LEAN),
         ("20,187", "Python symbolic & test suite lines (112 files)", AMBER_CAS),
         ("32 + CRT", "Singular Gröbner (.sing) + char-0 resultants", AMBER_CAS),
         ("160-bit", "FLINT Arb Krawczyk & ArbJet1 enclosures", CRIMSON_ARB),

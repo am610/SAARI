@@ -2,13 +2,14 @@
 """Build animations/proof_outline_data.js for proof-outline.html.
 
 Produces two complete LEAP-style proof DAGs from 100% real repository artifacts:
-1. `blueprint_dag`: Unified 8-pillar proof DAG uniting all 314 Lean 4 declarations
-   (8,656 lines, 0 sorry) with all 736 manuscript/Python-Arb/Singular nodes from
+1. `blueprint_dag`: Unified 8-pillar proof DAG uniting the 314 Lean 4 declarations of the nine
+   supporting modules of lean/Saari (8,583 lines, 0 sorry; the equal-mass modules of
+   the 157,627-line suite are not included) with all 736 manuscript/Python-Arb/Singular nodes from
    manuscript/main.tex (31,464 lines) and verification/ (144 scripts).
    Every node has a clean snake_case identifier, a concise one-line mathematical
    preview (.prop) for the Weil-conjectures-style Outline tree, a clean Statement
    block, and real source lines for the Side Panel and Full-Code Drawer.
-2. `lean_dag`: Pure kernel-verified Lean 4 DAG (315 nodes, 8,656 lines, 0 sorry)
+2. `lean_dag`: Pure kernel-verified Lean 4 DAG (315 nodes, 8,583 lines, 0 sorry)
    with exact identifier call-graph edges across Saari/*.lean.
 """
 
@@ -353,7 +354,7 @@ def compute_lean_callgraph(decls: list[dict]) -> list[list[int]]:
 
 
 def build_lean_only_dag(decls: list[dict], lean_children: list[list[int]]) -> dict:
-    """Build the pure 315-node Lean 4 kernel DAG organized under clean top-level theorems."""
+    """Build the 315-node Lean 4 kernel DAG of the supporting modules organized under clean top-level theorems."""
     by_name = {d["name"]: i for i, d in enumerate(decls)}
     top_theorems = [
         "saari_planar_four_body_global_of_positive_dim",
@@ -375,7 +376,7 @@ def build_lean_only_dag(decls: list[dict], lean_children: list[list[int]]) -> di
     )
     root_code = (
         root_stmt + " := by\n"
-        "  -- Kernel-verified Lean 4.33.1 suite (8,656 lines · 0 sorry · 0 custom axioms)\n"
+        "  -- Supporting modules of the kernel-verified Lean 4.35.0 suite (8,583 lines · 0 sorry · 0 custom axioms)\n"
         "  have h_global := saari_planar_four_body_global_of_positive_dim hPos\n"
         "  have h_jet    := saari_uniform_jet_cutoff_of_positive_dim hPos hJet\n"
         "  have h_d0     := @sqDistZariskiDim_le_zero_imp_constant_distances\n"
@@ -391,7 +392,7 @@ def build_lean_only_dag(decls: list[dict], lean_children: list[list[int]]) -> di
         "id": "lean:root",
         "name": "saari_lean4_kernel_suite",
         "prop": "SaariConjecturePlanarGlobal 4 ∧ SaariUniformJetCutoffFourBody",
-        "doc": "Complete Lean 4.33.1 formalization suite across Saari/*.lean (8,656 lines, 0 sorry, standard axioms propext, Classical.choice, Quot.sound only).",
+        "doc": "Nine supporting modules (Saari/*.lean, 8,583 lines) of the Lean 4.35.0 formalization suite (157,627 lines in 327 modules; 0 sorry, standard axioms propext, Classical.choice, Quot.sound only). The suite also proves the four-equal-mass theorem Saari.saari_planar_four_equal_mass with no hypothesis; the equal-mass modules are not shown in this DAG.",
         "engine": "lean",
         "decl_kind": "theorem",
         "file": "lean/Saari.lean",
@@ -591,7 +592,7 @@ def build_unified_blueprint_dag(decls: list[dict], lean_children: list[list[int]
     )
     root_code = (
         root_stmt + " := by\n"
-        "  -- Architectural blueprint uniting Lean 4.33.1 (8,656 ln, 0 sorry) + Manuscript/CAS\n"
+        "  -- Architectural blueprint uniting Lean 4.35.0 supporting modules (8,583 ln, 0 sorry) + Manuscript/CAS\n"
         "  have h_trap := mechanics_and_zariski_trap G m q v hSol hI\n"
         "  have h_d3   := no_dim_three_orbit_threefold m q v h_trap\n"
         "  have h_d2   := no_dim_two_orbit_surface m q v h_trap\n"

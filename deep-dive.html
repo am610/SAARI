@@ -970,14 +970,14 @@ figcaption b { color: var(--ink); font-weight: 600; }
       </ul>
     </div>
 
-    <p>The table below records how verification responsibilities split across the standalone <code>lean/</code> library (Lean&nbsp;4.33.1), the in-kernel <code>symlean/</code> certificate prototype (Lean&nbsp;4.36.0 + Caltech’s SymLean and FloatLib), and the external characteristic-zero and 160-bit FLINT Arb scripts in <code>verification/</code>:</p>
+    <p>The table below records how verification responsibilities split across the standalone <code>lean/</code> library (Lean&nbsp;4.35.0; it proves the four-equal-mass theorem <code>Saari.saari_planar_four_equal_mass</code> with no hypothesis, and the table describes its general-mass content), the in-kernel <code>symlean/</code> certificate prototype (Lean&nbsp;4.36.0 + Caltech’s SymLean and FloatLib), and the external characteristic-zero and 160-bit FLINT Arb scripts in <code>verification/</code>:</p>
 
     <div class="compare-wrap">
       <table class="compare-tbl">
         <thead>
           <tr>
             <th>Proof Layer</th>
-            <th>Lean 4.33.1 Kernel (<code>lean/</code>, 51 flagship theorems)</th>
+            <th>Lean 4.35.0 Kernel (<code>lean/</code>, 327 modules)</th>
             <th>SymLean Kernel (<code>symlean/</code>, 29 theorems)</th>
             <th>External CAS &amp; 160-bit Arb (<code>verification/</code>, 144 scripts)</th>
           </tr>
@@ -1100,7 +1100,7 @@ figcaption b { color: var(--ink); font-weight: 600; }
 
     <div class="verify-inline">
       <div class="verify-bar">
-        <span class="verify-bar-label">Terminal Commands · Lean 4.33.1, SymLean (Lean 4.36.0), Python/Singular/Arb &amp; LaTeX</span>
+        <span class="verify-bar-label">Terminal Commands · Lean 4.35.0, SymLean (Lean 4.36.0), Python/Singular/Arb &amp; LaTeX</span>
         <div class="verify-actions">
           <button type="button" class="copy-btn" id="copy-shell-protocol">Copy Commands</button>
           <a class="verify-mini-link" href="https://github.com/am610/SAARI" target="_blank" rel="noopener">GitHub ↗</a>
@@ -1110,8 +1110,8 @@ figcaption b { color: var(--ink); font-weight: 600; }
 git clone https://github.com/am610/SAARI.git
 cd SAARI
 
-# 2. Compile all 10 Lean 4.33.1 modules (8,656 lines, 51 flagship theorems, 0 sorry) + AIProver harness
-make lean-cache &amp;&amp; make lean-verify &amp;&amp; make lean-aiprover
+# 2. Build the 327 Lean 4.35.0 modules (157,627 lines, 0 sorry) and audit axioms; needs hours of CPU and a large-memory machine, see lean/README.md
+make lean-cache &amp;&amp; make lean-verify
 
 # 3. Compile the 4 Caltech SymLean in-kernel CAS &amp; interval modules (639 lines, 29 theorems, Lean 4.36.0)
 (cd symlean &amp;&amp; bash scripts/verify_symlean.sh)

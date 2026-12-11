@@ -9,7 +9,7 @@ theorem saari_planar_four_equal_mass_of_positive_dim (H : EqualMassPositiveDimCl
 theorem saari_planar_four_body_of_positive_dim       (H : FourBodyPositiveDimClosure)  : SaariPlanarFourBody
 ```
 
-**Lean 4 does NOT prove the complex algebraic geometry in the middle of the paper ($d = 3, 2, 1$).** Instead, it performs four concrete, kernel-verified jobs around it (`0 sorry`, `0` custom axioms):
+**For four equal masses the hypothesis is proved in Lean** (`equalMassPositiveDimClosure`), giving `Saari.saari_planar_four_equal_mass : SaariPlanarFourEqualMass` with no hypothesis ([`EqualMassTheorem.lean`](../lean/Saari/EqualMassTheorem.lean); checked by the Lean kernel only). **For arbitrary positive masses Lean 4 does NOT prove the complex algebraic geometry in the middle of the paper ($d = 3, 2, 1$).** Instead, it performs four concrete, kernel-verified jobs around it (`0 sorry`, `0` custom axioms):
 
 1. **Locks down the physical problem statement ([`Definitions.lean`](../lean/Saari/Definitions.lean)):** Formalizes collision-free planar Newtonian $n$-body trajectories in real Euclidean $\mathbb{R}^2$ (`HasDerivAt`) and proves unconditional equivalence with the $\mathbb{C}$ formulation (`saariConjecturePlanar_iff_complex`).
 2. **Proves 100% of classical mechanics, similarity reductions, global collinearity, and the Zariski `d ≤ 0` endgame ([`Conservation.lean`](../lean/Saari/Conservation.lean), [`DimensionZero.lean`](../lean/Saari/DimensionZero.lean), [`Collinear.lean`](../lean/Saari/Collinear.lean), [`Spine.lean`](../lean/Saari/Spine.lean)):** Proves center-of-mass and spatiotemporal-mass similarity reductions (`similarity_reduction`, `sqDistZariskiDim_similarity_eq`), energy & angular momentum conservation, $\ddot{I} = 4T - 2U$, Sundman's inequality $L^2 \le 2IT$, $J = K$ and central-configuration rigidity, $K = IU^2 \ge 54$, **Nullstellensatz Zariski $d \le 0$ mutual-distance rigidity**, and **global persistent-collinearity Saari rigidity (`saari_collinear_global`) for all $n \ge 2$ and all positive masses**.
@@ -27,7 +27,7 @@ theorem saari_planar_four_body_of_positive_dim       (H : FourBodyPositiveDimClo
 ## 2. Three-Tier Novelty Summary
 
 - **Mathematical Novelty (Primary):** Settling the unrestricted planar Newtonian four-body Saari conjecture across all positive masses—and establishing the single-instant uniform finite-derivative cutoff ($14 \le N_* \le 2^{18}\cdot 81^{17}$)—crosses the 20-year barrier beyond three bodies open since Moeckel (2005–2008), and is distinct from the circular restricted $N$-body amended-potential problem (`arXiv:2611.33570`).
-- **Formal-Verification Novelty (Supporting):** Mathlib (`v4.33.1`) has no $N$-body celestial mechanics; [`../lean/`](../lean/README.md) provides a novel `0 sorry` formalization of planar Newtonian $n$-body mechanics, Sundman's inequality, $J = K$ rigidity, $K \ge 54$, arbitrary-$n$ $d = 0$ rigidity, and the $d = 2$ bipartite mass-equality theorem.
+- **Formal-Verification Novelty (Supporting):** Mathlib (`v4.35.0`) has no $N$-body celestial mechanics; [`../lean/`](../lean/README.md) provides a novel `0 sorry` formalization of planar Newtonian $n$-body mechanics, Sundman's inequality, $J = K$ rigidity, $K \ge 54$, arbitrary-$n$ $d = 0$ rigidity, and the $d = 2$ bipartite mass-equality theorem.
 - **Methodological Novelty:** Pairing a frontier mathematical proof with `112` exact symbolic/interval scripts and a `0 sorry` Lean 4 blueprint sets a transparent "glass-box" standard for AI-assisted mathematical physics.
 
 ---
