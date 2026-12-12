@@ -13,7 +13,7 @@ https://github.com/user-attachments/assets/7ea2a574-f1d5-489e-a216-2fd5a0910bd3
 
 | Open since | Manuscript | Verifiers | Lean 4 Core | Proof graph |
 | --- | --- | --- | --- | --- |
-| **56 years** (1969/1970) | **31,514** lines (`manuscript/main.tex`) | **112** Python, Singular & Arb scripts | **157,627** lines, 327 modules (no `sorry`, no custom axioms): four-equal-mass theorem proved | **73** core spine / **744** total nodes |
+| **56 years** (1969/1970) | **32,154** lines (`manuscript/main.tex`) | **112** Python, Singular & Arb scripts | **157,627** lines, 327 modules (no `sorry`, no custom axioms): four-equal-mass theorem proved | **73** core spine / **744** total nodes |
 
 ## The question & 56-year timeline
 
