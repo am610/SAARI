@@ -154,7 +154,7 @@
   <circle cx="908" cy="228" r="16" fill="#1d5bbf" opacity="0.16"/>
   <circle cx="908" cy="228" r="9" fill="#1d5bbf" stroke="#ffffff" stroke-width="2.5"/>
   <text class="pt-ours-sub" x="890" y="224" text-anchor="end">Planar N = 4, equal masses (this work)</text>
-  <text class="pt-sub" x="890" y="241" text-anchor="end">Complete Lean 4 proof · 157,558 L</text>
+  <text class="pt-sub" x="890" y="241" text-anchor="end">Complete Lean 4 proof · 157,559 L</text>
 
   <!-- Clean 2x2 Legend at bottom -->
   <g transform="translate(242, 582)">

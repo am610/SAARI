@@ -571,7 +571,7 @@ The arXiv entry titled [A proof of Saari's conjecture](https://arxiv.org/abs/221
 
 ## Lean 4 formalization, conditional blueprint, and novelty assessment
 
-The repository includes a `157,558`-line Lean 4 library in [`../lean/`](../lean/README.md) (`327` modules, `leanprover/lean4:v4.35.0`, Mathlib `v4.35.0`, compiled and kernel-audited from the repository root via [`make`](../Makefile) with `0 sorry`, `0 admit`, and `0` custom axioms). To keep expectations and refereeing crystal-clear, below is the exact boundary between what Lean 4 proves unconditionally, what it proves conditionally, what remains outside Lean, and where the novelty lies across each layer.
+The repository includes a `157,559`-line Lean 4 library in [`../lean/`](../lean/README.md) (`327` modules, `leanprover/lean4:v4.35.0`, Mathlib `v4.35.0`, compiled and kernel-audited from the repository root via [`make`](../Makefile) with `0 sorry`, `0 admit`, and `0` custom axioms). To keep expectations and refereeing crystal-clear, below is the exact boundary between what Lean 4 proves unconditionally, what it proves conditionally, what remains outside Lean, and where the novelty lies across each layer.
 
 ### What Lean 4 actually does (`../lean/Saari/`)
 

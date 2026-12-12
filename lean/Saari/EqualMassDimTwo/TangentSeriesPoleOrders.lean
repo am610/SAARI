@@ -463,7 +463,7 @@ coordinates of the star centre (the centre of mass is at the origin), `α_i, β_
 of the triangle bodies relative to it; the frame is normalised by `A3 ↦ 1`. -/
 theorem frame_orders {α0 α1 α2 β0 β1 β2 A3 B3 : LaurentSeries F} {a b t : ℤ}
     (hab : a + b ≤ 0) (ht : 0 < t)
-    (e0 : Ex α0 a) (e1 : Ex α1 a) (e2 : Ex α2 a)
+    (e0 : Ex α0 a) (_e1 : Ex α1 a) (_e2 : Ex α2 a)
     (f0 : Ex β0 b) (f1 : Ex β1 b) (f2 : Ex β2 b)
     (d01 : Ex (α0 - α1) (t - b)) (d02 : Ex (α0 - α2) (t - b)) (d12 : Ex (α1 - α2) (t - b))
     (c01 : Ex (β0 - β1) b) (c02 : Ex (β0 - β2) b) (c12 : Ex (β1 - β2) b)

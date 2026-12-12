@@ -13,7 +13,7 @@ https://github.com/user-attachments/assets/7ea2a574-f1d5-489e-a216-2fd5a0910bd3
 
 | Open since | Manuscript | Verifiers | Lean 4 Core | Proof graph |
 | --- | --- | --- | --- | --- |
-| **56 years** (1969/1970) | **32,154** lines (`manuscript/main.tex`) | **112** Python, Singular & Arb scripts | **157,558** lines, 327 modules (no `sorry`, no custom axioms): four-equal-mass theorem proved | **73** core spine / **744** total nodes |
+| **56 years** (1969/1970) | **32,154** lines (`manuscript/main.tex`) | **112** Python, Singular & Arb scripts | **157,559** lines, 327 modules (no `sorry`, no custom axioms): four-equal-mass theorem proved | **73** core spine / **744** total nodes |
 
 ## The question & 56-year timeline
 
@@ -89,7 +89,7 @@ The interactive [**proof dependency graph**](https://saariproject.web.illinois.e
 | [**Project webpage**](https://saariproject.web.illinois.edu/) | Full editorial walkthrough, Donald Saari's 1970 archival card, embedded animation, and interactive proof graph. |
 | [**Media & Press Kit**](press-kit/) | Full press release ([`PRESS_RELEASE.md`](press-kit/PRESS_RELEASE.md)), FAQ, researcher bios & high-res portraits of Dr. Ayan Mitra and Dr. Phuong M. Cao, 1080p videos, vector figures, and [press portal](press-kit/index.html). |
 | [**Manuscripts**](manuscript/) | Full all-mass manuscript, short equal-mass article, combined Overleaf source [`saari_equal_mass.tex`](saari_equal_mass.tex), and supplement. See [build instructions](manuscript/README.md). |
-| [**Lean 4 Formalization**](lean/) | 157,558-line Lean 4 suite (327 modules; Lean `v4.35.0`, Mathlib `v4.35.0`, Apache 2.0) that proves Saari's conjecture for four equal masses in the plane with no hypothesis: `Saari.saari_planar_four_equal_mass : SaariPlanarFourEqualMass`. No `sorry`, `admit`, `native_decide` or `axiom` in the sources; the theorem depends only on `propext`, `Classical.choice`, `Quot.sound`. Checked by the Lean kernel only; a full build takes about 4.4 hours of summed per-module build time (about 2 hours wall-clock on 8 cores) and up to 18 GiB of memory for one module. The suite also contains mechanics, dimension-zero and collinear rigidity, and, for arbitrary positive masses, reductions that are conditional on explicit hypothesis structures (not part of the equal-mass result). See [`lean/README.md`](lean/README.md) and [`lean/STATEMENT_MAP.md`](lean/STATEMENT_MAP.md). |
+| [**Lean 4 Formalization**](lean/) | 157,559-line Lean 4 suite (327 modules; Lean `v4.35.0`, Mathlib `v4.35.0`, Apache 2.0) that proves Saari's conjecture for four equal masses in the plane with no hypothesis: `Saari.saari_planar_four_equal_mass : SaariPlanarFourEqualMass`. No `sorry`, `admit`, `native_decide` or `axiom` in the sources; the theorem depends only on `propext`, `Classical.choice`, `Quot.sound`. Checked by the Lean kernel only; a full build takes about 4.4 hours of summed per-module build time (about 2 hours wall-clock on 8 cores) and up to 18 GiB of memory for one module. The suite also contains mechanics, dimension-zero and collinear rigidity, and, for arbitrary positive masses, reductions that are conditional on explicit hypothesis structures (not part of the equal-mass result). See [`lean/README.md`](lean/README.md) and [`lean/STATEMENT_MAP.md`](lean/STATEMENT_MAP.md). |
 | [**Verification**](verification/) | 112 exact Python, Singular, and Arb checks, input certificates, and [detailed research notes](verification/research-notes.md). |
 | [**Animation source**](animations/) | Rendering scripts, video files, and visualization source. |
 

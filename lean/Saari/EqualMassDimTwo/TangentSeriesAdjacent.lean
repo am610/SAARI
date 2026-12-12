@@ -726,6 +726,7 @@ namespace TangentInertialModel
 
 variable {P : FlowCoeff C F} {m : ℤ} (T : TangentInertialModel P m)
 
+omit [CharZero C] in
 /-- **Order count of Section 4.5** (Section `sec:d2-tangent-adjacent`): two adjacent vanishing lengths `{0,1}` (order
 `n > 0`, large plus component) and `{0,2}` (large minus component), the other four reciprocals
 regular. Then `2m - 3n ≥ 2n` (the force of the other vanishing edge on the large component enters

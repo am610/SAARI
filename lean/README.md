@@ -19,7 +19,7 @@ def SaariPlanarFourEqualMass : Prop :=
 
 Toolchain: `leanprover/lean4:v4.35.0`, Mathlib `v4.35.0`
 (commit `56a005855ea17e0b0958f73ec801ae140b0a1679`).
-Size: 327 modules, 157,558 lines (root module included; the two audit files are not counted).
+Size: 327 modules, 157,559 lines (root module included; the two audit files are not counted).
 
 ## For the paper: what is proved, in one paragraph
 
@@ -97,9 +97,9 @@ made by this release. These modules stay because the equal-mass proof imports th
 | `Saari/EqualMassDimThree.lean` + `Saari/EqualMassDimThree/` | 1 + 19 | 53 + 24,163 | Exclusion of dimension three |
 | `Saari/EqualMassDimOne/` | 174 | 70,502 | Algebraic core of the exclusion of dimension one |
 | `Saari/EqualMassDimOne/Interface/` | 6 | 4,441 | From a trajectory to the algebraic model; `equal_mass_no_dim_one` |
-| `Saari/EqualMassDimTwo.lean` + `Saari/EqualMassDimTwo/` | 1 + 112 | 48 + 45,397 | Exclusion of dimension two |
+| `Saari/EqualMassDimTwo.lean` + `Saari/EqualMassDimTwo/` | 1 + 112 | 48 + 45,398 | Exclusion of dimension two |
 | Supporting modules (below) | 9 | 8,584 | Mechanics, dimension zero, reductions |
-| **Total** | **327** | **157,558** | |
+| **Total** | **327** | **157,559** | |
 
 Not counted: `Saari/Audit.lean` (138 lines) and `Saari/AuditLight.lean` (91 lines), which are not
 imported by the root.
@@ -135,7 +135,7 @@ imported by the root.
 ideal on a subinterval), `Curve` (`exists_dimOneCurveModel`), `Laurent`, `Infinity`
 (a finite place with three zeros), `Triangles`, `NoDimOne` (`equal_mass_no_dim_one`).
 
-### `Saari/EqualMassDimTwo/` (112 modules, 45,397 lines; `namespace Saari.EqualMass`)
+### `Saari/EqualMassDimTwo/` (112 modules, 45,398 lines; `namespace Saari.EqualMass`)
 
 | Modules | Count | Lines | Content |
 |---|---:|---:|---|
@@ -143,7 +143,7 @@ ideal on a subinterval), `Curve` (`exists_dimOneCurveModel`), `Laurent`, `Infini
 | `Trdeg*` | 5 | 1,706 | Transcendence degree of the phase field |
 | `Divisor*`, `Transverse*`, `FlowBox*` | 10 | 3,931 | Divisorial places, transverse divisors, formal flow box |
 | `Tan*` (`TanAlgebra`, `TanOscillator`, `TanPoly`) and `Tangent*` except `TangentSeries*` | 43 | 18,078 | Tangential divisors: coefficient-level exclusions for each limiting collision graph, critical systems |
-| `TangentSeries*` | 47 | 19,506 | Series-level exclusions |
+| `TangentSeries*` | 47 | 19,507 | Series-level exclusions |
 | `Closure`, `Exclusion` | 2 | 456 | `DimTwoClosure.no_dim_two_of_dim_one` |
 
 ### Supporting modules
@@ -187,7 +187,8 @@ Measured on one Linux x86-64 host (56 cores, 125 GB RAM, shared with other jobs)
   module) took 1 h 52 min for the last 307 modules, per-module times adding up to 15,900 s
   (4.4 h), 22,900 s of CPU time.
   The published sources were then rebuilt once more after a source clean-up (finite heartbeat
-  bounds, linter fixes, no `autoImplicit`): all 327 modules, on two cores, one module at a time.
+  bounds, linter fixes, no `autoImplicit`): all 327 modules, on two cores, one module at a time
+  (the last 31, after the final three linter fixes, on one core with one thread: 20 minutes).
   The final `lake build Saari` completed with no errors (9,374 jobs), the purity scan passed, and
   the axiom audit passed for all 90 theorems. On a loaded host, modules can stall while Lean
   page-faults Mathlib's compiled files from disk; reading the `.olean` files once sequentially
@@ -215,11 +216,10 @@ Measured on one Linux x86-64 host (56 cores, 125 GB RAM, shared with other jobs)
 
 ### Warnings
 
-The build is **not** warning-free. Lake prints an advisory for every Mathlib import of every file
-("… designed for use with the module system …"); these are not Lean diagnostics. In addition
-three Lean linter warnings remain: two unused variable names in
-`Saari/EqualMassDimTwo/TangentSeriesPoleOrders.lean` and one unused section variable in
-`Saari/EqualMassDimTwo/TangentSeriesAdjacent.lean`. There are no deprecation warnings.
+The build produces no Lean warnings: no linter warnings and no deprecation warnings. The only
+`warning:` lines in the output of `lake build` are Lake's advisories about Mathlib imports ("…
+designed for use with the module system …", 136 lines); these are not Lean diagnostics and do
+not come from the sources in this directory.
 
 ## `autoImplicit` and heartbeat policy
 

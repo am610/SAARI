@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Saari’s Conjecture for Four Bodies · Proof Outline</title>
-<meta name="description" content="Interactive proof outline, 8-pillar proof tree, dependency DAG, informal blueprint, and 157,558-line Lean 4 formalization for the planar four-body Saari conjecture.">
+<meta name="description" content="Interactive proof outline, 8-pillar proof tree, dependency DAG, informal blueprint, and 157,559-line Lean 4 formalization for the planar four-body Saari conjecture.">
 <link rel="preload" as="font" type="font/woff2" href="fonts/TeXGyreHeros-Regular.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="fonts/TeXGyreHeros-Bold.woff2" crossorigin>
 <link rel="stylesheet" href="fonts/stylesheet.css">
@@ -456,7 +456,7 @@ html.embed .side { height: 100%; max-height: none; }
         <div class="note">
           <h4>Verification Boundary · Lean 4.35.0 Kernel + Symbolic/Arb Certificates</h4>
           <p>
-            <strong>Kernel-checked in Lean 4</strong> (<code>157,558</code> lines across 327 modules, <code>0 sorry</code>): Saari’s conjecture for four equal masses with no hypothesis (<code>Saari.saari_planar_four_equal_mass</code>, checked by the Lean kernel only); and, for arbitrary positive masses, analytical mechanics, similarity and permutation scaling, Sundman and weighted Jensen rigidity, <i>K</i> = <i>I U</i><sup>2</sup> &ge; 54, Hilbert Nullstellensatz <i>d</i> &le; 0 distance rigidity and global collinear rigidity for all <i>n</i> &ge; 2, square trajectory rigidity, 14-vertex <i>d</i> = 2 mass-equality and crossing-mechanics theorems, five-stratum positive-mass classification and <i>d</i> = 1 <i>r</i><sub>4</sub> sign contradiction, 17-variable polynomial jet flow, global &Ropf; gluing, and the <code>Nat.find</code> cutoff reduction. <strong>Manuscript &amp; CAS closure (unequal masses):</strong> <code>FourBodyPositiveDimClosure</code>, <code>StratifiedFourBodyPositiveDimClosure</code>, and <code>FourBodyJetClosure</code> package the remaining <i>d</i> &isin; {1, 2, 3} complex algebraic-geometric and 160-bit FLINT Arb Krawczyk eliminations (<code>32,154</code> TeX lines + <code>144</code> verification scripts).
+            <strong>Kernel-checked in Lean 4</strong> (<code>157,559</code> lines across 327 modules, <code>0 sorry</code>): Saari’s conjecture for four equal masses with no hypothesis (<code>Saari.saari_planar_four_equal_mass</code>, checked by the Lean kernel only); and, for arbitrary positive masses, analytical mechanics, similarity and permutation scaling, Sundman and weighted Jensen rigidity, <i>K</i> = <i>I U</i><sup>2</sup> &ge; 54, Hilbert Nullstellensatz <i>d</i> &le; 0 distance rigidity and global collinear rigidity for all <i>n</i> &ge; 2, square trajectory rigidity, 14-vertex <i>d</i> = 2 mass-equality and crossing-mechanics theorems, five-stratum positive-mass classification and <i>d</i> = 1 <i>r</i><sub>4</sub> sign contradiction, 17-variable polynomial jet flow, global &Ropf; gluing, and the <code>Nat.find</code> cutoff reduction. <strong>Manuscript &amp; CAS closure (unequal masses):</strong> <code>FourBodyPositiveDimClosure</code>, <code>StratifiedFourBodyPositiveDimClosure</code>, and <code>FourBodyJetClosure</code> package the remaining <i>d</i> &isin; {1, 2, 3} complex algebraic-geometric and 160-bit FLINT Arb Krawczyk eliminations (<code>32,154</code> TeX lines + <code>144</code> verification scripts).
           </p>
         </div>
       </div>
@@ -465,7 +465,7 @@ html.embed .side { height: 100%; max-height: none; }
         <h4>Result</h4>
         <dl class="kv">
           <dt>Variant</dt><dd>all masses &gt; 0 (N = 4)</dd>
-          <dt>Lean 4</dt><dd>157,558 lines (0 sorry)</dd>
+          <dt>Lean 4</dt><dd>157,559 lines (0 sorry)</dd>
           <dt>Manuscript</dt><dd>32,154 lines (main.tex)</dd>
           <dt>Verifiers</dt><dd>112 Python/Arb · 32 .sing</dd>
           <dt>Jet cutoff</dt><dd>14 ≤ N_* ≤ 2¹⁸ · 81¹⁷</dd>
@@ -942,7 +942,7 @@ html.embed .side { height: 100%; max-height: none; }
     const jumpOpts = [...proofIndex.keys()].filter(k => !k.includes(".") || proofIndex.size < 300).map(k => `<option value="${esc(k)}">${esc(k)}</option>`).join("");
 
     box.innerHTML = `${heroHTML}
-      <h4 class="lh">Modules of the Lean 4 suite embedded here <span>19,308 lines in 26 files · 647 declarations · 0 sorry · full suite 157,558 lines in 327 modules</span></h4>
+      <h4 class="lh">Modules of the Lean 4 suite embedded here <span>19,308 lines in 26 files · 647 declarations · 0 sorry · full suite 157,559 lines in 327 modules</span></h4>
       <div class="proof-bar">
         <label class="mono" for="modPick">File</label>
         <select id="modPick">${modOpts}</select>
@@ -1617,7 +1617,7 @@ html.embed .side { height: 100%; max-height: none; }
 
     const st = d.stats;
     $("#nDag").textContent = fmt(st.lemmas) + " lemmas";
-    $("#dLoc").textContent = part === "lean" ? "157,558" : "~189.8K";
+    $("#dLoc").textContent = part === "lean" ? "157,559" : "~189.8K";
     $("#dLocL").textContent = part === "lean" ? "lines of Lean 4" : "lines of TeX & Lean";
     $("#xstats").innerHTML = `<span><b>${fmt(st.lemmas)}</b> lemmas</span><span><b>${fmt(st.leaves)}</b> closed directly</span><span><b>${fmt(st.shared)}</b> shared</span><span><b>${fmt(st.lean)}</b> verified in Lean</span><span>max depth <b>${st.depth}</b></span><span><b>${fmt(st.lines)}</b> source lines</span>`;
     bp.relayout(false);
