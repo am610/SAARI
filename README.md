@@ -127,6 +127,6 @@ A full run compiles all 327 modules of [`lean/`](lean/) and then audits the axio
 
 A machine with fewer cores should expect up to the summed time, about 4.5 hours. Heavy modules built at the same time add up in memory, so with less than 64 GB of RAM build them one at a time; see [`lean/README.md`](lean/README.md), "Resource requirements".
 
-**System used for these measurements:** dual-socket Intel Xeon E5-2660 v4 (2 × 14 cores, 56 hardware threads, 2.0 GHz base, 35 MB L3 cache per socket), 125 GB RAM, CentOS Linux 7.9 (kernel 3.10), x86-64; Lean `v4.35.0`, Mathlib `v4.35.0`. The machine was shared with other jobs during the run.
+**System used for these measurements:** dual-socket Intel Xeon E5-2660 v4 (2 × 14 cores, 56 hardware threads, 2.0 GHz base, 35 MB L3 cache per socket), 125 GB RAM, Linux x86-64; Lean `v4.35.0`, Mathlib `v4.35.0`. The machine was shared with other jobs during the run.
 
 For the pinned environment and full test suite, see the [verification guide](verification/README.md).
