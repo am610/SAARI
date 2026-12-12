@@ -6,7 +6,7 @@ set_option maxRecDepth 100000
 
 namespace Saari.EqualMass.RP.GoldenY
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 12800000 in
 theorem gnode23 : okYn 1 (-3) = true := by decide +kernel
 
 end Saari.EqualMass.RP.GoldenY

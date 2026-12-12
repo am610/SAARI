@@ -6,7 +6,7 @@ import Saari.EqualMassDimTwo.DivisorExists
 Interface between `Saari.EqualMassDimTwo.FlowBoxFinite` (which produces `FlowBoxData` from a tangential
 `DivisorialPlace` with residue field of transcendence degree one) and `Saari.EqualMassDimTwo.FlowBoxTaylor`
 (which turns `FlowBoxData` into the embedding `L → K((ξ))((z))` with `X = z^{-m} ∂_ξ`).
-TeX: `saari_equal_mass.tex` Section 4.2, lines 299-347.
+TeX: `saari_equal_mass.tex` Section 4.2, `sec:d2-coefficient-continuation`.
 -/
 
 namespace Saari.EqualMass

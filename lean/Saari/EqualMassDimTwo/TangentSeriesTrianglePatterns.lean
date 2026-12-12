@@ -2,10 +2,10 @@ import Saari.EqualMassDimTwo.Closure
 import Saari.EqualMassDimTwo.TangentSeriesTriangleTrue2
 
 /-!
-# Equal-Mass (`no_dim_two`, D2.7): patterns `A`, `B` in closure form (`0 sorry`)
+# Equal-Mass (`no_dim_two`): patterns `A`, `B` in closure form (`0 sorry`)
 
 `FinitePatternExclusion PatternA` and `FinitePatternExclusion PatternB` (the universal per-pattern
-forms consumed by `DimTwoClosure.no_dim_two_of_split`) from the two NAMED open statements
+forms consumed by `DimTwoClosure.no_dim_two_of_split`) from the two named statements
 
 * `TriangleHigh P`    : TeX Section 4.12, `δ ≥ 0` (`...SeriesTriangle2`);
 * `TrueTriangleFar P` : TeX Section 4.13, `j > ℓ` (`...SeriesTriangleTrue2`);

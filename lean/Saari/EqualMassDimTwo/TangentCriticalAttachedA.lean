@@ -1,7 +1,7 @@
 import Saari.EqualMassDimTwo.TangentCriticalSpec
 
 /-!
-# Equal-Mass (D2.6): order / leading-coefficient calculus in `C((T))` (`0 sorry`)
+# Equal-Mass (`no_dim_two`): order / leading-coefficient calculus in `C((T))` (`0 sorry`)
 
 Helper layer for the exclusion of the critical attached triangle (TeX Section 4.17).
 

@@ -79,8 +79,8 @@ theorem isIntegral_of_isRelPrime_smul {R L : Type*} [CommRing R] [IsDomain R]
     {a b : R} (ha : a ≠ 0) (hb : b ≠ 0) (hab : IsRelPrime a b) {x : L}
     (hax : IsIntegral R (a • x)) (hbx : IsIntegral R (b • x)) : IsIntegral R x := by
   let K := FractionRing R
-  letI : Algebra K L := FractionRing.liftAlgebra R L
-  haveI : IsScalarTower R K L := FractionRing.isScalarTower_liftAlgebra R L
+  let : Algebra K L := FractionRing.liftAlgebra R L
+  have : IsScalarTower R K L := FractionRing.isScalarTower_liftAlgebra R L
   have hα : algebraMap R K a ≠ 0 := (map_ne_zero_iff _ (IsFractionRing.injective R K)).mpr ha
   have hβ : algebraMap R K b ≠ 0 := (map_ne_zero_iff _ (IsFractionRing.injective R K)).mpr hb
   have hsm : ∀ c : R, c • x = algebraMap K L (algebraMap R K c) * x := fun c => by

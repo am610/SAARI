@@ -2,9 +2,9 @@ import Saari.EqualMassDimTwo.TangentTriangle
 import Saari.EqualMassDimTwo.TanPoly
 
 /-!
-# Equal-Mass (`no_dim_two`, D2.6): a triangle with one true coincidence is not tangential (`0 sorry`)
+# Equal-Mass (`no_dim_two`): a triangle with one true coincidence is not tangential (`0 sorry`)
 
-`saari_equal_mass.tex` Section 4.13 (lines 1627-1768), at the level of the leading flow-box
+`saari_equal_mass.tex` Section 4.13 (`sec:d2-tangent-true-triangle`), at the level of the leading flow-box
 coefficients (same style as `Saari.EqualMassDimTwo.TangentDisjoint` and `Saari.EqualMassDimTwo.TangentTriangle`).
 
 Notation of the TeX: `12` is the true pair, the relative separations from body one are
@@ -12,18 +12,18 @@ Notation of the TeX: `12` is the true pair, the relative separations from body o
 `E = A B = h C` (the common leading divided square of `12`, `13`), `T = h B` (minus the divided
 square of `23`), `W = (w, w)`. For `j > 0` the four functions `A, B, C, h` are affine in `ξ`.
 
-* `no_log_derivative_balance` (`0 < j < ℓ`, lines 1693-1696; also the non-square subcase of
-  `j = ℓ`, lines 1701-1703): `4 T' E = 3 T E'` is impossible in degree `≤ 2` with `T` varying.
-* `prop_of_third_derivative_zero` (`j > ℓ`, lines 1709-1716): `(E^{3/2}/√(-T))''' = 0` forces
+* `no_log_derivative_balance` (`0 < j < ℓ`, Section `sec:d2-tangent-true-triangle`; also the non-square subcase of
+  `j = ℓ`, Section `sec:d2-tangent-true-triangle`): `4 T' E = 3 T E'` is impossible in degree `≤ 2` with `T` varying.
+* `prop_of_third_derivative_zero` (`j > ℓ`, Section `sec:d2-tangent-true-triangle`): `(E^{3/2}/√(-T))''' = 0` forces
   `C ∝ B` (hence `A ∝ h`, `E ∝ T`).
-* `true_triangle_exterior` (`j > ℓ`, lines 1718-1768): the two exterior potential comparisons
+* `true_triangle_exterior` (`j > ℓ`, Section `sec:d2-tangent-true-triangle`): the two exterior potential comparisons
   (order `0` and order `e = min (a, 2t)`) are contradictory.
 * `TrueTriangleLeading`, `TrueTriangleLeading.false`, `hB_of_trueTriangleLeading`: the cases
   combined, in the exact shape of hypothesis `hB` of `no_complementary_pole`.
 
 NOT covered (must be excluded by the supplier of `TrueTriangleLeading`): the critical case
-`δ = a` (`j = 0`, lines 1668-1674, the critical adjacent equations of Section 4.5) and the square
-subcase of `j = ℓ` (lines 1703-1708).
+`δ = a` (`j = 0`, Section `sec:d2-tangent-true-triangle`, the critical adjacent equations of Section 4.5) and the square
+subcase of `j = ℓ`.
 -/
 
 namespace Saari.EqualMass
@@ -35,7 +35,7 @@ section Poly
 
 variable {C : Type*} [Field C] [CharZero C]
 
-/-- **`4 T' E = 3 T E'` is impossible** (Section 4.13, lines 1693-1696: "the third derivative
+/-- **`4 T' E = 3 T E'` is impossible** (Section 4.13, `sec:d2-tangent-true-triangle`: "the third derivative
 comparison gives `E³ ∝ T⁴`, impossible since `T = h B` varies and its finite root multiplicities
 are one or two"). Degree form: the leading coefficients give `4 deg T = 3 deg E`. -/
 theorem no_log_derivative_balance {E T : C[X]} (hE0 : E ≠ 0) (hE : E.natDegree ≤ 2)
@@ -102,14 +102,14 @@ lemma aeval_xi_ne_zero (P : FlowCoeff C F) {R : C[X]} {y : C} (h : R.eval y ≠ 
   have : R = 0 := P.aeval_xi_injective (by rw [h0, map_zero])
   rw [this] at h; simp at h
 
-/-- **Section 4.13, `j > ℓ`: the exterior potential comparisons** (lines 1718-1768). Here
+/-- **Section 4.13, `j > ℓ`: the exterior potential comparisons** (Section `sec:d2-tangent-true-triangle`). Here
 `h = a ξ + b` varies, `B = a' ξ + b' ≠ 0`, `A = κ h` (so `E = A B = κ T`, `T = h B`), and the
 exterior squares are `w (w - h/3)` for the two bodies of the true pair (`ρ 0`, `ρ 1`) and
 `w (w + 2h/3)` for the third body (`ρ 2`).
 
-* `hreg0` (lines 1718-1729): away from `E T = 0` the order-zero interior coefficient
+* `hreg0` (Section `sec:d2-tangent-true-triangle`): away from `E T = 0` the order-zero interior coefficient
   `U - U_ext` is holomorphic (on some branch).
-* `hrege` (lines 1741-1767): at the target `h = 3w`, if `E T ≠ 0` there and the two true-pair
+* `hrege` (Section `sec:d2-tangent-true-triangle`): at the target `h = 3w`, if `E T ≠ 0` there and the two true-pair
   reciprocals cancel at order zero, the order-`e` interior coefficient is holomorphic; by the
   potential equation it is a nonzero constant multiple of `(w A_e + D B_e) / (D w)^{3/2}`,
   `D = w - h/3`, where `(A_e, B_e) = (εA A, εB B)` are the entries present at order
@@ -292,7 +292,7 @@ lemma exists_poly_of_third_zero (P : FlowCoeff C F) {g : F} (h : P.d (P.d (P.d g
   simp only [map_add, map_mul, map_pow, aeval_C, aeval_X]
   rw [hc]; ring
 
-/-- **Section 4.13, `j > ℓ`** (lines 1709-1716). With `E = h C`, `T = h B` (affine factors,
+/-- **Section 4.13, `j > ℓ`** (Section `sec:d2-tangent-true-triangle`). With `E = h C`, `T = h B` (affine factors,
 `ε² = E`, `σ² = -T`), `(E^{3/2}/√(-T))''' = 0` puts `E`, `T` in one square class, and then
 `C ∝ B`. -/
 theorem prop_of_third_derivative_zero (P : FlowCoeff C F) {a b a' b' aC bC : C}
@@ -346,7 +346,7 @@ theorem prop_of_third_derivative_zero (P : FlowCoeff C F) {a b a' b' aC bC : C}
     rw [rootMultiplicity_pos hB0, IsRoot.def, eval_aff]
   rw [e1, e2, hmult x]
 
-/-- **Section 4.13, `j > ℓ`** (lines 1709-1768): the square-class step combined with the exterior
+/-- **Section 4.13, `j > ℓ`** (Section `sec:d2-tangent-true-triangle`): the square-class step combined with the exterior
 comparisons. `A = aA ξ + bA`, `B = a' ξ + b'`, `C = aC ξ + bC`, `h = a ξ + b` (varying),
 `E = A B = h C`, `T = h B`. See `true_triangle_exterior` for `hreg0`, `hrege`. -/
 theorem true_triangle_large_j (P : FlowCoeff C F) {w a b a' b' aA bA aC bC : C} (hw : w ≠ 0)

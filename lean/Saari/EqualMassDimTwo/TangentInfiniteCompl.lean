@@ -1,9 +1,9 @@
 import Saari.EqualMassDimTwo.TangentDisjoint
 
 /-!
-# Equal-Mass (`no_dim_two`, D2.6): four maximal poles with complementary zeros (`0 sorry`)
+# Equal-Mass (`no_dim_two`): four maximal poles with complementary zeros (`0 sorry`)
 
-`saari_equal_mass.tex` Section 4.7 (lines 923-1066), at the level of the leading flow-box
+`saari_equal_mass.tex` Section 4.7 (`sec:d2-tangent-four-poles`), at the level of the leading flow-box
 coefficients, in the style of `Saari.EqualMassDimTwo.TangentDisjoint` (Section 4.3).  Notation of the TeX:
 `h, k` the leading large components of the two binaries, `B = β²` the common divided squared length,
 `B/h`, `B/k` the divided small components, `δ = 2m - 3s`, `U` the potential.
@@ -15,13 +15,13 @@ coefficients, in the style of `Saari.EqualMassDimTwo.TangentDisjoint` (Section 4
   factor and opposite coefficients).
 * `sqrt_cube_third`: `8 β³ (β³)''' = -3 B'³ + 18 B B' B'' + 12 B² B'''` for `B = β²`.
 * `dd_sq_eq_zero_of_third`: the order-`s` potential identity `(U β³)''' = λ β⁻³ B'` with `U ≠ 0` and
-  `B''' = 0` forces `B'' = 0` (lines 1026-1035: "the quadratic coefficient forces `B` affine").
+  `B''' = 0` forces `B'' = 0` (Section `sec:d2-tangent-four-poles`: "the quadratic coefficient forces `B` affine").
 * `four_pole_compl_delta_zero`, `four_pole_compl_delta_small`: `δ = 0` and `0 < δ < s`
-  (lines 1008-1022; these are `disjoint_delta_zero`, `disjoint_delta_small`).
+  (Section `sec:d2-tangent-four-poles`; these are `disjoint_delta_zero`, `disjoint_delta_small`).
 * `four_pole_compl_same_axis`, `four_pole_compl_bounded`: `δ ≥ s` in the two surviving leading
-  configurations (lines 965-986, 1023-1066).
+  configurations (Section `sec:d2-tangent-four-poles`).
 
-The hypothesis `hY` of the last two theorems is the order-`s+n` comparison (lines 1042-1052): at a
+The hypothesis `hY` of the last two theorems is the order-`s+n` comparison (Section `sec:d2-tangent-four-poles`): at a
 finite point `x₀` with `B(x₀) ≠ 0` the first exterior potential coefficient, multiplied by `β³`, has
 a holomorphic third derivative.  It is stated with a `FlowPoint` (valuation) at `x₀`, existentially.
 -/
@@ -78,7 +78,7 @@ theorem FlowPoint.two_simple_poles {P : FlowCoeff C F} {x₀ : C} (pt : FlowPoin
     simp only [e, ite_eq_right hi1, ite_eq_right hi2, ite_true]; norm_num
 
 /-- **Two leading squares with a common vanishing factor and opposite coefficients**
-(Section 4.7, lines 1054-1066). The four exterior squares are `γ σᵢ Sⱼ(ξ)`; `S_{j₀}` has a simple
+(Section 4.7, `sec:d2-tangent-four-poles`). The four exterior squares are `γ σᵢ Sⱼ(ξ)`; `S_{j₀}` has a simple
 zero at `x₀`, the other `Sⱼ` and `B` do not vanish there. -/
 theorem opposite_pair_core (P : FlowCoeff C F) {β : F} {BP : C[X]} {x₀ : C}
     (hβ : β ^ 2 = aeval P.ξ BP) (hB₀ : BP.eval x₀ ≠ 0) (γ : C)
@@ -191,12 +191,11 @@ lemma dd_eq_zero_of_cubic (D : Derivation C F F) {B u l : F} (hdu : D u = 0) (hd
     have h := congrArg D E2
     simp only [D.leibniz, D.leibniz_pow, smul_eq_mul, nsmul_eq_mul, hdu, 
       hB3, d36, mul_zero, add_zero, zero_add, map_zero] at h
-    push_cast at h
     linear_combination h
   have := (mul_eq_zero.mp E3).resolve_left (mul_ne_zero h36 hu0)
   exact pow_eq_zero_iff (three_ne_zero) |>.mp this
 
-/-- **`B` is affine** (Section 4.7, lines 1026-1035). The order-`s` comparison
+/-- **`B` is affine** (Section 4.7, `sec:d2-tangent-four-poles`). The order-`s` comparison
 `(U β³)''' = λ β⁻³ B'` (`λ = 2` if `δ = s`, `λ = 0` if `δ > s`), with `U ≠ 0` and `B = β²` of degree
 at most two (`B''' = 0`), forces `B'' = 0`. -/
 theorem dd_sq_eq_zero_of_third (D : Derivation C F F) {β : F} (hβ0 : β ≠ 0)
@@ -222,7 +221,7 @@ theorem dd_sq_eq_zero_of_third (D : Derivation C F F) {β : F} (hβ0 : β ≠ 0)
 
 /-! ## `δ = 0` and `0 < δ < s` -/
 
-/-- **Section 4.7, `δ = 0`** (lines 1008-1019): constant `B` and oscillators with opposite
+/-- **Section 4.7, `δ = 0`** (Section `sec:d2-tangent-four-poles`): constant `B` and oscillators with opposite
 multipliers, `k` algebraic over `C(h)`. This is `disjoint_delta_zero`. -/
 theorem four_pole_compl_delta_zero (P : FlowCoeff C F) {h k β A : F} (hh0 : h ≠ 0) (hk0 : k ≠ 0)
     (hβ0 : β ≠ 0) (hB : P.d (β ^ 2) = 0)
@@ -232,7 +231,7 @@ theorem four_pole_compl_delta_zero (P : FlowCoeff C F) {h k β A : F} (hh0 : h �
     (halg : IsAlgebraic (IntermediateField.adjoin C {h}) k) : False :=
   disjoint_delta_zero P hh0 hk0 hβ0 hB hh hp hk hq hvar halg
 
-/-- **Section 4.7, `0 < δ < s`** (lines 1020-1022): constant `B` and affine factors. This is
+/-- **Section 4.7, `0 < δ < s`** (Section `sec:d2-tangent-four-poles`): constant `B` and affine factors. This is
 `disjoint_delta_small`. -/
 theorem four_pole_compl_delta_small (D : Derivation C F F) {h k β : F} (hh0 : h ≠ 0) (hk0 : k ≠ 0)
     (hβ0 : β ≠ 0) (hB : D (β ^ 2) = 0)
@@ -296,7 +295,7 @@ theorem affine_quadruple (P : FlowCoeff C F) {h k β : F} (hh0 : h ≠ 0) (hk0 :
   · rw [e4]; exact hder c' d'
 
 /-- **Section 4.7, `δ ≥ s`, both binaries polar in the same circular component**
-(lines 965-971, 1023-1060). All four limiting components `h, k, B/h, B/k` are affine in `ξ`, the
+(Section `sec:d2-tangent-four-poles`). All four limiting components `h, k, B/h, B/k` are affine in `ξ`, the
 ratio `h/k` varies (curve in the projective distance image), the four leading crossing squares are
 `γ σᵢ (h + σⱼ k)`, the order-`s` potential comparison is `(U β³)''' = λ β⁻³ B'` with `U ≠ 0`, and at
 finite points with `B ≠ 0` the order-`s+n` comparison is holomorphic (`hY`). Impossible. -/
@@ -409,7 +408,7 @@ theorem four_pole_compl_same_axis (P : FlowCoeff C F) {h k β : F} (hh0 : h ≠ 
         rw [map_div₀, ← p_c, ← q_c]; field_simp
       rw [this]; exact P.d_algebraMap _
 
-/-- **Section 4.7, `δ ≥ s`, a polar binary with a bounded companion** (lines 972-976, 1061-1066).
+/-- **Section 4.7, `δ ≥ s`, a polar binary with a bounded companion** (Section `sec:d2-tangent-four-poles`).
 `h` is the leading polar component of one binary, `k` the finite leading component of the other in
 the opposite circular axis; `k` varies, the four leading crossing squares are
 `γ σᵢ h (1 + σⱼ k/2)`. At one of the points `k = ±2` (where `B, h ≠ 0`) two crossing squares

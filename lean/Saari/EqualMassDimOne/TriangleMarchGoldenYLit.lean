@@ -2,7 +2,7 @@ import Saari.EqualMassDimOne.TriangleMarchGoldenYFast
 import Saari.EqualMassDimOne.TriangleMarchCompile
 
 /-!
-# Equal-Mass: [degree-2, scale-1 copy for the golden profile; machine-generated] verified strict handler for packed literals in a node run (`0 sorry`)
+# Equal-Mass: [degree-2, scale-1 copy for the golden profile; produced mechanically, checked by the kernel] verified strict handler for packed literals in a node run (`0 sorry`)
 
 A packed literal `pl` (`RP.PLit`: offset-binary rows, the encoding of `RP.unpackLit`) is evaluated
 at a node `(h0, w0)` WITHOUT unpacking it to lists: every row is turned into its Kronecker value

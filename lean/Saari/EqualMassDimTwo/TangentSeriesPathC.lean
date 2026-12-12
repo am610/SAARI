@@ -1,9 +1,9 @@
 import Saari.EqualMassDimTwo.TangentSeriesPathB
 
 /-!
-# Equal-Mass (`no_dim_two`, D2.6): series level of Section 4.14, adjacent maxima and the reduction (`0 sorry`)
+# Equal-Mass (`no_dim_two`): series level of Section 4.14, adjacent maxima and the reduction (`0 sorry`)
 
-`saari_equal_mass.tex` lines 1792-1826 and the assembly of Section 4.14:
+`saari_equal_mass.tex` Section `sec:d2-tangent-path` and the assembly of Section 4.14:
 
 * `PathCore.adj_case` (middle edge and the end edge `{0,1}` maximal): `δ ≥ 2s`; `δ = 2s` gives the
   critical disjunct of `AdjacentLeading`; `j = δ - 2s > 0` with `j < ℓ`, `j = ℓ`, `j > ℓ` gives the
@@ -27,7 +27,7 @@ local notation "ofPS" => HahnSeries.ofPowerSeries ℤ F
 local notation "ev" => PowerSeries.constantCoeff (R := F)
 local notation "z" => (PowerSeries.X : PowerSeries F)
 
-/-- **Middle edge and the end edge `{0,1}` maximal, `{2,3}` of smaller order** (TeX 1792-1826):
+/-- **Middle edge and the end edge `{0,1}` maximal, `{2,3}` of smaller order** (TeX Section `sec:d2-tangent-path`):
 `s0 = s1 = t + ℓ`, `s5 = t`, `ℓ > 0`. -/
 theorem PathCore.adj_case {P : FlowCoeff C F} {t ℓ δ : ℕ} (hℓ : 0 < ℓ)
     (K : PathCore P (t + ℓ) (t + ℓ) t δ δ (δ + 3 * ℓ))

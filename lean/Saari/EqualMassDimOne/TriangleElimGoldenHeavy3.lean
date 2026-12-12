@@ -1,6 +1,6 @@
 import Saari.EqualMassDimOne.TriangleElimGoldenData
 
-/-! # Equal-Mass, item 3: golden profile, kernel checks for `G_3` (generated) -/
+/-! # Equal-Mass, dimension one: golden profile, kernel checks for `G_3` (module produced mechanically) -/
 
 namespace Saari.EqualMass
 namespace Elim

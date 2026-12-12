@@ -1,15 +1,15 @@
 import Saari.EqualMassDimTwo.TangentSeriesPoleOrders
 
 /-!
-# Equal-Mass (`no_dim_two`, D2.6): four maximal poles with adjacent zeros, order
-analysis (TeX Section 4.8, lines 1070-1095) (`0 sorry`)
+# Equal-Mass (`no_dim_two`): four maximal poles with adjacent zeros, order
+analysis (TeX Section 4.8, `sec:d2-tangent-four-adjacent`) (`0 sorry`)
 
 Pure Laurent-series statements (any coefficient field), bodies `0,1,2,3`, zero edges `{0,1}`,
 `{0,2}`, the other four edges with poles of order `n`, frame normalised on the polar edge `{1,2}`.
 
 * `fourAdj_frame`: common zero order `s`, opposite nontrue zeros, orders `2s + n` of the small
   components, holomorphic rescaled coordinates, nonzero leading position of body `3`;
-* `rot_regular`: the Newton-equation argument of lines 1086-1095: the scaled rotation rate of the
+* `rot_regular`: the Newton-equation argument of Section `sec:d2-tangent-four-adjacent`: the scaled rotation rate of the
   frame is regular and `3s ≤ 2m`.
 -/
 
@@ -83,7 +83,7 @@ theorem int_stage1 {a0 b0 a1 b1 n s : ℤ} (hn : 0 < n) (hs : 0 < s)
       (a0 = 2 * s + n ∧ b0 = -n ∧ a1 = -n ∧ b1 = 2 * s + n) := by
   omega
 
-theorem int_stage2 {a2 b2 a4 b4 a5 b5 a0 a1 b0 b1 n : ℤ} (hn : 0 < n)
+theorem int_stage2 {a2 b2 a4 b4 a5 b5 a0 a1 b0 b1 n : ℤ} (_hn : 0 < n)
     (c2 : a2 + b2 = -(2 * n)) (c4 : a4 + b4 = -(2 * n)) (c5 : a5 + b5 = -(2 * n))
     (ga0 : -n ≤ a0) (ga1 : -n ≤ a1) (hb : b0 = -n ∨ b1 = -n)
     (tA4 : (a2 ≤ a4 ∨ a0 ≤ a4) ∧ (a4 ≤ a2 ∨ a0 ≤ a2) ∧ (a2 ≤ a0 ∨ a4 ≤ a0))
@@ -111,7 +111,7 @@ def FourAdjType (A B : Fin 4 → LaurentSeries F) (s n : ℕ) : Prop :=
 variable [CharZero F]
 
 set_option maxHeartbeats 1600000 in
-/-- **Frame of a maximal pole edge** (TeX lines 1070-1084). -/
+/-- **Frame of a maximal pole edge** (TeX Section `sec:d2-tangent-four-adjacent`). -/
 theorem fourAdj_frame {A B : Fin 4 → LaurentSeries F} {ρ : Fin 6 → LaurentSeries F} {n : ℕ}
     {s0 s1 : ℤ} (hn : 0 < n)
     (hA : ∑ i, A i = 0) (hB : ∑ i, B i = 0) (hI : ∑ i, A i * B i = 1)
@@ -247,7 +247,7 @@ section Rot
 variable {F : Type*} [Field F] [CharZero F] {C : Type*} [Field C] [Algebra C F]
 
 set_option maxHeartbeats 1600000 in
-/-- **Regularity of the rotation rate** (TeX lines 1086-1095). `w` is the scaled rotation rate of
+/-- **Regularity of the rotation rate** (TeX Section `sec:d2-tangent-four-adjacent`). `w` is the scaled rotation rate of
 a frame with columns `A, B` (`w = 0` for inertial coordinates). -/
 theorem rot_regular (d : Derivation C F F) {A B : Fin 4 → LaurentSeries F}
     {ρ : Fin 6 → LaurentSeries F} {w : LaurentSeries F} {m : ℤ} {s n : ℕ} (hs : 0 < s)

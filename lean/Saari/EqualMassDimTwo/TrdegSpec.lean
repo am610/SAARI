@@ -5,7 +5,7 @@ import Saari.EqualMassDimTwo.DivisorModel
 
 Shared definitions for `Saari.EqualMassDimTwo.TrdegAlg` (line-potential rigidity), `Saari.EqualMassDimTwo.TrdegVel`
 (velocities are algebraic over the shape field) and `Saari.EqualMassDimTwo.Trdeg` (`trdeg ℂ(x) = 2`).
-TeX: `saari_equal_mass.tex` lines 106-118 and 2630-2699 (projective velocity fibre is finite).
+TeX: `saari_equal_mass.tex` Sections "Setup and dimension reduction", `sec:generic-shape-exclusion` (projective velocity fibre is finite).
 -/
 
 open scoped BigOperators

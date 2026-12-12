@@ -3,9 +3,9 @@ import Saari.EqualMassDimTwo.TangentCriticalSpec
 import Saari.EqualMassDimTwo.TangentAdjacent
 
 /-!
-# Equal-Mass (`no_dim_two`, D2.6): series level of Section 4.14, common core (`0 sorry`)
+# Equal-Mass (`no_dim_two`): series level of Section 4.14, common core (`0 sorry`)
 
-`saari_equal_mass.tex` Section 4.14 (lines 1770-1908): a path of three zero edges. Canonical
+`saari_equal_mass.tex` Section 4.14 (`sec:d2-tangent-path`): a path of three zero edges. Canonical
 labelling (bodies `0..3` = TeX bodies `1..4`): end edges `{0,1}` (edge `0`), `{2,3}` (edge `5`)
 with small plus differences and large minus differences `p = M₁ - M₀`, `k = M₃ - M₂`; middle edge
 `{0,2}` (edge `1`) with small minus difference and large plus difference `h = P₂ - P₀`.
@@ -13,7 +13,7 @@ with small plus differences and large minus differences `p = M₁ - M₀`, `k = 
 * `PathCore`: the divided power-series system (pole orders `s0, s1, s5` of the three zero edges,
   Newton with explicit powers `z^{d_e}`, `d_e + 3 s_e = 2m`);
 * `TangentInertialModel.exists_pathCore_aux`: existence from an inertial model, including
-  `δ = 2m - 3 max(s_e) ≥ 0` (hence `m > 0`, TeX 1781-1785);
+  `δ = 2m - 3 max(s_e) ≥ 0` (hence `m > 0`, TeX Section `sec:d2-tangent-path`);
 * relative Newton equations, the inertia relation `h (k - p) = 2`, the frame facts
   (`h`, `k - p` constant, `p` nonconstant affine), and generic third-derivative identities with
   explicit errors.
@@ -327,7 +327,7 @@ theorem inertia : K.h * (K.k - K.p) = 2 := by
   linear_combination 2 * hI - (ev (K.pp 0) + ev (K.pp 2)) * sy
 
 /-- If `h` and `k - p` are constant and the limiting configuration varies, `p` is not constant
-(TeX 1789-1791). -/
+(TeX Section `sec:d2-tangent-path`). -/
 theorem dp_ne_zero (hvar : ¬(∀ i, P.d (ev (K.pp i)) = 0 ∧ P.d (ev (K.qq i)) = 0))
     (dh : P.d K.h = 0) (dkp : P.d (K.k - K.p) = 0) : P.d K.p ≠ 0 := by
   intro dp
@@ -422,7 +422,7 @@ theorem rel_v1 : psD P.d (psD P.d (K.qq 2 - K.qq 0)) =
 
 end PathCore
 
-/-- **Frame of a path** (TeX 1786-1791): `h`, `k - p` affine with `h (k - p) = 2` are nonzero
+/-- **Frame of a path** (TeX Section `sec:d2-tangent-path`): `h`, `k - p` affine with `h (k - p) = 2` are nonzero
 constants. -/
 theorem path_frame (P : FlowCoeff C F) {h p k : F} (hI : h * (k - p) = 2)
     (hh : P.d (P.d h) = 0) (hp : P.d (P.d p) = 0) (hk : P.d (P.d k) = 0) :
@@ -448,7 +448,7 @@ namespace TangentInertialModel
 
 variable {P : FlowCoeff C F} {m : ℤ} (T : TangentInertialModel P m)
 
-/-- **Order bookkeeping of Section 4.14** (TeX 1781-1785): for a path of zero edges with pole
+/-- **Order bookkeeping of Section 4.14** (TeX Section `sec:d2-tangent-path`): for a path of zero edges with pole
 orders `s0, s1, s5` and `s` their maximum, `δ = 2m - 3s ≥ 0` (so `m > 0`) and the divided
 power-series system exists. -/
 theorem exists_pathCore_aux {s0 s1 s5 s t0 t1 t5 : ℕ} (hs0 : 0 < s0) (hs1 : 0 < s1) (hs5 : 0 < s5)

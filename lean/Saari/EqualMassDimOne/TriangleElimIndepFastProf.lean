@@ -2,7 +2,7 @@ import Saari.EqualMassDimOne.TriangleElimIndepFast
 import Saari.EqualMassDimOne.TriangleElimIndepPk
 
 /-!
-# Equal-Mass, item 3: the heavy checks of a profile on packed integers
+# Equal-Mass, dimension one: the heavy checks of a profile on packed integers
 
 `heavyI_of_fast`: the original heavy check `Prof.heavyI` follows from checks that the kernel
 evaluates without list passes:

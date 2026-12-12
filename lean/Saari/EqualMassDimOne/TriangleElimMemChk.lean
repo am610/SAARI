@@ -1,7 +1,7 @@
 import Saari.EqualMassDimOne.TriangleElimMemRes
 
 /-!
-# Equal-Mass, item 3: the heavy checks of a profile with a supplied packed resultant
+# Equal-Mass, dimension one: the heavy checks of a profile with a supplied packed resultant
 
 The fast checks of `Saari.EqualMassDimOne.TriangleElimIndepFastProf` with the packed resultant as an
 argument `V`, so that the kernel evaluates it by `Mem.VN` (one natural number per element) and

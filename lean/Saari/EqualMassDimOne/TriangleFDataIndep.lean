@@ -4,8 +4,8 @@
 
 `F_m(α, u, h, w)`, `u = 9 q`, as primitive polynomials in `(u, h, w)` over `ℤ[α]/(P)`, `P` the independent
 minimal polynomial: `α`-components → `w` → `h` → packed `u`-rows `(count, offset-binary value)` of the
-stated coefficient width (the encoding of `RP.unpackLit` / `Elim.unpackLitE`).  Machine-generated
-data.  No imports: shared by the march link (`TriJet ⇒ F_m = 0`) and the
+stated coefficient width (the encoding of `RP.unpackLit` / `Elim.unpackLitE`).  The data were produced by external
+computer algebra and are checked by the kernel where they are used.  No imports: shared by the march link (`TriJet ⇒ F_m = 0`) and the
 elimination link (`IndepFVanish`), which evaluate these literals at `(α, 9 q, h, w)`.
 -/
 

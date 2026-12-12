@@ -4,7 +4,7 @@ import Saari.EqualMassDimTwo.TangentCriticalPath
 import Saari.EqualMassDimTwo.TangentCriticalPlace
 
 /-!
-# Equal-Mass (`no_dim_two`, D2.6): the path of three zeros, assembled (`0 sorry`)
+# Equal-Mass (`no_dim_two`): the path of three zeros, assembled (`0 sorry`)
 
 Sections 4.14-4.15: series-level reduction (`path_false`) + open cases (`PathAdjacentCrit.false`,
 `PathEndsLog.false`) + critical system (`PathCriticalAlg.false` with `puiseuxSupply`).

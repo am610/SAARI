@@ -2,18 +2,18 @@ import Saari.EqualMassDimTwo.TangentSeriesRelabel
 import Saari.EqualMassDimTwo.TangentAdjacent
 
 /-!
-# Equal-Mass (`no_dim_two`, D2.6): series-level derivation of Section 4.5 (`0 sorry`)
+# Equal-Mass (`no_dim_two`): series-level derivation of Section 4.5 (`0 sorry`)
 
-`saari_equal_mass.tex` Section 4.5 (lines 623-733).  From the inertial Newton system in a tangential
+`saari_equal_mass.tex` Section 4.5 (`sec:d2-tangent-adjacent`).  From the inertial Newton system in a tangential
 flow box (`X = z^{-m} D`) with exactly two adjacent vanishing lengths `{0,1}`, `{0,2}` (opposite
 circular types: `{0,1}` large in the plus component, `{0,2}` large in the minus component) this file
 derives the leading data `AdjacentLeading P` of `Saari.EqualMassDimTwo.TangentAdjacent`:
 
-* the order count `δ = 2m - 3n ≥ 2n` (lines 636-642), `TangentInertialModel.exists_adjacentCore`;
+* the order count `δ = 2m - 3n ≥ 2n` (Section `sec:d2-tangent-adjacent`), `TangentInertialModel.exists_adjacentCore`;
 * affine `h, k, x, y`, inertia `3xy - hy - kx - hk = 4`, the four exterior squares;
 * `j = δ - 2n = 0`: the critical equations `(B/h)'' = k β⁻³`, `(B/k)'' = -h β⁻³` (`μ = 1`);
 * `0 < j < n`: `4 T' β⁻³ - 3 T β⁻⁵ B' = 0` and polynomiality of `U - U_ext` for constant `β`
-  (coefficientwise induction through order `n`, lines 695-709);
+  (coefficientwise induction through order `n`, Section `sec:d2-tangent-adjacent`);
 * `j ≥ n`: `(β³ (U - U_ext))''' = λ (4 T' β⁻³ - 3 T β⁻⁵ B')` with `λ = -1/2` (`j = n`), `0` (`j > n`).
 
 The only remaining input is `hvar`: the limiting relative positions are not all constant.
@@ -151,7 +151,7 @@ omit [CharZero C] in
 /-- Coefficients of a solution of `D² G = z^a W` below order `a` are killed by `d²`; in general
 they are controlled by the earlier coefficients of `W`. -/
 theorem coeff_mem_of_dd (d : Derivation C F F) (R : Subring F) (hint : ∀ f : F, d (d f) ∈ R → f ∈ R)
-    {G W : PowerSeries F} {a : ℕ} (ha : 0 < a) (h : psD d (psD d G) = z ^ a * W) (k : ℕ)
+    {G W : PowerSeries F} {a : ℕ} (_ha : 0 < a) (h : psD d (psD d G) = z ^ a * W) (k : ℕ)
     (hW : ∀ i, i + a ≤ k → PowerSeries.coeff i W ∈ R) : PowerSeries.coeff k G ∈ R := by
   apply hint
   rw [← coeff_psD, ← coeff_psD, h, PowerSeries.coeff_X_pow_mul']
@@ -160,7 +160,7 @@ theorem coeff_mem_of_dd (d : Derivation C F F) (R : Subring F) (hint : ∀ f : F
   · exact R.zero_mem
 
 omit [CharZero C] in
-/-- **Coefficientwise induction of Section 4.5, lines 695-709.** The large components `A, Cc` have
+/-- **Coefficientwise induction of Section 4.5, `sec:d2-tangent-adjacent`.** The large components `A, Cc` have
 coefficients in `R` through order `N`; the divided small components satisfy
 `D² GA = z^j (-(s₁³ Cc) + O(z^{N+1}))`, `D² GC = z^j (-(s₀³ A) + O(z^{N+1}))` with `j > 0`;
 then the divided squared lengths `A·GA`, `Cc·GC` have coefficients in `R` through order `N`. -/
@@ -265,7 +265,7 @@ def adjForce {R : Type*} [CommRing R] (s : Fin 2 → R) (ex : Fin 4 → R) (w : 
 
 /-- **Divided flow-box system for two adjacent nontrue binaries** `{0,1}` (large plus component),
 `{0,2}` (large minus component) of common length order `n`, with `2m = j + 5n`
-(Section 4.5, lines 630-642). -/
+(Section 4.5, `sec:d2-tangent-adjacent`). -/
 structure AdjacentCore (P : FlowCoeff C F) (n j : ℕ) where
   pp : Fin 4 → PowerSeries F
   qq : Fin 4 → PowerSeries F
@@ -289,7 +289,7 @@ structure AdjacentCore (P : FlowCoeff C F) (n j : ℕ) where
 
 omit [CharZero C] [Algebra C F] in
 /-- Limiting algebra of the adjacent configuration: inertia and the four exterior squares
-(Section 4.5, lines 734-740). -/
+(Section 4.5, `sec:d2-tangent-adjacent`). -/
 theorem adj_limit_algebra [CharZero F] {x0 x1 x2 x3 y0 y1 y2 y3 : F}
     (hx : x0 + x1 + x2 + x3 = 0) (hy : y0 + y1 + y2 + y3 = 0)
     (hI : x0 * y0 + x1 * y1 + x2 * y2 + x3 * y3 = 1) (e1 : y1 - y0 = 0) (e2 : x2 - x0 = 0) :
@@ -321,7 +321,7 @@ theorem ev_s1 : ev (K.s 1) = -ev (K.s 0) := by
   linear_combination h
 
 omit [CharZero C] in
-/-- **Division of the two small components** (Section 4.5, lines 632-642): the small components
+/-- **Division of the two small components** (Section 4.5, `sec:d2-tangent-adjacent`): the small components
 `q₁ - q₀`, `p₂ - p₀` are `z^{2n} GA`, `z^{2n} GC`, the large components have accelerations
 `O(z^{j+2n})`, and the divided small components have accelerations `z^j` times the force of the
 other vanishing edge on the large component of that edge, up to `O(z^{2n})`. -/
@@ -726,7 +726,7 @@ namespace TangentInertialModel
 
 variable {P : FlowCoeff C F} {m : ℤ} (T : TangentInertialModel P m)
 
-/-- **Order count of Section 4.5** (lines 630-642): two adjacent vanishing lengths `{0,1}` (order
+/-- **Order count of Section 4.5** (Section `sec:d2-tangent-adjacent`): two adjacent vanishing lengths `{0,1}` (order
 `n > 0`, large plus component) and `{0,2}` (large minus component), the other four reciprocals
 regular. Then `2m - 3n ≥ 2n` (the force of the other vanishing edge on the large component enters
 the small equation at order `δ`, while the small component is divisible by `z^{2n}`), and the

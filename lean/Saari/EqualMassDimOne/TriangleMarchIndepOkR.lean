@@ -1,8 +1,5 @@
 import Saari.EqualMassDimOne.TriangleMarchIndep
 
-set_option autoImplicit true
-set_option relaxedAutoImplicit true
-
 /-!
 # Equal-Mass: the read-back check of the independent march program (`0 sorry`)
 
@@ -19,16 +16,16 @@ open NC
 
 def recsC (its : List (Item MAtom)) (z : List (ℕ × ℕ)) : List TRec := mkRecs dexp 12 intT its z
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 204800000 in
 theorem okR1 : recsOK (lookI (mkIdx prog)) 12 100000 (List.range 12) num dexp
     (marchItems.take 70) (recsC (marchItems.take 70) (zs.take 70)) = true := by decide +kernel
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 204800000 in
 theorem okR2 : recsOK (lookI (mkIdx prog)) 12 100000 (List.range 12) num dexp
     ((marchItems.drop 70).take 60) (recsC ((marchItems.drop 70).take 60) ((zs.drop 70).take 60)) =
       true := by decide +kernel
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 204800000 in
 theorem okR3 : recsOK (lookI (mkIdx prog)) 12 100000 (List.range 12) num dexp
     ((marchItems.drop 70).drop 60) (recsC ((marchItems.drop 70).drop 60) ((zs.drop 70).drop 60)) =
       true := by decide +kernel

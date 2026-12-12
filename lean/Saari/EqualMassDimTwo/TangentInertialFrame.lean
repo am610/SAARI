@@ -2,7 +2,7 @@ import Saari.EqualMassDimTwo.TrdegVel
 import Saari.EqualMassDimOne.Laurent
 
 /-!
-# Equal-Mass (`no_dim_two`, D2.6): circular frame of a surface model (`0 sorry`)
+# Equal-Mass (`no_dim_two`): circular frame of a surface model (`0 sorry`)
 
 `M.D`-level versions of the dimension-one velocity lemmas (`LaurentPhaseArc.vPlus_eq`,
 `Dt_vPlus_eq`, ...), for the derivation of a `DimTwoSurfaceModel`:
@@ -311,7 +311,7 @@ lemma rvelM (hu : uP * uM = 1) (k : Fin 4) :
   simp only [smul_eq_mul, iOm]
   linear_combination pMinus M k * M.D uP * hu
 
-/-- **Angular equation of the reoriented frame** (TeX l.372-376). -/
+/-- **Angular equation of the reoriented frame** (TeX Section `sec:d2-tangent-binaries`). -/
 theorem ang_rel (hu : uP * uM = 1) :
     2 * iOm M uP uM = AX M uP uM + 2 * iC M * algebraMap ℂ M.L (M.L0 : ℂ) := by
   have hA := sum_ang M

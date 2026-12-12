@@ -1,7 +1,7 @@
 import Saari.EqualMassDimOne.TriangleElimIndepCert
 
 /-!
-# Equal-Mass, item 3: the reduced weighted Sylvester determinant on packed integers
+# Equal-Mass, dimension one: the reduced weighted Sylvester determinant on packed integers
 
 `detI_sound`: the reduction of the weighted Sylvester determinant at a root modulo `p`, from one
 kernel check `dchk` that works on packed integers only.  The entries `ā_k · ∏ s̄_i ^ e_i` are
@@ -216,7 +216,7 @@ end Chk
 section Sound
 variable {W : WT} {Q : DP} {af ag sb : ℕ → List ℤ}
 
-lemma pl_spec (hL : 0 < Q.L) (hE : Q.tE ≤ Q.L) (hw : Q.tw ≤ Q.L) (hn : 0 < Q.n) {i : ℕ}
+lemma pl_spec (hL : 0 < Q.L) (hE : Q.tE ≤ Q.L) (_hw : Q.tw ≤ Q.L) (hn : 0 < Q.n) {i : ℕ}
     (hT : allC (fun e => rchk Q.p Q.L Q.n Q.tE Q.tw (pw Q sb i e * sv Q sb i) (pw Q sb i (e + 1)))
       (Q.eM i) = true) : ∀ e ≤ Q.eM i,
     (pl Q sb i e).length ≤ Q.n ∧ (∀ c ∈ pl Q sb i e, |c| ≤ ((2 ^ Q.tE : ℕ) : ℤ)) ∧

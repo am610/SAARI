@@ -1,7 +1,7 @@
 import Saari.EqualMassDimOne.TriangleElimIndepProf
 
 /-!
-# Equal-Mass, item 3: fast evaluation of the Kronecker zero tests
+# Equal-Mass, dimension one: fast evaluation of the Kronecker zero tests
 
 The checks `Elim.chk` spend almost all of their kernel time in list passes (`foldr max` bounds,
 unpacking of literals, balanced digit lists).  This module provides the tools to evaluate the same

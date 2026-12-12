@@ -2,7 +2,7 @@ import Saari.EqualMassDimOne.TriangleRPAlg
 import Mathlib.Data.ZMod.Basic
 
 /-!
-# Equal-Mass, item 3: products modulo `P` by one multiplication of packed integers
+# Equal-Mass, dimension one: products modulo `P` by one multiplication of packed integers
 
 `rmulC P ta tb a b = rmul P a b` (`rmulC_eq`, unconditionally).  When its runtime check passes,
 `rmulC` returns a plain computation: the digits of `a(B) · b(B)` reduced modulo `P(B)`, where the

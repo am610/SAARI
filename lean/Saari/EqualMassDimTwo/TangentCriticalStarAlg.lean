@@ -1,7 +1,7 @@
 import Saari.EqualMassDimTwo.TangentPoint
 
 /-!
-# Equal-Mass (`no_dim_two`, D2.6): algebraic functions of the flow-box time (`0 sorry`)
+# Equal-Mass (`no_dim_two`): algebraic functions of the flow-box time (`0 sorry`)
 
 Tools for the algebraic proof of `CriticalStarExclusion` (`saari_equal_mass.tex` Section 4.10).
 

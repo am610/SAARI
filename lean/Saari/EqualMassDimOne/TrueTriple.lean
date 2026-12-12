@@ -1,8 +1,5 @@
 import Saari.EqualMassDimOne.TrueTripleJets
 
-set_option autoImplicit true
-set_option relaxedAutoImplicit true
-
 open scoped BigOperators Polynomial PowerSeries LaurentSeries
 open Finset
 
@@ -533,7 +530,7 @@ theorem no_normalized_true_triple [IsAlgClosed κ]
     have hd3_in := hPM_mul hwP_nn hwM_nn 3
     change ((x * wx 3 + y * wy 3 + (wx 1*wx 2 + wy 1*wy 2)) +
       (wx 2*wx 1 + wy 2*wy 1)) + (wx 3*x + wy 3*y) = _ at hd3_in
-    simp only [hwx1, hwy1, hwx2, hwy2, zero_mul, zero_add, add_zero] at hd3_in
+    simp only [hwx1, hwy1, hwx2, hwy2, zero_mul, add_zero] at hd3_in
     have hc3 := congrArg (fun s : LaurentSeries κ => s.coeff 3) hinertia_u_w
     simp only [HahnSeries.coeff_add, HahnSeries.C_apply, HahnSeries.coeff_single_mul, sub_zero] at hc3
     have hu3 : ∀ i : Fin 3, (uP i * uM i).coeff 3 = 0 := fun i =>
@@ -852,7 +849,7 @@ theorem no_normalized_true_triple [IsAlgClosed κ]
         _ = _ := by rw [hs4, hZ_e]
     rw [hΔ_prod]
     dsimp only [scaledSeq, S_int_L]
-    rw [mul_assoc]; simp only [HahnSeries.C_apply, HahnSeries.coeff_single_zero_mul, HahnSeries.coeff_single_mul, one_mul]; ring
+    rw [mul_assoc]; simp only [HahnSeries.C_apply, HahnSeries.coeff_single_mul, one_mul]; ring
   have hrInt_rel : ∀ (e : Fin 3) (d : ℕ), 1 ≤ d →
       let i : Fin 3 := match e with | 0 => 0 | 1 => 0 | 2 => 1
       let j : Fin 3 := match e with | 0 => 1 | 1 => 2 | 2 => 2

@@ -1,9 +1,6 @@
 import Saari.EqualMassDimOne.TriangleMarchIndepNodeDefs
 import Saari.EqualMassDimOne.TriangleMarchIndepLitFast
 
-set_option autoImplicit true
-set_option relaxedAutoImplicit true
-
 /-!
 # Equal-Mass: split node runs of the independent march (`0 sorry`)
 
@@ -30,7 +27,7 @@ def litBT (r : ℕ) (a : Lit) : Bnd :=
     | (dq, dh, t) => ⟨dq, 26 * dh, 1, Int.ofNat (2 ^ t)⟩
   else litBndF 26 [specRows 0 0 a]
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 51200000 in
 theorem okB_true : okB 464 26 138 304 Pl litBT prog hs = true := by decide +kernel
 
 /-- The value walk of the program at the node `(h0, w0)`. -/

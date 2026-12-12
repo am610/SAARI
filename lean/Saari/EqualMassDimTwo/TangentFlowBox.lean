@@ -1,9 +1,9 @@
 import Mathlib
 
 /-!
-# Equal-Mass (`no_dim_two`, D2.6): the tangential flow box (`0 sorry`)
+# Equal-Mass (`no_dim_two`): the tangential flow box (`0 sorry`)
 
-`saari_equal_mass.tex` Section 4.2 (coefficient continuation, lines 299-347).  Near a generic point of a
+`saari_equal_mass.tex` Section 4.2 (coefficient continuation, Section `sec:d2-coefficient-continuation`).  Near a generic point of a
 tangential divisor there are coordinates `(z, ξ)` with the divisor at `z = 0`, `D(z) = 0` and the
 physical-time field `X = z^{-m} ∂_ξ`.  Algebraically: every element of the phase field is a Laurent
 series in `z` whose coefficients lie in a differential field `(F, d)` (`d = ∂_ξ`), and `X` acts
@@ -103,12 +103,15 @@ theorem transcendental_xi : Transcendental C P.ξ :=
 theorem aeval_xi_injective : Function.Injective (aeval (R := C) P.ξ) :=
   transcendental_iff_injective.mp P.transcendental_xi
 
+omit [CharZero C] in
 @[simp] theorem d_algebraMap (a : C) : P.d (algebraMap C F a) = 0 := P.d.map_algebraMap a
 
+omit [CharZero C] in
 /-- `d (p(ξ)) = p'(ξ)`. -/
 theorem d_aeval (p : C[X]) : P.d (aeval P.ξ p) = aeval P.ξ (derivative p) := by
   rw [P.d.map_aeval, P.d_ξ, smul_eq_mul, mul_one]
 
+omit [CharZero C] in
 /-- **Affine functions** (Section 4.3: "its components are affine"): `f'' = 0` iff
 `f = a ξ + b`. -/
 theorem affine_of_dd_eq_zero {f : F} (h : P.d (P.d f) = 0) :
@@ -478,7 +481,7 @@ theorem log_ratio_core (D : Derivation C F F) {h k : F} (c : C) (hh : D h = h)
   · exact absurd h hl
 
 /-- **No imaginary ratio of logarithmic derivatives on a curve** (Section 4.3, `δ = 0`,
-lines 425-437). If `h` is nonconstant, `k` is algebraic over `C(h)` and
+Section `sec:d2-tangent-binaries`). If `h` is nonconstant, `k` is algebraic over `C(h)` and
 `(k'/k)² = -(h'/h)²`, we have a contradiction (in the TeX: integer residues of `dh/h`, `dk/k` on
 the complete curve cannot have ratio `± i`). -/
 theorem no_imaginary_log_ratio (P : FlowCoeff C F) {h k : F} (hh0 : h ≠ 0) (hk0 : k ≠ 0)

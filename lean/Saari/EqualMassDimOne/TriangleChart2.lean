@@ -34,21 +34,25 @@ def uPar (c q : κ) : κ := (2*c*q - c*q^2 - 1)/(1 - c*q^2)
 /-- The second signed exterior length ratio `v = l_2 / l_3` in the slope chart. -/
 def vPar (c q : κ) : κ := (1 + c*q^2 - 2*q)/(1 - c*q^2)
 
+omit [CharZero κ] in
 lemma uPar_sub_one (c q : κ) (hd : 1 - c*q^2 ≠ 0) :
     uPar c q - 1 = 2*(c*q - 1)/(1 - c*q^2) := by
   unfold uPar
   field_simp [hd]; ring
 
+omit [CharZero κ] in
 lemma uPar_add_one (c q : κ) (hd : 1 - c*q^2 ≠ 0) :
     uPar c q + 1 = 2*c*q*(1 - q)/(1 - c*q^2) := by
   unfold uPar
   field_simp [hd]; ring
 
+omit [CharZero κ] in
 lemma vPar_sub_one (c q : κ) (hd : 1 - c*q^2 ≠ 0) :
     vPar c q - 1 = 2*q*(c*q - 1)/(1 - c*q^2) := by
   unfold vPar
   field_simp [hd]; ring
 
+omit [CharZero κ] in
 lemma vPar_add_one (c q : κ) (hd : 1 - c*q^2 ≠ 0) :
     vPar c q + 1 = 2*(1 - q)/(1 - c*q^2) := by
   unfold vPar
@@ -78,6 +82,7 @@ lemma uPar_ne_one (c q : κ) (h1 : c*q - 1 ≠ 0) : uPar c q ≠ 1 := by
     rw [h, sub_self, zero_mul] at h0
     exact (mul_eq_zero.mp h0.symm).resolve_left two_ne_zero
 
+omit [CharZero κ] in
 /-- The slope chart solves the conic. -/
 lemma conic_of_chart (c q : κ) (hd : 1 - c*q^2 ≠ 0) :
     uPar c q^2 - 1 = c*(vPar c q^2 - 1) := by
@@ -106,11 +111,13 @@ def aChart (X : Fin 3 → κ) (q h : κ) : κ := X 2 + h^2/bChart X q h
 def extLead (X : Fin 3 → κ) (q h : κ) (i : Fin 3) : κ :=
   (h*extRatio (cRatio X) q i)⁻¹
 
+omit [CharZero κ] in
 lemma bChart_eq (X : Fin 3 → κ) (q h : κ) (h30 : X 2 - X 0 ≠ 0) :
     (X 2 - X 0)*bChart X q h = h^2*(uPar (cRatio X) q^2 - 1) := by
   unfold bChart
   field_simp [h30]
 
+omit [CharZero κ] in
 lemma bChart_ne_zero_iff (X : Fin 3 → κ) (q h : κ) (h30 : X 2 - X 0 ≠ 0) (hh : h ≠ 0) :
     bChart X q h ≠ 0 ↔ uPar (cRatio X) q^2 - 1 ≠ 0 := by
   constructor

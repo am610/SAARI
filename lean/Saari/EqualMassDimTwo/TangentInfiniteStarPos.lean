@@ -2,9 +2,9 @@ import Saari.EqualMassDimTwo.TangentInfiniteStar
 import Saari.EqualMassDimTwo.TanPoly
 
 /-!
-# Equal-Mass (`no_dim_two`, D2.6): the star of three maximal poles, `δ > 0` (`0 sorry`)
+# Equal-Mass (`no_dim_two`): the star of three maximal poles, `δ > 0` (`0 sorry`)
 
-`saari_equal_mass.tex` Section 4.9, lines 1279-1301.  The three oriented leading plus differences
+`saari_equal_mass.tex` Section 4.9, `sec:d2-tangent-star`.  The three oriented leading plus differences
 `p₀, p₁, p₂` and minus differences `m₀, m₁, m₂` of the divided internal triangle are affine in `ξ`
 with zero cyclic sums, the signed lengths satisfy `bₖ² = pₖ mₖ ≠ 0` and `∑ 1/bₖ = 0`.
 `star_delta_pos`: the plus ratios `p₁/p₀`, `p₂/p₀` are constant.
@@ -51,6 +51,7 @@ lemma odd_iff_of_even {α γ μ ν α' γ' μ' ν' a : C}
   unfold oddAt
   split_ifs at h' <;> first | omega | tauto
 
+omit [CharZero C] in
 private lemma poly_ne_zero_of_sq (P : FlowCoeff C F) {b : F} {B : C[X]}
     (h : b ^ 2 = aeval P.ξ B) (hb : b ≠ 0) : B ≠ 0 := by
   rintro rfl
@@ -115,7 +116,7 @@ private lemma star_pos_core1 {α₁ γ₁ μ₁ ν₁ α₂ γ₂ μ₂ ν₂ α
     (par2 : ∀ a, oddAt α₁ γ₁ μ₁ ν₁ a ↔ oddAt α₂ γ₂ μ₂ ν₂ a)
     (par3 : ∀ a, oddAt α₁ γ₁ μ₁ ν₁ a ↔ oddAt α₃ γ₃ μ₃ ν₃ a) :
     μ₁ ≠ 0 ∧ μ₁ * γ₁ = ν₁ * α₁ := by
-  obtain ⟨a, hz⟩ : ∃ a, α₁ * a + γ₁ = 0 := ⟨-γ₁ / α₁, by field_simp <;> ring⟩
+  obtain ⟨a, hz⟩ : ∃ a, α₁ * a + γ₁ = 0 := ⟨-γ₁ / α₁, by field_simp; ring⟩
   have hf2 : α₂ * a + γ₂ ≠ 0 := by
     intro h; apply hΔ2; linear_combination α₁ * h - α₂ * hz
   have hf3 : α₃ * a + γ₃ ≠ 0 := by
@@ -137,7 +138,7 @@ private lemma star_pos_core2 {α₁ γ₁ μ₁ ν₁ α₂ γ₂ μ₂ ν₂ : 
     (hα : α₁ = 0) (hγ : γ₁ ≠ 0) (hα2 : α₂ ≠ 0) (hμ2 : μ₂ ≠ 0) (h2 : μ₂ * γ₂ = ν₂ * α₂)
     (par2 : ∀ a, oddAt α₁ γ₁ μ₁ ν₁ a ↔ oddAt α₂ γ₂ μ₂ ν₂ a) : μ₁ = 0 := by
   by_contra hμ
-  obtain ⟨a, hw⟩ : ∃ a, μ₁ * a + ν₁ = 0 := ⟨-ν₁ / μ₁, by field_simp <;> ring⟩
+  obtain ⟨a, hw⟩ : ∃ a, μ₁ * a + ν₁ = 0 := ⟨-ν₁ / μ₁, by field_simp; ring⟩
   have o1 : oddAt α₁ γ₁ μ₁ ν₁ a := Or.inr ⟨by rw [hα, zero_mul, zero_add]; exact hγ, hw⟩
   rcases (par2 a).mp o1 with ⟨hf, hg⟩ | ⟨hf, hg⟩
   · have h0 : α₂ * (μ₂ * a + ν₂) = 0 := by linear_combination μ₂ * hf - h2
@@ -173,7 +174,7 @@ private lemma star_pos_eval {κ₁ κ₂ κ₃ α₁ γ₁ α₂ γ₂ α₃ γ�
     (hΔ2 : α₁ * γ₂ - α₂ * γ₁ ≠ 0) (hΔ3 : α₁ * γ₃ - α₃ * γ₁ ≠ 0) (hκ2 : κ₂ ≠ 0) (hκ3 : κ₃ ≠ 0)
     (hrel : ∀ x, κ₂ * κ₃ * ((α₂ * x + γ₂) * (α₃ * x + γ₃))
       + (α₁ * x + γ₁) * (κ₁ * κ₃ * (α₃ * x + γ₃) + κ₁ * κ₂ * (α₂ * x + γ₂)) = 0) : False := by
-  obtain ⟨a, hz⟩ : ∃ a, α₁ * a + γ₁ = 0 := ⟨-γ₁ / α₁, by field_simp <;> ring⟩
+  obtain ⟨a, hz⟩ : ∃ a, α₁ * a + γ₁ = 0 := ⟨-γ₁ / α₁, by field_simp; ring⟩
   have hf2 : α₂ * a + γ₂ ≠ 0 := by
     intro h; apply hΔ2; linear_combination α₁ * h - α₂ * hz
   have hf3 : α₃ * a + γ₃ ≠ 0 := by
@@ -208,7 +209,7 @@ private lemma lift_const (P : FlowCoeff C F) {p m b : F} {α γ μ ν c : C}
     exact div_ne_zero hb0 hp0 hκ.symm
   · rw [hκ]; field_simp
 
-/-- **Section 4.9, `δ > 0`** (lines 1279-1301). Affine leading centered columns, `bₖ² = pₖ mₖ ≠ 0`
+/-- **Section 4.9, `δ > 0`** (Section `sec:d2-tangent-star`). Affine leading centered columns, `bₖ² = pₖ mₖ ≠ 0`
 and `∑ 1/bₖ = 0` fix the centered plus ratios. -/
 theorem star_delta_pos (P : FlowCoeff C F) {p₀ p₁ p₂ m₀ m₁ m₂ b₀ b₁ b₂ : F}
     (hp₀ : P.d (P.d p₀) = 0) (hp₁ : P.d (P.d p₁) = 0) (hp₂ : P.d (P.d p₂) = 0)

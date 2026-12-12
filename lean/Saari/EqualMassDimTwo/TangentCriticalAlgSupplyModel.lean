@@ -2,7 +2,7 @@ import Saari.EqualMassDimTwo.TangentInertial
 import Saari.EqualMassDimTwo.TangentCriticalAlgSupplyBox
 
 /-!
-# Equal-Mass (`no_dim_two`, D2.6): inertial model with leading-coefficient data (`0 sorry`)
+# Equal-Mass (`no_dim_two`): inertial model with leading-coefficient data (`0 sorry`)
 
 Producer form of the algebraicity supply for TeX Sections 4.14-4.17: at a tangential divisorial
 place of finite shape there are a flow box `FB` (order clause, `d = ∂_ξ`, `0 ≤ m`) and an inertial

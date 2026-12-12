@@ -4,7 +4,7 @@ import Saari.EqualMassDimTwo.TangentSeriesPoleGauge
 import Saari.EqualMassDimTwo.TangentSeriesPoleOrders
 
 /-!
-# Equal-Mass (`no_dim_two`, D2.6): the star of three maximal poles at a real place
+# Equal-Mass (`no_dim_two`): the star of three maximal poles at a real place
 (`0 sorry`)
 
 TeX Sections 4.9-4.10 for the real surface model: `infiniteStarExclusion : InfiniteStarExclusion`

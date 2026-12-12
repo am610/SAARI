@@ -1,9 +1,9 @@
 import Saari.EqualMassDimTwo.TangentSeriesAttachedB
 
 /-!
-# Equal-Mass (`no_dim_two`, D2.6): Section 4.16, exactly one maximal triangle edge (`0 sorry`)
+# Equal-Mass (`no_dim_two`): Section 4.16, exactly one maximal triangle edge (`0 sorry`)
 
-`saari_equal_mass.tex` lines 2123-2216, canonical labelling (triangle `{0,1,2}`, attached edge
+`saari_equal_mass.tex` Section `sec:d2-tangent-attached`, canonical labelling (triangle `{0,1,2}`, attached edge
 `{0,3}`): the attached edge and exactly one triangle edge have the maximal pole order `s = t + l`,
 the two other triangle edges the order `t` (`0 < t`, `0 < l`).
 
@@ -94,7 +94,7 @@ theorem ev_Jdiff0 (d : Derivation C F F) (f1 f2 X2 : PowerSeries F) :
   simp only [map_sub, map_add, map_mul, map_neg, map_ofNat, constantCoeff_psD, map_zero, mul_zero]
   ring
 
-/-- **Coefficient algebra of the incident case** (TeX 2135-2164). -/
+/-- **Coefficient algebra of the incident case** (TeX Section `sec:d2-tangent-attached`). -/
 theorem incident_algebra (P : FlowCoeff C F) {p q w A Cc Z σ1 σ2 σ3 σ4 x3 TT JJ : F} {j l : ℕ}
     (h1 : σ1 ^ 2 * (p * A) = 1) (h2 : σ2 ^ 2 * (q * Cc) = 1)
     (h3 : σ3 ^ 2 * ((q - p) * Cc) = 1) (h4 : σ4 ^ 2 * (w * Z) = 1) (hsum : σ1 + σ4 = 0)
@@ -202,7 +202,7 @@ theorem incident_algebra (P : FlowCoeff C F) {p q w A Cc Z σ1 σ2 σ3 σ4 x3 TT
         · exact hJ'
         · rw [map_zero, zero_mul, zero_mul]
 
-/-- **Coefficient algebra of the complementary case** (TeX 2166-2216). -/
+/-- **Coefficient algebra of the complementary case** (TeX Section `sec:d2-tangent-attached`). -/
 theorem compl_algebra (P : FlowCoeff C F) {p q r w A Cc Z σ1 σ2 σ3 σ4 x3 TT SS JJ : F}
     {j l b : ℕ}
     (h1 : σ1 ^ 2 * (p * Cc) = 1) (h2 : σ2 ^ 2 * (q * Cc) = 1)
@@ -339,7 +339,7 @@ variable {C F : Type*} [Field C] [CharZero C] [Field F] [Algebra C F]
 local notation "ev" => PowerSeries.constantCoeff (R := F)
 local notation "z" => (PowerSeries.X : PowerSeries F)
 
-/-- **TeX 2135-2164, divided system**: the attached edge `{0,3}` and the incident triangle edge
+/-- **TeX Section `sec:d2-tangent-attached`, divided system**: the attached edge `{0,3}` and the incident triangle edge
 `{0,1}` have the maximal order `t + l`, the edges `{0,2}`, `{1,2}` the order `t`. -/
 theorem AttachedGenCore.incident {P : FlowCoeff C F} {t l a b : ℕ}
     (K : AttachedGenCore P (t + l) (t + l) t t (t + l) 0 l l 0 a b) (ht : 0 < t) (hl : 0 < l)
@@ -559,7 +559,7 @@ theorem AttachedGenCore.incident {P : FlowCoeff C F} {t l a b : ℕ}
     simp only [map_mul, map_pow, map_sub, hVev] at h ⊢
     exact h
 
-/-- **TeX 2166-2216, divided system**: the attached edge `{0,3}` and the complementary triangle
+/-- **TeX Section `sec:d2-tangent-attached`, divided system**: the attached edge `{0,3}` and the complementary triangle
 edge `{1,2}` have the maximal order `t + l`, the edges `{0,1}`, `{0,2}` the order `t`. -/
 theorem AttachedGenCore.complementary {P : FlowCoeff C F} {t l a b : ℕ}
     (K : AttachedGenCore P (t + l) t t (t + l) (t + l) l l 0 0 a b) (ht : 0 < t) (hl : 0 < l)
@@ -789,7 +789,7 @@ namespace TangentInertialModel
 
 variable {P : FlowCoeff C F} {m : ℤ} (T : TangentInertialModel P m)
 
-/-- **TeX 2135-2164 for the raw model**: attached edge and the incident triangle edge `{0,1}`
+/-- **TeX Section `sec:d2-tangent-attached` for the raw model**: attached edge and the incident triangle edge `{0,1}`
 maximal. -/
 theorem attached_inc01 {s t : ℕ} (ht : 0 < t) (hts : t < s)
     (o0 : T.OrdIs 0 s) (o2 : T.OrdIs 2 s) (o1 : T.OrdIs 1 t) (o3 : T.OrdIs 3 t)
@@ -814,7 +814,7 @@ theorem attached_inc01 {s t : ℕ} (ht : 0 < t) (hts : t < s)
   rw [T.ev_eq_Pc (hp 1), T.ev_eq_Pc (hp 0), T.ev_eq_Pc (hp 2)]
   exact hvar
 
-/-- **TeX 2166-2216 for the raw model**: attached edge and the complementary triangle edge
+/-- **TeX Section `sec:d2-tangent-attached` for the raw model**: attached edge and the complementary triangle edge
 `{1,2}` maximal. -/
 theorem attached_comp {s t : ℕ} (ht : 0 < t) (hts : t < s)
     (o3 : T.OrdIs 3 s) (o2 : T.OrdIs 2 s) (o0 : T.OrdIs 0 t) (o1 : T.OrdIs 1 t)
@@ -839,7 +839,7 @@ theorem attached_comp {s t : ℕ} (ht : 0 < t) (hts : t < s)
   rw [T.ev_eq_Pc (hp 1), T.ev_eq_Pc (hp 0), T.ev_eq_Pc (hp 2)]
   exact hvar
 
-/-- **TeX 2135-2164 for the raw model**, maximal triangle edge `{0,2}`: `attached_inc01` after
+/-- **TeX Section `sec:d2-tangent-attached` for the raw model**, maximal triangle edge `{0,2}`: `attached_inc01` after
 exchanging the bodies `1` and `2`. -/
 theorem attached_inc02 {s t : ℕ} (ht : 0 < t) (hts : t < s)
     (o1 : T.OrdIs 1 s) (o2 : T.OrdIs 2 s) (o0 : T.OrdIs 0 t) (o3 : T.OrdIs 3 t)

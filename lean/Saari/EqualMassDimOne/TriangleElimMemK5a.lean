@@ -1,9 +1,6 @@
 import Saari.EqualMassDimOne.TriangleElimMemData
 
-set_option autoImplicit true
-set_option relaxedAutoImplicit true
-
-/-! # Equal-Mass, item 3: independent profile, kernel check on natural numbers (resultant `G_5`, coefficient certificates `k < 7`) -/
+/-! # Equal-Mass, dimension one: independent profile, kernel check on natural numbers (resultant `G_5`, coefficient certificates `k < 7`) -/
 
 namespace Saari.EqualMass
 namespace Elim

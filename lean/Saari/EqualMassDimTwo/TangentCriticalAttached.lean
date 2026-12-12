@@ -1,9 +1,9 @@
 import Saari.EqualMassDimTwo.TangentCriticalAttachedB
 
 /-!
-# Equal-Mass (D2.6): exclusion of the critical attached triangle (`0 sorry`)
+# Equal-Mass (`no_dim_two`): exclusion of the critical attached triangle (`0 sorry`)
 
-TeX Section 4.17 (lines 2263-2398). Given Puiseux places at `ξ = ∞` (`PuiseuxSupply P`), the
+TeX Section 4.17 (`sec:d2-critical-attached`). Given Puiseux places at `ξ = ∞` (`PuiseuxSupply P`), the
 system `AttachedCritical P` is contradictory:
 
 * `V = B - A` is affine and nonzero, so `A, B`, the four signed lengths and `Z` are algebraic
@@ -145,13 +145,13 @@ theorem AttachedCritical.false_of_supply {P : FlowCoeff C F} (hS : PuiseuxSupply
     simp only [IntermediateField.coe_neg,
       IntermediateField.coe_mul, IntermediateField.coe_inv, IntermediateField.coe_pow,
       IntermediateField.coe_algebraMap_apply, hAK, 
-      htK, hpKF]
+      htK]
     exact hA)
   have eB : (⟨P.d (P.d BK), Q.d_mem _ (Q.d_mem BK BK.2)⟩ : K) = -(algebraMap C K w * tK⁻¹ ^ 3) := Subtype.ext (by
     simp only [IntermediateField.coe_neg,
       IntermediateField.coe_mul, IntermediateField.coe_inv, IntermediateField.coe_pow,
       IntermediateField.coe_algebraMap_apply, hBK, 
-      htK, hpKF]
+      htK]
     exact hB)
   have eZ : (⟨P.d (P.d ZK), Q.d_mem _ (Q.d_mem ZK ZK.2)⟩ : K) =
       -(pK * xK⁻¹ ^ 3) - qK * yK⁻¹ ^ 3 := Subtype.ext (by
@@ -182,13 +182,13 @@ theorem AttachedCritical.false_of_supply {P : FlowCoeff C F} (hS : PuiseuxSupply
     simp only [
       IntermediateField.coe_mul, IntermediateField.coe_pow,
       IntermediateField.coe_algebraMap_apply, hZK, 
-      htK, hpKF]
+      htK]
     exact h14)
   have esum : xK⁻¹ + yK⁻¹ + sK⁻¹ + tK⁻¹ = 0 := Subtype.ext (by
     simp only [IntermediateField.coe_add, 
       IntermediateField.coe_inv, 
       IntermediateField.coe_zero, hxK, hyK,
-      hsK, htK, hpKF]
+      hsK, htK]
     exact hsum)
   have ne : ∀ {a : K} {b : F}, (a : F) = b → b ≠ 0 → Q.ι a ≠ 0 := fun {a b} h hb =>
     (map_ne_zero Q.ι).mpr (fun h0 => hb (by rw [← h, h0]; rfl))
@@ -222,7 +222,7 @@ theorem AttachedCritical.false_of_supply {P : FlowCoeff C F} (hS : PuiseuxSupply
       hq := by rw [hqK]; simp only [map_sub, Q.ι_C]
       hA := by rw [hdd, eA]; simp only [map_neg, map_mul, map_pow, map_inv₀, Q.ι_C]
       hB := by rw [hdd, eB]; simp only [map_neg, map_mul, map_pow, map_inv₀, Q.ι_C]
-      hZ := by rw [hdd, eZ]; simp only [map_sub, map_neg, map_mul, map_pow, map_inv₀, map_zero]
+      hZ := by rw [hdd, eZ]; simp only [map_sub, map_neg, map_mul, map_pow, map_inv₀]
       hx := by have h := congrArg Q.ι ex; simpa only [map_add, map_sub, map_neg, map_mul, map_pow, map_inv₀, map_zero, Q.ι_C] using h
       hy := by have h := congrArg Q.ι ey; simpa only [map_add, map_sub, map_neg, map_mul, map_pow, map_inv₀, map_zero, Q.ι_C] using h
       hs := by have h := congrArg Q.ι es; simpa only [map_add, map_sub, map_neg, map_mul, map_pow, map_inv₀, map_zero, Q.ι_C] using h

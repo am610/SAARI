@@ -7,8 +7,8 @@ import Mathlib.Topology.Order.IntermediateValue
 This file proves in full generality (`0 sorry`, arbitrary `n ≥ 2` and arbitrary positive masses
 `mᵢ > 0`) the persistent-collinearity case of Saari's conjecture
 (Diacu, Pérez-Chavela & Santoprete, *Trans. Amer. Math. Soc.* 357 (2005), 4281–4299;
-`manuscript/main.tex` Section `sec:persistent-symmetry` L2156–2186;
-`saari_equal_mass.tex` L95–97 & L2490–2520):
+`manuscript/main.tex` Section `sec:persistent-symmetry` Section `sec:persistent-symmetry`;
+`saari_equal_mass.tex`):
 
 - **`saari_collinear_globalC` & `saari_collinear_global`:**
   Every complete collision-free planar `n`-body Newtonian trajectory (`n ≥ 2`, `G > 0`, `mᵢ > 0`)
@@ -506,7 +506,7 @@ theorem saari_collinear_local_of_globalC {n : ℕ} (hn : 2 ≤ n)
     linarith
 
 /-- **Unconditional Global Collinear Saari Theorem in Euclidean `Plane = ℝ²` (`0 sorry`,
-Diacu–Pérez-Chavela–Santoprete 2005; `manuscript/main.tex` L2156–2186):**
+Diacu–Pérez-Chavela–Santoprete 2005; `manuscript/main.tex` Section `sec:persistent-symmetry`):**
 For every `n ≥ 2` and every choice of positive masses `m : Fin n → ℝ`, every complete
 collision-free planar Newtonian solution `(q, v)` on `ℝ` with constant center-of-mass moment of
 inertia that remains collinear at all times `t ∈ ℝ` is a global uniform `SO(2)` relative

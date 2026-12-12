@@ -2,9 +2,9 @@ import Saari.EqualMassDimTwo.TangentSeriesTriangleHighCont
 import Saari.EqualMassDimTwo.TangentSeriesTriangleTrue2
 
 /-!
-# Equal-Mass (`no_dim_two`, D2.6): TeX Section 4.13 with `j > ℓ` (`0 sorry`)
+# Equal-Mass (`no_dim_two`): TeX Section 4.13 with `j > ℓ` (`0 sorry`)
 
-`saari_equal_mass.tex` Section 4.13 (lines 1709-1768), the far regime `j = δ - 2ℓ > ℓ` of a
+`saari_equal_mass.tex` Section 4.13 (`sec:d2-tangent-true-triangle`), the far regime `j = δ - 2ℓ > ℓ` of a
 triangle `{0,1,2}` with true pair `{0,1}`, from the divided series system
 `TriCore P t ℓ 0 (2ℓ + j)`:
 
@@ -144,6 +144,7 @@ omit [CharZero C] [Algebra C F] in
 private lemma far_two_mem (O : Subring F) (N : ℕ) : (2 : PowerSeries F) ∈ coeffLe O N := by
   rw [← one_add_one_eq_two]; exact add_mem (one_mem _) (one_mem _)
 
+omit [CharZero C] in
 /-- one step of the continuation: two integrations of a source of positive order whose exterior
 part is not yet visible. -/
 private lemma far_gain {P : FlowCoeff C F} {x₀ : C} (R : RegRing P x₀) {N c r : ℕ}
@@ -168,7 +169,7 @@ private lemma far_inv_sq_eq {x y : F} (h : x ^ 2 * y = 1) : x⁻¹ ^ 2 = y := by
   rw [inv_pow]; exact inv_eq_of_mul_eq_one_right h
 
 /-- **Continuation of the divided true triangle** (TeX Section 4.2 applied to Section 4.13,
-lines 1718-1752): if the leading data are holomorphic at the point and the three leading divided
+`sec:d2-tangent-true-triangle`): if the leading data are holomorphic at the point and the three leading divided
 lengths are units, all divided interior coefficients through order `t + 3ℓ` (before any exterior
 force enters) are holomorphic. -/
 theorem far_cont {P : FlowCoeff C F} {x₀ : C} (R : RegRing P x₀) {t ℓ j : ℕ} (hj : 0 < j)
@@ -222,7 +223,7 @@ theorem far_cont {P : FlowCoeff C F} {x₀ : C} (R : RegRing P x₀) {t ℓ j : 
         h2ne
     · exact coeffLe_of_sq_mul_eq_one hs2 (by far_mem) h2 h2i h2O h2ne
 
-/-- **TeX Section 4.13, `j > ℓ`** (lines 1709-1768), from the divided series system. -/
+/-- **TeX Section 4.13, `j > ℓ`** (Section `sec:d2-tangent-true-triangle`), from the divided series system. -/
 theorem TriCore.far_false [IsAlgClosed C] {P : FlowCoeff C F} {t ℓ j : ℕ}
     (K : TriCore P t ℓ 0 (0 + 2 * ℓ + j)) (hℓ : 0 < ℓ) (hgt : ℓ < j)
     (hh : ev (K.pp 2 - K.pp 0) ≠ 0) (h01 : ev (K.pp 1 - K.pp 0) = 0)

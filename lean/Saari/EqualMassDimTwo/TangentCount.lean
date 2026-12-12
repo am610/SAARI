@@ -2,7 +2,7 @@ import Saari.EqualMassDimTwo.TangentInertial
 import Saari.EqualMassDimTwo.TangentInfinite
 
 /-!
-# Equal-Mass (`no_dim_two`, D2.6): the block count of TeX Section 4.11 (`0 sorry`)
+# Equal-Mass (`no_dim_two`): the block count of TeX Section 4.11 (`0 sorry`)
 
 The count `5 ≤ b₊ + b₋` (hypothesis `h5` of `no_complementary_pole`) and the curve hypotheses
 `hmin`, `hcurve` of `no_complementary_pole_infinite` are consequences of
@@ -244,7 +244,7 @@ theorem chart_not_all_const {P : DivisorialPlace ℂ M.L} {FB : TangentFlowBox �
     rwa [hy] at this) hτ
   exact hord.coeff_T_not_const hτT c hcτ
 
-/-- **`h5` of `no_complementary_pole`** (TeX Section 4.11, l.1418-1430): at a place whose
+/-- **`h5` of `no_complementary_pole`** (TeX Section 4.11, `sec:d2-tangent-finite-graphs`): at a place whose
 distance image is a curve, the two limiting circular coordinates have at least five blocks in
 total. -/
 theorem five_le_blocks [DecidableEq F] {P : DivisorialPlace ℂ M.L} (hcurve : HasDistanceCurve M P)

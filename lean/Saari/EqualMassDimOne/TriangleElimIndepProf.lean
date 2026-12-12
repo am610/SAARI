@@ -1,7 +1,7 @@
 import Saari.EqualMassDimOne.TriangleElimIndepDet
 
 /-!
-# Equal-Mass, item 3: the elimination pipeline with packed-integer certificates
+# Equal-Mass, dimension one: the elimination pipeline with packed-integer certificates
 
 For a profile whose minimal polynomial has large degree the adjugate route of `Prof.Ac` is too
 expensive.  Here the stripped coefficients `AcI j k` are the digit lists of an exact `2`-adic

@@ -1,14 +1,14 @@
 import Saari.EqualMassDimTwo.TangentSeriesDisjoint
 
 /-!
-# Equal-Mass (`no_dim_two`, D2.6): Section 4.3 for an inertial tangential model (`0 sorry`)
+# Equal-Mass (`no_dim_two`): Section 4.3 for an inertial tangential model (`0 sorry`)
 
 Order bookkeeping between the raw Laurent-series Newton system `TangentInertialModel` (`X = z^{-m} D`)
 and the divided power-series system `DisjointCore` of `Saari.EqualMassDimTwo.TangentSeriesDisjoint`:
 
 * `TangentInertialModel.exists_disjointCore`: if the binary `{0,1}` has signed length of order `n > 0`,
   the four exterior reciprocals are regular and the plus component of the binary is large, then
-  `δ = 2m - 3n ≥ 0` (Section 4.3, line 391) and the divided system exists;
+  `δ = 2m - 3n ≥ 0` (Section 4.3, `sec:d2-tangent-binaries`) and the divided system exists;
 * `TangentInertialModel.false_disjoint_same_axis`, `false_disjoint_opposite_axes`: Section 4.3 for
   the raw model (no tangential divisor with two disjoint nontrue binaries and a curve as distance
   image), with the named hypotheses `hvar` (not both limiting components constant) and `halg`
@@ -114,7 +114,7 @@ noncomputable def kS : F := (T.Pc 3 - T.Pc 2) / (T.Pc 0 + T.Pc 1)
 /-- limiting large component of the binary `{2,3}`, minus component. -/
 noncomputable def kO : F := (T.Mc 3 - T.Mc 2) / (T.Mc 0 + T.Mc 1)
 
-/-- **Order bookkeeping of Section 4.3** (lines 380-392): for a binary `{0,1}` of length order
+/-- **Order bookkeeping of Section 4.3** (Section `sec:d2-tangent-binaries`): for a binary `{0,1}` of length order
 `n > 0` with large plus component and regular exterior reciprocals, `δ = 2m - 3n ≥ 0` and the
 divided power-series system exists. -/
 theorem exists_disjointCore {n : ℕ} (hn : 0 < n)
@@ -363,7 +363,7 @@ noncomputable def swap : TangentInertialModel P m where
 
 end TangentInertialModel
 
-/-- **Gauge transfer** (Section 4.3, lines 372-378): if `E' = w E` (rotation factor, `w = ± i ω`),
+/-- **Gauge transfer** (Section 4.3, `sec:d2-tangent-binaries`): if `E' = w E` (rotation factor, `w = ± i ω`),
 `v = p' + w p` and `v' + w v = f` (covariant Newton equations in the rotating frame), then the
 inertial component `E p` satisfies `(E p)'' = E f`. -/
 theorem gauge_newton {K R : Type*} [CommRing K] [CommRing R] [Algebra K R] (D : Derivation K R R)

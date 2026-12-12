@@ -2,13 +2,13 @@ import Saari.EqualMassDimTwo.TangentSeriesAttachedPatterns
 import Saari.EqualMassDimTwo.TangentCriticalAlgSupply
 
 /-!
-# Equal-Mass (`no_dim_two`, D2.6): pattern `C` without algebraicity hypothesis (`0 sorry`)
+# Equal-Mass (`no_dim_two`): pattern `C` without algebraicity hypothesis (`0 sorry`)
 
 TeX Sections 4.16-4.17 for an inertial tangential model carrying `LeadData`: the algebraicity
 clauses of `attached_reduction'` are discharged by `LeadData.halgAB_of_const` (premises: constant
 nonzero `w = Mc 3 - Mc 0`, nonconstant `p = Pc 1 - Pc 0`, vanishing lower coefficients, all
 supplied by the reduction). The only remaining named hypothesis is the one-maximal-triangle-edge
-reduction (`AttachedOneMax`, TeX 2123-2216).
+reduction (`AttachedOneMax`, TeX Section `sec:d2-tangent-attached`).
 -/
 
 namespace Saari.EqualMass
@@ -19,7 +19,7 @@ open DimTwoGraphs
 variable {C F : Type*} [Field C] [CharZero C] [IsAlgClosed C] [Field F] [Algebra C F]
 variable {P : FlowCoeff C F} {m : ℤ}
 
-/-- **NAMED open statement (TeX 2123-2216)** for one model in the canonical labelling of pattern
+/-- **Named statement (not proved in this file) (TeX Section `sec:d2-tangent-attached`)** for one model in the canonical labelling of pattern
 `C`: the series-level reduction for the order patterns in which the attached edge `2` and exactly
 one triangle edge (`0`, `1`: incident; `3`: complementary) have the maximal order `s`, the two
 other triangle edges a common order `t < s`. (The body of `DimTwoClosure.AttachedOneMaxHyp`.) -/

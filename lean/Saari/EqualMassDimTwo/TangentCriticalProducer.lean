@@ -3,7 +3,7 @@ import Saari.EqualMassDimTwo.TangentSeriesAttachedAlg
 import Saari.EqualMassDimTwo.TangentCriticalAlgSupplyModel
 
 /-!
-# Equal-Mass (`no_dim_two`, D2.7): patterns `C`, `D` in producer form (`0 sorry`)
+# Equal-Mass (`no_dim_two`): patterns `C`, `D` in producer form (`0 sorry`)
 
 The universal forms `FinitePatternExclusion PatternC/PatternD` quantify over every flow box and
 every inertial model, where the leading-coefficient data `LeadData` is not available. Here:
@@ -54,7 +54,7 @@ theorem finitePatternExclusionLead_D : FinitePatternExclusionLead PatternD := by
   exact T.hD_lead hL hvar hpat
 
 /-- **Pattern `C` (TeX 4.16-4.17)** for models with leading-coefficient data, from the named open
-statement `AttachedOneMaxHyp` (TeX 2123-2216). -/
+statement `AttachedOneMaxHyp` (TeX Section `sec:d2-tangent-attached`). -/
 theorem finitePatternExclusionLead_C (hone : AttachedOneMaxHyp) :
     FinitePatternExclusionLead PatternC := by
   classical
@@ -133,7 +133,7 @@ theorem finiteShapeLocalExclusions_of_lead
     hD M P hX hcurve hfin FB hd hξ hord hm T hT hTU hL hvar h5⟩
 
 /-- **`HFin` with patterns `C`, `D` discharged**: from the universal exclusions of patterns `A`,
-`B` and the named open statement `AttachedOneMaxHyp`. -/
+`B` and the named statement `AttachedOneMaxHyp`. -/
 theorem finiteShapeLocalExclusions_of_oneMax
     (hA : FinitePatternExclusion PatternA) (hB : FinitePatternExclusion PatternB)
     (hone : AttachedOneMaxHyp) : FiniteShapeLocalExclusions :=

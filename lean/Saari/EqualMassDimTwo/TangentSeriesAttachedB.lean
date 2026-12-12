@@ -3,9 +3,9 @@ import Saari.EqualMassDimTwo.TangentAttachedOrders
 import Saari.EqualMassDimTwo.TangentAdjacent
 
 /-!
-# Equal-Mass (`no_dim_two`, D2.6): Section 4.16, arbitrary pole orders, infrastructure (`0 sorry`)
+# Equal-Mass (`no_dim_two`): Section 4.16, arbitrary pole orders, infrastructure (`0 sorry`)
 
-`saari_equal_mass.tex` lines 2123-2216. Canonical labelling (triangle `{0,1,2}`, attached edge
+`saari_equal_mass.tex` Section `sec:d2-tangent-attached`. Canonical labelling (triangle `{0,1,2}`, attached edge
 `{0,3}`). This module contains ONLY infrastructure for the one-maximal-triangle-edge patterns; the
 reductions themselves (incident / complementary) are NOT derived here and remain the named
 hypothesis `AttachedOneMaxHyp` of `Saari.EqualMassDimTwo.TangentSeriesAttachedPatterns`.

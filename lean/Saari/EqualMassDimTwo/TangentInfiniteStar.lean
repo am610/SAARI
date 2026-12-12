@@ -2,19 +2,19 @@ import Saari.EqualMassDimTwo.TangentInfiniteAdj
 import Saari.EqualMassDimTwo.TanAlgebra
 
 /-!
-# Equal-Mass (`no_dim_two`, D2.6): the star of three maximal poles (`0 sorry`)
+# Equal-Mass (`no_dim_two`): the star of three maximal poles (`0 sorry`)
 
-`saari_equal_mass.tex` Sections 4.9-4.10 (lines 1190-1416), at the level of the leading divided
+`saari_equal_mass.tex` Sections 4.9-4.10 (`sec:d2-tangent-star`), at the level of the leading divided
 internal triangle.  Notation: `p = P₀ - P₁`, `q = P₀ - P₂` the leading plus differences,
 `m = M₀ - M₁`, `n = M₀ - M₂` the minus differences, `b01, b02, b12` the leading signed lengths,
 `b01² = p m`, `b02² = q n`, `b12² = (q - p)(n - m)`.
 
-* `star_delta_neg` (`δ < 0`, lines 1267-1277): the centered Newtonian matrix with weights `b⁻³`
+* `star_delta_neg` (`δ < 0`, Section `sec:d2-tangent-star`): the centered Newtonian matrix with weights `b⁻³`
   cannot annihilate both centered columns.
-* `critical_star_null_inertia` (`δ = 0`, `Q ≡ 0`, lines 1326-1329): cube-root phases.
-* `star_plus_ratio_const` (lines 1405-1408): constant signed-length ratios make the plus ratio
+* `critical_star_null_inertia` (`δ = 0`, `Q ≡ 0`, Section `sec:d2-critical-star`): cube-root phases.
+* `star_plus_ratio_const` (Section `sec:d2-critical-star`): constant signed-length ratios make the plus ratio
   `q / p` constant.
-* `CriticalStarExclusion` : the statement of Section 4.10 (lines 1315-1403) as a named `Prop`.
+* `CriticalStarExclusion` : the statement of Section 4.10 (`sec:d2-critical-star`) as a named `Prop`.
   It is NOT proved here (its TeX proof continues the solution analytically to `λ = 0`);
   `star_critical_plus_ratio_const` derives the constancy of the plus ratio from it.
 -/
@@ -24,7 +24,7 @@ namespace DimTwoTangent
 
 variable {C F : Type*} [Field C] [CharZero C] [Field F] [Algebra C F]
 
-/-- **Section 4.9, `δ < 0`** (lines 1267-1277). If the centered Newtonian matrix with weights
+/-- **Section 4.9, `δ < 0`** (Section `sec:d2-tangent-star`). If the centered Newtonian matrix with weights
 `b⁻³` annihilates both leading centered columns (forces on bodies `0` and `1` in the plus column,
 on body `0` in the minus column), the configuration is collinear with positions `0, 1, u` and
 `u² = ±1`, `(u-1)² = ±1`: impossible. -/
@@ -110,7 +110,7 @@ lemma d_eq_zero_of_cube_eq_one (D : Derivation C F F) {x : F} (h : x ^ 3 = 1) : 
   · exact absurd e h3
   · exact (mul_eq_zero.mp e).resolve_left (pow_ne_zero _ hx)
 
-/-- **Section 4.10, `Q ≡ 0`** (lines 1326-1329). Zero square sum and zero reciprocal sum of the
+/-- **Section 4.10, `Q ≡ 0`** (Section `sec:d2-critical-star`). Zero square sum and zero reciprocal sum of the
 three signed lengths make their ratios constant cube-root phases. -/
 theorem critical_star_null_inertia (D : Derivation C F F) {a b c : F} (ha : a ≠ 0) (hb : b ≠ 0)
     (hc : c ≠ 0) (hsq : a ^ 2 + b ^ 2 + c ^ 2 = 0) (hrec : a⁻¹ + b⁻¹ + c⁻¹ = 0) :
@@ -137,7 +137,7 @@ lemma d_eq_zero_of_quadratic (D : Derivation C F F) {X Y s t : F} (hXY : X * Y =
     exact (mul_eq_zero.mp e1).resolve_left h2
   · exact e0
 
-/-- **Constant signed-length ratios fix the centered plus ratio** (Section 4.10, lines 1405-1408):
+/-- **Constant signed-length ratios fix the centered plus ratio** (Section 4.10, `sec:d2-critical-star`):
 the shape equations `XY = (b02/b01)²`, `(1-X)(1-Y) = (b12/b01)²` for `X = q/p`, `Y = n/m`. -/
 theorem star_plus_ratio_const (D : Derivation C F F) {p q m n b01 b02 b12 : F}
     (h01 : b01 ^ 2 = p * m) (h02 : b02 ^ 2 = q * n) (h12 : b12 ^ 2 = (q - p) * (n - m))
@@ -156,7 +156,7 @@ theorem star_plus_ratio_const (D : Derivation C F F) {p q m n b01 b02 b12 : F}
   rw [map_sub, map_add, D.map_one_eq_zero, d_mul_zero D d1 d1, d_mul_zero D d2 d2]
   simp
 
-/-- **Section 4.10 as a named statement** (lines 1315-1403; NOT proved in this module).
+/-- **Section 4.10 as a named statement** (Section `sec:d2-critical-star`; NOT proved in this module).
 A centered planar Newtonian triple of unit masses in circular coordinates `(Pc i, Mc i)`, with
 force constant `g ≠ 0`, zero doubled kinetic product and zero signed potential, has constant
 ratios of its three nonzero signed lengths. -/

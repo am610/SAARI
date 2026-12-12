@@ -3,7 +3,7 @@ import Saari.EqualMassDimTwo.TangentAttached
 import Saari.EqualMassDimTwo.FlowBoxTaylor
 
 /-!
-# Equal-Mass (`no_dim_two`, D2.6): interface for the critical systems 4.15 / 4.17 (`0 sorry`)
+# Equal-Mass (`no_dim_two`): interface for the critical systems 4.15 / 4.17 (`0 sorry`)
 
 Shared specification between
 

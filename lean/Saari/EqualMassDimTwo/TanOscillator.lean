@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-# Equal-Mass (`no_dim_two`, D2.6): differential-field oscillator cores (`0 sorry`)
+# Equal-Mass (`no_dim_two`): differential-field oscillator cores (`0 sorry`)
 
 Pure derivation algebra extracted from `saari_equal_mass.tex` Section 4 (tangential divisors),
 in the same style as `Saari.EqualMassDimTwo.TanAlgebra.lean`: an arbitrary field `L` with a derivation
@@ -13,20 +13,20 @@ by the caller.
 
 * `derivation_mul`, `derivation_two_mul`, `derivation_three_mul`: Leibniz rule and its iterates
   (binomial expansion of `D³(fg)`).
-* `oscillator_product_third` (4.2, lines 408-410): if `D²f = A·f` and `D²g = A·g` then
+* `oscillator_product_third` (4.2): if `D²f = A·f` and `D²g = A·g` then
   `(fg)''' = 4A(fg)' + 2A'(fg)` — the product identity behind `D³S_j = A_jDS_j + O(z^{δ+n})`
-  (line 413) and the comparisons at lines 420, 449-450.
-* `oscillator_log_deriv`, `oscillator_sum_log_deriv` (4.5, lines 654, 664): for an oscillator
+  (Section `sec:d2-tangent-binaries`) and the comparisons at Section `sec:d2-tangent-binaries`.
+* `oscillator_log_deriv`, `oscillator_sum_log_deriv` (4.5, `sec:d2-tangent-adjacent`, 664): for an oscillator
   `f` with `f ≠ 0`, `D(Df/f) = A - (Df/f)²`; hence `S' = -(H² + G²)` when the two multipliers
   are opposite.
-* `oscillator_wronskian_eq_zero` (4.12, line 1553): `ω = hk' - h'k` is constant for two
+* `oscillator_wronskian_eq_zero` (4.12, `sec:d2-tangent-finite-triangle`): `ω = hk' - h'k` is constant for two
   solutions of the same oscillator `h'' = ΛE·h`, `k'' = ΛE·k`.
-* `critical_oscillator_balance` (4.5, lines 658-666): differentiating
+* `critical_oscillator_balance` (4.5, `sec:d2-tangent-adjacent`): differentiating
   `B' - SB = F·B^{-3/2}` and substituting `B'' - SB' + (H²+G²)B = 0`, `S' = -(H²+G²)`,
   `F' = 2SF` gives `B'/B = 4S/3`, and substitution back gives the cleared form of
   `F = SB^{5/2}/3` (the orders `2` versus `7/3` at a simple root of `hk` are the caller's
   valuation input, cf. `Saari.EqualMassDimTwo.TanPoly` for the multiplicity language).
-* `conic_identity` (4.12, lines 1553-1558): with `u = √B`, `v = B'`, `ω = hk' - h'k` and
+* `conic_identity` (4.12, `sec:d2-tangent-finite-triangle`): with `u = √B`, `v = B'`, `ω = hk' - h'k` and
   `C` defined (cleared) by `C·u = h'k'·u + 2Λ`, one has `v² = 4Cu² - 8Λu + ω²`.
 -/
 
@@ -37,7 +37,7 @@ section Oscillator
 
 variable {K L : Type*} [CommRing K] [Field L] [Algebra K L] (D : Derivation K L L)
 
-/-- **Leibniz rule in a field** (4.2, line 408). -/
+/-- **Leibniz rule in a field** (4.2). -/
 theorem derivation_mul (x y : L) : D (x * y) = x * D y + y * D x := by
   simp [smul_eq_mul]
 
@@ -48,7 +48,7 @@ theorem derivation_two_mul (f g : L) :
   rw [hm f g, map_add, hm g (D f), hm f (D g)]
   ring
 
-/-- **Third derivative of a product** (binomial expansion; 4.2, lines 408-410). -/
+/-- **Third derivative of a product** (binomial expansion; 4.2). -/
 theorem derivation_three_mul (f g : L) :
     D (D (D (f * g))) =
       f * D (D (D g)) + 3 * D f * D (D g) + 3 * D (D f) * D g + D (D (D f)) * g := by
@@ -63,7 +63,7 @@ theorem derivation_three_mul (f g : L) :
         simp only [map_add, hm, h2]
         ring
 
-/-- **Oscillator product identity** (4.2, lines 408-413): if `D²f = A·f` and `D²g = A·g`
+/-- **Oscillator product identity** (4.2): if `D²f = A·f` and `D²g = A·g`
 (common multiplier), then `(fg)''' = 4A(fg)' + 2A'(fg)`. -/
 theorem oscillator_product_third {f g A : L}
     (hf : D (D f) = A * f) (hg : D (D g) = A * g) :
@@ -79,7 +79,7 @@ theorem oscillator_product_third {f g A : L}
   rw [derivation_three_mul D f g, hf3, hg3, hf, hg, derivation_mul D f g]
   ring
 
-/-- **Logarithmic-derivative identity for one oscillator** (4.5, line 654: with `H = h'/h`,
+/-- **Logarithmic-derivative identity for one oscillator** (4.5, `sec:d2-tangent-adjacent`: with `H = h'/h`,
 `H'` is expressed through the multiplier). If `D²f = A·f` and `f ≠ 0`, then
 `D(Df/f) = A - (Df/f)²`. -/
 theorem oscillator_log_deriv {f A : L} (hf : D (D f) = A * f) (hf0 : f ≠ 0) :
@@ -93,7 +93,7 @@ theorem oscillator_log_deriv {f A : L} (hf : D (D f) = A * f) (hf0 : f ≠ 0) :
     linear_combination hdiff + (D f / f) * hHf
   exact mul_left_cancel₀ hf0 key
 
-/-- **Sum of logarithmic derivatives with opposite multipliers** (4.5, line 664:
+/-- **Sum of logarithmic derivatives with opposite multipliers** (4.5, `sec:d2-tangent-adjacent`:
 `S' = -(H² + G²)` for `S = H + G`). -/
 theorem oscillator_sum_log_deriv {h k Ah Ak : L}
     (hh : D (D h) = Ah * h) (hk : D (D k) = Ak * k) (hh0 : h ≠ 0) (hk0 : k ≠ 0) :
@@ -101,7 +101,7 @@ theorem oscillator_sum_log_deriv {h k Ah Ak : L}
   rw [map_add, oscillator_log_deriv D hh hh0, oscillator_log_deriv D hk hk0]
   ring
 
-/-- **Wronskian of two solutions of one oscillator is constant** (4.12, line 1553:
+/-- **Wronskian of two solutions of one oscillator is constant** (4.12, `sec:d2-tangent-finite-triangle`:
 `ω = hk' - h'k` is a constant). Here the common force is written `Λ·E` with abstract `E`
 (in the TeX, `E = B^{-3/2}`). -/
 theorem oscillator_wronskian_eq_zero {h k Λ E : L}
@@ -110,13 +110,13 @@ theorem oscillator_wronskian_eq_zero {h k Λ E : L}
   rw [map_sub, derivation_mul D h (D k), derivation_mul D (D h) k, hh, hk]
   ring
 
-/-- **Critical oscillator balance** (4.5, lines 658-666). Inputs are the two identities
+/-- **Critical oscillator balance** (4.5, `sec:d2-tangent-adjacent`). Inputs are the two identities
 obtained by adding/subtracting the critical equations after multiplication by `h, k`
-(lines 658-662), in cleared form with abstract `E` for `B^{-3/2}`:
-`B'' = SB' - (H²+G²)B`, `B' - SB = F·E`, together with `S' = -(H²+G²)` (line 664),
-`F' = 2SF` (line 664, from `F = (hk)²/W₀`) and the cleared logarithmic derivative of `E`,
+(Section `sec:d2-tangent-adjacent`), in cleared form with abstract `E` for `B^{-3/2}`:
+`B'' = SB' - (H²+G²)B`, `B' - SB = F·E`, together with `S' = -(H²+G²)` (Section `sec:d2-tangent-adjacent`),
+`F' = 2SF` (Section `sec:d2-tangent-adjacent`, from `F = (hk)²/W₀`) and the cleared logarithmic derivative of `E`,
 `2(E'·B) = -3B'·E`. Conclusion: `B'/B = 4S/3` (cleared: `3B' = 4SB`) and the cleared
-substitution `3(F·E) = SB` (the TeX `F = SB^{5/2}/3`, line 665). The hypothesis `F·E ≠ 0`
+substitution `3(F·E) = SB` (the TeX `F = SB^{5/2}/3`, Section `sec:d2-tangent-adjacent`). The hypothesis `F·E ≠ 0`
 is the generic nonvanishing at the chosen point. -/
 theorem critical_oscillator_balance {B S F E H G : L}
     (hS : D S = -(H ^ 2 + G ^ 2))
@@ -140,7 +140,7 @@ theorem critical_oscillator_balance {B S F E H G : L}
   have hB' : 3 * D B = 4 * S * B := by linear_combination -hbal
   exact ⟨hB', by linear_combination -3 * hsecond - hbal⟩
 
-/-- **Conic identity** (4.12, lines 1553-1558). With `u` a square root of `B = hk`
+/-- **Conic identity** (4.12, `sec:d2-tangent-finite-triangle`). With `u` a square root of `B = hk`
 (`u^2 = hk`), `v = B' = h'k + hk'`, `ω = hk' - h'k`, and `C` given in cleared form by
 `C·u = h'k'·u + 2Λ` (the TeX `C = h'k' + 2ΛB^{-1/2}`), one has
 `v² = 4Cu² - 8Λu + ω²`. -/

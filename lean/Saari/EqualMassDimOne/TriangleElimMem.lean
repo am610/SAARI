@@ -1,7 +1,7 @@
 import Saari.EqualMassDimOne.TriangleElimIndepFastProf
 
 /-!
-# Equal-Mass, item 3: memory-bounded evaluation in `ℤ[α]/(P)` on single natural numbers
+# Equal-Mass, dimension one: memory-bounded evaluation in `ℤ[α]/(P)` on single natural numbers
 
 The kernel keeps every intermediate value of one declaration alive, so the cost of a check is the
 total size of all numbers it creates.  This module evaluates products modulo `P` on *one* natural

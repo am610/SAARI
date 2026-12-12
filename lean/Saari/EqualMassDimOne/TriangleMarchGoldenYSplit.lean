@@ -1,7 +1,7 @@
 import Saari.EqualMassDimOne.TriangleMarchGoldenYLit
 
 /-!
-# Equal-Mass: [degree-2, scale-1 copy for the golden profile; machine-generated] node runs split into a value walk and a bound walk (`0 sorry`)
+# Equal-Mass: [degree-2, scale-1 copy for the golden profile; produced mechanically, checked by the kernel] node runs split into a value walk and a bound walk (`0 sorry`)
 
 `GC.walkV` carries a pair (Kronecker value, bound) per register and tests the Kronecker size
 conditions at every reduction.  The bounds do not depend on the node once the literals are given

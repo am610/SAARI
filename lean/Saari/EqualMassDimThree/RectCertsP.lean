@@ -575,7 +575,7 @@ private theorem no_rect_chart_B_p_zero_crit {u : ℝ} (hu : u ∈ Ioo (0 : ℝ) 
   have hmu3 : Poly3TDegValid ⟨1, 1⟩ u_3 := poly3TDegValid_CC Polynomial.X
   have hmt3 : Poly3TDegValid ⟨2, 1⟩ t_3 :=
     poly3TDegValid_C (by omega) (fun j hj => by
-      rw [Polynomial.coeff_X]; exact if_neg (by omega))
+      rw [Polynomial.coeff_X]; exact ite_eq_right (by omega))
   have hmx3 : Poly3TDegValid ⟨1, 1⟩ x_3 := poly3TDegValid_X
   have hmden3 : Poly3TDegValid ⟨1, 1⟩ den_v3 := poly3TDegValid_CC (listToPolyInt virDenList)
   have hmnw3 : Poly3TDegValid _ nw_v3 :=
@@ -869,8 +869,8 @@ private theorem no_rect_chart_B_p_zero_crit {u : ℝ} (hu : u ∈ Ioo (0 : ℝ) 
   have hψc : ψ c_3 = δ * (t * b) := by
     simp only [ψ, c_3, t_3, x_3, BiQuad.liftHom_inl, map_mul, hden_ev, evalPolyInt3C_C, evalPolyInt3C_X, evalPolyInt2C_X]
     dsimp only [δ, X_c]; ring
-  have hψp : ψ (0) = δ * 0 := by simp [ψ, BiQuad.gen1, BiQuad.gen2, s₁]
-  have hψq : ψ ((BiQuad.gen1 w1_3 0)) = δ * q := by simp [ψ, BiQuad.gen1, BiQuad.gen2, s₁]
+  have hψp : ψ (0) = δ * 0 := by simp [ψ, s₁]
+  have hψq : ψ ((BiQuad.gen1 w1_3 0)) = δ * q := by simp [ψ, BiQuad.gen1, s₁]
   have hhom4 := rectPotScaled_homog δ 1 (u : ℂ) b (t * b) 0 q 6 4 (by omega)
   have hhom6 := rectPotScaled_homog δ 1 (u : ℂ) b (t * b) 0 q 6 6 (by omega)
   rw [hψd, hψu, hψb, hψc, hψp, hψq, hhom4, hU4, mul_zero] at hc4
@@ -1076,8 +1076,8 @@ private theorem no_rect_chart_B_p_zero_gen {u : ℝ} (hu : u ∈ Ioo (0 : ℝ) 1
   have hψb : ψ b_g = δ * b := by simp [ψ, b_g, BiQuad.gen1, s₁]
   have hψc : ψ c_g = δ * (t * b) := by
     dsimp [ψ, c_g, s₁]; simp; ring
-  have hψp : ψ 0 = δ * 0 := by simp [ψ, BiQuad.gen1, BiQuad.gen2, s₂]
-  have hψq : ψ (BiQuad.gen2 w1_g w2_g) = δ * q := by simp [ψ, BiQuad.gen1, BiQuad.gen2, s₂]
+  have hψp : ψ 0 = δ * 0 := by simp [ψ, s₂]
+  have hψq : ψ (BiQuad.gen2 w1_g w2_g) = δ * q := by simp [ψ, BiQuad.gen2, s₂]
   have hhom4 := rectPotScaled_homog δ 1 (u : ℂ) b (t * b) 0 q 8 4 (by omega)
   have hhom6 := rectPotScaled_homog δ 1 (u : ℂ) b (t * b) 0 q 8 6 (by omega)
   have hhom8 := rectPotScaled_homog δ 1 (u : ℂ) b (t * b) 0 q 8 8 (by omega)
@@ -1085,7 +1085,7 @@ private theorem no_rect_chart_B_p_zero_gen {u : ℝ} (hu : u ∈ Ioo (0 : ℝ) 1
   rw [hψd, hψu, hψb, hψc, hψp, hψq, hhom6, hU6, mul_zero] at hc6
   rw [hψd, hψu, hψb, hψc, hψp, hψq, hhom8, hU8, mul_zero] at hc8
   dsimp only [ψ, tgt4, tgt6, tgt8] at hc4 hc6 hc8
-  simp only [BiQuad.liftHom_apply, map_zero, zero_mul, mul_zero, add_zero, map_mul,
+  simp only [BiQuad.liftHom_apply, map_zero, zero_mul, add_zero, map_mul,
     evalPolyInt2C_C] at hc4 hc6 hc8
   have hF6_0 : evalPolyInt2C (u : ℂ) t (listToPolyInt2 bpz_F6) = 0 :=
     (mul_eq_zero.mp hc4.symm).resolve_left
@@ -1188,7 +1188,7 @@ theorem no_rect_chart_B_p_zero_bnz {u : ℝ} (hu : u ∈ Ioo (0 : ℝ) 1)
       dsimp only [bpz_a11, bpz_a12, bpz_rhs1]
       simp only [listToPolyInt2, listToPolyInt, map_add, map_mul, map_zero, mul_zero, add_zero, evalPolyInt2C_C, evalPolyInt2C_X,
         Polynomial.aeval_C, Polynomial.aeval_X, algebraMap_int_eq, Int.coe_castRingHom,
-        Int.cast_zero, Int.cast_one, Int.cast_neg, Int.cast_ofNat]
+        Int.cast_one, Int.cast_neg, Int.cast_ofNat]
       linear_combination hvir
     have heq2' : evalPolyInt2C (u : ℂ) t (listToPolyInt2 bpz_a21) * b ^ 2 +
         evalPolyInt2C (u : ℂ) t (listToPolyInt2 bpz_a22) * q ^ 2 -
@@ -1199,7 +1199,7 @@ theorem no_rect_chart_B_p_zero_bnz {u : ℝ} (hu : u ∈ Ioo (0 : ℝ) 1)
       dsimp only [bpz_a21, bpz_a22, bpz_rhs2]
       simp only [listToPolyInt2, listToPolyInt, map_add, map_mul, map_zero, mul_zero, add_zero, evalPolyInt2C_C, evalPolyInt2C_X,
         Polynomial.aeval_C, Polynomial.aeval_X, algebraMap_int_eq, Int.coe_castRingHom,
-        Int.cast_zero, Int.cast_one, Int.cast_neg, Int.cast_ofNat] at hu2 ⊢
+        Int.cast_one, Int.cast_neg, Int.cast_ofNat] at hu2 ⊢
       linear_combination hu2
     have hg_ne := aeval_knownUFactorPoly_ne_zero hu hnsq (c := 8) (by decide) 1 1 1 0 0 0
     have hden_p : listToPolyInt2 bpz_a11 * listToPolyInt2 bpz_a22 -

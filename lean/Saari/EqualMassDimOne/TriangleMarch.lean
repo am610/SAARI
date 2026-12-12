@@ -4,7 +4,7 @@ import Saari.EqualMassDimOne.TriangleChart2
 # Equal-Mass: Interior Initial Data of the Nontrue-Triangle March (`0 sorry`)
 
 The interior initial data of the elimination march
-(`finite_triangle_elimination.py` / `measure_34x34.py`): the three leading
+(`finite_triangle_elimination.py`): the three leading
 interior reciprocals `z = (z1, z2, z3)` on the cyclic edges `(0,1), (1,2), (2,0)`
 and the two centered leading columns `X0, Y0` (the minus column shifted down by
 two), together with
@@ -109,13 +109,17 @@ def goldenInit (α : κ) : TriInit κ where
   X0 := centeredCol 1 α
   Y0 := centeredCol (5 - 3*α) (2*α - 3)
 
+omit [CharZero κ] in
 lemma goldenInit_z_sum (α : κ) :
     (goldenInit α).z1 + (goldenInit α).z2 + (goldenInit α).z3 = 0 := by
   show (-1-α) + α + 1 = 0
   ring
 
+omit [CharZero κ] in
 lemma goldenInit_zOf_0 (α : κ) : (goldenInit α).zOf 0 = -1-α := rfl
+omit [CharZero κ] in
 lemma goldenInit_zOf_1 (α : κ) : (goldenInit α).zOf 1 = α := rfl
+omit [CharZero κ] in
 lemma goldenInit_zOf_2 (α : κ) : (goldenInit α).zOf 2 = 1 := rfl
 
 lemma goldenInit_dX_0 (α : κ) : (goldenInit α).dX 0 = 1 := centeredCol_diff01 1 α
@@ -162,6 +166,7 @@ lemma goldenInit_dy_prop (α : κ) (hP : α^2 - α - 1 = 0) (e : Fin 3) :
   · exact h1
   · exact h2
 
+omit [CharZero κ] in
 lemma golden_sq (α : κ) (hP : α^2 - α - 1 = 0) : (1+α)^2 * (5-3*α) = 1 := by
   linear_combination (-3*α-4)*hP
 
@@ -295,11 +300,13 @@ def indepInit (a : κ) : TriInit κ where
   X0 := centeredCol (indepDx a 0) (indepDx a 1)
   Y0 := centeredCol (indepDy a 0) (indepDy a 1)
 
+omit [CharZero κ] in
 lemma indepInit_z_sum (a : κ) :
     (indepInit a).z1 + (indepInit a).z2 + (indepInit a).z3 = 0 := by
   show (1:κ) + a + (-1-a) = 0
   ring
 
+omit [CharZero κ] in
 lemma indepInit_zOf (a : κ) (i : Fin 3) : (indepInit a).zOf i = indepZ a i := rfl
 
 lemma indepInit_dX (a : κ) (e : Fin 3) :
@@ -419,12 +426,16 @@ def shiftSeq (s : ℕ → κ) : ℕ → κ :=
     | 0 => 0
     | (n+1) => s n
 
+omit [CharZero κ] in
 lemma shiftSeq_zero (s : ℕ → κ) : shiftSeq s 0 = 0 := rfl
+omit [CharZero κ] in
 lemma shiftSeq_succ (s : ℕ → κ) (n : ℕ) : shiftSeq s (n+1) = s n := rfl
 
+omit [CharZero κ] in
 lemma comExt_eq_shiftSeq (rExt : Fin 3 → ℕ → κ) (i : Fin 3) :
     comExt rExt i = shiftSeq (rExt i) := rfl
 
+omit [CharZero κ] in
 /-- Shifting the second factor of a Cauchy sum shifts the index. -/
 lemma cauchySeq_shift_right (a b : ℕ → κ) (d : ℕ) :
     cauchySeq a (shiftSeq b) (d+1) = cauchySeq a b d := by
@@ -444,6 +455,7 @@ lemma cauchySeq_shift_right (a b : ℕ → κ) (d : ℕ) :
     _ = cauchySeq a b d := by
         simp [cauchySeq, finSum_eq_sum_range]
 
+omit [CharZero κ] in
 /-- Shifting the first factor of a Cauchy sum shifts the index. -/
 lemma cauchySeq_shift_left (a b : ℕ → κ) (d : ℕ) :
     cauchySeq (shiftSeq a) b (d+1) = cauchySeq a b d := by
@@ -462,11 +474,13 @@ lemma cauchySeq_shift_left (a b : ℕ → κ) (d : ℕ) :
     _ = cauchySeq a b d := by
         simp [cauchySeq, finSum_eq_sum_range]
 
+omit [CharZero κ] in
 lemma cauchySeq_shift_shift (a b : ℕ → κ) (d : ℕ) :
     cauchySeq (shiftSeq a) (shiftSeq b) (d+2) = cauchySeq a b d := by
   show cauchySeq (shiftSeq a) (shiftSeq b) ((d+1)+1) = cauchySeq a b d
   rw [cauchySeq_shift_right, cauchySeq_shift_left]
 
+omit [CharZero κ] in
 /-- Shifting the second factor twice shifts the index down by two. -/
 lemma cauchySeq_shift_shift_left (a b : ℕ → κ) (d : ℕ) (hd : 1 ≤ d) :
     cauchySeq a (shiftSeq (shiftSeq b)) (d+1) = cauchySeq a b (d-1) := by
@@ -479,6 +493,7 @@ lemma cauchySeq_neg_right (a b : ℕ → κ) (d : ℕ) :
     cauchySeq a (fun m => -b m) d = -cauchySeq a b d := by
   simp only [cauchySeq, finSum_eq_sum_range, mul_neg, Finset.sum_neg_distrib]
 
+omit [CharZero κ] in
 /-- The square of a shifted sequence is the double shift of the square. -/
 lemma cauchySeq_sq_shift (r : ℕ → κ) :
     cauchySeq (shiftSeq r) (shiftSeq r) = shiftSeq (shiftSeq (cauchySeq r r)) := by
@@ -490,6 +505,7 @@ lemma cauchySeq_sq_shift (r : ℕ → κ) :
       rw [cauchySeq_shift_shift]
       rfl
 
+omit [CharZero κ] in
 /-- The cube of a shifted sequence is the triple shift of the cube. -/
 lemma rCubed_shiftSeq (r : ℕ → κ) (d : ℕ) :
     rCubed (shiftSeq r) (d+3) = rCubed r d := by
@@ -499,10 +515,12 @@ lemma rCubed_shiftSeq (r : ℕ → κ) (d : ℕ) :
     cauchySeq_shift_left]
   rfl
 
+omit [CharZero κ] in
 lemma rCubed_comExt_succ (rExt : Fin 3 → ℕ → κ) (i : Fin 3) (d : ℕ) :
     rCubed (comExt rExt i) (d+3) = rCubed (rExt i) d := by
   rw [comExt_eq_shiftSeq, rCubed_shiftSeq]
 
+omit [CharZero κ] in
 /-- Below index three the cube of a shifted sequence vanishes. -/
 lemma rCubed_shiftSeq_of_le_two (r : ℕ → κ) : ∀ j : ℕ, j ≤ 2 → rCubed (shiftSeq r) j = 0
   | 0, _ => by simp [rCubed, cauchySeq, finSum, shiftSeq_zero]
@@ -515,6 +533,7 @@ lemma rCubed_shiftSeq_of_le_two (r : ℕ → κ) : ∀ j : ℕ, j ≤ 2 → rCub
       rw [h2]
       simp [cauchySeq, finSum, shiftSeq_zero, shiftSeq_succ]
 
+omit [CharZero κ] in
 lemma rCubed_comExt_of_le_two (rExt : Fin 3 → ℕ → κ) (i : Fin 3) :
     ∀ j : ℕ, j ≤ 2 → rCubed (comExt rExt i) j = 0 := by
   intro j hj
@@ -668,6 +687,7 @@ structure TriJet (κ : Type*) [Field κ] [CharZero κ] where
 
 /-! ## First consequences of the march relations -/
 
+omit [CharZero κ] in
 /-- The raw exterior plus-force sum vanishes below Newton index three. -/
 lemma WpForce_eq_zero_of_le_two (rExt : Fin 3 → ℕ → κ) (X : Fin 3 → ℕ → κ) (Wp : ℕ → κ) :
     ∀ d : ℕ, d ≤ 2 → WpForce rExt X Wp d = 0 := by
@@ -676,6 +696,7 @@ lemma WpForce_eq_zero_of_le_two (rExt : Fin 3 → ℕ → κ) (X : Fin 3 → ℕ
   exact cauchySeq_eq_zero_of_left _ _ d
     (fun m hm => rCubed_comExt_of_le_two rExt i m (hm.trans hd))
 
+omit [CharZero κ] in
 /-- The raw exterior minus-force sum vanishes below Newton index three. -/
 lemma WmForce_eq_zero_of_le_two (rExt : Fin 3 → ℕ → κ) (Y : Fin 3 → ℕ → κ) (Wm : ℕ → κ) :
     ∀ d : ℕ, d ≤ 2 → WmForce rExt Y Wm d = 0 := by
@@ -684,6 +705,7 @@ lemma WmForce_eq_zero_of_le_two (rExt : Fin 3 → ℕ → κ) (Y : Fin 3 → ℕ
   exact cauchySeq_eq_zero_of_left _ _ d
     (fun m hm => rCubed_comExt_of_le_two rExt i m (hm.trans hd))
 
+omit [CharZero κ] in
 /-- The exterior plus force vanishes below Newton index three. -/
 lemma FpExt_eq_zero_of_le_two (rExt : Fin 3 → ℕ → κ) (X : Fin 3 → ℕ → κ) (Wp : ℕ → κ)
     (i : Fin 3) : ∀ d : ℕ, d ≤ 2 → FpExt rExt X Wp i d = 0 := by
@@ -694,6 +716,7 @@ lemma FpExt_eq_zero_of_le_two (rExt : Fin 3 → ℕ → κ) (X : Fin 3 → ℕ �
       (fun m hm => rCubed_comExt_of_le_two rExt i m (hm.trans hd)),
     WpForce_eq_zero_of_le_two rExt X Wp d hd, mul_zero, sub_zero]
 
+omit [CharZero κ] in
 /-- The exterior minus force vanishes below Newton index three. -/
 lemma FmExt_eq_zero_of_le_two (rExt : Fin 3 → ℕ → κ) (Y : Fin 3 → ℕ → κ) (Wm : ℕ → κ)
     (i : Fin 3) : ∀ d : ℕ, d ≤ 2 → FmExt rExt Y Wm i d = 0 := by

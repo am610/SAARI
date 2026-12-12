@@ -2,7 +2,7 @@ import Saari.EqualMassDimTwo.TangentSeriesFourAdjCore
 import Saari.EqualMassDimTwo.TangentSeriesFourAdjPoint
 
 /-!
-# Equal-Mass (`no_dim_two`, D2.6): four maximal poles with adjacent zeros, the
+# Equal-Mass (`no_dim_two`): four maximal poles with adjacent zeros, the
 coefficient-level exclusion on the divided series core (TeX Section 4.8) (`0 sorry`)
 
 * `HTo H N f`: the coefficients of `f` through order `N` lie in the subring `H`; calculus
@@ -78,7 +78,7 @@ theorem coeff_X_mul_mem (i : ℕ) (q : PowerSeries F)
 theorem exists_shift (b : PowerSeries F) : ∃ b' : PowerSeries F,
     b = z * b' + PowerSeries.C (ev b) ∧
       ∀ k, PowerSeries.coeff k b' = PowerSeries.coeff (k + 1) b :=
-  ⟨_, PowerSeries.eq_X_mul_shift_add_const b, fun k => PowerSeries.coeff_mk _ _⟩
+  ⟨_, PowerSeries.eq_X_mul_shift_add_const b, fun _k => PowerSeries.coeff_mk _ _⟩
 
 /-- division by a series whose constant coefficient is a unit of `H`. -/
 theorem HTo.div {h : PowerSeries F} (hfg : f * g = h) {c : F} (hc : c ∈ H)

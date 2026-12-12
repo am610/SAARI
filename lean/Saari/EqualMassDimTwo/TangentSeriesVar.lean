@@ -2,7 +2,7 @@ import Saari.EqualMassDimTwo.TangentCount
 import Saari.EqualMassDimTwo.TangentSeriesAdjacent
 
 /-!
-# Equal-Mass (`no_dim_two`, D2.6): the variation hypotheses `hvar` (`0 sorry`)
+# Equal-Mass (`no_dim_two`): the variation hypotheses `hvar` (`0 sorry`)
 
 The series-level local exclusions of the tangential flow box need "the limiting configuration is
 not constant along the divisor" (`hvar` of TeX Sections 4.5, 4.12, 4.13). The common source is
@@ -86,7 +86,7 @@ variable {M : DimTwoSurfaceModel} {F : Type*} [Field F] [Algebra ℂ F]
 
 /-- **`VarZ` for the real model**: at a place whose projective signed-distance image is a curve,
 the limiting squared distances of the inertial flow-box model are not all constant
-(TeX l.909 "at finite shape its distance image is a curve"). -/
+(TeX Section `sec:d2-forced-tangency` "at finite shape its distance image is a curve"). -/
 theorem varZ_of_distanceCurve {P : DivisorialPlace ℂ M.L} (hcurve : HasDistanceCurve M P)
     (FB : TangentFlowBox ℂ F M.D) (hord : OrderClause P FB)
     (T : TangentInertialModel FB.toFlowCoeff FB.m) (hT : ∀ e, T.rr e = FB.emb (M.r e)) :

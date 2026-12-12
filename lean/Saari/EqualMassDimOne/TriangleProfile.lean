@@ -1,13 +1,10 @@
 import Saari.EqualMassDimOne.Local
 import Mathlib.RingTheory.Nullstellensatz
 
-set_option autoImplicit true
-set_option relaxedAutoImplicit true
-
 /-!
 # Equal-Mass (`d = 1 & 2`): Order-`1/2` Nontrue Triangle Leading-Profile Resonance & Cubic-Root (`q = 0`) Exclusion (`0 sorry`)
 
-Formalizes `saari_equal_mass.tex` Section 9 (`lines 4263–4422`) over arbitrary
+Formalizes `saari_equal_mass.tex` Section 9 over arbitrary
 `{κ : Type*} [Field κ] [CharZero κ] [IsAlgClosed κ] [Algebra ℂ κ]`:
 1. `exists_complex_zero_of_aeval_zero`: Hilbert Nullstellensatz transfer of finite polynomial
    vanishing over `ℂ` from any `ℂ`-algebra field `κ` to `ℂ`.
@@ -62,7 +59,7 @@ theorem exists_complex_zero_of_aeval_zero {σ : Type*} [Finite σ]
     simp [ev] at hk
   exact one_ne_zero h10
 
-/-- **Finite-Triangle Distinct-Cube Clearing Identity (`saari_equal_mass.tex:4299–4303`):** -/
+/-- **Finite-Triangle Distinct-Cube Clearing Identity (`saari_equal_mass.tex`):** -/
 theorem finite_triangle_distinct_clearing {R : Type*} [CommRing R]
     {z₁ z₂ z₃ : R} (hsum : z₁ + z₂ + z₃ = 0) :
     let k₁ := z₁ ^ 3
@@ -79,7 +76,7 @@ theorem finite_triangle_distinct_clearing {R : Type*} [CommRing R]
   subst hz₃
   ring
 
-/-- **Finite-Triangle Degenerate-Heron Clearing Identity (`saari_equal_mass.tex:4304–4307`):** -/
+/-- **Finite-Triangle Degenerate-Heron Clearing Identity (`saari_equal_mass.tex`):** -/
 theorem finite_triangle_degenerate_clearing {R : Type*} [CommRing R]
     {z₁ z₂ z₃ : R} (hsum : z₁ + z₂ + z₃ = 0) :
     let q := z₁ * z₂ + z₂ * z₃ + z₃ * z₁
@@ -92,7 +89,7 @@ theorem finite_triangle_degenerate_clearing {R : Type*} [CommRing R]
   subst hz₃
   ring
 
-/-- **Finite-Triangle Cubic-Root (`q = 0`) Norm Exclusion (`saari_equal_mass.tex:4404–4419`):** -/
+/-- **Finite-Triangle Cubic-Root (`q = 0`) Norm Exclusion (`saari_equal_mass.tex`):** -/
 theorem finite_triangle_cubic_root_exclusion
     {J K ρ : ℝ} {a : ℂ} {x lam : Fin 3 → ℂ}
     (hJ_nn : 0 ≤ J) (hK54 : 54 ≤ K)
@@ -1796,7 +1793,7 @@ theorem IsNontrueTriangle.qProf_ne_zero [IsAlgClosed κ]
       rw [hneg2, ← map_mul, ← map_mul, HahnSeries.C_apply, HahnSeries.coeff_single_same]
     rw [hrhs_ang] at hc
     simp only [HahnSeries.coeff_add, hint_ang, HahnSeries.C_apply,
-      HahnSeries.coeff_single_zero_mul, hext_ang, hrhs_ang] at hc
+      HahnSeries.coeff_single_zero_mul, hext_ang] at hc
     dsimp only [a, b, VP, VM] at haVM_add_bVP hc ⊢
     have hdiff : (3 : κ) * (4 : κ)⁻¹ * (WP.coeff 0 * WM.coeff 2 - WM.coeff 0 * WP.coeff 2) =
         -2 * i_κ * L_κ := by
@@ -1849,8 +1846,8 @@ theorem IsNontrueTriangle.qProf_ne_zero [IsAlgClosed κ]
     have hZe_c3 : (M.ZL e).coeff 3 = 8 * k0 * ((uP j - uP i).coeff 0 * (uM j - uM i).coeff 2) := by
       rw [hZe]
       have hm := coeff_mul_of_orderTop_ge hPe_ge hMe_ge 1
-      simp only [Nat.cast_one, show (0 + 2 + 1 : ℤ) = 3 by omega,
-        Finset.sum_range_succ, Finset.sum_range_one,
+      simp only [Nat.cast_one, 
+        Finset.sum_range_succ, 
         Nat.cast_zero, zero_add, tsub_self, Nat.reduceSub,
         show (2 + 1 : ℤ) = 3 by omega] at hm
       rw [hm]
@@ -1862,8 +1859,8 @@ theorem IsNontrueTriangle.qProf_ne_zero [IsAlgClosed κ]
           48 * k0 ^ 2 * ((uP j - uP i).coeff 0 * (uM j - uM i).coeff 2) := by
       rw [hZe]
       have hm := coeff_mul_of_orderTop_ge hPe_ge hMe_ge 2
-      simp only [Nat.cast_ofNat, show (0 + 2 + 2 : ℤ) = 4 by omega,
-        Finset.sum_range_succ, Finset.sum_range_one,
+      simp only [Nat.cast_ofNat, 
+        Finset.sum_range_succ, 
         Nat.cast_zero, Nat.cast_one, zero_add, tsub_zero,
         Nat.reduceSub, show (2 + 2 : ℤ) = 4 by omega, show (2 + 1 : ℤ) = 3 by omega] at hm
       rw [hm]
@@ -2015,8 +2012,8 @@ theorem IsNontrueTriangle.qProf_ne_zero [IsAlgClosed κ]
         ze ^ 3 * (-16 * k0 * (uM j - uM i).coeff 2) := by
       rw [hr3_eq, mul_assoc, HahnSeries.coeff_single_mul]
       have hm := coeff_mul_of_orderTop_ge h1pρ_ge0 hMe_ge 1
-      simp only [Nat.cast_one, show (0 + 2 + 1 : ℤ) = 3 by omega,
-        Finset.sum_range_succ, Finset.sum_range_one,
+      simp only [Nat.cast_one, 
+        Finset.sum_range_succ, 
         Nat.cast_zero, zero_add, tsub_self, Nat.reduceSub,
         show (2 + 1 : ℤ) = 3 by omega] at hm
       rw [show (0 - -3 : ℤ) = 3 by omega, hm]
@@ -2067,7 +2064,7 @@ theorem IsNontrueTriangle.qProf_ne_zero [IsAlgClosed κ]
       rw [hs, Finset.sum_insert (by decide), Finset.sum_insert (by decide), Finset.sum_singleton] at h
       have hc := congrArg (fun f : LaurentSeries κ => f.coeff 0) h
       simp only [show edgeOfPair 0 1 = 0 from rfl, show edgeOfPair 0 2 = 1 from rfl, show edgeOfPair 0 3 = 2 from rfl] at hc
-      have he0 := hextM_f 0; simp only [hext0, hext1, hext2] at he0
+      have he0 := hextM_f 0; simp only [hext0] at he0
       have hd0 : M.qM 3 - M.qM 0 = WM - uM 0 := hextM_diff 0
       rw [show M.qM 1 - M.qM 0 = uM 1 - uM 0 from huM_diff01.symm,
           show M.qM 2 - M.qM 0 = -(uM 0 - uM 2) by rw [huM_diff20]; ring,
@@ -2081,7 +2078,7 @@ theorem IsNontrueTriangle.qProf_ne_zero [IsAlgClosed κ]
       rw [hs, Finset.sum_insert (by decide), Finset.sum_insert (by decide), Finset.sum_singleton] at h
       have hc := congrArg (fun f : LaurentSeries κ => f.coeff 0) h
       simp only [show edgeOfPair 1 0 = 0 from rfl, show edgeOfPair 1 2 = 3 from rfl, show edgeOfPair 1 3 = 4 from rfl] at hc
-      have he1 := hextM_f 1; simp only [hext0, hext1, hext2] at he1
+      have he1 := hextM_f 1; simp only [hext1] at he1
       have hd1 : M.qM 3 - M.qM 1 = WM - uM 1 := hextM_diff 1
       rw [show M.qM 0 - M.qM 1 = -(uM 1 - uM 0) by rw [huM_diff01]; ring,
           show M.qM 2 - M.qM 1 = uM 2 - uM 1 from huM_diff12.symm,
@@ -2095,7 +2092,7 @@ theorem IsNontrueTriangle.qProf_ne_zero [IsAlgClosed κ]
       rw [hs, Finset.sum_insert (by decide), Finset.sum_insert (by decide), Finset.sum_singleton] at h
       have hc := congrArg (fun f : LaurentSeries κ => f.coeff 0) h
       simp only [show edgeOfPair 2 0 = 1 from rfl, show edgeOfPair 2 1 = 3 from rfl, show edgeOfPair 2 3 = 5 from rfl] at hc
-      have he2 := hextM_f 2; simp only [hext0, hext1, hext2] at he2
+      have he2 := hextM_f 2; simp only [hext2] at he2
       have hd2 : M.qM 3 - M.qM 2 = WM - uM 2 := hextM_diff 2
       rw [show M.qM 0 - M.qM 2 = uM 0 - uM 2 from huM_diff20.symm,
           show M.qM 1 - M.qM 2 = -(uM 2 - uM 1) by rw [huM_diff12]; ring,
@@ -2112,7 +2109,7 @@ theorem IsNontrueTriangle.qProf_ne_zero [IsAlgClosed κ]
         rw [M.Dt_add, M.Dt_add, M.Dt_C_mul, M.Dt_C_mul, M.Dt_C_mul, M.Dt_C_mul,
             ← mul_assoc, ← map_mul, show (4 : κ)⁻¹ * (4 * (3 : κ)⁻¹) = (3 : κ)⁻¹ by norm_num]
       have hcoeff (f : LaurentSeries κ) : (M.Dt (M.Dt f)).coeff 0 = 2 * f.coeff 4 := by
-        convert hDt2_c f 0 using 1 <;> norm_num
+        convert hDt2_c f 0 using 1; norm_num
       have hrhs : (M.Dt (M.Dt (M.qM ⟨i.1, by omega⟩)) + HahnSeries.C ((4 : κ)⁻¹) * M.Dt (M.Dt WM)).coeff 0 =
           (M.Dt (M.Dt (M.qM ⟨i.1, by omega⟩))).coeff 0 + (4 : κ)⁻¹ * (M.Dt (M.Dt WM)).coeff 0 := by
         rw [HahnSeries.coeff_add, HahnSeries.C_apply, HahnSeries.coeff_single_zero_mul]
@@ -2155,16 +2152,16 @@ theorem IsNontrueTriangle.qProf_ne_zero [IsAlgClosed κ]
     have hu4 : ∀ i : Fin 3, (uP i * uM i).coeff 4 =
         X0 i * Y2 i + (12 * k0 * X0 i) * (-4 * k0 * Y0 i) + X2 i * Y0 i := fun i => by
       have hm := coeff_mul_of_orderTop_ge (huP_ge0 i) (huM_ge2 i) 2
-      simp only [Nat.cast_ofNat, show (0 + 2 + 2 : ℤ) = 4 by omega,
-        Finset.sum_range_succ, Finset.sum_range_one,
+      simp only [Nat.cast_ofNat, 
+        Finset.sum_range_succ, 
         Nat.cast_zero, Nat.cast_one, zero_add, tsub_zero,
         Nat.reduceSub, show (2 + 2 : ℤ) = 4 by omega, show (2 + 1 : ℤ) = 3 by omega,
         hX1_vec i, hY1_vec i] at hm
       rw [hm]; dsimp only [X0, Y0, X2, Y2]; ring
     have hw4 := coeff_mul_of_orderTop_ge hWP_ge0 hWM_ge0 4
-    simp only [Nat.cast_ofNat, zero_add, Finset.sum_range_succ, Finset.sum_range_one,
+    simp only [Nat.cast_ofNat, zero_add, Finset.sum_range_succ, 
       Nat.cast_zero, Nat.cast_one, tsub_zero, Nat.reduceSub,
-      hWP_c1, hWP_c3, hWM_c1, hWM_c3, mul_zero, zero_mul, add_zero] at hw4
+      hWP_c1, hWP_c3, hWM_c1, hWM_c3, mul_zero, add_zero] at hw4
     rw [hu4 0, hu4 1, hu4 2, hw4] at hc
     dsimp only [a, b, VP, VM] at hWP_c4 hWM_c4 hVP_VM hab_κ3 hX0Y2_pair hc
     rw [hWP_c4, hWM_c4] at hc
@@ -2184,7 +2181,7 @@ theorem IsNontrueTriangle.qProf_ne_zero [IsAlgClosed κ]
         rw [← map_one (HahnSeries.C : κ →+* LaurentSeries κ), HahnSeries.C_apply,
             HahnSeries.coeff_single_of_ne (by omega)]
       have hm_zr := coeff_mul_of_orderTop_ge hZ_ge hr2_ge 1
-      simp only [Nat.cast_one, zero_add, Finset.sum_range_succ, Finset.sum_range_one,
+      simp only [Nat.cast_one, zero_add, Finset.sum_range_succ, 
         Nat.cast_zero, tsub_self, Nat.reduceSub] at hm_zr
       change (M.ZL (extE i) * (M.r (extE i)) ^ 2).coeff 1 = (1 : LaurentSeries κ).coeff 1 at hZr1
       rw [h1_c1, hm_zr] at hZr1
@@ -2198,10 +2195,10 @@ theorem IsNontrueTriangle.qProf_ne_zero [IsAlgClosed κ]
         rw [hZL_ext i]
         have hm := coeff_mul_of_orderTop_ge (orderTop_sub_ge hWP_ge0 (huP_ge0 i))
           (orderTop_sub_ge hWM_ge0 ((WithTop.coe_le_coe.mpr (by omega)).trans (huM_ge2 i))) 1
-        simp only [Nat.cast_one, zero_add, Finset.sum_range_succ, Finset.sum_range_one,
+        simp only [Nat.cast_one, zero_add, Finset.sum_range_succ, 
           Nat.cast_zero, tsub_self, Nat.reduceSub] at hm
         rw [hm]
-        simp [a, b, X0, hWP_c1, hWM_c1, huM_c0 i, huM_c1 i, hX1_vec i]
+        simp [b, X0, hWP_c1, hWM_c1, huM_c0 i, huM_c1 i, hX1_vec i]
         ring
       have hr2_c0 : ((M.r (extE i)) ^ 2).coeff 0 = (κ_ext i) ^ 2 := by
         rw [sq]
@@ -2211,7 +2208,7 @@ theorem IsNontrueTriangle.qProf_ne_zero [IsAlgClosed κ]
       have hr2_c1 : ((M.r (extE i)) ^ 2).coeff 1 = 2 * κ_ext i * (M.r (extE i)).coeff 1 := by
         rw [sq]
         have hm := coeff_mul_of_orderTop_ge (hr_ext_ge i) (hr_ext_ge i) 1
-        simp only [Nat.cast_one, zero_add, Finset.sum_range_succ, Finset.sum_range_one,
+        simp only [Nat.cast_one, zero_add, Finset.sum_range_succ, 
           Nat.cast_zero, tsub_self, Nat.reduceSub] at hm
         rw [hm]; simp [κ_ext]; ring
       rw [hZ_c0, hZ_c1, hr2_c0, hr2_c1] at hZr1
@@ -2313,7 +2310,7 @@ theorem IsNontrueTriangle.qProf_ne_zero [IsAlgClosed κ]
       dsimp only [U_κ, L_κ]
       have hreal : ((1 + (2 / 7 : ℝ) * (1 - M.L0 ^ 2 / M.U0)) * M.U0 : ℝ) =
           M.U0 + (2 / 7 : ℝ) * (M.U0 - M.L0 ^ 2) := by
-        field_simp [hU0_pos.ne'] <;> ring
+        field_simp [hU0_pos.ne']
       let f := (algebraMap ℂ κ).comp Complex.ofRealHom
       change f (1 + 2 / 7 * (1 - M.L0 ^ 2 / M.U0)) * f M.U0 =
         f M.U0 + 2 * 7⁻¹ * (f M.U0 - (f M.L0)^2)
@@ -2327,7 +2324,7 @@ theorem IsNontrueTriangle.qProf_ne_zero [IsAlgClosed κ]
     ring
   exact no_cubic_root_over_alg_C M.hU0_sq M.hUL_pos hωx_eq hzu hlam_eq hK_eq hrat_eq
 
-/-- **Master Nontrue Triangle Profile Reduction (`saari_equal_mass.tex:4294–4310, 4498–4510`):**
+/-- **Master Nontrue Triangle Profile Reduction (`saari_equal_mass.tex`):**
 Every Branch B (`m_t = 2`) order-`1/2` nontrue triangle reduces (`0 sorry`) to either:
 1. **Golden-Ratio Collinear-Column Profile (`W = 0`):** after an even cyclic shift on `{0, 1, 2}`
    fixing body `3` (preserving `U0, L0, IsNormalizedTime, m_t = 2` and `IsNontrueTriangle`),

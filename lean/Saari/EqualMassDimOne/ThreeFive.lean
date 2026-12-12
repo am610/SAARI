@@ -1,21 +1,18 @@
 import Saari.EqualMassDimOne.Normalize
 
-set_option autoImplicit true
-set_option relaxedAutoImplicit true
-
 /-!
 # Equal-Mass (`d = 1 & 2`): Exclusion of `5` Vanishing Distances & Reduction of `3` Vanishing Distances to `k = 1` Normalized True Triple or Order-`1/2` Nontrue Triangle (`0 sorry`)
 
 Polymorphic over `{κ : Type*} [Field κ] [CharZero κ] [IsAlgClosed κ] [Algebra ℂ κ]`, proving:
 1. **`no_square_eq_17_mul_sq` & `FiniteInertialLaurentModel.no_five_zeros` (`0 sorry`):**
-   Complete formalization of `saari_equal_mass.tex` Section 7.2 (`lines 4021–4102`), ruling out
+   Complete formalization of `saari_equal_mass.tex` Section 7.2, ruling out
    all 5-edge finite-time collision configurations.
 2. **`triple_centered_force_identities` (`0 sorry`):**
    Algebraic force-zero impossibility (`no_both_tri_zero_force`), symmetric mass-inner-product
    identity (`triIP_triFu_triFv_left`, `triIP_triFu_triFv_right`), and cube-root equality
    (`equal_cubes_of_zero_sum_and_zero_inv_sq_sum`).
 3. **`FiniteInertialLaurentModel.three_zeros_true_triple_or_half_nontrue_triangle` (`0 sorry`):**
-   Complete formalization of `saari_equal_mass.tex` Section 7.1 (`lines 3460–3512, 3715–3736`)
+   Complete formalization of `saari_equal_mass.tex` Section 7.1
    together with root-time divisibility and `exists_deflatedTime` (`k ↦ 1`), reducing any 3-zero
    `FiniteInertialLaurentModel κ` (`∀ e, 0 ≤ (d e).order`) to a `k = 1` normalized model `M0`:
    - **Case A (`k = 1` Normalized True Triple):** `M0.IsNormalizedTime`, `M0.m_t = 3`,
@@ -114,7 +111,7 @@ lemma triFu_triFv_eq_zero_iff {κ : Type*} [Field κ] [CharZero κ]
   · rintro ⟨h1, h2⟩
     exact ⟨by linear_combination -h1 + h2, by linear_combination -2 * h1 - h2⟩
 
-/-- **Zero-Force Triangle Impossibility (`saari_equal_mass.tex:3490–3496, 3728–3730`, `0 sorry`):**
+/-- **Zero-Force Triangle Impossibility (`saari_equal_mass.tex`, `0 sorry`):**
 Over any characteristic-zero field `κ`, `(triFu, triFv)` with weights `(κ0^3, κ1^3, κ3^3)` cannot
 simultaneously kill both `(uP, vP)` and `(uM, vM)` when `uP * uM = κ0⁻²`, `vP * vM = κ1⁻²`, and
 `(vP - uP) * (vM - uM) = κ3⁻²`. -/
@@ -511,7 +508,7 @@ lemma IsNormalizedTime.orderTop_of_Dt_sq_order {M : FiniteInertialLaurentModel �
 
 end NormalizedDtHelpers
 
-/-! ## 2. Exclusion of `5` Vanishing Distances (`saari_equal_mass.tex:4021–4102`, `0 sorry`) -/
+/-! ## 2. Exclusion of `5` Vanishing Distances (`saari_equal_mass.tex`, `0 sorry`) -/
 
 section FiveZeros
 
@@ -520,10 +517,10 @@ variable {κ : Type*} [Field κ] [CharZero κ] [Algebra ℂ κ]
 set_option maxHeartbeats 800000 in
 /-- Core subcase IIb exclusion for `5` zeros: `s 0 = s 1 = s_max`, `s 2, s 3, s 4 < s_max`,
 `s 5 = 0`, `M.IsNormalizedTime`, `uP(0) = uM(0) = 0`, `vP(0) ≠ 0`, `vM(0) = 0`, `wP(0) = 0`,
-`wM(0) ≠ 0` (`saari_equal_mass.tex:4056–4100`, `0 sorry`). -/
+`wM(0) ≠ 0` (`saari_equal_mass.tex`, `0 sorry`). -/
 private lemma no_canonical_five_zeros_subcase_IIb (M : FiniteInertialLaurentModel κ)
     (hnorm : M.IsNormalizedTime)
-    (hz0 : 1 ≤ (M.d 0).order) (hz1 : 1 ≤ (M.d 1).order) (hz2 : 1 ≤ (M.d 2).order)
+    (hz0 : 1 ≤ (M.d 0).order) (_hz1 : 1 ≤ (M.d 1).order) (hz2 : 1 ≤ (M.d 2).order)
     (hz3 : 1 ≤ (M.d 3).order) (hz4 : 1 ≤ (M.d 4).order) (hn5 : (M.d 5).order = 0)
     (huP0 : (M.qP 1 - M.qP 0).coeff 0 = 0) (huM0 : (M.qM 1 - M.qM 0).coeff 0 = 0)
     (hvP0 : (M.qP 2 - M.qP 0).coeff 0 ≠ 0) (_hvM0 : (M.qM 2 - M.qM 0).coeff 0 = 0)
@@ -1095,7 +1092,7 @@ private lemma no_canonical_five_zeros_subcase_IIb (M : FiniteInertialLaurentMode
 
 set_option maxHeartbeats 800000 in
 /-- Core subcases I and IIa for `5` zeros: `s 1 = s_max`, `s 3 < s_max`, `max s2 s4 = s_max`,
-`min s2 s4 < s_max`, `s 0 ≤ s_max`, `s 5 = 0` (`saari_equal_mass.tex:4035–4055`, `0 sorry`). -/
+`min s2 s4 < s_max`, `s 0 ≤ s_max`, `s 5 = 0` (`saari_equal_mass.tex`, `0 sorry`). -/
 private lemma no_canonical_five_zeros_subcase_I_IIa (M : FiniteInertialLaurentModel κ)
     (hnorm : M.IsNormalizedTime)
     (hz0 : 1 ≤ (M.d 0).order) (hz1 : 1 ≤ (M.d 1).order) (hz2 : 1 ≤ (M.d 2).order)
@@ -1549,7 +1546,7 @@ private lemma no_canonical_five_zeros_subcase_I_IIa (M : FiniteInertialLaurentMo
 
 /-- Oriented canonical `5`-zero exclusion (`{0, 1, 2, 3, 4}` vanish, `5 = (2, 3)` order `0`,
 `M.IsNormalizedTime`, `(0, 1)` true pair, `(0, 2), (1, 2)` `+`-nonvanishing,
-`(0, 3), (1, 3)` `-`-nonvanishing, `saari_equal_mass.tex:4029–4102`, `0 sorry`). -/
+`(0, 3), (1, 3)` `-`-nonvanishing, `saari_equal_mass.tex`, `0 sorry`). -/
 lemma no_canonical_five_zeros_oriented (M : FiniteInertialLaurentModel κ)
     (hnorm : M.IsNormalizedTime)
     (hz0 : 1 ≤ (M.d 0).order) (hz1 : 1 ≤ (M.d 1).order) (hz2 : 1 ≤ (M.d 2).order)
@@ -1784,7 +1781,7 @@ lemma no_canonical_five_zeros_oriented (M : FiniteInertialLaurentModel κ)
       (by change max (M.d 1).order (M.d 3).order ≤
             max (M.d 0).order (max (M.d 2).order (M.d 4).order); omega)
 
-/-- **Master `5`-Zero Exclusion (`saari_equal_mass.tex:4021–4102`, `0 sorry`):**
+/-- **Master `5`-Zero Exclusion (`saari_equal_mass.tex`, `0 sorry`):**
 No finite-shape `FiniteInertialLaurentModel κ` can have `5` vanishing distances. -/
 theorem no_five_zeros [IsAlgClosed κ] (M : FiniteInertialLaurentModel κ)
     (hfin : ∀ e : Fin 6, 0 ≤ (M.d e).order)
@@ -2071,7 +2068,7 @@ set_option maxHeartbeats 600000 in
 /-- Step A1 of True Triple reduction: in a normalized True Triple on `{0, 1, 3}`
 (`{2, 4, 5}` order `0`, all circular differences on `{0, 1, 2}` vanish at `z = 0`),
 all three vanishing edge orders coincide (`s 0 = s 1 ∧ s 1 = s 3`,
-`saari_equal_mass.tex:3460–3476`, `0 sorry`). -/
+`saari_equal_mass.tex`, `0 sorry`). -/
 private lemma true_triple_equal_edge_orders (M : FiniteInertialLaurentModel κ)
     (hnorm : M.IsNormalizedTime)
     (hz0 : 1 ≤ (M.d 0).order) (hz1 : 1 ≤ (M.d 1).order) (hn2 : (M.d 2).order = 0)
@@ -2471,7 +2468,7 @@ set_option maxHeartbeats 1200000 in
 Any normalized True Triple on `{0, 1, 3}` (`{2, 4, 5}` order `0`) has `s 0 = s 1 = s 3 = 2 * k`,
 `M.m_t = 3 * k`, all circular differences on `{0, 1, 2}` of order `2 * k`, equal inverse-distance
 cubes `2 / 27`, and deflates via `exists_deflatedTime` to a `k = 1` Normalized True Triple `M0`
-(`M0.m_t = 3`, `saari_equal_mass.tex:3476–3512`). -/
+(`M0.m_t = 3`, `saari_equal_mass.tex`). -/
 lemma canonical_true_triple_normalized (M : FiniteInertialLaurentModel κ)
     (hnorm : M.IsNormalizedTime)
     (hz0 : 1 ≤ (M.d 0).order) (hz1 : 1 ≤ (M.d 1).order) (hn2 : (M.d 2).order = 0)
@@ -3559,7 +3556,7 @@ set_option maxHeartbeats 1000000 in
 Any normalized `+`-nonvanishing Nontrue Triangle on `{0, 1, 3}` (`{2, 4, 5}` order `0`) has
 `s 0 = s 1 = s 3 = k`, `M.m_t = 2 * k`, `(qM j - qM i).order = 2 * k` on `{0, 1, 2}`, and deflates
 via `exists_deflatedTime` to a `k = 1` Normalized Order-`1/2` Nontrue Triangle `M0` (`M0.m_t = 2`,
-`saari_equal_mass.tex:3715–3736`). -/
+`saari_equal_mass.tex`). -/
 lemma canonical_nontrue_triangle_normalized (M : FiniteInertialLaurentModel κ)
     (hnorm : M.IsNormalizedTime)
     (hz0 : 1 ≤ (M.d 0).order) (hz1 : 1 ≤ (M.d 1).order) (hn2 : (M.d 2).order = 0)
@@ -4398,7 +4395,7 @@ lemma canonical_nontrue_triangle_normalized (M : FiniteInertialLaurentModel κ)
     (order_sub_of_coeff_mul_eq hk_pos hvM_ne (by rw [hvM_ord0, hs1_k]; ring) (hsubM_c 0 2)).2,
     (order_sub_of_coeff_mul_eq hk_pos hw3M_ne (by rw [hw3M_ord0, hs3_k]; ring) (hsubM_c 1 2)).2⟩
 
-/-- **Master `3`-Zero Reduction (`saari_equal_mass.tex:3460–3512, 3603–3736`, `0 sorry`):**
+/-- **Master `3`-Zero Reduction (`saari_equal_mass.tex`, `0 sorry`):**
 Every finite-shape `FiniteInertialLaurentModel κ` with `3` vanishing distances reduces (via `S₄`,
 `chiralSwap`, `exists_normalizedTime`, and `exists_deflatedTime`) to either a `k = 1` Normalized
 True Triple (`M0.m_t = 3`) or a `k = 1` Normalized Order-`1/2` Nontrue Triangle (`M0.m_t = 2`). -/

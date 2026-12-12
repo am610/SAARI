@@ -3,7 +3,7 @@ import Saari.EqualMassDimOne.TriangleElimSer
 import Saari.EqualMassDimOne.TriangleCoprimeGolden
 
 /-!
-# Equal-Mass, item 3: golden profile, truncated-series reduced determinants
+# Equal-Mass, dimension one: golden profile, truncated-series reduced determinants
 
 The four reduced weighted Sylvester determinants (pairs `(G_3, G_4)`, `(G_3, G_5)` at the two
 roots modulo `89`) certified by the truncated-series engine `Ser.dchkS` instead of the packed

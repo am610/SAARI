@@ -3,9 +3,6 @@ import Saari.EqualMassDimOne.TriangleMarchIndepInterp
 import Saari.EqualMassDimOne.TriangleMarchLink
 import Saari.EqualMassDimOne.TriangleElimIndepLink
 
-set_option autoImplicit true
-set_option relaxedAutoImplicit true
-
 /-!
 # Equal-Mass: the independent jet annihilates `F_2, …, F_5`, from the node checks (`0 sorry`)
 
@@ -51,16 +48,16 @@ lemma litVal_const {K : Type*} [CommRing K] (x q h w h' w' : K) (a : Lit) (hc : 
   · simp [evL3, evL2]
   · simp at this
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 102400000 in
 theorem scope_ok : scopeOK gens (toUs marchItems) = true := by decide +kernel
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 102400000 in
 theorem gen_ok : gens.all (genOK 6 dF sfF prog fac 4 num dexp) = true := by decide +kernel
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 102400000 in
 theorem items_ok :
     marchItems.all (itemOK 6 sfF sUF ((toUs marchItems).map UStep.piv ++ gens)) = true := by
   decide +kernel
 theorem litreg_ok : (fac ++ gens.map num).all (isLitAt prog) = true := by decide +kernel
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 102400000 in
 theorem uni_ok : uniOK Ul nodes Winv 6 181440 = true := by decide +kernel
 theorem U_nodup : Ul.Nodup := by decide +kernel
 theorem const_ok : ([0, 1, 2, 3, 5, 6, 7, 8, 9, 10, 11].all fun f => isConst (litAt prog f)) = true := by
@@ -78,7 +75,7 @@ theorem U_hull_0 (p : ℤ × ℕ) (h : ∀ k < 6, dot (dF k) p ≤ ([0,0,0,0,0,0
   have he1 : 0 ≤ e := by omega
   have he2 : e ≤ 0 := by omega
   have hj : j ≤ 0 := by omega
-  interval_cases e <;> interval_cases j <;> first | (exfalso; omega) | decide
+  interval_cases e; interval_cases j; decide
 
 theorem U_hull_1 (p : ℤ × ℕ) (h : ∀ k < 6, dot (dF k) p ≤ ([0,0,1,-1,1,-1] : List ℤ).getD k 0) : p ∈ Ul := by
   obtain ⟨e, j⟩ := p
@@ -90,7 +87,7 @@ theorem U_hull_1 (p : ℤ × ℕ) (h : ∀ k < 6, dot (dF k) p ≤ ([0,0,1,-1,1,
   have he1 : 0 ≤ e := by omega
   have he2 : e ≤ 0 := by omega
   have hj : j ≤ 1 := by omega
-  interval_cases e <;> interval_cases j <;> first | (exfalso; omega) | decide
+  interval_cases e; interval_cases j <;> first | (exfalso; omega) | decide
 
 theorem U_hull_2 (p : ℤ × ℕ) (h : ∀ k < 6, dot (dF k) p ≤ ([0,0,1,0,1,0] : List ℤ).getD k 0) : p ∈ Ul := by
   obtain ⟨e, j⟩ := p
@@ -102,7 +99,7 @@ theorem U_hull_2 (p : ℤ × ℕ) (h : ∀ k < 6, dot (dF k) p ≤ ([0,0,1,0,1,0
   have he1 : 0 ≤ e := by omega
   have he2 : e ≤ 0 := by omega
   have hj : j ≤ 1 := by omega
-  interval_cases e <;> interval_cases j <;> first | (exfalso; omega) | decide
+  interval_cases e; interval_cases j <;> decide
 
 theorem U_hull_3 (p : ℤ × ℕ) (h : ∀ k < 6, dot (dF k) p ≤ ([0,2,2,0,0,7] : List ℤ).getD k 0) : p ∈ Ul := by
   obtain ⟨e, j⟩ := p
@@ -174,7 +171,7 @@ theorem U_hull_8 (p : ℤ × ℕ) (h : ∀ k < 6, dot (dF k) p ≤ ([2,-2,0,0,2,
   have he1 : 2 ≤ e := by omega
   have he2 : e ≤ 2 := by omega
   have hj : j ≤ 0 := by omega
-  interval_cases e <;> interval_cases j <;> first | (exfalso; omega) | decide
+  interval_cases e; interval_cases j; decide
 
 theorem U_hull : ∀ s ∈ sUF, ∀ p : ℤ × ℕ, (∀ k < 6, dot (dF k) p ≤ s k) → p ∈ Ul := by
   intro s hs
@@ -214,11 +211,13 @@ lemma litAt_of (r : ℕ) (a : Lit) (h : prog[r]? = some (.lit a)) : litAt prog r
 section Main
 variable {K : Type*} [Field K] [CharZero K]
 
+omit [CharZero K] in
 lemma lkv_small (r : ℕ) (l : Lit) (h : lits[r]? = some l) (x q h' w' : K) :
     lkv prog x q h' w' r = litVal x q h' w' l := by
   unfold lkv
   rw [litAt_of r l (prog_small r l h)]
 
+set_option exponentiation.threshold 512 in
 /-- **Independent profile, from the read-back check and traces of the program at the nodes.** -/
 theorem indepFVanish_of_traces {recs : List TRec}
     (hR : recsOK (lookI (mkIdx prog)) 12 100000 (List.range 12) num dexp marchItems recs = true)

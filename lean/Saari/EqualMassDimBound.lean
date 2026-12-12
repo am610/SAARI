@@ -14,7 +14,7 @@ import Mathlib.Analysis.Complex.Polynomial.Basic
 This file proves the field `dim_le_three` of `EqualMassPositiveDimClosure` (`Saari/Spine.lean`)
 unconditionally, with **zero `sorry`s and zero custom `axiom`s**, entirely in the definitions of
 this suite (`Saari.sqDistVec`, `Saari.sqDistVanishingIdeal`, `Saari.sqDistZariskiDim`,
-`Saari.IsNewtonianSolutionC`), under the normalizations of `saari_equal_mass.tex` (L67–81):
+`Saari.IsNewtonianSolutionC`), under the normalizations of `saari_equal_mass.tex`:
 `G = 1`, unit masses `m = (1, 1, 1, 1)`, centered positions `c(z) = 0`, unit inertia `I(z) = 1`.
 
 1. **Shared equal-mass base (`namespace Saari.EqualMass`):**
@@ -43,7 +43,7 @@ namespace Saari.EqualMass
 open scoped BigOperators
 open Finset Set
 
-/-- Four unit masses `m = (1, 1, 1, 1)` (`saari_equal_mass.tex` L67–81). -/
+/-- Four unit masses `m = (1, 1, 1, 1)` (`saari_equal_mass.tex`). -/
 abbrev m4 : Fin 4 → ℝ := fun _ => 1
 
 /-! ## 1. `Fin 4` Sums, Edge Enumeration, and `54 ≤ U²` Lower Bound -/
@@ -1052,7 +1052,7 @@ open Set (Ioo)
 /-! ## 4. Reduced Three-Field Equal-Mass Closure (`dim_le_three` Eliminated) -/
 
 /-- **Unconditional Velocity-Fiber Bound (`dim_le_three`, `0 sorry`):** exactly the field
-`EqualMassPositiveDimClosure.dim_le_three` (`manuscript/main.tex` Section `sec:zariski-closure`,
+`EqualMassPositiveDimClosure.dim_le_three` (`manuscript/main.tex` Section `sec:affine-dependence`,
 `saari_equal_mass.tex` Section `sec:d3-exclusion`) under `G = 1`, `m = (1, 1, 1, 1)`, `c(z) = 0`,
 `I(z) = 1`. -/
 theorem equal_mass_sqDistZariskiDim_le_three :

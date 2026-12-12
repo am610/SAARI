@@ -4,7 +4,7 @@ import Saari.EqualMassDimOne.TriangleElimMemK4b
 import Saari.EqualMassDimOne.TriangleElimMemK5a
 import Saari.EqualMassDimOne.TriangleElimMemK5b
 
-/-! # Equal-Mass, item 3: independent profile, the heavy checks from the kernel checks on
+/-! # Equal-Mass, dimension one: independent profile, the heavy checks from the kernel checks on
 natural numbers
 
 Same statements as `heavy3`, `heavy4`, `heavy5` of `…TriangleElimIndepHeavy3/4/5`. -/

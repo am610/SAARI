@@ -3,7 +3,7 @@ import Saari.EqualMassDimTwo.TangentSeriesTriangleCritAng
 import Saari.EqualMassDimTwo.Closure
 
 /-!
-# Equal-Mass (`no_dim_two`, D2.6): pattern `A`, unconditional (`0 sorry`)
+# Equal-Mass (`no_dim_two`): pattern `A`, unconditional (`0 sorry`)
 
 TeX Section 4.12 completed: the critical case `δ = 0` (`TriCore.crit_false`) needs the
 angular-momentum bound `AngBound` of the inertial model, which holds for every inertial model on a
@@ -64,6 +64,7 @@ theorem angBound_swap : T.swap.AngBound ↔ T.AngBound := by
     ring
   rw [e, HahnSeries.orderTop_neg]
 
+omit [CharZero C] in
 /-- the bound from the squared angular momentum `(∑ p Dq)² = z^{2m} a`. -/
 theorem angBound_of_sq (a : F)
     (h : (∑ i, T.p i * serD P.d (T.q i)) ^ 2 =

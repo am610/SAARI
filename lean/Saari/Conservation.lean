@@ -21,8 +21,7 @@ Section 1 of both `manuscript/main.tex` and `saari_equal_mass.tex`, with zero `s
 5. **Sundman–Cauchy–Schwarz Inequality & `J = K` Relative-Equilibrium Theorem:**
    `L² ≤ 2 I T` (`J = U L² ≤ I U² = K`), and equality `J = K` on a constant-inertia orbit
    forces uniform `SO(2)` rigid rotation (`IsRelativeEquilibriumC`).
-6. **Lower bound for four unit masses.** `K = I U² ≥ 54` with `G = 1` (`saari_equal_mass.tex`
-   L254, L4393, L4665).
+6. **Lower bound for four unit masses.** `K = I U² ≥ 54` with `G = 1` (`saari_equal_mass.tex`).
 7. **Higher Potential Derivatives (`I''' = 2 U'`, `I⁽⁴⁾ = 2 U''`) & Global-Time (`t ∈ ℝ`) Gluing:**
    Genuine `HasDerivAt` differentiation of `U'(t)` and `U''(t)` proving `U' = U'' = 0` along any
    constant-inertia orbit, plus uniform linear center-of-mass motion, `ω ≠ 0`, and global `ℝ`
@@ -749,7 +748,7 @@ theorem sundman_inequality {n : ℕ} {m : Fin n → ℝ} (hm : ∀ i, 0 ≤ m i)
       ring
     linarith
 
-/-- **`J = K` Rigidity Theorem (`saari_equal_mass.tex` L83–87):**
+/-- **`J = K` Rigidity Theorem (`saari_equal_mass.tex`):**
 If a collision-free centered constant-inertia orbit (`n ≥ 2`) satisfies `U₀ * L₀² = I₀ * U₀²`
 (`J = K`), then it is a uniform `SO(2)` relative equilibrium. -/
 theorem relativeEquilibrium_of_J_eq_K {n : ℕ} (hn : 2 ≤ n)
@@ -854,7 +853,7 @@ lemma sum_pair_sq_eq_inertia_unit_mass {n : ℕ} (z : Fin n → ℂ)
   simp only [sum_const, card_univ, Fintype.card_fin, nsmul_eq_mul, ← mul_sum]
   ring
 
-/-- **Equal-Mass Physical Bound (`saari_equal_mass.tex` L254, L4393, L4665):**
+/-- **Equal-Mass Physical Bound (`saari_equal_mass.tex`):**
 For four unit masses (`mᵢ = 1`, `G = 1`) at any collision-free configuration `z : Fin 4 → ℂ`,
 the scale-invariant quantity `K = I(z) * U(z)²` satisfies `54 ≤ K`. -/
 theorem equal_mass_K_ge_54 (z : Fin 4 → ℂ) (hcoll : Function.Injective z) :
@@ -935,13 +934,13 @@ theorem equal_mass_K_ge_54 (z : Fin 4 → ℂ) (hcoll : Function.Injective z) :
 
 /-! ## 7. First and Second Potential Derivatives (`I''' = 2 U'`, `I⁽⁴⁾ = 2 U''`) -/
 
-/-- Pairwise formula for `U'(t)` (`manuscript/main.tex` L225, `verification/square_pilot.py` L46):
+/-- Pairwise formula for `U'(t)` (`manuscript/main.tex`, `verification/square_pilot.py` L46):
 `U'(z, w) = (1/2) ∑ᵢ ∑_{j ≠ i} G mᵢ mⱼ (-⟨zⱼ - zᵢ, wⱼ - wᵢ⟩ / ‖zⱼ - zᵢ‖³)`. -/
 noncomputable def potentialDeriv1C {n : ℕ} (G : ℝ) (m : Fin n → ℝ) (z w : Fin n → ℂ) : ℝ :=
   (1 / 2 : ℝ) * ∑ i, ∑ j ∈ univ.erase i,
     G * m i * m j * (-dotC (z j - z i) (w j - w i) / ‖z j - z i‖ ^ 3)
 
-/-- Pairwise formula for `U''(t)` (`manuscript/main.tex` L232–237, `verification/square_pilot.py`
+/-- Pairwise formula for `U''(t)` (`manuscript/main.tex`, `verification/square_pilot.py`
 L47–50):
 `U''(z, w) = (1/2) ∑ᵢ ∑_{j ≠ i} G mᵢ mⱼ (3 ⟨s, u⟩² / r⁵ - (‖u‖² + ⟨s, α⟩) / r³)`. -/
 noncomputable def potentialDeriv2C {n : ℕ} (G : ℝ) (m : Fin n → ℝ) (z w : Fin n → ℂ) : ℝ :=
@@ -1329,7 +1328,7 @@ theorem saariConjecturePlanar_imp_global {n : ℕ} (hn : 2 ≤ n)
   fun G m _ _ hSolG hConstG =>
     saari_fixed_mass_imp_global hn (hSaari G m) hSolG hConstG
 
-/-- Equal-mass bounded-interval to global-`ℝ` gluing theorem (`saari_equal_mass.tex` L78–87). -/
+/-- Equal-mass bounded-interval to global-`ℝ` gluing theorem (`saari_equal_mass.tex`). -/
 theorem saariPlanarFourEqualMass_imp_global
     (hEqual : SaariPlanarFourEqualMass) :
     SaariPlanarFourEqualMassGlobal :=
@@ -1340,7 +1339,7 @@ theorem saariPlanarFourEqualMass_imp_global
 
 /-- Along any centered constant-inertia Newtonian trajectory (`n ≥ 2`), individual body positions
 and velocities remain uniformly bounded (`mᵢ ‖zᵢ(t)‖² ≤ I₀` and `mᵢ ‖wᵢ(t)‖² ≤ U₀`,
-`saari_equal_mass.tex` L78–80). -/
+`saari_equal_mass.tex`). -/
 theorem constant_inertia_phase_bounds {n : ℕ} (hn : 2 ≤ n)
     {G : ℝ} {m : Fin n → ℝ} {a b : ℝ} {z w : ℝ → Fin n → ℂ}
     (hSol : IsNewtonianSolutionC G m a b z w)
@@ -1528,7 +1527,7 @@ theorem relativeEquilibrium_is_central_configuration {n : ℕ} (hn : 2 ≤ n)
         planeEquivComplex_centerOfMass]
     simpa [z] using haccC t ht i
 
-/-- **Newtonian Spatiotemporal & Mass Similarity Reduction (`0 sorry`, `saari_equal_mass.tex` L67–81):**
+/-- **Newtonian Spatiotemporal & Mass Similarity Reduction (`0 sorry`, `saari_equal_mass.tex`):**
 Given any centered collision-free Newtonian solution `(z, w)` on `(a, b)` and positive scaling
 factors `μ > 0` (mass scale) and `r > 0` (length scale), setting `α = √(G / (μ r³))` and defining
 `m'ᵢ = μ mᵢ`, `Z(τ, i) = r⁻¹ z(τ / α, i)`, `W(τ, i) = α⁻¹ r⁻¹ w(τ / α, i)` on `(a α, b α)` produces

@@ -2,7 +2,7 @@ import Saari.EqualMassDimTwo.TangentCriticalSpec
 import Saari.EqualMassDimTwo.TangentAdjacent
 
 /-!
-# Equal-Mass (`no_dim_two`, D2.6): exclusion of the critical path system (TeX 4.15)
+# Equal-Mass (`no_dim_two`): exclusion of the critical path system (TeX 4.15)
 
 `PathCriticalAlg.false`: the corrected critical path system has no solution, given Puiseux places
 at `ξ = ∞` (`PuiseuxSupply`). The proof is an order / leading-coefficient computation in `C((T))`

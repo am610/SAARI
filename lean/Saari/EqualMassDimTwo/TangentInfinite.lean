@@ -1,9 +1,9 @@
 import Saari.EqualMassDimTwo.TangentCombined
 
 /-!
-# Equal-Mass (`no_dim_two`, D2.6): tangential divisors at shape infinity (`0 sorry`)
+# Equal-Mass (`no_dim_two`): tangential divisors at shape infinity (`0 sorry`)
 
-`saari_equal_mass.tex` Section 4.6 (lines 912-921), the infinite-shape counterpart of
+`saari_equal_mass.tex` Section 4.6 (`sec:d2-forced-tangency`), the infinite-shape counterpart of
 `no_complementary_pole`, for a flow box `FB : TangentFlowBox C F X`.
 
 `r : Fin 6 → L` are the signed distances (as in `no_complementary_pole`), `N < 0` the minimal order
@@ -228,6 +228,7 @@ lemma d_eq_zero_of_sq_eq_neg_one (D : Derivation C F F) {x : F} (h : x ^ 2 = -1)
   have : 2 * x * D x = 0 := by linear_combination hd
   exact (mul_eq_zero.mp this).resolve_left (mul_ne_zero h2F hx0)
 
+omit [CharZero C] in
 /-- The leading data of the six signed distances at order `N`. -/
 lemma lead_data (FB : TangentFlowBox C F X) (r : Fin 6 → L) (hr0 : ∀ e, r e ≠ 0)
     (N : ℤ) (hmin : ∀ e, N ≤ (FB.emb (r e)).order) (e : Fin 6) :
@@ -243,6 +244,7 @@ lemma lead_data (FB : TangentFlowBox C F X) (r : Fin 6 → L) (hr0 : ∀ e, r e 
   · intro ho
     exact (order_eq_iff_orderTop_and_coeff.mp ⟨hne, ho⟩).2
 
+omit [CharZero C] in
 /-- The maximal pole order exists at infinite shape. -/
 lemma exists_maximal_pole_order (FB : TangentFlowBox C F X) (r : Fin 6 → L)
     (hinf : ∃ e, (FB.emb (r e)).order < 0) :
@@ -252,7 +254,7 @@ lemma exists_maximal_pole_order (FB : TangentFlowBox C F X) (r : Fin 6 → L)
   obtain ⟨e₁, he₁⟩ := hinf
   exact ⟨_, lt_of_le_of_lt (he₀ e₁ (mem_univ _)) he₁, fun e => he₀ e (mem_univ _), e₀, rfl⟩
 
-/-- **Maximal poles at shape infinity** (Section 4.6, lines 913-920). With constant inertia, the
+/-- **Maximal poles at shape infinity** (Section 4.6, `sec:d2-forced-tangency`). With constant inertia, the
 planar Gram relation, and a projective distance image that is a curve (`hcurve`: some ratio of
 leading coefficients varies), the edges of maximal pole order are either the three edges of a star,
 or at least four in number. -/
@@ -347,7 +349,7 @@ theorem infinite_shape_cases (FB : TangentFlowBox C F X) (r : Fin 6 → L) (hr0 
     exact (pow_ne_zero_iff two_ne_zero).symm
 
 /-- **No tangential divisor at shape infinity carries a pole of a complementary potential**
-(Section 4.6, lines 912-921), conditional on the local exclusions.
+(Section 4.6, `sec:d2-forced-tangency`), conditional on the local exclusions.
 
 `r` are the signed distances, `N < 0` their minimal order (so `-N` is the maximal pole order).
 `hcurve`: the projective distance image is a curve (a ratio of leading coefficients varies along the

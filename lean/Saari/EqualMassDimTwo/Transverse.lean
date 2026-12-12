@@ -73,7 +73,7 @@ lemma finite_shape_or_infinite :
       by_contra hlt
       exact hall ⟨e, by omega⟩
 
-/-- **The `m < 0` virial exclusion** (`saari_equal_mass.tex:833–847`): at finite shape the time
+/-- **The `m < 0` virial exclusion** (`saari_equal_mass.tex` Section `sec:d2-forced-tangency`): at finite shape the time
 differential `dt/dz = τ_inv⁻¹` is a nonzero power series, so `m = ord (dt/dz) ≥ 0`. -/
 theorem finite_time_of_finite_shape (hfin : ∀ e : Fin 6, 0 ≤ (A.d e).order) :
     (∃ g : PowerSeries κ, g ≠ 0 ∧ HahnSeries.ofPowerSeries ℤ κ g = A.τ_inv⁻¹) ∧
@@ -98,7 +98,7 @@ theorem lt_three_zeros_of_finite_shape (H3 : NoThreeOrMoreZeros κ)
   obtain ⟨M, -, -, -, -, -, hd⟩ := A.exists_finiteInertialModel hfinZ
   exact H3 M (by rw [hd]; exact hfin) (by rw [hd]; omega)
 
-/-- **D2.4 main theorem** (`saari_equal_mass.tex:829–870`): on the Laurent arc of a transverse
+/-- **D2.4 main theorem** (`saari_equal_mass.tex` Section `sec:d2-forced-tangency`): on the Laurent arc of a transverse
 divisor, every complementary potential `C_j = 1/r_j + 1/b_j` (here `A.r e + A.r (5 - e)`, `A.r`
 being the reciprocal distances) is regular. Finite shape: fewer than three zeros, then no zero or
 one complementary pair. Shape infinity: no distance vanishes. -/
@@ -125,7 +125,7 @@ theorem transverse_complEdge_potential_regular (H3 : NoThreeOrMoreZeros κ) (e :
   · change ((0 : ℤ) : WithTop ℤ) ≤ (A.r 4 + A.r 1).orderTop; rwa [add_comm]
   · change ((0 : ℤ) : WithTop ℤ) ≤ (A.r 5 + A.r 0).orderTop; rwa [add_comm]
 
-/-- **Transverse zero pattern** (`saari_equal_mass.tex:256–269, 845–847`): on the arc of a
+/-- **Transverse zero pattern** (`saari_equal_mass.tex` Sections `sec:d2-transverse-divisor`, `sec:d2-forced-tangency`): on the arc of a
 transverse divisor either no distance vanishes, or the shape is finite and exactly one
 complementary pair `{e, complEdge e}` vanishes, both to the same order `k ≥ 1`, the time order
 satisfies `m + 1 = 2 k` (`m = ord (dt/dz)`, so `m` is odd), and the pair potential has the limit

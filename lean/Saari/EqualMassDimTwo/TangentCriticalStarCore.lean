@@ -1,9 +1,9 @@
 import Saari.EqualMassDimTwo.TangentCriticalStarAlg
 
 /-!
-# Equal-Mass (`no_dim_two`, D2.6): the critical star at `λ = 0` (`0 sorry`)
+# Equal-Mass (`no_dim_two`): the critical star at `λ = 0` (`0 sorry`)
 
-`saari_equal_mass.tex` Section 4.10 (lines 1364-1407), algebraic form.  The coefficient field here
+`saari_equal_mass.tex` Section 4.10 (`sec:d2-critical-star`), algebraic form.  The coefficient field here
 is `(F, ∂_λ)` with time coordinate `ξ = λ` (the ratio of two signed lengths), and `pt` is a point
 `λ = 0`.  Data: the shape functions `X, Y` (`X Y = λ²`, `(X-1)(Y-1)(1+λ)² = λ²`), the first signed
 length `a`, `μ = a² λ'`, the logarithmic `λ`-derivatives `π, ν` of the first relative vector, and

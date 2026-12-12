@@ -1,7 +1,7 @@
 import Saari.EqualMassDimTwo.TangentSeriesAttachedA
 
 /-!
-# Equal-Mass (`no_dim_two`, D2.6): Section 4.16 for an inertial tangential model (`0 sorry`)
+# Equal-Mass (`no_dim_two`): Section 4.16 for an inertial tangential model (`0 sorry`)
 
 Series-level reduction `hred` of the attached nontrue triangle (pattern C) for a raw
 `TangentInertialModel`, in the canonical labelling: triangle `{0,1,2}` (edges `0, 1, 3`) with equal
@@ -10,11 +10,11 @@ limiting minus coordinates, attached edge `{0,3}` (edge `2`) with equal limiting
 * `TangentInertialModel.exists_attachedCore`: order bookkeeping, existence of the divided system
   `AttachedCore` when the triangle orders are all `t + l` and the attached order is `t`;
 * `TangentInertialModel.attached_reduction_orders`: the reduction for that order pattern
-  (TeX 2061-2121 for `l > 0`, TeX 2218-2261 for `l = 0`);
-* `TangentInertialModel.attached_order_cases`: the order trichotomy of TeX 2051-2059 (potential
+  (TeX Section `sec:d2-tangent-attached` for `l > 0`, TeX Section `sec:d2-tangent-attached` for `l = 0`);
+* `TangentInertialModel.attached_order_cases`: the order trichotomy of TeX Section `sec:d2-tangent-attached` (potential
   cancellation + closure of the triangle small differences);
 * `TangentInertialModel.attached_reduction`: the reduction for all order patterns; the three
-  patterns "attached edge and exactly one triangle edge maximal" (TeX 2123-2216) enter as named
+  patterns "attached edge and exactly one triangle edge maximal" (TeX Section `sec:d2-tangent-attached`) enter as named
   hypotheses `hinc01`, `hinc02`, `hcomp`.
 -/
 
@@ -244,7 +244,7 @@ theorem pole_of_eq (e : Fin 6)
   (T.pole_iff_coeff e).mpr (by rw [T.coeff_Zs]; exact h)
 
 /-- **Section 4.16 for the raw model, triangle orders `t + l`, attached order `t`**
-(`l = 0`: TeX 2218-2261; `l > 0`: TeX 2061-2121). Named hypotheses: `hvar` (the shape varies) and
+(`l = 0`: TeX Section `sec:d2-tangent-attached`; `l > 0`: TeX Section `sec:d2-tangent-attached`). Named hypotheses: `hvar` (the shape varies) and
 the algebraicity clauses `halgA`, `halgB` of the critical system (`l = 0`, `δ = 2m - 3t = 2t`). -/
 theorem attached_reduction_orders' {t l : ℕ} (ht : 0 < t)
     (hr0 : T.OrdIs 0 (t + l)) (hr1 : T.OrdIs 1 (t + l)) (hr3 : T.OrdIs 3 (t + l))
@@ -356,7 +356,7 @@ theorem closure_false {x y w : LaurentSeries F} {a b c : ℕ} (hx : x.orderTop =
   omega
 
 omit [CharZero C] in
-/-- **The order patterns of an attached nontrue triangle** (TeX 2051-2059): either the three
+/-- **The order patterns of an attached nontrue triangle** (TeX Section `sec:d2-tangent-attached`): either the three
 triangle edges have a common order `t + l` and the attached edge has order `t`, or the attached
 edge and exactly one triangle edge have the maximal order `s` and the two other triangle edges
 have a common smaller order `t`. -/
@@ -460,7 +460,7 @@ theorem attached_order_cases
       exact Or.inr (Or.inr (Or.inr ⟨n2, n0, hn0, hlt, o3, o2, o0, o1⟩))
 
 /-- (unconditional algebraicity hypotheses) **Section 4.16 for the raw model, triangle orders `t + l`, attached order `t`**
-(`l = 0`: TeX 2218-2261; `l > 0`: TeX 2061-2121). Named hypotheses: `hvar` (the shape varies) and
+(`l = 0`: TeX Section `sec:d2-tangent-attached`; `l > 0`: TeX Section `sec:d2-tangent-attached`). Named hypotheses: `hvar` (the shape varies) and
 the algebraicity clauses `halgA`, `halgB` of the critical system (`l = 0`, `δ = 2m - 3t = 2t`). -/
 theorem attached_reduction_orders {t l : ℕ} (ht : 0 < t)
     (hr0 : T.OrdIs 0 (t + l)) (hr1 : T.OrdIs 1 (t + l)) (hr3 : T.OrdIs 3 (t + l))
@@ -483,7 +483,7 @@ theorem attached_reduction_orders {t l : ℕ} (ht : 0 < t)
 equal limiting minus coordinates, attached edge `{0,3}` with equal limiting plus coordinates.
 Derived: the order trichotomy and the complete reduction when the three triangle orders agree.
 Named hypotheses: `hvar` (the shape varies), `halgA/halgB` (algebraicity clauses of the critical
-system, all four orders `s`, `2m = 5s`), and `hinc01`, `hinc02`, `hcomp` (TeX 2123-2216: the
+system, all four orders `s`, `2m = 5s`), and `hinc01`, `hinc02`, `hcomp` (TeX Section `sec:d2-tangent-attached`: the
 attached edge and exactly one triangle edge have the maximal order). -/
 theorem attached_reduction' (Other : Prop)
     (hM1 : T.Mc 1 = T.Mc 0) (hM2 : T.Mc 2 = T.Mc 0) (hP3 : T.Pc 3 = T.Pc 0)
@@ -535,7 +535,7 @@ theorem attached_reduction' (Other : Prop)
 equal limiting minus coordinates, attached edge `{0,3}` with equal limiting plus coordinates.
 Derived: the order trichotomy and the complete reduction when the three triangle orders agree.
 Named hypotheses: `hvar` (the shape varies), `halgA/halgB` (algebraicity clauses of the critical
-system, all four orders `s`, `2m = 5s`), and `hinc01`, `hinc02`, `hcomp` (TeX 2123-2216: the
+system, all four orders `s`, `2m = 5s`), and `hinc01`, `hinc02`, `hcomp` (TeX Section `sec:d2-tangent-attached`: the
 attached edge and exactly one triangle edge have the maximal order). -/
 theorem attached_reduction (Other : Prop)
     (hM1 : T.Mc 1 = T.Mc 0) (hM2 : T.Mc 2 = T.Mc 0) (hP3 : T.Pc 3 = T.Pc 0)

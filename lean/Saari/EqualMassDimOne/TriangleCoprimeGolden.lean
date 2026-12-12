@@ -5,7 +5,8 @@ import Saari.EqualMassDimOne.TriangleCoprime
 
 Residues of the characteristic-zero quotients `Q_34` (deg 2304) and `Q_35` (deg 2480) at the
 2 roots of the profile polynomial modulo 89, and modular Bezout cofactors, packed
-little-endian in base `2^7` hex literals. Machine-generated data.
+little-endian in base `2^7` hex literals. The data were produced by external computer algebra and are
+checked here by the kernel.
 -/
 
 open Polynomial

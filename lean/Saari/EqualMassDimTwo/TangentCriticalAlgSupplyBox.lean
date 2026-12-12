@@ -2,7 +2,7 @@ import Saari.EqualMassDimTwo.FlowBox
 import Saari.EqualMassDimTwo.TangentCriticalAlgSupply
 
 /-!
-# Equal-Mass (`no_dim_two`, D2.6): leading coefficients of the concrete flow box (`0 sorry`)
+# Equal-Mass (`no_dim_two`): leading coefficients of the concrete flow box (`0 sorry`)
 
 For flow-box data `FD` (TeX Section 4.2) with embedding `FD.emb : L → K((ξ))((z))`:
 
@@ -345,6 +345,7 @@ theorem lead_emb (f : L) (n : ℤ) (hlow : ∀ k < n, (FD.emb f).coeff k = 0) :
 
 /-! ### Transcendence degree one -/
 
+omit [CharZero K] in
 lemma aeval_map_aeval_algHom {A A' : Type*} [CommRing A] [CommRing A'] [Algebra K A]
     [Algebra K A'] (φ : A →ₐ[K] A') (t b : A) (p : Polynomial (Polynomial K)) :
     Polynomial.aeval (φ b) (p.map (Polynomial.aeval (φ t)).toRingHom) =

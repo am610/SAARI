@@ -1,14 +1,11 @@
 import Saari.EqualMassDimOne.ThreeFive
 
-set_option autoImplicit true
-set_option relaxedAutoImplicit true
-
 /-!
 # Equal-Mass (`d = 1 & 2`): Exclusion of `4` Vanishing Distances & Master `≥ 3`-Zero Classification (`0 sorry`)
 
 Polymorphic over `{κ : Type*} [Field κ] [CharZero κ] [IsAlgClosed κ] [Algebra ℂ κ]`, proving:
 1. **`FiniteInertialLaurentModel.no_four_zeros` (`0 sorry`):**
-   Complete formalization of `saari_equal_mass.tex` Section 7.2 (`lines 3768–4019`), ruling out
+   Complete formalization of `saari_equal_mass.tex` Section 7.2, ruling out
    all 4-edge finite-time collision configurations (both `1`-true-pair and distinct-limit attached
    triangles across unequal orders, `q = p`, `p = 1` with `q = 1/2` and `q = 3/5`, `p > 4/3` with
    `q = p/3`, and `p = 4/3` with `q = 4/9` via the constant chiral pairing `∑ qM_i Dt qP_i`).
@@ -361,7 +358,7 @@ private lemma no_adj_1_5_maximal (M : FiniteInertialLaurentModel κ)
   have hτ2 : τ 2 = 3 := by decide
   have hτ3 : τ 3 = 1 := by decide
   apply (M.perm τ).no_canonical_adj_maximal_opposite
-    (by change 1 ≤ (M.d (edgeOfPair (τ 0) (τ 1))).order; rw [hτ0, hτ1]; exact hz1)
+    (by show 1 ≤ (M.d (edgeOfPair (τ 0) (τ 1))).order; rw [hτ0, hτ1]; exact hz1)
   · rfl
   · change (M.d (edgeOfPair (τ 0) (τ 2))).order = (M.d (edgeOfPair (τ 0) (τ 1))).order
     rw [hτ0, hτ1, hτ2]; exact hs5_eq
@@ -410,7 +407,7 @@ private lemma r_pow3_orderTop_and_coeff (M : FiniteInertialLaurentModel κ) (e :
 
 end Helpers
 
-/-! ## 2. Part I: Attached Triangle with a True Pair (`saari_equal_mass.tex:3978–4019`, `0 sorry`) -/
+/-! ## 2. Part I: Attached Triangle with a True Pair (`saari_equal_mass.tex`, `0 sorry`) -/
 
 section FourZerosPartI
 
@@ -419,7 +416,7 @@ variable {κ : Type*} [Field κ] [CharZero κ] [Algebra ℂ κ]
 set_option maxHeartbeats 800000 in
 /-- Excludes an attached triangle `{0, 1, 3, 5}` (`2, 4` order `0`, `s 3 ≤ s 1`) with a true pair on
 `0 = (0, 1)` (`uP(0) = uM(0) = 0`), `vP(0) ≠ 0`, `vM(0) = 0`, `wP(0) = 0`, `wM(0) ≠ 0`
-(`saari_equal_mass.tex:3978–4019`, `0 sorry`). -/
+(`saari_equal_mass.tex`, `0 sorry`). -/
 private lemma no_attached_triangle_true_pair_ord (M : FiniteInertialLaurentModel κ)
     (hnorm : M.IsNormalizedTime)
     (hz0 : 1 ≤ (M.d 0).order) (hz1 : 1 ≤ (M.d 1).order) (hn2 : (M.d 2).order = 0)
@@ -954,7 +951,7 @@ private lemma no_attached_triangle_true_pair (M : FiniteInertialLaurentModel κ)
 
 end FourZerosPartI
 
-/-! ## 3. Shared Nontrue-Edge Relative Series & Part II.U: Unequal Triangle Orders (`saari_equal_mass.tex:3780–3812`, `0 sorry`) -/
+/-! ## 3. Shared Nontrue-Edge Relative Series & Part II.U: Unequal Triangle Orders (`saari_equal_mass.tex`, `0 sorry`) -/
 
 section FourZerosPartIIU
 
@@ -1096,7 +1093,7 @@ private lemma nontrue_edge_rel_series (M : FiniteInertialLaurentModel κ)
 set_option maxHeartbeats 1000000 in
 /-- Excludes an attached triangle `{0, 1, 3, 5}` (`2, 4` order `0`) with distinct limiting positions
 (`A ≠ 0, B ≠ 0, B - A ≠ 0, D ≠ 0`) and unequal triangle orders (`¬(s0 = s1 ∧ s1 = s3)`,
-`saari_equal_mass.tex:3780–3812`, `0 sorry`). -/
+`saari_equal_mass.tex`, `0 sorry`). -/
 private lemma no_attached_triangle_distinct_unequal (M : FiniteInertialLaurentModel κ)
     (hnorm : M.IsNormalizedTime)
     (hz0 : 1 ≤ (M.d 0).order) (hz1 : 1 ≤ (M.d 1).order) (hn2 : (M.d 2).order = 0)
@@ -1106,7 +1103,7 @@ private lemma no_attached_triangle_distinct_unequal (M : FiniteInertialLaurentMo
     (hv3P0 : (M.qP 2 - M.qP 1).coeff 0 ≠ 0)
     (_huM0 : (M.qM 1 - M.qM 0).coeff 0 = 0)
     (_hvM0 : (M.qM 2 - M.qM 0).coeff 0 = 0)
-    (hwP0 : (M.qP 3 - M.qP 2).coeff 0 = 0)
+    (_hwP0 : (M.qP 3 - M.qP 2).coeff 0 = 0)
     (hwM0 : (M.qM 3 - M.qM 2).coeff 0 ≠ 0)
     (hunequal : ¬((M.d 0).order = (M.d 1).order ∧ (M.d 1).order = (M.d 3).order)) : False := by
   obtain ⟨EuP, _, _, EwP, _, EuM, EvM, Ev3M, EwM, _,
@@ -1590,7 +1587,6 @@ private lemma no_attached_triangle_distinct_unequal (M : FiniteInertialLaurentMo
       ((WithTop.coe_le_coe.mpr (by omega : 2 * k ≤ (0 + 2 * k) + k)).trans
         (orderTop_mul_ge (orderTop_mul_ge (orderTop_C_nonneg _) hwM_sub_ge) htwP_sub_ge))
   have hδ5_ge : ((k : ℤ) : WithTop ℤ) ≤ δ5.orderTop := by
-    change ((k : ℤ) : WithTop ℤ) ≤ δ5.orderTop
     rw [show δ5 = HahnSeries.C (d0⁻¹) * (twP - HahnSeries.C d0) +
         (HahnSeries.C (D⁻¹) * (wM - HahnSeries.C D) +
           HahnSeries.C (κ5' ^ 2) * (wM - HahnSeries.C D) * (twP - HahnSeries.C d0)) by
@@ -1663,7 +1659,7 @@ private lemma no_attached_triangle_distinct_unequal (M : FiniteInertialLaurentMo
 
 end FourZerosPartIIU
 
-/-! ## 4. Part II.E1 & II.E2: Uniform Attached Triangle with `sq = sp` or `3 * sp < 2 * M.m_t` (`saari_equal_mass.tex:3814–3867`, `0 sorry`) -/
+/-! ## 4. Part II.E1 & II.E2: Uniform Attached Triangle with `sq = sp` or `3 * sp < 2 * M.m_t` (`saari_equal_mass.tex`, `0 sorry`) -/
 
 section FourZerosPartIILow
 
@@ -1672,7 +1668,7 @@ variable {κ : Type*} [Field κ] [CharZero κ] [Algebra ℂ κ]
 set_option maxHeartbeats 1200000 in
 /-- Excludes a uniform attached triangle (`s0 = s1 = s3 = sp`, `s5 = sq`, `s2 = s4 = 0`,
 distinct limiting positions) when `sq = sp` or (`sq < sp` and `3 * sp < 2 * M.m_t`)
-(`saari_equal_mass.tex:3816–3867`, `0 sorry`). -/
+(`saari_equal_mass.tex`, `0 sorry`). -/
 private lemma no_attached_triangle_uniform_low (M : FiniteInertialLaurentModel κ)
     (hnorm : M.IsNormalizedTime)
     (hz0 : 1 ≤ (M.d 0).order) (_hz1 : 1 ≤ (M.d 1).order) (hn2 : (M.d 2).order = 0)
@@ -2490,7 +2486,7 @@ private lemma no_attached_triangle_uniform_low (M : FiniteInertialLaurentModel �
 end FourZerosPartIILow
 
 
-/-! ## 5. Part II.E3: Uniform Attached Triangle with `2 * M.m_t ≤ 3 * sp`, `no_four_zeros`, & Master `≥ 3`-Zero Classification (`saari_equal_mass.tex:3869–3976`, `0 sorry`) -/
+/-! ## 5. Part II.E3: Uniform Attached Triangle with `2 * M.m_t ≤ 3 * sp`, `no_four_zeros`, & Master `≥ 3`-Zero Classification (`saari_equal_mass.tex`, `0 sorry`) -/
 
 section FourZerosPartIIHigh
 
@@ -2499,7 +2495,7 @@ variable {κ : Type*} [Field κ] [CharZero κ] [Algebra ℂ κ]
 set_option maxHeartbeats 1400000 in
 /-- Excludes the degree-8 resonant uniform attached triangle (`s0 = s1 = s3 = sp`, `s5 = sq`,
 `s2 = s4 = 0`, `sp = 3 * sq`, `2 * M.m_t = 3 * sp`) via the constant chiral pairing
-`∑ qM_i * Dt qP_i` (`saari_equal_mass.tex:3899–3976`, `0 sorry`). -/
+`∑ qM_i * Dt qP_i` (`saari_equal_mass.tex`, `0 sorry`). -/
 private lemma no_attached_triangle_uniform_p_eq_4_3 (M : FiniteInertialLaurentModel κ)
     (hnorm : M.IsNormalizedTime)
     (hn2 : (M.d 2).order = 0) (hn4 : (M.d 4).order = 0) (hz5 : 1 ≤ (M.d 5).order)
@@ -3408,7 +3404,7 @@ private lemma no_attached_triangle_uniform_p_eq_4_3 (M : FiniteInertialLaurentMo
 
 set_option maxHeartbeats 1000000 in
 /-- Excludes a uniform attached triangle (`s0 = s1 = s3 = sp`, `s5 = sq < sp`, `s2 = s4 = 0`,
-distinct limiting positions) when `2 * M.m_t ≤ 3 * sp` (`saari_equal_mass.tex:3869–3976`,
+distinct limiting positions) when `2 * M.m_t ≤ 3 * sp` (`saari_equal_mass.tex`,
 `0 sorry`). -/
 private lemma no_attached_triangle_uniform_high (M : FiniteInertialLaurentModel κ)
     (hnorm : M.IsNormalizedTime)
@@ -3663,7 +3659,7 @@ private lemma no_attached_triangle_uniform_high (M : FiniteInertialLaurentModel 
           2 * (M.d 0).order - 2 * M.m_t < -sp)).trans_le hDt_uM.1))
   · -- `sp = 3 * sq`: split on `2 * M.m_t < 3 * sp` (Subcase II.4) vs `2 * M.m_t = 3 * sp` (Subcase II.5):
     rcases lt_or_eq_of_le h2mt_le with h2mt_lt | h2mt_eq
-    · -- Subcase II.4 (`sp = 3 * sq` and `2 * M.m_t < 3 * sp`, `saari_equal_mass.tex:3887–3898`):
+    · -- Subcase II.4 (`sp = 3 * sq` and `2 * M.m_t < 3 * sp`, `saari_equal_mass.tex`):
       have hlhs_u0 : (M.Dt (M.Dt uM)).coeff (-sp) = 0 :=
         HahnSeries.coeff_eq_zero_of_lt_orderTop
           ((WithTop.coe_lt_coe.mpr (by dsimp only [sp]; omega :
@@ -3824,7 +3820,7 @@ private lemma no_attached_triangle_uniform_high (M : FiniteInertialLaurentModel 
       have h3A0 : -3 * κ0 ^ 3 * A = 0 := (hact A B).1.symm.trans hFuP0
       exact mul_ne_zero (mul_ne_zero (by norm_num) (pow_ne_zero 3 hκ0_ne)) huP0 h3A0
 
-/-- **Master `4`-Zero Exclusion (`saari_equal_mass.tex:3768–4019`, `0 sorry`):**
+/-- **Master `4`-Zero Exclusion (`saari_equal_mass.tex`, `0 sorry`):**
 No finite-shape `FiniteInertialLaurentModel κ` can have `4` vanishing distances. -/
 theorem no_four_zeros [IsAlgClosed κ] (M : FiniteInertialLaurentModel κ)
     (hfin : ∀ e : Fin 6, 0 ≤ (M.d e).order)

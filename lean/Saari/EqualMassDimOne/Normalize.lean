@@ -4,15 +4,12 @@ import Mathlib.RingTheory.PowerSeries.Derivative
 import Mathlib.RingTheory.PowerSeries.Inverse
 import Mathlib.FieldTheory.IsAlgClosed.Basic
 
-set_option autoImplicit true
-set_option relaxedAutoImplicit true
-
 /-!
 # Equal-Mass (`d = 1 & 2`): Formal Time-Uniformizer Normalization, Root-Time Deflation, & Complementary Half-Order Pair Classification (`0 sorry`)
 
 Polymorphic over `{κ : Type*} [Field κ] [CharZero κ] [Algebra ℂ κ]` (with `[IsAlgClosed κ]` for root
-extraction in `normalizeTime`), providing:
-1. **`FiniteInertialLaurentModel.IsNormalizedTime` & `normalizeTime` (`0 sorry`):**
+extraction in `exists_normalizedTime`), providing:
+1. **`FiniteInertialLaurentModel.IsNormalizedTime` & `exists_normalizedTime` (`0 sorry`):**
    Using formal power-series `m_t`-th root extraction (`expZeroPS` + `IsAlgClosed.exists_pow_nat_eq`)
    and compositional inversion (`PowerSeries.substInvOfIsUnit`, `PowerSeries.derivative_subst`,
    `IsFractionRing.algEquivOfAlgEquiv`), reparametrizes any `M : FiniteInertialLaurentModel κ` into
@@ -23,15 +20,15 @@ extraction in `normalizeTime`), providing:
 2. **Exact Monomial Physical-Time Derivative Calculus (`coeff_Dt`, `coeff_Dt_sq`, `0 sorry`):**
    Under `M.IsNormalizedTime`, `(M.Dt f).coeff n` and `(M.Dt (M.Dt f)).coeff n` are exact one-term
    monomial shifts for every `n : ℤ`.
-3. **Root-Time Divisibility & Deflation (`deflateTime`, `0 sorry`):**
+3. **Root-Time Divisibility & Deflation (`exists_deflatedTime`, `0 sorry`):**
    Using `HahnSeries.embDomainAlgHom`, deflates any normalized model whose coordinates vanish off
    multiples of `k ≥ 1` (`k ∣ m_t` and `k ∣ (d e).order`) by `z^k ↦ X`, dividing `m_t` and all
    `(d e).order` by `k` (`k ↦ 1`).
 4. **Complementary Half-Order Pair Classification (`two_zeros_complementary_half_order`, `0 sorry`):**
-   Proves `saari_equal_mass.tex` Section 4.1 (`lines 259–291`) and Section 7 (`lines 3396–3408`,
-   `4107–4152`): any `FiniteInertialLaurentModel κ` with `∀ e, 0 ≤ (d e).order` and `1 ≤ maskCount ≤ 2`
+   Proves `saari_equal_mass.tex` Section 4.1 (`sec:d2-transverse-divisor`) and Section 7:
+   any `FiniteInertialLaurentModel κ` with `∀ e, 0 ≤ (d e).order` and `1 ≤ maskCount ≤ 2`
    has `maskCount = 2`, `S₄`-reduces to complementary nontrue edges `{0, 5}` of common order `k ≥ 1`
-   with `m_t = 2 * k`, satisfies `0 ≤ (r 0 + r 5).orderTop`, and under `normalizeTime` satisfies
+   with `m_t = 2 * k`, satisfies `0 ≤ (r 0 + r 5).orderTop`, and under `exists_normalizedTime` satisfies
    `(r 0 + r 5).coeff 0 = -(16 : κ) * ((3 : κ) * β ^ 4)⁻¹` (`β := (d 0).coeff k ≠ 0`) and is
    analytic in `τ = z^k = √t` (`coeff n = 0` for all `¬(k ∣ n)`).
 -/
@@ -492,7 +489,7 @@ lemma exists_mth_root_powerSeries {κ : Type*} [Field κ] [CharZero κ] [IsAlgCl
       _ = PowerSeries.X ^ m * g := by rw [hCc, one_mul]
   exact ⟨P, hP0, hP1, hPm⟩
 
-/-! ## 2. `FiniteInertialLaurentModel.IsNormalizedTime` & `normalizeTime` (`0 sorry`) -/
+/-! ## 2. `FiniteInertialLaurentModel.IsNormalizedTime` & `exists_normalizedTime` (`0 sorry`) -/
 
 namespace FiniteInertialLaurentModel
 
@@ -772,7 +769,7 @@ end NormalizedCalculus
 
 end FiniteInertialLaurentModel
 
-/-! ## 3. Root-Time Divisibility Closure & Deflation (`deflateTime`, `0 sorry`) -/
+/-! ## 3. Root-Time Divisibility Closure & Deflation (`exists_deflatedTime`, `0 sorry`) -/
 
 /-- If two holomorphic Laurent series `A, B` (`0 ≤ orderTop`) vanish at all exponents `< N` not
 divisible by `k`, then so does `A * B` (`0 sorry`). -/
@@ -1477,7 +1474,7 @@ theorem exists_deflatedTime (M : FiniteInertialLaurentModel κ) (hnorm : M.IsNor
 
 end Deflation
 
-/-! ## 4. Complementary Half-Order Pair Classification (`saari_equal_mass.tex:259–291, 4107–4152`, `0 sorry`) -/
+/-! ## 4. Complementary Half-Order Pair Classification (`saari_equal_mass.tex` Sections `sec:d2-transverse-divisor`, `sec:degree-eight-coincidence`, `0 sorry`) -/
 
 section TwoZeros
 
@@ -2833,7 +2830,7 @@ lemma canonical_complementary_two_zeros_normalized (M : FiniteInertialLaurentMod
   intro e m hnd
   exact hrd_van e m (by rwa [hk_cast])
 
-/-- **Complementary Half-Order Pair Theorem (`saari_equal_mass.tex:259–291, 4107–4152`, `0 sorry`):**
+/-- **Complementary Half-Order Pair Theorem (`saari_equal_mass.tex` Sections `sec:d2-transverse-divisor`, `sec:degree-eight-coincidence`, `0 sorry`):**
 Over `[IsAlgClosed κ]`, any `M : FiniteInertialLaurentModel κ` with `∀ e, 0 ≤ (M.d e).order` and
 `1 ≤ maskCount ≤ 2` has `maskCount = 2` and `S₄`-permutes + time-normalizes to `M'` with
 complementary nontrue vanishing edges `{0, 5}` of order `k ≥ 1`, `M'.m_t = 2 * k`,

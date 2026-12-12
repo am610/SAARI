@@ -1,7 +1,7 @@
 import Mathlib.Data.Int.Basic
 
 /-!
-# Equal-Mass, item 3: the `2`-adic quotient witness (plain computation)
+# Equal-Mass, dimension one: the `2`-adic quotient witness (plain computation)
 
 `azW` divides a packed element of `ℤ[α]/(P)` by a product of packed elements, `2`-adically.  Nothing
 is proved about it: its value is certified afterwards (`Prof.chkK`).  Products modulo `P` are single

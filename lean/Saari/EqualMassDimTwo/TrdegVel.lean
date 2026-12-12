@@ -18,7 +18,7 @@ Proof by contradiction. If `x j` is transcendental over the shape field:
   rescaled velocities to vanish at the residue point, contradicting `π • x m = 1`.
 
 Also exported: the frame identities `D_fP1`, `D_fP2`, `D_fV1`, `D_fV2`, `Z_eq_frame`.
-TeX: `saari_equal_mass.tex` lines 2630-2699.
+TeX: `saari_equal_mass.tex` Section `sec:generic-shape-exclusion`.
 -/
 
 open scoped BigOperators

@@ -2,7 +2,7 @@ import Saari.EqualMassDimTwo.TangentCountPlace
 import Saari.EqualMassDimTwo.TangentSeriesVar
 
 /-!
-# Equal-Mass (`no_dim_two`, D2.7): closure of dimension two (`0 sorry`)
+# Equal-Mass (`no_dim_two`): closure of dimension two (`0 sorry`)
 
 `no_dim_two_of_hyps` proves the exact statement `NoDimTwoStatement` of `Saari.EqualMassTheorem`
 (restated here; that module is not imported) from four named hypotheses:

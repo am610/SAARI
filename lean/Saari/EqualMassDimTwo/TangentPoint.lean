@@ -1,7 +1,7 @@
 import Saari.EqualMassDimTwo.TangentFlowBox
 
 /-!
-# Equal-Mass (`no_dim_two`, D2.6): uncancelled exterior poles at a point (`0 sorry`)
+# Equal-Mass (`no_dim_two`): uncancelled exterior poles at a point (`0 sorry`)
 
 The recurring local step of `saari_equal_mass.tex` Sections 4.3-4.5: an identity
 `(β³ (U - U_ext))''' = λ β⁻³ (β²)'` in the flow-box coordinate `ξ` forbids an uncancelled pole of the
@@ -45,20 +45,25 @@ noncomputable abbrev v : Valuation F pt.V.ValueGroup := pt.V.valuation
 /-- the local coordinate `t = ξ - x₀`. -/
 def t (_pt : FlowPoint P x₀) : F := P.ξ - algebraMap C F x₀
 
+omit [CharZero C] in
 theorem d_t : P.d pt.t = 1 := by
   unfold t; rw [map_sub, P.d_ξ, P.d_algebraMap, sub_zero]
 
+omit [CharZero C] in
 theorem v_t : pt.v pt.t < 1 := pt.ht
 
+omit [CharZero C] in
 theorem t_ne_zero : pt.t ≠ 0 := by
   intro h
   have := pt.d_t
   rw [h, map_zero] at this
   exact zero_ne_one this
 
+omit [CharZero C] in
 theorem v_const (a : C) : pt.v (algebraMap C F a) ≤ 1 :=
   (pt.V.valuation_le_one_iff _).mpr (pt.hC a)
 
+omit [CharZero C] in
 theorem v_const_eq_one {a : C} (ha : a ≠ 0) : pt.v (algebraMap C F a) = 1 := by
   refine le_antisymm (pt.v_const a) ?_
   have h1 : pt.v (algebraMap C F a) * pt.v (algebraMap C F a⁻¹) = 1 := by
@@ -70,22 +75,26 @@ theorem v_const_eq_one {a : C} (ha : a ≠ 0) : pt.v (algebraMap C F a) = 1 := b
 theorem v_two : pt.v (2 : F) = 1 := by
   rw [← map_ofNat (algebraMap C F) 2]; exact pt.v_const_eq_one two_ne_zero
 
+omit [CharZero C] in
 theorem v_t_mul_lt {x : F} (hx : pt.v x ≤ 1) : pt.v (pt.t * x) < 1 := by
   rw [map_mul]
   exact lt_of_le_of_lt (mul_le_mul' le_rfl hx) (by rw [mul_one]; exact pt.v_t)
 
+omit [CharZero C] in
 theorem v_aeval_le (R : C[X]) : pt.v (aeval P.ξ R) ≤ 1 := by
   rw [pt.V.valuation_le_one_iff, aeval_eq_sum_range]
   refine pt.V.toSubring.sum_mem fun i _ => ?_
   rw [Algebra.smul_def]
   exact pt.V.toSubring.mul_mem (pt.hC _) (pt.V.toSubring.pow_mem pt.hξ i)
 
+omit [CharZero C] in
 theorem sm_aeval (R : C[X]) : ∀ n : ℕ, Sm pt.v P.d n (aeval P.ξ R) := by
   intro n
   induction n generalizing R with
   | zero => exact pt.v_aeval_le R
   | succ n ih => exact ⟨pt.v_aeval_le R, by rw [P.d_aeval]; exact ih _⟩
 
+omit [CharZero C] in
 theorem aeval_eq_const_add (R : C[X]) :
     ∃ Q : C[X], aeval P.ξ R = algebraMap C F (R.eval x₀) + pt.t * aeval P.ξ Q := by
   have hd : (X - Polynomial.C x₀) ∣ R - Polynomial.C (R.eval x₀) := by
@@ -97,6 +106,7 @@ theorem aeval_eq_const_add (R : C[X]) :
   unfold t
   linear_combination h
 
+omit [CharZero C] in
 theorem v_aeval_eq_one {R : C[X]} (h : R.eval x₀ ≠ 0) : pt.v (aeval P.ξ R) = 1 := by
   obtain ⟨Q, hQ⟩ := pt.aeval_eq_const_add R
   rw [hQ, ← pt.v_const_eq_one h]
@@ -104,11 +114,13 @@ theorem v_aeval_eq_one {R : C[X]} (h : R.eval x₀ ≠ 0) : pt.v (aeval P.ξ R) 
   rw [pt.v_const_eq_one h]
   exact pt.v_t_mul_lt (pt.v_aeval_le Q)
 
+omit [CharZero C] in
 theorem v_aeval_lt_one {R : C[X]} (h : R.eval x₀ = 0) : pt.v (aeval P.ξ R) < 1 := by
   obtain ⟨Q, hQ⟩ := pt.aeval_eq_const_add R
   rw [hQ, h, map_zero, zero_add]
   exact pt.v_t_mul_lt (pt.v_aeval_le Q)
 
+omit [CharZero C] in
 theorem t_mul_d_pow (e : ℕ) : pt.t * P.d (pt.t ^ e) = (e : F) * pt.t ^ e := by
   induction e with
   | zero => simp
@@ -208,6 +220,7 @@ private lemma one_le_of_order {Γ : Type*} [LinearOrderedCommGroupWithZero Γ] {
   rw [ha] at this
   exact lt_irrefl _ this
 
+omit [CharZero C] in
 /-- A dominant term cannot be `t³` times an integral element. -/
 private lemma dominant_contra {M Rm Y : F} (h : pt.t ^ 3 * Y = M + Rm) (hY : pt.v Y ≤ 1)
     (hR : pt.v Rm < pt.v M) (hM : 1 ≤ pt.v M) : False := by
@@ -232,6 +245,7 @@ theorem beta_sm : Sm pt.v P.d 3 β ∧ pt.v β = 1 :=
     val_eq_one_of_sq hβ (pt.v_aeval_eq_one hB₀)⟩
 
 include hβ hB₀ in
+omit [DecidableEq ι] in
 /-- The potential identity makes the sum of the third derivatives integral. -/
 theorem sum_integral (U lam : C)
     (hthird : P.d (P.d (P.d (β ^ 3 * (algebraMap C F U - ∑ i, (ρ i)⁻¹)))) =
@@ -258,6 +272,7 @@ theorem sum_integral (U lam : C)
   exact A.sub B'
 
 include hβ hB₀ hρ hρ₀ hR in
+omit [Fintype ι] [DecidableEq ι] in
 theorem terms :
     ∀ i, (∃ w : F, pt.v w ≤ 1 ∧ pt.t ^ 3 * P.d (P.d (P.d (β ^ 3 * (ρ i)⁻¹))) =
       (algebraMap C F (poleConst (e i)) + pt.t * w) * (β ^ 3 * (ρ i)⁻¹)) ∧

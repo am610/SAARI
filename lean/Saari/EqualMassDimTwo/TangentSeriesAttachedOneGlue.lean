@@ -2,9 +2,9 @@ import Saari.EqualMassDimTwo.TangentSeriesAttachedOne
 import Saari.EqualMassDimTwo.TangentCriticalProducer
 
 /-!
-# Equal-Mass (`no_dim_two`, D2.7): `AttachedOneMaxHyp` proved; pattern `C` closed (`0 sorry`)
+# Equal-Mass (`no_dim_two`): `AttachedOneMaxHyp` proved; pattern `C` closed (`0 sorry`)
 
-`AttachedOneMaxHyp` (TeX 2123-2216, attached edge and exactly one triangle edge maximal) from the
+`AttachedOneMaxHyp` (TeX Section `sec:d2-tangent-attached`, attached edge and exactly one triangle edge maximal) from the
 series-level derivation of `Saari.EqualMassDimTwo.TangentSeriesAttachedOne`, and the closure forms that
 take only `FinitePatternExclusion PatternA` and `FinitePatternExclusion PatternB` as hypotheses.
 -/
@@ -14,7 +14,7 @@ namespace DimTwoClosure
 
 open Finset DimTwoTangent DimTwoGraphs DimTwoDivisor DimTwoCount DimTwoIndep
 
-/-- **`AttachedOneMaxHyp` (TeX 2123-2216)**, unconditional. -/
+/-- **`AttachedOneMaxHyp` (TeX Section `sec:d2-tangent-attached`)**, unconditional. -/
 theorem attachedOneMaxHyp : AttachedOneMaxHyp := by
   classical
   intro M P hX hcurve hfin FB hd hξ hord hm T hT hTU hvar h5 T' hrel hcan

@@ -1,7 +1,7 @@
 import Saari.EqualMassDimTwo.TangentSeriesTriangleHighBranch
 
 /-!
-# Equal-Mass (`no_dim_two`, D2.6): continuation of divided coefficients (`0 sorry`)
+# Equal-Mass (`no_dim_two`): continuation of divided coefficients (`0 sorry`)
 
 `saari_equal_mass.tex` Section 4.2 at the level of formal series in `z` over the coefficient field:
 for a subring `O ⊆ F` (the holomorphic elements at a point, `RegRing.O`), `coeffLe O N` is the ring
@@ -161,6 +161,7 @@ section Integ
 variable {C F : Type*} [Field C] [CharZero C] [Field F] [Algebra C F]
 variable {P : FlowCoeff C F} {x₀ : C} (R : RegRing P x₀)
 
+omit [CharZero C] in
 /-- **Two integrations of a known source** (TeX Section 4.2). -/
 theorem RegRing.coeffLe_of_psD2 {N : ℕ} {f : PowerSeries F}
     (h : psD P.d (psD P.d f) ∈ coeffLe R.O N) : f ∈ coeffLe R.O N := by
@@ -169,6 +170,7 @@ theorem RegRing.coeffLe_of_psD2 {N : ℕ} {f : PowerSeries F}
   rw [coeff_psD, coeff_psD] at this
   exact R.integ2 this
 
+omit [CharZero C] in
 theorem RegRing.coeffLe_psD {N : ℕ} {f : PowerSeries F} (h : f ∈ coeffLe R.O N) :
     psD P.d f ∈ coeffLe R.O N := by
   intro n hn

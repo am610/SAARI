@@ -46,7 +46,7 @@ all main theorems and corollaries of `manuscript/main.tex` and `saari_equal_mass
      `ω ≠ 0` and linear center-of-mass motion).
 4. **Uniform Single-Instant Derivative-Test Corollary (`saari_uniform_jet_cutoff_of_positive_dim`):**
    - Proves `SaariUniformJetCutoffFourBody` (`14 ≤ N_* ≤ 2^18 * 81^17`, `manuscript/main.tex`
-     L98–107) via `Nat.find` from `FourBodyPositiveDimClosure` together with polynomial-jet
+     Section `sec:proof-of-main-theorem`) via `Nat.find` from `FourBodyPositiveDimClosure` together with polynomial-jet
      stabilization at `2^18 * 81^17` and the order-13 non-equilibrium counterexample.
 -/
 
@@ -63,7 +63,8 @@ def sqDistPair : Fin 6 → Fin 4 × Fin 4 :=
   ![(0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3)]
 
 /-- Squared mutual-distance vector `s(z) ∈ ℂ⁶` of a planar four-body configuration `z : Fin 4 → ℂ`
-(`manuscript/main.tex` Section `sec:zariski-closure`). -/
+(`manuscript/main.tex` Section `sec:affine-dependence`, paragraph "Degree of the algebraic
+squared-distance closure"). -/
 noncomputable def sqDistVec (z : Fin 4 → ℂ) : Fin 6 → ℂ :=
   fun e => ((‖z (sqDistPair e).2 - z (sqDistPair e).1‖ ^ 2 : ℝ) : ℂ)
 
@@ -86,8 +87,7 @@ def HasConstantMutualDistancesC {n : ℕ} (a b : ℝ) (z : ℝ → Fin n → ℂ
 /-! ### Defining Polynomials Guaranteed Inside `sqDistVanishingIdeal` -/
 
 /-- Multivariate polynomial in `ℂ[s₀, …, s₅]` representing the `3×3` Gram determinant of planar
-four-body configurations (`manuscript/main.tex` Section `sec:gram-identity`, `saari_equal_mass.tex`
-L874–903). -/
+four-body configurations (`manuscript/main.tex` Section `sec:proof-of-main-theorem`, `saari_equal_mass.tex`). -/
 noncomputable def planarGramMvPoly : MvPolynomial (Fin 6) ℂ :=
   let r₁sq := MvPolynomial.X 0
   let r₂sq := MvPolynomial.X 1
@@ -598,7 +598,7 @@ lemma withBot_enat_le_three_cases {d : WithBot ℕ∞} (h3 : d ≤ 3) :
 
 /-- Explicit interface bundling the positive-dimension algebraic-geometric exclusions (`d ∈ {1, 2, 3}`)
 and order-59 velocity-fiber bound (`d ≤ 3`) in terms of the genuine complex Zariski Krull dimension
-`sqDistZariskiDim a b z` under the exact normalizations of `saari_equal_mass.tex` (L67–81):
+`sqDistZariskiDim a b z` under the exact normalizations of `saari_equal_mass.tex`:
 `G = 1`, unit masses `m = (1, 1, 1, 1)`, centered positions `c(z) = 0`, and unit moment of inertia
 `I(z) = 1`.
 Note that:
@@ -610,7 +610,7 @@ Note that:
 - `54 ≤ U(z)²` for unit-inertia unit masses is supplied automatically by `equal_mass_K_ge_54`! -/
 structure EqualMassPositiveDimClosure : Prop where
   /-- Velocity-fiber Zariski dimension bound `dim_ℂ Z ≤ 3` (`manuscript/main.tex` Section
-  `sec:zariski-closure`, `saari_equal_mass.tex` Section `sec:d3-exclusion`) under `G = 1`,
+  `sec:affine-dependence`, `saari_equal_mass.tex` Section `sec:d3-exclusion`) under `G = 1`,
   `m = (1, 1, 1, 1)`, `c(z) = 0`, `I(z) = 1`. -/
   dim_le_three : ∀ (a b : ℝ) (z w : ℝ → Fin 4 → ℂ),
     IsNewtonianSolutionC 1 (fun _ => (1 : ℝ)) a b z w →
@@ -726,7 +726,7 @@ theorem saari_planar_four_equal_mass_of_positive_dim
   apply planeEquivComplex.injective
   simpa [map_sub, planeEquivComplex_centerOfMass, planeEquivComplex_rot2D, z] using hrot t ht i
 
-/-- **Global (`t ∈ ℝ`) Planar Four-Equal-Mass Saari Theorem (`saari_equal_mass.tex` L78–87):**
+/-- **Global (`t ∈ ℝ`) Planar Four-Equal-Mass Saari Theorem (`saari_equal_mass.tex`):**
 Given `EqualMassPositiveDimClosure`, every complete collision-free planar four-equal-mass solution
 on `ℝ` with constant center-of-mass moment of inertia is a global `SO(2)` relative equilibrium with
 `ω ≠ 0` and uniform linear center-of-mass motion across all `t ∈ ℝ`. -/
@@ -752,7 +752,8 @@ in the equal-mass subcases):
   circular-plane points (4 singletons + 3 double-pairs) is reduced to equal unit masses inside Lean
   by `seven_point_divisor_forces_equal_masses` + `similarity_reduction`! -/
 structure FourBodyPositiveDimClosure : Prop where
-  /-- Velocity-fiber Zariski dimension bound `dim_ℂ Z ≤ 3` (`sec:zariski-closure`) under `G = 1`,
+  /-- Velocity-fiber Zariski dimension bound `dim_ℂ Z ≤ 3` (`manuscript/main.tex` Section
+  `sec:affine-dependence`) under `G = 1`,
   `totalMass m = 1`, `c(z) = 0`, `I(z) = 1`. -/
   dim_le_three : ∀ (m : Fin 4 → ℝ) (a b : ℝ) (z w : ℝ → Fin 4 → ℂ),
     totalMass m = 1 →
@@ -990,7 +991,7 @@ theorem saari_planar_four_body_of_positive_dim
       exact False.elim (H.no_dim_three m₁ (a * α) (b * α) Z₁ W₁ htot1 hSol1 hcent1 hI1 hd3)
   exact hRE_cm.mp (hRE_sim.mp hRE1)
 
-/-- **Global (`t ∈ ℝ`) Planar Four-Body Saari Theorem (`manuscript/main.tex` L92–97):**
+/-- **Global (`t ∈ ℝ`) Planar Four-Body Saari Theorem (`manuscript/main.tex` Section `sec:proof-of-main-theorem`):**
 Given `FourBodyPositiveDimClosure`, every complete collision-free planar four-body solution on `ℝ`
 with constant center-of-mass moment of inertia is a global `SO(2)` relative equilibrium with
 `ω ≠ 0` and uniform linear center-of-mass motion across all `t ∈ ℝ`. -/
@@ -1017,23 +1018,23 @@ theorem isUniformInertiaJetOrder_mono {n M N : ℕ} (hMN : M ≤ N)
     hM G m a b q v hSol ⟨t₀, ht₀, hasVanishingInertiaJet_anti hMN hJetN⟩
 
 /-- Explicit interface for the two jet-level ingredients of the Uniform Derivative-Test Corollary
-(`manuscript/main.tex` L98–107 & Section `sec:finite-inertia-order`):
+(`manuscript/main.tex` Section `sec:finite-inertia-order`):
 1. Gabrielov–Vorobjov / polynomial-vector-field Noetherian jet stabilization at order
    `2 ^ 18 * 81 ^ 17` (`upper_jet_stabilization`), and
 2. Existence of a collision-free positive-mass four-body initial state with
    `I'(t₀) = ⋯ = I⁽¹³⁾(t₀) = 0` that is not a relative equilibrium (`not_uniform_order_13`). -/
 structure FourBodyJetClosure : Prop where
   /-- Vanishing of the first `2^18 * 81^17` inertia derivatives at one collision-free instant forces
-  constant moment of inertia across `(a, b)` (`manuscript/main.tex` L101–104). -/
+  constant moment of inertia across `(a, b)` (`manuscript/main.tex` Section `sec:proof-of-main-theorem`). -/
   upper_jet_stabilization : ∀ (G : ℝ) (m : Fin 4 → ℝ) (a b : ℝ) (q v : ℝ → Fin 4 → Plane),
     IsNewtonianSolution G m a b q v →
     (∃ t₀ ∈ Ioo a b, HasVanishingInertiaJet m (2 ^ 18 * 81 ^ 17) t₀ q) →
     HasConstantMomentOfInertia m a b q
-  /-- Order `13` does not suffice uniformly (`manuscript/main.tex` L104–106: explicit state with
+  /-- Order `13` does not suffice uniformly (`manuscript/main.tex` Section `sec:proof-of-main-theorem`: explicit state with
   `I'(t₀) = ⋯ = I⁽¹³⁾(t₀) = 0` and `I⁽¹⁴⁾(t₀) ≠ 0`). -/
   not_uniform_order_13 : ¬ IsUniformInertiaJetOrder 4 13
 
-/-- **Uniform Derivative-Test Corollary (`manuscript/main.tex` L98–107, `0 sorry`):**
+/-- **Uniform Derivative-Test Corollary (`manuscript/main.tex` Section `sec:proof-of-main-theorem`, `0 sorry`):**
 Given `FourBodyPositiveDimClosure` and `FourBodyJetClosure`, there exists a least uniform
 single-instant inertia-jet cutoff `N_*` for the planar four-body problem, and it satisfies
 `14 ≤ N_* ≤ 2^18 * 81^17`. -/
@@ -1074,7 +1075,7 @@ theorem saari_uniform_jet_cutoff_of_binyamini17
 
 /-! ## 5. Mass-Stratified Positive-Dimension Closure & Non-Singular Jet Boundary (`0 sorry`)
 
-In `manuscript/main.tex` Section `sec:proof-of-main-theorem` (L65–90), the `d = 1` unequal-mass
+In `manuscript/main.tex` Section `sec:proof-of-main-theorem`, the `d = 1` unequal-mass
 exclusion is not proved uniformly over unordered mass tuples; instead, up to body-label
 permutation (`Equiv.Perm (Fin 4)`), positive four-body masses decompose into **four canonical
 ordered unequal-mass strata**:
@@ -1091,11 +1092,12 @@ ordered strata (with the automatic Jensen bound) and prove inside Lean that it i
 (together with `BinyaminiNonSingularJetBound17`) `SaariUniformJetCutoffFourBody`. -/
 
 /-- Refined positive-dimension closure interface matching the exact five-stratum proof architecture
-of `manuscript/main.tex` Section `sec:proof-of-main-theorem` (L65–90), where each unequal-mass
+of `manuscript/main.tex` Section `sec:proof-of-main-theorem`, where each unequal-mass
 `d = 1` stratum is assumed **only** in its canonical ordered mass presentation and automatically
 receives the proved weighted Jensen lower bound `(pairMassWeightSum m)^3 ≤ U(z(t))^2`. -/
 structure StratifiedFourBodyPositiveDimClosure : Prop where
-  /-- Velocity-fiber Zariski dimension bound `dim_ℂ Z ≤ 3` (`sec:zariski-closure`) under `G = 1`,
+  /-- Velocity-fiber Zariski dimension bound `dim_ℂ Z ≤ 3` (`manuscript/main.tex` Section
+  `sec:affine-dependence`) under `G = 1`,
   `totalMass m = 1`, `c(z) = 0`, `I(z) = 1`. -/
   dim_le_three : ∀ (m : Fin 4 → ℝ) (a b : ℝ) (z w : ℝ → Fin 4 → ℂ),
     totalMass m = 1 →
@@ -1179,7 +1181,7 @@ structure StratifiedFourBodyPositiveDimClosure : Prop where
     (∀ t ∈ Ioo a b, momentOfInertiaC m (z t) = 1) →
     sqDistZariskiDim a b z = 3 → False
 
-/-- **Exhaustive Five-Stratum Reduction (`manuscript/main.tex` L65–90, `0 sorry`):**
+/-- **Exhaustive Five-Stratum Reduction (`manuscript/main.tex` Section `sec:proof-of-main-theorem`, `0 sorry`):**
 Combines `four_body_mass_strata_exhaustion`, `newtonian_perm_reduction`,
 `sqDistZariskiDim_perm_eq`, and `weighted_jensen_K_lower_bound` to reduce arbitrary positive-mass
 vectors to the four canonical ordered unequal-mass strata of `StratifiedFourBodyPositiveDimClosure`. -/

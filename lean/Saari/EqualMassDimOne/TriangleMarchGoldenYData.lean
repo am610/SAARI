@@ -4,7 +4,7 @@ import Saari.EqualMassDimOne.TriangleElimGoldenData
 /-!
 # Equal-Mass: data of the golden-profile march by nodes (`0 sorry`)
 
-Generated: the generic literals (boundary factors,
+Data produced by external computer algebra and checked here by the kernel: the generic literals (boundary factors,
 adjugates and norms, chart atoms, order-two column), the packed straight-line program with the
 hints of the reduced products, the tables of `RP.recsOK`, the 27 integer nodes `(h0, w0)`
 and the inverse of their generalised Vandermonde matrix on the monomial support `supp`.  The last

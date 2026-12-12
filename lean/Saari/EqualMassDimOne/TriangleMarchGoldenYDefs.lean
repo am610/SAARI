@@ -1,9 +1,6 @@
 import Saari.EqualMassDimOne.TriangleMarchGoldenYGlue
 import Saari.EqualMassDimOne.TriangleMarchGoldenYLitY
 
-set_option autoImplicit true
-set_option relaxedAutoImplicit true
-
 /-!
 # Equal-Mass: node runs of the golden march (`0 sorry`)
 
@@ -12,7 +9,9 @@ set_option relaxedAutoImplicit true
 registers; `okB_true`: the bound walk of the program (ONE kernel check for all nodes).
 `okYn h0 w0`: the fast value walk at a node (`GY.okYn`, the degree-two copy of the node checker,
 `L = 260`, `D = 8`, `H = 97`); `trace_of_okYn`: a successful value walk gives a `Trace`.
-Machine-generated.
+
+This module was produced mechanically from data computed by external computer algebra; everything
+in it is checked here by the kernel.
 -/
 
 set_option maxRecDepth 100000
@@ -35,13 +34,13 @@ def flF (r : ℕ) : Option FL :=
   if r = 53 then some fl2 else if r = 54 then some fl3 else if r = 55 then some fl4
   else if r = 56 then some fl5 else none
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 51200000 in
 theorem F2ok : plitOK fl2 = true := by decide +kernel
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 51200000 in
 theorem F3ok : plitOK fl3 = true := by decide +kernel
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 51200000 in
 theorem F4ok : plitOK fl4 = true := by decide +kernel
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 51200000 in
 theorem F5ok : plitOK fl5 = true := by decide +kernel
 
 theorem flF_ok (r : ℕ) (f : FL) (h : flF r = some f) :
@@ -63,7 +62,7 @@ def litBT (r : ℕ) (a : Lit) : Bnd :=
     | (dq, dh, t) => ⟨dq, 8 * dh, 1, Int.ofNat (2 ^ t)⟩
   else litBndF 8 [specRows 0 0 a]
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 51200000 in
 theorem okB_true : okB 260 8 97 132 Pl litBT prog hs = true := by decide +kernel
 
 /-- The fast value walk of the program at the node `(h0, w0)`. -/

@@ -1,7 +1,7 @@
 import Saari.EqualMassDimTwo.TangentCombined
 
 /-!
-# Equal-Mass (`no_dim_two`, D2.6): series-level layer of the tangential flow box (`0 sorry`)
+# Equal-Mass (`no_dim_two`): series-level layer of the tangential flow box (`0 sorry`)
 
 `saari_equal_mass.tex` Section 4.2 (coefficient continuation).  In a flow box the physical-time field
 is `X = z^{-m} ∂_ξ`, acting coefficientwise on Laurent series in `z` over the differential field

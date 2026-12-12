@@ -3,7 +3,7 @@ import Saari.EqualMassDimTwo.TangentSeriesFourAdjModel
 import Saari.EqualMassDimTwo.TangentSeriesFourAdjCoeff
 
 /-!
-# Equal-Mass (`no_dim_two`, D2.6): four maximal poles with adjacent zeros, the exclusion
+# Equal-Mass (`no_dim_two`): four maximal poles with adjacent zeros, the exclusion
 (TeX Section 4.8) (`0 sorry`)
 
 * `adjCore_ratio_const`: in a divided series core with `U ≠ 0` the leading polar coefficients

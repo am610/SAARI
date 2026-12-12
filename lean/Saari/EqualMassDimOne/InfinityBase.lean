@@ -3,7 +3,7 @@ import Saari.EqualMassDimOne.Laurent
 /-!
 # Equal-Mass (`d ∈ {1, 2}`): Formal Laurent Covariant Operators, `S₄ × ℤ/2` Circular Frame Symmetries, Star-Pole Theorem, & Sundman Angular Bound (`0 sorry`)
 
-Shared formal-Laurent foundation for Section 8 (`saari_equal_mass.tex:4688–5409`) over any
+Shared formal-Laurent foundation for Section 8 (`saari_equal_mass.tex`) over any
 `[Field κ] [CharZero κ] [Algebra ℂ κ]` (instantiated with `κ = ℂ` in `d = 1` and reusable with
 `κ = AlgebraicClosure κ_D` on transverse height-1 divisors in `d = 2`):
 1. **Laurent Valuation & Covariant Circular Operators (`Dp`, `Dm`, `Dt`, `0 sorry`):**
@@ -464,7 +464,7 @@ lemma sub_const_orderTop_of_derivLaurent_ge {κ : Type*} [Field κ] [CharZero κ
       rw [(mul_eq_zero.mp hd_zero).resolve_left hm_ne,
           HahnSeries.coeff_single_of_ne (by omega), sub_zero]
 
-/-- Two-step physical-time integration expansion (`0 sorry`, `saari_equal_mass.tex:5100–5106`):
+/-- Two-step physical-time integration expansion (`0 sorry`, `saari_equal_mass.tex`):
 when `k = τ_inv.order ≤ 0` (`λ = 1 - k ≥ 1`), `dt_dz := τ_inv⁻¹` integrates to `τ ∈ LaurentSeries κ`
 with `τ.order = λ` and `τ_inv * derivLaurent τ = 1`; and any `Q` with `0 ≤ Q.orderTop` and
 `1 ≤ N ≤ (Dt (Dt Q)).orderTop` expands as
@@ -1316,7 +1316,7 @@ lemma leading_pole_invariants {n : ℤ} (hn : 1 ≤ n)
   ring
 
 omit [Algebra ℂ κ] in
-/-- **Section 8.1 Star-Pole Theorem (`saari_equal_mass.tex:4723–4746`, `0 sorry`):**
+/-- **Section 8.1 Star-Pole Theorem (`saari_equal_mass.tex`, `0 sorry`):**
 Three maximal-pole edges can neither form a triangle `{0, 1, 3}` nor a 3-path `{1, 2, 4}`;
 therefore up to `Equiv.Perm (Fin 4)` they MUST form the star `{2, 4, 5}` (`{(0,3), (1,3), (2,3)}`). -/
 lemma three_max_poles_not_triangle_or_path {Z : Fin 6 → κ}
@@ -1374,7 +1374,7 @@ lemma sum_inv_leading_max_zero_eq_zero {s : ℤ} (hs : 1 ≤ s)
     refine (HahnSeries.coeff_eq_zero_of_lt_orderTop (lt_of_lt_of_le ?_ hr_ge)).symm
     exact WithTop.coe_lt_coe.mpr (by omega)
 
-/-- **Sundman Angular & Time-Pole Bound (`saari_equal_mass.tex:4876–4895`, `0 sorry`):**
+/-- **Sundman Angular & Time-Pole Bound (`saari_equal_mass.tex`, `0 sorry`):**
 In any leading-`-n` frame (`n ≥ 1`, `∀ k, -n ≤ (qP k).orderTop`, `∀ k, -n ≤ (qM k).orderTop`),
 if there exists ANY nonzero Laurent series `W` of order `-m` (`0 ≤ m ≤ n`) and sign `ε ∈ {1, -1}`
 (`i_ω' = i_ω` or `-i_ω`) whose second covariant derivative `covDeriv τ_inv i_ω' (covDeriv τ_inv i_ω' W)`

@@ -4,7 +4,7 @@ import Saari.EqualMassDimOne.Local
 # Equal-Mass (`d = 1 & 2`): Exclusion of Finite Complex True-Triple Collisions (`0 sorry`)
 
 Polymorphic over `{κ : Type*} [Field κ] [CharZero κ] [IsAlgClosed κ] [Algebra ℂ κ]`, proving
-`saari_equal_mass.tex` Section 7 (`lines 3514–3602`) and replaying `verification/true_triple_puiseux.py`
+`saari_equal_mass.tex` Section 7 and replaying `verification/true_triple_puiseux.py`
 across all 8 exterior distance sign triples `(ε₀, ε₁, ε₂) ∈ {+1, -1}³`:
 1. **`TrueTripleJetData` & `TrueTripleJetData.false` (`0 sorry`):**
    Pure scalar formal-series Cauchy-product elimination through order `k = 12` for all 6 mixed sign

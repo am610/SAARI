@@ -1,7 +1,7 @@
 import Saari.EqualMassDimOne.TriangleElimMod
 
 /-!
-# Equal-Mass, item 3: the elimination pipeline for one profile
+# Equal-Mass, dimension one: the elimination pipeline for one profile
 
 For a profile (`Prof`): the kernel computes the `w`-resultants `G_j` of `F_2` with `F_j` on packed
 integers, slices them by powers of `h` (`Cc`), divides out the recorded powers of the boundary

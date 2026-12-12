@@ -1,8 +1,5 @@
 import Saari.EqualMassDimOne.Infinity
 
-set_option autoImplicit true
-set_option relaxedAutoImplicit true
-
 /-!
 # Equal-Mass (`d = 1 & 2`): Local Finite-Time Uniformizer Calculus, `S₄ × ℤ₂` Graph Canonicalization, & `3`-Path / `1`-True-Pair Triangle Exclusions (`0 sorry`)
 
@@ -766,7 +763,7 @@ lemma no_unique_maximal_vanishing_edge (M : FiniteInertialLaurentModel κ)
   exact he0_ne hc
 
 set_option maxHeartbeats 400000 in
-/-- **Generalized Opposite-Type Adjacent Double-Maximum Exclusion (`saari_equal_mass.tex:3424–3426`, `0 sorry`):**
+/-- **Generalized Opposite-Type Adjacent Double-Maximum Exclusion (`saari_equal_mass.tex`, `0 sorry`):**
 Edges `0 = (0, 1)` and `1 = (0, 2)` cannot be the sole maximal vanishing edges of order `s ≥ 1`
 (`∀ e ∈ {2, 3, 4, 5}, (d e).order < s`) when their nonvanishing circular components have opposite
 types (`(qP 1 - qP 0).coeff 0 ≠ 0 ∧ (qM 2 - qM 0).coeff 0 ≠ 0` or vice versa). -/
@@ -1120,7 +1117,7 @@ lemma no_six_zeros (M : FiniteInertialLaurentModel κ)
   exact (by norm_num : (4 : κ) ≠ 0) hc4.symm
 
 /-- Canonical `4`-cycle (`{1, 2, 3, 4}` vanishing, `0 = (0,1)` and `5 = (2,3)` order `0`) is
-impossible at equal masses (`hinertia` forces `0 = 1`, `saari_equal_mass.tex:3738–3745`, `0 sorry`). -/
+impossible at equal masses (`hinertia` forces `0 = 1`, `saari_equal_mass.tex`, `0 sorry`). -/
 lemma no_canonical_four_cycle (M : FiniteInertialLaurentModel κ)
     (hn0 : (M.d 0).order = 0) (hz1 : 1 ≤ (M.d 1).order) (hz2 : 1 ≤ (M.d 2).order)
     (hz3 : 1 ≤ (M.d 3).order) (hz4 : 1 ≤ (M.d 4).order) (hn5 : (M.d 5).order = 0) : False := by
@@ -1188,7 +1185,7 @@ lemma no_canonical_four_cycle (M : FiniteInertialLaurentModel κ)
     norm_num at h01
 
 /-- Canonical `3`-star (`{2, 4, 5}` vanishing, `{0, 1, 3}` order `0`) is impossible by pigeonhole
-on circular coordinates (`saari_equal_mass.tex:3604–3607`, `0 sorry`). -/
+on circular coordinates (`saari_equal_mass.tex`, `0 sorry`). -/
 lemma no_canonical_three_star (M : FiniteInertialLaurentModel κ)
     (hn0 : (M.d 0).order = 0) (hn1 : (M.d 1).order = 0) (hz2 : 1 ≤ (M.d 2).order)
     (hn3 : (M.d 3).order = 0) (hz4 : 1 ≤ (M.d 4).order) (hz5 : 1 ≤ (M.d 5).order) : False := by
@@ -1212,15 +1209,15 @@ lemma no_canonical_three_star (M : FiniteInertialLaurentModel κ)
   · exact hn0'.2 (by linear_combination hM03 - hM13)
   · exact hn0'.2 (by linear_combination hM03 - hM13)
 
-/-! ## 6. Exclusion of the `3`-Path (`saari_equal_mass.tex:3603–3714`, `0 sorry`) -/
+/-! ## 6. Exclusion of the `3`-Path (`saari_equal_mass.tex`, `0 sorry`) -/
 
 set_option maxHeartbeats 800000 in
 /-- Core exclusion of a canonical alternating `3`-path (`edges 0 = (0,1), 3 = (1,2), 5 = (2,3)`
 vanish, `edges 1, 2, 4` have order `0`, with `(qP 1 - qP 0)(0) ≠ 0`, `(qM 2 - qM 1)(0) ≠ 0`,
-`(qP 3 - qP 2)(0) ≠ 0`, `saari_equal_mass.tex:3610–3714`, `0 sorry`). -/
+`(qP 3 - qP 2)(0) ≠ 0`, `saari_equal_mass.tex`, `0 sorry`). -/
 lemma no_canonical_three_path_oriented (M : FiniteInertialLaurentModel κ)
     (hz0 : 1 ≤ (M.d 0).order) (hn1 : (M.d 1).order = 0) (hn2 : (M.d 2).order = 0)
-    (hz3 : 1 ≤ (M.d 3).order) (hn4 : (M.d 4).order = 0) (hz5 : 1 ≤ (M.d 5).order)
+    (hz3 : 1 ≤ (M.d 3).order) (hn4 : (M.d 4).order = 0) (_hz5 : 1 ≤ (M.d 5).order)
     (hA_ne : (M.qP 1 - M.qP 0).coeff 0 ≠ 0)
     (hB_ne : (M.qM 2 - M.qM 1).coeff 0 ≠ 0)
     (hC_ne : (M.qP 3 - M.qP 2).coeff 0 ≠ 0) : False := by
@@ -2688,7 +2685,7 @@ lemma no_canonical_three_path_oriented (M : FiniteInertialLaurentModel κ)
         exact hlhs_vP_ne hrhs_vP_0
 
 /-- Full canonical `3`-path exclusion (`edges 0, 3, 5` vanish, `edges 1, 2, 4` have order `0`,
-`saari_equal_mass.tex:3603–3714`, `0 sorry`). -/
+`saari_equal_mass.tex`, `0 sorry`). -/
 lemma no_canonical_three_path (M : FiniteInertialLaurentModel κ)
     (hz0 : 1 ≤ (M.d 0).order) (hn1 : (M.d 1).order = 0) (hn2 : (M.d 2).order = 0)
     (hz3 : 1 ≤ (M.d 3).order) (hn4 : (M.d 4).order = 0) (hz5 : 1 ≤ (M.d 5).order) : False := by
@@ -2737,7 +2734,7 @@ lemma no_canonical_three_path (M : FiniteInertialLaurentModel κ)
       (by rw [hsub.2]; exact hM12_ne)
       (by rw [hsub.1]; exact hP23_ne)
 
-/-! ## 7. Exclusion of the `1`-True-Pair Triangle (`saari_equal_mass.tex:3431–3458`, `0 sorry`) -/
+/-! ## 7. Exclusion of the `1`-True-Pair Triangle (`saari_equal_mass.tex`, `0 sorry`) -/
 
 set_option maxHeartbeats 600000 in
 /-- Core exclusion of a vanishing triangle `{0, 1, 3}` (`{2, 4, 5}` order `0`) with one true

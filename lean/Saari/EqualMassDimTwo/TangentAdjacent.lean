@@ -3,9 +3,9 @@ import Saari.EqualMassDimTwo.TangentCombined
 import Saari.EqualMassDimTwo.TanPoly
 
 /-!
-# Equal-Mass (`no_dim_two`, D2.6): adjacent binary zeros on a tangential divisor (`0 sorry`)
+# Equal-Mass (`no_dim_two`): adjacent binary zeros on a tangential divisor (`0 sorry`)
 
-`saari_equal_mass.tex` Section 4.5 (lines 623-796), at the level of the leading flow-box coefficients
+`saari_equal_mass.tex` Section 4.5 (`sec:d2-tangent-adjacent`), at the level of the leading flow-box coefficients
 (same style as `Saari.EqualMassDimTwo.TangentDisjoint`).  Notation of the TeX: the two vanishing edges meet at
 body one; `h, k` are the limiting large circular components of `q₂ - q₁`, `q₃ - q₁`; `B = β²` is the
 common divided squared length, `B/h`, `B/k` the divided small components; `(x, y)` is body four
@@ -15,11 +15,11 @@ relative to body one, so that the four exterior squares and the inertia equation
 
 Proved here (hypotheses = the coefficient identities the TeX derives from Newton's equations):
 
-* `adjacent_critical` (`δ = 2n`, lines 645-669): the critical oscillator
+* `adjacent_critical` (`δ = 2n`, Section `sec:d2-tangent-adjacent`): the critical oscillator
   `(B/h)'' = μ k B^{-3/2}`, `(B/k)'' = -μ h B^{-3/2}` with affine `h, k` is impossible.
-* `adjacent_small` (`0 < j = δ - 2n < n`, lines 671-722): affine components,
+* `adjacent_small` (`0 < j = δ - 2n < n`, Section `sec:d2-tangent-adjacent`): affine components,
   `4 T' B^{-3/2} - 3 T B^{-5/2} B' = 0` and polynomial exterior potential: impossible.
-* `adjacent_large` (`j ≥ n`, lines 724-796): affine components and
+* `adjacent_large` (`j ≥ n`, Section `sec:d2-tangent-adjacent`): affine components and
   `(β³ (U - U_ext))''' = λ (4 T' B^{-3/2} - 3 T B^{-5/2} B')`: impossible.
 * `AdjacentLeading`, `AdjacentLeading.false`, and `adjacent_excluded`: the exact shape of the
   hypothesis `hAdjacent` of `no_complementary_pole`.
@@ -40,7 +40,7 @@ omit [CharZero C] in
 lemma d_ofNat (D : Derivation C F F) (n : ℕ) [n.AtLeastTwo] : D (OfNat.ofNat n : F) = 0 := by
   rw [← map_ofNat (algebraMap C F) n]; exact D.map_algebraMap _
 
-/-- Core of Section 4.5, `δ = 2n` (lines 645-669), with `E` standing for `μ B^{-3/2}`. -/
+/-- Core of Section 4.5, `δ = 2n` (Section `sec:d2-tangent-adjacent`), with `E` standing for `μ B^{-3/2}`. -/
 private theorem critical_core (D : Derivation C F F) {h k p q B E M : F}
     (hh0 : h ≠ 0) (hk0 : k ≠ 0) (hB0 : B ≠ 0) (hE0 : E ≠ 0)
     (hh : D (D h) = 0) (hk : D (D k) = 0) (hhp : h * p = B) (hkq : k * q = B)
@@ -145,7 +145,7 @@ private theorem critical_core (D : Derivation C F F) {h k p q B E M : F}
     have : D T ^ 2 = 0 := by linear_combination star
     exact pow_eq_zero_iff two_ne_zero |>.mp this
 
-/-- **Section 4.5, `δ = 2n`** (lines 645-669): the critical oscillator. `h, k` are affine in the
+/-- **Section 4.5, `δ = 2n`** (Section `sec:d2-tangent-adjacent`): the critical oscillator. `h, k` are affine in the
 fast time and the divided small components satisfy
 `(B/h)'' = μ k B^{-3/2}`, `(B/k)'' = -μ h B^{-3/2}` (`B = β²`, `B^{-3/2} = β⁻³`, `μ ≠ 0` a constant;
 `μ = 1` in the TeX normalization). Impossible. -/
@@ -238,6 +238,7 @@ theorem pole_double (hY : pt.v (∑ i, P.d (P.d (P.d (β ^ 3 * (ρ i)⁻¹)))) �
   rw [eval_mul, eval_mul]; exact hne
 
 include hβ hB₀ in
+omit [DecidableEq ι] in
 /-- The potential identity with an integral right-hand side makes the sum of the third derivatives
 of the exterior terms integral (generalizes `FlowPoint.sum_integral`). -/
 theorem sum_integral_of (U : C) {Y : F} (hYv : pt.v Y ≤ 1)
@@ -261,7 +262,7 @@ theorem sum_integral_of (U : C) {Y : F} (hYv : pt.v Y ≤ 1)
 
 end Poles
 
-/-! ## The root constraint (lines 734-753) -/
+/-! ## The root constraint (Section `sec:d2-tangent-adjacent`) -/
 
 /-- first-factor coefficients of the four exterior squares `-hk, xy, (x-h)y, x(y-k)`. -/
 def adjA (h x : C) : Fin 4 → C := ![-h, x, x - h, x]
@@ -283,7 +284,7 @@ lemma slope_ne_zero_of_root {α γ x : C} (h : aff α γ ≠ 0) (hx : α * x + �
   have : γ = 0 := by simpa using hx
   rw [this]; exact aff_zero_zero
 
-/-- **Root constraint** (Section 4.5, lines 741-753). At a finite point `t₀` with `B(t₀) ≠ 0`
+/-- **Root constraint** (Section 4.5, `sec:d2-tangent-adjacent`). At a finite point `t₀` with `B(t₀) ≠ 0`
 (hence `h, k ≠ 0` there) at which the third derivative of the exterior potential terms is
 integral, none of `x, y, x - h, y - k` vanishes: otherwise some exterior reciprocal has an
 uncancelled pole there. -/
@@ -384,9 +385,11 @@ theorem adjacent_root_constraint {P : FlowCoeff C F} {t₀ : C} (pt : FlowPoint 
 
 /-! ## From the flow-box identities to coefficients -/
 
+omit [CharZero C] in
 lemma FlowCoeff.exists_aff (P : FlowCoeff C F) {f : F} (h : P.d (P.d f) = 0) :
     ∃ a b : C, f = aeval P.ξ (aff a b) := P.affine_of_dd_eq_zero h
 
+omit [CharZero C] in
 lemma FlowCoeff.d_aeval_aff (P : FlowCoeff C F) (a b : C) :
     P.d (aeval P.ξ (aff a b)) = algebraMap C F a := by
   rw [P.d_aeval]; simp [aff]
@@ -429,10 +432,10 @@ private theorem adjacent_coeffs (P : FlowCoeff C F) {h k x y : F}
 
 /-! ## `0 < δ - 2n < n` -/
 
-/-- **Section 4.5, `0 < j = δ - 2n < n`** (lines 671-722). All four limiting components `h, k`,
+/-- **Section 4.5, `0 < j = δ - 2n < n`** (Section `sec:d2-tangent-adjacent`). All four limiting components `h, k`,
 `B/h`, `B/k` and the position `(x, y)` of body four are affine in the fast time; the order-`j`
 coefficient identity is `4 T' B^{-3/2} - 3 T B^{-5/2} B' = 0` (`T = hk`); and once `h, k, β` are
-constant the exterior potential is polynomial in `ξ` (`hpoly`, lines 695-709). Impossible:
+constant the exterior potential is polynomial in `ξ` (`hpoly`, Section `sec:d2-tangent-adjacent`). Impossible:
 `h, k` are forced to be constant and body four then produces an exterior pole. -/
 theorem adjacent_small (P : FlowCoeff C F) {h k β x y : F} (hh0 : h ≠ 0) (hk0 : k ≠ 0)
     (hβ0 : β ≠ 0)
@@ -570,7 +573,7 @@ theorem adjacent_small (P : FlowCoeff C F) {h k β x y : F} (hh0 : h ≠ 0) (hk0
   · refine (RC ((h0 - x0) / x1)).2.2.1 ?_
     rw [hh1]; field_simp; ring
 
-/-! ## The shape forced by the root constraint (lines 755-781) -/
+/-! ## The shape forced by the root constraint (Section `sec:d2-tangent-adjacent`) -/
 
 omit [CharZero C] in
 private lemma aff_root_cases {f1 f0 r s : C} (hroot : ∀ t, t ≠ r → t ≠ s → f1 * t + f0 ≠ 0)
@@ -584,7 +587,7 @@ private lemma aff_root_cases {f1 f0 r s : C} (hroot : ∀ t, t ≠ r → t ≠ s
     refine hroot (-f0 / f1) (fun h => hcon ?_) hne hz
     rw [h] at hz; linear_combination hz
 
-/-- Scalar core of lines 755-781: with `h` nonconstant, the root constraint and the inertia
+/-- Scalar core of Section `sec:d2-tangent-adjacent`: with `h` nonconstant, the root constraint and the inertia
 equation leave only `h = a (t - r₀)`, `k = b (t - r₁)`, `x = a (t - r₁)`, `y = b (t - r₀)`,
 `B ∝ (t - r₀)(t - r₁)`. -/
 private theorem adjacent_shape {h1 h0 k1 k0 p1 p0 q1 q0 x1 x0 y1 y0 ι : C} (hι : ι ≠ 0)
@@ -725,7 +728,7 @@ private theorem adjacent_shape {h1 h0 k1 k0 p1 p0 q1 q0 x1 x0 y1 y0 ι : C} (hι
     · exact absurd (by linear_combination (-4 / 5 : C) * E1 - (1 / 5 : C) * E2) hι
     · exact ⟨r0, r1, hr01, rfl, hk1, rfl, rfl, rfl, rfl, rfl, hp1, p0e, by linear_combination -E0⟩
 
-/-! ## Square classes over `C(ξ)` (lines 783-794) -/
+/-! ## Square classes over `C(ξ)` (Section `sec:d2-tangent-adjacent`) -/
 
 omit [CharZero C] in
 lemma adjoin_xi_d_mem (P : FlowCoeff C F) :
@@ -837,9 +840,9 @@ private lemma third_sqrt (D : Derivation C F F) {u v s cc : F} (hu : D u = 1) (h
 omit [CharZero C] in
 lemma d3_const_mul (D : Derivation C F F) {c x : F} (hc : D c = 0) :
     D (D (D (c * x))) = c * D (D (D x)) := by
-  simp only [D.leibniz, smul_eq_mul, hc, mul_zero, add_zero, map_add]
+  simp only [D.leibniz, smul_eq_mul, hc, mul_zero, add_zero]
 
-/-- The surviving shape of Section 4.5 (lines 783-794): `B ∝ (ξ - r₀)(ξ - r₁)`, exterior squares
+/-- The surviving shape of Section 4.5 (`sec:d2-tangent-adjacent`): `B ∝ (ξ - r₀)(ξ - r₁)`, exterior squares
 proportional to `(ξ-r₀)(ξ-r₁)` (twice), `ξ - r₀`, `ξ - r₁`, and a third-derivative identity whose
 right-hand side lies in `C(ξ) β`. The two half-integer classes `√(ξ-r₀)`, `√(ξ-r₁)` cannot
 cancel. -/
@@ -1005,7 +1008,7 @@ private theorem survivor_false (P : FlowCoeff C F) {r0 r1 : C} (hr : r0 ≠ r1) 
 
 /-! ## `δ - 2n ≥ n` -/
 
-/-- **Section 4.5, `j = δ - 2n ≥ n`** (lines 724-796). All four limiting components `h, k`,
+/-- **Section 4.5, `j = δ - 2n ≥ n`** (Section `sec:d2-tangent-adjacent`). All four limiting components `h, k`,
 `B/h`, `B/k` and the position `(x, y)` of body four are affine in the fast time, not all of
 `h, k, x, y` are constant (the limiting exterior distances vary), the inertia equation is
 `3xy - hy - kx - hk = ι ≠ 0`, the exterior squares are `-hk, xy, (x-h)y, x(y-k)`, and the potential
@@ -1080,7 +1083,7 @@ theorem adjacent_large (P : FlowCoeff C F) {h k β x y : F} (hβ0 : β ≠ 0)
       (left_ne_zero_of_mul (by rw [← hB t]; exact ht))
   by_cases hh1 : h1 = 0
   · by_cases hk1 : k1 = 0
-    · -- `h, k` constant (lines 730-732)
+    · -- `h, k` constant (Section `sec:d2-tangent-adjacent`)
       subst hh1 hk1
       have hh0' : h0 ≠ 0 := fun h => hh' ⟨rfl, h⟩
       have hk0' : k0 ≠ 0 := fun h => hk' ⟨rfl, h⟩
@@ -1181,7 +1184,7 @@ that the TeX derives from Newton's equations in a tangential flow box when the o
 lengths meet at one body. `h, k` are the limiting large components of the two edges, `β` the
 common leading signed length (`B = β²`), `(x, y)` body four relative to the shared body, `ρ` the
 four limiting exterior signed lengths. The three alternatives are `δ = 2n`, `0 < δ - 2n < n`,
-`δ - 2n ≥ n` (`δ = 2m - 3n`; `δ < 2n` is excluded in the TeX by the order count of lines 636-642). -/
+`δ - 2n ≥ n` (`δ = 2m - 3n`; `δ < 2n` is excluded in the TeX by the order count of Section `sec:d2-tangent-adjacent`). -/
 def AdjacentLeading (P : FlowCoeff C F) : Prop :=
   ∃ (h k β x y : F) (ι U : C) (ρ : Fin 4 → F),
     h ≠ 0 ∧ k ≠ 0 ∧ β ≠ 0 ∧ P.d (P.d h) = 0 ∧ P.d (P.d k) = 0 ∧

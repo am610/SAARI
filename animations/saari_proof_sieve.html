@@ -893,7 +893,7 @@
   <div class="brand">
     <span class="blueprint-tag">Architectural Proof Cross-Section</span>
     <h1>The Dimensional Sieve — Saari’s Conjecture (N = 4)</h1>
-    <span class="subtitle">31,464 manuscript lines · 744 nodes · 112 verifiers · 157,627 Lean 4 lines</span>
+    <span class="subtitle">31,464 manuscript lines · 744 nodes · 112 verifiers · 157,558 Lean 4 lines</span>
   </div>
 
   <div class="toolbar">
@@ -926,7 +926,7 @@
         <div class="metric-lbl">23,500 / 31,464 TeX Lines</div>
       </div>
       <div class="metric-box lean">
-        <div class="metric-val">157,627 Lines</div>
+        <div class="metric-val">157,558 Lines</div>
         <div class="metric-lbl">Lean 4 (0 sorry · Four Equal Masses Proved)</div>
       </div>
       <div class="metric-box cas">
@@ -976,7 +976,7 @@
                 </div>
                 <div class="gate-title">Center-of-Mass, Virial &amp; Sundman Trap</div>
                 <div class="gate-formula">I(t)=I₀ ⇒ 2T=U=U₀&gt;0, J=UL²≤IU²=K</div>
-                <div class="gate-foot"><span>Saari/Conservation.lean</span><span>1,692 L</span></div>
+                <div class="gate-foot"><span>Saari/Conservation.lean</span><span>1,691 L</span></div>
               </div>
 
               <div class="gate-card" data-engine="lean" data-inspect="gate_gram">
@@ -1459,7 +1459,7 @@
         <div class="gate-title">Saari’s Conjecture for Four Equal Masses in the Plane</div>
         <div class="gate-formula">Saari.saari_planar_four_equal_mass : SaariPlanarFourEqualMass</div>
         <div class="gate-foot">
-          <span>Saari/EqualMassTheorem.lean · 327 modules · 157,627 L · Lean v4.35.0</span>
+          <span>Saari/EqualMassTheorem.lean · 327 modules · 157,558 L · Lean v4.35.0</span>
           <span>Lean kernel only · all-masses theorem stays conditional in Lean</span>
         </div>
       </div>
@@ -1492,8 +1492,8 @@ d = 0          ══▶  SO(2) Relative Equilibrium (✓)</div>
       <div class="insp-label">Manuscript &amp; Verification Artifacts</div>
       <div class="pill-list" id="insp-files">
         <span class="file-pill">manuscript/main.tex (L1–L31464)</span>
-        <span class="file-pill">lean/Saari/Spine.lean (1,269L)</span>
-        <span class="file-pill">lean/ (327 modules, 157,627L)</span>
+        <span class="file-pill">lean/Saari/Spine.lean (1,271L)</span>
+        <span class="file-pill">lean/ (327 modules, 157,558L)</span>
         <span class="file-pill">animations/proof_graph.json (744 nodes)</span>
       </div>
     </div>
@@ -1503,7 +1503,7 @@ d = 0          ══▶  SO(2) Relative Equilibrium (✓)</div>
       <table class="legend-table">
         <tr>
           <td><span class="engine-badge lean">Lean 4</span></td>
-          <td>Kernel-checked with Mathlib v4.35.0 (327 modules, 157,627L, 0 sorry)</td>
+          <td>Kernel-checked with Mathlib v4.35.0 (327 modules, 157,558L, 0 sorry)</td>
         </tr>
         <tr>
           <td><span class="engine-badge prose">Alg. Geom.</span></td>
@@ -1536,28 +1536,28 @@ const SPECS = {
     title: "Exclusion of Dimension Three for Four Equal Masses",
     desc: "Proved in Lean 4 with no hypothesis, for four equal masses only: the rectangle jet flow and its exact elimination certificates, irreducibility of the complex potential level (Ruppert's criterion, a 430 × 430 determinant), and the closure argument. For arbitrary positive masses, no_dim_three remains a hypothesis field of FourBodyPositiveDimClosure.",
     formula: "equal_mass_no_dim_three :  sqDistZariskiDim a b z ≠ 3\nEqualMass.no_dim_three (EqualMassDimThree/Closure.lean)",
-    files: ["lean/Saari/EqualMassDimThree.lean (53L) L28", "lean/Saari/EqualMassDimThree/ (19 modules, 24,166L)"]
+    files: ["lean/Saari/EqualMassDimThree.lean (53L) L28", "lean/Saari/EqualMassDimThree/ (19 modules, 24,163L)"]
   },
   eq_d2: {
     kicker: "GATE 2.5 · LEAN 4 KERNEL-VERIFIED · FOUR EQUAL MASSES",
     title: "Exclusion of Dimension Two for Four Equal Masses",
     desc: "Proved in Lean 4 with no hypothesis, for four equal masses only: surface model, transcendence degree of the phase field, divisorial places and formal flow box, and coefficient-level and series-level exclusions of the tangential divisors for each limiting collision graph. The proof uses the exclusion of dimension one twice. For arbitrary positive masses, dim_two_pairing_divisor and no_dim_two_equal_mass remain hypothesis fields.",
     formula: "equal_mass_no_dim_two :  sqDistZariskiDim a b z ≠ 2\nDimTwoClosure.no_dim_two_of_dim_one (EqualMassDimTwo/Exclusion.lean)",
-    files: ["lean/Saari/EqualMassDimTwo.lean (48L) L34", "lean/Saari/EqualMassDimTwo/ (112 modules, 45,356L)"]
+    files: ["lean/Saari/EqualMassDimTwo.lean (48L) L34", "lean/Saari/EqualMassDimTwo/ (112 modules, 45,397L)"]
   },
   eq_d1: {
     kicker: "CHAMBER 1C · LEAN 4 KERNEL-VERIFIED · FOUR EQUAL MASSES",
     title: "Exclusion of Dimension One for Four Equal Masses",
     desc: "Proved in Lean 4 with no hypothesis beyond 54 ≤ U² (supplied by the reduction), for four equal masses only: Laurent phase arcs, shape infinity, local collision analysis, true-triple collisions, the nontrue-triangle classification, and the elimination and march certificates checked inside the kernel. For unequal masses the d = 1 chambers 1D–1H remain hypothesis fields of StratifiedFourBodyPositiveDimClosure.",
     formula: "equal_mass_no_dim_one :  sqDistZariskiDim a b z ≠ 1\nFiniteInertialLaurentModel.no_three_or_more_zeros",
-    files: ["lean/Saari/EqualMassDimOne/ (174 modules, 70,607L)", "lean/Saari/EqualMassDimOne/Interface/ (6 modules, 4,444L)", "Interface/NoDimOne.lean L26"]
+    files: ["lean/Saari/EqualMassDimOne/ (174 modules, 70,502L)", "lean/Saari/EqualMassDimOne/Interface/ (6 modules, 4,441L)", "Interface/NoDimOne.lean L26"]
   },
   eq_theorem: {
     kicker: "FOUR EQUAL MASSES · LEAN 4 KERNEL-VERIFIED, NO HYPOTHESIS",
     title: "Saari's Conjecture for Four Equal Masses in the Plane",
     desc: "Proved in Lean 4 (v4.35.0, Mathlib v4.35.0) with no hypothesis beyond those in the statement: for every G, common mass m₀ and open time interval, a collision-free planar Newtonian solution with constant moment of inertia is a relative equilibrium. The sources contain no sorry, admit, native_decide or axiom; the theorem depends only on propext, Classical.choice and Quot.sound. Checked by the Lean kernel only (no independent proof checker was run). The theorem for arbitrary positive masses is not proved in Lean: it stays conditional on FourBodyPositiveDimClosure.",
     formula: "theorem Saari.saari_planar_four_equal_mass : SaariPlanarFourEqualMass\n  d ≤ 3,  d ≠ 3,  d ≠ 2,  d ≠ 1  ⇒  d ≤ 0  ⇒  relative equilibrium",
-    files: ["lean/Saari/EqualMassTheorem.lean (32L) L29", "lean/ total: 327 modules, 157,627L", "Saari.lean 119L", "EqualMassDimBound.lean 1,122L", "EqualMassHaar.lean 1,367L", "EqualMassJetFlow.lean 1,730L", "EqualMassDimThree(.lean + /) 24,219L", "EqualMassDimOne/ 75,051L (incl. Interface/ 4,444L)", "EqualMassDimTwo(.lean + /) 45,404L", "Definitions.lean 354L", "Conservation.lean 1,692L", "DimensionZero.lean 417L", "Collinear.lean 659L", "AlgebraicPillars.lean 1,578L", "MassStrata.lean 1,219L", "SurfaceAndRankOne.lean 429L", "JetFlow.lean 966L", "Spine.lean 1,269L", "lean/STATEMENT_MAP.md"]
+    files: ["lean/Saari/EqualMassTheorem.lean (32L) L29", "lean/ total: 327 modules, 157,558L", "Saari.lean 119L", "EqualMassDimBound.lean 1,122L", "EqualMassHaar.lean 1,367L", "EqualMassJetFlow.lean 1,730L", "EqualMassDimThree(.lean + /) 24,216L", "EqualMassDimOne/ 74,943L (incl. Interface/ 4,441L)", "EqualMassDimTwo(.lean + /) 45,445L", "Definitions.lean 354L", "Conservation.lean 1,691L", "DimensionZero.lean 417L", "Collinear.lean 659L", "AlgebraicPillars.lean 1,578L", "MassStrata.lean 1,219L", "SurfaceAndRankOne.lean 429L", "JetFlow.lean 966L", "Spine.lean 1,271L", "lean/STATEMENT_MAP.md"]
   },
   cap_intake: {
     kicker: "INTAKE CAP · L65–L2854",
@@ -1571,7 +1571,7 @@ const SPECS = {
     title: "Center-of-Mass, Virial & Sundman Bounds",
     desc: "Unconditionally proved in Lean 4: absorbs G > 0 into masses, reduces to the center-of-mass frame, differentiates I(t) = I₀ twice via Lagrange–Jacobi to lock 2T(t) = U(t) = U₀ > 0 and U' = U'' = 0, and proves Sundman's inequality J = UL² ≤ IU² = K with equality iff uniform rigid rotation.",
     formula: "I'' = 4T - 2U = 0  ⇒  2T(t) = U₀ > 0\n∑ mᵢ ‖wᵢ - iωzᵢ‖² = 2T - 2ωL + ω²I  ⇒  UL² ≤ IU²",
-    files: ["lean/Saari/Conservation.lean (1,692L)", "relativeEquilibrium_of_J_eq_K", "constant_inertia_potential_derivs_zero"]
+    files: ["lean/Saari/Conservation.lean (1,691L)", "relativeEquilibrium_of_J_eq_K", "constant_inertia_potential_derivs_zero"]
   },
   gate_gram: {
     kicker: "GATE 0.2 · LEAN 4 KERNEL-VERIFIED",
@@ -1641,7 +1641,7 @@ const SPECS = {
     title: "Two Circular Projections & Connectedness of Polar Divisor",
     desc: "Projects the normalized orbit surface to the two isotropic circular planes; ampleness of the (1,1) divisor guarantees a nonempty conjugation-invariant connected pairing component D on the 14-vertex double cover.",
     formula: "sec:orbit-surface-circular-projections (L4821–L4872)\ndim_two_pairing_divisor in Spine.lean",
-    files: ["manuscript/main.tex L4821–L4872", "lean/Saari/Spine.lean L785 (hypothesis field dim_two_pairing_divisor)"]
+    files: ["manuscript/main.tex L4821–L4872", "lean/Saari/Spine.lean L786 (hypothesis field dim_two_pairing_divisor)"]
   },
   d2_eqsurface: {
     kicker: "GATE 2.4 · EQUAL-MASS SURFACE WALL",
@@ -1690,7 +1690,7 @@ const SPECS = {
     title: "Equal-Mass Finite-Triangle Root Exclusion (K ≥ 54)",
     desc: "Proves K = IU² ≥ 54 unconditionally in Lean 4, rules out the q = 0 cubic-root leading triangle in Lean 4 (finite_triangle_cubic_root_exclusion_complex), and eliminates the golden-ratio Q(φ) and independent-column Q[A]/(P) profiles via characteristic-zero CRT + 4096-slope resultant certificates.",
     formula: "K = I U² ≥ 54  ∧  0 ≤ J < K  ⇒  q = 0 cubic root impossible\nR_u == Q_u * D_u over Z[A]/(P)[u]",
-    files: ["lean/Saari/Conservation.lean L860 (equal_mass_K_ge_54)", "lean/Saari/AlgebraicPillars.lean L1543", "verification/finite_triangle_golden_audit.py", "verification/finite_triangle_independent_audit.py"]
+    files: ["lean/Saari/Conservation.lean L859 (equal_mass_K_ge_54)", "lean/Saari/AlgebraicPillars.lean L1543", "verification/finite_triangle_golden_audit.py", "verification/finite_triangle_independent_audit.py"]
   },
   c1c_r4sign: {
     kicker: "CHAMBER 1C · LEAN 4 KERNEL-VERIFIED",
@@ -1788,7 +1788,7 @@ const SPECS = {
     title: "Sundman J = K Lock & Global t ∈ ℝ Gluing",
     desc: "Uniform instantaneous rotation saturates Sundman's inequality J = UL² = IU² = K, locking ω(t) ≡ ω₁ ≠ 0 (since 2T = U₀ > 0) and gluing local intervals (-R, R) onto all of ℝ with linear center-of-mass motion.",
     formula: "c(q(t)) = c(q(0)) + t·c(v(0))  ∧  ω ≠ 0  ∀ t ∈ ℝ",
-    files: ["lean/Saari/Conservation.lean L1326", "saariConjecturePlanar_imp_global"]
+    files: ["lean/Saari/Conservation.lean L1325", "saariConjecturePlanar_imp_global"]
   },
   d0_square_pilot: {
     kicker: "DIRECT PILOT · LEAN 4 KERNEL-VERIFIED",
@@ -1802,14 +1802,14 @@ const SPECS = {
     title: "Resolution of the Planar Four-Body Saari Conjecture",
     desc: "Combines the unconditional Lean 4 proofs of mechanics, d ≤ 0 Nullstellensatz rigidity, d = 2 14-vertex mass equality, and global ℝ gluing with the positive-dimension exclusions packaged in FourBodyPositiveDimClosure. For arbitrary positive masses those exclusions are hypotheses of the Lean theorem (proved in the manuscript and its certificates, not in Lean); for four equal masses they are proved in Lean and the theorem is unconditional (saari_planar_four_equal_mass).",
     formula: "saari_planar_four_body_global_of_positive_dim :\n  FourBodyPositiveDimClosure → SaariConjecturePlanarGlobal 4",
-    files: ["manuscript/main.tex L65–L97", "lean/Saari/Spine.lean L997", "saari_equal_mass.tex"]
+    files: ["manuscript/main.tex L65–L97", "lean/Saari/Spine.lean L998", "saari_equal_mass.tex"]
   },
   bedrock_cutoff: {
     kicker: "UNIFORM JET COROLLARY · L98–L108 & LEAN SPINE",
     title: "Single-Instant Derivative Cutoff (14 ≤ N_* ≤ 2¹⁸ · 81¹⁷)",
     desc: "Vanishing of the first N_* time derivatives of I(t) at a SINGLE collision-free instant t₀ forces relative equilibrium for all positive 4-body masses. Order 13 fails on a 160-bit Arb Krawczyk witness; polynomial-flow Noetherian multiplicity bounds N_* from above; Lean 4 proves the Nat.find sandwich.",
     formula: "∃ N_*, IsUniformInertiaJetOrder 4 N_* ∧ 14 ≤ N_* ∧ N_* ≤ 2^18 * 81^17",
-    files: ["lean/Saari/Spine.lean L1040–L1073", "verification/inertia_jet_witness.py", "manuscript/main.tex L98–L108"]
+    files: ["lean/Saari/Spine.lean L1041–L1073", "verification/inertia_jet_witness.py", "manuscript/main.tex L98–L108"]
   }
 };
 

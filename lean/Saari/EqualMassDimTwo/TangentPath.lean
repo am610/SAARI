@@ -3,27 +3,27 @@ import Saari.EqualMassDimTwo.TanAlgebra
 import Saari.EqualMassDimTwo.TanPoly
 
 /-!
-# Equal-Mass (`no_dim_two`, D2.6): a path of three zeros (Sections 4.14-4.15) (`0 sorry`)
+# Equal-Mass (`no_dim_two`): a path of three zeros (Sections 4.14-4.15) (`0 sorry`)
 
-`saari_equal_mass.tex` Section 4.14 (lines 1770-1908) at the level of leading coefficients in a
+`saari_equal_mass.tex` Section 4.14 (`sec:d2-tangent-path`) at the level of leading coefficients in a
 flow box `P : FlowCoeff C F` (`d = ∂_ξ`). Notation of the TeX: `h` (constant), `p`, `k = p + b`
 (`b ≠ 0` constant, `p` nonconstant affine) are the large differences; `B`, `R` leading divided
 squares; `G = B^{3/2}/√R` (encoded by `G² R = B³`); `β² = B`.
 
 Proved terminal cases (each concludes `False` from leading-coefficient identities):
 
-* `path_adjacent_high` (lines 1819-1826, `13,12` maximal, `j > ℓ`);
-* `path_ends_low` (lines 1848-1850, `j < ℓ` resp. `δ < ℓ`: a nonzero self derivative);
-* `path_ends_crit` (lines 1851-1856, both ends maximal, `j > 0`, `δ = ℓ`);
-* `path_ends_high` (lines 1857-1861, both ends maximal, `j > 0`, `δ > ℓ`);
-* `path_equal_generic` (lines 1879-1893, all orders equal, `δ > 2s`);
-* `DimTwoTan.path_end_maxima_delta_zero` (lines 1832-1835) is in `Saari.EqualMassDimTwo.TanAlgebra`.
+* `path_adjacent_high` (Section `sec:d2-tangent-path`, `13,12` maximal, `j > ℓ`);
+* `path_ends_low` (Section `sec:d2-tangent-path`, `j < ℓ` resp. `δ < ℓ`: a nonzero self derivative);
+* `path_ends_crit` (Section `sec:d2-tangent-path`, both ends maximal, `j > 0`, `δ = ℓ`);
+* `path_ends_high` (Section `sec:d2-tangent-path`, both ends maximal, `j > 0`, `δ > ℓ`);
+* `path_equal_generic` (Section `sec:d2-tangent-path`, all orders equal, `δ > 2s`);
+* `DimTwoTan.path_end_maxima_delta_zero` (Section `sec:d2-tangent-path`) is in `Saari.EqualMassDimTwo.TanAlgebra`.
 
 `path_pattern_excluded` has exactly the shape of the hypothesis `hD` of `no_complementary_pole`.
 It takes the series-level reduction `hred` (pattern `D` ⇒ one of the terminal cases `PathCase`)
 and the exclusions that are NOT proved here as explicit named hypotheses:
 `PathOpen.adjacentCritical` (equality `δ = 2s` in the adjacent comparison, Section 4.5),
-`PathOpen.endsLog` (lines 1863-1877, the logarithmic residue of `dξ/√B`), and
+`PathOpen.endsLog` (the logarithmic residue of `dξ/√B`), and
 `PathOpen.critical` (the critical system of Section 4.15).
 -/
 
@@ -56,6 +56,7 @@ theorem quad_of_ddd_eq_zero {G : F} (h : P.d (P.d (P.d G)) = 0) :
   · compute_degree
   · rw [map_add (aeval P.ξ), aeval_C, hc]; ring
 
+omit [CharZero C] in
 /-- A nonconstant affine function is `s (ξ - x₀)` with `s ≠ 0`. -/
 theorem exists_linear {p : F} (h1 : P.d p ≠ 0) (h2 : P.d (P.d p) = 0) :
     ∃ s x : C, s ≠ 0 ∧ p = aeval P.ξ (Polynomial.C s * (X - Polynomial.C x)) := by
@@ -160,7 +161,7 @@ private lemma aeval_mem_adjoin (P : FlowCoeff C F) (q : C[X]) :
     aeval P.ξ q ∈ IntermediateField.adjoin C {P.ξ} :=
   IntermediateField.algebra_adjoin_le_adjoin C _ (Polynomial.aeval_mem_adjoin_singleton C P.ξ)
 
-/-- **Square-class comparison** (lines 1813-1817, 1851-1854). If `G = B^{3/2}/√R` with `B, R`
+/-- **Square-class comparison** (Section `sec:d2-tangent-path`). If `G = B^{3/2}/√R` with `B, R`
 rational in `ξ` and `G''' = λ B' β⁻³` (`λ ≠ 0`, `B' ≠ 0`, `β² = B`), then `R` is a square in
 `C(ξ)`: there are polynomials `N, D ≠ 0` with `N² R = D²`. -/
 private lemma sqclass_core (P : FlowCoeff C F) {G B R β : F} {lam : C} (hlam : lam ≠ 0)
@@ -223,7 +224,7 @@ private lemma sqclass_core (P : FlowCoeff C F) {G B R β : F} {lam : C} (hlam : 
 
 /-! ## Terminal cases of Section 4.14 -/
 
-/-- **Lines 1819-1826** (`13, 12` maximal, `j > ℓ`). `B = c p`, `R = k A` with `A` affine, and
+/-- **Section `sec:d2-tangent-path`** (`13, 12` maximal, `j > ℓ`). `B = c p`, `R = k A` with `A` affine, and
 the third derivative of `B^{3/2}/√R` vanishes: evaluation at the root of `k` is contradictory. -/
 theorem path_adjacent_high (P : FlowCoeff C F) {p k A G : F} {c b : C} (hc : c ≠ 0) (hb : b ≠ 0)
     (hp1 : P.d p ≠ 0) (hp2 : P.d (P.d p) = 0) (hk : k = p + algebraMap C F b)
@@ -247,13 +248,13 @@ theorem path_adjacent_high (P : FlowCoeff C F) {p k A G : F} {c b : C} (hc : c �
   exact pow_ne_zero 3 (mul_ne_zero hc hpy) h.symm
 
 omit [CharZero C] in
-/-- **Lines 1813, 1848-1850** (`j < ℓ`, resp. `δ < ℓ`): the nonzero self derivative
+/-- **Section `sec:d2-tangent-path`** (`j < ℓ`, resp. `δ < ℓ`): the nonzero self derivative
 `λ B' β⁻³` cannot vanish. -/
 theorem path_ends_low (P : FlowCoeff C F) {B β : F} {lam : C} (hlam : lam ≠ 0) (hβ : β ≠ 0)
     (hdB : P.d B ≠ 0) (h : algebraMap C F lam * β⁻¹ ^ 3 * P.d B = 0) : False :=
   mul_ne_zero (mul_ne_zero ((_root_.map_ne_zero _).mpr hlam) (pow_ne_zero 3 (inv_ne_zero hβ))) hdB h
 
-/-- **Lines 1857-1861** (both ends maximal, `j > 0`, `δ > ℓ`). `B = c p k`, `R` affine and
+/-- **Section `sec:d2-tangent-path`** (both ends maximal, `j > 0`, `δ > ℓ`). `B = c p k`, `R` affine and
 vanishing third derivative of `B^{3/2}/√R` contradict degrees. -/
 theorem path_ends_high (P : FlowCoeff C F) {p k G R : F} {c b : C} (hc : c ≠ 0) (hb : b ≠ 0)
     (hp1 : P.d p ≠ 0) (hp2 : P.d (P.d p) = 0) (hk : k = p + algebraMap C F b)
@@ -280,7 +281,7 @@ theorem path_ends_high (P : FlowCoeff C F) {p k G R : F} {c b : C} (hc : c ≠ 0
   have h3 := natDegree_linear_le (a := a1) (b := a0)
   omega
 
-/-- **Lines 1851-1856** (both ends maximal, `j > 0`, `δ = ℓ`). `B = c p k`, `R` affine,
+/-- **Section `sec:d2-tangent-path`** (both ends maximal, `j > 0`, `δ = ℓ`). `B = c p k`, `R` affine,
 `G = B^{3/2}/√R` and third derivative `λ B' B^{-3/2}` with `λ ≠ 0`. A nonconstant `R` gives distinct
 square classes; a constant `R` would make `9 B B''/4 - 3 B'²/8` constant. -/
 theorem path_ends_crit (P : FlowCoeff C F) {p k B β G R : F} {c b lam : C} (hc : c ≠ 0)
@@ -461,7 +462,7 @@ private lemma parity_of_sq {P' Q T N : C[X]} (hP : P' ≠ 0) (hQ : Q ≠ 0) (hT 
   rw [rootMultiplicity_mul (mul_ne_zero hP hQ), DimTwoTan.rootMultiplicity_pow_eq hT] at hm
   omega
 
-/-- **Lines 1879-1893** (all three zero orders equal, `δ > 2s`). The three divided squares are
+/-- **Section `sec:d2-tangent-path`** (all three zero orders equal, `δ > 2s`). The three divided squares are
 `p a`, `k c`, `h d` with `a, c, d` affine; a vanishing reciprocal sum of the three signed lengths
 is impossible. Hence `δ = 2s`. -/
 theorem path_equal_generic (P : FlowCoeff C F) {p k a c d β₁ β₂ β₃ : F} {h b : C}
@@ -633,14 +634,14 @@ theorem pathCase_false (P : FlowCoeff C F) (H : PathCase P) : False := by
   · exact path_ends_high P hc hb h1 h2 hk hR hG hGR
   · exact path_equal_generic P hb hp1 hp2 hk ha hc hd h1 h2 h3 n1 n2 n3 hs
 
-/-- OPEN terminal case (lines 1813-1819): `13, 12` maximal, `j = ℓ`. `B = c p`, `R = k A` with
+/-- Terminal case kept as a named hypothesis in this file (Section `sec:d2-tangent-path`): `13, 12` maximal, `j = ℓ`. `B = c p`, `R = k A` with
 `A` affine, `G = B^{3/2}/√R`, and the third derivative of `G` is `λ B' B^{-3/2}`, `λ ≠ 0`. -/
 def PathAdjacentCrit (P : FlowCoeff C F) : Prop :=
   ∃ (p k B β A G : F) (c b lam : C), c ≠ 0 ∧ b ≠ 0 ∧ lam ≠ 0 ∧ P.d p ≠ 0 ∧ P.d (P.d p) = 0 ∧
     k = p + algebraMap C F b ∧ B = algebraMap C F c * p ∧ β ^ 2 = B ∧ P.d (P.d A) = 0 ∧
     G ^ 2 * (k * A) = B ^ 3 ∧ P.d (P.d (P.d G)) = algebraMap C F lam * β⁻¹ ^ 3 * P.d B
 
-/-- OPEN terminal case (lines 1863-1877): both ends maximal, `j = 0`. `B = c p k`, the divided
+/-- Terminal case kept as a named hypothesis in this file (Section `sec:d2-tangent-path`): both ends maximal, `j = 0`. `B = c p k`, the divided
 middle square `R` is algebraic over `C(p)` and `R'' = μ (p + k) B^{-3/2}` with `μ ≠ 0`
 (logarithmic residue of `dξ/√B` at infinity). -/
 def PathEndsLog (P : FlowCoeff C F) : Prop :=
@@ -649,9 +650,9 @@ def PathEndsLog (P : FlowCoeff C F) : Prop :=
     P.d (P.d R) = algebraMap C F mu * (p + k) * β⁻¹ ^ 3 ∧
     IsAlgebraic (IntermediateField.adjoin C {p}) R
 
-/-- OPEN terminal case (Section 4.15, lines 1895-2034): the critical path system. `β₁, β₂, β₃`
+/-- Terminal case kept as a named hypothesis in this file (Section 4.15): the critical path system. `β₁, β₂, β₃`
 are the leading signed lengths of `12, 34, 13`; `a, c, d` the divided small components. The last
-clause is the algebraicity used in the case `a + c ≢ 0` (lines 1917-1925). -/
+clause is the algebraicity used in the case `a + c ≢ 0` (Section `sec:d2-critical-path`). -/
 def PathCritical (P : FlowCoeff C F) : Prop :=
   ∃ (p k a c d β₁ β₂ β₃ : F) (h b : C), h ≠ 0 ∧ b ≠ 0 ∧ P.d p ≠ 0 ∧ P.d (P.d p) = 0 ∧
     k = p + algebraMap C F b ∧

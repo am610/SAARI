@@ -1,9 +1,6 @@
 import Saari.EqualMassDimOne.TriangleElimCostIndep
 
-set_option autoImplicit true
-set_option relaxedAutoImplicit true
-
-/-! # Equal-Mass, item 3: independent profile, truncated-series reduced determinants of
+/-! # Equal-Mass, dimension one: independent profile, truncated-series reduced determinants of
 the pair `(G_3, G_4)` at the 12 roots modulo 389 -/
 
 namespace Saari.EqualMass

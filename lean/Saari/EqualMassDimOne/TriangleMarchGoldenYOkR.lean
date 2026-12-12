@@ -1,15 +1,14 @@
 import Saari.EqualMassDimOne.TriangleMarchGoldenYGlue
 
-set_option autoImplicit true
-set_option relaxedAutoImplicit true
-
 /-!
 # Equal-Mass: the read-back check of the golden march program (`0 sorry`)
 
 `okR_all`: the kernel check that the `196` relations of the march are the ones computed and tested
 by the program `GoldenY.prog` (14 chunks of at most 14 relations).  Consequently
 `golden_F_of_node_traces`: traces of the program at the `27` nodes give `F_2 = … = F_5 = 0` along
-every golden-gauge jet.  Machine-generated.
+every golden-gauge jet.
+This module was produced mechanically from data computed by external computer algebra; everything
+in it is checked here by the kernel.
 -/
 
 -- sequential elaboration: one kernel check at a time, few threads
@@ -23,85 +22,85 @@ open NC FiniteInertialLaurentModel
 
 def recsC (its : List (Item MAtom)) (z : List (ℕ × ℕ)) : List TRec := mkRecs dexp 13 intT its z
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 204800000 in
 theorem okR0 : recsOK (lookI (mkIdx prog)) 13 100000 (List.range 13) num dexp
     (marchItems.take 14)
     (recsC (marchItems.take 14) (zs.take 14)) = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 204800000 in
 theorem okR1 : recsOK (lookI (mkIdx prog)) 13 100000 (List.range 13) num dexp
     ((marchItems.drop 14).take 14)
     (recsC ((marchItems.drop 14).take 14) ((zs.drop 14).take 14)) = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 204800000 in
 theorem okR2 : recsOK (lookI (mkIdx prog)) 13 100000 (List.range 13) num dexp
     (((marchItems.drop 14).drop 14).take 14)
     (recsC (((marchItems.drop 14).drop 14).take 14) (((zs.drop 14).drop 14).take 14)) = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 204800000 in
 theorem okR3 : recsOK (lookI (mkIdx prog)) 13 100000 (List.range 13) num dexp
     ((((marchItems.drop 14).drop 14).drop 14).take 14)
     (recsC ((((marchItems.drop 14).drop 14).drop 14).take 14) ((((zs.drop 14).drop 14).drop 14).take 14)) = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 204800000 in
 theorem okR4 : recsOK (lookI (mkIdx prog)) 13 100000 (List.range 13) num dexp
     (((((marchItems.drop 14).drop 14).drop 14).drop 14).take 14)
     (recsC (((((marchItems.drop 14).drop 14).drop 14).drop 14).take 14) (((((zs.drop 14).drop 14).drop 14).drop 14).take 14)) = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 204800000 in
 theorem okR5 : recsOK (lookI (mkIdx prog)) 13 100000 (List.range 13) num dexp
     ((((((marchItems.drop 14).drop 14).drop 14).drop 14).drop 14).take 14)
     (recsC ((((((marchItems.drop 14).drop 14).drop 14).drop 14).drop 14).take 14) ((((((zs.drop 14).drop 14).drop 14).drop 14).drop 14).take 14)) = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 204800000 in
 theorem okR6 : recsOK (lookI (mkIdx prog)) 13 100000 (List.range 13) num dexp
     (((((((marchItems.drop 14).drop 14).drop 14).drop 14).drop 14).drop 14).take 14)
     (recsC (((((((marchItems.drop 14).drop 14).drop 14).drop 14).drop 14).drop 14).take 14) (((((((zs.drop 14).drop 14).drop 14).drop 14).drop 14).drop 14).take 14)) = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 204800000 in
 theorem okR7 : recsOK (lookI (mkIdx prog)) 13 100000 (List.range 13) num dexp
     ((((((((marchItems.drop 14).drop 14).drop 14).drop 14).drop 14).drop 14).drop 14).take 14)
     (recsC ((((((((marchItems.drop 14).drop 14).drop 14).drop 14).drop 14).drop 14).drop 14).take 14) ((((((((zs.drop 14).drop 14).drop 14).drop 14).drop 14).drop 14).drop 14).take 14)) = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 204800000 in
 theorem okR8 : recsOK (lookI (mkIdx prog)) 13 100000 (List.range 13) num dexp
     (((((((((marchItems.drop 14).drop 14).drop 14).drop 14).drop 14).drop 14).drop 14).drop 14).take 14)
     (recsC (((((((((marchItems.drop 14).drop 14).drop 14).drop 14).drop 14).drop 14).drop 14).drop 14).take 14) (((((((((zs.drop 14).drop 14).drop 14).drop 14).drop 14).drop 14).drop 14).drop 14).take 14)) = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 204800000 in
 theorem okR9 : recsOK (lookI (mkIdx prog)) 13 100000 (List.range 13) num dexp
     ((((((((((marchItems.drop 14).drop 14).drop 14).drop 14).drop 14).drop 14).drop 14).drop 14).drop 14).take 14)
     (recsC ((((((((((marchItems.drop 14).drop 14).drop 14).drop 14).drop 14).drop 14).drop 14).drop 14).drop 14).take 14) ((((((((((zs.drop 14).drop 14).drop 14).drop 14).drop 14).drop 14).drop 14).drop 14).drop 14).take 14)) = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 204800000 in
 theorem okR10 : recsOK (lookI (mkIdx prog)) 13 100000 (List.range 13) num dexp
     (((((((((((marchItems.drop 14).drop 14).drop 14).drop 14).drop 14).drop 14).drop 14).drop 14).drop 14).drop 14).take 14)
     (recsC (((((((((((marchItems.drop 14).drop 14).drop 14).drop 14).drop 14).drop 14).drop 14).drop 14).drop 14).drop 14).take 14) (((((((((((zs.drop 14).drop 14).drop 14).drop 14).drop 14).drop 14).drop 14).drop 14).drop 14).drop 14).take 14)) = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 204800000 in
 theorem okR11 : recsOK (lookI (mkIdx prog)) 13 100000 (List.range 13) num dexp
     ((((((((((((marchItems.drop 14).drop 14).drop 14).drop 14).drop 14).drop 14).drop 14).drop 14).drop 14).drop 14).drop 14).take 14)
     (recsC ((((((((((((marchItems.drop 14).drop 14).drop 14).drop 14).drop 14).drop 14).drop 14).drop 14).drop 14).drop 14).drop 14).take 14) ((((((((((((zs.drop 14).drop 14).drop 14).drop 14).drop 14).drop 14).drop 14).drop 14).drop 14).drop 14).drop 14).take 14)) = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 204800000 in
 theorem okR12 : recsOK (lookI (mkIdx prog)) 13 100000 (List.range 13) num dexp
     (((((((((((((marchItems.drop 14).drop 14).drop 14).drop 14).drop 14).drop 14).drop 14).drop 14).drop 14).drop 14).drop 14).drop 14).take 14)
     (recsC (((((((((((((marchItems.drop 14).drop 14).drop 14).drop 14).drop 14).drop 14).drop 14).drop 14).drop 14).drop 14).drop 14).drop 14).take 14) (((((((((((((zs.drop 14).drop 14).drop 14).drop 14).drop 14).drop 14).drop 14).drop 14).drop 14).drop 14).drop 14).drop 14).take 14)) = true := by
   decide +kernel
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 204800000 in
 theorem okR13 : recsOK (lookI (mkIdx prog)) 13 100000 (List.range 13) num dexp
     (((((((((((((marchItems.drop 14).drop 14).drop 14).drop 14).drop 14).drop 14).drop 14).drop 14).drop 14).drop 14).drop 14).drop 14).drop 14)
     (recsC (((((((((((((marchItems.drop 14).drop 14).drop 14).drop 14).drop 14).drop 14).drop 14).drop 14).drop 14).drop 14).drop 14).drop 14).drop 14) (((((((((((((zs.drop 14).drop 14).drop 14).drop 14).drop 14).drop 14).drop 14).drop 14).drop 14).drop 14).drop 14).drop 14).drop 14)) = true := by

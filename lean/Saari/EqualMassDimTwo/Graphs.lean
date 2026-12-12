@@ -3,7 +3,7 @@ import Saari.EqualMassDimOne.InfinityBase
 /-!
 # Equal-Mass (`no_dim_two`): the finite collision-graph census (`0 sorry`)
 
-`saari_equal_mass.tex` Section 4.11 (lines 1418-1454). At a finite tangential divisor, partition the
+`saari_equal_mass.tex` Section 4.11 (`sec:d2-tangent-finite-graphs`). At a finite tangential divisor, partition the
 four bodies by equality of each limiting circular coordinate (`P = q⁺`, `M = q⁻`), with `b₊`, `b₋`
 blocks. A distance vanishes on edge `{i,j}` iff `P i = P j` or `M i = M j`; it is a true
 coincidence iff both hold. A curve as distance image needs `b₊ + b₋ ≥ 5`; both columns are nonzero

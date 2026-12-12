@@ -3,7 +3,7 @@ import Saari.EqualMassDimOne.InfinityStar
 /-!
 # Equal-Mass (`d = 1`): Section 8.3 Part 3 — Global Partial-Potential Constancy, Conic Elimination, & Forced Triple-Zero Finite Place (`0 sorry`)
 
-Section 1 of Part 3 of Section 8.3 (`saari_equal_mass.tex:5334–5395`), `0 sorry` and `0` custom
+Section 1 of Part 3 of Section 8.3 (`saari_equal_mass.tex`), `0 sorry` and `0` custom
 axioms: the denominator-free degree-9 conic elimination identity. The two global statements on a
 one-dimensional differential phase curve (existence of a finite-shape place with at least three
 vanishing signed distances, and its packaging as a `FiniteInertialLaurentModel ℂ`) use the curve
@@ -53,7 +53,7 @@ private lemma exists_complex_eq_of_aeval_zero {F : Type*} [Field F] [Algebra ℂ
 
 /-- Explicit coefficients `c₀(S, Q) .. c₉(S, Q)` (`c₉ = -6144 * S`) of the degree-`9` conic
 elimination polynomial `64 * (4 * ∏ z_j³(z_j - 4) - P₁₆²)` on `z₁ + z₂ + z₃ = S`,
-`z₁² + z₂² + z₃² = Q` (`saari_equal_mass.tex:5378–5394`). -/
+`z₁² + z₂² + z₃² = Q` (`saari_equal_mass.tex`). -/
 def infinityConicCoeff {R : Type*} [CommRing R] (S Q : R) : Fin 10 → R
   | 0 =>
     -4096 * Q ^ 2 * S ^ 4 + 16384 * Q ^ 2 * S ^ 3 - 16384 * Q ^ 2 * S ^ 2 +
@@ -91,7 +91,7 @@ def infinityConicCoeff {R : Type*} [CommRing R] (S Q : R) : Fin 10 → R
   | 9 => -6144 * S
 
 set_option maxHeartbeats 400000 in
-/-- **Denominator-Free Degree-9 Conic Elimination (`saari_equal_mass.tex:5349–5395`, `0 sorry`):**
+/-- **Denominator-Free Degree-9 Conic Elimination (`saari_equal_mass.tex`, `0 sorry`):**
 Over any commutative ring `R`, if `u_j + v_j = z_j`, `u_j * v_j = z_j` (`j = 1, 2, 3`),
 `z₁ + z₂ + z₃ = S`, `z₁² + z₂² + z₃² = Q`, and the cleared planar Gram determinant vanishes on
 `(u₁², u₂², u₃², v₃², v₂², v₁²)`, then `∑_{k : Fin 10} infinityConicCoeff S Q k * z₁ ^ k = 0`. -/

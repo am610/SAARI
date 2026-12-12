@@ -3,7 +3,7 @@ import Mathlib.RingTheory.Valuation.Integral
 import Mathlib.RingTheory.Valuation.ValuationRing
 
 /-!
-# Equal-Mass (`no_dim_two`, D2.3 variant): divisorial places inside a valuation ring
+# Equal-Mass (`no_dim_two`): divisorial places inside a valuation ring
 (`0 sorry`)
 
 Variants of `exists_dvr_over_X` and `exists_divisorialPlace` of `Saari.EqualMassDimTwo.DivisorExists`

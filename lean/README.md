@@ -19,7 +19,7 @@ def SaariPlanarFourEqualMass : Prop :=
 
 Toolchain: `leanprover/lean4:v4.35.0`, Mathlib `v4.35.0`
 (commit `56a005855ea17e0b0958f73ec801ae140b0a1679`).
-Size: 327 modules, 157,627 lines (root module included; the two audit files are not counted).
+Size: 327 modules, 157,558 lines (root module included; the two audit files are not counted).
 
 ## For the paper: what is proved, in one paragraph
 
@@ -45,7 +45,7 @@ are proved in Lean (`Saari/Conservation.lean`, `Saari/Spine.lean`). The global-t
 `SaariPlanarFourEqualMassGlobal` follows from the same exclusions
 (`saari_planar_four_equal_mass_global_of_exclusions equalMassExclusions`; checked in
 `Saari/Audit.lean`). A row-by-row comparison of the paper with the Lean declarations is in
-`STATEMENT_MAP.md` (at the top of the release, next to this directory).
+[`STATEMENT_MAP.md`](STATEMENT_MAP.md) (in this directory).
 
 ## What is unconditional
 
@@ -94,56 +94,56 @@ made by this release. These modules stay because the equal-mass proof imports th
 | `Saari/EqualMassTheorem.lean` | 1 | 32 | Final assembly |
 | `Saari/EqualMassDimBound.lean` | 1 | 1,122 | `d ≤ 3`; the interface `EqualMassExclusions` |
 | `Saari/EqualMassHaar.lean`, `Saari/EqualMassJetFlow.lean` | 2 | 3,097 | Shared base of the exclusions: Haar coordinates, rectangle family, 17-variable polynomial jet flow, Lie-derivative tower |
-| `Saari/EqualMassDimThree.lean` + `Saari/EqualMassDimThree/` | 1 + 19 | 53 + 24,166 | Exclusion of dimension three |
-| `Saari/EqualMassDimOne/` | 174 | 70,607 | Algebraic core of the exclusion of dimension one |
-| `Saari/EqualMassDimOne/Interface/` | 6 | 4,444 | From a trajectory to the algebraic model; `equal_mass_no_dim_one` |
-| `Saari/EqualMassDimTwo.lean` + `Saari/EqualMassDimTwo/` | 1 + 112 | 48 + 45,356 | Exclusion of dimension two |
-| Supporting modules (below) | 9 | 8,583 | Mechanics, dimension zero, reductions |
-| **Total** | **327** | **157,627** | |
+| `Saari/EqualMassDimThree.lean` + `Saari/EqualMassDimThree/` | 1 + 19 | 53 + 24,163 | Exclusion of dimension three |
+| `Saari/EqualMassDimOne/` | 174 | 70,502 | Algebraic core of the exclusion of dimension one |
+| `Saari/EqualMassDimOne/Interface/` | 6 | 4,441 | From a trajectory to the algebraic model; `equal_mass_no_dim_one` |
+| `Saari/EqualMassDimTwo.lean` + `Saari/EqualMassDimTwo/` | 1 + 112 | 48 + 45,397 | Exclusion of dimension two |
+| Supporting modules (below) | 9 | 8,584 | Mechanics, dimension zero, reductions |
+| **Total** | **327** | **157,558** | |
 
 Not counted: `Saari/Audit.lean` (138 lines) and `Saari/AuditLight.lean` (91 lines), which are not
 imported by the root.
 
-### `Saari/EqualMassDimThree/` (19 modules, 24,166 lines; `namespace Saari.EqualMass`)
+### `Saari/EqualMassDimThree/` (19 modules, 24,163 lines; `namespace Saari.EqualMass`)
 
 | Modules | Lines | Content |
 |---|---:|---|
 | `Kronecker` | 988 | Kronecker-packed polynomial verifier and mod-`p` common-root exclusion |
 | `RectFlow` | 5,452 | The jet flow on the unit-inertia rectangle family; the homogeneous velocity system |
 | `RectModBridge`, `RectCertHelpers`, `RectShared` | 1,808 | From certificates modulo a prime to statements over `ℂ` |
-| `RectCertsBase`, `RectCertsP`, `RectCertsQ` | 4,334 | Exact elimination certificates for the rectangle charts (`decide`) |
+| `RectCertsBase`, `RectCertsP`, `RectCertsQ` | 4,331 | Exact elimination certificates for the rectangle charts (`decide`) |
 | `RectElim` | 1,000 | `no_projective_velocity_at_nonsquare_unitRect` |
 | `RuppertDefs`, `RuppertCerts`, `Ruppert` | 3,599 | Irreducibility of a slice pencil by Ruppert's criterion |
 | `FastPack`, `FastSound`, `FastGen`, `FastCert`, `FastDet` | 1,272 | Verified modular elimination; the 430 × 430 determinant (`Fast.m430C_det_ne_zero`) |
 | `Irred` | 4,390 | `irreducible_gKPoly`: the complex potential level is irreducible |
 | `Closure` | 1,323 | `EqualMass.no_dim_three` |
 
-### `Saari/EqualMassDimOne/` (174 modules, 70,607 lines; `namespace Saari.EqualMass`)
+### `Saari/EqualMassDimOne/` (174 modules, 70,502 lines; `namespace Saari.EqualMass`)
 
 | Modules | Count | Lines | Content |
 |---|---:|---:|---|
-| `Prelude`, `Laurent`, `Normalize` | 3 | 4,936 | Complexified jet polynomials, Laurent phase arcs, time normalization |
-| `Infinity`, `InfinityBase`, `InfinityStar`, `InfinityZerosBase`, `InfinityZeros` | 5 | 9,285 | Shape infinity: no distance zero there; the conic elimination identity |
-| `LocalBase`, `Local`, `ThreeFive` | 3 | 11,778 | Local finite-time collision analysis: exclusion of four and five vanishing distances, reduction of three |
-| `TrueTriple`, `TrueTripleJets`, `TTBase`, `TTGen`, `TTUnifP0`, `TTUnifQ0` | 6 | 11,534 | Exclusion of finite complex true-triple collisions |
-| `Triangle*` except `TriangleElim*`, `TriangleMarch*` | 33 | 9,947 | Nontrue triangles: charts, gauges, the two profiles, coprimality, classification (`TrianglesCore`, `TriangleNoDimOneCondCore`) |
-| `TriangleElim*` | 37 | 8,352 | Elimination link for both profiles (resultants, packed-integer certificates) |
-| `TriangleMarch*` | 86 | 14,742 | The march certificates: generic checker, golden profile (27 node modules), independent profile (27 node modules) |
+| `Prelude`, `Laurent`, `Normalize` | 3 | 4,930 | Complexified jet polynomials, Laurent phase arcs, time normalization |
+| `Infinity`, `InfinityBase`, `InfinityStar`, `InfinityZerosBase`, `InfinityZeros` | 5 | 9,279 | Shape infinity: no distance zero there; the conic elimination identity |
+| `LocalBase`, `Local`, `ThreeFive` | 3 | 11,768 | Local finite-time collision analysis: exclusion of four and five vanishing distances, reduction of three |
+| `TrueTriple`, `TrueTripleJets`, `TTBase`, `TTGen`, `TTUnifP0`, `TTUnifQ0` | 6 | 11,519 | Exclusion of finite complex true-triple collisions |
+| `Triangle*` except `TriangleElim*`, `TriangleMarch*` | 33 | 9,970 | Nontrue triangles: charts, gauges, the two profiles, coprimality, classification (`TrianglesCore`, `TriangleNoDimOneCondCore`) |
+| `TriangleElim*` | 37 | 8,323 | Elimination link for both profiles (resultants, packed-integer certificates) |
+| `TriangleMarch*` | 86 | 14,680 | The march certificates: generic checker, golden profile (27 node modules), independent profile (27 node modules) |
 | `NoThreeOrMoreZeros` | 1 | 33 | `FiniteInertialLaurentModel.no_three_or_more_zeros` |
 
-`Saari/EqualMassDimOne/Interface/` (6 modules, 4,444 lines): `Field` (prime differential jet
+`Saari/EqualMassDimOne/Interface/` (6 modules, 4,441 lines): `Field` (prime differential jet
 ideal on a subinterval), `Curve` (`exists_dimOneCurveModel`), `Laurent`, `Infinity`
 (a finite place with three zeros), `Triangles`, `NoDimOne` (`equal_mass_no_dim_one`).
 
-### `Saari/EqualMassDimTwo/` (112 modules, 45,356 lines; `namespace Saari.EqualMass`)
+### `Saari/EqualMassDimTwo/` (112 modules, 45,397 lines; `namespace Saari.EqualMass`)
 
 | Modules | Count | Lines | Content |
 |---|---:|---:|---|
 | `Surface`, `Bridge`, `Indep`, `Quadric`, `Graphs` | 5 | 1,720 | Surface model; the quadric obstruction (not all complementary potentials are constant); collision-graph census |
 | `Trdeg*` | 5 | 1,706 | Transcendence degree of the phase field |
-| `Divisor*`, `Transverse*`, `FlowBox*` | 10 | 3,930 | Divisorial places, transverse divisors, formal flow box |
-| `Tan*` (`TanAlgebra`, `TanOscillator`, `TanPoly`) and `Tangent*` except `TangentSeries*` | 43 | 18,051 | Tangential divisors: coefficient-level exclusions for each limiting collision graph, critical systems |
-| `TangentSeries*` | 47 | 19,493 | Series-level exclusions |
+| `Divisor*`, `Transverse*`, `FlowBox*` | 10 | 3,931 | Divisorial places, transverse divisors, formal flow box |
+| `Tan*` (`TanAlgebra`, `TanOscillator`, `TanPoly`) and `Tangent*` except `TangentSeries*` | 43 | 18,078 | Tangential divisors: coefficient-level exclusions for each limiting collision graph, critical systems |
+| `TangentSeries*` | 47 | 19,506 | Series-level exclusions |
 | `Closure`, `Exclusion` | 2 | 456 | `DimTwoClosure.no_dim_two_of_dim_one` |
 
 ### Supporting modules
@@ -151,14 +151,14 @@ ideal on a subinterval), `Curve` (`exists_dimOneCurveModel`), `Laurent`, `Infini
 | Module | Lines | Content |
 |---|---:|---|
 | `Saari/Definitions.lean` | 354 | Newtonian solutions, moment of inertia, relative equilibrium; real and complex formulations and their equivalence |
-| `Saari/Conservation.lean` | 1,692 | Scaling and center-of-mass reductions, conservation laws, Lagrange–Jacobi, constant-inertia virial and bounds, `K = I U² ≥ 54` |
+| `Saari/Conservation.lean` | 1,691 | Scaling and center-of-mass reductions, conservation laws, Lagrange–Jacobi, constant-inertia virial and bounds, `K = I U² ≥ 54` |
 | `Saari/DimensionZero.lean` | 417 | Constant mutual distances imply relative equilibrium |
 | `Saari/Collinear.lean` | 659 | Collinear rigidity (`saari_collinear_global`) |
 | `Saari/AlgebraicPillars.lean` | 1,578 | Planar Gram identities, square configuration, auxiliary obstructions |
 | `Saari/MassStrata.lean` | 1,219 | Mass strata and weighted Jensen bound (all-masses material) |
 | `Saari/SurfaceAndRankOne.lean` | 429 | Auxiliary dimension-two and rank-one identities |
 | `Saari/JetFlow.lean` | 966 | 17-variable polynomial jet flow for general masses |
-| `Saari/Spine.lean` | 1,269 | Zariski dimension of the squared-distance closure, dimension-zero bridge, top-level reductions |
+| `Saari/Spine.lean` | 1,271 | Zariski dimension of the squared-distance closure, dimension-zero bridge, top-level reductions |
 
 ## Building
 
@@ -183,10 +183,15 @@ Measured on one Linux x86-64 host (56 cores, 125 GB RAM, shared with other jobs)
   `EqualMassDimOne.TTGen` 1,095 s, `TTUnifP0` 970 s, `InfinityZeros` 734 s,
   `EqualMassDimThree.RectCertsQ` 689 s, `RectCertsP` 632 s, `RuppertCerts` 436–535 s,
   `EqualMassDimOne.TriangleMarchGoldenYOkR` 467 s, `TriangleProfile` 440 s.
-  The published tree was rebuilt from the first changed module in dependency order (all 327
-  modules, at most 8 cores, 2-4 threads per module): 1 h 52 min elapsed for the last 307 modules,
-  per-module times adding up to 15,900 s (4.4 h), 22,900 s of CPU time. A final `lake build Saari`
-  then completed with no errors (9,374 jobs), and the axiom audit passed for all 90 theorems.
+  A complete rebuild in dependency order (all 327 modules, at most 8 cores, 2-4 threads per
+  module) took 1 h 52 min for the last 307 modules, per-module times adding up to 15,900 s
+  (4.4 h), 22,900 s of CPU time.
+  The published sources were then rebuilt once more after a source clean-up (finite heartbeat
+  bounds, linter fixes, no `autoImplicit`): all 327 modules, on two cores, one module at a time.
+  The final `lake build Saari` completed with no errors (9,374 jobs), the purity scan passed, and
+  the axiom audit passed for all 90 theorems. On a loaded host, modules can stall while Lean
+  page-faults Mathlib's compiled files from disk; reading the `.olean` files once sequentially
+  (`cat` to `/dev/null`) removes the stall.
 - **Memory (peak resident set of one Lean process).** `EqualMassDimOne.TTUnifP0` 18.0 GiB;
   `TTGen` 14.0; `TriangleMarchIndepOkR` 13.5; `TriangleElimMemK5b` 13.0, `K5a` 12.7, `K4a`/`K4b`
   12.0; `EqualMassDimThree.RuppertCerts` 13.0; `RectCertsQ` 11.4; `RectCertsP` 11.3; the 27
@@ -212,32 +217,23 @@ Measured on one Linux x86-64 host (56 cores, 125 GB RAM, shared with other jobs)
 
 The build is **not** warning-free. Lake prints an advisory for every Mathlib import of every file
 ("… designed for use with the module system …"); these are not Lean diagnostics. In addition
-298 Lean linter and deprecation warnings remain (in 50 modules), in modules that were left untouched because
-rebuilding them is expensive, or of kinds that cannot be fixed without changing a proof or a
-signature.
+three Lean linter warnings remain: two unused variable names in
+`Saari/EqualMassDimTwo/TangentSeriesPoleOrders.lean` and one unused section variable in
+`Saari/EqualMassDimTwo/TangentSeriesAdjacent.lean`. There are no deprecation warnings.
 
-## `autoImplicit` policy
+## `autoImplicit` and heartbeat policy
 
 `lakefile.toml` sets `autoImplicit = false` and `relaxedAutoImplicit = false` for the whole
-library, and new code must not rely on auto-bound implicits. 59 modules of
-`Saari/EqualMassDimOne/` still open with
+library. No module overrides them: `grep -rl "autoImplicit true" Saari` is empty.
 
-```lean
-set_option autoImplicit true
-set_option relaxedAutoImplicit true
-```
-
-for one of two reasons. (1) `TriangleRPAlg` needs it (it uses auto-bound variables; without the
-option it fails at line 479). (2) The other 58 are certificate-heavy modules (build time above
-80 s or more than 8 GiB) whose need for the option was not tested, because each test is a full
-elaboration of the module: the 27 `TriangleMarchIndepYNode*` modules, `TTGen`, `TTUnifP0`,
-`TTUnifQ0`, `TriangleElimMemK3`/`K4a`/`K4b`/`K5a`/`K5b`, `TriangleElimGoldenHeavy4`/`5`,
-`TriangleElimGoldenC`, `TriangleElimCostIndepD4`/`D5`, `TriangleMarchGoldenYDefs`/`Glue`/`OkR`,
-`TriangleMarchIndep`/`OkR`/`SplitDefs`, `TriangleCoprimeIndep`, `TriangleProfile`, `TrueTriple`,
-`TrueTripleJets`, `InfinityStar`, `InfinityZeros`, `Laurent`, `Local`, `LocalBase`, `Normalize`,
-`ThreeFive`, `Interface/Curve`. In the 230 other modules that carried the option it was removed
-after checking that the module elaborates without it. `grep -rl "autoImplicit true" Saari`
-lists the current set.
+No elaboration limit is switched off. Every `set_option maxHeartbeats` in the sources has an
+explicit finite value (`grep -rn "maxHeartbeats 0" Saari` is empty; there is no other option set
+to an unlimited value). There are 183 such options in 106 modules, with values between 80,000
+and 204,800,000. The largest (12,800,000 and above, 91 occurrences) belong to the certificate
+checks, mostly the march modules of `Saari/EqualMassDimOne/`; they were chosen from the measured
+cost of each declaration with a margin. All but six are attached with `in` to the one declaration
+they apply to; the six file-level options are in `TTGen`, `TTUnifP0`, `TTUnifQ0` (600,000) and
+`RectCertsBase`, `RectCertsP`, `RectCertsQ` (1,600,000 and 12,800,000).
 
 ## Purity gate and axiom audit
 

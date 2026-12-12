@@ -1,12 +1,9 @@
 import Saari.EqualMassDimOne.InfinityZerosBase
 
-set_option autoImplicit true
-set_option relaxedAutoImplicit true
-
 /-!
 # Equal-Mass (`d ∈ {1, 2}`): Section 8.2 Completion — Four-Pole & Three-Pole Star Exclusions and No Distance Zeros at Shape Infinity (`0 sorry`)
 
-Completes Section 8.2 (`saari_equal_mass.tex:4907–5135`) polymorphically over any
+Completes Section 8.2 (`saari_equal_mass.tex`) polymorphically over any
 `[Field κ] [CharZero κ] [Algebra ℂ κ]`:
 - **Section 4:** Exclusion of 4 maximal poles (adjacent missing `{0, 1}` & complementary missing
   `{0, 5}`) with any distance zero (`s ≥ 1`).
@@ -29,7 +26,7 @@ private lemma fin4_mk3 (h : 3 < 4) : (⟨3, h⟩ : Fin 4) = 3 := rfl
 
 variable {κ : Type*} [Field κ] [CharZero κ] [Algebra ℂ κ] (C : CovariantCircularArc κ)
 
-/-! ## 4. Exclusion of Four Maximal Poles + Any Distance Zero (`saari_equal_mass.tex:4907–4968`, `0 sorry`) -/
+/-! ## 4. Exclusion of Four Maximal Poles + Any Distance Zero (`saari_equal_mass.tex`, `0 sorry`) -/
 
 /-- Exclude 4 maximal poles with adjacent missing edges `{0, 1}` (`(0,1)` and `(0,2)` have order `s`,
 while `(0,3), (1,2), (1,3), (2,3)` have order `-n`). -/
@@ -970,7 +967,7 @@ theorem exclude_three_max_poles_star
   obtain ⟨_, hα⟩ := R.sundman_angular_bound_of_weak_coord hn (by omega : (0 : ℤ) ≤ n) le_rfl
     hPR hMR hqM3_ne hqM3_ord (Or.inr rfl) hF3_weak.2
   -- Step 3: Prove ALL THREE internal edges `(0,1), (0,2), (1,2)` have order `s` AND `P 0, P 1, P 2`
-  -- are pairwise distinct (`saari_equal_mass.tex:4985–5000`):
+  -- are pairwise distinct (`saari_equal_mass.tex`):
   have hmaxR : ∀ a b : Fin 4, a ≠ b → (R.dM a b).order ≤ s := by rw [hR_dM]; exact hmax
   have hu03 : R.uLeadZero s 0 3 = 0 := by
     by_contra hne; have h := (R.uLeadZero_ne_zero_iff hmaxR (by decide)).mp hne
@@ -1378,7 +1375,7 @@ theorem exclude_three_max_poles_star
       · exact Or.inl ((mul_eq_zero.mp h1).resolve_left (pow_ne_zero 2 hT_ne))
       · exact Or.inr h2
     rcases hP_r with h1 | h1
-    · push_cast at h1 ⊢; linear_combination h1
+    · linear_combination h1
     · rcases hM_r with h2 | h2
       · push_cast at h2 ⊢; linear_combination -h2
       · have h2k : (((2 * k - 2 : ℤ) : κ)) = 0 := by push_cast at h1 h2 ⊢; linear_combination h1 + h2
@@ -2235,7 +2232,7 @@ theorem exclude_three_max_poles
       rw [heq, maskCount_permEdgeMask]; exact hzero_cnt
     exact C'.exclude_three_max_poles_star hn hs hmin' hmax' hn0 hn1 hn3 hp2 hp4 hp5 hz_cnt'
 
-/-- **Main Section 8.2 Theorem (`saari_equal_mass.tex:4750–5135`, `0 sorry`):**
+/-- **Main Section 8.2 Theorem (`saari_equal_mass.tex`, `0 sorry`):**
 At any shape-infinity place (where at least one signed distance has negative Laurent order),
 NO signed distance can vanish (`(C.dM (sqDistPair e).1 (sqDistPair e).2).order ≤ 0` for all `e : Fin 6`). -/
 theorem no_distance_zeros_at_shape_infinity

@@ -2,7 +2,7 @@ import Saari.EqualMassDimOne.TriangleElimMem
 import Saari.EqualMassDimOne.TriangleElimIndepWit
 
 /-!
-# Equal-Mass, item 3: the quotient witness with digits packed by pairing
+# Equal-Mass, dimension one: the quotient witness with digits packed by pairing
 
 `azK = Wit.azW`: the same computation, with the digit lists packed by `Mem.pkT` (repeated pairing)
 instead of the linear accumulation `Wit.pk`, which halves the size of the intermediate values of

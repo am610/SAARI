@@ -2,7 +2,7 @@ import Saari.EqualMassDimOne.TriangleElimExpr
 import Saari.EqualMassDimOne.TriangleElimDet
 
 /-!
-# Equal-Mass, item 3: resultant formulas and weighted Sylvester matrices
+# Equal-Mass, dimension one: resultant formulas and weighted Sylvester matrices
 
 * `resG2`, `resG4`: division-free resultant formulas of a quadratic with a quadratic / quartic,
   with the cofactor identities showing that they vanish at a common root.

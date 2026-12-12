@@ -3,23 +3,23 @@ import Saari.EqualMassDimTwo.TangentCombined
 import Saari.EqualMassDimTwo.TanAlgebra
 
 /-!
-# Equal-Mass (`no_dim_two`, D2.6): an isolated nontrue triangle is not tangential (`0 sorry`)
+# Equal-Mass (`no_dim_two`): an isolated nontrue triangle is not tangential (`0 sorry`)
 
-`saari_equal_mass.tex` Section 4.12 (lines 1456-1625), at the level of the leading flow-box
+`saari_equal_mass.tex` Section 4.12 (`sec:d2-tangent-finite-triangle`), at the level of the leading flow-box
 coefficients (same style as `Saari.EqualMassDimTwo.TangentDisjoint`, Section 4.3).
 
 Notation of the TeX: the centered triple columns are `P, z^{2s} M`, the outer separation is
 `W = (w, w)`, `δ = 2m - 3s`, the divided interior signed lengths are `b_ij` with
 `b_ij² = (P_i - P_j)(M_i - M_j)`, and the exterior squares are `w (w + P_i)`.
 
-* `triangle_force_kernel` (`δ < 0`, lines 1491-1493 and 1265-1274): the leading Newtonian matrix
+* `triangle_force_kernel` (`δ < 0`, Sections `sec:d2-tangent-finite-triangle`, `sec:d2-tangent-star`): the leading Newtonian matrix
   with weights `b_ij⁻³` cannot annihilate both centered columns.
-* `triangle_delta_pos` (`δ > 0`, lines 1493-1519): columns `h p`, `k q` with affine `h, k`, `h`
+* `triangle_delta_pos` (`δ > 0`, Section `sec:d2-tangent-finite-triangle`): columns `h p`, `k q` with affine `h, k`, `h`
   varying; the order-`s` interior coefficient `U - U_ext` cannot be holomorphic at the points with
   `h k ≠ 0`.
-* `critical_triangle_constants` (`δ = 0`, lines 1521-1543): `p ⬝ q = 0`, cube-root phases, `p` a
+* `critical_triangle_constants` (`δ = 0`, Section `sec:d2-tangent-finite-triangle`): `p ⬝ q = 0`, cube-root phases, `p` a
   centered null column with distinct nonzero entries, common nonzero eigenvalue `Λ`.
-* `crit_core`, `exists_regular_target` (`δ = 0`, lines 1549-1601): constants `ω`, `C`, the conic
+* `crit_core`, `exists_regular_target` (`δ = 0`, Section `sec:d2-tangent-finite-triangle`): constants `ω`, `C`, the conic
   `v² = 4 C u² - 8 Λ u + ω²`, the closed form `h = c₀ (ω (v + ω) - 4 Λ u)` and the selection of a
   regular point (`u ≠ 0`, `h' ≠ 0`) where `h` attains one of two given nonzero targets. The TeX
   residue computation on the normalized conic is replaced by this closed form.
@@ -42,7 +42,7 @@ section Kernel
 
 variable {K : Type*} [Field K] [CharZero K]
 
-/-- **Force kernel of a triangle** (Section 4.12 `δ < 0`, via lines 1265-1274). With
+/-- **Force kernel of a triangle** (Section 4.12 `δ < 0`). With
 `d₁ = P₁ - P₂`, `d₂ = P₁ - P₃` (and `e₁, e₂` for the other column), nonzero signed lengths
 `b_ij² = (P_i - P_j)(M_i - M_j)` and weights `b_ij⁻³`, the forces on the first two bodies cannot
 vanish in both columns. -/
@@ -115,7 +115,7 @@ def triN (g01 g02 g12 x0 x1 x2 : K) : K × K × K :=
   ((x0 - x1) * g01 + (x0 - x2) * g02, (x1 - x0) * g01 + (x1 - x2) * g12,
     (x2 - x0) * g02 + (x2 - x1) * g12)
 
-/-- **Constants of the critical triangle** (Section 4.12 `δ = 0`, lines 1527-1543). Constant
+/-- **Constants of the critical triangle** (Section 4.12 `δ = 0`, Section `sec:d2-tangent-finite-triangle`). Constant
 centered columns `p, q`, nonzero signed lengths `c_ij² = (p_i - p_j)(q_i - q_j)` with zero
 reciprocal sum (zero signed potential), both columns eigenvectors of the Newtonian matrix with
 weights `c_ij⁻³`. Then the eigenvalues agree and are nonzero, and `p` has nonzero, pairwise
@@ -259,7 +259,7 @@ lemma exists_two_nonzero {p : Fin 3 → C} (hp : Function.Injective p) :
       exact absurd (hp (h.trans h1.symm)) (by decide)
     · exact ⟨0, 1, by decide, h0, h1⟩
 
-/-- **Section 4.12, `δ > 0`** (lines 1493-1519). The leading columns are `h p`, `k q` with constant
+/-- **Section 4.12, `δ > 0`** (Section `sec:d2-tangent-finite-triangle`). The leading columns are `h p`, `k q` with constant
 `p, q` and affine `h = a ξ + b` (varying), `k = a' ξ + b' ≠ 0`; the exterior squares are
 `w (w + h p_i)`. `hreg` is the continuation statement of Section 4.2: at every finite point with
 `h k ≠ 0` (some branch of) the order-`s` coefficient of the interior reciprocal sum, which equals
@@ -337,12 +337,12 @@ section Critical
 
 variable {C F : Type*} [Field C] [CharZero C] [Field F] [Algebra C F]
 
-/-- **Differential algebra of the critical pair** (Section 4.12, lines 1543-1558). For
+/-- **Differential algebra of the critical pair** (Section 4.12, `sec:d2-tangent-finite-triangle`). For
 `h'' = Λ E h`, `k'' = Λ E k`, `u² = h k`, `E = u⁻³`: the constants `ω = h k' - h' k` and
 `C = h' k' + 2 Λ / u`, the conic `v² = 4 C u² - 8 Λ u + ω²` for `v = (h k)'`, the logarithmic
 derivative `2 u² h' = (v - ω) h`, and the fact that `ℓ = ω (v + ω) - 4 Λ u` has the same
 logarithmic derivative as `h` (so `h` is a constant multiple of `ℓ`: this closed form replaces
-the residue computation of lines 1560-1582). -/
+the residue computation of Section `sec:d2-tangent-finite-triangle`). -/
 theorem crit_core (d : Derivation C F F) {h k u E Λ v ω Cc : F} (hΛ : d Λ = 0)
     (hu : u ^ 2 = h * k) (hE : E * u ^ 3 = 1)
     (hh : d (d h) = Λ * E * h) (hk : d (d k) = Λ * E * k)
@@ -504,7 +504,7 @@ private lemma choose_root {f1 f2 : C → C} {xc : C} (h1 : ∃ x, f1 x = 0) (h2 
     · exact Or.inr ⟨x2, hx2, e2⟩
   · exact Or.inl ⟨x1, hx1, e1⟩
 
-/-- **Regular target point of the critical system** (Section 4.12, lines 1549-1601). For the
+/-- **Regular target point of the critical system** (Section 4.12, `sec:d2-tangent-finite-triangle`). For the
 critical pair `h'' = Λ u⁻³ h`, `k'' = Λ u⁻³ k`, `u² = h k`, `Λ ≠ 0`, `h` nonconstant, and two
 distinct nonzero targets `c₁, c₂`: there is a place of the coefficient field (a point of the
 complete conic) at which `h` takes one of the two target values while `u` and `h'` are units
@@ -854,10 +854,10 @@ lemma eigen_of_newton (P : FlowCoeff C F) {f E : F} {γ : C} (hγ : γ ≠ 0) (h
 
 variable [IsAlgClosed C]
 
-/-- **Section 4.12, `δ = 0`, reduced form** (lines 1543-1625). Critical pair `h, k` with
+/-- **Section 4.12, `δ = 0`, reduced form** (Section `sec:d2-tangent-finite-triangle`). Critical pair `h, k` with
 `h'' = Λ u⁻³ h`, `k'' = Λ u⁻³ k`, `u² = h k`, `Λ ≠ 0`, `h` varying; `p` has nonzero distinct
-entries; exterior squares `w (w + h p_i)`. `hreg` is the continuation statement (lines
-1603-1624): if `h` attains a target value `-w/p_i` at a regular point with `u ≠ 0`, `h' ≠ 0`,
+entries; exterior squares `w (w + h p_i)`. `hreg` is the continuation statement (Section `sec:d2-tangent-finite-triangle`):
+if `h` attains a target value `-w/p_i` at a regular point with `u ≠ 0`, `h' ≠ 0`,
 then at some point where `h` takes this value the order-`s` coefficient `U - U_ext` of the
 interior reciprocal sum is bounded. -/
 theorem triangle_delta_zero (P : FlowCoeff C F) {h k u E : F} {Λ w : C} (hΛ : Λ ≠ 0)
@@ -924,7 +924,7 @@ theorem triangle_delta_zero (P : FlowCoeff C F) {h k u E : F} {Λ w : C} (hΛ : 
     rw [← h1]
     exact Valuation.map_add_eq_of_lt_right _ (by rw [h1]; exact hsmall l)
 
-/-- **Section 4.12, `δ = 0`** (lines 1521-1625). The leading divided columns are `h p`, `k q`
+/-- **Section 4.12, `δ = 0`** (Section `sec:d2-tangent-finite-triangle`). The leading divided columns are `h p`, `k q`
 (constant ratios, Section 4.10) with constant centered `p, q`; the leading signed lengths are
 `u c_ij`, `u² = h k`, `c_ij² = (p_i - p_j)(q_i - q_j)`, with zero signed potential
 `Σ 1 / c_ij = 0`; both columns solve the divided Newtonian system

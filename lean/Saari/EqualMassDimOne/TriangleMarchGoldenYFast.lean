@@ -1,7 +1,7 @@
 import Saari.EqualMassDimOne.TriangleMarchGoldenYCheck
 
 /-!
-# Equal-Mass: [degree-2, scale-1 copy for the golden profile; machine-generated] strict version of the node checker (`0 sorry`)
+# Equal-Mass: [degree-2, scale-1 copy for the golden profile; produced mechanically, checked by the kernel] strict version of the node checker (`0 sorry`)
 
 The kernel evaluates lazily: a register stored as an unevaluated sum, or a counter stored as
 `((0 + 1) + 1) + …`, is re-derived at every use.  `walkW` is `GC.walkV` as a fold whose state is

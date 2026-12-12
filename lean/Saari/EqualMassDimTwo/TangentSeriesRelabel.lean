@@ -1,7 +1,7 @@
 import Saari.EqualMassDimTwo.TangentSeriesModel
 
 /-!
-# Equal-Mass (`no_dim_two`, D2.6): relabelling the bodies of an inertial tangential model (`0 sorry`)
+# Equal-Mass (`no_dim_two`): relabelling the bodies of an inertial tangential model (`0 sorry`)
 
 The series-level local exclusions fix a labelling of the four bodies (e.g. binaries `{0,1}`, `{2,3}`).
 `TangentInertialModel.relabel σ` transports a model along a permutation `σ` of the bodies, with the

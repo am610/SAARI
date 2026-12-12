@@ -1,7 +1,7 @@
 import Saari.EqualMassDimOne.TriangleElimMem
 
 /-!
-# Equal-Mass, item 3: the packed resultant of a profile on single natural numbers
+# Equal-Mass, dimension one: the packed resultant of a profile on single natural numbers
 
 `VF_eq`: the packed `w`-resultant `Fast.VF` (twelve component lists, schoolbook products) is the
 decoded value `VN` of the same formula evaluated modulo `P(2^s)` on one natural number.

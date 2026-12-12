@@ -1,7 +1,7 @@
 import Saari.EqualMassDimOne.Interface.Field
 
 /-!
-# Equal-Mass (`no_dim_two`, D2.3): derivations at a discrete valuation ring
+# Equal-Mass (`no_dim_two`): derivations at a discrete valuation ring
 
 Generic algebra (no surface model here). `O` is a discrete valuation ring with fraction field `L`,
 `K ⊆ O` a field of constants and `D : Derivation K L L`.

@@ -1,6 +1,6 @@
 # LaTeX Notes to Add to Ayan’s Original Manuscripts
 
-These LaTeX blocks document the `157,627`-line Lean 4 formalization ([`../lean/`](../lean/README.md)), its exact unconditional-vs-conditional scope, and collaborator/NCSA acknowledgements without Modifying the manuscript files automatically. Raw `.tex` versions are also saved beside this file in [`lean_note_short.tex`](lean_note_short.tex) and [`lean_section_full.tex`](lean_section_full.tex).
+These LaTeX blocks document the `157,558`-line Lean 4 formalization ([`../lean/`](../lean/README.md)), its exact unconditional-vs-conditional scope, and collaborator/NCSA acknowledgements without Modifying the manuscript files automatically. Raw `.tex` versions are also saved beside this file in [`lean_note_short.tex`](lean_note_short.tex) and [`lean_section_full.tex`](lean_section_full.tex).
 
 ---
 
@@ -11,7 +11,7 @@ These LaTeX blocks document the `157,627`-line Lean 4 formalization ([`../lean/`
 \paragraph{Note on Lean~4 formal verification.}
 Alongside the $112$ exact symbolic and interval-arithmetic verification
 scripts in \path{verification/}, this work is accompanied by an
-$157{,}627$-line kernel-verified Lean~4 library (\path{lean/}, built on
+$157{,}558$-line kernel-verified Lean~4 library (\path{lean/}, built on
 Lean~\texttt{v4.35.0} and Mathlib~\texttt{v4.35.0} with zero
 \texttt{sorry}s and zero custom axioms, reproducible via \texttt{make}
 at \href{https://github.com/am610/SAARI}{\texttt{github.com/am610/SAARI}}).
@@ -49,7 +49,7 @@ symbolic-interval proof.
 
 To complement the $112$ exact symbolic and ball-arithmetic scripts in
 \path{verification/} ($20{,}187$ lines of Python, Singular, and
-FLINT/Arb code), the repository includes a $157{,}627$-line Lean~4
+FLINT/Arb code), the repository includes a $157{,}558$-line Lean~4
 formalization in \path{lean/} (\texttt{leanprover/lean4:v4.35.0},
 Mathlib~\texttt{v4.35.0}, $327$ modules, zero \texttt{sorry}s, zero custom axioms;
 the audited theorems depend only on \texttt{propext},

@@ -3,9 +3,9 @@ import Saari.EqualMassDimTwo.TangentInfinite
 import Saari.EqualMassDimTwo.TangentInfiniteStarPos
 
 /-!
-# Equal-Mass (`no_dim_two`, D2.6): series-level layer of the star of poles (`0 sorry`)
+# Equal-Mass (`no_dim_two`): series-level layer of the star of poles (`0 sorry`)
 
-`saari_equal_mass.tex` Section 4.9 (lines 1190-1313), at the level of power series in the divisor
+`saari_equal_mass.tex` Section 4.9 (`sec:d2-tangent-star`), at the level of power series in the divisor
 coordinate `z` of a tangential flow box (`D = psD d`, `D z = 0`).
 
 * `StarNewton`, `StarCore P a b`: the divided internal triangle of a star of three maximal poles:
@@ -96,7 +96,7 @@ theorem StarNewton.ev_crit {d : Derivation C F F} {s W : Fin 3 → PowerSeries F
   simp only [map_add, map_mul, map_pow, map_sub] at e0 e1 e2
   exact ⟨e0, e1, e2⟩
 
-/-- **Divided internal triangle at a star of three maximal poles** (Section 4.9, lines 1257-1265).
+/-- **Divided internal triangle at a star of three maximal poles** (Section 4.9, `sec:d2-tangent-star`).
 Triangle bodies `0,1,2`; `PP i = z^{2n} X_i⁺`, `MM i = z^{-(2s+2n)} X_i⁻` the divided centred
 circular columns in the inertial frame; `s 0, s 1, s 2` the reciprocals of the divided signed
 lengths `b₀₁, b₀₂, b₁₂` (`r_ij = z^s b_ij`); `2m - 3s = b - a` with `a = 0` or `b = 0`. -/
@@ -156,19 +156,19 @@ theorem pot : (K.β 0)⁻¹ + (K.β 1)⁻¹ + (K.β 2)⁻¹ = 0 := by
   simp only [map_add, map_mul, PowerSeries.constantCoeff_X, zero_mul] at h
   rw [K.inv_β, K.inv_β, K.inv_β]; exact h
 
-/-- **Section 4.9, `δ < 0` is impossible** (lines 1265-1274), from the series-level core. -/
+/-- **Section 4.9, `δ < 0` is impossible** (Section `sec:d2-tangent-star`), from the series-level core. -/
 theorem false_of_neg (K : StarCore P a 0) (ha : 0 < a) : False := by
   obtain ⟨⟨n0, s0⟩, ⟨n1, s1⟩, ⟨n2, s2⟩⟩ := K.β_sq
   obtain ⟨p0, p1, -⟩ := K.hNP.ev_neg ha
   obtain ⟨m0, -, -⟩ := K.hNM.ev_neg ha
-  haveI : CharZero F := charZero_of_injective_algebraMap (algebraMap C F).injective
+  have : CharZero F := charZero_of_injective_algebraMap (algebraMap C F).injective
   refine star_delta_neg (p := K.Pc 0 - K.Pc 1) (q := K.Pc 0 - K.Pc 2) (m := K.Mc 0 - K.Mc 1)
     (n := K.Mc 0 - K.Mc 2) s0 s1 (by rw [s2]; ring) n0 n1 n2 ?_ ?_ ?_
   · rw [K.inv_β, K.inv_β]; unfold Pc; linear_combination -p0
   · rw [K.inv_β, K.inv_β]; unfold Pc; linear_combination -p1
   · rw [K.inv_β, K.inv_β]; unfold Mc; linear_combination -m0
 
-/-- **Section 4.9, `δ > 0`** (lines 1276-1301): the leading plus differences have constant
+/-- **Section 4.9, `δ > 0`** (Section `sec:d2-tangent-star`): the leading plus differences have constant
 ratios, from the series-level core. -/
 theorem ratio_const_of_pos (K : StarCore P 0 b) (hb : 0 < b) :
     P.d ((K.Pc 0 - K.Pc 2) / (K.Pc 0 - K.Pc 1)) = 0 := by
@@ -258,7 +258,7 @@ variable {C L F : Type*} [Field C] [CharZero C] [Field L] [Field F] [Algebra C L
 
 /-- **`no_complementary_pole_infinite` with the star hypothesis in the form the TeX proves**.
 Sections 4.9-4.10 exclude a star of three maximal poles only when the opposite triangle carries
-zeros (line 1196; the zeros come from the pole of a complementary potential, lines 862-870).
+zeros (Section `sec:d2-tangent-star`; the zeros come from the pole of a complementary potential, Section `sec:d2-forced-tangency`).
 `hStar'` therefore receives, besides the star, the two adjacent vanishing distances. A star of
 poles whose triangle has no zero gives no pole of any `C_j` and is not excluded by the paper. -/
 theorem no_complementary_pole_infinite' (FB : TangentFlowBox C F X) (r : Fin 6 → L)

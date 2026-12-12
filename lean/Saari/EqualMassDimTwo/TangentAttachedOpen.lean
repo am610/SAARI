@@ -4,22 +4,22 @@ import Saari.EqualMassDimTwo.TangentPoint
 import Saari.EqualMassDimTwo.TangentInfiniteStarPos
 
 /-!
-# Equal-Mass (`no_dim_two`, D2.6): attached nontrue triangle, open cases (`0 sorry`)
+# Equal-Mass (`no_dim_two`): attached nontrue triangle, open cases (`0 sorry`)
 
-`saari_equal_mass.tex` Section 4.16 (lines 2036-2261) at the level of leading coefficients in a
+`saari_equal_mass.tex` Section 4.16 (`sec:d2-tangent-attached`) at the level of leading coefficients in a
 flow box `P : FlowCoeff C F`. This module excludes the terminal cases that
 `Saari.EqualMassDimTwo.TangentAttached.lean` left open or put into the placeholder `Other`:
 
-* `AttachedAffineTriangle.false` (lines 2114-2118);
-* `AttachedEqualGeneric.false` (lines 2235-2261), via the field-theoretic lemma
+* `AttachedAffineTriangle.false` (Section `sec:d2-tangent-attached`);
+* `AttachedEqualGeneric.false` (Section `sec:d2-tangent-attached`), via the field-theoretic lemma
   `four_term_sq_class` (a vanishing sum of four square roots over a subfield: one square class or
   cancellation in two pairs);
-* `AttachedIncident.false` (lines 2135-2164), `AttachedComplHigh.false` (lines 2184-2191), both
+* `AttachedIncident.false` (Section `sec:d2-tangent-attached`), `AttachedComplHigh.false` (Section `sec:d2-tangent-attached`), both
   from `one_max_false` (two weaker terms in distinct square classes);
 * `AttachedSelfLow.false` (a nonzero self derivative below the potential order);
-* (`AttachedComplLog.false`, lines 2193-2216, `j = 0`, is in
+* (`AttachedComplLog.false`, Section `sec:d2-tangent-attached`, `j = 0`, is in
   `Saari.EqualMassDimTwo.TangentAttachedOrders.lean`);
-* `AttachedCriticalStar.false_of_criticalStarExclusion` (lines 2103-2110), conditional on the
+* `AttachedCriticalStar.false_of_criticalStarExclusion` (Section `sec:d2-tangent-attached`), conditional on the
   named statement `CriticalStarExclusion P` of Section 4.10.
 
 `attached_pattern_excluded_open` (in `Saari.EqualMassDimTwo.TangentAttachedOrders.lean`) is the analogue
@@ -92,7 +92,7 @@ private lemma two_eq_pairs (h2 : (2 : L) ≠ 0) {a b c d : L} (ha : a ≠ 0) (hb
   · left
     exact ⟨h, by linear_combination hsum - h⟩
 
-/-- **Four-term cancellation of square roots** (lines 2236-2238). If `u₁ + u₂ + u₃ + u₄ = 0`,
+/-- **Four-term cancellation of square roots** (Section `sec:d2-tangent-attached`). If `u₁ + u₂ + u₃ + u₄ = 0`,
 all `uᵢ ≠ 0` and all `uᵢ² ∈ K`, then either all ratios lie in `K` (one square class) or the terms
 cancel in two pairs. -/
 theorem four_term_sq_class (K : Subfield L) (h2 : (2 : L) ≠ 0) {u₁ u₂ u₃ u₄ : L}
@@ -135,7 +135,7 @@ theorem four_term_sq_class (K : Subfield L) (h2 : (2 : L) ≠ 0) {u₁ u₂ u₃
       · exact Or.inr (Or.inr (Or.inr ⟨e1, e2⟩))
       · exact Or.inr (Or.inl ⟨e1, e2⟩)
 
-/-- **Three square roots with a linear relation** (lines 2152-2156). If `a σ₁ + b σ₂ + c σ₃ = 0`
+/-- **Three square roots with a linear relation** (Section `sec:d2-tangent-attached`). If `a σ₁ + b σ₂ + c σ₃ = 0`
 with `a ≠ 0`, coefficients in `K` and `σᵢ² ∈ K`, then `σ₁` shares the square class of `σ₂` or of
 `σ₃`. -/
 theorem three_term_sq_class (K : Subfield L) (h2 : (2 : L) ≠ 0) {a b c σ₁ σ₂ σ₃ : L}
@@ -214,6 +214,7 @@ private lemma quad_coeffs {c2 c1 c0 : C} (h : ∀ x : C, c2 * x ^ 2 + c1 * x + c
   exact ⟨(mul_eq_zero.mp e2).resolve_left two_ne_zero,
     (mul_eq_zero.mp e1).resolve_left two_ne_zero, e0⟩
 
+omit [CharZero C] in
 /-- The frame of Section 4.16: `p = a ξ + b`, `q = p₀ - p`, `q - p` as affine polynomials. -/
 lemma attached_frame (P : FlowCoeff C F) {p q : F} {p₀ : C} (hp1 : P.d p ≠ 0)
     (hp2 : P.d (P.d p) = 0) (hq : q = algebraMap C F p₀ - p) :
@@ -286,7 +287,7 @@ private lemma par_ratio_aff (P : FlowCoeff C F) {b1 b2 : F} {α₁ γ₁ μ₁ �
   exact odd_iff_of_even ev
 
 omit [CharZero C] in
-/-- **Rigidity of the triangle squares** (lines 2243-2250). If the three squares `pA`, `qB`,
+/-- **Rigidity of the triangle squares** (Section `sec:d2-tangent-attached`). If the three squares `pA`, `qB`,
 `(q-p)(B-A)` have root multiplicities of equal parity everywhere, then `A = α p`, `B = α q`. -/
 private lemma triangle_rigid (h2 : (2 : C) ≠ 0) {a b p₀ a1 a0 b1 b0 : C} (ha : a ≠ 0)
     (hp₀ : p₀ ≠ 0)
@@ -358,9 +359,9 @@ private lemma sq_eq_of_inv_add {x y : F} (h : x⁻¹ + y⁻¹ = 0) : x ^ 2 = y ^
   have e : x⁻¹ = (-y)⁻¹ := by rw [inv_neg]; linear_combination h
   rw [inv_injective e]; ring
 
-/-! ## Lines 2114-2118 and 2235-2261 -/
+/-! ## Section `sec:d2-tangent-attached` -/
 
-/-- **Lines 2114-2118** (smaller attached order, `δ > 0`, `δ + s > 3t`): excluded by the
+/-- **Section `sec:d2-tangent-attached`** (smaller attached order, `δ > 0`, `δ + s > 3t`): excluded by the
 square-class argument of the star, `star_delta_pos`. -/
 theorem AttachedAffineTriangle.false {P : FlowCoeff C F} (H : AttachedAffineTriangle P) :
     False := by
@@ -387,7 +388,7 @@ theorem AttachedAffineTriangle.false {P : FlowCoeff C F} (H : AttachedAffineTria
   rw [e3, zero_mul] at e1
   exact hp₀ ((_root_.map_eq_zero _).mp e1.symm)
 
-/-- **Lines 2235-2261** (all four orders equal, `δ > 2s`). The four-term reciprocal
+/-- **Section `sec:d2-tangent-attached`** (all four orders equal, `δ > 2s`). The four-term reciprocal
 cancellation of the divided squares `pA`, `qB`, `(q-p)(B-A)`, `wZ` is impossible. -/
 theorem AttachedEqualGeneric.false {P : FlowCoeff C F} (H : AttachedEqualGeneric P) : False := by
   obtain ⟨p, q, A, B, Z, β₁₂, β₁₃, β₂₃, β₁₄, p₀, w, hp₀, hw, hp1, hp2, hq, hA, hB, hZ, h12, h13,
@@ -554,7 +555,7 @@ theorem AttachedEqualGeneric.false {P : FlowCoeff C F} (H : AttachedEqualGeneric
     have ha0 : a0 = 0 := cancel0 (by linear_combination d0 - b * hs)
     exact hA0 ⟨ha1, ha0⟩
 
-/-! ## Exactly one maximal triangle edge (lines 2123-2191) -/
+/-! ## Exactly one maximal triangle edge (Section `sec:d2-tangent-attached`) -/
 
 private lemma sqrt_class_d_ao (D : Derivation C F F) (K : IntermediateField C F)
     (hcl : ∀ x ∈ K, D x ∈ K) {σ : F} (hσ0 : σ ≠ 0) (hσ : σ ^ 2 ∈ K) {g : F} (hg : g ∈ K) :
@@ -631,7 +632,7 @@ private lemma third_zero_false (P : FlowCoeff C F) {Lf M Cc G : F} {c k : C} {l 
   simp only [eval_mul, eval_pow, eval_C, hmx, zero_mul, mul_zero] at h
   exact mul_ne_zero hk (pow_ne_zero 3 (mul_ne_zero hc hlx)) h.symm
 
-/-- **Core of lines 2147-2164 and 2184-2191.** `B = c L` is the maximal divided square, the two
+/-- **Core of Section `sec:d2-tangent-attached`.** `B = c L` is the maximal divided square, the two
 weaker divided squares are `M₁ C`, `M₂ C` with `C` affine, and `L, M₁, M₂` are affine with
 pairwise distinct roots. The third derivative of
 `B^{3/2}/√(M₁ C) + B^{3/2}/√(M₂ C)` (arbitrary nonzero constant weights `k₁, k₂` on the squares)
@@ -749,7 +750,7 @@ private theorem one_max_false (P : FlowCoeff C F) {Lf M₁ M₂ Cc B β G₁ G�
     have e : G₁ / G₂ = (G₁ / β) / (G₂ / β) := by field_simp
     rw [e]; exact K₀.div_mem t1 t2
 
-/-- A nonzero self derivative below the potential order (lines 2147-2152, 2186-2187, 2198-2199:
+/-- A nonzero self derivative below the potential order (Section `sec:d2-tangent-attached`:
 `j < ℓ`, resp. `δ < ℓ`): `λ B' B^{-3/2} = 0` with `λ ≠ 0`. -/
 def AttachedSelfLow (P : FlowCoeff C F) : Prop :=
   ∃ (B β : F) (lam : C), lam ≠ 0 ∧ β ≠ 0 ∧ P.d B ≠ 0 ∧
@@ -760,7 +761,7 @@ theorem AttachedSelfLow.false {P : FlowCoeff C F} (H : AttachedSelfLow P) : Fals
   obtain ⟨B, β, lam, h1, h2, h3, h4⟩ := H
   exact path_ends_low P h1 h2 h3 h4
 
-/-- **Lines 2135-2164** (`14` and the incident triangle edge `12` maximal, `j ≥ ℓ`).
+/-- **Section `sec:d2-tangent-attached`** (`14` and the incident triangle edge `12` maximal, `j ≥ ℓ`).
 `p` nonconstant affine, `q = p₀ - p`; `B = c p` the common maximal divided square, `β² = B`; `Cc`
 the common affine leading coefficient of the smaller divided minus differences of `13, 23`, with
 squares `q Cc`, `(q-p) Cc`; `Gᵢ` are the two terms `B^{3/2}/√(q Cc)`, `B^{3/2}/√((q-p) Cc)` of the
@@ -782,7 +783,7 @@ theorem AttachedIncident.false {P : FlowCoeff C F} (H : AttachedIncident P) : Fa
   obtain ⟨xp, xq, xr, hxp, hxq, hxr, qp, rp, pq, rq, pr, qr⟩ := attached_roots two_ne_zero b ha hp₀
   exact one_max_false P hpa hqa hra hxq rq pq hxr pr hc hk₁ hk₂ hB hβ hC hG₁ hG₂ h3
 
-/-- **Lines 2166-2191** (`14` and the complementary triangle edge `23` maximal, `j > 0`,
+/-- **Section `sec:d2-tangent-attached`** (`14` and the complementary triangle edge `23` maximal, `j > 0`,
 `δ ≥ ℓ`). As `AttachedIncident`, with `B = c (q - p)` and smaller divided squares `p Cc`, `q Cc`
 (`Cc` affine); the order-`ℓ` coefficient `2 B^{3/2} Cc^{-1/2} (±p^{-1/2} ± q^{-1/2})` of the
 maximal product difference is `G₁ + G₂` up to nonzero constant factors, and its third derivative
@@ -802,9 +803,9 @@ theorem AttachedComplHigh.false {P : FlowCoeff C F} (H : AttachedComplHigh P) : 
   obtain ⟨xp, xq, xr, hxp, hxq, hxr, qp, rp, pq, rq, pr, qr⟩ := attached_roots two_ne_zero b ha hp₀
   exact one_max_false P hra hpa hqa hxp qp rp hxq rq hc hk₁ hk₂ hB hβ hC hG₁ hG₂ h3
 
-/-! ## The critical star sub-case (lines 2103-2110) -/
+/-! ## The critical star sub-case (Section `sec:d2-tangent-attached`) -/
 
-/-- **Lines 2103-2110** (smaller attached order, `δ = 0`, `s > 3t`). The leading divided triangle
+/-- **Section `sec:d2-tangent-attached`** (smaller attached order, `δ = 0`, `s > 3t`). The leading divided triangle
 `(Pc, Mc)` (centered columns: large plus, divided small minus) is a zero-potential, zero-kinetic
 Newtonian triple with force constant `g ≠ 0`, exactly the data of `CriticalStarExclusion`
 (Section 4.10), and the large plus ratio varies (`p/q` nonconstant). -/

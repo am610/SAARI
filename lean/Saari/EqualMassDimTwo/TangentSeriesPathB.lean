@@ -1,13 +1,13 @@
 import Saari.EqualMassDimTwo.TangentSeriesPathA
 
 /-!
-# Equal-Mass (`no_dim_two`, D2.6): series level of Section 4.14, cases with both ends maximal (`0 sorry`)
+# Equal-Mass (`no_dim_two`): series level of Section 4.14, cases with both ends maximal (`0 sorry`)
 
-`saari_equal_mass.tex` lines 1828-1893, for the divided system `PathCore`:
+`saari_equal_mass.tex` Section `sec:d2-tangent-path`, for the divided system `PathCore`:
 
-* `PathCore.equal_case` (all three orders equal, TeX 1879-1893): `δ ≥ 2s`; `δ > 2s` gives the sixth
+* `PathCore.equal_case` (all three orders equal, TeX Section `sec:d2-tangent-path`): `δ ≥ 2s`; `δ > 2s` gives the sixth
   disjunct of `PathCase`, `δ = 2s` gives `PathCriticalAlg`;
-* `PathCore.ends_case` (both end edges maximal, TeX 1828-1877): `δ = 0` gives the third disjunct of
+* `PathCore.ends_case` (both end edges maximal, TeX Section `sec:d2-tangent-path`): `δ = 0` gives the third disjunct of
   `PathCase`; `j = δ - 2t > 0` with `δ < ℓ`, `δ = ℓ`, `δ > ℓ` gives disjuncts 1, 4, 5; `j = 0` gives
   `PathEndsLog`.
 -/
@@ -68,7 +68,7 @@ theorem rel_v1' : ∃ E : PowerSeries F, psD P.d (psD P.d (K.qq 2 - K.qq 0)) =
 
 end PathCore
 
-/-- **All three orders equal** (TeX 1879-1908). The algebraicity clause is only requested in the
+/-- **All three orders equal** (TeX Section `sec:d2-tangent-path`). The algebraicity clause is only requested in the
 critical case and with the frame facts (`h` constant, `p` affine and nonconstant) as premises. -/
 theorem PathCore.equal_case' {P : FlowCoeff C F} {s δ : ℕ} (K : PathCore P s s s δ δ δ)
     (hvar : ¬(∀ i, P.d (ev (K.pp i)) = 0 ∧ P.d (ev (K.qq i)) = 0))
@@ -206,7 +206,7 @@ theorem PathCore.equal_case' {P : FlowCoeff C F} {s δ : ℕ} (K : PathCore P s 
         hb0, hp1, hp2, hkb, ha'', hc'', hd'', q0, q5, q1, inv_ne_zero n0, inv_ne_zero n5,
         inv_ne_zero n1, hsum⟩))))
 
-/-- **All three orders equal** (TeX 1879-1908), unconditional algebraicity hypothesis. -/
+/-- **All three orders equal** (TeX Section `sec:d2-tangent-path`), unconditional algebraicity hypothesis. -/
 theorem PathCore.equal_case {P : FlowCoeff C F} {s δ : ℕ} (K : PathCore P s s s δ δ δ)
     (hvar : ¬(∀ i, P.d (ev (K.pp i)) = 0 ∧ P.d (ev (K.qq i)) = 0))
     (halg : δ = 2 * s → IsAlgebraic (IntermediateField.adjoin C {K.p}) (ev K.a)) :
@@ -218,7 +218,7 @@ theorem dd_mul (D : Derivation C F F) (f g : F) :
     D (D (f * g)) = D (D f) * g + 2 * D f * D g + f * D (D g) := by
   simp only [D.leibniz, map_add, smul_eq_mul]; ring
 
-/-- **Both end edges maximal, the middle edge of smaller order** (TeX 1828-1877):
+/-- **Both end edges maximal, the middle edge of smaller order** (TeX Section `sec:d2-tangent-path`):
 `s0 = s5 = t + ℓ`, `s1 = t`, `ℓ > 0`. -/
 theorem PathCore.ends_case' {P : FlowCoeff C F} {t ℓ δ : ℕ} (hℓ : 0 < ℓ)
     (K : PathCore P (t + ℓ) t (t + ℓ) δ (δ + 3 * ℓ) δ)

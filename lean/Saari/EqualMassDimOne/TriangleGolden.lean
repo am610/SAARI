@@ -30,7 +30,7 @@ lemma col_eq_centered (V : Fin 3 → K) (d0 d1 : K) (hs : V 0 + V 1 + V 2 = 0)
     linear_combination (1/3)*hs + (1/3)*h0 + (2/3)*h1
 
 /-- In the golden profile the second plus difference is `α` times the first. -/
-theorem golden_dX_ratio (α w a b c y1 y2 y3 : K) (hP : α^2 - α - 1 = 0) (hw : w ≠ 0)
+theorem golden_dX_ratio (α w a b c y1 y2 y3 : K) (hP : α^2 - α - 1 = 0) (_hw : w ≠ 0)
     (hsx : a + b + c = 0) (hsy : y1 + y2 + y3 = 0)
     (h1 : a * y1 * ((-1-α)*w)^2 = 1) (h2 : b * y2 * (α*w)^2 = 1)
     (h3 : c * y3 * w^2 = 1) (hW : y1 * b - a * y2 = 0) : b = α * a := by

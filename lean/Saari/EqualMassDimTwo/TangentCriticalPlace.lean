@@ -2,7 +2,7 @@ import Saari.EqualMassDimTwo.TangentCriticalSpec
 import Saari.EqualMassDimTwo.DivisorExists
 
 /-!
-# Equal-Mass (`no_dim_two`, D2.6): Puiseux places at `ξ = ∞` (`0 sorry`)
+# Equal-Mass (`no_dim_two`): Puiseux places at `ξ = ∞` (`0 sorry`)
 
 Algebraic replacement of the Puiseux expansions at `ξ = ∞` used in `saari_equal_mass.tex`,
 Sections 4.15 and 4.17. For a finite set `S` of elements of the coefficient field `F` that are

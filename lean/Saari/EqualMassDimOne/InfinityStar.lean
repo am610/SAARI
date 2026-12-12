@@ -1,12 +1,9 @@
 import Saari.EqualMassDimOne.InfinityZeros
 
-set_option autoImplicit true
-set_option relaxedAutoImplicit true
-
 /-!
 # Equal-Mass (`d ∈ {1, 2}`): Section 8.3 Parts 1 & 2 — Finite Binary-Zero Partial Potentials, Infinity Star Theorem, Equal Partial Potentials, & Principal-Part Cancellation (`0 sorry`)
 
-Formalizes Parts 1 and 2 of Section 8.3 (`saari_equal_mass.tex:5135–5333`) with `0 sorry` and `0`
+Formalizes Parts 1 and 2 of Section 8.3 (`saari_equal_mass.tex`) with `0 sorry` and `0`
 custom axioms:
 1. **Finite-Shape Places with `< 3` Vanishing Distances (Polymorphic over `[Field κ] [CharZero κ] [Algebra ℂ κ]`):**
    - `LaurentPhaseArc.finite_shape_iff_order_d_nonneg`: `(∀ e, 0 ≤ (A.Z e).orderTop) ↔ (∀ e, 0 ≤ (A.d e).order)`.
@@ -235,7 +232,7 @@ noncomputable def FiniteInertialLaurentModel.perm
 
 /-- Core contradiction on a canonical `FiniteInertialLaurentModel κ` where edges `0 = (0, 1)` and
 `1 = (0, 2)` vanish (`1 ≤ (d 0).order`, `1 ≤ (d 1).order`) while edges `2, 3, 4, 5` have order `0`
-(`saari_equal_mass.tex:3410–3426`, `0 sorry`). -/
+(`saari_equal_mass.tex`, `0 sorry`). -/
 lemma FiniteInertialLaurentModel.no_canonical_adj_two_zeros
     {κ : Type*} [Field κ] [CharZero κ] [Algebra ℂ κ]
     (M : FiniteInertialLaurentModel κ)
@@ -668,7 +665,7 @@ variable {κ : Type*} [Field κ] [CharZero κ] [Algebra ℂ κ] (A : LaurentPhas
 /-- At any finite-shape place (`∀ e, 0 ≤ (A.d e).order`) where `< 3` distances vanish, either `0`
 distances vanish or exactly `2` complementary distances (`{0, 5}`, `{1, 4}`, or `{2, 3}`) vanish;
 in all cases, all three complementary partial potentials `A.r 0 + A.r 5`, `A.r 1 + A.r 4`,
-`A.r 2 + A.r 3` have `0 ≤ orderTop` (`saari_equal_mass.tex:5148–5156`, `0 sorry`). -/
+`A.r 2 + A.r 3` have `0 ≤ orderTop` (`saari_equal_mass.tex`, `0 sorry`). -/
 theorem complementary_potentials_holomorphic_of_lt_three_zeros
     (hfin : ∀ e : Fin 6, 0 ≤ (A.d e).order)
     (hlt3 : maskCount (fun e : Fin 6 => decide (1 ≤ (A.d e).order)) < 3) :
@@ -895,7 +892,7 @@ lemma star_inner_internal_force_neg {C_a C_b C_c : ℝ}
   have hE0 : -E = 0 := Complex.ofReal_eq_zero.mp hid.symm
   linarith
 
-/-- Pure `ℝ` collinear central-configuration exclusion (`saari_equal_mass.tex:5288–5303`, `0 sorry`):
+/-- Pure `ℝ` collinear central-configuration exclusion (`saari_equal_mass.tex`, `0 sorry`):
 no real ratio `ρ ∉ {0, 1, -1, 1/2, 2}` and `μ_r > 0` can satisfy the collinear eigenvalue equations
 with positive inverse-cube weights `1, |ρ|⁻³, |ρ - 1|⁻³`. -/
 private lemma collinear_star_limit_impossible {ρ μ_r : ℝ} (hμ : 0 < μ_r)
@@ -1080,7 +1077,7 @@ theorem time_pole_pos_of_no_distance_zeros
     have hab : a = b := Int.cast_injective (hca.symm.trans hcb)
     omega
 
-/-- **Exclusion of 2 Adjacent Maximal Poles with Finite 3rd Star Edge (`saari_equal_mass.tex:5169–5188`, `0 sorry`):**
+/-- **Exclusion of 2 Adjacent Maximal Poles with Finite 3rd Star Edge (`saari_equal_mass.tex`, `0 sorry`):**
 If `(0, 3)` and `(1, 3)` have maximal pole order `-n` (`n ≥ 1`), all other edges have order `> -n`
 and `≤ 0`, and `(2, 3)` has order `0`, contradiction! -/
 theorem exclude_two_adj_poles_with_finite_third
@@ -1329,7 +1326,7 @@ theorem exclude_two_adj_poles_with_finite_third
     exact hDm3_ne hzero3
 
 set_option maxHeartbeats 800000 in
-/-- **Canonical Star Equal-Potential & Principal-Part Cancellation Theorem (`saari_equal_mass.tex:5196–5333`, `0 sorry`):**
+/-- **Canonical Star Equal-Potential & Principal-Part Cancellation Theorem (`saari_equal_mass.tex`, `0 sorry`):**
 On a `CovariantCircularArc ℂ` whose polar edges are the star `{(0, 3), (1, 3), (2, 3)}` of orders
 `(-n, -n, -m)` (`1 ≤ m ≤ n`), with internal edges `{(0, 1), (0, 2), (1, 2)}` of order `0` and
 constant positive real complementary partial potentials `C_a, C_b, C_c > 0`:
@@ -2982,7 +2979,7 @@ private lemma edgeOfPair_star_hits_05 :
   decide
 
 set_option maxHeartbeats 800000 in
-/-- **Main Section 8.3 Infinity Theorem on `LaurentPhaseArc ℂ` (`saari_equal_mass.tex:5161–5333`, `0 sorry`):**
+/-- **Main Section 8.3 Infinity Theorem on `LaurentPhaseArc ℂ` (`saari_equal_mass.tex`, `0 sorry`):**
 At any shape-infinity place (`∃ e, (A.d e).order < 0`) of a `LaurentPhaseArc ℂ` whose three
 complementary partial potentials equal positive real constants `C₁, C₂, C₃ > 0`:
 1. `C₁ = A.U0 / 3 ∧ C₂ = A.U0 / 3 ∧ C₃ = A.U0 / 3`,

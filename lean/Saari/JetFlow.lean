@@ -8,7 +8,7 @@ import Mathlib.Analysis.ODE.Gronwall
 /-!
 # 17-Variable Rotating-Frame Polynomial Flow & Binyamini Jet Reduction (`0 sorry`)
 
-This file formalizes Section `sec:finite-inertia-order` (`manuscript/main.tex` L29816–29852)
+This file formalizes Section `sec:finite-inertia-order` (`manuscript/main.tex` Section `sec:finite-inertia-order`)
 establishing the polynomial-ODE structure underlying the explicit upper bound
 `N_* ≤ 2^18 * 81^17` for the Uniform Derivative-Test Corollary:
 
@@ -99,28 +99,28 @@ noncomputable def jetVel2 (i : Fin 4) : MvPolynomial (Fin 17) ℝ :=
 noncomputable def jetRecip (i j : Fin 4) : MvPolynomial (Fin 17) ℝ :=
   X (jetRecipIdx i j)
 
-/-- Rotating-frame angular velocity polynomial `ω = r₀₃ (y₀)₂` (`main.tex` L29823). -/
+/-- Rotating-frame angular velocity polynomial `ω = r₀₃ (y₀)₂` (`main.tex` Section `sec:finite-inertia-order`). -/
 noncomputable def jetOmega : MvPolynomial (Fin 17) ℝ :=
   X 13 * X 6
 
 /-- First frame component `(aᵢ)₁ = ∑_{j ≠ i} mⱼ r_{ij}³ ((xⱼ)₁ - (xᵢ)₁)` of the `G = 1`
-Newtonian acceleration (`main.tex` L29833). -/
+Newtonian acceleration (`main.tex` Section `sec:finite-inertia-order`). -/
 noncomputable def jetAccel1 (m : Fin 4 → ℝ) (i : Fin 4) : MvPolynomial (Fin 17) ℝ :=
   ∑ j ∈ univ.erase i, C (m j) * jetRecip i j ^ 3 * (jetPos1 j - jetPos1 i)
 
 /-- Second frame component `(aᵢ)₂ = ∑_{j ≠ i} mⱼ r_{ij}³ ((xⱼ)₂ - (xᵢ)₂)` of the `G = 1`
-Newtonian acceleration (`main.tex` L29833). -/
+Newtonian acceleration (`main.tex` Section `sec:finite-inertia-order`). -/
 noncomputable def jetAccel2 (m : Fin 4 → ℝ) (i : Fin 4) : MvPolynomial (Fin 17) ℝ :=
   ∑ j ∈ univ.erase i, C (m j) * jetRecip i j ^ 3 * (jetPos2 j - jetPos2 i)
 
-/-- Polynomial derivative `-r_{ij}³ ((xⱼ - xᵢ) · (yⱼ - yᵢ))` of `r_{ij}` (`main.tex` L29831). -/
+/-- Polynomial derivative `-r_{ij}³ ((xⱼ - xᵢ) · (yⱼ - yᵢ))` of `r_{ij}` (`main.tex` Section `sec:finite-inertia-order`). -/
 noncomputable def jetRecipDeriv (i j : Fin 4) : MvPolynomial (Fin 17) ℝ :=
   -(jetRecip i j ^ 3 *
     ((jetPos1 j - jetPos1 i) * (jetVel1 j - jetVel1 i) +
       (jetPos2 j - jetPos2 i) * (jetVel2 j - jetVel2 i)))
 
 /-- The 17-component autonomous polynomial vector field in `ℝ[X₀, …, X₁₆]` governing the planar
-four-body problem in the body-1/body-4 rotating frame (`manuscript/main.tex` L29825–29835). -/
+four-body problem in the body-1/body-4 rotating frame (`manuscript/main.tex` Section `sec:finite-inertia-order`). -/
 noncomputable def jetFlow17MvPoly (m : Fin 4 → ℝ) (k : Fin 17) : MvPolynomial (Fin 17) ℝ :=
   match k.val with
   | 0 => X 5
@@ -142,7 +142,7 @@ noncomputable def jetFlow17MvPoly (m : Fin 4 → ℝ) (k : Fin 17) : MvPolynomia
   | _ => jetRecipDeriv 2 3
 
 /-- Quadratic inertia observable `P = ∑_{i < j} mᵢ mⱼ |xⱼ - xᵢ|² - M I₀` in the 17-variable
-rotating frame (`manuscript/main.tex` L29838–29841). -/
+rotating frame (`manuscript/main.tex` Section `sec:finite-inertia-order`). -/
 noncomputable def jetInertia17MvPoly (m : Fin 4 → ℝ) (I₀ : ℝ) : MvPolynomial (Fin 17) ℝ :=
   (∑ e : Fin 6, C (m (jetPair e).1 * m (jetPair e).2) *
     ((jetPos1 (jetPair e).2 - jetPos1 (jetPair e).1) ^ 2 +
@@ -218,7 +218,7 @@ private lemma totalDegree_omega_mul_X_le (s : Fin 17) :
   rw [totalDegree_X]
   omega
 
-/-- **Vector-Field Degree Bound (`manuscript/main.tex` L29833–29835, `0 sorry`):**
+/-- **Vector-Field Degree Bound (`manuscript/main.tex` Section `sec:finite-inertia-order`, `0 sorry`):**
 Every component of the 17-variable rotating-frame vector field `jetFlow17MvPoly m` has total
 degree at most `5` (`δ = 5`). -/
 theorem jetFlow17MvPoly_totalDegree_le_five (m : Fin 4 → ℝ) (k : Fin 17) :
@@ -270,7 +270,7 @@ theorem jetFlow17MvPoly_totalDegree_le_five (m : Fin 4 → ℝ) (k : Fin 17) :
   · exact totalDegree_jetRecipDeriv_le 1 3
   · exact totalDegree_jetRecipDeriv_le 2 3
 
-/-- **Observable Degree Bound (`manuscript/main.tex` L29839, `0 sorry`):**
+/-- **Observable Degree Bound (`manuscript/main.tex` Section `sec:finite-inertia-order`, `0 sorry`):**
 The rotating-frame inertia observable `jetInertia17MvPoly m I₀` has total degree at most `2`
 (and hence `≤ 17 = n`, satisfying `d ≥ n - 1` in Binyamini's Corollary 1). -/
 theorem jetInertia17MvPoly_totalDegree_le_two (m : Fin 4 → ℝ) (I₀ : ℝ) :
@@ -297,7 +297,7 @@ theorem jetInertia17MvPoly_totalDegree_le_two (m : Fin 4 → ℝ) (I₀ : ℝ) :
   rw [totalDegree_C, zero_add]
   exact hsum
 
-/-- Arithmetic verification of Binyamini's multiplicity bound (`manuscript/main.tex` L29847–29849):
+/-- Arithmetic verification of Binyamini's multiplicity bound (`manuscript/main.tex` Section `sec:finite-inertia-order`):
 for `(n, δ, d) = (17, 5, 17)` (`d ≥ n - 1 = 16`),
 `2 ^ (n + 1) * (d + (n - 1) * (δ - 1)) ^ n = 2 ^ 18 * 81 ^ 17`. -/
 theorem binyamini_four_body_bound_eq :
@@ -536,7 +536,7 @@ theorem aeval_jetInertia17MvPoly {z w : ℝ → Fin 4 → ℂ} {t : ℝ} {m : Fi
   rw [hsum6]
   ring
 
-/-- **Rotating-Frame Polynomial ODE Lifting Theorem (`manuscript/main.tex` L29817–29841, `0 sorry`):**
+/-- **Rotating-Frame Polynomial ODE Lifting Theorem (`manuscript/main.tex` Section `sec:finite-inertia-order`, `0 sorry`):**
 Every collision-free planar four-body Newtonian trajectory `(q, v)` on `(a, b)` lifts to a curve
 `γ : ℝ → Fin 17 → ℝ` solving the degree-`≤ 5` polynomial ODE
 `γ'(t) = (jetFlow17MvPoly (G • m))(γ(t))` on `(a, b)`, along which the degree-`≤ 2` polynomial
@@ -711,7 +711,7 @@ theorem newtonian_lifts_to_jetFlow17
 /-! ## 4. Reduction of `upper_jet_stabilization` to Binyamini's Multiplicity Bound -/
 
 /-- **Binyamini's Polynomial-Vector-Field Trajectory Multiplicity Theorem in `ℝ¹⁷`
-(Binyamini 2016, *arXiv:1406.1858*, Corollary 1; `manuscript/main.tex` L29842–29851):**
+(Binyamini 2016, *arXiv:1406.1858*, Corollary 1; `manuscript/main.tex` Section `sec:finite-inertia-order`):**
 For any autonomous polynomial vector field `V : Fin 17 → ℝ[X₀, …, X₁₆]` of degree at most `δ = 5`,
 any polynomial observable `P ∈ ℝ[X₀, …, X₁₆]` of degree at most `d = 17` (`d ≥ n - 1 = 16`), and
 any trajectory `γ : ℝ → Fin 17 → ℝ` solving `γ'(t) = V(γ(t))` on `(a, b)`, if `P(γ(t₀)) = 0` and
@@ -732,7 +732,7 @@ def BinyaminiPolyJetBound17 : Prop :=
       iteratedDeriv k (fun s => aeval (γ s) P) t₀ = 0) →
     ∀ t ∈ Ioo a b, aeval (γ t) P = 0
 
-/-- **Polynomial-ODE Reduction of Upper Jet Stabilization (`manuscript/main.tex` L29816–29852,
+/-- **Polynomial-ODE Reduction of Upper Jet Stabilization (`manuscript/main.tex` Section `sec:finite-inertia-order`,
 `0 sorry`):**
 `BinyaminiPolyJetBound17` directly implies the four-body inertia jet stabilization property
 `FourBodyJetClosure.upper_jet_stabilization` at order `2^18 * 81^17`. -/
@@ -785,7 +785,7 @@ theorem upper_jet_stabilization_of_binyamini17
 
 /-! ## 5. Unconditional Equilibrium Uniqueness & Non-Singular Binyamini Reduction (`0 sorry`)
 
-In `manuscript/main.tex` L29853–29855 (and Binyamini 2016, *arXiv:1406.1858*, Corollary 1),
+In `manuscript/main.tex` Section `sec:diameter-condition` (and Binyamini 2016, *arXiv:1406.1858*, Corollary 1),
 Binyamini's trajectory multiplicity bound applies at **non-singular points** `V(γ(t₀)) ≠ 0`, while
 singular points `V(γ(t₀)) = 0` are stationary equilibria `γ(t) = γ(t₀)` by autonomous polynomial
 ODE uniqueness. Below we prove `polyFlow_const_of_equilibrium` unconditionally via Grönwall's
@@ -886,7 +886,7 @@ private lemma polyFlow_const_forward {n : ℕ} {a b : ℝ}
     t₁ ⟨hle, le_rfl⟩
   exact sub_eq_zero.mp hzero
 
-/-- **Autonomous Polynomial-ODE Equilibrium Uniqueness (`manuscript/main.tex` L29853–29855,
+/-- **Autonomous Polynomial-ODE Equilibrium Uniqueness (`manuscript/main.tex` Section `sec:diameter-condition`,
 `0 sorry`):**
 For any autonomous polynomial vector field `V : Fin n → ℝ[X₀, …, X_{n-1}]` and any trajectory
 `γ : ℝ → Fin n → ℝ` solving `γ'(t) = V(γ(t))` on `(a, b)`, if `V(γ(t₀)) = 0` at some `t₀ ∈ (a, b)`,
@@ -920,7 +920,7 @@ theorem polyFlow_const_of_equilibrium {n : ℕ} {a b : ℝ}
     simpa [γ_rev] using hrev
 
 /-- **Non-Singular Binyamini Polynomial-ODE Trajectory Multiplicity Theorem in `ℝ¹⁷`
-(Binyamini 2016, *arXiv:1406.1858*, Corollary 1; `manuscript/main.tex` L29842–29855):**
+(Binyamini 2016, *arXiv:1406.1858*, Corollary 1; `manuscript/main.tex` Section `sec:finite-inertia-order`):**
 Matches Binyamini's Corollary 1 literally by requiring `t₀` to be a **non-singular** point of the
 vector field (`∃ k : Fin 17, aeval (γ t₀) (V k) ≠ 0`). Singular points `V(γ(t₀)) = 0` are
 discharged unconditionally in Lean via `polyFlow_const_of_equilibrium`. -/

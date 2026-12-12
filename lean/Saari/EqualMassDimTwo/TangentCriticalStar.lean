@@ -2,9 +2,9 @@ import Saari.EqualMassDimTwo.TangentCriticalStarCore
 import Saari.EqualMassDimTwo.TangentInfiniteStar
 
 /-!
-# Equal-Mass (`no_dim_two`, D2.6): exclusion of the critical star system (`0 sorry`)
+# Equal-Mass (`no_dim_two`): exclusion of the critical star system (`0 sorry`)
 
-`saari_equal_mass.tex` Section 4.10 (lines 1315-1407).  Main result:
+`saari_equal_mass.tex` Section 4.10 (`sec:d2-critical-star`).  Main result:
 
 `criticalStarExclusion (P : FlowCoeff C F) : CriticalStarExclusion P`
 

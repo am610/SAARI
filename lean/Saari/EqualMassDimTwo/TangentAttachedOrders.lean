@@ -1,14 +1,14 @@
 import Saari.EqualMassDimTwo.TangentAttachedOpen
 
 /-!
-# Equal-Mass (`no_dim_two`, D2.6): attached triangle, complementary `j = 0` and the
+# Equal-Mass (`no_dim_two`): attached triangle, complementary `j = 0` and the
 combined statement (`0 sorry`)
 
 `saari_equal_mass.tex` Section 4.16.
 
 * `FlowCoeff.exists_flowPoint_branch`: a point of the flow box over `ξ = x₀` on a prescribed
   branch `β ≡ b₀` of a square root `β² = B(ξ)`, `b₀² = B(x₀)` (`β ∉ C(ξ)`).
-* `AttachedComplLog` / `AttachedComplLog.false` (lines 2193-2216; `IsAlgClosed C`): `14` and the
+* `AttachedComplLog` / `AttachedComplLog.false` (Section `sec:d2-tangent-attached`; `IsAlgClosed C`): `14` and the
   complementary triangle edge `23` maximal, `j = 0`. `C'' = ν B^{-3/2}` gives
   `C = c₀ + c₁ ξ + c₂ √B` with `c₂ ≠ 0`; on a branch over the root of `p` with `C ≠ 0` the left side
   of the order-`ℓ` comparison has a pole of order `7/2`, the right side of order at most `3/2`.
@@ -90,7 +90,7 @@ theorem FlowCoeff.exists_flowPoint_branch (P : FlowCoeff C F) {β : F} {Bq : C[X
   exact ⟨⟨V, fun a => hAV ⟨Polynomial.C a, 0, by simp⟩, hAV ⟨X, 0, by simp⟩,
     V.mem_nonunits_iff.mp h1⟩, V.mem_nonunits_iff.mp h2⟩
 
-/-- **Lines 2193-2216** (`14` and the complementary triangle edge `23` maximal, `j = 0`,
+/-- **Section `sec:d2-tangent-attached`** (`14` and the complementary triangle edge `23` maximal, `j = 0`,
 `δ ≥ ℓ`). `B = c (q - p)` is the common maximal divided square, `β² = B` (`β` the maximal first
 coefficient of `14`); `Cc` is the common leading coefficient of the smaller divided minus
 differences, with `Cc'' = ν B^{-3/2}`, `ν ≠ 0` (the leading attached force); `γ₂, γ₃` are the
@@ -107,7 +107,7 @@ def AttachedComplLog (P : FlowCoeff C F) : Prop :=
     P.d (P.d (P.d (algebraMap C F k₁ * (β ^ 3 * (γ₂⁻¹ + γ₃⁻¹))))) =
       algebraMap C F k₂ * P.d (Cc⁻¹ * (γ₂⁻¹ + γ₃⁻¹)) + algebraMap C F lam * β⁻¹ ^ 3 * P.d B
 
-/-- **Lines 2193-2216**: the case `j = 0` is impossible (pole of order `7/2` against `3/2` on a
+/-- **Section `sec:d2-tangent-attached`**: the case `j = 0` is impossible (pole of order `7/2` against `3/2` on a
 branch over the root of `p` where `Cc ≠ 0`). -/
 theorem AttachedComplLog.false [IsAlgClosed C] {P : FlowCoeff C F} (H : AttachedComplLog P) :
     False := by

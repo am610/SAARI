@@ -2,7 +2,7 @@ import Saari.EqualMassDimTwo.TangentInertialFrame
 import Saari.EqualMassDimTwo.TangentSeriesModel
 
 /-!
-# Equal-Mass (`no_dim_two`, D2.6): angular momentum of an inertial model (`0 sorry`)
+# Equal-Mass (`no_dim_two`): angular momentum of an inertial model (`0 sorry`)
 
 For ANY inertial tangential model `T` on a flow box of a surface model `M` whose reciprocal
 distances are the embedded ones and whose potential is `M.U0`, the angular form

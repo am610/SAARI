@@ -4,7 +4,7 @@ import Saari.EqualMassDimOne.Infinity
 /-!
 # Equal-Mass `d = 1`: forced finite place with three zeros on the phase curve (`0 sorry`)
 
-Section 2 of the infinity module (Part 3 of Section 8.3, `saari_equal_mass.tex:5334–5395`):
+Section 2 of the infinity module (Part 3 of Section 8.3, `saari_equal_mass.tex`):
 - `DimOneCurveModel.exists_finite_place_with_three_zeros`: on any one-dimensional differential phase
   curve `M : DimOneCurveModel` there is a finite-shape place `v : M.Place` where all six signed
   distances have nonnegative order and at least three vanish;
@@ -125,7 +125,7 @@ private lemma jetCurveC_recip_pos (M : DimOneCurveModel) {t : ℝ} (ht : t ∈ I
   · exact hne (by decide)
 
 set_option maxHeartbeats 400000 in
-/-- **Section 8.3 Main Curve Theorem (`saari_equal_mass.tex:5138–5395`, `0 sorry`):**
+/-- **Section 8.3 Main Curve Theorem (`saari_equal_mass.tex`, `0 sorry`):**
 Every 1D differential phase curve `M : DimOneCurveModel` possesses a finite-shape place
 `v : M.Place` where all `6` distances have nonnegative uniformizer order and at least `3`
 distances vanish. -/

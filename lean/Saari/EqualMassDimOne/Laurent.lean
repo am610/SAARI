@@ -1,9 +1,6 @@
 import Saari.EqualMassDimOne.Prelude
 import Mathlib.RingTheory.LaurentSeries
 
-set_option autoImplicit true
-set_option relaxedAutoImplicit true
-
 /-!
 # Equal-Mass (`d ∈ {1, 2}`): Formal Laurent Valuation, Covariant Circular Newtonian Frame, & Zero-Cover Holomorphic Inertial Reconstruction (`0 sorry`)
 

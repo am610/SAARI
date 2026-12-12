@@ -2,22 +2,22 @@ import Saari.EqualMassDimTwo.TangentSeriesTriangle2
 import Saari.EqualMassDimTwo.TangentTruePair
 
 /-!
-# Equal-Mass (`no_dim_two`, D2.6): Section 4.13 for every labelling (`0 sorry`)
+# Equal-Mass (`no_dim_two`): Section 4.13 for every labelling (`0 sorry`)
 
 `saari_equal_mass.tex` Section 4.13 (triangle with one true coincidence) for an inertial tangential
 model, all labellings and both circular axes.
 
 Proved here:
-* `trueTriangleHigh_one_false`: the case `j = ℓ` (`TrueTriangleHigh P 1`, TeX l.1696-1708), square
+* `trueTriangleHigh_one_false`: the case `j = ℓ` (`TrueTriangleHigh P 1`, TeX Section `sec:d2-tangent-true-triangle`), square
   and non-square subcases;
-* `TangentInertialModel.true_orders`: the order analysis of TeX l.1630-1641 (the two nontrue
+* `TangentInertialModel.true_orders`: the order analysis of TeX Section `sec:d2-tangent-finite-triangle` (the two nontrue
   lengths have different orders; the true length ties the larger one);
 * the variation hypothesis `h' ≠ 0` from `VarZ` (frame constants: the limiting outer separation
   is affine with constant nonzero product, hence constant);
 * `TangentInertialModel.hB_lead`, `TangentInertialModel.hB`: the `hlead` of
   `hB_of_trueTriangleLeading` and the `hB` of `no_complementary_pole`.
 
-The case `j > ℓ` (TeX l.1709-1768: `E ∝ T`, then the exterior continuation at the two targets
+The case `j > ℓ` (TeX Section `sec:d2-tangent-true-triangle`: `E ∝ T`, then the exterior continuation at the two targets
 `h = 3w`, `h = -3w/2`) is the NAMED hypothesis `TrueTriangleFar P`, a statement about the divided
 system `TriCore P t ℓ 0 (2ℓ + j)`.
 -/
@@ -73,7 +73,7 @@ private lemma third_of_logd (d : Derivation C F F) {G L : F} (h : d G = L * G) :
   rw [h2, Derivation.leibniz, smul_eq_mul, smul_eq_mul, h, map_add, pow_two, Derivation.leibniz]
   simp only [smul_eq_mul]; ring
 
-/-- **Section 4.13, `j = ℓ`** (TeX l.1696-1708): the identity
+/-- **Section 4.13, `j = ℓ`** (TeX Section `sec:d2-tangent-true-triangle`): the identity
 `2 (E^{3/2}/√(-T))''' = 4 T' E^{-3/2} - 3 T E^{-5/2} E'` is impossible, both when `T = hB` is not a
 square (distinct square-root classes, then `4T'E = 3TE'`) and when it is (`B ∝ h`: explicit
 computation, `(E^{3/2}/√(-T))''' = 3 W³ /(8 h³ Cv³) · E^{3/2}/√(-T)` with the constant Wronskian
@@ -315,7 +315,7 @@ variable {C F : Type*} [Field C] [CharZero C] [Field F] [Algebra C F]
 local notation "ev" => PowerSeries.constantCoeff (R := F)
 local notation "z" => (PowerSeries.X : PowerSeries F)
 
-/-- **OPEN (named hypothesis): Section 4.13 with `j = δ - 2ℓ > ℓ`** (TeX l.1709-1768). For the
+/-- **Named hypothesis (not proved in this file): Section 4.13 with `j = δ - 2ℓ > ℓ`** (TeX Section `sec:d2-tangent-true-triangle`). For the
 divided system of a triangle `{0,1,2}` with true pair `{0,1}` (lengths `{0,1}`, `{0,2}` of order
 `t + ℓ`, `{1,2}` of order `t`, Newton's equations `D² x = z^{2ℓ+j} · force`) with nonconstant
 limiting separation `h = (p₂ - p₀)|₀`, there is a contradiction. -/
@@ -341,7 +341,7 @@ theorem TriCore.dd_ev_qq {P : FlowCoeff C F} {t ℓ b : ℕ} (K : TriCore P t �
   exact e
 
 omit [CharZero C] in
-/-- Two affine functions with constant nonzero product are constant (TeX l.1663-1665). -/
+/-- Two affine functions with constant nonzero product are constant (TeX Section `sec:d2-tangent-true-triangle`). -/
 theorem const_of_affine_mul (d : Derivation C F F) [CharZero F] {x y : F} (hx : d (d x) = 0)
     (hy : d (d y) = 0) (hc : d (x * y) = 0) (hxy : x * y ≠ 0) : d x = 0 ∧ d y = 0 := by
   have e1 : x * d y + y * d x = 0 := by
@@ -446,7 +446,7 @@ theorem trueTriangle_fixed (hvar : T.VarZ) (hfar : TrueTriangleFar P) {t ℓ : �
   · exact hfar t ℓ j K hℓ hgt hh hz hv
 
 omit [CharZero C] in
-/-- **Orders at a triangle with one true coincidence** (TeX l.1630-1641): true pair `{0,1}`,
+/-- **Orders at a triangle with one true coincidence** (TeX Section `sec:d2-tangent-finite-triangle`): true pair `{0,1}`,
 pole orders `n0, n1, n3` of the reciprocals of `{0,1}`, `{0,2}`, `{1,2}`. The two nontrue orders
 differ and the true order equals the larger one. -/
 theorem true_orders {n0 n1 n3 : ℕ}
@@ -691,7 +691,7 @@ theorem trueTriangle_minus [DecidableEq F] (hvar : T.VarZ) (hfar : TrueTriangleF
 
 /-- **`hB` of `no_complementary_pole`** for an inertial tangential model (`P := T.Pc`,
 `M := T.Mc`), conditional on `VarZ` (proved at curve places, `DimTwoCount.varZ_of_distanceCurve`)
-and on the named open case `TrueTriangleFar P` (`j > ℓ`). -/
+and on the named case `TrueTriangleFar P` (`j > ℓ`). -/
 theorem hB [DecidableEq F] (hvar : T.VarZ) (hfar : TrueTriangleFar P) :
     PatternB (eqMask T.Pc) (eqMask T.Mc) → False := by
   rintro (⟨h3, htr, h1, hsub⟩ | ⟨h3, htr, h1, hsub⟩)

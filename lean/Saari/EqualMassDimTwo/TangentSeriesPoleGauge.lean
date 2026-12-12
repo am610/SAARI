@@ -2,7 +2,7 @@ import Saari.EqualMassDimTwo.TangentSeriesPoleBox
 import Saari.EqualMassDimTwo.TangentSeriesPoleModel
 
 /-!
-# Equal-Mass (`no_dim_two`, D2.6): pole model of the concrete flow box (`0 sorry`)
+# Equal-Mass (`no_dim_two`): pole model of the concrete flow box (`0 sorry`)
 
 `exists_poleModel_of_frame`: at a tangential divisorial place of a surface model, for ANY
 reoriented frame `uP * uM = 1` whose two columns have poles of order at most `n` and whose angular

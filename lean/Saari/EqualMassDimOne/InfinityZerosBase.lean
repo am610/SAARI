@@ -3,7 +3,7 @@ import Saari.EqualMassDimOne.InfinityBase
 /-!
 # Equal-Mass (`d ∈ {1, 2}`): Section 8.2 Base — Algebraic Bézout Certificates, Regime-2 Force Balance, & Two-Maximal-Pole Exclusion (`0 sorry`)
 
-Part 1 of Section 8.2 (`saari_equal_mass.tex:4750–4862`) over any
+Part 1 of Section 8.2 (`saari_equal_mass.tex`) over any
 `[Field κ] [CharZero κ] [Algebra ℂ κ]`:
 - **Section 1:** Algebraic Bézout & cube-root exclusion certificates (`G1`, 4-equal-cubes
   Nullstellensatz certificate, `G3`, and `equal_cubes_of_sq_sum_zero_and_inv_sum_zero`).
@@ -21,7 +21,7 @@ namespace Saari.EqualMass
 
 /-! ## 1. Algebraic Bézout & Cube-Root Exclusion Certificates (`0 sorry`) -/
 
-/-- `G1` (`saari_equal_mass.tex:4789–4792`): `u^3 + 2 = 0`, `v^3 + 2 = 0`, `u + v + 1 = 0` has
+/-- `G1` (`saari_equal_mass.tex`): `u^3 + 2 = 0`, `v^3 + 2 = 0`, `u + v + 1 = 0` has
 no solution over any characteristic-zero field `κ` (`15 = 0`). -/
 lemma no_sol_cube_neg_two_sum_neg_one {κ : Type*} [Field κ] [CharZero κ]
     {u v : κ} (hu : u ^ 3 + 2 = 0) (hv : v ^ 3 + 2 = 0) (hsum : u + v + 1 = 0) : False := by
@@ -34,7 +34,7 @@ lemma no_sol_cube_neg_two_sum_neg_one {κ : Type*} [Field κ] [CharZero κ]
   exact (by norm_num : (15 : κ) ≠ 0) h15
 
 /-- Four nonzero elements with equal cubes cannot sum to zero over any characteristic-zero field
-(`saari_equal_mass.tex:4838–4840`, direct degree-6 Nullstellensatz certificate `28 = 0`). -/
+(`saari_equal_mass.tex`, direct degree-6 Nullstellensatz certificate `28 = 0`). -/
 lemma no_sol_four_equal_cubes_sum_zero {κ : Type*} [Field κ] [CharZero κ]
     {u1 u2 u3 u4 c : κ} (hc : c ≠ 0)
     (h1 : u1 ^ 3 = c) (h2 : u2 ^ 3 = c) (h3 : u3 ^ 3 = c) (h4 : u4 ^ 3 = c)
@@ -66,7 +66,7 @@ lemma no_sol_four_equal_cubes_sum_zero {κ : Type*} [Field κ] [CharZero κ]
       C0 * ((x1 + x2 + 1) ^ 2 - (x1 + x2 + 1) * x3 + x3 ^ 2) * hx_sum
   exact (by norm_num : (28 : κ) ≠ 0) h28
 
-/-- `G3` (`saari_equal_mass.tex:4854–4861`): if `u12, u13, u23 ≠ 0` satisfy `u13 ^ 3 = u23 ^ 3`,
+/-- `G3` (`saari_equal_mass.tex`): if `u12, u13, u23 ≠ 0` satisfy `u13 ^ 3 = u23 ^ 3`,
 `u12 + u13 + u23 = 0`, and `(u12⁻¹) ^ 2 = 2 * ((u13⁻¹) ^ 2 + (u23⁻¹) ^ 2)`, contradiction (`15 = 0`). -/
 lemma no_sol_adj_three_zeros_profile {κ : Type*} [Field κ] [CharZero κ]
     {u12 u13 u23 : κ} (h12 : u12 ≠ 0) (h13 : u13 ≠ 0) (h23 : u23 ≠ 0)
@@ -377,7 +377,7 @@ lemma accel_orderTop_and_coeff_neg_n_sub_three_s
     rw [hterm 0, hterm 1, hterm 2, hterm 3]
   exact ⟨hP_ge, hP_c, hM_ge, hM_c⟩
 
-/-- **Master Regime-2 Force-Balance Theorem (`saari_equal_mass.tex:4818–4828, 4895–4906`, `0 sorry`):**
+/-- **Master Regime-2 Force-Balance Theorem (`saari_equal_mass.tex`, `0 sorry`):**
 In any leading-`-n` frame (`n ≥ 1`, `s ≥ 1`) with `∃ i, P_lead i ≠ 0`, `∃ j, M_lead j ≠ 0`,
 and `-1 ≤ (C.i_ω * C.τ_inv⁻¹).orderTop`:
 1. `2 - 3 * s ≤ 2 * C.τ_inv.order` ALWAYS;

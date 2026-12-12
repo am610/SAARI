@@ -2,7 +2,7 @@ import Saari.EqualMassDimTwo.TangentSeriesPathPatterns
 import Saari.EqualMassDimTwo.TangentCriticalAlgSupply
 
 /-!
-# Equal-Mass (`no_dim_two`, D2.6): pattern `D` without algebraicity hypothesis (`0 sorry`)
+# Equal-Mass (`no_dim_two`): pattern `D` without algebraicity hypothesis (`0 sorry`)
 
 TeX Sections 4.14-4.15 for an inertial tangential model carrying `LeadData` (the leading
 coefficient data of the concrete flow box): the algebraicity clauses of `path_false'` are

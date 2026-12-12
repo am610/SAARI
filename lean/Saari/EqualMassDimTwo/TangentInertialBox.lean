@@ -2,7 +2,7 @@ import Saari.EqualMassDimTwo.FlowBox
 import Saari.EqualMassDimTwo.TangentSeries
 
 /-!
-# Equal-Mass (`no_dim_two`, D2.6): regular flow box and rotation gauge (`0 sorry`)
+# Equal-Mass (`no_dim_two`): regular flow box and rotation gauge (`0 sorry`)
 
 * `exists_flowBoxData_with`: flow-box data whose subalgebra `B` contains prescribed elements of the
   valuation ring (variant of `exists_flowBoxData`);
@@ -10,7 +10,7 @@ import Saari.EqualMassDimTwo.TangentSeries
   that finitely many prescribed regular elements have images in `K⟦z⟧⟦ξ⟧` (no pole in `ξ` at the
   base point);
 * `odeSol`, `exists_gauge`: the formal solution of `∂_ξ E = q E` for `q ∈ K⟦z⟧⟦ξ⟧` (the rotation
-  gauge of TeX Section 4.3, l.372-378), a unit of `K((ξ))((z))` of `z`-order zero.
+  gauge of TeX Section 4.3, `sec:d2-tangent-binaries`), a unit of `K((ξ))((z))` of `z`-order zero.
 -/
 
 open scoped BigOperators Polynomial nonZeroDivisors

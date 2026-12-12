@@ -5,7 +5,7 @@ import Mathlib.Algebra.Polynomial.BigOperators
 import Mathlib.RingTheory.Polynomial.Resultant.Basic
 
 /-!
-# Dimension one, item 3: weighted Sylvester determinants and a verified packed Bareiss engine
+# Dimension one: weighted Sylvester determinants and a verified packed Bareiss engine
 
 * `det_scale_eq`: row/column rescaling of a determinant (boundary factors leave a Sylvester matrix).
 * `natDegree_det_le_of_weights`: weighted degree bound of a polynomial determinant.

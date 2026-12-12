@@ -2,7 +2,7 @@ import Saari.EqualMassDimTwo.Surface
 import Saari.EqualMassDimTwo.DivisorExists
 
 /-!
-# Equal-Mass (`no_dim_two`, D2.3): divisorial places of the dimension-two phase surface
+# Equal-Mass (`no_dim_two`): divisorial places of the dimension-two phase surface
 
 * `IsTransverse.exists_algClosed_laurent_embedding`: a transverse derivation at a DVR `O` gives an
   algebraically closed characteristic-zero coefficient field `κ ⊇ O ⧸ 𝔪`

@@ -1,7 +1,7 @@
 import Saari.EqualMassDimTwo.TangentSeriesTriangleCrit
 
 /-!
-# Equal-Mass (`no_dim_two`, D2.6): the critical isolated triangle (`0 sorry`)
+# Equal-Mass (`no_dim_two`): the critical isolated triangle (`0 sorry`)
 
 `TriCore.crit_false`: TeX Section 4.12 with `δ = 2m - 3t = 0`, for the divided series system
 `TriCore P t 0 0 0` with the angular-momentum bound `∑ (p Dq - q Dp) = O(z^{t+1})`.
@@ -20,7 +20,7 @@ local notation "ev" => PowerSeries.constantCoeff (R := F)
 local notation "z" => (PowerSeries.X : PowerSeries F)
 local notation "ι" => algebraMap C F
 
-/-- **TeX Section 4.12, `δ = 0`** (lines 1561-1625), from the divided series system and the
+/-- **TeX Section 4.12, `δ = 0`** (Section `sec:d2-tangent-finite-triangle`), from the divided series system and the
 angular-momentum bound. -/
 theorem TriCore.crit_false [IsAlgClosed C] {P : FlowCoeff C F} {t : ℕ} (K : TriCore P t 0 0 0)
     (hL : ∃ V : PowerSeries F,
@@ -385,7 +385,7 @@ theorem TriCore.crit_false [IsAlgClosed C] {P : FlowCoeff C F} {t : ℕ} (K : Tr
     rw [hSgen]
     exact (Set.toFinite _).union (((Set.toFinite _).image _).union ((Set.toFinite _).image _))
   obtain ⟨O, hOdef⟩ : ∃ O : Subalgebra C F, O = Algebra.adjoin C Sgen := ⟨_, rfl⟩
-  haveI : IsNoetherianRing O := by rw [hOdef]; exact isNoetherianRing_adjoin_finite Sgen hfin
+  have : IsNoetherianRing O := by rw [hOdef]; exact isNoetherianRing_adjoin_finite Sgen hfin
   have gen : ∀ x ∈ Sgen, x ∈ O := fun x hx => by rw [hOdef]; exact Algebra.subset_adjoin hx
   have huO : u ∈ O := gen _ (by rw [hSgen]; exact Or.inl (by simp))
   have huiO : u⁻¹ ∈ O := gen _ (by rw [hSgen]; exact Or.inl (by simp))

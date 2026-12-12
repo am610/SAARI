@@ -2,10 +2,10 @@ import Saari.EqualMassDimTwo.Closure
 import Saari.EqualMassDimTwo.TangentCriticalFinalPath
 
 /-!
-# Equal-Mass (`no_dim_two`, D2.7): pattern `D` in closure form (`0 sorry`)
+# Equal-Mass (`no_dim_two`): pattern `D` in closure form (`0 sorry`)
 
 `FinitePatternExclusion PatternD` (the universal per-pattern form consumed by
-`DimTwoClosure.no_dim_two_of_split`) from the single NAMED open statement `PathAlgSupply`: the two
+`DimTwoClosure.no_dim_two_of_split`) from the single named statement `PathAlgSupply`: the two
 algebraicity clauses `halgCrit`, `halgLog` of `TangentInertialModel.path_false_closed`
 (TeX Sections 4.14-4.15) for the relabelled / swapped models.
 

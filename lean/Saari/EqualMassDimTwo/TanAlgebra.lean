@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-# Equal-Mass (`no_dim_two`, D2.6): leading-coefficient algebra of the tangential cases (`0 sorry`)
+# Equal-Mass (`no_dim_two`): leading-coefficient algebra of the tangential cases (`0 sorry`)
 
 Pure field algebra extracted from `saari_equal_mass.tex` Section 4 (tangential divisors). Each lemma is
 the algebraic core of one step; the analytic set-up (flow box, Puiseux branches, leading orders) is

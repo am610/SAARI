@@ -31,6 +31,7 @@ section Generic
 
 variable {K : Type v} {L : Type u} [Field K] [CharZero K] [Field L] [Algebra K L]
 
+omit [CharZero K] in
 lemma algebraMap_laurent (c : K) :
     algebraMap K (LaurentSeries K) c = HahnSeries.C c := by
   simp [HahnSeries.algebraMap_apply']

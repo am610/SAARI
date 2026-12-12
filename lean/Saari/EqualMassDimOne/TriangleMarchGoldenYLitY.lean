@@ -2,7 +2,7 @@ import Saari.EqualMassDimOne.TriangleMarchGoldenYWalkY
 import Mathlib.Data.Nat.Digits.Defs
 
 /-!
-# Equal-Mass: [degree-2, scale-1 copy for the golden profile; machine-generated] packed literals at a node with few big numbers (`0 sorry`)
+# Equal-Mass: [degree-2, scale-1 copy for the golden profile; produced mechanically, checked by the kernel] packed literals at a node with few big numbers (`0 sorry`)
 
 `GC.litPV` spreads every packed row (`624` rows for `F_2, …, F_5`) to the Kronecker spacing
 `2^(L D)` digit by digit: the partial sums are big and the kernel keeps all of them (`25 s` and

@@ -2,16 +2,16 @@ import Saari.EqualMassDimTwo.TangentSeriesRelabel
 import Saari.EqualMassDimTwo.TangentAttached
 
 /-!
-# Equal-Mass (`no_dim_two`, D2.6): series-level derivation of Section 4.16, divided core (`0 sorry`)
+# Equal-Mass (`no_dim_two`): series-level derivation of Section 4.16, divided core (`0 sorry`)
 
-`saari_equal_mass.tex` Section 4.16 (lines 2036-2261), attached nontrue triangle, in the labelling
+`saari_equal_mass.tex` Section 4.16 (`sec:d2-tangent-attached`), attached nontrue triangle, in the labelling
 triangle `{0,1,2}` (equal minus coordinates on the divisor, large plus differences
 `p = P₁ - P₀`, `q = P₂ - P₀`) and attached edge `{0,3}` (equal plus coordinates, large minus
 difference `w = M₃ - M₀`).
 
 `AttachedCore P t l a b` is the divided flow-box system for the order pattern "all three triangle
 edges of order `s = t + l`, attached edge of order `t`" (`l = 0`: all four orders equal, TeX
-2218-2261; `l > 0`: smaller attached order, TeX 2061-2121).  Newton's equations are multiplied by
+Section `sec:d2-tangent-attached`; `l > 0`: smaller attached order, TeX Section `sec:d2-tangent-attached`).  Newton's equations are multiplied by
 `z^a`, with `a - b = 3 s - 2 m = -δ` and `a = 0 ∨ b = 0`.
 
 Derived here, coefficientwise:
@@ -60,7 +60,7 @@ theorem div_small {s u ub : PowerSeries F} {N : ℕ} (hs : s ^ 2 * (u * ub) = z 
   have hinv : s ^ 2 * u * (s ^ 2 * u)⁻¹ = 1 := PowerSeries.mul_inv_cancel _ hc
   exact ⟨by linear_combination (-ub) * hinv + (s ^ 2 * u)⁻¹ * hs, by rw [mul_comm]; exact hinv⟩
 
-/-- Consistency of the oriented divided small differences of the triangle (TeX line 2094). -/
+/-- Consistency of the oriented divided small differences of the triangle (TeX Section `sec:d2-tangent-attached`). -/
 theorem attached_cons {p q u v A B : F} (hp : p ≠ 0) (hq : q ≠ 0) (hu : u ≠ 0) (hv : v ≠ 0)
     (hqp : q - p ≠ 0) (huv : u + v ≠ 0) (h1 : u⁻¹ ^ 2 = p * A) (h2 : v⁻¹ ^ 2 = q * B)
     (h3 : (u + v)⁻¹ ^ 2 = (q - p) * (B - A)) :
@@ -320,7 +320,7 @@ theorem sum_lead : ev K.s01 + ev K.s02 + ev K.s12 + (if l = 0 then ev K.s03 else
   · rw [ev_shift_pos (Nat.pos_of_ne_zero hl), add_zero] at h; rw [add_zero]; exact h
 
 omit [CharZero C] in
-/-- All four orders equal: `δ ≥ 0` (TeX 2222-2226; the attached minus force on body `3`). -/
+/-- All four orders equal: `δ ≥ 0` (TeX Section `sec:d2-tangent-attached`; the attached minus force on body `3`). -/
 theorem a_eq_zero (K : AttachedCore P t l a b) (hl : l = 0) : a = 0 := by
   have ht := K.ht
   rcases K.hab with h | hb
@@ -336,7 +336,7 @@ theorem a_eq_zero (K : AttachedCore P t l a b) (hl : l = 0) : a = 0 := by
     linear_combination h
 
 omit [CharZero C] in
-/-- All four orders equal: `δ ≥ 2 s` (TeX 2226-2230). -/
+/-- All four orders equal: `δ ≥ 2 s` (TeX Section `sec:d2-tangent-attached`). -/
 theorem two_t_le (K : AttachedCore P t l a b) (hl : l = 0) : 2 * t ≤ b := by
   have ht := K.ht
   have ha := K.a_eq_zero hl
@@ -404,8 +404,8 @@ theorem dd_Z (ha : a = 0) (hb : 2 * t ≤ b) :
     rw [ite_eq_right hc, h]; ring
 
 omit [CharZero C] in
-/-- **`δ < 2t`: the leading internal plus force on body `0` vanishes** (TeX 2100-2102,
-2111-2113, 2118-2121), from the small plus equation of the attached edge. -/
+/-- **`δ < 2t`: the leading internal plus force on body `0` vanishes** (TeX Section `sec:d2-tangent-attached`),
+from the small plus equation of the attached edge. -/
 theorem force_zero (h : b < a + 2 * t) : ev K.s01 ^ 3 * K.p + ev K.s02 ^ 3 * K.q = 0 := by
   have ht := K.ht
   have h' := congrArg (PowerSeries.coeff b) K.eqZ
@@ -416,7 +416,7 @@ theorem force_zero (h : b < a + 2 * t) : ev K.s01 ^ 3 * K.p + ev K.s02 ^ 3 * K.q
   unfold p q
   linear_combination h'
 
-/-- **The frame** (`δ > 0`; TeX 2044-2049, 2231-2235): `P₃` and `w` are constant with product
+/-- **The frame** (`δ > 0`; TeX Section `sec:d2-tangent-attached`): `P₃` and `w` are constant with product
 one, `p + q = -4 P₃`, and `p` is affine. -/
 theorem frame (ha : a = 0) (hb : 0 < b) :
     P.d (ev (K.pp 3)) = 0 ∧ P.d K.w = 0 ∧ ev (K.pp 3) * K.w = 1 ∧

@@ -1,7 +1,7 @@
 import Saari.EqualMassDimTwo.TangentSeriesRelabel
 
 /-!
-# Equal-Mass (`no_dim_two`, D2.6): algebraicity of divided leading coefficients (`0 sorry`)
+# Equal-Mass (`no_dim_two`): algebraicity of divided leading coefficients (`0 sorry`)
 
 Abstract layer of the algebraicity supply for the critical systems of TeX Sections 4.14-4.17.
 

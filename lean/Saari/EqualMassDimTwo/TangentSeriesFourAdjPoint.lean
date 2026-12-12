@@ -2,7 +2,7 @@ import Saari.EqualMassDimTwo.TangentCriticalStarAlg
 import Saari.EqualMassDimTwo.TangentSeriesTriangleHighBranch
 
 /-!
-# Equal-Mass (`no_dim_two`, D2.6): good points of the flow box (`0 sorry`)
+# Equal-Mass (`no_dim_two`): good points of the flow box (`0 sorry`)
 
 `FlowCoeff.exists_goodPoint`: at every point `ξ = x₀` of an abstract flow-box coefficient field
 (`C` algebraically closed of characteristic zero) there are a `FlowPoint` and a subring `H` of

@@ -1,9 +1,9 @@
 import Saari.EqualMassDimTwo.TangentCriticalAttachedA
 
 /-!
-# Equal-Mass (D2.6): the critical attached triangle in `C((T))` (`0 sorry`)
+# Equal-Mass (`no_dim_two`): the critical attached triangle in `C((T))` (`0 sorry`)
 
-TeX Section 4.17 (lines 2263-2398), at a Puiseux place over `ξ = ∞`: the system `CritAtt.Sys`
+TeX Section 4.17 (`sec:d2-critical-attached`), at a Puiseux place over `ξ = ∞`: the system `CritAtt.Sys`
 (the image of `AttachedCritical` under a `PuiseuxInfty` embedding) is contradictory.
 All arguments are order / leading-coefficient comparisons (`CritAtt.Lead`).
 -/
@@ -286,7 +286,7 @@ namespace Sys
 
 variable (S : Sys C)
 
-/-- **Lines 2336-2355**: the exponent of `A` is strictly smaller than those of `B` and `V`
+/-- **Section `sec:d2-critical-attached`**: the exponent of `A` is strictly smaller than those of `B` and `V`
 (orders: `nB < nA`, `nV < nA`). The `12` reciprocal dominates; `r = 0` is impossible, `r = 1/5`
 contradicts `r (r + 1) = - r (r - 1)`. -/
 theorem case2 {nA nB nV : ℤ} {A₀ B₀ V₀ : C} (hA : Lead S.A nA A₀) (hA0 : A₀ ≠ 0)
@@ -328,7 +328,7 @@ theorem case2 {nA nB nV : ℤ} {A₀ B₀ V₀ : C} (hA : Lead S.A nA A₀) (hA0
     exact case2_alg heC S.hξ₀ S.hw hβ0 S.π0 hA0 hn hk2 hβ E1 E2
   · exact h1R.absurd_lt hwβ h1L h
 
-/-- **Lines 2357-2362** (`d = 1`, generalised): if `A`, `B`, `V` all have exponent at least one,
+/-- **Section `sec:d2-critical-attached`** (`d = 1`, generalised): if `A`, `B`, `V` all have exponent at least one,
 `β₁₄²` has exponent at least two, so `Z''` has exponent `≥ 0`, but the force is `O(p⁻²)`. -/
 theorem case3a {nA nB nV : ℤ} {A₀ B₀ V₀ : C} (hA : Lead S.A nA A₀) (hA0 : A₀ ≠ 0)
     (hB : Lead S.B nB B₀) (hB0 : B₀ ≠ 0) (hV : Lead (S.B - S.A) nV V₀) (hV0 : V₀ ≠ 0)
@@ -358,7 +358,7 @@ theorem case3a {nA nB nV : ℤ} {A₀ B₀ V₀ : C} (hA : Lead S.A nA A₀) (hA
   have h2R : Lead (dd S.ξ S.Z) (2 * S.e) (-d1 - d2) := (h4.neg.sub h5).cast S.hZ.symm rfl rfl
   exact h2L.absurd_lt hne h2R (by omega)
 
-/-- **Lines 2298-2333**: both `A` and `B` have exponent strictly larger than that of `V`. -/
+/-- **Section `sec:d2-critical-attached`**: both `A` and `B` have exponent strictly larger than that of `V`. -/
 theorem case1 {n nV : ℤ} {A₀ B₀ V₀ : C} (hA : Lead S.A n A₀) (hA0 : A₀ ≠ 0)
     (hB : Lead S.B n B₀) (hB0 : B₀ ≠ 0) (hV : Lead (S.B - S.A) nV V₀) (hV0 : V₀ ≠ 0)
     (hn : n < nV) (hVd : nV = -S.e ∨ (nV = 0 ∧ S.B - S.A = HahnSeries.C V₀)) : False := by
@@ -450,7 +450,7 @@ theorem case1 {n nV : ℤ} {A₀ B₀ V₀ : C} (hA : Lead S.A n A₀) (hA0 : A�
       exact case1b_alg heC S.hξ₀ S.hw hβ0 hβ'0 hσ0 S.π0 hA0 hnC hmC hβ hβ' hab E1 E2
     · exact h1R.absurd_lt hwσ h1L h
 
-/-- **Lines 2362-2396** (`d = 0`, both exponents `0`): the leading triangle reciprocals cancel,
+/-- **Section `sec:d2-critical-attached`** (`d = 0`, both exponents `0`): the leading triangle reciprocals cancel,
 `β₁₄²` has exponent `3/2`, `A = A₀ + α p^{-1/4} + …`, and the expanded reciprocal sum contradicts
 the two force equations (`8/3 ≠ 16/5`). -/
 theorem case3b {A₀ B₀ V₀ : C} (hA : Lead S.A 0 A₀) (hA0 : A₀ ≠ 0) (hB : Lead S.B 0 B₀)

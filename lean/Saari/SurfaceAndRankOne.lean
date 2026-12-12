@@ -7,38 +7,38 @@ This file formalizes in Lean 4 (`0 sorry`, `0 axiom`) two major sections of `man
 that previously lay completely outside the Lean formalization:
 
 1. **Equal-Mass `d = 2` Fixed Double-Pair Surface Boundary Obstructions
-   (`manuscript/main.tex` Section `sec:no-equal-mass-orbit-surface`, L4170–4255):**
+   (`manuscript/main.tex` Section `sec:no-equal-mass-orbit-surface`):**
    - **Antipodal Crossing-Square & Paired Reciprocal Nonvanishing
-     (`antipodal_crossing_squares_and_reciprocals`, L4181–4191):**
+     (`antipodal_crossing_squares_and_reciprocals`, Section `sec:no-equal-mass-orbit-surface`):**
      At any generic point of a fixed double-pair infinity component (`p₁ = p₂, p₃ = p₄`), the four
      crossing squares `Z₀(βⱼ B₀ - αᵢ A₀)` (`α = β = (-1/2, 1/2)`) split into two antipodal pairs
      whose squares have ratio `-1`, so no signed-root choice can cancel either pair's reciprocal sum
      (`r₁⁻¹ + r₂⁻¹ ≠ 0`).
    - **External Relative Force-Potential Identity (`surface_crossing_force_potential_identity`,
-     L4228–4242):**
+     Section `sec:no-equal-mass-orbit-surface`):**
      Proves `A₀ E_u⁺ + B₀ E_v⁺ = -2 H₀` across all 16 signed-root branches and deduces
      `f / (2 R) + g / (2 R) = (λ² / 2) H₀` at equal Kepler radii `λ² = -2 / R³`.
    - **Half-Integer Harmonic Radial-Operator Contradiction
-     (`equal_mass_surface_half_harmonic_contradiction`, L4243–4255 & L3548–3560):**
+     (`equal_mass_surface_half_harmonic_contradiction`, Sections `sec:no-equal-mass-orbit-surface`, `sec:no-distinct-centers-infinity`):**
      Proves via genuine `HasDerivAt` calculus on `H₀(τ) = c₀ exp(-λ τ / 2)` that the common radial
      operator `∂_τ³ - λ² ∂_τ` produces `(3/8) λ³ H₀` on the potential side versus `(3/4) λ³ H₀`
      from `(∂_τ + 2λ)(f/(2R) + g/(2R))` on the force side, ruling out any nonzero `c₀`.
 
 2. **Persistent Rank-One Four-Body Force Decomposition & Positive Determinant
-   (`manuscript/main.tex` Section `sec:persistent-rank-one`, L2275–2308):**
+   (`manuscript/main.tex` Section `sec:persistent-rank-one`):**
    - **Internal Newtonian Torque Vanishing (`sum_mass_wedgeC_newtonianAccelC`):**
      `∑ᵢ mᵢ (zᵢ ∧ Fᵢ(z)) = 0` for every `n`, `G`, `m`, and `z`.
    - **Common-Scalar Residual Force Collinearity (`rank_one_residual_forces_collinear`,
-     L2284–2289):**
+     Section `sec:persistent-rank-one`):**
      For any four positive masses `m : Fin 4 → ℝ` and centered collision-free `z : Fin 4 → ℂ`, if
      bodies `0` and `1` satisfy `F₀(z) = λ z₀` and `F₁(z) = λ z₁` (`λ : ℝ`), then total force and
      torque balance force a unique real scalar `p : ℝ` with
      `m₂(F₂(z) - λ z₂) = p(z₂ - z₃)` and `m₃(F₃(z) - λ z₃) = -p(z₂ - z₃)`.
    - **Euler–Virial & Relative Acceleration Equations (`rank_one_virial_and_rel_accel`,
-     L2290–2296):**
+     Section `sec:persistent-rank-one`):**
      Proves `-U(z) = λ I(z) + p ‖z₂ - z₃‖²` and `F₂(z) - F₃(z) = (λ + (m₂⁻¹ + m₃⁻¹) p)(z₂ - z₃)`.
    - **Strict Positivity of the `(λ, p)` System Determinant (`rank_one_determinant_pos`,
-     L2303–2307):**
+     Section `sec:persistent-rank-one`):**
      Proves `0 < (m₂⁻¹ + m₃⁻¹) I(z) - ‖z₂ - z₃‖²` for every centered collision-free four-body state.
 -/
 
@@ -49,16 +49,16 @@ open Finset Set
 
 /-! ## 1. Equal-Mass `d = 2` Fixed Double-Pair Surface Boundary Obstructions -/
 
-/-- Equal-mass signed pair-center offsets `α = (-1/2, 1/2)` (`manuscript/main.tex` L4184). -/
+/-- Equal-mass signed pair-center offsets `α = (-1/2, 1/2)` (`manuscript/main.tex` Section `sec:no-equal-mass-orbit-surface`). -/
 noncomputable def unitPairOffset : Fin 2 → ℂ
   | 0 => -(1 / 2 : ℂ)
   | 1 => (1 / 2 : ℂ)
 
-/-- Leading rescaled crossing square `s_{ij} = Z₀ (βⱼ B₀ - αᵢ A₀)` (`manuscript/main.tex` L4183). -/
+/-- Leading rescaled crossing square `s_{ij} = Z₀ (βⱼ B₀ - αᵢ A₀)` (`manuscript/main.tex` Section `sec:no-equal-mass-orbit-surface`). -/
 noncomputable def surfaceCrossingSq (A₀ B₀ Z₀ : ℂ) (i j : Fin 2) : ℂ :=
   Z₀ * (unitPairOffset j * B₀ - unitPairOffset i * A₀)
 
-/-- **Antipodal Reciprocal Non-Cancellation (`manuscript/main.tex` L4188–4191, `0 sorry`):**
+/-- **Antipodal Reciprocal Non-Cancellation (`manuscript/main.tex` Section `sec:no-equal-mass-orbit-surface`, `0 sorry`):**
 If two nonzero complex roots `r₁, r₂` satisfy `r₂² = -r₁²`, their reciprocal sum `r₁⁻¹ + r₂⁻¹` is
 strictly nonzero for every choice of branch signs. -/
 theorem antipodal_reciprocal_sum_ne_zero {r₁ r₂ : ℂ} (hr₁ : r₁ ≠ 0) (hsq : r₂ ^ 2 = -(r₁ ^ 2)) :
@@ -78,7 +78,7 @@ theorem antipodal_reciprocal_sum_ne_zero {r₁ r₂ : ℂ} (hr₁ : r₁ ≠ 0) 
   have hr1_sq : r₁ ^ 2 = 0 := (mul_eq_zero.mp h2).resolve_left (by norm_num)
   exact hr₁ (sq_eq_zero_iff.mp hr1_sq)
 
-/-- **Antipodal Crossing-Square Structure (`manuscript/main.tex` L4183–4191, `0 sorry`):**
+/-- **Antipodal Crossing-Square Structure (`manuscript/main.tex` Section `sec:no-equal-mass-orbit-surface`, `0 sorry`):**
 The diagonal `(0,0),(1,1)` and off-diagonal `(0,1),(1,0)` crossing squares are exact negatives of
 each other (`s₁₁ = -s₀₀` and `s₁₀ = -s₀₁`), so for any signed roots `a_{ij}² = s_{ij}` away from
 `Z₀ = 0` and `A₀ = ±B₀`, both antipodal reciprocal pairs `(a₀₀⁻¹ + a₁₁⁻¹)` and `(a₀₁⁻¹ + a₁₀⁻¹)`
@@ -114,7 +114,7 @@ theorem antipodal_crossing_squares_and_reciprocals
   exact ⟨hd_opp, ho_opp, antipodal_reciprocal_sum_ne_zero ha00_ne hsq_d,
     antipodal_reciprocal_sum_ne_zero ha01_ne hsq_o⟩
 
-/-- **Equal-Mass Surface Crossing-Force & Potential Identity (`manuscript/main.tex` L4228–4242,
+/-- **Equal-Mass Surface Crossing-Force & Potential Identity (`manuscript/main.tex` Section `sec:no-equal-mass-orbit-surface`,
 `0 sorry`):**
 For any nonzero signed roots `a_{ij}` satisfying `a_{ij}² = Z₀ (βⱼ B₀ - αᵢ A₀)`, the leading
 external relative forces `E_u⁺ = ∑_{i,j} 2 αᵢ Z₀ / a_{ij}³` and
@@ -165,7 +165,7 @@ private lemma hasDerivAt_cexp_linear (μ c₀ : ℂ) (τ : ℝ) :
   simp [smul_eq_mul, mul_assoc]
 
 /-- **Equal-Mass `d = 2` Half-Harmonic Radial-Operator Contradiction
-(`manuscript/main.tex` L4243–4255 & L3548–3560, `0 sorry`):**
+(`manuscript/main.tex` Sections `sec:no-equal-mass-orbit-surface`, `sec:no-distinct-centers-infinity`, `0 sorry`):**
 For `H₀(τ) = c₀ exp(-λ τ / 2)` (`λ ≠ 0`), applying `∂_τ³ - λ² ∂_τ` yields `(3/8) λ³ H₀(τ)` while
 applying `∂_τ + 2λ` to `(λ² / 2) H₀(τ)` yields `(3/4) λ³ H₀(τ)`; hence equality of the potential
 and force radial operators at any `τ : ℝ` forces `c₀ = 0`, contradicting `c₀ ≠ 0`. -/
@@ -257,7 +257,7 @@ private lemma complex_eq_real_mul_of_wedgeC_zero {ℓ R : ℂ} (hℓ : ℓ ≠ 0
     field_simp [hnorm_pos.ne']
     linear_combination ℓ.re * hw
 
-/-- **Rank-One Residual Force Collinearity (`manuscript/main.tex` L2284–2289, `0 sorry`):**
+/-- **Rank-One Residual Force Collinearity (`manuscript/main.tex` Section `sec:persistent-rank-one`, `0 sorry`):**
 For four positive masses `m : Fin 4 → ℝ` and centered collision-free `z : Fin 4 → ℂ`, if
 `F₀(z) = λ z₀` and `F₁(z) = λ z₁` (`λ : ℝ`), then there exists a unique real scalar `p : ℝ` such
 that `m₂ (F₂(z) - λ z₂) = p (z₂ - z₃)` and `m₃ (F₃(z) - λ z₃) = -p (z₂ - z₃)`. -/
@@ -320,7 +320,7 @@ theorem rank_one_residual_forces_collinear
     have heq_c : (p : ℂ) * ℓ = (p₀ : ℂ) * ℓ := hp1.symm.trans hR_eq
     exact Complex.ofReal_injective (mul_right_cancel₀ hℓ_ne heq_c)
 
-/-- **Rank-One Euler–Virial & Relative Acceleration Equations (`manuscript/main.tex` L2290–2296,
+/-- **Rank-One Euler–Virial & Relative Acceleration Equations (`manuscript/main.tex` Section `sec:persistent-rank-one`,
 `0 sorry`):**
 When `F₀ = λ z₀`, `F₁ = λ z₁`, `m₂ (F₂ - λ z₂) = p ℓ`, and `m₃ (F₃ - λ z₃) = -p ℓ` (`ℓ = z₂ - z₃`),
 Euler homogeneity and Newton's equations yield `-U(z) = λ I(z) + p ‖z₂ - z₃‖²` and
@@ -374,7 +374,7 @@ theorem rank_one_virial_and_rel_accel
     field_simp [hm2c_ne, hm3c_ne]
     ring
 
-/-- **Strict Positivity of the Rank-One `(λ, p)` Determinant (`manuscript/main.tex` L2303–2307,
+/-- **Strict Positivity of the Rank-One `(λ, p)` Determinant (`manuscript/main.tex` Section `sec:persistent-rank-one`,
 `0 sorry`):**
 For any four positive masses `m : Fin 4 → ℝ` and any centered collision-free configuration
 `z : Fin 4 → ℂ`, `(m₂⁻¹ + m₃⁻¹) I(z) - ‖z₂ - z₃‖² > 0`. -/

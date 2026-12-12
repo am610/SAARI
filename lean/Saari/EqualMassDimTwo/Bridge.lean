@@ -1,7 +1,7 @@
 import Saari.EqualMassDimTwo.Surface
 
 /-!
-# Equal-Mass (`no_dim_two`, D2.2 bridge): surface model -> quadric obstruction
+# Equal-Mass (`no_dim_two`): surface model -> quadric obstruction
 
 Small unit lemmas feeding `DimTwoQuadric.quadric_obstruction` (TeX 4.6) from a
 `DimTwoSurfaceModel`. The signed lengths of a complementary pair are the inverses of the

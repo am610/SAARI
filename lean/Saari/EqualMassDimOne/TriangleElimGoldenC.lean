@@ -4,11 +4,8 @@ import Saari.EqualMassDimOne.TriangleElimGoldenHeavy5
 import Saari.EqualMassDimOne.TriangleElimGoldenCDet
 import Saari.EqualMassDimOne.TriangleNoDimOneCondCore
 
-set_option autoImplicit true
-set_option relaxedAutoImplicit true
-
 /-!
-# Equal-Mass, item 3: the golden elimination link
+# Equal-Mass, dimension one: the golden elimination link
 
 `GoldenFVanish K → GoldenElimLink K`: if the march polynomials `F_2, …, F_5` vanish along every
 golden-gauge `TriJet` (the march link), then every such jet yields a common root of the two

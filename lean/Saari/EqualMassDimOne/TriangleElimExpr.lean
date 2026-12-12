@@ -1,7 +1,7 @@
 import Saari.EqualMassDimOne.TriangleMarchCore
 
 /-!
-# Equal-Mass, item 3: expression trees over `R_P[q,h,w]` with a Kronecker zero test
+# Equal-Mass, dimension one: expression trees over `R_P[q,h,w]` with a Kronecker zero test
 
 A tree `E` (`lit`, `add`, `sub`, `mul`) is evaluated by the kernel on Kronecker-packed integers
 (`evZ`, one integer per `α`-component, products reduced modulo `P` by `RP.rmul`).  If the packed

@@ -2,8 +2,8 @@ import Saari.EqualMassDimTwo.TangentSeriesFourAdjCore
 import Saari.EqualMassDimTwo.TangentSeriesFourAdjOrders
 
 /-!
-# Equal-Mass (`no_dim_two`, D2.6): four maximal poles with adjacent zeros, from the pole
-model to the divided series core (TeX Section 4.8, lines 1096-1105) (`0 sorry`)
+# Equal-Mass (`no_dim_two`): four maximal poles with adjacent zeros, from the pole
+model to the divided series core (TeX Section 4.8, `sec:d2-tangent-four-adjacent`) (`0 sorry`)
 
 * `adj_rel_newton`: Newton's equations of the three rescaled relative positions of a column;
 * `TangentPoleModel.adj_alg`: squares, potential and inertia in rescaled relative coordinates;
@@ -15,7 +15,7 @@ model to the divided series core (TeX Section 4.8, lines 1096-1105) (`0 sorry`)
 namespace Saari.EqualMass
 namespace DimTwoTangent
 
-open Finset Ord
+open Finset _root_.Saari.EqualMass.DimTwoTangent.Ord
 
 section
 

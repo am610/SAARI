@@ -26,13 +26,13 @@ def flF (r : ℕ) : Option FL :=
   if r = 50 then some fl2 else if r = 51 then some fl3 else if r = 52 then some fl4
   else if r = 53 then some fl5 else none
 
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 25600000 in
 theorem F2ok : plitOK fl2 = true := by decide +kernel
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 25600000 in
 theorem F3ok : plitOK fl3 = true := by decide +kernel
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 25600000 in
 theorem F4ok : plitOK fl4 = true := by decide +kernel
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 25600000 in
 theorem F5ok : plitOK fl5 = true := by decide +kernel
 
 theorem flF_ok (r : ℕ) (f : FL) (h : flF r = some f) :

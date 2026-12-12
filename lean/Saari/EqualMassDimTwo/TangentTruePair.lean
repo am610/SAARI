@@ -1,20 +1,20 @@
 import Saari.EqualMassDimTwo.TangentAdjacent
 
 /-!
-# Equal-Mass (`no_dim_two`, D2.6): disjoint binary with one true pair, `δ ≥ n` (`0 sorry`)
+# Equal-Mass (`no_dim_two`): disjoint binary with one true pair, `δ ≥ n` (`0 sorry`)
 
-`saari_equal_mass.tex` Section 4.4 (lines 497-621), the part `δ ≥ n` (`δ = 0` and `0 < δ < n` are
+`saari_equal_mass.tex` Section 4.4 (`sec:d2-tangent-mixed`), the part `δ ≥ n` (`δ = 0` and `0 < δ < n` are
 `disjoint_delta_zero`, `disjoint_delta_small` of `Saari.EqualMassDimTwo.TangentDisjoint`), at the level of the
 leading flow-box coefficients. Notation of the TeX: `h` the nonvanishing component of the nontrue
 pair in the frame `W = (1, 1)`, `B = β²` the common divided squared length, exterior squares
 `1 ± h/2`, each occurring twice (`ρ s j`, `s` the sign, `j` the true body).
 
-* `truepair_candidate` (lines 533-563): affine components and
+* `truepair_candidate` (Section `sec:d2-tangent-mixed`): affine components and
   `(β³ (U - U_ext))''' = λ β⁻³ B'` force `U_ext = 0` (square classes of `1 ± h/2` over `C(ξ, √B)`),
   `B` affine, `λ ≠ 0` (so `δ = n`, `m = 2n`) and `3 U (B')² = -8 λ` (TeX: `(B')² = -16/(3U)`, `λ = 2`).
-* `FlowPoint.half_pole_false`, `truepair_order_e_false` (lines 596-621): the order-`e` exterior
+* `FlowPoint.half_pole_false`, `truepair_order_e_false` (Section `sec:d2-tangent-mixed`): the order-`e` exterior
   coefficient `κ (A + D_s C) / D_s^{3/2} + (holomorphic)` cannot have an integral third derivative
-  (after multiplication by `β³`) at the point `D_s = 0`. The holomorphy inputs (lines 565-595) are
+  (after multiplication by `β³`) at the point `D_s = 0`. The holomorphy inputs (Section `sec:d2-tangent-mixed`) are
   explicit hypotheses.
 -/
 
@@ -86,7 +86,7 @@ theorem FlowCoeff.exists_poly_of_d3 (P : FlowCoeff C F) {G : F} (h : P.d (P.d (P
   simp only [map_add, map_mul, aeval_C, aeval_X]
   rw [hc]; ring
 
-/-! ## The candidate `δ = n` (lines 533-563) -/
+/-! ## The candidate `δ = n` (Section `sec:d2-tangent-mixed`) -/
 
 /-- `(β³)''' = (9/4 B' B'' / B - 3/8 B'³ / B²) β` when `B''' = 0`, `B = β²`. -/
 private lemma d3_beta_cube (D : Derivation C F F) {β : F} (hβ0 : β ≠ 0)
@@ -128,7 +128,7 @@ private lemma d3_beta_cube (D : Derivation C F F) {β : F} (hβ0 : β ≠ 0)
     simp only [smul_eq_mul]; field_simp; ring
   rw [E1, E2, E3]
 
-/-- **Section 4.4, `δ ≥ n`: the candidate** (lines 533-563). `h` (nonconstant) and `B/h` are affine
+/-- **Section 4.4, `δ ≥ n`: the candidate** (Section `sec:d2-tangent-mixed`). `h` (nonconstant) and `B/h` are affine
 in the fast time, the four exterior squares are `1 ± h/2` (each twice), `U ≠ 0`, and the potential
 equation gives `(β³ (U - U_ext))''' = λ β⁻³ B'` (`λ = 2` for `δ = n`, `λ = 0` for `δ > n`, in the
 normalization of `disjoint_opposite_axes`). Then the exterior potential cancels in each sign class
@@ -418,7 +418,7 @@ theorem truepair_candidate (P : FlowCoeff C F) {h β : F} (hh0 : h ≠ 0) (hβ0 
   have : algebraMap C F U * P.d (β ^ 2) ^ 2 = 0 := by linear_combination (1 / 3 : F) * hfin
   exact mul_ne_zero hU' (pow_ne_zero 2 hdB) this
 
-/-! ## The order-`e` test of the candidate (lines 565-621) -/
+/-! ## The order-`e` test of the candidate (Section `sec:d2-tangent-mixed`) -/
 
 /-- A term `β³ N / σ^e` (`σ² = d₁ (ξ - x₀)`, `e > 0`, `β, N` holomorphic units at `x₀`) plus a
 holomorphic remainder cannot have an integral third derivative at `x₀`. -/
@@ -463,7 +463,7 @@ theorem FlowPoint.half_pole_false {P : FlowCoeff C F} {x₀ : C} (pt : FlowPoint
   rw [hval] at this
   exact lt_irrefl _ this
 
-/-- **Section 4.4: the order-`e` exterior coefficient has a pole at `D_s = 0`** (lines 596-621).
+/-- **Section 4.4: the order-`e` exterior coefficient has a pole at `D_s = 0`** (Section `sec:d2-tangent-mixed`).
 `pt` is the point of the flow box where the exterior square `D = D_s = 1 + s h/2` (affine,
 nonconstant) vanishes, `σ = √D`, `β` is holomorphic and nonzero there (`B = β²` is proportional to
 `h`), `A, C` are the order-`e` components of the true pair's circular difference (holomorphic at

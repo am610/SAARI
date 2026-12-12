@@ -1,8 +1,5 @@
 import Saari.EqualMassDimOne.TriangleKron3
 
-set_option autoImplicit true
-set_option relaxedAutoImplicit true
-
 /-!
 # Equal-Mass: `R_P = ℤ[α]/(P)` list layer, packed decoding, bounds (`0 sorry`)
 
@@ -479,7 +476,7 @@ lemma PB_lit {D : ℕ} (hD : 0 < D) {a : Lit} (ha : litOK D a = true) :
   exact ⟨h1, fun j hj => coeff_listToPoly3_eq_zero_of_ge rows (le_trans hlen hj),
     poly2CoeffBound_kron3Pack hD (qDegLt3_of_le h1 hQ) h2 h3⟩
 
-lemma litM_nonneg (a : Lit) : 0 ≤ (litBnd D a).M := zmax_nonneg _
+lemma litM_nonneg {D : ℕ} (a : Lit) : 0 ≤ (litBnd D a).M := zmax_nonneg _
 
 end Lit
 

@@ -5,7 +5,7 @@ import Saari.EqualMassDimTwo.TrdegCore
 /-!
 # Equal-Mass (`no_dim_two`): the phase field of a surface model has transcendence degree 2
 
-Generic finiteness of the phase lift (`saari_equal_mass.tex` lines 106-118, 2630-2699), unconditional on
+Generic finiteness of the phase lift (`saari_equal_mass.tex` Sections "Setup and dimension reduction", `sec:generic-shape-exclusion`), unconditional on
 a `DimTwoSurfaceModel`: the velocity coordinates are algebraic over the shape field, hence
 `trdeg_ℂ ℂ(x) = 2`, and every divisorial place of `ℂ(x)` has residue field of transcendence degree 1
 (`P.T` is a singleton `{τ}` and every residue class is algebraic over `ℂ(τ̄)`).

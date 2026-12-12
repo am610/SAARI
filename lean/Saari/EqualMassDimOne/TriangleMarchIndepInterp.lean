@@ -42,6 +42,7 @@ def toUs : List (Item A) → List (UStep A)
   | .simple c0 a rest :: its => .simple c0 a rest :: toUs its
   | .test _ :: its => toUs its
 
+omit [DecidableEq A] in
 lemma mem_toUs : ∀ (items : List (Item A)) (u : UStep A), u ∈ toUs items →
     ∃ c0 a rest, u = .simple c0 a rest ∧ Item.simple c0 a rest ∈ items
   | [], u, h => by simp [toUs] at h
@@ -54,6 +55,7 @@ lemma mem_toUs : ∀ (items : List (Item A)) (u : UStep A), u ∈ toUs items →
     · obtain ⟨c0, a, rest, h1, h2⟩ := mem_toUs its u h
       exact ⟨c0, a, rest, h1, List.mem_cons_of_mem _ h2⟩
 
+omit [DecidableEq A] in
 lemma ev_congr {R : Type*} [CommRing R] (e e' : A → R) (p : PE A)
     (h : ∀ t ∈ p, ∀ b ∈ t.2, e b = e' b) : ev e p = ev e' p := by
   unfold ev
@@ -62,6 +64,7 @@ lemma ev_congr {R : Type*} [CommRing R] (e e' : A → R) (p : PE A)
   simp only [tev]
   rw [show t.2.map e = t.2.map e' from List.map_congr_left fun b hb => h t ht b hb]
 
+omit [DecidableEq A] in
 lemma ev_map {R S : Type*} [CommRing R] [CommRing S] (ψ : R →+* S) (e : A → R) :
     ∀ p : PE A, ψ (ev e p) = ev (fun a => ψ (e a)) p
   | [] => by simp

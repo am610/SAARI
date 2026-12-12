@@ -30,7 +30,7 @@ lemma cauchySeq_congr_le {a a' b b' : ℕ → κ} {d : ℕ}
 
 lemma cauchySeq_agree {a a' b b' : ℕ → κ} {d : ℕ}
     (ha : ∀ r ≤ d, a r = a' r) (hb : ∀ r ≤ d, b r = b' r) :
-    ∀ r ≤ d, cauchySeq a b r = cauchySeq a' b' r := fun r hr =>
+    ∀ r ≤ d, cauchySeq a b r = cauchySeq a' b' r := fun _r hr =>
   cauchySeq_congr_le (fun s hs => ha s (hs.trans hr)) (fun s hs => hb s (hs.trans hr))
 
 lemma rCubed_agree {a a' : ℕ → κ} {d : ℕ} (ha : ∀ r ≤ d, a r = a' r) :

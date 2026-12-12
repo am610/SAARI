@@ -869,7 +869,7 @@ theorem rectPotScaled_homog {R : Type*} [CommRing R]
          subst hi0
          rw [rectVelShift_eq]
          dsimp only [rectGetRow, rectGetAt, Nat.add_zero]
-         simp only [pow_zero, pow_one]
+         simp only
          ring)
     · intro i hi
       have hi0 : i = 0 := by omega
@@ -910,17 +910,17 @@ theorem rectPotScaled_homog {R : Type*} [CommRing R]
       · simpa [rectVelShift] using (hgW 0 (by omega)).2.2 i hi
       · simpa [rectVelShift] using (hgW 1 (by omega)).2.2 i hi
       · simpa [rectVelShift] using (hgW 3 (by omega)).2.2 i hi
-      · simp [rectGetAt, List.getD]
+      · simp [rectGetAt]
     have hpos2W : ∀ (idx : ℕ), idx < 4 → ∀ i ≤ j,
         rectGetAt (if idx == 1 then rectGetRow stS.g 2 else if idx == 2 then rectGetRow stS.g 4 else []) i =
         δ ^ i * rectGetAt (if idx == 1 then rectGetRow st.g 2 else if idx == 2 then rectGetRow st.g 4 else []) i := by
       intro idx hidx i hi
       have hc : idx = 0 ∨ idx = 1 ∨ idx = 2 ∨ idx = 3 := by omega
       rcases hc with rfl | rfl | rfl | rfl
-      · simp [rectGetAt, List.getD]
+      · simp [rectGetAt]
       · simpa [rectVelShift] using (hgW 2 (by omega)).2.2 i hi
       · simpa [rectVelShift] using (hgW 4 (by omega)).2.2 i hi
-      · simp [rectGetAt, List.getD]
+      · simp [rectGetAt]
     have hvel1W : ∀ (idx : ℕ), idx < 4 → ∀ i ≤ j,
         rectGetAt (if idx == 0 then rectGetRow stS.g 5 else if idx == 1 then rectGetRow stS.g 7
           else if idx == 2 then rectGetRow stS.g 9 else []) i =
@@ -932,7 +932,7 @@ theorem rectPotScaled_homog {R : Type*} [CommRing R]
       · simpa [rectVelShift] using (hgW 5 (by omega)).2.2 i hi
       · simpa [rectVelShift] using (hgW 7 (by omega)).2.2 i hi
       · simpa [rectVelShift] using (hgW 9 (by omega)).2.2 i hi
-      · simp [rectGetAt, List.getD]
+      · simp [rectGetAt]
     have hvel2W : ∀ (idx : ℕ), idx < 4 → ∀ i ≤ j,
         rectGetAt (if idx == 0 then rectGetRow stS.g 6 else if idx == 1 then rectGetRow stS.g 8
           else if idx == 2 then rectGetRow stS.g 10 else []) i =
@@ -944,7 +944,7 @@ theorem rectPotScaled_homog {R : Type*} [CommRing R]
       · simpa [rectVelShift] using (hgW 6 (by omega)).2.2 i hi
       · simpa [rectVelShift] using (hgW 8 (by omega)).2.2 i hi
       · simpa [rectVelShift] using (hgW 10 (by omega)).2.2 i hi
-      · simp [rectGetAt, List.getD]
+      · simp [rectGetAt]
     have hedge_lt : ∀ a b, rectFlowEdgeIdx a b < 6 := by
       intro a b; unfold rectFlowEdgeIdx; split_ifs <;> omega
     have hsubW : ∀ {aS bS a b : List R} {e : ℕ},
@@ -1377,7 +1377,7 @@ def fastBQMul {w₁ w₂ : ℤ} (x y : BiQuad ℤ w₁ w₂) : BiQuad ℤ w₁ w
      fastIntMul x.c1 y.c2 + fastIntMul x.c2 y.c1⟩
 
 lemma fastBQMul_eq {w₁ w₂ : ℤ} (x y : BiQuad ℤ w₁ w₂) : fastBQMul x y = x * y := by
-  ext <;> simp [fastBQMul, fastIntMul_eq] <;> ring
+  ext <;> simp [fastBQMul, fastIntMul_eq]; ring
 
 def binomIntFast : ℕ → ℕ → ℤ
   | _, 0 => 1
@@ -1392,7 +1392,7 @@ lemma binomIntFast_eq (n k : ℕ) : binomIntFast n k = (Nat.choose n k : ℤ) :=
     cases k with
     | zero => simp [binomIntFast]
     | succ k =>
-      simp [binomIntFast, ih, Nat.choose_succ_succ, add_comm]
+      simp [binomIntFast, ih, Nat.choose_succ_succ]
 
 def fastBQScale {w₁ w₂ : ℤ} (s : ℤ) (x : BiQuad ℤ w₁ w₂) : BiQuad ℤ w₁ w₂ :=
   ⟨fastIntMul s x.c0, fastIntMul s x.c1, fastIntMul s x.c2, fastIntMul s x.c3⟩
@@ -1503,7 +1503,7 @@ lemma fastFlowStepBQ_eq {w₁ w₂ : ℤ} (dsq u : ℤ) (st : RectFlowState (BiQ
       BiQuad.inlHom w₁ w₂ (-a) * z = -(BiQuad.inlHom w₁ w₂ a * z) := by
     intro a z; rw [map_neg, neg_mul]
   have hinl_2 : BiQuad.inlHom w₁ w₂ 2 = 2 := rfl
-  simp only [hneg, hsc, hinl_x, hinl_y, hinl_d, hinl_2, mul_assoc]
+  simp only [hneg, hsc, hinl_x, hinl_d, hinl_2, mul_assoc]
 
 def fastFlowStepsBQ {w₁ w₂ : ℤ} (dsq u : ℤ) :
     ℕ → ℕ → RectFlowState (BiQuad ℤ w₁ w₂) → RectFlowState (BiQuad ℤ w₁ w₂)
@@ -1837,7 +1837,7 @@ private lemma valid_scaleNat {R : Type*} [CommRing R] [HasPolyMajorant R]
       exact hm
     · have hpne : p.m ≠ 0 := fun h => hpm (beq_iff_eq.mpr h)
       have hcne : (c : ℤ) ≠ 0 := Nat.cast_ne_zero.mpr hc0_ne
-      simp [hc0_ne, hcne, hpne, Nat.add_sub_cancel_left] at hm ⊢
+      simp [hc0_ne, hpne] at hm ⊢
       exact hm
 
 def Poly1MajValid (p : MajPair) (P : Polynomial ℤ) : Prop :=
@@ -3301,18 +3301,18 @@ lemma jetShapeVecC_unitRectConfig {u : ℝ} (hu : u ∈ Ioo (0 : ℝ) 1) :
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · dsimp [jetShapeVecC]; rw [norm_sub_rev, hd30]
   · dsimp [jetShapeVecC]; rw [hax]; congr 1; dsimp [unitRectConfig, dotC]
-    simp only [Complex.add_re, Complex.add_im, Complex.sub_re, Complex.sub_im,
+    simp only [
       Complex.mul_re, Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im,
       Complex.I_re, Complex.I_im]
     field_simp [hd.ne']; ring
   · dsimp [jetShapeVecC]; rw [hax]; congr 1; dsimp [unitRectConfig, wedgeC]
-    simp only [Complex.add_re, Complex.add_im, Complex.sub_re, Complex.sub_im,
+    simp only [
       Complex.mul_re, Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im,
       Complex.I_re, Complex.I_im]
     field_simp [hd.ne']; ring
   · dsimp [jetShapeVecC]; rw [hax]; dsimp [unitRectConfig, dotC]; simp
   · dsimp [jetShapeVecC]; rw [hax]; congr 1; dsimp [unitRectConfig, wedgeC]
-    simp only [Complex.add_re, Complex.add_im, Complex.sub_re, Complex.sub_im,
+    simp only [
       Complex.mul_re, Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im,
       Complex.I_re, Complex.I_im]
     field_simp [hd.ne']; ring
@@ -3370,7 +3370,7 @@ lemma exists_rectVelVec_params {u : ℝ} (hu : u ∈ Ioo (0 : ℝ) 1) (v : Fin 6
   constructor
   · intro hvne
     by_contra hall
-    push_neg at hall
+    push Not at hall
     rcases hall with ⟨ha, hd, hb, hc, hp, hq⟩
     apply hvne
     rw [hv_eq, ha, hd, hb, hc, hp, hq]
@@ -3523,7 +3523,7 @@ theorem rect_ad_zero_of_first_jet {u : ℝ} (hu : u ∈ Ioo (0 : ℝ) 1)
       unfold jetInertia17
       fin_cases m <;> first | (dsimp at hm; omega) |
         simp [Fin.sum_univ_six, sqDistPair, Matrix.cons_val, jetPos1, jetPos2,
-          MvPolynomial.pderiv_pow, MvPolynomial.pderiv_C, MvPolynomial.pderiv_X, Pi.single_apply]
+          MvPolynomial.pderiv_X]
     rw [hp 5 (by norm_num), hp 6 (by norm_num), hp 7 (by norm_num), hp 8 (by norm_num),
         hp 9 (by norm_num), hp 10 (by norm_num), hp 11 (by norm_num), hp 12 (by norm_num),
         hp 13 (by norm_num), hp 14 (by norm_num), hp 15 (by norm_num), hp 16 (by norm_num)]
@@ -3539,14 +3539,14 @@ theorem rect_ad_zero_of_first_jet {u : ℝ} (hu : u ∈ Ioo (0 : ℝ) 1)
       map_add, map_sub, MvPolynomial.pderiv_pow, MvPolynomial.pderiv_C, MvPolynomial.pderiv_X,
       map_zero, Pi.single_apply]
     simp only [jetFlow17, jetOmega,
-      map_add, map_sub, map_mul, map_neg, map_pow, map_zero, map_one, map_ofNat, map_natCast,
-      MvPolynomial.eval₂Hom_X', MvPolynomial.eval₂Hom_C, Complex.ofRealHom_eq_coe,
+      map_add, map_sub, map_mul, map_pow, map_zero, map_one, map_natCast,
+      MvPolynomial.eval₂Hom_X', 
       Fin.isValue, ↓reduceIte, Fin.reduceEq,
       splitEvalVec17_0, splitEvalVec17_1, splitEvalVec17_2, splitEvalVec17_3,
       splitEvalVec17_4, splitEvalVec17_5, splitEvalVec17_6, splitEvalVec17_7, splitEvalVec17_8,
-      splitEvalVec17_9, splitEvalVec17_10, splitEvalVec17_11, splitEvalVec17_12, splitEvalVec17_13,
-      splitEvalVec17_14, splitEvalVec17_15, splitEvalVec17_16,
-      rectVelVec, h0, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10]
+      splitEvalVec17_9, splitEvalVec17_10, splitEvalVec17_13,
+      
+      rectVelVec, h0, h1, h2, h3, h4, h7]
     push_cast
     field_simp [hd0]
     ring
@@ -3575,8 +3575,8 @@ theorem rect_ad_zero_of_first_jet {u : ℝ} (hu : u ∈ Ioo (0 : ℝ) 1)
     rw [hpot1]
     simp only [jetRecipDeriv, jetRecip, jetRecipIdx,
       jetPos1, jetPos2, jetVel1, jetVel2,
-      map_add, map_sub, map_mul, map_neg, map_pow, map_zero, map_one, map_ofNat,
-      MvPolynomial.eval₂Hom_X', MvPolynomial.eval₂Hom_C, Complex.ofRealHom_eq_coe,
+      map_add, map_sub, map_mul, map_neg, map_pow, map_zero, 
+      MvPolynomial.eval₂Hom_X', 
       Fin.isValue, splitEvalVec17_0, splitEvalVec17_1, splitEvalVec17_2, splitEvalVec17_3,
       splitEvalVec17_4, splitEvalVec17_5, splitEvalVec17_6, splitEvalVec17_7, splitEvalVec17_8,
       splitEvalVec17_9, splitEvalVec17_10, splitEvalVec17_11, splitEvalVec17_12, splitEvalVec17_13,
@@ -3699,7 +3699,7 @@ private lemma scaledSeries_coeff_mul
   rw [← hchoose, ← hs_pow, ← hM_pow]
   field_simp [hfi, hfki, hchoose_ne, hM1, hM2]
 
-private def RectFlowInvariants {R : Type*} [CommRing R] (dsq u : R) (n : ℕ)
+private def RectFlowInvariants {R : Type*} [CommRing R] (_dsq _u : R) (n : ℕ)
     (st : RectFlowState R) : Prop :=
   (∀ m < 17, (rectGetRow st.g m).length = n + 1) ∧
   st.om.length = n + 1 ∧
@@ -4240,23 +4240,23 @@ theorem aeval_jetPotDeriv_unitRect_ad_zero
     dsimp only [γ]
     rw [hser_coeff _ 1 _ (Nat.zero_le K), hg0 m.val m.2]
     fin_cases m <;> dsimp only [Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk]
-    · rw [rectVelShift_fin0, splitEvalVec17_0, hs0]; dsimp only [Nat.mul_zero, zero_add, Nat.factorial_zero, Nat.cast_one, one_mul, pow_zero, pow_one, rectFlowInit, rectGetRow, rectGetAt, M0, sL]; push_cast; field_simp [hu0, hx0, hd0, hM0]; try ring
-    · rw [rectVelShift_fin1, splitEvalVec17_1, hs1]; dsimp only [Nat.mul_zero, zero_add, Nat.factorial_zero, Nat.cast_one, one_mul, pow_zero, pow_one, rectFlowInit, rectGetRow, rectGetAt, M0, sL]; push_cast; field_simp [hu0, hx0, hd0, hM0]; try ring
-    · rw [rectVelShift_fin2, splitEvalVec17_2, hs2]; dsimp only [Nat.mul_zero, zero_add, Nat.factorial_zero, Nat.cast_one, one_mul, pow_zero, pow_one, rectFlowInit, rectGetRow, rectGetAt, M0, sL]; push_cast; field_simp [hu0, hx0, hd0, hM0]; try ring
+    · rw [rectVelShift_fin0, splitEvalVec17_0, hs0]; dsimp only [Nat.mul_zero, zero_add, Nat.factorial_zero, Nat.cast_one, one_mul, pow_zero, pow_one, rectFlowInit, rectGetRow, rectGetAt, M0, sL]; push_cast; field_simp [hu0, hx0, hd0, hM0]
+    · rw [rectVelShift_fin1, splitEvalVec17_1, hs1]; dsimp only [Nat.mul_zero, zero_add, Nat.factorial_zero, Nat.cast_one, one_mul, pow_zero, pow_one, rectFlowInit, rectGetRow, rectGetAt, M0, sL]; push_cast; field_simp [hu0, hx0, hd0, hM0]
+    · rw [rectVelShift_fin2, splitEvalVec17_2, hs2]; dsimp only [Nat.mul_zero, zero_add, Nat.factorial_zero, Nat.cast_one, one_mul, pow_zero, pow_one, rectFlowInit, rectGetRow, rectGetAt, M0, sL]; push_cast; field_simp [hu0, hx0, hd0, hM0]
     · rw [rectVelShift_fin3, splitEvalVec17_3, hs3]; dsimp only [Nat.mul_zero, zero_add, Nat.factorial_zero, Nat.cast_one, one_mul, pow_zero, pow_one, rectFlowInit, rectGetRow, rectGetAt, M0, sL]; simp
-    · rw [rectVelShift_fin4, splitEvalVec17_4, hs4]; dsimp only [Nat.mul_zero, zero_add, Nat.factorial_zero, Nat.cast_one, one_mul, pow_zero, pow_one, rectFlowInit, rectGetRow, rectGetAt, M0, sL]; push_cast; field_simp [hu0, hx0, hd0, hM0]; try ring
+    · rw [rectVelShift_fin4, splitEvalVec17_4, hs4]; dsimp only [Nat.mul_zero, zero_add, Nat.factorial_zero, Nat.cast_one, one_mul, pow_zero, pow_one, rectFlowInit, rectGetRow, rectGetAt, M0, sL]; push_cast; field_simp [hu0, hx0, hd0, hM0]
     · rw [rectVelShift_fin5, splitEvalVec17_5]; dsimp only [Fin.isValue, Nat.mul_zero, zero_add, Nat.factorial_zero, Nat.cast_one, one_mul, pow_one, rectFlowInit, rectGetRow, rectGetAt, rectVelVec, M0, sL]; push_cast; field_simp [hu0, hx0, hd0, hM0]; try ring
-    · rw [rectVelShift_fin6, splitEvalVec17_6]; dsimp only [Fin.isValue, Nat.mul_zero, zero_add, Nat.factorial_zero, Nat.cast_one, one_mul, pow_one, rectFlowInit, rectGetRow, rectGetAt, rectVelVec, M0, sL]; push_cast; field_simp [hu0, hx0, hd0, hM0]; try ring
+    · rw [rectVelShift_fin6, splitEvalVec17_6]; dsimp only [Fin.isValue, Nat.mul_zero, zero_add, Nat.factorial_zero, Nat.cast_one, one_mul, pow_one, rectFlowInit, rectGetRow, rectGetAt, rectVelVec, M0, sL]; push_cast; field_simp [hu0, hx0, hd0, hM0]
     · rw [rectVelShift_fin7, splitEvalVec17_7]; dsimp only [Fin.isValue, Nat.mul_zero, zero_add, Nat.factorial_zero, Nat.cast_one, one_mul, pow_one, rectFlowInit, rectGetRow, rectGetAt, rectVelVec, M0, sL]; push_cast; field_simp [hu0, hx0, hd0, hM0]; try ring
     · rw [rectVelShift_fin8, splitEvalVec17_8]; dsimp only [Fin.isValue, Nat.mul_zero, zero_add, Nat.factorial_zero, Nat.cast_one, one_mul, pow_one, rectFlowInit, rectGetRow, rectGetAt, rectVelVec, M0, sL]; push_cast; field_simp [hu0, hx0, hd0, hM0]; try ring
-    · rw [rectVelShift_fin9, splitEvalVec17_9]; dsimp only [Fin.isValue, Nat.mul_zero, zero_add, Nat.factorial_zero, Nat.cast_one, one_mul, pow_one, rectFlowInit, rectGetRow, rectGetAt, rectVelVec, M0, sL]; push_cast; field_simp [hu0, hx0, hd0, hM0]; try ring
+    · rw [rectVelShift_fin9, splitEvalVec17_9]; dsimp only [Fin.isValue, Nat.mul_zero, zero_add, Nat.factorial_zero, Nat.cast_one, one_mul, pow_one, rectFlowInit, rectGetRow, rectGetAt, rectVelVec, M0, sL]; push_cast; field_simp [hu0, hx0, hd0, hM0]
     · rw [rectVelShift_fin10, splitEvalVec17_10]; dsimp only [Fin.isValue, Nat.mul_zero, zero_add, Nat.factorial_zero, Nat.cast_one, one_mul, pow_one, rectFlowInit, rectGetRow, rectGetAt, rectVelVec, M0, sL]; push_cast; field_simp [hu0, hx0, hd0, hM0]; try ring
-    · rw [rectVelShift_fin11, splitEvalVec17_11, hs5]; dsimp only [Nat.mul_zero, zero_add, Nat.factorial_zero, Nat.cast_one, one_mul, pow_zero, pow_one, rectFlowInit, rectGetRow, rectGetAt, M0, sL]; push_cast; field_simp [hu0, hx0, hd0, hM0]; try ring
-    · rw [rectVelShift_fin12, splitEvalVec17_12, hs6]; dsimp only [Nat.mul_zero, zero_add, Nat.factorial_zero, Nat.cast_one, one_mul, pow_zero, pow_one, rectFlowInit, rectGetRow, rectGetAt, M0, sL]; push_cast; field_simp [hu0, hx0, hd0, hM0]; try ring
-    · rw [rectVelShift_fin13, splitEvalVec17_13, hs7]; dsimp only [Nat.mul_zero, zero_add, Nat.factorial_zero, Nat.cast_one, one_mul, pow_zero, pow_one, rectFlowInit, rectGetRow, rectGetAt, M0, sL]; push_cast; field_simp [hu0, hx0, hd0, hM0]; try ring
-    · rw [rectVelShift_fin14, splitEvalVec17_14, hs8]; dsimp only [Nat.mul_zero, zero_add, Nat.factorial_zero, Nat.cast_one, one_mul, pow_zero, pow_one, rectFlowInit, rectGetRow, rectGetAt, M0, sL]; push_cast; field_simp [hu0, hx0, hd0, hM0]; try ring
-    · rw [rectVelShift_fin15, splitEvalVec17_15, hs9]; dsimp only [Nat.mul_zero, zero_add, Nat.factorial_zero, Nat.cast_one, one_mul, pow_zero, pow_one, rectFlowInit, rectGetRow, rectGetAt, M0, sL]; push_cast; field_simp [hu0, hx0, hd0, hM0]; try ring
-    · rw [rectVelShift_fin16, splitEvalVec17_16, hs10]; dsimp only [Nat.mul_zero, zero_add, Nat.factorial_zero, Nat.cast_one, one_mul, pow_zero, pow_one, rectFlowInit, rectGetRow, rectGetAt, M0, sL]; push_cast; field_simp [hu0, hx0, hd0, hM0]; try ring
+    · rw [rectVelShift_fin11, splitEvalVec17_11, hs5]; dsimp only [Nat.mul_zero, zero_add, Nat.factorial_zero, Nat.cast_one, one_mul, pow_zero, pow_one, rectFlowInit, rectGetRow, rectGetAt, M0, sL]; push_cast; field_simp [hu0, hx0, hd0, hM0]
+    · rw [rectVelShift_fin12, splitEvalVec17_12, hs6]; dsimp only [Nat.mul_zero, zero_add, Nat.factorial_zero, Nat.cast_one, one_mul, pow_zero, pow_one, rectFlowInit, rectGetRow, rectGetAt, M0, sL]; push_cast; field_simp [hu0, hx0, hd0, hM0]
+    · rw [rectVelShift_fin13, splitEvalVec17_13, hs7]; dsimp only [Nat.mul_zero, zero_add, Nat.factorial_zero, Nat.cast_one, one_mul, pow_zero, pow_one, rectFlowInit, rectGetRow, rectGetAt, M0, sL]; push_cast; field_simp [hu0, hx0, hd0, hM0]
+    · rw [rectVelShift_fin14, splitEvalVec17_14, hs8]; dsimp only [Nat.mul_zero, zero_add, Nat.factorial_zero, Nat.cast_one, one_mul, pow_zero, pow_one, rectFlowInit, rectGetRow, rectGetAt, M0, sL]; push_cast; field_simp [hu0, hx0, hd0, hM0]
+    · rw [rectVelShift_fin15, splitEvalVec17_15, hs9]; dsimp only [Nat.mul_zero, zero_add, Nat.factorial_zero, Nat.cast_one, one_mul, pow_zero, pow_one, rectFlowInit, rectGetRow, rectGetAt, M0, sL]; push_cast; field_simp [hu0, hx0, hd0, hM0]
+    · rw [rectVelShift_fin16, splitEvalVec17_16, hs10]; dsimp only [Nat.mul_zero, zero_add, Nat.factorial_zero, Nat.cast_one, one_mul, pow_zero, pow_one, rectFlowInit, rectGetRow, rectGetAt, M0, sL]; push_cast; field_simp [hu0, hx0, hd0, hM0]
   -- Auxiliary product series matches (`om`, `r2`, `r3`):
   have hom_ser : ∀ i ≤ K, (γ 13 * γ 6).coeff i = (ser 1 2 st.om).coeff i := by
     intro i hi

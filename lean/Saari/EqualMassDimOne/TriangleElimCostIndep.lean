@@ -2,7 +2,7 @@ import Saari.EqualMassDimOne.TriangleElimIndepLink
 import Saari.EqualMassDimOne.TriangleElimSer
 
 /-!
-# Equal-Mass, item 3: the independent elimination link from truncated-series
+# Equal-Mass, dimension one: the independent elimination link from truncated-series
 determinant checks
 
 Same statement as `indepElimLink_of_checks`, with the 24 reduced determinants certified by the

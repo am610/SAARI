@@ -1329,7 +1329,7 @@ theorem rect_linear_velocity_reduction {u : ℝ} (hu : u ∈ Ioo (0 : ℝ) 1)
   exact ⟨(mul_eq_zero.mp ha_mul).resolve_left hdet_c,
          (mul_eq_zero.mp hd_mul).resolve_left hdet_c⟩
 
-/-- Fifth-derivative branch split over `ℂ` (`saari_equal_mass.tex` L3012 & L3268):
+/-- Fifth-derivative branch split over `ℂ` (`saari_equal_mass.tex`):
 At `a = d = 0`, `36 p q (b / y³ + c / x³) = 0` forces one of the three velocity branches
 `p = 0`, `q = 0`, or `(1 - u²)³ b + (2 u)³ c = 0`. -/
 theorem rect_fifth_deriv_branch_split {u : ℝ} (hu : u ∈ Ioo (0 : ℝ) 1)

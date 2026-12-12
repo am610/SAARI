@@ -2,7 +2,7 @@ import Saari.EqualMassDimOne.TriangleElimIndepData
 import Saari.EqualMassDimOne.TriangleNoDimOneCondCore
 
 /-!
-# Equal-Mass, item 3: the independent elimination link from its kernel checks
+# Equal-Mass, dimension one: the independent elimination link from its kernel checks
 
 `indepElimLink_of_checks`: `IndepFVanish K → IndepElimLink K`, given the heavy kernel checks
 (`prof.heavyI ix j`, `j = 3, 4, 5`) and the packed determinant checks at the 12 roots modulo `389`
@@ -55,6 +55,7 @@ def IndepFVanish : Prop :=
 
 variable {K}
 
+omit [CharZero K] in
 lemma indep_cRatio_aux (R0 c : K) (hR0 : R0 ≠ 0) (hne : c ≠ 0) :
     (1 + R0 / c) / (R0 / c) = (R0 + c) / R0 := by
   field_simp

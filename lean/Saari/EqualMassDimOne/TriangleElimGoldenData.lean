@@ -1,7 +1,7 @@
 import Saari.EqualMassDimOne.TriangleElimProf
 
 /-!
-# Equal-Mass, item 3: golden profile data for the elimination pipeline (generated)
+# Equal-Mass, dimension one: golden profile data for the elimination pipeline (data from external computer algebra, checked by the kernel)
 -/
 
 namespace Saari.EqualMass

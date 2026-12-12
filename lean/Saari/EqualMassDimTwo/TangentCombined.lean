@@ -2,9 +2,9 @@ import Saari.EqualMassDimTwo.TangentFlowBox
 import Saari.EqualMassDimTwo.Graphs
 
 /-!
-# Equal-Mass (`no_dim_two`, D2.6): no complementary pole on a tangential divisor (`0 sorry`)
+# Equal-Mass (`no_dim_two`): no complementary pole on a tangential divisor (`0 sorry`)
 
-`saari_equal_mass.tex` Section 4.6 (lines 862-870, 906-912) combined with the census of Section 4.11,
+`saari_equal_mass.tex` Section 4.6 (`sec:d2-forced-tangency`) combined with the census of Section 4.11,
 for a finite-shape tangential divisor in a flow box `FB : TangentFlowBox C F X`.
 
 * `no_pole_of_others_regular`: if the four reciprocals outside a complementary pair are regular along
@@ -108,7 +108,7 @@ section Main
 variable {C L F : Type*} [Field C] [Field L] [Field F] [Algebra C L] [Algebra C F]
 variable {X : Derivation C L L}
 
-/-- **Regular partial potential** (Section 4.6, lines 864-869). If the potential is constant and the
+/-- **Regular partial potential** (Section 4.6, `sec:d2-forced-tangency`). If the potential is constant and the
 four reciprocals outside the complementary pair `{e, ē}` are regular along the divisor, then
 `1/r_e + 1/r_ē` is regular: one zero, or two complementary zeros, give no pole of any `C_j`. -/
 theorem no_pole_of_others_regular (FB : TangentFlowBox C F X) (r : Fin 6 → L) (U : C)

@@ -876,15 +876,18 @@ theorem triJet_hWmk (hN : N.IsNontrueTriangle) (k : ℕ) (hk : 3 ≤ k) :
 
 /-! ## The order-one Newton relations -/
 
+omit [CharZero K] in
 omit [Algebra ℂ K] in
 lemma rCubed_zero (r : ℕ → K) : rCubed r 0 = (r 0)^3 := by
   show cauchySeq (cauchySeq r r) r 0 = (r 0)^3
   simp only [cauchySeq, finSum, pow_succ]
   ring
 
+omit [CharZero K] in
 omit [Algebra ℂ K] in
 lemma cauchySeq_zero_eq (a b : ℕ → K) : cauchySeq a b 0 = a 0 * b 0 := rfl
 
+omit [CharZero K] in
 omit [Algebra ℂ K] in
 lemma cauchySeq_eq_zero_of_first_zero (a b : ℕ → K) (ha : a 0 = 0) :
     cauchySeq a b 0 = 0 := by
@@ -1234,7 +1237,7 @@ theorem triInitOf_dY_two : (triInitOf N).dY 2 = N.ntY3 := by
   ring
 
 /-- The model's interior potential offset is the march offset. -/
-theorem offset_eq (hN : N.IsNontrueTriangle) (e : Fin 3) :
+theorem offset_eq (_hN : N.IsNontrueTriangle) (e : Fin 3) :
     trianglePotentialOffset N (cycEdge e) = mOffset (triInitOf N) (mX N) (mY N) e := by
   have hpd : ∀ i j : Fin 3, ∀ m : ℕ,
       (N.qP j.castSucc - N.qP i.castSucc).coeff (m:ℤ) = mX N j m - mX N i m := by
@@ -1319,7 +1322,7 @@ theorem triJet_hpotential1 (hN : N.IsNontrueTriangle) :
   linear_combination h
 
 /-- The Cramer determinant of the model is the march initial determinant. -/
-theorem triJet_hdet (hN : N.IsNontrueTriangle)
+theorem triJet_hdet (_hN : N.IsNontrueTriangle)
     (hdet : triangleInitialDet (N.ntZ1^3) (N.ntZ2^3) (N.ntZ3^3) N.ntY1 N.ntY2 ≠ 0) :
     triangleInitialDet ((triInitOf N).z1^3) ((triInitOf N).z2^3) ((triInitOf N).z3^3)
       ((triInitOf N).dY 0) ((triInitOf N).dY 1) ≠ 0 := by
@@ -1399,7 +1402,7 @@ theorem triJet_hpot (hN : N.IsNontrueTriangle) (m : ℕ) (hm : 0 < m) :
   exact h
 
 /-- The order-two plus column is centered. -/
-theorem triJet_hX2c (hN : N.IsNontrueTriangle) : (∑ i, mX N i 2) = 0 := by
+theorem triJet_hX2c (_hN : N.IsNontrueTriangle) : (∑ i, mX N i 2) = 0 := by
   have h := congrArg (fun f : LaurentSeries K => f.coeff (2:ℤ)) N.sum_qP_eq_zero
   rw [Fin.sum_univ_four] at h
   simp only [HahnSeries.coeff_add, HahnSeries.coeff_zero] at h

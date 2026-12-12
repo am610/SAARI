@@ -1,22 +1,22 @@
 import Saari.EqualMassDimTwo.TangentInfiniteCompl
 
 /-!
-# Equal-Mass (`no_dim_two`, D2.6): four maximal poles with adjacent zeros (`0 sorry`)
+# Equal-Mass (`no_dim_two`): four maximal poles with adjacent zeros (`0 sorry`)
 
-`saari_equal_mass.tex` Section 4.8 (lines 1068-1188), at the level of the leading flow-box
+`saari_equal_mass.tex` Section 4.8 (`sec:d2-tangent-four-adjacent`), at the level of the leading flow-box
 coefficients.  Notation of the TeX: `h, k` the leading large relative components of the two vanishing
 edges `12, 13` in the rescaled system, `B = β²` their common divided squared length, `B/h`, `B/k` the
 divided small components, `(x, y)` the rescaled position of body four relative to body one,
 `T = h k`, `j = δ - r`.  The four leading pole squares are `adjSq = (-hk, xy, (x-h)y, x(y-k))` and the
 leading inertia equation is `3xy - hy - kx - hk = 0`, i.e. `(3x-h)(3y-k) = 4hk`.
 
-* `adjacent_critical_inf` (`δ = r`, lines 1101-1112; the critical-order exclusion of Section 4.5,
-  lines 645-669): `(B/h)'' = k B^{-3/2}`, `(B/k)'' = -h B^{-3/2}` with affine `h, k` is impossible.
+* `adjacent_critical_inf` (`δ = r`, Section `sec:d2-tangent-four-adjacent`; the critical-order exclusion of Section 4.5,
+  `sec:d2-tangent-adjacent`): `(B/h)'' = k B^{-3/2}`, `(B/k)'' = -h B^{-3/2}` with affine `h, k` is impossible.
   (Proved without the "simple root" comparison: the identities `3 T B' = 4 T' B`,
   `3 T³ B^{-3/2} = W₀ T' B` give `3 T T'' + T'² = 0`, hence `T' = 0` and `W₀ = 0`.)
-* `four_pole_adj_small` (`0 < j < s`, lines 1127-1131): `4 T' B = 3 T B'` makes `h, k, B, x, y`
+* `four_pole_adj_small` (`0 < j < s`, Section `sec:d2-tangent-four-adjacent`): `4 T' B = 3 T B'` makes `h, k, B, x, y`
   constant.
-* `four_pole_adj_large` (`j ≥ s`, lines 1133-1188): the order-`s` comparison
+* `four_pole_adj_large` (`j ≥ s`, Section `sec:d2-tangent-four-adjacent`): the order-`s` comparison
   `-2 (U β³)''' = λ (4 T' β⁻³ - 3 T β⁻⁵ B')` and the order-`s+n` comparison `hY`.
 -/
 
@@ -31,7 +31,7 @@ noncomputable section
 
 attribute [local instance] Classical.propDecidable
 
-/-- The four leading pole squares `-hk, xy, (x-h)y, x(y-k)` (Section 4.8, line 1126). -/
+/-- The four leading pole squares `-hk, xy, (x-h)y, x(y-k)` (Section 4.8, `sec:d2-tangent-four-adjacent`). -/
 def adjSq (h k x y : F) : Fin 4 → F := ![-(h * k), x * y, (x - h) * y, x * (y - k)]
 
 omit [CharZero C] in
@@ -111,6 +111,7 @@ private lemma adjacent_critical_jet (D : Derivation C F F) {h h1 k k1 B B1 B2 E 
     have hh10 := (mul_eq_zero.mp this).resolve_right hk0
     exact hW (by rw [h0, hh10]; ring)
 
+omit [CharZero C] in
 /-- product relations of a pair `h`, `p = B/h`. -/
 private lemma pair_second (D : Derivation C F F) {h p B R : F} (hpB : h * p = B)
     (hh : D (D h) = 0) (hp : D (D p) = R) :
@@ -122,7 +123,7 @@ private lemma pair_second (D : Derivation C F F) {h p B R : F} (hpB : h * p = B)
     simp only [smul_eq_mul]; ring
   linear_combination h ^ 2 * e2 - 2 * h * D h * e1 + 2 * D h ^ 2 * hpB
 
-/-- **Section 4.8 at the critical order `δ = r`** (lines 1101-1112; Section 4.5, lines 645-669).
+/-- **Section 4.8 at the critical order `δ = r`** (Section `sec:d2-tangent-four-adjacent`; Section 4.5, `sec:d2-tangent-adjacent`).
 The divided small components satisfy `(B/h)'' = k B^{-3/2}`, `(B/k)'' = -h B^{-3/2}` (`β⁻³` is the
 signed branch of `B^{-3/2}`) and `h, k` are affine: impossible, for proportional factors (including
 two constants) by the opposite force signs, and for nonproportional ones by differentiating the
@@ -165,7 +166,7 @@ private lemma d_eq_zero_of_triple (D : Derivation C F F) {x h : F} (h1 : D (x + 
   exact (mul_eq_zero.mp this).resolve_left h3
 
 /-- If `h, k` are constant, the inertia equation makes `x, y` constant, hence all ratios of the
-four leading pole squares (Section 4.8, lines 1129-1131). -/
+four leading pole squares (Section 4.8, `sec:d2-tangent-four-adjacent`). -/
 theorem adj_ratios_const_of_const (D : Derivation C F F) {h k x y : F} (hh0 : h ≠ 0) (hk0 : k ≠ 0)
     (dh : D h = 0) (dk : D k = 0) (hx : D (D x) = 0) (hy : D (D y) = 0)
     (hin : 3 * x * y - h * y - k * x - h * k = 0) (i j : Fin 4) :
@@ -260,7 +261,7 @@ private lemma affine_mul_jets (D : Derivation C F F) {f g : F} (hf : D (D f) = 0
     ring
   · simp only [D.leibniz, map_add, hf, hg, smul_eq_mul, mul_zero, add_zero]
 
-/-- **Section 4.8, `0 < j < s`** (lines 1127-1131). The four limiting components are affine, the
+/-- **Section 4.8, `0 < j < s`** (Section `sec:d2-tangent-four-adjacent`). The four limiting components are affine, the
 leading comparison is `4 T' B = 3 T B'` (`B³ ∝ T⁴`), `x, y` are affine with the inertia equation:
 then `h, k, B, x, y` are constant and no ratio of the leading pole squares varies. -/
 theorem four_pole_adj_small (D : Derivation C F F) {h k β x y : F} (hh0 : h ≠ 0) (hk0 : k ≠ 0)
@@ -319,7 +320,7 @@ private lemma quad_jet (D : Derivation C F F) {T T1 T2 B B1 B2 u l : F}
   exact pow_eq_zero_iff three_ne_zero |>.mp
     ((mul_eq_zero.mp this).resolve_left (mul_ne_zero hu0 hB1))
 
-/-- **Final step of Section 4.8** (lines 1153-1188): `h` varies and is proportional to `B`
+/-- **Final step of Section 4.8** (Section `sec:d2-tangent-four-adjacent`): `h` varies and is proportional to `B`
 (`B/h` constant), `k` is constant. Either `3y - k` is constant and all four leading pole squares are
 proportional to `h`, or `3x - h = c` is constant and at the point `h = -c` the squares `xy`,
 `x(y-k)` have uncancelled reciprocal poles. -/
@@ -480,7 +481,7 @@ private lemma adjSq_swap (h k x y : F) :
   funext i
   fin_cases i <;> simp <;> ring
 
-/-- **Section 4.8, `j ≥ s`** (lines 1133-1188). All four limiting divided components
+/-- **Section 4.8, `j ≥ s`** (Section `sec:d2-tangent-four-adjacent`). All four limiting divided components
 `h, k, B/h, B/k` and the rescaled position `(x, y)` of body four are affine in `ξ`, with the leading
 inertia equation; some ratio of the four leading pole squares varies; `U ≠ 0`; the order-`s`
 comparison is `-2 (U β³)''' = λ (4 T' β⁻³ - 3 T β⁻⁵ B')` (`λ = 1` if `j = s`, `λ = 0` if `j > s`);

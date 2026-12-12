@@ -8,21 +8,21 @@ obstruction theorems underlying the positive-dimension exclusions (`d = 3`, `d =
 and the exact square check across `manuscript/main.tex` and `saari_equal_mass.tex`:
 
 1. **Planar Four-Body Gram Odd-Cubic Identity & Square Obstruction (`d = 2` / `d = 1` in
-   `saari_equal_mass.tex` L874–903, L5330–5365):**
+   `saari_equal_mass.tex`):**
    - Exact Klein-four invariance and odd-cubic decomposition
      `planarGramDet σ₁ σ₂ σ₃ e₁ e₂ e₃ = planarGramEven(...) + (1/8) e₁ e₂ e₃`.
    - Exact vanishing `planarGramDet_of_complex_eq_zero` for all planar configurations `z : Fin 4 → ℂ`.
    - Algebraic square obstruction: on any partial-potential fiber `rⱼ + bⱼ = sⱼ`, `rⱼ bⱼ = sⱼ / Cⱼ`,
      planarity forces `∏ⱼ sⱼ(sⱼ - 4/Cⱼ) = (8 * P / (s₁ s₂ s₃))²` to be an explicit rational square.
 2. **Exact Square Central Configuration, 4th-Derivative `HasDerivAt` Bridge, Trajectory Rigidity,
-   and Stretching False Lead (`manuscript/main.tex` L246–280 `sec:square`, `verification/square_pilot.py`):**
+   and Stretching False Lead (`manuscript/main.tex` Section `sec:square` `sec:square`, `verification/square_pilot.py`):**
    - Unit-mass square `±1, ±i` satisfies `Fᵢ = -λ qᵢ` with `λ = (1 + 2√2)/4`.
    - Genuine `HasDerivAt` connection `2 U' = squareI3` and `2 U'' = squareI4`, exact sum-of-squares
      decomposition `I⁽⁴⁾ + λ I'' = 6 a² + 3√2 (b + c)² + (2 + 8√2)(p² + q²)` at `d = -a`, full
      trajectory rigidity (`constant_inertia_through_square_is_relative_equilibrium`) for any square
      of any size/orientation/mass, and the hyperbolic stretching false lead (`I⁽⁴⁾ = 6 λ > 0`).
 3. **Symplectic 2D Isotropicity & 7-Point Circular-Plane Double-Cover Equal-Mass Forcing
-   (`d = 2`, `manuscript/main.tex` L2690–2692 & L4076–4163 `sec:surface-forces-equal-masses`):**
+   (`d = 2`, `manuscript/main.tex` Sections `sec:affine-dependence`, `sec:surface-forces-equal-masses` `sec:surface-forces-equal-masses`):**
    - Any alternating bilinear form on a 2D vector space with a nonzero kernel vector vanishes
      identically (proving isotropicity of any two-dimensional orbit surface tangent to `v_H`).
    - Exact `m`-weighted inner product formula on mass-centered subset indicators `e_S`,
@@ -30,8 +30,8 @@ and the exact square check across `manuscript/main.tex` and `saari_equal_mass.te
      orthogonality equations `m₁ m₄ = m₂ m₃`, `m₁ m₃ = m₂ m₄`, `m₁ m₂ = m₃ m₄`, the `xor`-coloring
      disconnection proof, and the full 14-vertex 7-point reduction (`seven_point_divisor_forces_equal_masses`).
 4. **Equal-Mass Curve (`d = 1`) 4th-Order Sign Contradiction & Finite-Triangle Leading Profiles
-   (`manuscript/main.tex` L27366–27472 `sec:equal-mass-no-orbit-curve`,
-   `saari_equal_mass.tex` L4280–4410):**
+   (`manuscript/main.tex` Section `sec:equal-mass-no-orbit-curve` `sec:equal-mass-no-orbit-curve`,
+   `saari_equal_mass.tex`):**
    - Automatic `b_* < r_*` deduction from coincident-center indices and exact sign contradiction
      `r₄ > 0` vs `r₄ < 0` for all `θ ∈ (3/4, 1)`.
    - Exact clearing identities `-q²(q⁶ + 8 q³ s² + 9 s⁴)` and `q(q³ + 8 s²)` for centered triples
@@ -72,7 +72,7 @@ def planarGramEven {K : Type*} [Field K] (σ₁ σ₂ σ₃ E₁ E₂ E₃ : K) 
     2 * σ₁ * σ₂ * σ₃) / 16
 
 /-- Double transpositions in the Klein four-group negate two of `(e₁, e₂, e₃)` and leave
-`planarGramDet` strictly invariant (`saari_equal_mass.tex` L883–886, L5356–5361). -/
+`planarGramDet` strictly invariant (`saari_equal_mass.tex`). -/
 theorem planarGramDet_klein_four {K : Type*} [Field K] [CharZero K]
     (σ₁ σ₂ σ₃ e₁ e₂ e₃ : K) :
     planarGramDet σ₁ σ₂ σ₃ e₁ (-e₂) (-e₃) = planarGramDet σ₁ σ₂ σ₃ e₁ e₂ e₃ ∧
@@ -80,7 +80,7 @@ theorem planarGramDet_klein_four {K : Type*} [Field K] [CharZero K]
     planarGramDet σ₁ σ₂ σ₃ (-e₁) (-e₂) e₃ = planarGramDet σ₁ σ₂ σ₃ e₁ e₂ e₃ := by
   refine ⟨?_, ?_, ?_⟩ <;> (unfold planarGramDet; ring)
 
-/-- Exact odd-cubic decomposition (`saari_equal_mass.tex` L5359–5365):
+/-- Exact odd-cubic decomposition (`saari_equal_mass.tex`):
 `planarGramDet σ₁ σ₂ σ₃ e₁ e₂ e₃ = planarGramEven σ₁ σ₂ σ₃ (e₁²) (e₂²) (e₃²) + (1/8) e₁ e₂ e₃`. -/
 theorem planarGramDet_decomp {K : Type*} [Field K] [CharZero K]
     (σ₁ σ₂ σ₃ e₁ e₂ e₃ : K) :
@@ -104,7 +104,7 @@ theorem planarGramDet_of_complex_eq_zero (z : Fin 4 → ℂ) :
   simp only [Complex.sub_re, Complex.sub_im]
   ring
 
-/-- **Planar Gram Square Obstruction (`saari_equal_mass.tex` L883–896 & L5349–5365):**
+/-- **Planar Gram Square Obstruction (`saari_equal_mass.tex`):**
 Whenever complementary distance pairs `(rⱼ, bⱼ)` satisfy `rⱼ + bⱼ = sⱼ`, `rⱼ * bⱼ = sⱼ / Cⱼ`,
 and `s₁, s₂, s₃ ≠ 0`, vanishing of `planarGramDet` forces `∏_{j=1}^3 sⱼ (sⱼ - 4 / Cⱼ)` to be an
 explicit rational square in `(s₁, s₂, s₃, C₁⁻¹, C₂⁻¹, C₃⁻¹)`. -/
@@ -182,7 +182,7 @@ lemma squareLambda_pos : 0 < squareLambda := by
   positivity
 
 /-- General centered planar velocity assignment `vᵢ = A qᵢ + εᵢ w` at the square
-(`manuscript/main.tex` L240–246). -/
+(`manuscript/main.tex` Section "The derivative test"). -/
 def squareVel (a b c d p q : ℝ) : Fin 4 → ℂ :=
   ![⟨a + p, c + q⟩, ⟨-a + p, -c + q⟩, ⟨b - p, d - q⟩, ⟨-b - p, -d - q⟩]
 
@@ -210,7 +210,7 @@ private lemma inv_sqrt2_cube : (1 : ℝ) / (Real.sqrt 2) ^ 3 = Real.sqrt 2 / 4 :
   field_simp [hs2]
   linarith [hsq]
 
-/-- **Square Central Configuration Theorem (`manuscript/main.tex` L237–239):**
+/-- **Square Central Configuration Theorem (`manuscript/main.tex` Section "The derivative test"):**
 At `squareConfig = (1, -1, i, -i)` with unit masses and `G = 1`, every body satisfies
 `newtonianAccelC 1 (fun _ => 1) squareConfig i = -λ * squareConfig i` with `λ = (1 + 2√2)/4`. -/
 theorem square_central_configuration (i : Fin 4) :
@@ -272,7 +272,7 @@ theorem square_central_configuration (i : Fin 4) :
     apply Complex.ext <;> (simp; try ring)
 
 /-- First four derivatives `I', I'', I''', I⁽⁴⁾` of `I(t)` at the unit-mass square in terms of
-`(a, b, c, d, p, q)` (`manuscript/main.tex` L248–257, `verification/square_pilot.py`). -/
+`(a, b, c, d, p, q)` (`manuscript/main.tex` Section `sec:square`, `verification/square_pilot.py`). -/
 def squareI1 (a _ _ d _ _ : ℝ) : ℝ :=
   4 * (a + d)
 
@@ -332,7 +332,7 @@ theorem squareI1_I2_eq_mechanical (a b c d p q : ℝ) :
     unfold squareI2
     linarith
 
-/-- **Exact Sum-of-Squares Decomposition at the Square (`manuscript/main.tex` L250–253):**
+/-- **Exact Sum-of-Squares Decomposition at the Square (`manuscript/main.tex` Section `sec:square`):**
 Setting `d = -a` (from `I' = 0`), `I''' = 0` and
 `I⁽⁴⁾ + λ I'' = 6 a² + 3√2 (b + c)² + (2 + 8√2)(p² + q²)`. -/
 theorem square_fourth_plus_lambda_second_sos (a b c p q : ℝ) :
@@ -355,7 +355,7 @@ theorem square_fourth_plus_lambda_second_sos (a b c p q : ℝ) :
       _ = 6 * a ^ 2 + 3 * Real.sqrt 2 * (b + c) ^ 2 +
             (2 + 8 * Real.sqrt 2) * (p ^ 2 + q ^ 2) := by rw [hsq]; ring
 
-/-- **4th-Order Velocity Rigidity at the Square (`manuscript/main.tex` L254–258):**
+/-- **4th-Order Velocity Rigidity at the Square (`manuscript/main.tex` Section `sec:square`):**
 A centered velocity at the unit-mass square satisfies `I' = I'' = I⁽⁴⁾ = 0` if and only if
 `a = d = p = q = 0`, `c = -b`, and `b² = λ` (pure rigid rotation at angular speed `±√λ`). -/
 theorem square_jet_rigidity (a b c d p q : ℝ) :
@@ -400,7 +400,7 @@ theorem square_jet_rigidity (a b c d p q : ℝ) :
     rw [h2] at hsos
     exact ⟨h1, h2, by linarith⟩
 
-/-- **Stretching Square Counterexample (`manuscript/main.tex` L274–279):**
+/-- **Stretching Square Counterexample (`manuscript/main.tex` Section `sec:square`):**
 At `A = √λ diag(1, -1)` and `w = 0`, `I' = I'' = I''' = 0`, yet `I⁽⁴⁾ = 6 λ > 0`. -/
 theorem square_stretching_false_lead :
     let ω := Real.sqrt squareLambda
@@ -424,7 +424,7 @@ theorem square_stretching_false_lead :
   exact ⟨h1, h2, h3, h4, by rw [h4]; exact mul_pos (by norm_num) squareLambda_pos⟩
 
 /-- Every centered planar velocity `w : Fin 4 → ℂ` (`centerOfMassC 1 w = 0`) has the exact form
-`squareVel a b c d p q` (`manuscript/main.tex` L250–257). -/
+`squareVel a b c d p q` (`manuscript/main.tex` Section `sec:square`). -/
 theorem squareVel_surjective {w : Fin 4 → ℂ}
     (hw : centerOfMassC (fun _ => (1 : ℝ)) w = 0) :
     ∃ a b c d p q : ℝ, w = squareVel a b c d p q := by
@@ -453,7 +453,7 @@ private lemma inv_sqrt2_fifth : (1 : ℝ) / (Real.sqrt 2) ^ 5 = Real.sqrt 2 / 8 
 
 /-- **Genuine Calculus Bridge (`I''' = 2 U'`, `I⁽⁴⁾ = 2 U''` at the Square):**
 `squareI3` and `squareI4` coincide identically with `2 * potentialDeriv1C` and
-`2 * potentialDeriv2C` (`manuscript/main.tex` L225, L259–264). -/
+`2 * potentialDeriv2C` (`manuscript/main.tex` Sections "The derivative test", `sec:square`). -/
 theorem squareI3_I4_eq_mechanical (a b c d p q : ℝ) :
     2 * potentialDeriv1C 1 (fun _ => (1 : ℝ)) squareConfig (squareVel a b c d p q) =
       squareI3 a b c d p q ∧
@@ -512,7 +512,7 @@ theorem squareI3_I4_eq_mechanical (a b c d p q : ℝ) :
     simp
     linear_combination 2 * hs2_sq
 
-/-- **End-to-End Trajectory Rigidity Through Any Square (`manuscript/main.tex` L265–272):**
+/-- **End-to-End Trajectory Rigidity Through Any Square (`manuscript/main.tex` Section `sec:square`):**
 Any collision-free planar Newtonian solution with four identical positive masses (`G > 0`, `m₀ > 0`)
 and constant moment of inertia on `(a, b)` that passes through a square configuration (of any
 size/orientation `u ≠ 0` and any center-of-mass position) at some instant `t₀ ∈ Ioo a b` is a
@@ -772,7 +772,7 @@ theorem constant_inertia_through_square_is_relative_equilibriumC
     ring
   exact hRE_G.mp (hRE_cm.mp hRE0)
 
-/-- **Euclidean `ℝ²` End-to-End Trajectory Rigidity Through Any Square (`manuscript/main.tex` L265–272):**
+/-- **Euclidean `ℝ²` End-to-End Trajectory Rigidity Through Any Square (`manuscript/main.tex` Section `sec:square`):**
 Any collision-free planar Newtonian solution in `Plane = ℝ²` with four identical positive masses
 (`G > 0`, `m₀ > 0`) and constant moment of inertia on `(a, b)` that passes through a square
 configuration of any positive radius `r > 0`, orientation `θ`, and center-of-mass position at some
@@ -822,7 +822,7 @@ theorem constant_inertia_through_square_is_relative_equilibrium
 
 /-! ## 3. Symplectic 2D Isotropicity & Bipartite Double-Cover Equal-Mass Theorem -/
 
-/-- **2D Skew-Symmetric Radical Vanishing (`manuscript/main.tex` L2678–2680):**
+/-- **2D Skew-Symmetric Radical Vanishing (`manuscript/main.tex` Section `sec:affine-dependence`):**
 Any alternating bilinear form `ω` on a 2D `K`-vector space `Fin 2 → K` whose radical contains a
 nonzero vector `u` (`u 0 ≠ 0 ∨ u 1 ≠ 0` and `∀ v, ω u v = 0`) vanishes identically. -/
 theorem skewSymmetric_2D_eq_zero_of_kernel {K : Type*} [Field K]
@@ -866,7 +866,7 @@ theorem skewSymmetric_2D_eq_zero_of_kernel {K : Type*} [Field K]
   rw [hexpand x y, he₀₁, mul_zero]
 
 /-- Mass-centered indicator `e_S = 1_S - m(S) / M` of a label subset `S ⊆ Fin 4`
-(`manuscript/main.tex` L4107). -/
+(`manuscript/main.tex` Section `sec:surface-forces-equal-masses`). -/
 noncomputable def massCenteredInd (m : Fin 4 → ℝ) (S : Finset (Fin 4)) (i : Fin 4) : ℝ :=
   (if i ∈ S then 1 else 0) - (∑ j ∈ S, m j) / totalMass m
 
@@ -874,7 +874,7 @@ noncomputable def massCenteredInd (m : Fin 4 → ℝ) (S : Finset (Fin 4)) (i : 
 def massInner (m : Fin 4 → ℝ) (u v : Fin 4 → ℝ) : ℝ :=
   ∑ i, m i * u i * v i
 
-/-- Exact pairing formula (`manuscript/main.tex` L4115):
+/-- Exact pairing formula (`manuscript/main.tex` Section `sec:surface-forces-equal-masses`):
 `⟨e_S, e_T⟩_m = m(S ∩ T) - m(S) m(T) / M`. -/
 theorem massInner_ind_eq {m : Fin 4 → ℝ} (hM : totalMass m ≠ 0) (S T : Finset (Fin 4)) :
     massInner m (massCenteredInd m S) (massCenteredInd m T) =
@@ -906,7 +906,7 @@ theorem massInner_ind_eq {m : Fin 4 → ℝ} (hM : totalMass m ≠ 0) (S T : Fin
   field_simp [hM]
   ring
 
-/-- **Singleton Non-Orthogonality (`manuscript/main.tex` L4123–4125):**
+/-- **Singleton Non-Orthogonality (`manuscript/main.tex` Section `sec:surface-forces-equal-masses`):**
 For positive masses `mᵢ > 0`, no singleton representative `e_{i}` is `m`-orthogonal to any
 nonempty proper subset representative `e_T` (`∅ ⊂ T ⊂ Fin 4`, covering all 7 circular multi-edge
 points). -/
@@ -954,7 +954,7 @@ def doublePairSet : Fin 3 → Finset (Fin 4)
   | 1 => {0, 2}
   | 2 => {0, 3}
 
-/-- Exact double-pair `m`-orthogonality equations (`manuscript/main.tex` L4138–4140):
+/-- Exact double-pair `m`-orthogonality equations (`manuscript/main.tex` Section `sec:surface-forces-equal-masses`):
 - `⟨e_{12}, e_{13}⟩_m = 0 ↔ m₀ m₃ = m₁ m₂`
 - `⟨e_{12}, e_{14}⟩_m = 0 ↔ m₀ m₂ = m₁ m₃`
 - `⟨e_{13}, e_{14}⟩_m = 0 ↔ m₀ m₁ = m₂ m₃`. -/
@@ -999,7 +999,7 @@ planes (`x.1 ≠ y.1`) at `adj`-incident base points (`adj x.2 y.2`). -/
 def doubleCoverAdj {α : Type*} (adj : α → α → Prop) (x y : Bool × α) : Prop :=
   x.1 ≠ y.1 ∧ adj x.2 y.2
 
-/-- **Bipartite Double-Cover Disconnection Lemma (`manuscript/main.tex` L4126–4136):**
+/-- **Bipartite Double-Cover Disconnection Lemma (`manuscript/main.tex` Section `sec:surface-forces-equal-masses`):**
 If a symmetric irreflexive relation `adj` on `Fin 3` fails to hold on all three pairs, then on
 the conjugation double cover `Bool × Fin 3` no element `(b, t)` can be connected by a path of
 `doubleCoverAdj adj` edges to its conjugate `(!b, t)`. -/
@@ -1068,7 +1068,7 @@ theorem bipartite_double_cover_no_conjugate_path
   dsimp only [liftCol] at heq
   cases x.1 <;> cases col x.2 <;> simp at heq
 
-/-- **Surface Pairing Divisor Forces Equal Masses (`manuscript/main.tex` L4151–4158):**
+/-- **Surface Pairing Divisor Forces Equal Masses (`manuscript/main.tex` Section `sec:surface-forces-equal-masses`):**
 For positive masses `m : Fin 4 → ℝ`, if a nonempty conjugation-invariant subset `D ⊆ Bool × Fin 3`
 of the double-pair pairing groups is connected via `m`-orthogonal incidences across opposite
 circular planes, then `m 0 = m 1 ∧ m 1 = m 2 ∧ m 2 = m 3`. -/
@@ -1120,7 +1120,7 @@ theorem surface_divisor_forces_equal_masses {m : Fin 4 → ℝ} (hm : ∀ i, 0 <
   exact ⟨h01, h12, h23_eq⟩
 
 /-- All 7 multi-edge projective coincidence types in a circular plane (`manuscript/main.tex`
-L4115–4121): `Sum.inl i` (`i : Fin 4`) represents the 4 triple coincidences (singleton `{i}`),
+Section `sec:surface-forces-equal-masses`): `Sum.inl i` (`i : Fin 4`) represents the 4 triple coincidences (singleton `{i}`),
 and `Sum.inr p` (`p : Fin 3`) represents the 3 disjoint-pair coincidences (`doublePairSet p`). -/
 abbrev CircularMultiEdge := Fin 4 ⊕ Fin 3
 
@@ -1140,7 +1140,7 @@ lemma circularMultiEdgeSet_nonempty_proper (c : CircularMultiEdge) :
     fin_cases p <;> decide
 
 /-- **Full 7-Point (14-Vertex Double Cover) Circular Pairing Divisor Theorem
-(`manuscript/main.tex` L4123–4158):**
+(`manuscript/main.tex` Section `sec:surface-forces-equal-masses`):**
 On the 14-vertex conjugation double cover `Bool × CircularMultiEdge` of all 7 multi-edge points
 (4 singletons + 3 double-pairs), any nonempty conjugation-invariant subset `D` connected via
 `m`-orthogonal opposite-plane incidences contains no singletons (by `singleton_ind_not_orthogonal`)
@@ -1230,7 +1230,7 @@ theorem seven_point_divisor_forces_equal_masses {m : Fin 4 → ℝ} (hm : ∀ i,
 /-! ## 4. Equal-Mass Curve (`d = 1`) Sign Contradiction & Finite-Triangle Profiles -/
 
 /-- **Equal-Mass `d = 1` Coincident-Center 4th-Order Sign Contradiction
-(`manuscript/main.tex` L27387–27456 `sec:equal-mass-no-orbit-curve`):**
+(`manuscript/main.tex` Section `sec:equal-mass-no-orbit-curve` `sec:equal-mass-no-orbit-curve`):**
 For any index parameter `θ ∈ (3/4, 1)` and binary limits `0 < b_* < r_*` with short-binary
 relation `Tsq = -(1 + θ)² b_*³ / 2 < 0`, no `(r₄, b₄)` can satisfy both the constant-`I` /
 constant-`U` conservation equations and the longer binary's order-4 Newton equation. -/
@@ -1321,7 +1321,7 @@ theorem equal_mass_curve_r4_contradiction
     linarith
   linarith
 
-/-- Symmetric binary-index deduction (`manuscript/main.tex` L27381–27416):
+/-- Symmetric binary-index deduction (`manuscript/main.tex` Section `sec:equal-mass-no-orbit-curve`):
 At a coincident-center pole with indices `1 - θ` and `1 + θ` (`θ ∈ (3/4, 1)`), the two binary
 Kepler relations `Tsq = -(1 - θ)² r_*³ / 2 = -(1 + θ)² b_*³ / 2` automatically force `b_* < r_*`. -/
 lemma b_star_lt_r_star_of_coincident_indices {θ r_star b_star Tsq : ℝ}
@@ -1351,7 +1351,7 @@ lemma b_star_lt_r_star_of_coincident_indices {θ r_star b_star Tsq : ℝ}
   linarith
 
 /-- Coincident-center `r₄` contradiction deriving `b_* < r_*` directly from both binary-index
-equations (`manuscript/main.tex` L27381–27470). -/
+equations (`manuscript/main.tex` Section `sec:equal-mass-no-orbit-curve`). -/
 theorem equal_mass_curve_r4_contradiction_from_indices
     {θ r_star b_star Tsq r₄ b₄ : ℝ}
     (hθ_lo : 3 / 4 < θ) (hθ_hi : θ < 1)
@@ -1373,7 +1373,7 @@ theorem equal_mass_curve_r4_contradiction_from_indices
     (b_star_lt_r_star_of_coincident_indices hθ_lo hθ_hi hb_pos hr_pos hTsq_b hTsq_r)
     hTsq_b h_cons_I h_cons_U h_newton_r4
 
-/-- **Finite-Triangle Distinct-Cube Clearing Identity (`saari_equal_mass.tex` L4280–4283):**
+/-- **Finite-Triangle Distinct-Cube Clearing Identity (`saari_equal_mass.tex`):**
 For any `z₁ + z₂ + z₃ = 0` over a commutative ring `R`, with `kᵢ = zᵢ³`,
 `q = z₁ z₂ + z₂ z₃ + z₃ z₁`, and `s = z₁ z₂ z₃`, clearing denominators in
 `∑_{i=1}^3 1 / (zᵢ⁵ (kⱼ - k_ℓ))` yields `-q² (q⁶ + 8 q³ s² + 9 s⁴)` identically. -/
@@ -1393,7 +1393,7 @@ theorem finite_triangle_distinct_clearing {R : Type*} [CommRing R]
   subst hz₃
   ring
 
-/-- **Finite-Triangle Degenerate-Heron Clearing Identity (`saari_equal_mass.tex` L4284–4287):**
+/-- **Finite-Triangle Degenerate-Heron Clearing Identity (`saari_equal_mass.tex`):**
 For `z₁ + z₂ + z₃ = 0`, multiplying `2 ∑ᵢ βᵢ⁴ - (∑ᵢ βᵢ²)²` (`βᵢ = 1/zᵢ`) by `s⁴` yields
 `q (q³ + 8 s²)` identically. -/
 theorem finite_triangle_degenerate_clearing {R : Type*} [CommRing R]
@@ -1408,7 +1408,7 @@ theorem finite_triangle_degenerate_clearing {R : Type*} [CommRing R]
   subst hz₃
   ring
 
-/-- **Finite-Triangle Cubic-Root (`q = 0`) Exclusion (`saari_equal_mass.tex` L4369–4399):**
+/-- **Finite-Triangle Cubic-Root (`q = 0`) Exclusion (`saari_equal_mass.tex`):**
 For any physical invariant pair `0 ≤ J` with `54 ≤ K`, the cubic-root profile
 equations `K ≤ (3/4) ‖∑ λᵢ‖²`, `‖∑ λᵢ³‖/‖∑ λᵢ‖ = 1 + (2/7)(1 - J/K)`, and `λᵢ² (a - xᵢ) = a`
 (where `‖xᵢ‖ = ρ > 0` and `‖xᵢ - xⱼ‖ = √3 ρ` for `i ≠ j`) have no solution in `ℂ`. -/
@@ -1535,7 +1535,7 @@ theorem finite_triangle_cubic_root_exclusion
   linarith
 
 /-- **Complex-Equation Finite-Triangle Cubic-Root (`q = 0`) Exclusion
-(`saari_equal_mass.tex` L4370–4410):**
+(`saari_equal_mass.tex`):**
 Directly takes the paper's exact complex Puiseux identities `K = (3/4) (∑ λᵢ)²`,
 `(∑ λᵢ³) / (∑ λᵢ) = 1 + (2/7)(1 - J/K)` in `ℂ`, physical nonrigid range `0 ≤ J < K` with
 `54 ≤ K`, and the pre-rescaling `a = 0 → J / K = 9 / 2` obstruction, deriving `a ≠ 0` and all

@@ -2,7 +2,7 @@ import Saari.EqualMassDimOne.TriangleMarchIndepStore
 import Saari.EqualMassDimOne.TriangleMarchGoldenYSplit
 
 /-!
-# Equal-Mass: [degree-2, scale-1 copy for the golden profile; machine-generated] the value walk of a node run, written for the kernel (`0 sorry`)
+# Equal-Mass: [degree-2, scale-1 copy for the golden profile; produced mechanically, checked by the kernel] the value walk of a node run, written for the kernel (`0 sorry`)
 
 `GC.walkZ` (module `…MarchIndepSplit`) costs the kernel about `100 s` per node, of which `35 s`
 are bookkeeping (register lookups through `List.getD`, decoding through matchers, instances) and

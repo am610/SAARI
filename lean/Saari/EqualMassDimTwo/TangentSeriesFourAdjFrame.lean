@@ -2,8 +2,8 @@ import Saari.EqualMassDimTwo.TangentSeriesPoleStar
 import Saari.EqualMassDimTwo.TangentSeriesFourAdjOrders
 
 /-!
-# Equal-Mass (`no_dim_two`, D2.6): four maximal poles with adjacent zeros, the frame of a
-maximal pole edge and the pole model (TeX Section 4.8, lines 1070-1095) (`0 sorry`)
+# Equal-Mass (`no_dim_two`): four maximal poles with adjacent zeros, the frame of a
+maximal pole edge and the pole model (TeX Section 4.8, `sec:d2-tangent-four-adjacent`) (`0 sorry`)
 
 * `rot_newton`: Newton's equations of a reoriented frame in a tangential flow box;
 * `fourAdj_poleModel`: at a tangential place with zeros at the edges `σ{0,1}`, `σ{0,2}` and poles of
@@ -169,7 +169,7 @@ section Place
 variable {N : DimTwoSurfaceModel} {P : DivisorialPlace ℂ N.L}
 
 set_option maxHeartbeats 3200000 in
-/-- **Pole model in the frame of a maximal pole edge** (TeX lines 1070-1095). -/
+/-- **Pole model in the frame of a maximal pole edge** (TeX Section `sec:d2-tangent-four-adjacent`). -/
 theorem fourAdj_poleModel (hfg : IntermediateField.adjoin ℂ (Set.range N.x) = ⊤)
     {τ : N.L} (hT : P.T = {τ}) (hX : IsTangential P.O N.D) (σ : Equiv.Perm (Fin 4))
     {n : ℕ} (hn : 0 < n) (FB₀ : TangentFlowBox ℂ FF N.D) (hord₀ : OrderClause P FB₀)
@@ -261,7 +261,7 @@ theorem fourAdj_poleModel (hfg : IntermediateField.adjoin ℂ (Set.range N.x) = 
     subst hk1
     have h1' : Ex (FB₀.emb (algebraMap P.O N.L ϖ)) 1 := hk'
     rw [map_mul, map_pow]
-    exact ((h1'.pow n).ge.mul hv).mono (by push_cast; omega)
+    exact ((h1'.pow n).ge.mul hv).mono (by omega)
   have hreg : ∀ FB : TangentFlowBox ℂ FF N.D,
       (∀ f : P.O, f ≠ 0 → ∃ k : ℕ, IsDiscreteValuationRing.addVal P.O f = k ∧
         (FB.emb (algebraMap P.O N.L f)).orderTop = ((k : ℤ) : WithTop ℤ)) →

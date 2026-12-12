@@ -5,9 +5,6 @@ import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
 import Mathlib.FieldTheory.Separable
 import Mathlib.Algebra.Polynomial.Expand
 
-set_option autoImplicit true
-set_option relaxedAutoImplicit true
-
 /-!
 # Equal-Mass (`d = 1`): Complete 1D Differential Phase Curve, Dedekind Places, & Formal Laurent Model (`0 sorry`)
 

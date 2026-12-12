@@ -1,7 +1,7 @@
 import Saari.EqualMassDimTwo.TangentInertialBox
 
 /-!
-# Equal-Mass (`no_dim_two`, D2.6): flow box with a uniformizer in normal form (`0 sorry`)
+# Equal-Mass (`no_dim_two`): flow box with a uniformizer in normal form (`0 sorry`)
 
 For the infinite-shape tangential places (TeX Sections 4.8-4.10) the reoriented frame has poles
 along the divisor, and the rotation gauge needs exact divisions by powers of `z`.

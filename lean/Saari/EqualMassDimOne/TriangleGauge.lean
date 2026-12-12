@@ -24,27 +24,33 @@ variable {K : Type*} [Field K] [CharZero K]
 
 /-! ## Pointwise dilation algebra -/
 
+omit [CharZero K] in
 lemma triangleDilation_zero (a b : K) :
     triangleDilation a b (fun _ => 0) = fun _ => 0 := by
   funext n; simp [triangleDilation]
 
+omit [CharZero K] in
 lemma triangleDilation_add (a b : K) (f g : ℕ → K) :
     triangleDilation a b f + triangleDilation a b g = triangleDilation a b (f + g) := by
   funext n; simp [triangleDilation, mul_add]
 
+omit [CharZero K] in
 lemma triangleDilation_sub (a b : K) (f g : ℕ → K) :
     triangleDilation a b f - triangleDilation a b g = triangleDilation a b (f - g) := by
   funext n; simp [triangleDilation, mul_sub]
 
+omit [CharZero K] in
 lemma triangleDilation_neg (a b : K) (f : ℕ → K) :
     -(triangleDilation a b f) = triangleDilation (-a) b f := by
   funext n; simp [triangleDilation, neg_mul]
 
+omit [CharZero K] in
 lemma cauchySeq_dil (a c b : K) (f g : ℕ → K) :
     cauchySeq (triangleDilation a b f) (triangleDilation c b g) =
       triangleDilation (a*c) b (cauchySeq f g) :=
   funext fun n => triangleDilation_cauchy a c b f g n
 
+omit [CharZero K] in
 theorem rCubed_dil (a b : K) (r : ℕ → K) :
     rCubed (triangleDilation a b r) = triangleDilation (a^3) b (rCubed r) := by
   show cauchySeq (cauchySeq (triangleDilation a b r) (triangleDilation a b r))
@@ -52,6 +58,7 @@ theorem rCubed_dil (a b : K) (r : ℕ → K) :
   rw [cauchySeq_dil, cauchySeq_dil, show (a*a)*a = a^3 from by ring]
   rfl
 
+omit [CharZero K] in
 theorem comExt_dil (a b : K) (hb : b ≠ 0) (i : Fin 3) (r : Fin 3 → ℕ → K) :
     comExt (fun i n => triangleDilation a b (r i) n) i =
       triangleDilation (a/b) b (comExt r i) := by
@@ -66,6 +73,7 @@ theorem comExt_dil (a b : K) (hb : b ≠ 0) (i : Fin 3) (r : Fin 3 → ℕ → K
       field_simp [hb]
       rw [pow_succ]; ring
 
+omit [CharZero K] in
 theorem SInt_dil (a cb b : K) (X Y : Fin 3 → ℕ → K) (e : Fin 3) :
     SInt (fun i n => triangleDilation a b (X i) n)
         (fun i n => triangleDilation cb b (Y i) n) e =
@@ -75,6 +83,7 @@ theorem SInt_dil (a cb b : K) (X Y : Fin 3 → ℕ → K) (e : Fin 3) :
   rw [triangleDilation_sub, triangleDilation_sub]
   exact cauchySeq_dil a cb b _ _
 
+omit [CharZero K] in
 theorem dWp_dil (a b : K) (X : Fin 3 → ℕ → K) (Wp : ℕ → K) (i : Fin 3) :
     dWp (fun i n => triangleDilation a b (X i) n) (triangleDilation a b Wp) i =
       triangleDilation a b (dWp X Wp i) := by
@@ -82,7 +91,8 @@ theorem dWp_dil (a b : K) (X : Fin 3 → ℕ → K) (Wp : ℕ → K) (i : Fin 3)
   rw [triangleDilation_sub]
   rfl
 
-theorem dWm_dil (c b : K) (hb : b ≠ 0) (Y : Fin 3 → ℕ → K) (Wm : ℕ → K) (i : Fin 3) :
+omit [CharZero K] in
+theorem dWm_dil (c b : K) (_hb : b ≠ 0) (Y : Fin 3 → ℕ → K) (Wm : ℕ → K) (i : Fin 3) :
     dWm (fun i n => triangleDilation (c*b^2) b (Y i) n) (triangleDilation c b Wm) i =
       triangleDilation c b (dWm Y Wm i) := by
   funext r
@@ -92,11 +102,12 @@ theorem dWm_dil (c b : K) (hb : b ≠ 0) (Y : Fin 3 → ℕ → K) (Wm : ℕ →
     simp only [dWm, triangleDilation]
     rw [ite_eq_left hr, ite_eq_left hr, mul_assoc c (b^2) (b^(r-2)), hkey]
     ring
-  · simp only [dWm, triangleDilation, sub_zero]
+  · simp only [dWm, triangleDilation]
     rw [ite_eq_right hr, ite_eq_right hr]
     ring
 
-theorem SExt_dil (a c e b : K) (X Y : Fin 3 → ℕ → K) (Wp Wm : ℕ → K) (i : Fin 3)
+omit [CharZero K] in
+theorem SExt_dil (a c _e b : K) (X Y : Fin 3 → ℕ → K) (Wp Wm : ℕ → K) (i : Fin 3)
     (hb : b ≠ 0) :
     SExt (fun i n => triangleDilation a b (X i) n)
         (fun i n => triangleDilation (c*b^2) b (Y i) n)
@@ -119,7 +130,7 @@ theorem rIntJet_dil (I I' : TriInit K) (X X' Y Y' : Fin 3 → ℕ → K) (z b : 
 
 theorem rExtJet_dil (I I' : TriInit K) (q h q' h' : K) (X X' Y Y' : Fin 3 → ℕ → K)
     (Wp Wp' Wm Wm' : ℕ → K) (z b : K) (hz : z ≠ 0)
-    (hI : ∀ e, I'.zOf e = z⁻¹ * I.zOf e) (i : Fin 3)
+    (_hI : ∀ e, I'.zOf e = z⁻¹ * I.zOf e) (i : Fin 3)
     (hL : extLead I'.X0 q' h' i = z⁻¹ * extLead I.X0 q h i)
     (hS0 : SExt X Y Wp Wm i 0 ≠ 0)
     (hS : SExt X' Y' Wp' Wm' i = triangleDilation (z^2) b (SExt X Y Wp Wm i)) :
@@ -152,12 +163,14 @@ theorem kForce_dil (I I' : TriInit K) (V : Fin 3 → K) (a z : K)
     rw [hz3, hz2]
     ring
 
+omit [CharZero K] in
 lemma triangleDilation_finset_sum {ι : Type*} (s : Finset ι) (c b : K) (f : ι → ℕ → K) :
     (∑ i ∈ s, triangleDilation c b (f i)) = triangleDilation c b (∑ i ∈ s, f i) := by
   funext n
   simp only [triangleDilation, Finset.sum_apply]
   rw [Finset.mul_sum]
 
+omit [CharZero K] in
 lemma triangleDilation_sum_apply {ι : Type*} (s : Finset ι) (c b : K) (f : ι → ℕ → K)
     (d : ℕ) :
     (∑ i ∈ s, triangleDilation c b (f i) d) =
@@ -165,6 +178,7 @@ lemma triangleDilation_sum_apply {ι : Type*} (s : Finset ι) (c b : K) (f : ι 
   simp only [triangleDilation]
   rw [Finset.mul_sum]
 
+omit [CharZero K] in
 theorem FpInt_dil (a x b : K) (rInt : Fin 3 → ℕ → K) (X : Fin 3 → ℕ → K)
     (i : Fin 3) (d : ℕ) :
     FpInt (fun e => triangleDilation a b (rInt e))
@@ -178,6 +192,7 @@ theorem FpInt_dil (a x b : K) (rInt : Fin 3 → ℕ → K) (X : Fin 3 → ℕ �
   rw [triangleDilation_sum_apply]
   congr 1
 
+omit [CharZero K] in
 theorem FmInt_dil (a x b : K) (rInt : Fin 3 → ℕ → K) (Y : Fin 3 → ℕ → K)
     (i : Fin 3) (d : ℕ) :
     FmInt (fun e => triangleDilation a b (rInt e))
@@ -192,6 +207,7 @@ theorem FmInt_dil (a x b : K) (rInt : Fin 3 → ℕ → K) (Y : Fin 3 → ℕ �
   congr 1
   ring
 
+omit [CharZero K] in
 theorem WpForce_dil (a x b : K) (hb : b ≠ 0) (rExt : Fin 3 → ℕ → K)
     (X : Fin 3 → ℕ → K) (Wp : ℕ → K) (d : ℕ) :
     WpForce (fun i n => triangleDilation a b (rExt i) n)
@@ -206,6 +222,7 @@ theorem WpForce_dil (a x b : K) (hb : b ≠ 0) (rExt : Fin 3 → ℕ → K)
   rw [triangleDilation_sum_apply]
   rfl
 
+omit [CharZero K] in
 theorem WmForce_dil (a x b : K) (hb : b ≠ 0) (rExt : Fin 3 → ℕ → K)
     (Y : Fin 3 → ℕ → K) (Wm : ℕ → K) (d : ℕ) :
     WmForce (fun i n => triangleDilation a b (rExt i) n)

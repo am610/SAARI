@@ -2,7 +2,7 @@ import Saari.EqualMassDimTwo.TangentSeriesTrianglePatterns
 import Saari.EqualMassDimTwo.TangentSeriesTriangleFar
 
 /-!
-# Equal-Mass (`no_dim_two`, D2.7): pattern `B` in closure form, unconditional (`0 sorry`)
+# Equal-Mass (`no_dim_two`): pattern `B` in closure form, unconditional (`0 sorry`)
 
 `FinitePatternExclusion PatternB` (TeX Section 4.13, all cases) with no hypotheses: the last named
 case `TrueTriangleFar` (`j > ℓ`) is `trueTriangleFar` of `...SeriesTriangleFar`.

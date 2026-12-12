@@ -3,10 +3,10 @@ import Saari.EqualMassDimTwo.TangentInertialBox
 import Saari.EqualMassDimTwo.TangentSeriesModel
 
 /-!
-# Equal-Mass (`no_dim_two`, D2.6): the inertial model of the concrete flow box (`0 sorry`)
+# Equal-Mass (`no_dim_two`): the inertial model of the concrete flow box (`0 sorry`)
 
 Bridge B1 between the concrete flow box (`Saari.EqualMassDimTwo.FlowBox*`) and the abstract
-`TangentInertialModel` of `Saari.EqualMassDimTwo.TangentSeries` (TeX Section 4.3, l.349-400).
+`TangentInertialModel` of `Saari.EqualMassDimTwo.TangentSeries` (TeX Section 4.3, `sec:d2-tangent-binaries`).
 
 * `raccP`, `raccM`: covariant Newton equations of the reoriented frame;
 * `exists_model_of_gauge`: a `TangentInertialModel` from any tangential flow box of a surface

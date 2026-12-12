@@ -1,29 +1,29 @@
 import Mathlib
 
 /-!
-# Equal-Mass (`no_dim_two`, D2.6): polynomial multiplicity / square-class cores (`0 sorry`)
+# Equal-Mass (`no_dim_two`): polynomial multiplicity / square-class cores (`0 sorry`)
 
 Pure polynomial algebra extracted from `saari_equal_mass.tex` Section 4 (tangential divisors).
 Each lemma is the algebraic core of one step; the analytic set-up (flow box, orders, leading
 polynomials) is supplied by the caller. Everything is over an arbitrary field of characteristic
 zero (`Field K`, `CharZero K`), matching `Saari.EqualMassDimTwo.TanAlgebra.lean` style.
 
-* `cube_eq_fourth_natDegree`, `cube_eq_fourth_deg_le_two_false` (4.5, lines 682-686): at a
+* `cube_eq_fourth_natDegree`, `cube_eq_fourth_deg_le_two_false` (4.5, `sec:d2-tangent-adjacent`): at a
   critical adjacent binary, `j < n` would give `B³ ∝ T⁴` for `T` a product of affine factors and
   `B` of degree `≤ 2`; a nonconstant `T` of degree `≤ 2` has root multiplicity `1` or `2`, both
   incompatible with that identity. Here the incompatibility is the degree identity
   `3·deg B = 4·deg T`, which has no solution with `deg B ≤ 2` and `1 ≤ deg T ≤ 2`.
 * `eq_one_or_sq_add_add_one_of_cube_eq_one`, `primitive_cube_root_properties`,
-  `rootMultiplicity_primitive_cube_root` (4.12, lines 1536-1541; cube-root phases): the cube
+  `rootMultiplicity_primitive_cube_root` (4.12, `sec:d2-tangent-finite-triangle`; cube-root phases): the cube
   roots of unity are `1, ω, ω²` with `ω² + ω + 1 = 0`, pairwise distinct, and `ω` is a simple
   root of `X³ - 1`.
 * `even_add_rootMultiplicity_of_mul_eq_sq`, `not_mul_eq_sq_of_odd_even_rootMultiplicity`
-  (4.14, lines 1820-1825): equal square class forces root multiplicities of the same parity at
+  (4.14, `sec:d2-tangent-path`): equal square class forces root multiplicities of the same parity at
   every point; an odd multiplicity and an even multiplicity cannot occur together.
-* `not_mul_eq_sq_two_simple_roots_deg_le_one` (4.14, lines 1858-1861): a quadratic with two
+* `not_mul_eq_sq_two_simple_roots_deg_le_one` (4.14, `sec:d2-tangent-path`): a quadratic with two
   simple roots `B ∝ pk` cannot share a square class with a polynomial `R` of degree `≤ 1`
   (parity at both roots would force two distinct roots of `R`).
-* `not_linear_mul_eq_sq_of_ne` (4.14, lines 1821-1825): `B ∝ p` (one simple root) cannot share
+* `not_linear_mul_eq_sq_of_ne` (4.14, `sec:d2-tangent-path`): `B ∝ p` (one simple root) cannot share
   a square class with `R` divisible by `k` whose root differs from that of `p` (odd multiplicity
   at the root of `p`, even — indeed zero — multiplicity for `R` there).
 -/
@@ -38,7 +38,7 @@ section Poly
 variable {K : Type*} [Field K] [CharZero K]
 
 omit [CharZero K] in
-/-- **Degree identity behind `B³ ∝ T⁴`** (4.5, lines 682-686). If `B³ = c·T⁴` with `c ≠ 0`,
+/-- **Degree identity behind `B³ ∝ T⁴`** (4.5, `sec:d2-tangent-adjacent`). If `B³ = c·T⁴` with `c ≠ 0`,
 then `3·deg B = 4·deg T`. -/
 theorem cube_eq_fourth_natDegree {B T : K[X]} {c : K} (hc : c ≠ 0)
     (h : B ^ 3 = C c * T ^ 4) : 3 * B.natDegree = 4 * T.natDegree := by
@@ -47,7 +47,7 @@ theorem cube_eq_fourth_natDegree {B T : K[X]} {c : K} (hc : c ≠ 0)
   omega
 
 omit [CharZero K] in
-/-- **`B³ ∝ T⁴` is impossible in degree `≤ 2` with nonconstant `T`** (4.5, lines 684-686:
+/-- **`B³ ∝ T⁴` is impossible in degree `≤ 2` with nonconstant `T`** (4.5, `sec:d2-tangent-adjacent`:
 "the multiplicity of a finite root of a nonconstant product `T` of affine factors is one or
 two, both incompatible with that identity"). -/
 theorem cube_eq_fourth_deg_le_two_false {B T : K[X]} {c : K} (hc : c ≠ 0)
@@ -57,7 +57,7 @@ theorem cube_eq_fourth_deg_le_two_false {B T : K[X]} {c : K} (hc : c ≠ 0)
   omega
 
 omit [CharZero K] in
-/-- **Cube roots factor** (4.12, lines 1536-1541). Every cube root of unity is `1` or a
+/-- **Cube roots factor** (4.12, `sec:d2-tangent-finite-triangle`). Every cube root of unity is `1` or a
 primitive cube root of unity. -/
 theorem eq_one_or_sq_add_add_one_of_cube_eq_one {a : K} (h : a ^ 3 = 1) :
     a = 1 ∨ a ^ 2 + a + 1 = 0 := by
@@ -66,7 +66,7 @@ theorem eq_one_or_sq_add_add_one_of_cube_eq_one {a : K} (h : a ^ 3 = 1) :
   · exact Or.inl (by linear_combination h1)
   · exact Or.inr h2
 
-/-- **Primitive cube roots are distinct and nonzero** (4.12, lines 1538-1541: "up to scale and
+/-- **Primitive cube roots are distinct and nonzero** (4.12, `sec:d2-tangent-finite-triangle`: "up to scale and
 permutation its entries are the cube roots of unity, which are nonzero and distinct"). -/
 theorem primitive_cube_root_properties {ω : K} (hω : ω ^ 2 + ω + 1 = 0) :
     ω ≠ 0 ∧ ω ≠ 1 ∧ ω ^ 2 ≠ 1 ∧ ω ^ 2 ≠ ω ∧ ω ^ 3 = 1 := by
@@ -90,7 +90,7 @@ theorem primitive_cube_root_properties {ω : K} (hω : ω ^ 2 + ω + 1 = 0) :
   exact ⟨h0, h1, hω2, hne, by linear_combination (ω - 1) * hω⟩
 
 omit [CharZero K] in
-/-- **`X³ - 1` factors over any field** (4.12, lines 1536-1541). -/
+/-- **`X³ - 1` factors over any field** (4.12, `sec:d2-tangent-finite-triangle`). -/
 theorem X_pow_three_sub_one_factor :
     (X ^ 3 - 1 : K[X]) = (X - 1) * (X ^ 2 + X + 1) := by
   ring
@@ -137,7 +137,7 @@ theorem rootMultiplicity_pow_eq {p : K[X]} (hp : p ≠ 0) (a : K) (n : ℕ) :
     rw [pow_succ, rootMultiplicity_mul (mul_ne_zero (pow_ne_zero n hp) hp), ih]
     ring
 
-/-- **Parity of root multiplicities of a product that is a square** (4.14, lines 1820-1825:
+/-- **Parity of root multiplicities of a product that is a square** (4.14, `sec:d2-tangent-path`:
 equal square class forces the same parity at every root). If `P·Q = S²` then
 `mult_a P + mult_a Q` is even. -/
 theorem even_add_rootMultiplicity_of_mul_eq_sq {P Q S : K[X]} (hP : P ≠ 0) (hQ : Q ≠ 0)
@@ -154,7 +154,7 @@ theorem even_add_rootMultiplicity_of_mul_eq_sq {P Q S : K[X]} (hP : P ≠ 0) (hQ
   rw [h, rootMultiplicity_pow_eq hS a 2] at hmul
   exact ⟨S.rootMultiplicity a, by rw [← hmul]; ring⟩
 
-/-- **Odd/even parity obstruction to a product being a square** (4.14, lines 1821-1825).
+/-- **Odd/even parity obstruction to a product being a square** (4.14, `sec:d2-tangent-path`).
 If `mult_a P` is odd and `mult_a Q` is even, `P·Q` is not a square. -/
 theorem not_mul_eq_sq_of_odd_even_rootMultiplicity {P Q : K[X]} (hP : P ≠ 0) (hQ : Q ≠ 0)
     {a : K} (hodd : Odd (P.rootMultiplicity a)) (heven : Even (Q.rootMultiplicity a)) :
@@ -167,7 +167,7 @@ theorem not_mul_eq_sq_of_odd_even_rootMultiplicity {P Q : K[X]} (hP : P ≠ 0) (
   omega
 
 /-- **A quadratic with two simple roots shares no square class with a degree-`≤1`
-polynomial** (4.14, lines 1858-1861: "equal square classes of `B, R`, impossible with two
+polynomial** (4.14, `sec:d2-tangent-path`: "equal square classes of `B, R`, impossible with two
 simple roots of `B` and degree at most one of `R`"). Parity at both roots `a, b` would force
 `R` to vanish at both, contradicting `deg R ≤ 1` and `R ≠ 0`. -/
 theorem not_mul_eq_sq_two_simple_roots_deg_le_one {a b : K} (hab : a ≠ b)
@@ -211,7 +211,7 @@ theorem not_mul_eq_sq_two_simple_roots_deg_le_one {a b : K} (hab : a ≠ b)
   omega
 
 /-- **One simple root against a polynomial not vanishing there: no common square class**
-(4.14, lines 1821-1825: "`R` … cannot have both an even multiplicity at the root of `k` and
+(4.14, `sec:d2-tangent-path`: "`R` … cannot have both an even multiplicity at the root of `k` and
 the required odd multiplicity at the root of `p`"). If `R` does not vanish at `a`, its
 multiplicity there is `0` (even), while `X - C a` has multiplicity `1` (odd) there. -/
 theorem not_linear_mul_eq_sq_of_ne {a : K} {R : K[X]} (hR : R ≠ 0)

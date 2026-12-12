@@ -11,16 +11,16 @@ outside Lean:
 
 1. **General `n`-Body Weighted Jensen Inequality (`weighted_jensen_K_lower_bound`):**
    For *any* `n ≥ 2`, any `G > 0`, any positive masses `m : Fin n → ℝ`, and any collision-free
-   configuration `z : Fin n → ℂ` (`manuscript/main.tex` L15785–15790):
+   configuration `z : Fin n → ℂ` (`manuscript/main.tex` Section `sec:finite-exception-saari`):
    `G² (∑_{i < j} mᵢ mⱼ)³ ≤ (∑ᵢ mᵢ) I(z) U(z)²`.
    Specializing to `n = 4, G = 1, m = (1, 1, 1, 1)` immediately yields `54 ≤ I(z) U(z)²`.
 2. **Certified Physical Real-Center Lower Bound `16 < C` on the Full 256-Box Domain
-   (`near_equal_box_center_gt_16`, `manuscript/main.tex` L15779–15797):**
+   (`near_equal_box_center_gt_16`, `manuscript/main.tex` Section `sec:finite-exception-saari`):**
    Proves directly over the entire 256-box parameter hyperrectangle
    `|λ - 1| ≤ 0.0032, |β - ∛4| ≤ 0.0034, |η - 1/2| ≤ 0.0016` of `near_equal_unequal_index.py`
    that the general weighted Jensen bound + pole potential identity force `16 < C`.
 3. **Body-Label Permutation Invariance & Exhaustive Five-Stratum Mass Classification
-   (`newtonian_perm_reduction`, `four_body_mass_strata_exhaustion`, `manuscript/main.tex` L80–99):**
+   (`newtonian_perm_reduction`, `four_body_mass_strata_exhaustion`, `manuscript/main.tex` Section `sec:proof-of-main-theorem`):**
    Proves that permuting body labels `σ : Equiv.Perm (Fin n)` preserves Newtonian solutions, center
    of mass, moment of inertia, potential energy, and relative equilibria, and proves via
    `Tuple.sort` that every 4-body mass vector maps under a permutation to one of the five canonical
@@ -29,7 +29,7 @@ outside Lean:
 4. **Two-Orientation Pole Cancellation & Partition-Overlap Obstructions
    (`two_orientation_pole_cancellation_obstruction`,
    `distinct_partitions_equal_slow_pairs_force_triple`, `manuscript/main.tex`
-   Section `sec:two-unequal-index-orientations`, L15317–15365 & L15541–15572):**
+   Section `sec:two-unequal-index-orientations`):**
    Proves that leading `F_P` pole cancellation forces `m₃(m₀ - m₁) = 2 m₁ m₂`, `0 < L < M`, and
    `q² = -β² M / L < -β²`, contradicting all three nonuniform fast-resonance amplitude squares, and
    proves that equal-mass slow pairs on two distinct partitions share a body and force three equal
@@ -37,7 +37,7 @@ outside Lean:
 5. **Distinct-Mass Invariant Ordering & Balanced-Tie Search-Window Bounds
    (`partition_pairVal_product_strict_anti`, `doubly_oriented_partition_must_be_outer`,
    `balanced_gamma_gap_bounds`, `balanced_tie_window_bounds`, `manuscript/main.tex`
-   Sections `sec:three-partition-tie` & `sec:distinct-mass-exclusion`, L15577–15769 & L15920–15941):**
+   Sections `sec:three-partition-tie` & `sec:distinct-mass-exclusion`):**
    Proves strict pair-value monotonicity, strict decrease of partition pair-value products across
    `ab|cd`, `ac|bd`, `ad|bc`, uniqueness of `ad|bc` as the sole partition admitting equal
    orientation invariants, and the exact a priori search-window enclosures `1.0013 < x < 1.0032`,
@@ -83,7 +83,7 @@ lemma pairMassWeightSum_four_eq (m : Fin 4 → ℝ) :
   simp
   ring
 
-/-- **General `n`-Body Weighted Jensen Inequality (`manuscript/main.tex` L15785–15790, `0 sorry`):**
+/-- **General `n`-Body Weighted Jensen Inequality (`manuscript/main.tex` Section `sec:finite-exception-saari`, `0 sorry`):**
 For any `n ≥ 2` bodies with positive masses `mᵢ > 0`, gravitational constant `G > 0`, and any
 collision-free configuration `z : Fin n → ℂ`,
 `G² · pairMassWeightSum(m)³ ≤ totalMass(m) · momentOfInertiaC(m, z) · potentialEnergyC(G, m, z)²`. -/
@@ -297,7 +297,7 @@ lemma cubeRootTwo_bounds :
   · nlinarith
 
 /-- Normalized four-body mass vector `(1, λ², (1 - η) M_B, η M_B)` of `near_equal_unequal_index.py`
-(`manuscript/main.tex` L15774–15778). -/
+(`manuscript/main.tex` Section `sec:finite-exception-saari`). -/
 noncomputable def nearEqualMassVec (lam beta eta : ℝ) : Fin 4 → ℝ
   | 0 => 1
   | 1 => lam ^ 2
@@ -305,7 +305,7 @@ noncomputable def nearEqualMassVec (lam beta eta : ℝ) : Fin 4 → ℝ
   | 3 => eta * (beta ^ 3 * (1 + lam ^ 2) / 4)
 
 /-- **Certified Physical Center Bound `16 < C` on the Entire 256-Box Near-Equal Domain
-(`manuscript/main.tex` L15779–15797 & `near_equal_unequal_index.py` L167, `0 sorry`):**
+(`manuscript/main.tex` Section `sec:finite-exception-saari` & `near_equal_unequal_index.py` L167, `0 sorry`):**
 Across the entire parameter box `|λ - 1| ≤ 0.0032`, `|β - ∛4| ≤ 0.0034`, `|η - 1/2| ≤ 0.0016`,
 for normalized masses `nearEqualMassVec lam beta eta`, limiting pole potential
 `U = λ² + m₂ m₃ / β`, binary inertias `I_{A,0}, I_{B,0}`, center reduced mass
@@ -587,7 +587,7 @@ theorem newtonian_perm_reduction {n : ℕ} (σ : Equiv.Perm (Fin n))
       rw [hcm (z t), hcm (z t₀)]
       exact hrot t ht (σ i)
 
-/-- Canonical ordered 5-stratum classification of 4-body mass vectors (`manuscript/main.tex` L80–99). -/
+/-- Canonical ordered 5-stratum classification of 4-body mass vectors (`manuscript/main.tex` Section `sec:proof-of-main-theorem`). -/
 inductive FourBodyOrderedStratum (m : Fin 4 → ℝ) : Prop
   | equal : m 0 = m 1 → m 1 = m 2 → m 2 = m 3 → FourBodyOrderedStratum m
   | triple : m 0 = m 1 → m 1 = m 2 → m 2 ≠ m 3 → FourBodyOrderedStratum m
@@ -595,7 +595,7 @@ inductive FourBodyOrderedStratum (m : Fin 4 → ℝ) : Prop
   | singleRepeated : m 0 = m 1 → m 0 ≠ m 2 → m 0 ≠ m 3 → m 2 < m 3 → FourBodyOrderedStratum m
   | distinctOrdered : m 0 < m 1 → m 1 < m 2 → m 2 < m 3 → FourBodyOrderedStratum m
 
-/-- **Exhaustive Five-Stratum Positive-Mass Theorem (`manuscript/main.tex` L80–99, `0 sorry`):**
+/-- **Exhaustive Five-Stratum Positive-Mass Theorem (`manuscript/main.tex` Section `sec:proof-of-main-theorem`, `0 sorry`):**
 Every four-body mass vector `m : Fin 4 → ℝ` maps via some label permutation `σ : Equiv.Perm (Fin 4)`
 to one of the five canonical ordered strata of `FourBodyOrderedStratum`. -/
 theorem four_body_mass_strata_exhaustion (m : Fin 4 → ℝ) :
@@ -675,7 +675,7 @@ theorem four_body_mass_strata_exhaustion (m : Fin 4 → ℝ) :
 /-! ## 4. Two-Orientation Pole-Cancellation & Partition-Overlap Obstructions -/
 
 /-- **Two-Orientation Pole-Cancellation & Nonuniform Resonance Obstruction
-(`manuscript/main.tex` L15317–15365, `0 sorry`):**
+(`manuscript/main.tex` Section `sec:two-unequal-index-orientations`, `0 sorry`):**
 At a second-orientation `Q`-pole, leading pole cancellation `w₃ = w₁ m₂ / m₀` of `F_P`
 (`w₁ = 2 m₀ m₁ / (m₀ + m₁)`, `w₃ = m₂ m₃ / (m₂ + m₃)`) is equivalent to
 `m₃ (m₀ - m₁) = 2 m₁ m₂`, forces `m₁ < m₀` and `0 < L < M`, and makes any second-pole-coefficient
@@ -798,13 +798,13 @@ theorem two_orientation_pole_cancellation_obstruction
     linarith
 
 /-- HasEqualPairOnPartition `p m` holds when at least one of the two complementary 2-element
-halves of partition `p : Fin 3` has equal masses (`manuscript/main.tex` L15559–15571). -/
+halves of partition `p : Fin 3` has equal masses (`manuscript/main.tex` Section `sec:two-unequal-index-orientations`). -/
 def HasEqualPairOnPartition (m : Fin 4 → ℝ) : Fin 3 → Prop
   | 0 => m 0 = m 1 ∨ m 2 = m 3
   | 1 => m 0 = m 2 ∨ m 1 = m 3
   | 2 => m 0 = m 3 ∨ m 1 = m 2
 
-/-- **Two-Partition Equal-Pair Overlap Theorem (`manuscript/main.tex` L15559–15571, `0 sorry`):**
+/-- **Two-Partition Equal-Pair Overlap Theorem (`manuscript/main.tex` Section `sec:two-unequal-index-orientations`, `0 sorry`):**
 If two distinct 2+2 partitions `p₁ ≠ p₂ : Fin 3` each contain an equal-mass pair, those pairs share
 a body and force at least three of the four masses to agree. -/
 theorem distinct_partitions_equal_slow_pairs_force_triple
@@ -879,7 +879,7 @@ theorem distinct_partitions_equal_slow_pairs_force_triple
 
 /-! ## 5. Distinct-Mass Invariant Ordering & Balanced-Tie Search-Window Enclosures -/
 
-/-- Pair value `k(u, v) = u v / ∛(u + v)` (`manuscript/main.tex` L15583). -/
+/-- Pair value `k(u, v) = u v / ∛(u + v)` (`manuscript/main.tex` Section `sec:three-partition-tie`). -/
 noncomputable def pairVal (u v : ℝ) (hu : 0 < u) (hv : 0 < v) : ℝ :=
   u * v / posCbrt (u + v) (add_pos hu hv)
 
@@ -891,7 +891,7 @@ lemma pairVal_cubed {u v : ℝ} (hu : 0 < u) (hv : 0 < v) :
   unfold pairVal
   rw [div_pow, mul_pow, posCbrt_cubed (add_pos hu hv)]
 
-/-- `k(u, v)` is strictly increasing in its second argument (`manuscript/main.tex` L15603). -/
+/-- `k(u, v)` is strictly increasing in its second argument (`manuscript/main.tex` Section `sec:three-partition-tie`). -/
 theorem pairVal_strict_mono_right {u v₁ v₂ : ℝ} (hu : 0 < u) (hv₁ : 0 < v₁) (hv₂ : 0 < v₂)
     (hlt : v₁ < v₂) :
     pairVal u v₁ hu hv₁ < pairVal u v₂ hu hv₂ := by
@@ -923,7 +923,7 @@ theorem pairVal_strict_mono_left {u₁ u₂ v : ℝ} (hu₁ : 0 < u₁) (hu₂ :
   exact pairVal_strict_mono_right hv hu₁ hu₂ hlt
 
 /-- **Strict Decrease of Pair-Value Products Across `ab|cd`, `ac|bd`, `ad|bc`
-(`manuscript/main.tex` L15599–15602, `0 sorry`):**
+(`manuscript/main.tex` Section `sec:three-partition-tie`, `0 sorry`):**
 For `0 < a < b < c < d`, `k(a,d) k(b,c) < k(a,c) k(b,d) < k(a,b) k(c,d)`. -/
 theorem partition_pairVal_product_strict_anti
     {a b c d : ℝ} (ha : 0 < a) (hb : a < b) (hc : b < c) (hd : c < d) :
@@ -972,7 +972,7 @@ theorem partition_pairVal_product_strict_anti
     exact mul_lt_mul_of_pos_left hden_lt hnum_pos
 
 /-- Unequal-index candidate invariant `F(x, y) = x³ + y³ + A x² y + B x y²`
-with `A = (5/2) ∛2` and `B = 2 ∛4` (`manuscript/main.tex` L15587–15588). -/
+with `A = (5/2) ∛2` and `B = 2 ∛4` (`manuscript/main.tex` Section `sec:three-partition-tie`). -/
 noncomputable def unequalTieA : ℝ := (5 / 2 : ℝ) * cubeRootTwo
 noncomputable def unequalTieB : ℝ := 2 * cubeRootTwo ^ 2
 
@@ -991,7 +991,7 @@ lemma unequalTie_coeff_bounds :
     _ = 5 * cubeRootTwo ^ 3 := by ring
     _ = 10 := by rw [cubeRootTwo_cubed]; norm_num
 
-/-- **Orientation Tie Uniqueness (`manuscript/main.tex` L15699–15702, `0 sorry`):**
+/-- **Orientation Tie Uniqueness (`manuscript/main.tex` Section `sec:three-partition-tie`, `0 sorry`):**
 For `0 < a < b < c < d`, `F(x, y) = F(y, x) ↔ x = y` (`x, y > 0`), so neither `ab|cd` nor `ac|bd`
 can carry both orientations at a shared invariant value; only the outer partition `ad|bc` can be
 doubly oriented (`k(a, d) = k(b, c)`). -/
@@ -1036,11 +1036,11 @@ theorem doubly_oriented_partition_must_be_outer
       pairVal_strict_mono_right hb' hc' hd' hd
     linarith
 
-/-- Symmetric ratio function `Γ(w) = w³ + w⁻³ + A w + B / w` (`manuscript/main.tex` L15730). -/
+/-- Symmetric ratio function `Γ(w) = w³ + w⁻³ + A w + B / w` (`manuscript/main.tex` Section `sec:three-partition-tie`). -/
 noncomputable def gammaTie (w : ℝ) : ℝ :=
   w ^ 3 + w⁻¹ ^ 3 + unequalTieA * w + unequalTieB / w
 
-/-- **Balanced-Tie Ratio Gap Bound (`manuscript/main.tex` L15732–15738, `0 sorry`):**
+/-- **Balanced-Tie Ratio Gap Bound (`manuscript/main.tex` Section `sec:three-partition-tie`, `0 sorry`):**
 For `w > 1`, `Γ(w) - Γ(1) = ((w - 1) / w) ((w - 1)(A + (w + 1 + w⁻¹)²) - (B - A))`, and any
 `w > 1` with `Γ(w) < Γ(1)` satisfies `w - 1 < 0.0021` and `w³ < 1.0063`. -/
 theorem balanced_gamma_gap_bounds {w : ℝ} (hw : 1 < w) (hlt : gammaTie w < gammaTie 1) :
@@ -1089,7 +1089,7 @@ theorem balanced_gamma_gap_bounds {w : ℝ} (hw : 1 < w) (hlt : gammaTie w < gam
   exact ⟨hfac, by linarith, hw3⟩
 
 /-- **Exact Outer Search-Window Enclosures for `balanced_tie_exclusion.py`
-(`manuscript/main.tex` L15923–15941, `0 sorry`):**
+(`manuscript/main.tex` Section `sec:distinct-mass-exclusion`, `0 sorry`):**
 From the balance equation `y²(1 + x l y) = x³(1 + l)` (`l = λ² ≥ 0`), ordered chart conditions
 `1 < x`, `1 < y`, `x l y < 1` (`b = x l < c = 1/y < d = 1`), pair spread `x y < 1.0063`, and gap
 bound `w > 1.0017` (`w⁶ = x³ y² (1 + l y) / (1 + l x)`), Lean certifies the exact search box

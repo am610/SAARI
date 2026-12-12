@@ -1,8 +1,5 @@
 import Saari.EqualMassDimOne.TTBase
 
-set_option autoImplicit true
-set_option relaxedAutoImplicit true
-
 open scoped BigOperators Polynomial PowerSeries LaurentSeries
 open Finset
 

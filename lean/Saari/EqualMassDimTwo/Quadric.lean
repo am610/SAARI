@@ -5,7 +5,7 @@ import Mathlib.RingTheory.Polynomial.UniqueFactorization
 /-!
 # Equal-Mass (`no_dim_two`): the forced-tangency quadric obstruction (`0 sorry`)
 
-`saari_equal_mass.tex` Section 4.6, lines 860-905. If the three complementary partial potentials
+`saari_equal_mass.tex` Section 4.6, `sec:d2-forced-tangency`. If the three complementary partial potentials
 `C_j = 1/p_j + 1/q_j` of a dimension-two orbit were all constant, then the sums `s_j = p_j + q_j` would
 lie on the quadric `∑ (s_j - c_j)² = 4 + ∑ c_j²` (`c_j = 1/C_j`). The planar Gram equation makes
 `∏ (p_j - q_j)` rational in the `s_j`, so `∏ s_j (s_j - 4 c_j)` would be a square in the function field

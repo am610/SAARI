@@ -5,7 +5,7 @@ import Saari.EqualMassDimOne.TriangleFDataIndep
 /-!
 # Equal-Mass: data of the independent-profile march (`0 sorry`)
 
-Generated: the generic literals (boundary factors, adjugates and norms, chart atoms, order-two
+Data produced by external computer algebra and checked here by the kernel: the generic literals (boundary factors, adjugates and norms, chart atoms, order-two
 column; the last four registers of the literal prefix are `F_m(α, 9 q, h, w)` read from the shared
 module `FDataIndep`), the packed straight-line program with the hints of the reduced products,
 the tables of `RP.recsOK`, the 27 integer nodes `(h0, w0)` and the inverse of their

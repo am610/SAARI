@@ -1,7 +1,7 @@
 import Saari.EqualMassDimTwo.TangentSeriesInfinite
 
 /-!
-# Equal-Mass (`no_dim_two`, D2.6): pole-order inertial model and the star bridge (`0 sorry`)
+# Equal-Mass (`no_dim_two`): pole-order inertial model and the star bridge (`0 sorry`)
 
 * `TangentPoleModel P m`: the inertial circular Newton system of `TangentInertialModel` WITHOUT the
   regularity of the positions (shape infinity), with the angular-momentum integral.
@@ -9,11 +9,11 @@ import Saari.EqualMassDimTwo.TangentSeriesInfinite
   (constant inertia), derived from Newton's equations.
 * `star_transfer`: Newton's equations of a scaled column in power-series form when the triangle
   edges `{0,1},{0,2},{1,2}` vanish to order `s` and the star edges `{i,3}` have pole order `n`.
-* `TangentPoleModel.exists_starCore`: from the divided decomposition of Section 4.9 (lines 1257-1265)
+* `TangentPoleModel.exists_starCore`: from the divided decomposition of Section 4.9 (`sec:d2-tangent-star`)
   `z^{2n} p_i = z^{2n} c⁺ + PP_i`, `q_i = c⁻ + z^{2s+2n} MM_i`, `z^s rr_e = ss`, `rr_{i3} = z^n xx_i`,
   the `StarCore P a b` (`a + 2m = b + 3s`), with exterior errors `O(z^{b+3s+3n})`, `O(z^{b+s+n})`;
   and at the critical order (`a = b = 0`) the leading kinetic identity `hkin` of
-  `StarCore.ratio_const_of_crit` (lines 1303-1311), from the kinetic, inertia and angular integrals.
+  `StarCore.ratio_const_of_crit` (Section `sec:d2-tangent-star`), from the kinetic, inertia and angular integrals.
 -/
 
 namespace Saari.EqualMass
@@ -23,7 +23,7 @@ open Finset
 
 section Alg
 
-/-- the algebra of the critical kinetic comparison (TeX lines 1306-1311). -/
+/-- the algebra of the critical kinetic comparison (TeX Section `sec:d2-tangent-star`). -/
 theorem star_kin_alg {R : Type*} [CommRing R] [IsDomain R] {x : R} (hx : x ≠ 0) {c4 : R}
     (hc4 : c4 * 4 = 1) {s' j : ℕ} {cP cM dc dm SPM Kc S1 S2 Lm U : R}
     (K' : 12 * dc * dm + x ^ (2 * (s' + 1)) * Kc = x ^ (2 * (s' + 2 + j)) * U)
@@ -260,8 +260,8 @@ namespace TangentPoleModel
 
 variable {P : FlowCoeff C F} {m : ℤ} (T : TangentPoleModel P m)
 
-/-- **The divided internal triangle at a star of poles** (Section 4.9, lines 1257-1265 and
-1303-1311). Star centre = body `3`. Inputs: the divided decomposition of the inertial columns
+/-- **The divided internal triangle at a star of poles** (Section 4.9, `sec:d2-tangent-star`).
+Star centre = body `3`. Inputs: the divided decomposition of the inertial columns
 (`cP, cM` the triangle centre, `PP, MM` the divided centred columns), the divided reciprocal
 lengths of the triangle edges and the star edges. Output: the `StarCore P a b` for
 `a + 2m = b + 3s`, and, at the critical order, the leading kinetic identity. -/
@@ -479,7 +479,8 @@ private lemma star_cross_edge {N2 r p0 p3 q0 q3 : LaurentSeries F} {a0 a3 b0 b3 
   rw [hN2, map_pow]
   linear_combination ofPS z ^ (2 * n) * hZ
 
-/-- **Leading star squares** (Section 4.9, lines 1203-1207): in the divided decomposition the
+omit [CharZero C] in
+/-- **Leading star squares** (Section 4.9, `sec:d2-tangent-star`): in the divided decomposition the
 leading coefficient `ρ_i = (ev (xx i))⁻¹` of the star length `r_{i3}` satisfies
 `ρ_i² = 4 c⁻(0) · P_i(0)`: the leading star squares are proportional to the centred plus column. -/
 theorem star_square_lead {n s : ℕ} (hn : 0 < n) (hs : 0 < s)

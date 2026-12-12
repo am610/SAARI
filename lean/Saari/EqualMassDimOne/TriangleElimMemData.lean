@@ -2,7 +2,7 @@ import Saari.EqualMassDimOne.TriangleElimMemChk
 import Saari.EqualMassDimOne.TriangleElimMemWit
 import Saari.EqualMassDimOne.TriangleElimIndepFastData
 
-/-! # Equal-Mass, item 3: independent profile, parameters of the heavy checks on natural
+/-! # Equal-Mass, dimension one: independent profile, parameters of the heavy checks on natural
 numbers -/
 
 namespace Saari.EqualMass

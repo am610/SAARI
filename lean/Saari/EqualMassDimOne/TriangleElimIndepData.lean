@@ -3,7 +3,7 @@ import Saari.EqualMassDimOne.TriangleElimIndepWit
 import Saari.EqualMassDimOne.TriangleFDataIndep
 
 /-!
-# Equal-Mass, item 3: independent profile data for the elimination pipeline (generated)
+# Equal-Mass, dimension one: independent profile data for the elimination pipeline (data from external computer algebra, checked by the kernel)
 
 Everything is in the variable `u = 9 q` (the boundary factors are monic in `u`); the march
 polynomials are the shared literals `FDataIndep.F`.

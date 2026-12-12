@@ -107,13 +107,16 @@ lemma runR_prefix (Pc : List R) (litF : Lit → List R) (atomF : ℕ → List R)
     refine ⟨[stepR Pc litF atomF divF acc ins] ++ t, ?_⟩
     simp only [runR, ht, List.append_assoc]
 
+omit [CommRing R] in
 lemma getR_append_lt {acc : List (List R)} {i : ℕ} (t : List (List R)) (h : i < acc.length) :
     getR (acc ++ t) i = getR acc i := by
   simp [getR, List.getD_eq_getElem?_getD, List.getElem?_append_left h]
 
+omit [CommRing R] in
 lemma getR_snoc (acc : List (List R)) (v : List R) : getR (acc ++ [v]) acc.length = v := by
   simp [getR, List.getD_eq_getElem?_getD]
 
+omit [CommRing R] in
 lemma getR_of_ge {acc : List (List R)} {i : ℕ} (h : acc.length ≤ i) : getR acc i = [] := by
   simp [getR, List.getD_eq_getElem?_getD, List.getElem?_eq_none h]
 

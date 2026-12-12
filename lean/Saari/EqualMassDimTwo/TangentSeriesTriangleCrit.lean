@@ -2,7 +2,7 @@ import Saari.EqualMassDimTwo.TangentSeriesTriangleCritPole
 import Saari.EqualMassDimTwo.TangentCriticalStar
 
 /-!
-# Equal-Mass (`no_dim_two`, D2.6): TeX Section 4.12 with `δ = 0` (`0 sorry`)
+# Equal-Mass (`no_dim_two`): TeX Section 4.12 with `δ = 0` (`0 sorry`)
 
 The critical isolated triangle (`TriCore P t 0 0 0`), with the angular-momentum bound that the
 flow-box model supplies (`∑ (p Dq - q Dp) = O(z^{t+1})`):

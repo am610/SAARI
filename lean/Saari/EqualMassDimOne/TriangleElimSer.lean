@@ -1,7 +1,7 @@
 import Saari.EqualMassDimOne.TriangleElimIndepCert
 
 /-!
-# Equal-Mass, item 3: determinants modulo `(p, X^N)` on packed truncated series
+# Equal-Mass, dimension one: determinants modulo `(p, X^N)` on packed truncated series
 
 The reduction of a weighted Sylvester determinant at a root modulo `p` is a polynomial of degree
 `< N` over `ZMod p`; it is therefore determined by its class in `(ZMod p)[X] / (X^N)`.  In that

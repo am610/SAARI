@@ -1,7 +1,7 @@
 import Saari.EqualMassDimOne.TriangleElimIndepData
 import Saari.EqualMassDimOne.TriangleElimIndepFastProf
 
-/-! # Equal-Mass, item 3: independent profile, data of the fast heavy checks -/
+/-! # Equal-Mass, dimension one: independent profile, data of the fast heavy checks -/
 
 namespace Saari.EqualMass
 namespace Elim

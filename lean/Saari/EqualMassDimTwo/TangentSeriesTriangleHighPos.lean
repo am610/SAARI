@@ -3,7 +3,7 @@ import Saari.EqualMassDimTwo.TangentSeriesTriangleTrue2
 import Saari.EqualMassDimTwo.TangentSeriesInfinite
 
 /-!
-# Equal-Mass (`no_dim_two`, D2.6): TeX Section 4.12 with `δ > 0` (`0 sorry`)
+# Equal-Mass (`no_dim_two`): TeX Section 4.12 with `δ > 0` (`0 sorry`)
 
 `saari_equal_mass.tex` Section 4.12, case `δ = 2m - 3t > 0`, from the divided series system
 `TriCore P t 0 0 b`, `0 < b`:
@@ -216,6 +216,7 @@ theorem TriCore.high_star {P : FlowCoeff C F} {t b : ℕ} (K : TriCore P t 0 0 b
   · rw [hX0, hX2, hM2]; linear_combination hG1
   · rw [hX1, hX2, hM1, hM2]; linear_combination hs2
 
+omit [CharZero C] in
 /-- one step of the continuation: a divided Newton system gains one order. -/
 theorem StarNewtonEx.mem_succ {P : FlowCoeff C F} {x₀ : C} (R : RegRing P x₀) {b r N : ℕ}
     {s W Y : Fin 3 → PowerSeries F} (h : StarNewtonEx P.d b r s W Y) (hb : 0 < b) (hN : N < r)
@@ -308,7 +309,7 @@ private lemma ext_sq {P3 Pi Q3 Qi Q0 ci u w pw : F} (h3 : (3 : F) ≠ 0)
   linear_combination (P3 - Pi) * hQ + 4 * Q0 * hX + (4 / 3 : F) * h4 - hw - u * hp +
     4 * P3 * Q0 * e3
 
-/-- **TeX Section 4.12, `δ > 0`** (lines 1493-1560), from the divided series system. -/
+/-- **TeX Section 4.12, `δ > 0`** (Section `sec:d2-tangent-finite-triangle`), from the divided series system. -/
 theorem TriCore.high_pos_false [IsAlgClosed C] {P : FlowCoeff C F} {t b : ℕ}
     (K : TriCore P t 0 0 b) (hb : 0 < b)
     (h10 : ev (K.pp 1 - K.pp 0) ≠ 0) (h20 : ev (K.pp 2 - K.pp 0) ≠ 0)
@@ -507,7 +508,7 @@ theorem TriCore.high_pos_false [IsAlgClosed C] {P : FlowCoeff C F} {t b : ℕ}
   rw [← e]
   exact add_mem (add_mem (hτ 0 t le_rfl) (hτ 1 t le_rfl)) (hτ 2 t le_rfl)
 
-/-- **OPEN (named hypothesis): Section 4.12 with `δ = 2m - 3t = 0`** (TeX l.1561-1625), the only
+/-- **Named hypothesis (not proved in this file): Section 4.12 with `δ = 2m - 3t = 0`** (TeX Section `sec:d2-tangent-finite-triangle`), the only
 part of `TriangleHigh` not derived from the series: the divided system of an isolated nontrue
 triangle with critical force order (`D² x = force`, `b = 0`). -/
 def TriangleCritical (P : FlowCoeff C F) : Prop :=

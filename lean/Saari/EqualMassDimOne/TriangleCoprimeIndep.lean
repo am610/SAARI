@@ -1,14 +1,12 @@
 import Saari.EqualMassDimOne.TriangleCoprime
 
-set_option autoImplicit true
-set_option relaxedAutoImplicit true
-
 /-!
 # Equal-Mass: indep profile, split-prime coprimality of Q_34, Q_35 (`0 sorry`)
 
 Residues of the characteristic-zero quotients `Q_34` (deg 2304) and `Q_35` (deg 2496) at the
 12 roots of the profile polynomial modulo 389, and modular Bezout cofactors, packed
-little-endian in base `2^9` hex literals. Machine-generated data.
+little-endian in base `2^9` hex literals. The data were produced by external computer algebra and are
+checked here by the kernel.
 -/
 
 open Polynomial

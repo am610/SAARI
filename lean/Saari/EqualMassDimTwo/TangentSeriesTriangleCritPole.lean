@@ -2,9 +2,9 @@ import Saari.EqualMassDimTwo.TangentSeriesTriangleCritMod
 import Saari.EqualMassDimTwo.TangentSeriesTriangleHighPos
 
 /-!
-# Equal-Mass (`no_dim_two`, D2.6): the pole of the critical triangle (`0 sorry`)
+# Equal-Mass (`no_dim_two`): the pole of the critical triangle (`0 sorry`)
 
-TeX Section 4.12, `δ = 0`, the continuation step (lines 1603-1624) in algebraic form.  The divided
+TeX Section 4.12, `δ = 0`, the continuation step (Section `sec:d2-tangent-finite-triangle`) in algebraic form.  The divided
 centred triangle `X, M, τ` solves `X'' = N(τ) X + z^{3t} Y`, `M'' = N(τ) M + z^t Y'`.  Over a
 finitely generated differential ring `O` containing the leading coefficients, all coefficients of
 order `< t` are *moderate* (lie in finitely generated `d`-stable `O`-modules: linear equations
@@ -29,7 +29,7 @@ local notation "z" => (PowerSeries.X : PowerSeries F)
 
 /-- series with constant coefficient in `O`, coefficients of order `< N` in `R` and coefficient
 of order `N` in the `O`-module `Wm ⊇ R`. -/
-noncomputable def linRing (O R : Subalgebra C F) (Wm : Submodule O F) (hOR : O ≤ R) (hRW : ∀ x ∈ R, x ∈ Wm)
+noncomputable def linRing (O R : Subalgebra C F) (Wm : Submodule O F) (_hOR : O ≤ R) (hRW : ∀ x ∈ R, x ∈ Wm)
     (N : ℕ) : Subring (PowerSeries F) where
   carrier := {f | ev f ∈ O ∧ (∀ n < N, PowerSeries.coeff n f ∈ R) ∧ PowerSeries.coeff N f ∈ Wm}
   mul_mem' := by
@@ -287,7 +287,7 @@ theorem crit_moderate {d : Derivation C F F} (O : Subalgebra C F) (hO : ∀ x �
     intro i
     exact ⟨by rw [← g0]; exact hgm 0 i, by rw [← g2]; exact hgm 2 i, hle (hτN i)⟩
 
-/-- **TeX Section 4.12, `δ = 0`, lines 1603-1624 (the pole of the exterior reciprocal).**
+/-- **TeX Section 4.12, `δ = 0`, Section `sec:d2-tangent-finite-triangle` (the pole of the exterior reciprocal).**
 `O` a Noetherian differential ring containing the leading coefficients of the divided triangle;
 `π ∈ O` a non-unit with `γ π' = 1`; `y` with `π γ y' = -y/2` (an exterior reciprocal); the
 exterior force at order `t` has at most the pole `π⁻¹ y`; and `y` is, up to `O`, the order-`t`

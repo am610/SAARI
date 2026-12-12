@@ -2,7 +2,7 @@ import Saari.EqualMassDimOne.TriangleRPFast
 import Saari.EqualMassDimOne.TriangleMarchCore
 
 /-!
-# Equal-Mass: [degree-2, scale-1 copy for the golden profile; machine-generated] node-specialised program checker over `ℤ[α]/(P)[q]` (`0 sorry`)
+# Equal-Mass: [degree-2, scale-1 copy for the golden profile; produced mechanically, checked by the kernel] node-specialised program checker over `ℤ[α]/(P)[q]` (`0 sorry`)
 
 A march program (`List RP.Ins`, generic literals in `(α; w, h, q)`) is run at an integer node
 `(h, w) = (h0, w0)`: every register is ONE integer, the Kronecker value of a polynomial in

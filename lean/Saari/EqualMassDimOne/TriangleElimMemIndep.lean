@@ -3,7 +3,7 @@ import Saari.EqualMassDimOne.TriangleElimCostIndepD4
 import Saari.EqualMassDimOne.TriangleElimCostIndepD5
 
 /-!
-# Equal-Mass, item 3: the independent elimination link (memory-bounded heavy checks)
+# Equal-Mass, dimension one: the independent elimination link (memory-bounded heavy checks)
 
 Drop-in replacement of `…TriangleElimIndep`: the same theorem
 `indepElimLink_of_FVanish : IndepFVanish K → IndepElimLink K`, with the heavy checks of the three

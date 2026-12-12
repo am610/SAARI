@@ -1,26 +1,26 @@
 import Saari.EqualMassDimTwo.TangentCombined
 
 /-!
-# Equal-Mass (`no_dim_two`, D2.6): an attached nontrue triangle (Sections 4.16-4.17) (`0 sorry`)
+# Equal-Mass (`no_dim_two`): an attached nontrue triangle (Sections 4.16-4.17) (`0 sorry`)
 
-`saari_equal_mass.tex` Sections 4.16-4.17 (lines 2036-2398) at the level of leading coefficients
+`saari_equal_mass.tex` Sections 4.16-4.17 (`sec:d2-tangent-attached`) at the level of leading coefficients
 in a flow box `P : FlowCoeff C F`. TeX notation: `p, q` large plus differences of `12, 13`
 (`p + q` a nonzero constant, `p` nonconstant affine), `w` the constant large minus difference of
 `14`, `A, B` divided small differences of `12, 13`, `Z` divided small plus component of `14`.
 
 Proved here:
 
-* `attached_force_ratio` (lines 2085-2098): vanishing leading internal plus force on body one,
+* `attached_force_ratio` (Section `sec:d2-tangent-attached`): vanishing leading internal plus force on body one,
   `p u³ + q v³ = 0`, with the small-difference consistency relation forces
   `(1+f)³ (1+f³) = f³` for `f = v/u`, hence `p/q = -f³` is constant. This is the terminal step of
   the sub-cases `δ < 0`, `δ = 0 ∧ s = 3t`, `δ > 0 ∧ δ + s = 3t` of the smaller attached order.
 
 `attached_pattern_excluded` has exactly the shape of the hypothesis `hC` of
 `no_complementary_pole`. It takes the series-level reduction `hred` and, as explicit named
-hypotheses, the exclusions NOT proved in this file: `AttachedAffineTriangle` (lines 2114-2118),
-`AttachedEqualGeneric` (lines 2235-2261), `AttachedCritical` (Section 4.17), and a caller-chosen
-proposition `Other` for the remaining order patterns (lines 2103-2110: the critical star system
-of Sections 4.9-4.10; lines 2123-2216: exactly one maximal triangle edge).
+hypotheses, the exclusions NOT proved in this file: `AttachedAffineTriangle` (Section `sec:d2-tangent-attached`),
+`AttachedEqualGeneric` (Section `sec:d2-tangent-attached`), `AttachedCritical` (Section 4.17), and a caller-chosen
+proposition `Other` for the remaining order patterns (Section `sec:d2-tangent-attached`: the critical star system
+of Sections 4.9-4.10; Section `sec:d2-tangent-attached`: exactly one maximal triangle edge).
 -/
 
 namespace Saari.EqualMass
@@ -32,7 +32,7 @@ section Attached
 
 variable {C F : Type*} [Field C] [CharZero C] [Field F] [Algebra C F]
 
-/-- **Lines 2085-2098.** `u, v` are the leading signed divided reciprocals of `12, 13` (and
+/-- **Section `sec:d2-tangent-attached`.** `u, v` are the leading signed divided reciprocals of `12, 13` (and
 `-u-v` that of `23`), `f = v/u`. Vanishing of the leading internal plus force on body one and
 consistency of the oriented divided small differences force `(1+f)³(1+f³) = f³`; so `f`, and
 with it `p/q = -f³`, is constant, contradicting the varying shape. -/
@@ -75,7 +75,7 @@ theorem attached_force_ratio (P : FlowCoeff C F) {p q u v : F} (hq : q ≠ 0)
   have : p / q = -(f ^ 3) := by rw [hpf]; field_simp
   rw [this, map_neg, P.d.leibniz_pow, hfd]; simp
 
-/-- The terminal case excluded in this file (lines 2085-2098), in leading-coefficient form. -/
+/-- The terminal case excluded in this file (Section `sec:d2-tangent-attached`), in leading-coefficient form. -/
 def AttachedCase (P : FlowCoeff C F) : Prop :=
   ∃ p q u v : F, q ≠ 0 ∧ u ≠ 0 ∧ v ≠ 0 ∧ q - p ≠ 0 ∧ u + v ≠ 0 ∧
     p * u ^ 3 + q * v ^ 3 = 0 ∧
@@ -85,7 +85,7 @@ theorem attachedCase_false (P : FlowCoeff C F) (H : AttachedCase P) : False := b
   obtain ⟨p, q, u, v, hq, hu, hv, hqp, huv, hforce, hcons, hvar⟩ := H
   exact attached_force_ratio P hq hu hv hqp huv hforce hcons hvar
 
-/-- OPEN terminal case (lines 2114-2118): smaller attached order, `δ > 0`, `δ + s > 3t`. The two
+/-- Terminal case kept as a named hypothesis in this file (Section `sec:d2-tangent-attached`): smaller attached order, `δ > 0`, `δ + s > 3t`. The two
 leading divided triangle columns are affine: `p`, `q = p₀ - p` and `A`, `B`; the three triangle
 squares `pA`, `qB`, `(q-p)(B-A)` have signed roots with zero reciprocal sum. -/
 def AttachedAffineTriangle (P : FlowCoeff C F) : Prop :=
@@ -94,7 +94,7 @@ def AttachedAffineTriangle (P : FlowCoeff C F) : Prop :=
     β₁₂ ^ 2 = p * A ∧ β₁₃ ^ 2 = q * B ∧ β₂₃ ^ 2 = (q - p) * (B - A) ∧
     β₁₂ ≠ 0 ∧ β₁₃ ≠ 0 ∧ β₂₃ ≠ 0 ∧ β₁₂⁻¹ + β₁₃⁻¹ + β₂₃⁻¹ = 0
 
-/-- OPEN terminal case (lines 2235-2261): all four orders equal, `δ > 2s`. `A, B, Z` affine,
+/-- Terminal case kept as a named hypothesis in this file (Section `sec:d2-tangent-attached`): all four orders equal, `δ > 2s`. `A, B, Z` affine,
 `w` constant, four-term reciprocal cancellation of the divided squares
 `pA`, `qB`, `(q-p)(B-A)`, `wZ`. -/
 def AttachedEqualGeneric (P : FlowCoeff C F) : Prop :=
@@ -105,8 +105,8 @@ def AttachedEqualGeneric (P : FlowCoeff C F) : Prop :=
     β₁₄ ^ 2 = algebraMap C F w * Z ∧
     β₁₂ ≠ 0 ∧ β₁₃ ≠ 0 ∧ β₂₃ ≠ 0 ∧ β₁₄ ≠ 0 ∧ β₁₂⁻¹ + β₁₃⁻¹ + β₂₃⁻¹ + β₁₄⁻¹ = 0
 
-/-- OPEN terminal case (Section 4.17, lines 2263-2398): the critical attached triangle, all four
-orders `s` and `δ = 2s`. The last two clauses are the algebraicity of lines 2286-2291. -/
+/-- Terminal case kept as a named hypothesis in this file (Section 4.17, `sec:d2-critical-attached`): the critical attached triangle, all four
+orders `s` and `δ = 2s`. The last two clauses are the algebraicity of Section `sec:d2-critical-attached`. -/
 def AttachedCritical (P : FlowCoeff C F) : Prop :=
   ∃ (p q A B Z β₁₂ β₁₃ β₂₃ β₁₄ : F) (p₀ w : C), p₀ ≠ 0 ∧ w ≠ 0 ∧ P.d p ≠ 0 ∧
     P.d (P.d p) = 0 ∧ q = algebraMap C F p₀ - p ∧
@@ -123,7 +123,7 @@ def AttachedCritical (P : FlowCoeff C F) : Prop :=
 hypothesis `hC` of `no_complementary_pole` (take `mP = eqMask P`, `mM = eqMask M`). `hred` is the
 series-level reduction of Section 4.16 to leading-coefficient cases. The cases not excluded in
 this file enter as named hypotheses; `Other` collects the order patterns that have no
-leading-coefficient statement here (lines 2103-2110 and 2123-2216). -/
+leading-coefficient statement here (Section `sec:d2-tangent-attached`). -/
 theorem attached_pattern_excluded (P : FlowCoeff C F) (mP mM : Fin 6 → Bool) (Other : Prop)
     (hred : PatternC mP mM → AttachedCase P ∨ AttachedAffineTriangle P ∨
       AttachedEqualGeneric P ∨ AttachedCritical P ∨ Other)

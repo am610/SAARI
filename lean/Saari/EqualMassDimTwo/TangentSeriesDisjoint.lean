@@ -2,9 +2,9 @@ import Saari.EqualMassDimTwo.TangentSeries
 import Saari.EqualMassDimTwo.TangentDisjoint
 
 /-!
-# Equal-Mass (`no_dim_two`, D2.6): series-level derivation of Section 4.3 (`0 sorry`)
+# Equal-Mass (`no_dim_two`): series-level derivation of Section 4.3 (`0 sorry`)
 
-`saari_equal_mass.tex` Sections 4.2-4.3 (lines 299-495).  From the inertial Newton system in a
+`saari_equal_mass.tex` Sections 4.2-4.3 (`sec:d2-coefficient-continuation`).  From the inertial Newton system in a
 tangential flow box (`X = z^{-m} D`, coefficientwise `D`) with two disjoint nontrue binaries
 `{0,1}`, `{2,3}`, this file derives coefficientwise the leading-coefficient identities which
 `Saari.EqualMassDimTwo.TangentDisjoint` takes as hypotheses:
@@ -24,7 +24,7 @@ namespace DimTwoTangent
 open Finset
 
 /-- Third derivative of a product of two solutions of `y'' = A y + error` (Section 4.3,
-lines 408-413, with the exterior-force errors kept). -/
+`sec:d2-tangent-binaries`, with the exterior-force errors kept). -/
 theorem product_third_error {K R : Type*} [CommRing K] [CommRing R] [Algebra K R]
     (D : Derivation K R R) {f g A ef eg : R}
     (hf : D (D f) = A * f + ef) (hg : D (D g) = A * g + eg) :
@@ -55,7 +55,7 @@ theorem psD_neg_two_mul_cube (d : Derivation C F F) (s : PowerSeries F) :
 
 omit [CharZero C] in
 /-- `D³ S = A · D S + O(z^{δ+n})` for the squared length `S = H G` of a binary
-(Section 4.3, lines 410-413). -/
+(Section 4.3, `sec:d2-tangent-binaries`). -/
 theorem binary_third (d : Derivation C F F) {H G s EH EG : PowerSeries F} (δ n : ℕ)
     (hH : psD d (psD d H) = z ^ δ * (-2 * s ^ 3) * H + z ^ (δ + n) * EH)
     (hG : psD d (psD d G) = z ^ δ * (-2 * s ^ 3) * G + z ^ (δ + n) * EG)
@@ -77,7 +77,7 @@ theorem binary_third (d : Derivation C F F) {H G s EH EG : PowerSeries F} (δ n 
   linear_combination (-6 * z ^ δ * s) * hds
 
 omit [CharZero C] in
-/-- Division of the small component of a nontrue binary by `z^{2n}` (Section 4.3, lines 386-390):
+/-- Division of the small component of a nontrue binary by `z^{2n}` (Section 4.3, `sec:d2-tangent-binaries`):
 the divided component satisfies the same oscillator equation with error `O(z^{δ+n})`. -/
 theorem binary_reduce (d : Derivation C F F) {u ub s E Eb : PowerSeries F} (δ n : ℕ)
     (hs : s ^ 2 * (u * ub) = z ^ (2 * n)) (hu0 : ev u ≠ 0) (hs0 : ev s ≠ 0)
@@ -103,7 +103,7 @@ theorem binary_reduce (d : Derivation C F F) {u ub s E Eb : PowerSeries F} (δ n
 def Amul (δ : ℕ) (σ : F) : F := if δ = 0 then -2 * σ ^ 3 else 0
 
 omit [CharZero C] in
-/-- **Oscillator / affine equation of a leading coefficient** (Section 4.3, lines 425, 439). -/
+/-- **Oscillator / affine equation of a leading coefficient** (Section 4.3, `sec:d2-tangent-binaries`, 439). -/
 theorem lead_osc (d : Derivation C F F) {H s EH : PowerSeries F} {δ n : ℕ} (hn : 0 < n)
     (hH : psD d (psD d H) = z ^ δ * (-2 * s ^ 3) * H + z ^ (δ + n) * EH) :
     d (d (ev H)) = Amul δ (ev s) * ev H := by
@@ -157,7 +157,7 @@ theorem bin_facts (d : Derivation C F F) {u ub s E Eb : PowerSeries F} (δ n : �
     exact ⟨u * G, Err, hprod, hErr⟩
 
 omit [CharZero C] in
-/-- **The two divided squared lengths** (Section 4.3, lines 414-423, 446-451): opposite leading
+/-- **The two divided squared lengths** (Section 4.3, `sec:d2-tangent-binaries`): opposite leading
 lengths, `∂B = 0` for `δ < n`, and the third derivative of `z^{-n}(S₁ - S₂)|_{z=0}` for `δ ≥ n`. -/
 theorem pair_third (d : Derivation C F F) {S1 S2 s1 s2 V E1 E2 : PowerSeries F} {δ n : ℕ}
     (hn : 0 < n) (hS1 : S1 * s1 ^ 2 = 1) (hS2 : S2 * s2 ^ 2 = 1) (hV : s1 + s2 = z ^ n * V)
@@ -282,7 +282,7 @@ theorem two_binaries (d : Derivation C F F) {u1 ub1 u2 ub2 s1 s2 V E1 Eb1 E2 Eb2
 /-! ## Pure algebra of the limiting exterior squares -/
 
 omit [CharZero C] [Algebra C F] in
-/-- Exterior squares, same axis (Section 4.3, line 461): `1 ± (h + k)/2`, `1 ± (h - k)/2`. -/
+/-- Exterior squares, same axis (Section 4.3, `sec:d2-tangent-binaries`): `1 ± (h + k)/2`, `1 ± (h - k)/2`. -/
 theorem ext_sq_same [CharZero F] {x0 x1 x2 x3 y0 y1 y2 y3 : F}
     (hx : x0 + x1 + x2 + x3 = 0) (hy : y0 + y1 + y2 + y3 = 0) (hb1 : y1 - y0 = 0)
     (hb2 : y3 - y2 = 0) (hcc : (x0 + x1) * (y0 + y1) = 1) :
@@ -302,7 +302,7 @@ theorem ext_sq_same [CharZero F] {x0 x1 x2 x3 y0 y1 y2 y3 : F}
   refine ⟨?_, ?_, ?_, ?_⟩ <;> field_simp <;> ring
 
 omit [CharZero C] [Algebra C F] in
-/-- Exterior squares, opposite axes (Section 4.3, line 479): `(1 ± h/2)(1 ± k/2)`. -/
+/-- Exterior squares, opposite axes (Section 4.3, `sec:d2-tangent-binaries`): `(1 ± h/2)(1 ± k/2)`. -/
 theorem ext_sq_opp [CharZero F] {x0 x1 x2 x3 y0 y1 y2 y3 : F}
     (hx : x0 + x1 + x2 + x3 = 0) (hy : y0 + y1 + y2 + y3 = 0) (hb1 : y1 - y0 = 0)
     (hb2 : x3 - x2 = 0) (hcc : (x0 + x1) * (y0 + y1) = 1) :
@@ -334,7 +334,7 @@ theorem inv_sq_of_mul {e q : F} (h : e ^ 2 * q = 1) : e⁻¹ ≠ 0 ∧ e⁻¹ ^ 
 /-! ## The divided inertial system of two disjoint nontrue binaries -/
 
 /-- **Divided flow-box system** for two disjoint binaries `{0,1}`, `{2,3}` whose signed lengths are
-`z^n b_j` (Section 4.3, lines 380-399): regular inertial circular components `pp, qq`, the
+`z^n b_j` (Section 4.3, `sec:d2-tangent-binaries`): regular inertial circular components `pp, qq`, the
 reciprocal binary lengths multiplied by `z^n` (`s 0`, `s 1`), the four regular exterior reciprocals
 `ex a b` (bodies `a` and `2 + b`), and Newton's equations multiplied by `z^{2m}`, `2m = δ + 3n`. -/
 structure DisjointCore (P : FlowCoeff C F) (n δ : ℕ) where
@@ -393,7 +393,7 @@ noncomputable def β : F := (ev (K.s 0))⁻¹
 noncomputable def e (a b : Fin 2) : F := ev (K.ex a b)
 
 omit [CharZero C] in
-/-- **Opposite leading lengths** `b₂ = -b₁` (Section 4.3, line 381). -/
+/-- **Opposite leading lengths** `b₂ = -b₁` (Section 4.3, `sec:d2-tangent-binaries`). -/
 theorem ev_s1 : ev (K.s 1) = -ev (K.s 0) := by
   have h := congrArg ev K.hU
   simp only [map_add, map_mul, map_pow, PowerSeries.constantCoeff_X] at h
@@ -424,7 +424,7 @@ theorem relq1 : ∃ E : PowerSeries F, psD P.d (psD P.d (K.qq 3 - K.qq 2)) =
   ⟨(K.ex 0 1 ^ 3 * (K.qq 0 - K.qq 3) + K.ex 1 1 ^ 3 * (K.qq 1 - K.qq 3)) - (K.ex 0 0 ^ 3 * (K.qq 0 - K.qq 2) + K.ex 1 0 ^ 3 * (K.qq 1 - K.qq 2)), by
     rw [map_sub, map_sub, K.hNq3, K.hNq2]; ring⟩
 
-/-- **The frame `W`** (Section 4.3, lines 393-397): the center separation has affine components
+/-- **The frame `W`** (Section 4.3, `sec:d2-tangent-binaries`): the center separation has affine components
 with product one on the divisor, hence constant components. -/
 theorem frame : K.cp * K.cq = 1 ∧ P.d K.cp = 0 ∧ P.d K.cq = 0 := by
   have h2F : (2 : F) ≠ 0 := by

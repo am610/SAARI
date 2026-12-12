@@ -1,7 +1,7 @@
 import Saari.EqualMassDimOne.TriangleElimProf
 
 /-!
-# Equal-Mass, item 3: certificates on packed integers without list passes
+# Equal-Mass, dimension one: certificates on packed integers without list passes
 
 Kernel list passes cost about `10⁻⁴` s per element whatever the element is, whereas arithmetic on
 huge packed integers is essentially free.  This module provides the tools that let the heavy

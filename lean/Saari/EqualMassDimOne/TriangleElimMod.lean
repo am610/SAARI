@@ -1,7 +1,7 @@
 import Saari.EqualMassDimOne.TriangleElimSylv
 
 /-!
-# Equal-Mass, item 3: bivariate lifts and reduction of weighted Sylvester matrices
+# Equal-Mass, dimension one: bivariate lifts and reduction of weighted Sylvester matrices
 modulo a split prime
 
 * `biP`: the element of `ℤ[α][q]` with `α`-components given by ascending `q`-coefficient lists;

@@ -119,7 +119,7 @@ def SaariPlanarFourEqualMass : Prop :=
 /-! ## Complete Global-Time (`ℝ`) Formulation & Uniform Finite Derivative Cutoff -/
 
 /-- A complete collision-free Newtonian `n`-body trajectory `(q, v)` defined for all `t : ℝ`
-(`saari_equal_mass.tex` L78–80). -/
+(`saari_equal_mass.tex`). -/
 structure IsNewtonianSolutionGlobal {n : ℕ} (G : ℝ) (m : Fin n → ℝ)
     (q v : ℝ → Fin n → Plane) : Prop where
   hG : 0 < G
@@ -148,7 +148,7 @@ def SaariConjecturePlanarGlobal (n : ℕ) : Prop :=
     HasConstantMomentOfInertiaGlobal m q →
     IsRelativeEquilibriumGlobal m q v
 
-/-- Global-time (`t ∈ ℝ`) planar four-equal-mass theorem (`saari_equal_mass.tex` L78–87). -/
+/-- Global-time (`t ∈ ℝ`) planar four-equal-mass theorem (`saari_equal_mass.tex`). -/
 def SaariPlanarFourEqualMassGlobal : Prop :=
   ∀ (G m₀ : ℝ) (q v : ℝ → Fin 4 → Plane),
     IsNewtonianSolutionGlobal G (fun _ => m₀) q v →
@@ -156,21 +156,21 @@ def SaariPlanarFourEqualMassGlobal : Prop :=
     IsRelativeEquilibriumGlobal (fun _ => m₀) q v
 
 /-- Vanishing of the first `N` time derivatives `I'(t₀) = ⋯ = I⁽ᴺ⁾(t₀) = 0` of the center-of-mass
-moment of inertia at a single instant `t₀` (`manuscript/main.tex` L98–104). -/
+moment of inertia at a single instant `t₀` (`manuscript/main.tex`). -/
 def HasVanishingInertiaJet {n : ℕ} (m : Fin n → ℝ) (N : ℕ) (t₀ : ℝ)
     (q : ℝ → Fin n → Plane) : Prop :=
   ∀ k : ℕ, 1 ≤ k → k ≤ N → iteratedDeriv k (fun s => momentOfInertia m (q s)) t₀ = 0
 
 /-- `N` is a uniform single-instant derivative-test order for the planar `n`-body Saari problem if
 vanishing of `I'(t₀), …, I⁽ᴺ⁾(t₀)` at one collision-free instant forces relative equilibrium for
-every positive mass vector (`manuscript/main.tex` L98–101). -/
+every positive mass vector (`manuscript/main.tex`). -/
 def IsUniformInertiaJetOrder (n N : ℕ) : Prop :=
   ∀ (G : ℝ) (m : Fin n → ℝ) (a b : ℝ) (q v : ℝ → Fin n → Plane),
     IsNewtonianSolution G m a b q v →
     (∃ t₀ ∈ Ioo a b, HasVanishingInertiaJet m N t₀ q) →
     IsRelativeEquilibrium m a b q
 
-/-- **Corollary (`manuscript/main.tex` L98–107, Uniform Derivative Test):**
+/-- **Corollary (`manuscript/main.tex`, Uniform Derivative Test):**
 There exists a least order `N_*` with `14 ≤ N_* ≤ 2^18 * 81^17` such that vanishing of the first
 `N_*` inertia derivatives at one collision-free instant forces a relative equilibrium for all
 positive four-body mass vectors. -/

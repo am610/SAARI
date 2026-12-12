@@ -168,6 +168,6 @@ theorem goldenTriangle_boundary_rescale {K : Type*} [Field K] [CharZero K] (a q 
     triangleBoundary 3 (3*(a-1)) (4*a) (3*q) =
       3^13 * triangleBoundary 1 (a-1) (4*(1+(a-1))/3) q := by
   rw [← triangleBoundary_rescale]
-  congr 1 <;> ring
+  congr 1; ring
 
 end Saari.EqualMass

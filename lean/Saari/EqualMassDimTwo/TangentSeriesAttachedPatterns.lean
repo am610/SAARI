@@ -3,7 +3,7 @@ import Saari.EqualMassDimTwo.TangentCriticalFinalAttached
 import Saari.EqualMassDimTwo.TangentCriticalStar
 
 /-!
-# Equal-Mass (`no_dim_two`, D2.7): pattern `C` in closure form (`0 sorry`)
+# Equal-Mass (`no_dim_two`): pattern `C` in closure form (`0 sorry`)
 
 `FinitePatternExclusion PatternC` (TeX Sections 4.16-4.17, attached nontrue triangle) from NAMED
 open statements, each with the quantifier prefix of `FinitePatternExclusion` followed by the
@@ -12,7 +12,7 @@ canonical relabelling `T'` of the model (`AttachedCanonicalClause`):
 * `AttachedAlgHyp`    : the two algebraicity clauses of the critical system (all four orders `s`,
   `2 m = 5 s`);
 * `AttachedOneMaxHyp` : the series-level reduction for the order patterns "attached edge and
-  exactly one triangle edge maximal" (TeX 2123-2216).
+  exactly one triangle edge maximal" (TeX Section `sec:d2-tangent-attached`).
 
 Derived here: `hvar` (`p/q` nonconstant) from `VarZ` in the canonical labelling
 (`TangentInertialModel.hvar_attached`, pure algebra of the centre of mass and the unit inertia), and
@@ -165,7 +165,7 @@ def AttachedCanonicalClause
           (∃ σ : Equiv.Perm (Fin 4), T' = T.relabel σ ∨ T' = T.swap.relabel σ) →
           T'.AttachedCanonical → Q FB.toFlowCoeff FB.m T'
 
-/-- **NAMED open statement (TeX 4.17, lines 2286-2291)**: the algebraicity clauses of the critical
+/-- **Named statement (not proved in this file) (TeX 4.17, `sec:d2-critical-attached`)**: the algebraicity clauses of the critical
 attached system, for the canonical relabelling (all four orders `s`, `2 m = 5 s`). -/
 def AttachedAlgHyp : Prop :=
   AttachedCanonicalClause fun _ m T' =>
@@ -181,7 +181,7 @@ def AttachedTarget (P : FlowCoeff ℂ (LaurentSeries ℂ)) : Prop :=
   AttachedCase P ∨ AttachedAffineTriangle P ∨ AttachedEqualGeneric P ∨ AttachedCritical P ∨
     AttachedOther P
 
-/-- **NAMED open statement (TeX 2123-2216)**: series-level reduction for the order patterns in
+/-- **Named statement (not proved in this file) (TeX Section `sec:d2-tangent-attached`)**: series-level reduction for the order patterns in
 which the attached edge `2` and exactly one triangle edge (`0`, `1`: incident; `3`: complementary)
 have the maximal order `s`, the two other triangle edges a common order `t < s`. -/
 def AttachedOneMaxHyp : Prop :=
@@ -193,7 +193,7 @@ def AttachedOneMaxHyp : Prop :=
     (∀ s t : ℕ, 0 < t → t < s → T'.OrdIs 3 s → T'.OrdIs 2 s → T'.OrdIs 0 t → T'.OrdIs 1 t →
       AttachedTarget P)
 
-/-- **Pattern `C` (TeX 4.16-4.17)** in closure form, from the two named open statements. -/
+/-- **Pattern `C` (TeX 4.16-4.17)** in closure form, from the two named statements. -/
 theorem finitePatternExclusion_C (halg : AttachedAlgHyp) (hone : AttachedOneMaxHyp) :
     FinitePatternExclusion PatternC := by
   classical

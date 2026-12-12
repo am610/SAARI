@@ -73,7 +73,7 @@ theorem no_rect_chart_A_q0_b0 {u : ℝ} (hu : u ∈ Ioo (0 : ℝ) 1)
   have hp2' : p ^ 2 = evalPolyIntC (u : ℂ) w₁ := by
     rw [hp2, evalPolyIntC_eq_aeval]; dsimp only [w₁, aq0_w1]
     simp only [listToPolyInt, map_add, map_mul, map_zero, mul_zero, add_zero, Polynomial.aeval_C, Polynomial.aeval_X,
-      algebraMap_int_eq, Int.coe_castRingHom, Int.cast_zero, Int.cast_one, Int.cast_neg, Int.cast_ofNat]
+      algebraMap_int_eq, Int.coe_castRingHom, Int.cast_one, Int.cast_neg, Int.cast_ofNat]
     ring
   let ψ := BiQuad.liftHom (evalPolyIntC (u : ℂ)) (w₂ := (0 : Polynomial ℤ)) p 0 hp2' (by simp)
   have hc2 := congrArg ψ heq2
@@ -223,7 +223,7 @@ theorem no_rect_chart_A_p_zero_bnz {u : ℝ} (hu : u ∈ Ioo (0 : ℝ) 1)
     rw [hw2]; dsimp only [w₁, a_p_zero_w1]
     simp only [listToPolyInt2, listToPolyInt, map_add, map_mul, map_zero, mul_zero, add_zero, evalPolyInt2C_C, evalPolyInt2C_X,
       Polynomial.aeval_C, Polynomial.aeval_X, algebraMap_int_eq, Int.coe_castRingHom,
-      Int.cast_zero, Int.cast_one, Int.cast_neg, Int.cast_ofNat]
+      Int.cast_one, Int.cast_neg, Int.cast_ofNat]
     ring
   let ψ := BiQuad.liftHom (evalPolyInt2C (u : ℂ) t) (w₂ := (0 : Polynomial (Polynomial ℤ))) q 0 hw2' (by simp)
   have hc2 := congrArg ψ heq2
@@ -425,7 +425,7 @@ theorem no_rect_chart_A_q_zero_bnz {u : ℝ} (hu : u ∈ Ioo (0 : ℝ) 1)
     rw [hw2]; dsimp only [w₁, a_q_zero_w1]
     simp only [listToPolyInt2, listToPolyInt, map_add, map_mul, map_zero, mul_zero, add_zero, evalPolyInt2C_C, evalPolyInt2C_X,
       Polynomial.aeval_C, Polynomial.aeval_X, algebraMap_int_eq, Int.coe_castRingHom,
-      Int.cast_zero, Int.cast_one, Int.cast_neg, Int.cast_ofNat]
+      Int.cast_one, Int.cast_neg, Int.cast_ofNat]
     ring
   let ψ := BiQuad.liftHom (evalPolyInt2C (u : ℂ) t) (w₂ := (0 : Polynomial (Polynomial ℤ))) p 0 hw2' (by simp)
   have hc2 := congrArg ψ heq2
@@ -536,11 +536,11 @@ theorem no_rect_chart_A_mixed_bnz {u : ℝ} (hu : u ∈ Ioo (0 : ℝ) 1)
     have heq1' : Polynomial.aeval (u : ℂ) (listToPolyInt amix_a11) * (p ^ 2) +
         Polynomial.aeval (u : ℂ) (listToPolyInt amix_a12) * (q ^ 2) -
         Polynomial.aeval (u : ℂ) (listToPolyInt amix_rhs1) = 0 := by
-      simp only [amix_a11, amix_a12, amix_rhs1, listToPolyInt, map_add, map_mul, map_zero, mul_zero, add_zero, Polynomial.aeval_C, Polynomial.aeval_X, algebraMap_int_eq, Int.coe_castRingHom, Int.cast_zero, Int.cast_one, Int.cast_neg, Int.cast_ofNat]; linear_combination hkin
+      simp only [amix_a11, amix_a12, amix_rhs1, listToPolyInt, map_add, map_mul, map_zero, mul_zero, add_zero, Polynomial.aeval_C, Polynomial.aeval_X, algebraMap_int_eq, Int.coe_castRingHom, Int.cast_one, Int.cast_neg, Int.cast_ofNat]; linear_combination hkin
     have heq2' : Polynomial.aeval (u : ℂ) (listToPolyInt amix_a21) * (p ^ 2) +
         Polynomial.aeval (u : ℂ) (listToPolyInt amix_a22) * (q ^ 2) -
         Polynomial.aeval (u : ℂ) (listToPolyInt amix_rhs2) = 0 := by
-      have hu2 := rectPotScaled_two_zero_of_eq_zero hu (by omega) hU2; rw [rectU2Reduced_eq_aeval] at hu2; unfold u2B2List u2BCList u2C2List u2P2List u2Q2List u2DsqList at hu2; simp only [amix_a21, amix_a22, amix_rhs2, listToPolyInt, map_add, map_mul, map_zero, mul_zero, add_zero, Polynomial.aeval_C, Polynomial.aeval_X, algebraMap_int_eq, Int.coe_castRingHom, Int.cast_zero, Int.cast_one, Int.cast_neg, Int.cast_ofNat] at hu2 ⊢; linear_combination hu2
+      have hu2 := rectPotScaled_two_zero_of_eq_zero hu (by omega) hU2; rw [rectU2Reduced_eq_aeval] at hu2; unfold u2B2List u2BCList u2C2List u2P2List u2Q2List u2DsqList at hu2; simp only [amix_a21, amix_a22, amix_rhs2, listToPolyInt, map_add, map_mul, map_zero, mul_zero, add_zero, Polynomial.aeval_C, Polynomial.aeval_X, algebraMap_int_eq, Int.coe_castRingHom, Int.cast_one, Int.cast_neg, Int.cast_ofNat] at hu2 ⊢; linear_combination hu2
     have hg_ne := aeval_knownUFactorPoly_ne_zero hu hnsq (c := (-8)) (by decide) 1 1 1 0 0 0
     have hden_p : listToPolyInt amix_a11 * listToPolyInt amix_a22 -
         listToPolyInt amix_a12 * listToPolyInt amix_a21 =
@@ -672,7 +672,7 @@ theorem no_rect_chart_A_mixed_bnz {u : ℝ} (hu : u ∈ Ioo (0 : ℝ) 1)
     simp only [ψ, b_bq, BiQuad.liftHom_inl, evalPolyIntC_eq_aeval, hb_id, map_mul]
     dsimp only [Den_c]
     simp only [listToPolyInt, map_add, map_mul, map_zero, Polynomial.aeval_C, Polynomial.aeval_X,
-      algebraMap_int_eq, Int.coe_castRingHom, Int.cast_zero, Int.cast_ofNat]
+      algebraMap_int_eq, Int.coe_castRingHom, Int.cast_ofNat]
     ring
   have hψc : ψ c_bq = Den_c * (-(1 - (u : ℂ) ^ 2) ^ 3) := by
     have hc_id : listToPolyInt amix_c = listToPolyInt amix_Den * listToPolyInt [-1, 0, 3, 0, -3, 0, 1] :=
@@ -683,7 +683,7 @@ theorem no_rect_chart_A_mixed_bnz {u : ℝ} (hu : u ∈ Ioo (0 : ℝ) 1)
     simp only [ψ, c_bq, BiQuad.liftHom_inl, evalPolyIntC_eq_aeval, hc_id, map_mul]
     dsimp only [Den_c]
     simp only [listToPolyInt, map_add, map_mul, map_zero, Polynomial.aeval_C, Polynomial.aeval_X,
-      algebraMap_int_eq, Int.coe_castRingHom, Int.cast_zero, Int.cast_one, Int.cast_neg, Int.cast_ofNat]
+      algebraMap_int_eq, Int.coe_castRingHom, Int.cast_one, Int.cast_neg, Int.cast_ofNat]
     ring
   have hψ0 : ψ (BiQuad.inlHom w₁ w₂ 0) = 0 := by simp [ψ]
   have hψu : ψ (BiQuad.inlHom w₁ w₂ Polynomial.X) = (u : ℂ) := by simp [ψ, evalPolyIntC_eq_aeval]
@@ -695,7 +695,7 @@ theorem no_rect_chart_A_mixed_bnz {u : ℝ} (hu : u ∈ Ioo (0 : ℝ) 1)
   rw [hψ0, hψu, hψb, hψc, hψ1, hψ2, hhom4, hU4, mul_zero] at hc4
   rw [hψ0, hψu, hψb, hψc, hψ1, hψ2, hhom6, hU6, mul_zero] at hc6
   dsimp only [ψ, tgt4, tgt6] at hc4 hc6
-  simp only [BiQuad.liftHom_apply, evalPolyIntC_eq_aeval, map_zero, zero_mul, mul_zero,
+  simp only [BiQuad.liftHom_apply, evalPolyIntC_eq_aeval, map_zero, zero_mul, 
     add_zero, map_mul] at hc4 hc6
   have hP0 : Polynomial.aeval (u : ℂ) (listToPolyInt amix_Pstr) = 0 :=
     (mul_eq_zero.mp hc4.symm).resolve_left
@@ -743,11 +743,11 @@ theorem no_rect_chart_B_p0_b0 {u : ℝ} (hu : u ∈ Ioo (0 : ℝ) 1)
     have heq1' : Polynomial.aeval (u : ℂ) (listToPolyInt bp0_a11) * (c ^ 2) +
         Polynomial.aeval (u : ℂ) (listToPolyInt bp0_a12) * (q ^ 2) -
         Polynomial.aeval (u : ℂ) (listToPolyInt bp0_rhs1) = 0 := by
-      simp only [bp0_a11, bp0_a12, bp0_rhs1, listToPolyInt, map_add, map_mul, map_zero, mul_zero, add_zero, Polynomial.aeval_C, Polynomial.aeval_X, algebraMap_int_eq, Int.coe_castRingHom, Int.cast_zero, Int.cast_one, Int.cast_neg, Int.cast_ofNat]; linear_combination hvir
+      simp only [bp0_a11, bp0_a12, bp0_rhs1, listToPolyInt, map_add, map_mul, map_zero, mul_zero, add_zero, Polynomial.aeval_C, Polynomial.aeval_X, algebraMap_int_eq, Int.coe_castRingHom, Int.cast_one, Int.cast_neg, Int.cast_ofNat]; linear_combination hvir
     have heq2' : Polynomial.aeval (u : ℂ) (listToPolyInt bp0_a21) * (c ^ 2) +
         Polynomial.aeval (u : ℂ) (listToPolyInt bp0_a22) * (q ^ 2) -
         Polynomial.aeval (u : ℂ) (listToPolyInt bp0_rhs2) = 0 := by
-      have hu2 := rectPotScaled_two_zero_of_eq_zero hu (by omega) hU2; rw [rectU2Reduced_eq_aeval] at hu2; unfold u2B2List u2BCList u2C2List u2P2List u2Q2List u2DsqList at hu2; simp only [bp0_a21, bp0_a22, bp0_rhs2, listToPolyInt, map_add, map_mul, map_zero, mul_zero, add_zero, Polynomial.aeval_C, Polynomial.aeval_X, algebraMap_int_eq, Int.coe_castRingHom, Int.cast_zero, Int.cast_one, Int.cast_neg, Int.cast_ofNat] at hu2 ⊢; linear_combination hu2
+      have hu2 := rectPotScaled_two_zero_of_eq_zero hu (by omega) hU2; rw [rectU2Reduced_eq_aeval] at hu2; unfold u2B2List u2BCList u2C2List u2P2List u2Q2List u2DsqList at hu2; simp only [bp0_a21, bp0_a22, bp0_rhs2, listToPolyInt, map_add, map_mul, map_zero, mul_zero, add_zero, Polynomial.aeval_C, Polynomial.aeval_X, algebraMap_int_eq, Int.coe_castRingHom, Int.cast_one, Int.cast_neg, Int.cast_ofNat] at hu2 ⊢; linear_combination hu2
     have hg_ne := aeval_knownUFactorPoly_ne_zero hu hnsq (c := 8) (by decide) 1 2 4 0 0 0
     have hden_p : listToPolyInt bp0_a11 * listToPolyInt bp0_a22 -
         listToPolyInt bp0_a12 * listToPolyInt bp0_a21 =
@@ -895,20 +895,19 @@ theorem no_rect_chart_B_p0_b0 {u : ℝ} (hu : u ∈ Ioo (0 : ℝ) 1)
     dsimp only [Den_c]; ring
   have hψu : ψ (BiQuad.inlHom w₁ w₂ Polynomial.X) = (u : ℂ) := by simp [ψ, evalPolyIntC_eq_aeval]
   have hψb : ψ 0 = Den_c * 0 := by simp
-  have hψc : ψ (BiQuad.gen1 w₁ w₂) = Den_c * c := by simp [ψ, BiQuad.gen1, BiQuad.gen2, s₁, s₂]
-  have hψp : ψ 0 = Den_c * 0 := by simp [ψ, BiQuad.gen1, BiQuad.gen2, s₁, s₂]
-  have hψq : ψ (BiQuad.gen2 w₁ w₂) = Den_c * q := by simp [ψ, BiQuad.gen1, BiQuad.gen2, s₁, s₂]
+  have hψc : ψ (BiQuad.gen1 w₁ w₂) = Den_c * c := by simp [ψ, BiQuad.gen1, s₁, s₂]
+  have hψp : ψ 0 = Den_c * 0 := by simp [ψ, s₁, s₂]
+  have hψq : ψ (BiQuad.gen2 w₁ w₂) = Den_c * q := by simp [ψ, BiQuad.gen2, s₁, s₂]
   have hhom4 := rectPotScaled_homog Den_c 1 (u : ℂ) 0 c 0 q 6 4 (by omega)
   have hhom6 := rectPotScaled_homog Den_c 1 (u : ℂ) 0 c 0 q 6 6 (by omega)
   rw [hψd, hψu] at hc4 hc6
   try rw [hψb] at hc4 hc6
   try rw [hψc] at hc4 hc6
-  try rw [hψp] at hc4 hc6
   try rw [hψq] at hc4 hc6
   rw [hhom4, hU4, mul_zero] at hc4
   rw [hhom6, hU6, mul_zero] at hc6
   dsimp only [ψ, tgt4, tgt6] at hc4 hc6
-  simp only [BiQuad.liftHom_apply, evalPolyIntC_eq_aeval, map_zero, zero_mul, mul_zero,
+  simp only [BiQuad.liftHom_apply, evalPolyIntC_eq_aeval, map_zero, zero_mul, 
     add_zero, map_mul] at hc4 hc6
   have hP0 : Polynomial.aeval (u : ℂ) (listToPolyInt bp0_Pstr) = 0 :=
     (mul_eq_zero.mp hc4.symm).resolve_left
@@ -958,11 +957,11 @@ theorem no_rect_chart_B_q0_b0 {u : ℝ} (hu : u ∈ Ioo (0 : ℝ) 1)
     have heq1' : Polynomial.aeval (u : ℂ) (listToPolyInt bq0_a11) * (c ^ 2) +
         Polynomial.aeval (u : ℂ) (listToPolyInt bq0_a12) * (p ^ 2) -
         Polynomial.aeval (u : ℂ) (listToPolyInt bq0_rhs1) = 0 := by
-      simp only [bq0_a11, bq0_a12, bq0_rhs1, listToPolyInt, map_add, map_mul, map_zero, mul_zero, add_zero, Polynomial.aeval_C, Polynomial.aeval_X, algebraMap_int_eq, Int.coe_castRingHom, Int.cast_zero, Int.cast_one, Int.cast_neg, Int.cast_ofNat]; linear_combination hvir
+      simp only [bq0_a11, bq0_a12, bq0_rhs1, listToPolyInt, map_add, map_mul, map_zero, mul_zero, add_zero, Polynomial.aeval_C, Polynomial.aeval_X, algebraMap_int_eq, Int.coe_castRingHom, Int.cast_one, Int.cast_neg, Int.cast_ofNat]; linear_combination hvir
     have heq2' : Polynomial.aeval (u : ℂ) (listToPolyInt bq0_a21) * (c ^ 2) +
         Polynomial.aeval (u : ℂ) (listToPolyInt bq0_a22) * (p ^ 2) -
         Polynomial.aeval (u : ℂ) (listToPolyInt bq0_rhs2) = 0 := by
-      have hu2 := rectPotScaled_two_zero_of_eq_zero hu (by omega) hU2; rw [rectU2Reduced_eq_aeval] at hu2; unfold u2B2List u2BCList u2C2List u2P2List u2Q2List u2DsqList at hu2; simp only [bq0_a21, bq0_a22, bq0_rhs2, listToPolyInt, map_add, map_mul, map_zero, mul_zero, add_zero, Polynomial.aeval_C, Polynomial.aeval_X, algebraMap_int_eq, Int.coe_castRingHom, Int.cast_zero, Int.cast_one, Int.cast_neg, Int.cast_ofNat] at hu2 ⊢; linear_combination hu2
+      have hu2 := rectPotScaled_two_zero_of_eq_zero hu (by omega) hU2; rw [rectU2Reduced_eq_aeval] at hu2; unfold u2B2List u2BCList u2C2List u2P2List u2Q2List u2DsqList at hu2; simp only [bq0_a21, bq0_a22, bq0_rhs2, listToPolyInt, map_add, map_mul, map_zero, mul_zero, add_zero, Polynomial.aeval_C, Polynomial.aeval_X, algebraMap_int_eq, Int.coe_castRingHom, Int.cast_one, Int.cast_neg, Int.cast_ofNat] at hu2 ⊢; linear_combination hu2
     have hg_ne := aeval_knownUFactorPoly_ne_zero hu hnsq (c := (-8)) (by decide) 1 1 1 0 0 0
     have hden_p : listToPolyInt bq0_a11 * listToPolyInt bq0_a22 -
         listToPolyInt bq0_a12 * listToPolyInt bq0_a21 =
@@ -1110,20 +1109,19 @@ theorem no_rect_chart_B_q0_b0 {u : ℝ} (hu : u ∈ Ioo (0 : ℝ) 1)
     dsimp only [Den_c]; ring
   have hψu : ψ (BiQuad.inlHom w₁ w₂ Polynomial.X) = (u : ℂ) := by simp [ψ, evalPolyIntC_eq_aeval]
   have hψb : ψ 0 = Den_c * 0 := by simp
-  have hψc : ψ (BiQuad.gen1 w₁ w₂) = Den_c * c := by simp [ψ, BiQuad.gen1, BiQuad.gen2, s₁, s₂]
-  have hψp : ψ (BiQuad.gen2 w₁ w₂) = Den_c * p := by simp [ψ, BiQuad.gen1, BiQuad.gen2, s₁, s₂]
-  have hψq : ψ 0 = Den_c * 0 := by simp [ψ, BiQuad.gen1, BiQuad.gen2, s₁, s₂]
+  have hψc : ψ (BiQuad.gen1 w₁ w₂) = Den_c * c := by simp [ψ, BiQuad.gen1, s₁, s₂]
+  have hψp : ψ (BiQuad.gen2 w₁ w₂) = Den_c * p := by simp [ψ, BiQuad.gen2, s₁, s₂]
+  have hψq : ψ 0 = Den_c * 0 := by simp [ψ, s₁, s₂]
   have hhom4 := rectPotScaled_homog Den_c 1 (u : ℂ) 0 c p 0 6 4 (by omega)
   have hhom6 := rectPotScaled_homog Den_c 1 (u : ℂ) 0 c p 0 6 6 (by omega)
   rw [hψd, hψu] at hc4 hc6
   try rw [hψb] at hc4 hc6
   try rw [hψc] at hc4 hc6
   try rw [hψp] at hc4 hc6
-  try rw [hψq] at hc4 hc6
   rw [hhom4, hU4, mul_zero] at hc4
   rw [hhom6, hU6, mul_zero] at hc6
   dsimp only [ψ, tgt4, tgt6] at hc4 hc6
-  simp only [BiQuad.liftHom_apply, evalPolyIntC_eq_aeval, map_zero, zero_mul, mul_zero,
+  simp only [BiQuad.liftHom_apply, evalPolyIntC_eq_aeval, map_zero, zero_mul, 
     add_zero, map_mul] at hc4 hc6
   have hP0 : Polynomial.aeval (u : ℂ) (listToPolyInt bq0_Pstr) = 0 :=
     (mul_eq_zero.mp hc4.symm).resolve_left
@@ -1171,11 +1169,11 @@ theorem no_rect_chart_B_mixed_b0 {u : ℝ} (hu : u ∈ Ioo (0 : ℝ) 1)
     have heq1' : Polynomial.aeval (u : ℂ) (listToPolyInt bm0_a11) * (p ^ 2) +
         Polynomial.aeval (u : ℂ) (listToPolyInt bm0_a12) * (q ^ 2) -
         Polynomial.aeval (u : ℂ) (listToPolyInt bm0_rhs1) = 0 := by
-      simp only [bm0_a11, bm0_a12, bm0_rhs1, listToPolyInt, map_add, map_mul, map_zero, mul_zero, add_zero, Polynomial.aeval_C, Polynomial.aeval_X, algebraMap_int_eq, Int.coe_castRingHom, Int.cast_zero, Int.cast_one, Int.cast_neg, Int.cast_ofNat]; linear_combination hvir
+      simp only [bm0_a11, bm0_a12, bm0_rhs1, listToPolyInt, map_add, map_mul, map_zero, mul_zero, add_zero, Polynomial.aeval_C, Polynomial.aeval_X, algebraMap_int_eq, Int.coe_castRingHom, Int.cast_one, Int.cast_neg, Int.cast_ofNat]; linear_combination hvir
     have heq2' : Polynomial.aeval (u : ℂ) (listToPolyInt bm0_a21) * (p ^ 2) +
         Polynomial.aeval (u : ℂ) (listToPolyInt bm0_a22) * (q ^ 2) -
         Polynomial.aeval (u : ℂ) (listToPolyInt bm0_rhs2) = 0 := by
-      have hu2 := rectPotScaled_two_zero_of_eq_zero hu (by omega) hU2; rw [rectU2Reduced_eq_aeval] at hu2; unfold u2B2List u2BCList u2C2List u2P2List u2Q2List u2DsqList at hu2; simp only [bm0_a21, bm0_a22, bm0_rhs2, listToPolyInt, map_add, map_mul, map_zero, mul_zero, add_zero, Polynomial.aeval_C, Polynomial.aeval_X, algebraMap_int_eq, Int.coe_castRingHom, Int.cast_zero, Int.cast_one, Int.cast_neg, Int.cast_ofNat] at hu2 ⊢; linear_combination hu2
+      have hu2 := rectPotScaled_two_zero_of_eq_zero hu (by omega) hU2; rw [rectU2Reduced_eq_aeval] at hu2; unfold u2B2List u2BCList u2C2List u2P2List u2Q2List u2DsqList at hu2; simp only [bm0_a21, bm0_a22, bm0_rhs2, listToPolyInt, map_add, map_mul, map_zero, mul_zero, add_zero, Polynomial.aeval_C, Polynomial.aeval_X, algebraMap_int_eq, Int.coe_castRingHom, Int.cast_one, Int.cast_neg, Int.cast_ofNat] at hu2 ⊢; linear_combination hu2
     have hg_ne := aeval_knownUFactorPoly_ne_zero hu hnsq (c := 8) (by decide) 1 1 1 2 0 0
     have hden_p : listToPolyInt bm0_a11 * listToPolyInt bm0_a22 -
         listToPolyInt bm0_a12 * listToPolyInt bm0_a21 =
@@ -1300,20 +1298,19 @@ theorem no_rect_chart_B_mixed_b0 {u : ℝ} (hu : u ∈ Ioo (0 : ℝ) 1)
     dsimp only [Den_c]; ring
   have hψu : ψ (BiQuad.inlHom w₁ w₂ Polynomial.X) = (u : ℂ) := by simp [ψ, evalPolyIntC_eq_aeval]
   have hψb : ψ 0 = Den_c * 0 := by simp
-  have hψc : ψ 0 = Den_c * 0 := by simp [ψ, BiQuad.gen1, BiQuad.gen2, s₁, s₂]
-  have hψp : ψ (BiQuad.gen1 w₁ w₂) = Den_c * p := by simp [ψ, BiQuad.gen1, BiQuad.gen2, s₁, s₂]
-  have hψq : ψ (BiQuad.gen2 w₁ w₂) = Den_c * q := by simp [ψ, BiQuad.gen1, BiQuad.gen2, s₁, s₂]
+  have hψc : ψ 0 = Den_c * 0 := by simp [ψ, s₁, s₂]
+  have hψp : ψ (BiQuad.gen1 w₁ w₂) = Den_c * p := by simp [ψ, BiQuad.gen1, s₁, s₂]
+  have hψq : ψ (BiQuad.gen2 w₁ w₂) = Den_c * q := by simp [ψ, BiQuad.gen2, s₁, s₂]
   have hhom4 := rectPotScaled_homog Den_c 1 (u : ℂ) 0 0 p q 6 4 (by omega)
   have hhom6 := rectPotScaled_homog Den_c 1 (u : ℂ) 0 0 p q 6 6 (by omega)
   rw [hψd, hψu] at hc4 hc6
   try rw [hψb] at hc4 hc6
-  try rw [hψc] at hc4 hc6
   try rw [hψp] at hc4 hc6
   try rw [hψq] at hc4 hc6
   rw [hhom4, hU4, mul_zero] at hc4
   rw [hhom6, hU6, mul_zero] at hc6
   dsimp only [ψ, tgt4, tgt6] at hc4 hc6
-  simp only [BiQuad.liftHom_apply, evalPolyIntC_eq_aeval, map_zero, zero_mul, mul_zero,
+  simp only [BiQuad.liftHom_apply, evalPolyIntC_eq_aeval, map_zero, zero_mul, 
     add_zero, map_mul] at hc4 hc6
   have hP0 : Polynomial.aeval (u : ℂ) (listToPolyInt bm0_Pstr) = 0 :=
     (mul_eq_zero.mp hc4.symm).resolve_left
@@ -1402,7 +1399,7 @@ theorem no_rect_chart_B_mixed_bnz {u : ℝ} (hu : u ∈ Ioo (0 : ℝ) 1)
       dsimp only [Xb, bmb_a11, bmb_a12, bmb_rhs1]
       simp only [listToPolyInt2, listToPolyInt, map_add, map_mul, map_zero, mul_zero, add_zero, evalPolyInt2C_C, evalPolyInt2C_X,
         Polynomial.aeval_C, Polynomial.aeval_X, algebraMap_int_eq, Int.coe_castRingHom,
-        Int.cast_zero, Int.cast_one, Int.cast_neg, Int.cast_ofNat]
+        Int.cast_one, Int.cast_neg, Int.cast_ofNat]
       linear_combination hvir
     have heq2' : evalPolyInt2C (u : ℂ) Xb (listToPolyInt2 bmb_a21) * p ^ 2 +
         evalPolyInt2C (u : ℂ) Xb (listToPolyInt2 bmb_a22) * q ^ 2 -
@@ -1413,7 +1410,7 @@ theorem no_rect_chart_B_mixed_bnz {u : ℝ} (hu : u ∈ Ioo (0 : ℝ) 1)
       dsimp only [Xb, bmb_a21, bmb_a22, bmb_rhs2]
       simp only [listToPolyInt2, listToPolyInt, map_add, map_mul, map_zero, mul_zero, add_zero, evalPolyInt2C_C, evalPolyInt2C_X,
         Polynomial.aeval_C, Polynomial.aeval_X, algebraMap_int_eq, Int.coe_castRingHom,
-        Int.cast_zero, Int.cast_one, Int.cast_neg, Int.cast_ofNat] at hu2 ⊢
+        Int.cast_one, Int.cast_neg, Int.cast_ofNat] at hu2 ⊢
       linear_combination hu2
     have hg_ne := aeval_knownUFactorPoly_ne_zero hu hnsq (c := 8) (by decide) 1 1 1 1 0 0
     have hden_p : listToPolyInt2 bmb_a11 * listToPolyInt2 bmb_a22 -
@@ -1622,7 +1619,7 @@ theorem no_rect_chart_B_mixed_bnz {u : ℝ} (hu : u ∈ Ioo (0 : ℝ) 1)
   rw [hψd, hψu, hψb, hψc, hψ1, hψ2, hhom5, hU5, mul_zero] at hc5
   rw [hψd, hψu, hψb, hψc, hψ1, hψ2, hhom6, hU6, mul_zero] at hc6
   dsimp only [ψ, tgt4, tgt5, tgt6] at hc4 hc5 hc6
-  simp only [BiQuad.liftHom_apply, map_zero, zero_mul, mul_zero, add_zero, zero_add,
+  simp only [BiQuad.liftHom_apply, map_zero, zero_mul, add_zero, zero_add,
     map_mul, map_add, map_pow, evalPolyInt2C_C, evalPolyInt2C_X] at hc4 hc5 hc6
   have hL5_ne := aeval_knownUFactorPoly_ne_zero hu hnsq (c := 15564440312192434176) (by decide) 26 26 26 37 2 2
   have hlin5 : Polynomial.aeval (u : ℂ) (listToPolyInt bmb_B5) +

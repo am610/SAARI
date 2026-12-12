@@ -2,9 +2,9 @@ import Saari.EqualMassDimTwo.TangentPoint
 import Saari.EqualMassDimTwo.TanOscillator
 
 /-!
-# Equal-Mass (`no_dim_two`, D2.6): tangential disjoint nontrue binaries (`0 sorry`)
+# Equal-Mass (`no_dim_two`): tangential disjoint nontrue binaries (`0 sorry`)
 
-`saari_equal_mass.tex` Section 4.3 (lines 349-495), at the level of the leading flow-box coefficients.
+`saari_equal_mass.tex` Section 4.3 (`sec:d2-tangent-binaries`), at the level of the leading flow-box coefficients.
 Notation of the TeX: `h, k` the limiting large circular components of the two binaries in the frame
 `W = (1, 1)`, `B = β²` the common divided squared length, `B/h`, `B/k` the divided small components,
 `δ = 2m - 3n`.  The four exterior signed lengths `ρ i j` have squares
@@ -14,10 +14,10 @@ Notation of the TeX: `h, k` the limiting large circular components of the two bi
 
 Proved here (hypotheses = the coefficient identities derived in the TeX from Newton's equations):
 
-* `disjoint_delta_zero` (`δ = 0`, lines 425-437): oscillators with multipliers `A`, `-A` and constant
+* `disjoint_delta_zero` (`δ = 0`, Section `sec:d2-tangent-binaries`): oscillators with multipliers `A`, `-A` and constant
   `B`, with `k` algebraic over `C(h)`: impossible.
-* `disjoint_delta_small` (`0 < δ < n`, lines 439-444): affine components with constant product.
-* `disjoint_same_axis`, `disjoint_opposite_axes` (`δ ≥ n`, lines 444-495): affine components and
+* `disjoint_delta_small` (`0 < δ < n`, Section `sec:d2-tangent-binaries`): affine components with constant product.
+* `disjoint_same_axis`, `disjoint_opposite_axes` (`δ ≥ n`, Section `sec:d2-tangent-binaries`): affine components and
   `(β³ (U - U_ext))''' = λ β⁻³ B'` (`λ = 2` for `δ = n`, `λ = 0` for `δ > n`): impossible.
 -/
 
@@ -127,7 +127,7 @@ lemma exists_other (j : Fin 2) : ∃ j' : Fin 2, j' ≠ j := by
 /-! ## `δ = 0` and `0 < δ < n` -/
 
 /-- A constant nonzero product of two affine functions has constant factors
-(Section 4.3, line 441). -/
+(Section 4.3, `sec:d2-tangent-binaries`). -/
 theorem const_of_affine_mul_const (D : Derivation C F F) {f g : F} (hg0 : g ≠ 0)
     (hf : D (D f) = 0) (hg : D (D g) = 0) (hfg : D (f * g) = 0) : D f = 0 := by
   have h2F : (2 : F) ≠ 0 := by
@@ -143,7 +143,7 @@ theorem const_of_affine_mul_const (D : Derivation C F F) {f g : F} (hg0 : g ≠ 
   · rw [h, mul_zero, zero_add] at h1
     exact (mul_eq_zero.mp h1).resolve_left hg0
 
-/-- **Section 4.3, `0 < δ < n`** (lines 439-444): all four limiting components are affine and their
+/-- **Section 4.3, `0 < δ < n`** (Section `sec:d2-tangent-binaries`): all four limiting components are affine and their
 common product `B` is constant; then `h, k` are both constant. -/
 theorem disjoint_delta_small (D : Derivation C F F) {h k β : F} (hh0 : h ≠ 0) (hk0 : k ≠ 0)
     (hβ0 : β ≠ 0) (hB : D (β ^ 2) = 0)
@@ -174,7 +174,7 @@ private lemma log_sq_of_pair (D : Derivation C F F) {f B A : F} (hf0 : f ≠ 0) 
   have := (mul_eq_zero.mp this).resolve_left h2F
   linear_combination -this
 
-/-- **Section 4.3, `δ = 0`** (lines 425-437): the pairs `(h, B/h)`, `(k, B/k)` satisfy the oscillator
+/-- **Section 4.3, `δ = 0`** (Section `sec:d2-tangent-binaries`): the pairs `(h, B/h)`, `(k, B/k)` satisfy the oscillator
 equations with opposite multipliers `A = -2β⁻³`, `-A`, `B` is constant, and `k` is algebraic over
 `C(h)` (both live on the divisor curve). Then `dk/k = ± i dh/h`, which is impossible. -/
 theorem disjoint_delta_zero (P : FlowCoeff C F) {h k β A : F} (hh0 : h ≠ 0) (hk0 : k ≠ 0)
@@ -375,7 +375,7 @@ private theorem affine_data (P : FlowCoeff C F) {h k β : F} (hh0 : h ≠ 0) (hk
     · rw [e1, hcon.1]; simp
     · rw [e2, hcon.2]; simp
 
-/-- **Section 4.3, `δ ≥ n`, opposite axes** (lines 444-459, 479-495). All four limiting components
+/-- **Section 4.3, `δ ≥ n`, opposite axes** (Section `sec:d2-tangent-binaries`). All four limiting components
 `h, k, B/h, B/k` are affine in `ξ`, not both of `h, k` are constant, the exterior squares are
 `(1 ± h/2)(1 ± k/2)`, and the potential equation gives
 `(β³ (U - U_ext))''' = λ β⁻³ B'` (`λ = 2` if `δ = n`, `λ = 0` if `δ > n`). Impossible: some
@@ -403,7 +403,7 @@ theorem disjoint_opposite_axes (P : FlowCoeff C F) {h k β : F} (hh0 : h ≠ 0) 
 
 /-! ## `δ ≥ n`: same axis -/
 
-/-- **Section 4.3, `δ ≥ n`, same axis** (lines 444-477). As `disjoint_opposite_axes`, with exterior
+/-- **Section 4.3, `δ ≥ n`, same axis** (Section `sec:d2-tangent-binaries`). As `disjoint_opposite_axes`, with exterior
 squares `1 ± (h + k)/2`, `1 ± (h - k)/2`. -/
 theorem disjoint_same_axis (P : FlowCoeff C F) {h k β : F} (hh0 : h ≠ 0) (hk0 : k ≠ 0)
     (hβ0 : β ≠ 0)

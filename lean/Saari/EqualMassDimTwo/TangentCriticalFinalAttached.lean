@@ -4,7 +4,7 @@ import Saari.EqualMassDimTwo.TangentCriticalAttached
 import Saari.EqualMassDimTwo.TangentCriticalPlace
 
 /-!
-# Equal-Mass (`no_dim_two`, D2.6): the attached nontrue triangle, assembled (`0 sorry`)
+# Equal-Mass (`no_dim_two`): the attached nontrue triangle, assembled (`0 sorry`)
 
 Sections 4.16-4.17 in the canonical labelling: series-level reduction (`attached_reduction`) +
 coefficient-level exclusions (`Saari.EqualMassDimTwo.TangentAttachedOpen/Orders`) + critical system

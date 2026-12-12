@@ -2,7 +2,7 @@ import Saari.EqualMassDimTwo.Bridge
 import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
 
 /-!
-# Equal-Mass (`no_dim_two`, D2.2): not all complementary potentials are constant
+# Equal-Mass (`no_dim_two`): not all complementary potentials are constant
 
 For a `DimTwoSurfaceModel` the squared-distance algebra `ℂ[Z]` has Krull dimension two, hence
 (Noether normalization) contains two algebraically independent elements. If all three

@@ -3,7 +3,7 @@ import Saari.EqualMassDimTwo.TangentSeriesInfiniteModel
 import Saari.EqualMassDimTwo.TangentSeriesRelabel
 
 /-!
-# Equal-Mass (`no_dim_two`, D2.6): producer of `TangentPoleModel` (`0 sorry`)
+# Equal-Mass (`no_dim_two`): producer of `TangentPoleModel` (`0 sorry`)
 
 * `TangentPoleModel.swap`, `TangentPoleModel.relabel`: exchange of the circular components and
   relabelling of the bodies of a pole model;

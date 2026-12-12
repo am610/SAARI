@@ -1,9 +1,9 @@
 import Saari.EqualMassDimTwo.TangentSeriesInfiniteModel
 
 /-!
-# Equal-Mass (`no_dim_two`, D2.6): order analysis at a star of poles (`0 sorry`)
+# Equal-Mass (`no_dim_two`): order analysis at a star of poles (`0 sorry`)
 
-Pure Laurent-series part of TeX Section 4.9, lines 1203-1255 (frame orders at a star of three
+Pure Laurent-series part of TeX Section 4.9, `sec:d2-tangent-star` (frame orders at a star of three
 maximal poles), in `F((z))`:
 
 * `Ord.Ex`, `Ord.Ge`: exact order / lower bound of the `z`-order, with their calculus;
@@ -248,7 +248,7 @@ theorem type_edge {a0 a b0 b : LaurentSeries F} {ν : ℤ} (h0 : Ex (a0 * b0) ν
   exact ⟨T, Λ, hT.symm, hΛ.symm, ev_ne_zero_of_ex (hΛ ▸ hlam), ev_ne_zero_of_ex (hT ▸ hk),
     he.symm⟩
 
-/-- **Polar type at a star** (TeX lines 1203-1211, 1224-1230): if the leading star squares
+/-- **Polar type at a star** (TeX Section `sec:d2-tangent-star`): if the leading star squares
 `α_i β_i` are pairwise distinct at leading order (here: `ζ₀ ≠ ζ₁`, `ζ₀ ≠ ζ₂`), then the triangle
 shares the plus coordinate or the minus coordinate at leading order. -/
 theorem star_types {α0 α1 α2 β0 β1 β2 : LaurentSeries F} {ν : ℤ}
@@ -404,7 +404,7 @@ theorem pot3 {x y w : LaurentSeries F} {kx ky kw : ℤ} (hx : Ex x kx) (hy : Ex 
   have := (hx.add_of_gt ((hy.ge.mono (by omega)).add (hw.ge.mono (by omega)))).le_of_ge hs
   omega
 
-/-- **Common zero order of the triangle** (TeX lines 1210-1215): potential (the largest pole of the
+/-- **Common zero order of the triangle** (TeX Section `sec:d2-tangent-star`): potential (the largest pole of the
 triangle reciprocals occurs twice) and the ultrametric inequality for the three differences. -/
 theorem common_order {α0 α1 α2 β0 β1 β2 ρ01 ρ02 ρ12 : LaurentSeries F} {b : ℤ}
     (d01 : Ex (β0 - β1) b) (d02 : Ex (β0 - β2) b) (d12 : Ex (β1 - β2) b)
@@ -458,7 +458,7 @@ theorem common_order {α0 α1 α2 β0 β1 β2 ρ01 ρ02 ρ12 : LaurentSeries F} 
 
 variable [CharZero F]
 
-/-- **Orders in the frame of the star centre** (TeX lines 1217-1238). `A3, B3` are the circular
+/-- **Orders in the frame of the star centre** (TeX Section `sec:d2-tangent-star`). `A3, B3` are the circular
 coordinates of the star centre (the centre of mass is at the origin), `α_i, β_i` the coordinates
 of the triangle bodies relative to it; the frame is normalised by `A3 ↦ 1`. -/
 theorem frame_orders {α0 α1 α2 β0 β1 β2 A3 B3 : LaurentSeries F} {a b t : ℤ}
@@ -507,8 +507,8 @@ theorem frame_orders {α0 α1 α2 β0 β1 β2 A3 B3 : LaurentSeries F} {a b t : 
 
 variable {C : Type*} [Field C] [Algebra C F]
 
-/-- **Regularity of the angular and kinetic forms** of the frame of the star centre (TeX lines
-1240-1242): `c` is the regular column (`c 3 = 1`, small triangle differences), `dd` the polar
+/-- **Regularity of the angular and kinetic forms** of the frame of the star centre (TeX Section `sec:d2-tangent-star`):
+`c` is the regular column (`c 3 = 1`, small triangle differences), `dd` the polar
 column. -/
 theorem frame_regular (d : Derivation C F F) (c dd : Fin 4 → LaurentSeries F) {k : ℤ}
     (hc3 : c 3 = 1) (hcs : ∑ i, c i = 0) (hds : ∑ i, dd i = 0) (hc0 : Ge (c 0) 0)
@@ -657,7 +657,7 @@ theorem star_frame_aux {A B : Fin 4 → LaurentSeries F} {ρ : Fin 6 → Laurent
     y0.mono (by push_cast; omega), y1.mono (by push_cast; omega), y2.mono (by push_cast; omega),
     oAB⟩
 
-/-- **Frame of the star centre** (TeX lines 1203-1238) for generic leading star squares: the three
+/-- **Frame of the star centre** (TeX Section `sec:d2-tangent-star`) for generic leading star squares: the three
 triangle reciprocals have a common pole order `s > 0`, and one of the two circular columns is the
 regular column of a `StarFrame`. -/
 theorem star_frame {A B : Fin 4 → LaurentSeries F} {ρ : Fin 6 → LaurentSeries F} {n : ℕ}
@@ -716,7 +716,7 @@ local notation "ofPS" => HahnSeries.ofPowerSeries ℤ F
 local notation "ev" => PowerSeries.constantCoeff (R := F)
 local notation "z" => (PowerSeries.X : PowerSeries F)
 
-open Ord
+open _root_.Saari.EqualMass.DimTwoTangent.Ord
 
 omit [CharZero C] [Algebra C F] in
 theorem Ord.Ge.exists_single_nat {x : LaurentSeries F} {k : ℕ} (h : Ge x (-(k : ℤ))) :

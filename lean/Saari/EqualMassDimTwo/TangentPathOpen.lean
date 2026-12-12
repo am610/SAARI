@@ -3,19 +3,19 @@ import Saari.EqualMassDimTwo.TangentAdjacent
 import Saari.EqualMassDimTwo.TangentTruePair
 
 /-!
-# Equal-Mass (`no_dim_two`, D2.6): the two open terminal cases of a path (`0 sorry`)
+# Equal-Mass (`no_dim_two`): the two open terminal cases of a path (`0 sorry`)
 
 `saari_equal_mass.tex` Section 4.14, at the level of leading coefficients in a flow box
 `P : FlowCoeff C F` (`d = ∂_ξ`). This file excludes the two terminal cases left open in
 `Saari.EqualMassDimTwo.TangentPath`:
 
-* `PathAdjacentCrit.false` (lines 1813-1819: `13, 12` maximal, `j = ℓ`). With
+* `PathAdjacentCrit.false` (Section `sec:d2-tangent-path`: `13, 12` maximal, `j = ℓ`). With
   `u = G'/G = 3B'/(2B) - R'/(2R)`, `R = k A`, the identity `G''' = (u'' + 3 u u' + u³) G` and
   `G² R = B³` give the polynomial identity `c⁶ W² = 64 λ² c² s² k⁷ A⁷` with
   `W = 8 p³ k³ A³ (u'' + 3 u u' + u³)`. At the root of `k`: `W = -15 s³ p³ A³`, so `A` vanishes
   there, `A = e k`; then `W = e³ s³ k³ W₂`, `W₂ = -48 p³` at the root of `k`: contradiction.
   (No square-class comparison is needed and `λ ≠ 0` is not used.)
-* `PathEndsLog.false` (lines 1863-1877: both ends maximal, `j = 0`), purely algebraically:
+* `PathEndsLog.false` (Section `sec:d2-tangent-path`: both ends maximal, `j = 0`), purely algebraically:
   `R' = c₁ + c₂/β` (`c₂ ≠ 0`); an algebraic element with derivative in the `d`-closed field
   `C(ξ) + C(ξ) β` lies in it (`mem_of_isAlgebraic_of_d_mem`); so `R = u + v β` and
   `2 B v' + B' v = 2 c₂` with `v ∈ C(ξ)`, which has no rational solution
@@ -32,7 +32,7 @@ section PathOpen
 
 variable {C F : Type*} [Field C] [CharZero C] [Field F] [Algebra C F]
 
-/-! ## The adjacent critical case (lines 1813-1819) -/
+/-! ## The adjacent critical case (Section `sec:d2-tangent-path`) -/
 
 /-- `8 p³ k³ A³ (u'' + 3 u u' + u³)` for `u = 3s/(2p) - s/(2k) - a/(2A)`. -/
 def pathW8 {R : Type*} [CommRing R] (s a p k A : R) : R :=
@@ -134,7 +134,7 @@ theorem path_crit_identity (D : Derivation C F F) [CharZero F] {p k A G B β s a
   rw [← hW]
   linear_combination 64 * k ^ 6 * A ^ 6 * f2
 
-/-- **Lines 1813-1819** (`13, 12` maximal, `j = ℓ`): the adjacent critical case is impossible. -/
+/-- **Section `sec:d2-tangent-path`** (`13, 12` maximal, `j = ℓ`): the adjacent critical case is impossible. -/
 theorem PathAdjacentCrit.false {P : FlowCoeff C F} (H : PathAdjacentCrit P) : False := by
   have := FlowCoeff.charZero P
   obtain ⟨p, k, B, β, A, G, c, b, lam, hc, hb, -, hp1, hp2, hk, hB, hβ, hA, hGR, h3⟩ := H
@@ -220,7 +220,7 @@ theorem PathAdjacentCrit.false {P : FlowCoeff C F} (H : PathAdjacentCrit P) : Fa
     (pow_ne_zero 6 (div_ne_zero ha1 hs))) (pow_ne_zero 6 hs))
     (pow_ne_zero 2 (mul_ne_zero h48 (pow_ne_zero 3 hpy))) h0
 
-/-! ## Both ends maximal, `j = 0` (lines 1863-1877) -/
+/-! ## Both ends maximal, `j = 0` (Section `sec:d2-tangent-path`) -/
 
 omit [CharZero C] in
 /-- **Algebraic integrals are rational** (characteristic zero). If `K` is a `D`-closed
@@ -493,7 +493,7 @@ theorem no_rational_solution {K : Type*} [Field K] [CharZero K] [IsAlgClosed K] 
   have h0 : 2 * B.coeff 2 * N.coeff m * ((m : K) + 1) = 0 := by linear_combination hc
   exact mul_ne_zero (mul_ne_zero (mul_ne_zero two_ne_zero hb2) hnm) (Nat.cast_add_one_ne_zero m) h0
 
-/-- **Lines 1863-1877** (both ends maximal, `j = 0`): an algebraic `R` cannot have
+/-- **Section `sec:d2-tangent-path`** (both ends maximal, `j = 0`): an algebraic `R` cannot have
 `R'' = μ (p + k) B^{-3/2}`, `μ ≠ 0`, `B = c p k` (logarithmic residue of `dξ/√B`). -/
 theorem PathEndsLog.false {P : FlowCoeff C F} (H : PathEndsLog P) : False := by
   have := FlowCoeff.charZero P

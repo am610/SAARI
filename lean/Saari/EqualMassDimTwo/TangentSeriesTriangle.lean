@@ -2,7 +2,7 @@ import Saari.EqualMassDimTwo.TangentSeriesAdjacent
 import Saari.EqualMassDimTwo.TangentTriangleTrue
 
 /-!
-# Equal-Mass (`no_dim_two`, D2.6): series level of Sections 4.12-4.13 (`0 sorry`)
+# Equal-Mass (`no_dim_two`): series level of Sections 4.12-4.13 (`0 sorry`)
 
 `saari_equal_mass.tex` Sections 4.12 (isolated nontrue triangle) and 4.13 (triangle with one true
 coincidence).  One divided power-series system `TriCore P t ℓ a b` serves both: triangle `{0,1,2}`
@@ -129,7 +129,7 @@ variable {P : FlowCoeff C F} {t ℓ a b : ℕ} (K : TriCore P t ℓ a b)
 /-! ### Section 4.13: a triangle with one true coincidence `{0,1}` (`ℓ > 0`) -/
 
 omit [CharZero C] in
-/-- **Orders and divided Newton equations of Section 4.13** (lines 1648-1661): with
+/-- **Orders and divided Newton equations of Section 4.13** (Section `sec:d2-tangent-true-triangle`): with
 `(p₁ - p₀, q₁ - q₀) = (z^{2ℓ} A, z^{2t} B)`, `(p₂ - p₀, q₂ - q₀) = (H, z^{2(t+ℓ)} Cs)`. -/
 theorem true_div (hℓ : 0 < ℓ) (hh : ev (K.pp 2 - K.pp 0) ≠ 0) (h01 : ev (K.pp 1 - K.pp 0) = 0) :
     ∃ A B Cs EB EH RA RC : PowerSeries F,
@@ -232,7 +232,7 @@ theorem ev_τ1 (hℓ : 0 < ℓ) : ev (K.τ 1) = -ev (K.τ 0) := by
   linear_combination h
 
 omit [CharZero C] in
-/-- **Order count of Section 4.13** (lines 1655-1661): `δ = 2m - 3s ≥ a = 2ℓ`. -/
+/-- **Order count of Section 4.13** (Section `sec:d2-tangent-true-triangle`): `δ = 2m - 3s ≥ a = 2ℓ`. -/
 theorem true_order (hℓ : 0 < ℓ) (hh : ev (K.pp 2 - K.pp 0) ≠ 0)
     (h01 : ev (K.pp 1 - K.pp 0) = 0) : a + 2 * ℓ ≤ b := by
   obtain ⟨A, B, Cs, EB, EH, RA, RC, -, -, -, -, -, -, -, -, eA, -⟩ := K.true_div hℓ hh h01
@@ -254,7 +254,8 @@ theorem true_order (hℓ : 0 < ℓ) (hh : ev (K.pp 2 - K.pp 0) ≠ 0)
 
 end TriCore
 
-/-- **Leading identities of Section 4.13** for `j = δ - 2ℓ` (lines 1668-1700), with
+omit [CharZero C] in
+/-- **Leading identities of Section 4.13** for `j = δ - 2ℓ` (Section `sec:d2-tangent-true-triangle`), with
 `h = (p₂ - p₀)|₀`, `B, A, Cs` the divided limits (`AB = h Cs = β²`), `ν` the leading divided
 reciprocal of the third edge (`ν² (-hB) = 1`). -/
 theorem TriCore.true_lead {P : FlowCoeff C F} {t ℓ a j : ℕ} (K : TriCore P t ℓ a (a + 2 * ℓ + j))
@@ -403,7 +404,7 @@ theorem TriCore.true_lead {P : FlowCoeff C F} {t ℓ a j : ℕ} (K : TriCore P t
     rw [show j - ℓ = c by omega]
     exact e
 
-/-- **Section 4.13, critical order `δ = a`** (`j = 0`, lines 1668-1674): the divided equations
+/-- **Section 4.13, critical order `δ = a`** (`j = 0`, Section `sec:d2-tangent-true-triangle`): the divided equations
 `A'' = h β⁻³`, `Cs'' = -B β⁻³` with `AB = h Cs = β²` and affine `B, h` are the critical adjacent
 equations of Section 4.5 for `(E/B, E/h)`; impossible. -/
 theorem TriCore.true_crit_false {P : FlowCoeff C F} {t ℓ a : ℕ} (K : TriCore P t ℓ a (a + 2 * ℓ))
@@ -418,7 +419,7 @@ theorem TriCore.true_crit_false {P : FlowCoeff C F} {t ℓ a : ℕ} (K : TriCore
   · rw [eA, aA, map_one, one_mul]
   · rw [eC, aC, map_one, one_mul]
 
-/-- **Leading data of Section 4.13 for `j ≥ ℓ`** (lines 1696-1709): affine `h` (nonconstant), `B`,
+/-- **Leading data of Section 4.13 for `j ≥ ℓ`** (Section `sec:d2-tangent-true-triangle`): affine `h` (nonconstant), `B`,
 `E/h`, `E/B` (`E = β²`), third divided reciprocal `ν` with `ν² (-hB) = 1`, and
 `2 (β³ ν)''' = lam (4 T' β⁻³ - 3 T β⁻⁵ E')`, `T = hB`; `lam = 1` for `j = ℓ` and `0` for `j > ℓ`. -/
 def TrueTriangleHigh (P : FlowCoeff C F) (lam : C) : Prop :=
@@ -427,6 +428,7 @@ def TrueTriangleHigh (P : FlowCoeff C F) (lam : C) : Prop :=
     2 * P.d (P.d (P.d (β ^ 3 * ν))) = algebraMap C F lam *
       (4 * P.d (h * B) * β⁻¹ ^ 3 - 3 * (h * B) * β⁻¹ ^ 5 * P.d (β ^ 2))
 
+omit [CharZero C] in
 /-- **Section 4.13, `j ≥ ℓ`**: the series yield `TrueTriangleHigh`. -/
 theorem TriCore.trueTriangleHigh {P : FlowCoeff C F} {t ℓ a j : ℕ}
     (K : TriCore P t ℓ a (a + 2 * ℓ + j)) (hℓ : 0 < ℓ) (hj : 0 < j) (hge : ℓ ≤ j)
@@ -452,7 +454,7 @@ theorem TriCore.trueTriangleHigh {P : FlowCoeff C F} {t ℓ a j : ℕ}
     rw [zero_pow (by omega), zero_mul] at e
     linear_combination e
 
-/-- **Section 4.13, `0 < j < ℓ`** (lines 1693-1696): `E³ ∝ T⁴`, i.e. the first alternative of
+/-- **Section 4.13, `0 < j < ℓ`** (Section `sec:d2-tangent-true-triangle`): `E³ ∝ T⁴`, i.e. the first alternative of
 `TrueTriangleLeading`, for nonconstant `h`. -/
 theorem TriCore.trueTriangleLeading_of_lt {P : FlowCoeff C F} {t ℓ a j : ℕ}
     (K : TriCore P t ℓ a (a + 2 * ℓ + j)) (hℓ : 0 < ℓ) (hj : 0 < j) (hlt : j < ℓ)
@@ -522,7 +524,7 @@ theorem TriCore.trueTriangleLeading_of_lt {P : FlowCoeff C F} {t ℓ a j : ℕ}
 
 /-! ### Section 4.12, `δ < 0`: the leading force kernel -/
 
-/-- **Section 4.12, `δ < 0`** (lines 1265-1274): for an isolated nontrue triangle whose common
+/-- **Section 4.12, `δ < 0`**: for an isolated nontrue triangle whose common
 length order `t` satisfies `2m < 3t`, the leading interior forces vanish in both columns; this is
 the first alternative of `TriangleLeading`. -/
 theorem TriCore.triangleLeading_of_neg {P : FlowCoeff C F} {t a : ℕ} (K : TriCore P t 0 a 0)

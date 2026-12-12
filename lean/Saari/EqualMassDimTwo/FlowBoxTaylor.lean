@@ -4,7 +4,7 @@ import Mathlib
 /-!
 # Equal-Mass (`no_dim_two`): the exact formal flow box from Taylor maps
 
-`saari_equal_mass.tex` Section 4.2 (lines 299-347).  From `FlowBoxData K X` we construct a field
+`saari_equal_mass.tex` Section 4.2 (`sec:d2-coefficient-continuation`).  From `FlowBoxData K X` we construct a field
 embedding `emb : L → K((ξ))((z))` (outer Laurent variable `z`, inner `ξ`) with
 `X = z^{-m} ∂_ξ` coefficientwise, `ord_z (emb f) = addVal f` on `O`, and constants fixed.
 

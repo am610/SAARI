@@ -4,7 +4,7 @@ import Mathlib.RingTheory.AlgebraicIndependent.Transcendental
 import Mathlib.FieldTheory.IntermediateField.Adjoin.Algebra
 
 /-!
-# Equal-Mass (`no_dim_two`, D2.3): existence of divisorial discrete valuation rings
+# Equal-Mass (`no_dim_two`): existence of divisorial discrete valuation rings
 
 For a finitely generated field extension `L / K` of characteristic zero and `f ∈ L` transcendental
 over `K`, there is a discrete valuation ring `O` of `L / K` with `f⁻¹ ∈ 𝔪` (so `v(f) < 0`), which

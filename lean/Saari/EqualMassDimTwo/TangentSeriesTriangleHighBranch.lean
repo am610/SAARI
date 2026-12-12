@@ -2,7 +2,7 @@ import Saari.EqualMassDimTwo.TangentPoint
 import Saari.EqualMassDimTwo.TangentInertialBox
 
 /-!
-# Equal-Mass (`no_dim_two`, D2.6): formal branches at a point of the flow box (`0 sorry`)
+# Equal-Mass (`no_dim_two`): formal branches at a point of the flow box (`0 sorry`)
 
 The integration lemma behind the continuation statements of `saari_equal_mass.tex` Section 4.2
 ("the divided coefficients continue holomorphically to the point"), in purely algebraic form and
@@ -225,6 +225,7 @@ noncomputable def φ₁ (G : Subring (F × LaurentSeries C)) : ↥G →+* F :=
 noncomputable def φ₂ (G : Subring (F × LaurentSeries C)) : ↥G →+* LaurentSeries C :=
   (RingHom.snd F (LaurentSeries C)).comp G.subtype
 
+omit [Algebra C F] in
 omit [CharZero C] in
 theorem eval₂_pair (q : F) (g : LaurentSeries C) (p : (↥G)[X]) :
     eval₂ G.subtype (q, g) p = (eval₂ (φ₁ G) q p, eval₂ (φ₂ G) g p) := by
@@ -235,6 +236,7 @@ theorem eval₂_pair (q : F) (g : LaurentSeries C) (p : (↥G)[X]) :
 /-- the derivation on the graph. -/
 noncomputable def δ (hG : IsBranch P x₀ G) (r : ↥G) : ↥G := ⟨(P.d r.1.1, laurentDeriv C r.1.2), hG.diff r.1 r.2⟩
 
+omit [CharZero C] in
 /-- **Adjoining one element to a branch.** -/
 theorem adjoin (hG : IsBranch P x₀ G) (q : F) (g : LaurentSeries C) (S : (↥G)[X])
     (hS1 : P.d q = eval₂ (φ₁ G) q S) (hS2 : laurentDeriv C g = eval₂ (φ₂ G) g S)
@@ -719,16 +721,19 @@ namespace RegRing
 
 variable {P : FlowCoeff C F} {x₀ : C} (R : RegRing P x₀)
 
+omit [CharZero C] in
 theorem aeval_mem (p : C[X]) : aeval P.ξ p ∈ R.O := by
   rw [aeval_eq_sum_range]
   refine R.O.sum_mem fun i _ => ?_
   rw [Algebra.smul_def]
   exact R.O.mul_mem (R.const _) (R.O.pow_mem R.xi i)
 
+omit [CharZero C] in
 /-- inverses of polynomials not vanishing at the point. -/
 theorem poly_inv {p : C[X]} (hp : p.eval x₀ ≠ 0) : (aeval P.ξ p)⁻¹ ∈ R.O :=
   R.inv _ (R.aeval_mem p) (R.pt.v_aeval_eq_one hp)
 
+omit [CharZero C] in
 /-- twice integration. -/
 theorem integ2 {q : F} (h : P.d (P.d q) ∈ R.O) : q ∈ R.O := R.integ q (R.integ _ h)
 

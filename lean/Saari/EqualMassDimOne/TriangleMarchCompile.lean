@@ -320,6 +320,7 @@ variable {K : Type*} [Field K]
 noncomputable def ckv (cfg : Cfg A) (items : List (Item A)) (x q h w : K) : ℕ → K :=
   val x (eval3 q h w) (semRun cfg.P cfg.L cfg.D cfg.H cfg.J [] (cprog cfg items))
 
+omit [DecidableEq A] in
 lemma recs_sound {x q h w : K} {prog : List Ins} {kv : ℕ → K} (T : Trace x q h w prog kv)
     {look : ℕ → Option Ins} (hlook : ∀ r ins, look r = some ins → prog[r]? = some ins)
     {one fuel : ℕ} {fac : List ℕ} {num : A → ℕ} {dexp : A → List ℕ}
@@ -376,6 +377,7 @@ def marchOKd (P : List ℤ) (L D H J : ℕ) (prog : List Ins) (one fuel nf : ℕ
 noncomputable def pkv (P : List ℤ) (L D H J : ℕ) (prog : List Ins) (x q h w : K) : ℕ → K :=
   val x (eval3 q h w) (semRun P L D H J [] prog)
 
+omit [DecidableEq A] in
 /-- **Soundness of the combined check on explicit data.** -/
 theorem march_sound_d {P : List ℤ} {L D H J : ℕ} {prog : List Ins} {one fuel nf : ℕ}
     {num : A → ℕ} {dexp : A → List ℕ} {intT : List (ℤ × ℕ)} {items : List (Item A)}

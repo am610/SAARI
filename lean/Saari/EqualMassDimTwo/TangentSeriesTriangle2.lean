@@ -2,20 +2,20 @@ import Saari.EqualMassDimTwo.TangentSeriesTriangle
 import Saari.EqualMassDimTwo.TangentSeriesVar
 
 /-!
-# Equal-Mass (`no_dim_two`, D2.6): Section 4.12 for every labelling (`0 sorry`)
+# Equal-Mass (`no_dim_two`): Section 4.12 for every labelling (`0 sorry`)
 
 `saari_equal_mass.tex` Section 4.12 (isolated nontrue triangle) for an inertial tangential model
 `T : TangentInertialModel P m`, all labellings of the bodies and both circular axes.
 
 Proved here from the series:
-* the order analysis of TeX l.1458-1465: the three interior reciprocals have ONE common pole
+* the order analysis of TeX Section `sec:d2-tangent-finite-graphs`: the three interior reciprocals have ONE common pole
   order (`TangentInertialModel.tri_orders`: potential ⇒ the largest order occurs twice; the small
   differences `ΔM` add up ⇒ the smallest order occurs twice);
 * `δ = 2m - 3t < 0`: refuted (`triangleLeading_of_neg` of `...SeriesTriangle`);
 * the variation hypothesis: `VarZ` implies that the limiting plus coordinates of the divided system
   are not all constant (`Mc_const_of_Pc_const`).
 
-The case `δ ≥ 0` (TeX l.1493-1625: square-class reduction and continuation for `δ > 0`, the
+The case `δ ≥ 0` (TeX Section `sec:d2-tangent-finite-triangle`: square-class reduction and continuation for `δ > 0`, the
 critical system for `δ = 0`) is the NAMED hypothesis `TriangleHigh P`, a statement about the
 divided system `TriCore P t 0 0 δ` (nothing else is assumed).
 
@@ -117,7 +117,7 @@ variable {C F : Type*} [Field C] [CharZero C] [Field F] [Algebra C F]
 local notation "ev" => PowerSeries.constantCoeff (R := F)
 local notation "z" => (PowerSeries.X : PowerSeries F)
 
-/-- **OPEN (named hypothesis): Section 4.12 with `δ = 2m - 3t ≥ 0`** (TeX l.1493-1625). For the
+/-- **Named hypothesis (not proved in this file): Section 4.12 with `δ = 2m - 3t ≥ 0`** (TeX Section `sec:d2-tangent-finite-triangle`). For the
 divided system of an isolated nontrue triangle `{0,1,2}` (three interior lengths of common order
 `t`, distinct limiting plus coordinates, Newton's equations `D² x = z^δ · force`) whose limiting
 plus coordinates are not all constant, there is a contradiction. -/
@@ -166,7 +166,7 @@ theorem Mc_eq_of_pole (e : Fin 6) (hr : (T.rr e).orderTop < 0)
   exact sub_eq_zero.mp ((mul_eq_zero.mp h).resolve_left hP)
 
 omit [CharZero C] in
-/-- **Common order of an isolated nontrue triangle** (TeX l.1458-1465). -/
+/-- **Common order of an isolated nontrue triangle** (TeX Section `sec:d2-tangent-finite-graphs`). -/
 theorem tri_orders {n0 n1 n3 : ℕ}
     (hr0 : (T.rr 0).orderTop = ((-(n0 : ℤ) : ℤ) : WithTop ℤ))
     (hr1 : (T.rr 1).orderTop = ((-(n1 : ℤ) : ℤ) : WithTop ℤ))
@@ -396,7 +396,7 @@ theorem triangle_minus [DecidableEq F] (hvar : T.VarZ) (hhigh : TriangleHigh P)
 
 /-- **`hA` of `no_complementary_pole`** for an inertial tangential model (`P := T.Pc`,
 `M := T.Mc`), conditional on `VarZ` (proved at curve places, `DimTwoCount.varZ_of_distanceCurve`)
-and on the named open case `TriangleHigh P` (`δ ≥ 0`). -/
+and on the named case `TriangleHigh P` (`δ ≥ 0`). -/
 theorem hA [DecidableEq F] (hvar : T.VarZ) (hhigh : TriangleHigh P) :
     PatternA (eqMask T.Pc) (eqMask T.Mc) → False := by
   rintro (⟨h3, htr, h0⟩ | ⟨h3, htr, h0⟩)
