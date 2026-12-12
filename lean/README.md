@@ -36,7 +36,8 @@ Size: 327 modules, 157,559 lines (root module included; the two audit files are 
 > three standard axioms `propext`, `Classical.choice` and `Quot.sound`. Caveats: the proof has
 > been checked by the Lean 4 kernel only (no independent proof checker was run); several modules
 > verify exact computational certificates inside the kernel (`decide`), and a full build needs
-> about 4.4 hours of summed per-module build time (about 2 hours wall-clock on 8 cores), 18 GiB of resident memory for the heaviest module, and
+> about 7.4 hours of CPU time in total (about 2 hours wall-clock on 8 cores; about 7 to 8 hours on
+> a single core), 18 GiB of resident memory for the heaviest module, and
 > a 60 GB address-space allowance for seven modules (see "Resource requirements").
 
 The Lean statement is local in time (an arbitrary open interval; completeness of the orbit is not
@@ -189,6 +190,8 @@ Measured on one Linux x86-64 host (56 cores, 125 GB RAM, shared with other jobs)
   The published sources were then rebuilt once more after a source clean-up (finite heartbeat
   bounds, linter fixes, no `autoImplicit`): all 327 modules, on two cores, one module at a time
   (the last 31, after the final three linter fixes, on one core with one thread: 20 minutes).
+  The CPU time of this rebuild adds up to 26,600 s (7.4 h) over the 327 modules, which is also
+  the expected cost on a single core; the peak resident set was 16.8 GiB (`TTUnifP0`).
   The final `lake build Saari` completed with no errors (9,374 jobs), the purity scan passed, and
   the axiom audit passed for all 90 theorems. On a loaded host, modules can stall while Lean
   page-faults Mathlib's compiled files from disk; reading the `.olean` files once sequentially

@@ -89,7 +89,7 @@ The interactive [**proof dependency graph**](https://saariproject.web.illinois.e
 | [**Project webpage**](https://saariproject.web.illinois.edu/) | Full editorial walkthrough, Donald Saari's 1970 archival card, embedded animation, and interactive proof graph. |
 | [**Media & Press Kit**](press-kit/) | Full press release ([`PRESS_RELEASE.md`](press-kit/PRESS_RELEASE.md)), FAQ, researcher bios & high-res portraits of Dr. Ayan Mitra and Dr. Phuong M. Cao, 1080p videos, vector figures, and [press portal](press-kit/index.html). |
 | [**Manuscripts**](manuscript/) | Full all-mass manuscript, short equal-mass article, combined Overleaf source [`saari_equal_mass.tex`](saari_equal_mass.tex), and supplement. See [build instructions](manuscript/README.md). |
-| [**Lean 4 Formalization**](lean/) | 157,559-line Lean 4 suite (327 modules; Lean `v4.35.0`, Mathlib `v4.35.0`, Apache 2.0) that proves Saari's conjecture for four equal masses in the plane with no hypothesis: `Saari.saari_planar_four_equal_mass : SaariPlanarFourEqualMass`. No `sorry`, `admit`, `native_decide` or `axiom` in the sources; the theorem depends only on `propext`, `Classical.choice`, `Quot.sound`. Checked by the Lean kernel only; a full build takes about 4.4 hours of summed per-module build time (about 2 hours wall-clock on 8 cores) and up to 18 GiB of memory for one module. The suite also contains mechanics, dimension-zero and collinear rigidity, and, for arbitrary positive masses, reductions that are conditional on explicit hypothesis structures (not part of the equal-mass result). See [`lean/README.md`](lean/README.md) and [`lean/STATEMENT_MAP.md`](lean/STATEMENT_MAP.md). |
+| [**Lean 4 Formalization**](lean/) | 157,559-line Lean 4 suite (327 modules; Lean `v4.35.0`, Mathlib `v4.35.0`, Apache 2.0) that proves Saari's conjecture for four equal masses in the plane with no hypothesis: `Saari.saari_planar_four_equal_mass : SaariPlanarFourEqualMass`. No `sorry`, `admit`, `native_decide` or `axiom` in the sources; the theorem depends only on `propext`, `Classical.choice`, `Quot.sound`. Checked by the Lean kernel only; a full build takes about 7.4 hours of CPU time in total (about 2 hours wall-clock on 8 cores; about 7 to 8 hours on a single core) and up to 18 GiB of memory for one module. The suite also contains mechanics, dimension-zero and collinear rigidity, and, for arbitrary positive masses, reductions that are conditional on explicit hypothesis structures (not part of the equal-mass result). See [`lean/README.md`](lean/README.md) and [`lean/STATEMENT_MAP.md`](lean/STATEMENT_MAP.md). |
 | [**Verification**](verification/) | 112 exact Python, Singular, and Arb checks, input certificates, and [detailed research notes](verification/research-notes.md). |
 | [**Animation source**](animations/) | Rendering scripts, video files, and visualization source. |
 
@@ -119,13 +119,14 @@ A full run compiles all 327 modules of [`lean/`](lean/) and then audits the axio
 
 | Quantity | Measured |
 | --- | --- |
-| Wall-clock time, full rebuild | about 2 hours (1 h 52 min for 307 of the 327 modules; the other 20 are small) |
-| Summed per-module build time | 15,900 s (4.4 h); 22,900 s of CPU time |
-| Parallelism used | at most 8 cores, 2–4 Lean threads per module |
-| Peak memory of one Lean process | 18 GiB (`Saari.EqualMassDimOne.TTUnifP0`); eleven modules need 11–14 GiB each |
-| Axiom audit after the build | a few minutes |
+| Wall-clock time, full rebuild on 8 cores | about 2 hours (1 h 52 min for 307 of the 327 modules; the other 20 are small) |
+| CPU time, full rebuild | 26,600 s (7.4 h) in the latest rebuild of all 327 modules, built one or two at a time with 1–2 Lean threads; 22,900 s in the 8-core run |
+| Single core | about 7 to 8 hours (the CPU time above) |
+| Peak memory of one Lean process | 17–18 GiB (`Saari.EqualMassDimOne.TTUnifP0`); eleven modules need 11–14 GiB each |
+| Source scan and axiom audit after the build | under a minute (about 10 s each) |
+| Lean warnings | none (Lake prints advisories about Mathlib imports) |
 
-A machine with fewer cores should expect up to the summed time, about 4.5 hours. Heavy modules built at the same time add up in memory, so with less than 64 GB of RAM build them one at a time; see [`lean/README.md`](lean/README.md), "Resource requirements".
+A machine with fewer cores should expect between the two figures: about 2 hours on 8 cores, 7 to 8 hours on one. Heavy modules built at the same time add up in memory, so with less than 64 GB of RAM build them one at a time; see [`lean/README.md`](lean/README.md), "Resource requirements".
 
 **System used for these measurements:** dual-socket Intel Xeon E5-2660 v4 (2 × 14 cores, 56 hardware threads, 2.0 GHz base, 35 MB L3 cache per socket), 125 GB RAM, Linux x86-64; Lean `v4.35.0`, Mathlib `v4.35.0`. The machine was shared with other jobs during the run.
 
