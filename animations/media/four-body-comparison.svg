@@ -7,7 +7,7 @@
     .heading { font-size: 32px; font-weight: bold; fill: currentColor; }
     .sub { font-size: 26px; }
     .label { font-size: 26px; text-anchor: middle; }
-    .ticks { font: 24px ui-monospace, Menlo, monospace; fill: #455b70; }
+    .spread-tick { font: 24px ui-monospace, Menlo, monospace; fill: #455b70; text-anchor: end; }
     .grid { fill: none; stroke: #496e91; stroke-width: 2; }
     .minor { stroke-opacity: .09; }
     .major { stroke-opacity: .2; }
@@ -23,8 +23,7 @@
     <g id="axes">
       <g id="position-grid"/>
       <g id="spread-grid"/>
-      <text class="label" x="410" y="594">Spread relative to launch</text>
-      <text class="label" x="410" y="842">Model time</text>
+      <text class="label" x="410" y="578">Spread relative to launch</text>
     </g>
   </defs>
   <g class="panel" transform="translate(0 0)" color="#188038">
@@ -81,6 +80,9 @@
         const v = vertical ? top + height * i / count : 110 + 600 * i / count;
         const tick = value(i);
         const major = tick !== null;
+        if (vertical && id === 'spread-grid' && major) {
+          add('text', {class: 'spread-tick', x: 96, y: v + 8}).textContent = tick + '×';
+        }
         const size = major ? 12 : 6;
         const kind = tick === 0 || (vertical && id === 'spread-grid' && tick === 1)
           ? 'zero' : major ? 'major' : 'minor';
@@ -88,12 +90,6 @@
           ? `M110 ${v}H710` : `M${v} ${top}V${bottom}`;
         paths['tick-marks'] += vertical ? `M110 ${v}h${size}M710 ${v}h-${size}`
           : `M${v} ${top}v${size}M${v} ${bottom}v-${size}`;
-        if (major) {
-          const label = add('text', {class: 'ticks', x: vertical ? 96 : v,
-            y: vertical ? v + 8 : bottom + 32, 'text-anchor': vertical ? 'end' : 'middle'});
-          label.textContent = String(tick).replace('-', '−') +
-            (vertical && id === 'spread-grid' ? '×' : '');
-        }
       }
     }
     ticks(false, columns, xTick);

@@ -22,12 +22,12 @@
   }
 
   // Plot positions and tick marks in the same model coordinates.
-  // Leave room for the velocity vectors at the edges of the orbit.
+  // The fixed viewport includes the full orbit and velocity arrows.
   const scale = 100 / 1.2;
   const x = value => 172 + scale * value;
   const y = value => 118 - scale * value;
   const timeX = time => 44 + 256 * time / end;
-  const spreadY = percent => 18 - 200 * percent / 3;
+  const spreadY = percent => 18 - 332 * percent / 3;
 
   function grid(group, xs, ys, xLabel, yLabel, title) {
     const left = xs[0], right = xs.at(-1), top = ys[0], bottom = ys.at(-1);
@@ -59,13 +59,16 @@
     for (const [kind, d] of Object.entries(lines)) {
       if (d) svg(group, 'path', {d, fill: 'none', class: 'grid-' + kind});
     }
-    label((left + right) / 2, 257, title).setAttribute('class', 'axis-title');
+    label((left + right) / 2, bottom + 39, title).setAttribute('class', 'axis-title');
   }
 
   const range = (count, project) => Array.from({length: count + 1}, (_, i) => project(i));
-  const distance = n => n % 6 ? '' : String(n / 10).replace('-', '−');
-  grid('.position-grid', range(24, i => x((i - 12) / 10)), range(24, i => y((12 - i) / 10)),
-       i => distance(i - 12), i => distance(12 - i), 'Position relative to center of mass');
+  // Keep a faint reference grid behind the stars without axes or tick labels.
+  const guides = range(24, i => {
+    const value = (i - 12) / 10;
+    return `M${x(value)} 18V218 M72 ${y(value)}H272`;
+  });
+  svg('.position-grid', 'path', {d: guides.join(' '), fill: 'none', class: 'grid-minor', 'stroke-width': 0.7});
   grid('.spread-grid', range(16, i => timeX(i * end / 16)), range(12, i => spreadY(-i / 4)),
        i => i % 4 ? '' : (i * end / 16).toFixed(1), i => i % 4 ? '' : (i ? '−' + i / 4 : '0') + '%', 'Model time');
 
