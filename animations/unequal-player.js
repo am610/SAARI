@@ -38,7 +38,7 @@
   const line = segments(chart);
   stars.forEach(star => { star.path = segments(star.track); });
 
-  let index = 0, active = false, visible = false, frame, previous, elapsed = 0;
+  let index = 0, active = true, visible = false, frame, previous, elapsed = 0;
   const duration = 12000;
   function draw(i) {
     index = i;
@@ -81,11 +81,16 @@
     sync();
   });
   document.addEventListener('visibilitychange', sync);
-  new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
+  new IntersectionObserver(entries => {
+    const entry = entries[entries.length - 1];
+    visible = entry.intersectionRatio >= 0.25;
+    // Start a fresh loop on return unless the reader paused or scrubbed.
+    if (!entry.isIntersecting && active) {
+      elapsed = 0;
+      draw(0);
+    }
     sync();
-  }).observe(figure);
-  active = !matchMedia('(prefers-reduced-motion: reduce)').matches;
-  draw(active ? 0 : last);
+  }, { threshold: [0, 0.25] }).observe(figure);
+  draw(0);
   sync();
 })();

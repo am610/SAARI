@@ -56,7 +56,7 @@ body {
   line-height: 1.5;
   text-rendering: optimizeLegibility;
 }
-img, video, canvas { max-width: 100%; display: block; }
+img, video, #sim { max-width: 100%; display: block; }
 a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
 a:hover { color: var(--accent-hover); }
 a.author-link { color: inherit; text-decoration: underline; text-decoration-color: rgba(0, 94, 162, 0.35); text-underline-offset: 3px; }
@@ -148,20 +148,35 @@ pre code { background: transparent; border: 0; padding: 0; }
   border-radius: 1px;
 }
 
-/* Roman telescope panorama fades into the article without altering the photograph. */
+/* Blend the Roman illustration over the Carina photograph, then fade both into the page. */
 .carina-cover {
   position: relative;
   margin: 0;
   height: clamp(150px, 19vw, 310px);
 }
-.carina-cover img {
+.carina-panorama {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  mask-image: linear-gradient(#000 54%, rgba(0,0,0,.93) 65%, transparent 100%);
+}
+.carina-panorama img {
   width: 100%;
   height: 100%;
   border: 0;
   border-radius: 0;
   object-fit: cover;
   object-position: 50% 51%;
-  mask-image: linear-gradient(to bottom, #000 35%, rgba(0,0,0,.9) 51%, transparent 100%);
+}
+.carina-panorama .roman-telescope {
+  position: absolute;
+  top: 46%;
+  left: 58%;
+  transform: translate(-50%, -45%);
+  height: 132%;
+  width: auto;
+  max-width: none;
+  mask-image: radial-gradient(ellipse 50% 65% at 50% 45%, #000 49%, rgba(0,0,0,.72) 63%, transparent 100%);
 }
 .carina-cover figcaption {
   position: absolute;
@@ -170,18 +185,22 @@ pre code { background: transparent; border: 0; padding: 0; }
   padding: 14px max(24px, (100% - 1152px) / 2);
   margin: 0;
   font: 13px/1.5 var(--sans);
-  background: radial-gradient(ellipse at top right, #07152bd9, transparent 73%);
+  color: white;
 }
-.carina-cover a {
+.carina-cover figcaption span {
   display: inline-block;
   padding: 3px 8px;
   background: rgba(7, 21, 43, .74);
-  color: white;
-  text-decoration: none;
 }
-.carina-cover a:hover { text-decoration: underline; }
+.carina-cover a { color: inherit; }
+@media (min-width: 641px) and (max-width: 1320px) {
+  .carina-cover figcaption { left: 0; right: auto; padding: 8px 12px; font-size: 11px; }
+  .carina-panorama .roman-telescope { left: 62%; }
+}
 @media (max-width: 640px) {
-  .carina-cover figcaption { padding: 8px 12px; font-size: 11px; }
+  .carina-cover { height: 188px; }
+  .carina-panorama .roman-telescope { left: 50%; top: 52%; height: 118%; }
+  .carina-cover figcaption { padding: 5px 8px; font-size: 11px; }
 }
 
 /* NSF Science Matters Breadcrumb + Full-Width Top Hero Banner */
@@ -207,7 +226,8 @@ pre code { background: transparent; border: 0; padding: 0; }
   border: 1px solid var(--line);
 }
 .nsf-hero-banner #live-sim { margin: 0; }
-.nsf-hero-banner #live-sim canvas {
+.nsf-hero-banner #sim {
+  aspect-ratio: 1640 / 640;
   width: 100%;
   height: auto;
   border: 0;
@@ -290,10 +310,13 @@ h1 {
 }
 #top, #key-points { scroll-margin-top: 80px; }
 #question { margin-top: 0; }
+aside > a + h2 {
+  border-top: 1px solid var(--line-strong);
+  padding-top: 16px;
+  margin-top: 8px;
+}
 .aside-facts {
-  margin: 0 0 18px;
-  padding: 0 0 14px;
-  border-bottom: 1px solid var(--line-strong);
+  margin: 0;
   font-size: 13.5px;
   line-height: 1.48;
 }
@@ -394,7 +417,6 @@ article h3 { font-family: var(--sans); font-size: 1.25em; line-height: 1.35; fon
 /* Media & Figures */
 figure { margin: 36px 0; }
 #live-sim { margin: 22px 0 28px; scroll-margin-top: 80px; }
-#live-sim canvas { width: 100%; height: auto; border-radius: 2px; border: 1px solid var(--line); }
 #animations { margin-top: 28px; scroll-margin-top: 80px; }
 figure img, figure video { width: 100%; height: auto; border-radius: 2px; border: 1px solid var(--line); }
 figure.plate-fig img { background: #070a12; }
@@ -1242,7 +1264,7 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
   article h2 { font-size: 15.5pt; margin: 14px 0 4px; break-after: avoid; }
   figure, .stats, .cards, .dim-sieve, .quotes-grid, .saari, .people, .timeline { break-inside: avoid; margin: 9px 0; }
   figure img { max-height: 55mm; width: auto !important; margin: 0 auto; }
-  figure canvas { max-height: 46mm; width: auto; margin: 0 auto; }
+  .nsf-hero-banner #sim { max-height: 46mm; width: auto; margin: 0 auto; }
   .printonly { display: block; }
 }
 </style>
@@ -1276,9 +1298,13 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
 </header>
 
 <figure class="carina-cover noprint" id="top">
-  <img src="assets/story_figures/carina-cover.webp" width="2008" height="1478" fetchpriority="high"
-       alt="Blue and amber clouds of gas and dust surround a dense field of stars in the Carina Nebula.">
-  <figcaption><a href="#ref-3">Carina Nebula · NASA’s Roman Space Telescope</a></figcaption>
+  <div class="carina-panorama">
+    <img src="assets/story_figures/carina-cover.webp" width="2008" height="1478" fetchpriority="high"
+         alt="Blue and amber clouds of gas and dust in the Carina Nebula.">
+    <img class="roman-telescope" src="assets/story_figures/roman-telescope.webp" width="1600" height="900" fetchpriority="high"
+         alt="An illustration of the Nancy Grace Roman Space Telescope superimposed on the nebula.">
+  </div>
+  <figcaption><span><a href="#ref-3">Carina Nebula</a> · NASA Roman telescope illustration</span></figcaption>
 </figure>
 
 <div class="page">
@@ -1309,8 +1335,10 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
 
   <div class="nsf-hero-banner">
     <figure id="live-sim">
-      <canvas id="sim" width="1640" height="640" role="img"
-        aria-label="Live simulation of two four-body systems. On the left, four equal masses rotate rigidly as a square and their spread stays constant. On the right, the same four masses are launched slightly differently, the square deforms, and the spread drifts."></canvas>
+      <object id="sim" data="animations/media/four-body-comparison.svg" type="image/svg+xml"
+              aria-label="Animated comparison of a rigid square and a deforming four-body orbit, with plots of their spread over time.">
+        <a href="animations/media/four-body-comparison.svg">Open the four-body animation</a>
+      </object>
       <figcaption><b>Watch the four dots.</b> Each group starts with four equal masses at the corners of a square. On the left, the square turns as a unit. On the right, a small change in starting speeds bends the square and the red line tracks its spread. Both panels use Newton’s inverse-square law. The square on the left rotates exactly, and the computer calculates the motion on the right in small time steps. <i>Simulation: University of Illinois Urbana-Champaign.</i></figcaption>
     </figure>
   </div>
@@ -1377,6 +1405,10 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
       <section class="story-close" aria-labelledby="takeaway">
         <h2 id="takeaway">The takeaway</h2>
         <p>For four equal masses orbiting in a plane without collisions, one constant quantity fixes the whole formation. If the spread stays constant, so do all six distances between the stars. Lean checked this result in full. The extension to unequal masses remains a proposal. <a href="#implications">What this means and what remains open</a></p>
+
+        <h3>Media coverage</h3>
+        <p><i>The Daily Illini</i> · <time datetime="2026-12-11">December 11, 2026</time><br>
+          <a href="https://dailyillini.com/news-stories/science-technology/2026/12/11/ui-researchers-prove-56-year-old-math-conjecture-with-ai/">UI researchers prove 56-year old math conjecture with AI</a> by Anoushka Chakravarty</p>
 
         <h3>About the researchers</h3>
         <p>At NCSA, Ayan Mitra studies the universe through observations of exploding stars. Phuong M. Cao leads a lab that studies how to protect scientific computing systems. <a href="#researcher-profiles">Read both profiles</a></p>
@@ -1781,6 +1813,15 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
   </main>
 
   <aside>
+    <h2>Resources</h2>
+    <div class="aside-group">
+      <a href="https://arxiv.org/abs/2612.01111">arXiv Preprint (2612.01111)</a>
+      <a href="https://hexagonmath.org/2612.00496v2" target="_blank" rel="noopener">Hexagon Math (2612.00496v2)</a>
+    </div>
+    <a href="#spine">Proof Outline &amp; Lean 4 Tree</a>
+    <a href="deep-dive.html">Extended Technical Deep Dive</a>
+    <a href="#verify">Verification Prompt &amp; Code</a>
+    <a href="press-kit/index.html">Media &amp; Press Kit</a>
     <h2>Technical facts</h2>
     <dl class="aside-facts">
       <dt>Machine-checked theorem</dt>
@@ -1796,15 +1837,6 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
       <dt>Compute</dt>
       <dd>NCSA Delta &amp; DeltaAI (NSF OAC 2005572, 2320345)</dd>
     </dl>
-    <h2>Resources</h2>
-    <div class="aside-group">
-      <a href="https://arxiv.org/abs/2612.01111">arXiv Preprint (2612.01111)</a>
-      <a href="https://hexagonmath.org/2612.00496v2" target="_blank" rel="noopener">Hexagon Math (2612.00496v2)</a>
-    </div>
-    <a href="#spine">Proof Outline &amp; Lean 4 Tree</a>
-    <a href="deep-dive.html">Extended Technical Deep Dive</a>
-    <a href="#verify">Verification Prompt &amp; Code</a>
-    <a href="press-kit/index.html">Media &amp; Press Kit</a>
   </aside>
 </div>
 </div>
@@ -1880,113 +1912,6 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
 <script src="animations/media/unequal-orbit.js"></script>
 <script src="animations/unequal-player.js"></script>
 <script>
-(() => {
-  const cv = document.getElementById('sim');
-  if (!cv) return;
-  const g = cv.getContext('2d');
-  const W = cv.width, H = cv.height, PW = W / 2;
-  const COL = ['#1a73e8', '#d93025', '#f9ab00', '#188038'];
-  const DT = 0.000125, SUB = 144, RESET_T = 18;
-
-  // Four unit masses on a square of radius 1; w is the exact circular speed.
-  const w = Math.sqrt(Math.SQRT1_2 + 0.25);
-  function init(f) {
-    const s = [];
-    for (let k = 0; k < 4; k++) {
-      const a = Math.PI / 4 + k * Math.PI / 2, v = w * f[k % 2];
-      s.push(Math.cos(a), Math.sin(a), -v * Math.sin(a), v * Math.cos(a));
-    }
-    return s;
-  }
-  function deriv(s) {
-    const d = new Array(16).fill(0);
-    for (let i = 0; i < 4; i++) { d[4*i] = s[4*i+2]; d[4*i+1] = s[4*i+3]; }
-    for (let i = 0; i < 4; i++) for (let j = i + 1; j < 4; j++) {
-      const dx = s[4*j] - s[4*i], dy = s[4*j+1] - s[4*i+1];
-      const r2 = dx*dx + dy*dy, k = 1 / (r2 * Math.sqrt(r2));
-      d[4*i+2] += k*dx; d[4*i+3] += k*dy; d[4*j+2] -= k*dx; d[4*j+3] -= k*dy;
-    }
-    return d;
-  }
-  function rk4(s) {
-    const add = (a, b, h) => a.map((v, i) => v + h * b[i]);
-    const k1 = deriv(s), k2 = deriv(add(s, k1, DT/2)), k3 = deriv(add(s, k2, DT/2)), k4 = deriv(add(s, k3, DT));
-    return s.map((v, i) => v + DT/6 * (k1[i] + 2*k2[i] + 2*k3[i] + k4[i]));
-  }
-  const step = (p, time) => p.exact ? init(p.f).map((v, i, a) => {
-    const c = Math.cos(w*time), sn = Math.sin(w*time), k = i - i % 2;
-    return i % 2 ? sn*a[k] + c*a[k+1] : c*a[k] - sn*a[k+1];
-  }) : rk4(p.s);
-  const inertia = s => { let I = 0; for (let i = 0; i < 4; i++) I += s[4*i]**2 + s[4*i+1]**2; return I; };
-
-  const panels = [
-    { title: 'RIGID PINWHEEL', sub: 'Shape fixed. Spread constant.', tone: '#188038', f: [1, 1], exact: true },
-    { title: 'SHAPE-SHIFTING', sub: 'Shape flexes. Spread drifts.',  tone: '#d93025', f: [0.9, 1.08] }
-  ];
-  let t;
-  function reset() { t = 0; panels.forEach(p => { p.s = init(p.f); p.I0 = inertia(p.s); p.trail = []; p.hist = []; }); }
-  reset();
-
-  function draw() {
-    g.fillStyle = '#f8f9fa'; g.fillRect(0, 0, W, H);
-    panels.forEach((p, n) => {
-      const ox = n * PW, cx = ox + PW / 2, cy = 280, sc = 70;
-      g.save(); g.beginPath(); g.rect(ox, 0, PW, H); g.clip();
-      g.textAlign = 'left'; g.fillStyle = p.tone; g.font = "700 30px 'TeXGyreHeros', 'Helvetica Neue', Helvetica, Arial, sans-serif";
-      g.fillText(p.title, ox + 34, 54);
-      g.fillStyle = '#5f6368'; g.font = "400 24px 'TeXGyreHeros', 'Helvetica Neue', Helvetica, Arial, sans-serif";
-      g.fillText(p.sub, ox + 34, 88);
-      p.trail.forEach((pt, i) => {
-        g.globalAlpha = 0.6 * i / p.trail.length;
-        for (let k = 0; k < 4; k++) { g.fillStyle = COL[k]; g.fillRect(cx + sc*pt[2*k] - 1.5, cy - sc*pt[2*k+1] - 1.5, 3, 3); }
-      });
-      g.globalAlpha = 1;
-      g.strokeStyle = 'rgba(60,64,67,.32)'; g.lineWidth = 2; g.beginPath();
-      for (let i = 0; i < 4; i++) for (let j = i + 1; j < 4; j++) {
-        g.moveTo(cx + sc*p.s[4*i], cy - sc*p.s[4*i+1]); g.lineTo(cx + sc*p.s[4*j], cy - sc*p.s[4*j+1]);
-      }
-      g.stroke();
-      for (let k = 0; k < 4; k++) {
-        const x = cx + sc*p.s[4*k], y = cy - sc*p.s[4*k+1];
-        g.fillStyle = COL[k];
-        g.beginPath(); g.arc(x, y, 12, 0, 7); g.fill();
-      }
-      const mx = ox + 34, mw = PW - 68, my = 560, mh = 62;
-      g.fillStyle = '#5f6368'; g.font = "500 21px 'TeXGyreHeros', 'Helvetica Neue', Helvetica, Arial, sans-serif";
-      g.fillText('SPREAD (moment of inertia) over time', mx, my - mh - 12);
-      g.strokeStyle = 'rgba(60,64,67,.35)'; g.lineWidth = 1.5; g.setLineDash([6, 7]);
-      g.beginPath(); g.moveTo(mx, my - 8); g.lineTo(mx + mw, my - 8); g.stroke(); g.setLineDash([]);
-      g.strokeStyle = p.tone; g.lineWidth = 3.5; g.beginPath();
-      p.hist.forEach((v, i) => {
-        const x = mx + mw * i / (RESET_T / (DT * SUB)), y = my - 8 - Math.max(-0.12, Math.min(1, (v - 1) / 2.6)) * (mh - 8);
-        i ? g.lineTo(x, y) : g.moveTo(x, y);
-      });
-      g.stroke();
-      g.restore();
-    });
-    g.fillStyle = '#dadce0'; g.fillRect(PW - 1, 0, 2, H);
-  }
-
-  function frame() {
-    for (let k = 0; k < SUB; k++) { t += DT; panels.forEach(p => { p.s = step(p, t); }); }
-    panels.forEach(p => {
-      p.trail.push([0,1,2,3].flatMap(k => [p.s[4*k], p.s[4*k+1]])); if (p.trail.length > 90) p.trail.shift();
-      p.hist.push(inertia(p.s) / p.I0);
-    });
-    if (t > RESET_T) reset();
-    draw();
-    animation = requestAnimationFrame(frame);
-  }
-
-  // Stop integrating when the opening comparison is off screen.
-  let animation;
-  new IntersectionObserver(([entry]) => {
-    cancelAnimationFrame(animation);
-    if (entry.isIntersecting) animation = requestAnimationFrame(frame);
-  }).observe(cv);
-  draw();
-})();
-
 (() => {
   function wireCopy(btnId, preId, idleText, copiedText) {
     const btn = document.getElementById(btnId);
