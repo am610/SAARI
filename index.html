@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Impossible Dance: Proving Saari’s four-body conjecture after 56 years</title>
-<meta name="description" content="Researchers at the University of Illinois Urbana-Champaign propose a proof of Donald G. Saari’s 1969 conjecture for four planar Newtonian bodies across all positive masses. The four-equal-mass case is proved in full in Lean 4 (157,559 lines); 144 Singular/Arb verifiers back the general case.">
+<title>The Impossible Dance | Saari’s conjecture for four equal masses in Lean 4</title>
+<meta name="description" content="Illinois researchers Ayan Mitra and Phuong M. Cao report a Lean 4 proof of Saari’s conjecture for four equal masses in a plane. A separate manuscript proposes an extension to all positive masses.">
 <link rel="canonical" href="https://saariproject.web.illinois.edu/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="University of Illinois Urbana-Champaign">
 <meta property="og:url" content="https://saariproject.web.illinois.edu/">
-<meta property="og:title" content="The Impossible Dance: Proving Saari’s four-body conjecture after 56 years">
-<meta property="og:description" content="A proposed proof of Donald G. Saari’s 1969 four-body conjecture across all positive masses. The four-equal-mass case is proved in full in Lean 4 (157,559 lines); 144 Singular/Arb verifiers back the general case.">
+<meta property="og:title" content="The Impossible Dance | Saari’s conjecture for four equal masses in Lean 4">
+<meta property="og:description" content="Illinois researchers Ayan Mitra and Phuong M. Cao report a Lean 4 proof of Saari’s conjecture for four equal masses in a plane. A separate manuscript proposes an extension to all positive masses.">
 <meta property="og:image" content="https://saariproject.web.illinois.edu/assets/story_figures/social_preview_card.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Four planar stellar trajectories through time alongside the Saari four-body proof summary.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="The Impossible Dance: Proving Saari’s four-body conjecture after 56 years">
-<meta name="twitter:description" content="A proposed proof of Donald G. Saari’s 1969 four-body conjecture across all positive masses. The four-equal-mass case is proved in full in Lean 4 (157,559 lines); 144 Singular/Arb verifiers back the general case.">
+<meta name="twitter:title" content="The Impossible Dance | Saari’s conjecture for four equal masses in Lean 4">
+<meta name="twitter:description" content="Illinois researchers Ayan Mitra and Phuong M. Cao report a Lean 4 proof of Saari’s conjecture for four equal masses in a plane. A separate manuscript proposes an extension to all positive masses.">
 <meta name="twitter:image" content="https://saariproject.web.illinois.edu/assets/story_figures/social_preview_card.jpg">
 <meta name="theme-color" content="#13294B">
 <link rel="preload" as="font" type="font/woff2" href="fonts/TeXGyreHeros-Regular.woff2" crossorigin>
@@ -190,7 +190,7 @@ pre code { background: transparent; border: 0; padding: 0; }
 /* Header Typography (Georgia serif H1 + TeX Gyre Heros dek) */
 h1 {
   font-family: var(--serif);
-  font-size: clamp(32px, 4vw, 43px);
+  font-size: clamp(32px, 5cqi, 43px);
   line-height: 1.16;
   font-weight: 600;
   letter-spacing: -0.015em;
@@ -201,11 +201,11 @@ h1 {
 }
 .dek {
   font-family: var(--sans);
-  font-size: 1.3em;
-  font-weight: 300;
-  line-height: 1.48;
+  font-size: 1.05em;
+  font-weight: 400;
+  line-height: 1.52;
   color: var(--text);
-  max-width: 46em;
+  max-width: 52em;
   margin: 0 0 22px;
   text-wrap: pretty;
 }
@@ -218,30 +218,42 @@ h1 {
   color: var(--accent);
   margin: 0 0 8px;
 }
-.meta {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px 24px;
-  font-size: 13.8px;
-  line-height: 1.5;
-  color: var(--soft);
-  padding: 14px 0 18px;
-  margin-bottom: 26px;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
+.story { container-type: inline-size; margin-bottom: 40px; }
+.byline { font-size: 15px; color: var(--soft); margin-bottom: 22px; }
+.byline time { display: block; margin-top: 4px; font-size: 14px; color: var(--muted); }
+.key-points {
+  border-top: 3px solid var(--navy);
+  border-bottom: 1px solid var(--line-strong);
+  padding: 16px 0 20px;
+  margin-bottom: 24px;
 }
-.meta-item { min-width: 0; }
-.meta-label {
-  display: block;
-  font-family: var(--mono);
-  font-size: 10.5px;
-  font-weight: 600;
-  letter-spacing: 0.07em;
+.key-points h2, .technical-label {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font: 700 14px/1.4 var(--sans);
+  letter-spacing: .09em;
   text-transform: uppercase;
-  color: var(--muted);
-  margin-bottom: 2px;
+  color: var(--navy);
 }
-.meta strong { color: var(--ink); font-weight: 600; }
+.key-points ul { margin: 12px 0 0; padding-left: 22px; }
+.key-points li { padding-left: 5px; line-height: 1.5; }
+.key-points li + li { margin-top: 10px; }
+.key-points li::marker { color: var(--accent); }
+.story-copy h2 { font: bold 1.55em/1.2 var(--serif); margin: 1.4em 0 0; scroll-margin-top: 80px; }
+.story-copy { font-size: 1.1em; line-height: 1.6; }
+.story-close { margin-top: 30px; border-top: 1px solid var(--line-strong); }
+.story-close h2 { margin: 20px 0 10px; }
+.story-close h3 { margin: 18px 0 4px; font-size: 1em; }
+.story-close h3 + p { font-size: .92em; color: var(--soft); }
+.boiler-block[id] { scroll-margin-top: 80px; }
+.technical-label {
+  padding: 18px 0;
+  border-top: 3px solid var(--navy);
+  scroll-margin-top: 80px;
+}
+#top, #key-points { scroll-margin-top: 80px; }
+#question { margin-top: 0; }
 .aside-facts {
   margin: 0 0 18px;
   padding: 0 0 14px;
@@ -269,6 +281,8 @@ h1 {
 aside {
   position: sticky;
   top: 84px;
+  max-height: calc(100vh - 100px);
+  overflow-y: auto;
   background: var(--paper);
   border: 0;
   border-top: 3px solid var(--navy);
@@ -326,28 +340,8 @@ aside a svg {
 }
 aside a:hover svg { color: var(--accent); }
 
-.lede {
-  font-family: var(--sans);
-  font-size: 1.05em;
-  font-weight: 400;
-  line-height: 1.55;
-  color: var(--text);
-  margin: 0 0 22px;
-  text-wrap: pretty;
-}
-.nutgraf {
-  font-family: var(--sans);
-  font-size: 1.06em;
-  font-style: normal;
-  font-weight: 400;
-  line-height: 1.58;
-  color: var(--ink);
-  margin: 0 0 22px;
-  text-wrap: pretty;
-}
-.nutgraf a.cite-ref { font-style: normal; }
 p { margin: 0 0 16px; text-wrap: pretty; }
-main h2 {
+article h2 {
   font-family: var(--serif);
   font-size: 1.65em;
   line-height: 1.25;
@@ -359,7 +353,7 @@ main h2 {
   text-wrap: balance;
   scroll-margin-top: 80px;
 }
-main h3 { font-family: var(--sans); font-size: 1.25em; line-height: 1.35; font-weight: 500; color: #000000; margin: 0 0 6px; }
+article h3 { font-family: var(--sans); font-size: 1.25em; line-height: 1.35; font-weight: 500; color: #000000; margin: 0 0 6px; }
 
 /* Media & Figures */
 figure { margin: 36px 0; }
@@ -376,6 +370,21 @@ figcaption {
 }
 figcaption b { color: var(--ink); font-weight: 600; }
 .printonly { display: none; }
+
+.orbit-demo { margin: 24px 0; }
+.orbit-panels { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); background: #f6f8fb; border-top: 3px solid var(--navy); }
+.orbit-panels > div { padding: 14px 12px 8px; }
+.orbit-panels strong { display: block; font-size: 16px; color: var(--navy); }
+.orbit-panels svg { display: block; width: 100%; }
+#orbit-change { float: right; color: #a33910; font-variant-numeric: tabular-nums; }
+.orbit-controls { display: flex; align-items: center; gap: 14px; padding: 12px; background: #edf1f6; font: 14px var(--mono); }
+.orbit-controls button { background: var(--navy); color: white; font: bold 14px var(--sans); border: none; border-radius: 3px; width: 76px; padding: 9px 0; cursor: pointer; }
+.orbit-controls input { flex: 1; min-width: 0; accent-color: var(--accent); cursor: pointer; }
+@media (max-width: 680px) {
+  .orbit-panels { grid-template-columns: 1fr; }
+  .orbit-panels > div { width: 100%; max-width: 390px; margin: auto; }
+  .orbit-panels strong { font-size: 14px; }
+}
 
 /* Saari Archival Quote & Timeline */
 .saari {
@@ -752,11 +761,10 @@ figure.wsj-triptych figcaption {
   margin: 10px 0 0;
 }
 figure.wsj-triptych .credit {
-  font-size: 11.5px;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  display: block;
+  font-size: 13px;
   color: var(--muted);
-  margin-left: 6px;
+  margin-top: 4px;
 }
 figure.pipeline-fig { margin: 24px 0 30px; }
 figure.pipeline-fig img { border-radius: 2px; border: 0; background: transparent; }
@@ -1144,7 +1152,7 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
 
 @media (max-width: 1080px) {
   .cols { grid-template-columns: minmax(0, 1fr); }
-  aside { position: static; order: -1; margin-bottom: 32px; }
+  aside { position: static; max-height: none; overflow: visible; margin-bottom: 32px; }
 }
 @media (max-width: 960px) {
   .topnav-container { height: 54px; padding: 0 18px; flex-wrap: wrap; }
@@ -1170,7 +1178,6 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
 }
 @media (max-width: 760px) {
   .page { padding: 0 18px; }
-  .meta { grid-template-columns: 1fr; }
   .saari blockquote { font-size: 17px; }
   .saari img { max-width: 380px; margin: 0 auto; }
   .stats, .quotes-grid { grid-template-columns: 1fr 1fr; }
@@ -1194,12 +1201,9 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
   .site-header, .illinois-footer, .nsf-footer-meta, aside, .noprint { display: none !important; }
   .cols { display: block; }
   h1 { font-size: 26pt; margin-bottom: 6px; max-width: none; }
-  .dek { font-size: 11.5pt; margin-bottom: 8px; }
-  .meta { margin-bottom: 10px; padding-bottom: 8px; font-size: 9.5pt; }
-  .lede { font-size: 10.5pt; line-height: 14.5pt; margin-bottom: 10px; }
-  .nutgraf { font-size: 11pt; line-height: 15pt; margin-bottom: 10px; }
+  .dek { font-size: 10.5pt; margin-bottom: 8px; }
   p { margin-bottom: 6px; }
-  main h2 { font-size: 15.5pt; margin: 14px 0 4px; break-after: avoid; }
+  article h2 { font-size: 15.5pt; margin: 14px 0 4px; break-after: avoid; }
   figure, .stats, .cards, .dim-sieve, .quotes-grid, .saari, .people, .timeline { break-inside: avoid; margin: 9px 0; }
   figure img { max-height: 55mm; width: auto !important; margin: 0 auto; }
   figure canvas { max-height: 46mm; width: auto; margin: 0 auto; }
@@ -1215,7 +1219,8 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
       <a class="topnav-name" href="#top">The Impossible Dance</a>
       <div class="topnav-right">
         <div class="topnav-menu" id="topnavMenu" aria-label="Article sections">
-          <a class="topnav-link" href="#question">Four-Body Conjecture</a>
+          <a class="topnav-link" href="#key-points">Key Points</a>
+          <a class="topnav-link" href="#technical">Technical Deep Dive</a>
           <a class="topnav-link" href="#visualizations">Gallery</a>
           <a class="topnav-link" href="#spine">Proof Spine</a>
           <a class="topnav-link" href="#about">About</a>
@@ -1243,54 +1248,116 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
     <span aria-current="page">Saari’s Four-Body Conjecture</span>
   </nav>
 
+<div class="cols">
+  <main>
+  <div class="story">
+    <h1>Can four stars of equal mass change formation and keep the same spread?</h1>
+    <p class="byline">By <strong><a class="author-link" href="https://ayanmitra.com/">Ayan Mitra</a></strong> and <strong><a class="author-link" href="https://pcao3.web.engr.illinois.edu/">Phuong M. Cao</a></strong>
+      <time datetime="2026-12">December 2026 &middot; University of Illinois Urbana-Champaign</time>
+    </p>
+
+    <section class="key-points" aria-labelledby="key-points">
+      <h2 id="key-points">Key points</h2>
+      <ul>
+        <li>For four stars of equal mass orbiting in a plane without collisions, the answer is no. If their overall spread stays constant, they must rotate together like points on a wheel.</li>
+        <li>Illinois researchers <a href="https://ayanmitra.com/">Ayan Mitra</a> and <a href="https://pcao3.web.engr.illinois.edu/">Phuong M. Cao</a> describe their <a href="https://arxiv.org/abs/2612.01111">proof of this case of Saari’s conjecture</a> in a preprint. Lean 4, a computer proof checker, verified every step of the formal proof.</li>
+        <li>The researchers also propose an <a href="#unequal">extension to stars of different masses</a>. Some steps in that argument still rely on calculations outside Lean.</li>
+      </ul>
+    </section>
+
   <div class="nsf-hero-banner">
     <figure id="live-sim">
       <canvas id="sim" width="1640" height="640" role="img"
         aria-label="Live simulation of two four-body systems. On the left, four equal masses rotate rigidly as a square and their spread stays constant. On the right, the same four masses are launched slightly differently, the square deforms, and the spread drifts."></canvas>
-      <figcaption><b>Live four-body comparison.</b> Left: a rigid square relative equilibrium holds constant spread. Right: a perturbed launch flexes and its moment of inertia drifts. <i>Simulation: University of Illinois Urbana-Champaign.</i></figcaption>
+      <figcaption><b>Watch the four dots.</b> Each group starts with four equal masses at the corners of a square. On the left, the square turns as a unit. On the right, a small change in starting speeds bends the square and the red line tracks its spread. Both panels use Newton’s inverse-square law. The square on the left rotates exactly, and the computer calculates the motion on the right in small time steps. <i>Simulation: University of Illinois Urbana-Champaign.</i></figcaption>
     </figure>
   </div>
 
-  <div class="cols">
-  <main>
+    <div class="story-copy">
+      <p>Imagine four stars of equal mass at the corners of a spinning square. As the square turns, each star stays the same distance from the center. Now let two stars swing inward. Could the other two swing out just enough to keep the group’s overall spread exactly the same?</p>
 
-  <div class="kicker">Research Brief &middot; Mathematical Physics &amp; Formal Verification</div>
-  <h1>The Impossible Dance: Proving Saari’s four-body conjecture after 56 years</h1>
-  <p class="dek">Researchers at the University of Illinois Urbana-Champaign propose a proof of Donald G. Saari’s 1969 conjecture for four planar Newtonian bodies with arbitrary positive masses, together with a uniform single-instant derivative cutoff. The proof has not yet been peer-reviewed. The case of four equal masses is posted as a preprint (arXiv:2612.01111) and is proved in full in Lean&nbsp;4, with no hypothesis; for general masses Lean&nbsp;4 checks the mechanical core, the <i>d</i>&nbsp;=&nbsp;0 rigidity proof, and several algebraic reductions, and the positive-dimensional complex-geometry exclusions (<i>d</i>&nbsp;=&nbsp;3, 2, 1) are proved in the full manuscript and checked by replayable Singular and 160-bit Arb scripts.</p>
-  <div class="meta">
-    <div class="meta-item">
-      <span class="meta-label">Authors</span>
-      <strong><a class="author-link" href="https://ayanmitra.com/" target="_blank" rel="noopener">Ayan Mitra, Ph.D.</a></strong> (NSF/DOE Rubin LSST DESC Pipeline Scientist &amp; CAPS Fellow)<br>
-      <strong><a class="author-link" href="https://pcao3.web.engr.illinois.edu/" target="_blank" rel="noopener">Phuong M. Cao, Ph.D.</a></strong> (Research Scientist, NCSA)
-    </div>
-    <div class="meta-item">
-      <span class="meta-label">Institution</span>
-      National Center for Supercomputing Applications (NCSA), University of Illinois Urbana-Champaign
-    </div>
-    <div class="meta-item">
-      <span class="meta-label">Published</span>
-      December 2026 &middot; Urbana, Illinois
-    </div>
-    <div class="meta-item">
-      <span class="meta-label">Preprints</span>
-      <a href="https://arxiv.org/abs/2612.01111">arXiv:2612.01111</a> &middot; <a href="https://hexagonmath.org/2612.00496v2" target="_blank" rel="noopener">Hexagon Math (2612.00496v2)</a>
+      <p>That balancing act is at the heart of a question mathematician Donald Saari posed in 1969. The measure of spread is called the moment of inertia. To calculate it, square each star’s distance from the group’s center of mass, multiply by that star’s mass and add up the four results.</p>
+
+      <p>Astrophysicist Ayan Mitra and computer scientist Phuong M. Cao at Illinois’ National Center for Supercomputing Applications proved that Newton’s law of gravity rules out that trade-off for four equal masses. Their proof covers every collision-free arrangement in a plane, including ones that look nothing like a square.</p>
+
+      <h2 id="people">How AI helped build the equal-mass proof</h2>
+
+      <figure class="wsj-triptych">
+        <img src="assets/story_figures/authors_and_orbit_grid.gif" width="1080" height="630" alt="Four simulated stars trace paths through time at left. Ayan Mitra appears at upper right and Phuong M. Cao at lower right.">
+        <figcaption>In this simulation, four stars of equal mass change formation. At launch, the first seven derivatives of their spread are zero. The eighth reveals a change. At right are <a href="https://ayanmitra.com/">Ayan Mitra</a> (top) and <a href="https://pcao3.web.engr.illinois.edu/">Phuong M. Cao</a> (bottom). <span class="credit">Simulation by the University of Illinois Urbana-Champaign. The Carina Nebula backdrop from NASA’s Nancy Grace Roman Space Telescope is for illustration <a class="cite-ref" href="#ref-3">[3]</a>.</span></figcaption>
+      </figure>
+
+      <p>A simulation can show how long an illusion of balance might last. How do you rule out every possible orbit that could keep the balance forever?</p>
+
+      <p>Mitra grouped the possible motions by how much freedom the stars had to change formation. He then used AI agents to explore each group, looking for ways to show that a proposed motion would violate Newton’s laws.</p>
+
+      <p>Cao directed AI agents as they translated the argument into a language the proof checker Lean&nbsp;4 could read. Lean checked each deduction against the definitions and earlier results. The <a href="#spine">interactive proof outline</a> lets readers inspect how those steps fit together.</p>
+
+      <h2 id="unequal">What if the stars have different masses?</h2>
+      <p>A heavier star contributes more to the group’s spread than a lighter star at the same distance from the center. In a <a href="https://github.com/am610/SAARI/blob/main/manuscript/main.tex">separate manuscript</a>, Mitra and Cao propose that the same rule holds for any four positive masses. Lean checks part of that argument. Cao ran additional calculations on NCSA computers to check the remaining cases.</p>
+
+      <p>That work also turned up an orbit that looks remarkably steady. By the halfway point in the animation, the four stars have rearranged themselves, yet their spread has fallen by less than one hundredth of a percent. By the end, it has fallen by about 2.64%.</p>
+
+      <figure class="orbit-demo">
+        <div class="orbit-panels">
+          <div>
+            <strong>Four unequal masses</strong>
+            <svg viewBox="0 0 320 240" role="img" aria-label="Four unequal masses move around the fixed center of mass marked by a cross. Dotted rings show their starting positions.">
+              <path d="M153 120h14 M160 113v14" stroke="#586776" stroke-width="1.5"/>
+              <g class="orbit-start"></g><g class="orbit-trails"></g><g class="orbit-bodies"></g>
+            </svg>
+          </div>
+          <div>
+            <strong>Change in spread <span id="orbit-change"></span></strong>
+            <svg viewBox="0 0 320 240" role="img" aria-label="Percentage change in moment of inertia falls from zero to minus 2.64 percent over 0.8 model time units.">
+              <path d="M44 24H300 M44 80H300 M44 136H300 M44 192H300" fill="none" stroke="#c7d0da"/>
+              <g fill="#47566a" font-size="13">
+                <g text-anchor="end"><text x="37" y="29">0%</text><text x="37" y="85">−1%</text><text x="37" y="141">−2%</text><text x="37" y="197">−3%</text></g>
+                <g text-anchor="middle"><text x="44" y="213">0</text><text x="172" y="213">0.4</text><text x="300" y="213">0.8</text><text x="172" y="234">Model time</text></g>
+              </g>
+              <path class="orbit-curve" fill="none" stroke="#b63e10" stroke-width="3"/>
+              <circle class="orbit-point" r="5" fill="#b63e10"/>
+            </svg>
+          </div>
+        </div>
+        <div class="orbit-controls noprint">
+          <button type="button" id="orbit-toggle">Play</button>
+          <input id="orbit-time" aria-label="Model time" type="range" min="0" max="0.8" step="0.001" value="0">
+          <span id="orbit-clock">0.000</span>
+        </div>
+        <figcaption>Each dotted ring marks a starting position. The cross marks the center of mass. Drag the slider to compare the four paths with the change in spread.</figcaption>
+      </figure>
+
+      <p>The spread starts falling immediately, even while the line looks flat. At launch, its rate of change is zero. So is the rate at which that rate changes. In fact, the first 13 derivatives are zero and the 14th is negative. The animation uses approximate starting values. A <a href="#derivative-cutoff">separate mathematical check</a> establishes the exact result.</p>
+
+      <p>The work is undergoing peer review.</p>
+
+      <section class="story-close" aria-labelledby="takeaway">
+        <h2 id="takeaway">The takeaway</h2>
+        <p>For four equal masses orbiting in a plane without collisions, one constant quantity fixes the whole formation. If the spread stays constant, so do all six distances between the stars. Lean checked this result in full. The extension to unequal masses remains a proposal. <a href="#implications">What this means and what remains open</a></p>
+
+        <h3>About the researchers</h3>
+        <p>At NCSA, Ayan Mitra studies the universe through observations of exploding stars. Phuong M. Cao leads a lab that studies how to protect scientific computing systems. <a href="#researcher-profiles">Read both profiles</a></p>
+
+        <h3>Acknowledgments</h3>
+        <p>The team used NCSA’s Delta and DeltaAI supercomputers, supported by the National Science Foundation and the State of Illinois. Google also supported the research. <a href="#acknowledgments">Full acknowledgments and funding details</a></p>
+      </section>
     </div>
   </div>
 
-<p class="lede">In 1969, Donald G. Saari conjectured that any collision-free Newtonian <i>n</i>-body motion with constant polar moment of inertia must rotate rigidly as a relative equilibrium. Moeckel settled the three-body case for all positive masses in 2005–2008, where three pairwise distances fix a triangle up to congruence. Adding a fourth body doubles the pairwise distances to six under a single planar coplanarity relation, leaving positive-dimensional families of constant-inertia shapes and admitting non-rigid launches whose first 13 inertia derivatives vanish at one instant before drifting.</p>
+  <h2 class="technical-label" id="technical">Technical deep dive</h2>
+  <article aria-labelledby="technical">
+<h2 id="question">How six distances determine one measure of spread</h2>
 
-<p class="nutgraf">Astrophysicist <a href="https://ayanmitra.com/" target="_blank" rel="noopener">Ayan Mitra</a> and computer scientist <a href="https://pcao3.web.engr.illinois.edu/" target="_blank" rel="noopener">Phuong M. Cao</a> at the National Center for Supercomputing Applications (NCSA) at the University of Illinois Urbana-Champaign have released a proposed proof of <b>Saari’s conjecture for four bodies in the plane across all positive masses</b>. The case of four equal masses is reported in a preprint on arXiv (<a href="https://arxiv.org/abs/2612.01111">arXiv:2612.01111</a>) <a class="cite-ref" href="#ref-1">[1]</a>, also posted on Hexagon Math <a class="cite-ref" href="#ref-2">[2]</a>, and is proved in full in the Lean&nbsp;4 theorem prover; the argument for all positive masses is given in the <a href="https://github.com/am610/SAARI/blob/main/manuscript/main.tex" target="_blank" rel="noopener">full manuscript</a> in the project repository. The work combines mathematical decomposition with automated proof search and machine verification. Under the proposed theorem, any collision-free planar four-body motion with a constant polar moment of inertia rotates rigidly at a fixed angular speed. The full manuscript also gives a single-instant derivative test: if a finite number of initial time derivatives of the moment of inertia vanish at one instant, rigid rotation follows, with the threshold integer bounded between 14 and 2<sup>18</sup>&nbsp;&middot;&nbsp;81<sup>17</sup>.</p>
+<p>To see what the team had to prove, picture the spinning square again. Draw its four sides and both diagonals. If the square turns as a unit, all six lengths stay fixed. But if all you know is that the stars’ overall spread stays constant, what keeps one length from shrinking as another grows?</p>
 
-<figure class="wsj-triptych">
-  <img src="assets/story_figures/authors_and_orbit_grid.gif" width="1080" height="630" alt="Animated editorial collage showing four planar stellar trajectories evolving through time on the left, alongside static portraits of Ayan Mitra at top right and Phuong M. Cao at bottom right.">
-  <figcaption><b>Near-constant-inertia four-body orbit and research team.</b> Four equal planar masses depart from constant spread at order <i>t</i><sup>8</sup> (left); <a href="https://ayanmitra.com/" target="_blank" rel="noopener">Ayan Mitra</a> (top right) and <a href="https://pcao3.web.engr.illinois.edu/" target="_blank" rel="noopener">Phuong M. Cao</a> (bottom right). <span class="credit">Math-proof-derived orbit simulation by the University of Illinois Urbana-Champaign; Carina Nebula star-forming region backdrop from NASA’s Nancy Grace Roman Space Telescope for illustration only <a class="cite-ref" href="#ref-3">[3]</a>.</span></figcaption>
-</figure>
+<p>For four equal masses, the answer starts with a geometric identity. Square the six lengths, add them up and multiply by one quarter of the mass of a single body. The result is exactly the <b>polar moment of inertia</b> <i>I</i>(<i>t</i>) about the center of mass. The identity holds for any arrangement of the four bodies, even after the square deforms.</p>
 
-<h2 id="question">Constant spread and rigid rotation</h2>
+<p>Holding <i>I</i>(<i>t</i>) constant fixes just the sum of the six squared distances. Geometry alone allows individual distances to change.</p>
 
-<p>Four point masses in a plane pull on one another under Newton’s inverse-square law around their common center of mass. One scalar quantity, the <b>polar moment of inertia</b> <i>I</i>(<i>t</i>), measures the mass-weighted sum of squared distances from that center. When the whole group spins rigidly at a fixed angular speed (a motion called a <b>relative equilibrium</b>), the six pairwise distances stay fixed, and <i>I</i>(<i>t</i>) remains constant.</p>
+<p>Saari’s conjecture <a class="cite-ref" href="#ref-4">[4]</a> says that Newton’s inverse-square law removes that freedom. Along a collision-free planar motion with constant <i>I</i>(<i>t</i>), all six distances must stay fixed and the configuration must rotate at a constant angular speed. Mathematicians call this a <b>relative equilibrium</b>.</p>
 
-<p>In 1969, mathematician Donald G. Saari posed the converse problem <a class="cite-ref" href="#ref-4">[4]</a>. Must a collision-free motion with constant <i>I</i>(<i>t</i>) rotate as a rigid wheel, or could one pair of bodies draw closer while another pair swings outward in exact balance forever?</p>
+<p>The <a href="https://arxiv.org/abs/2612.01111">equal-mass preprint</a> proves this implication. Its Lean counterpart is <a href="https://github.com/am610/SAARI/blob/main/lean/Saari/EqualMassTheorem.lean"><code>saari_planar_four_equal_mass</code></a>. In the proposed extension, the weight of each squared distance becomes the product of the two masses divided by the total mass.</p>
 
 <div class="saari" id="saari">
   <img src="assets/story_figures/restricted_3body_contours.jpg" width="525" height="495" alt="Classical celestial-mechanics contour diagram showing zero-velocity curves and Lagrange relative-equilibrium points L1 through L5 around two primary masses m1 and m2.">
@@ -1306,7 +1373,7 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
   <li><b>2005–2008</b>Moeckel proves the unrestricted three-body conjecture for all positive masses using Bernstein–Kouchnirenko–Khovanskii root bounds <a class="cite-ref" href="#ref-9">[9]</a>, <a class="cite-ref" href="#ref-10">[10]</a>.</li>
   <li><b>2022–2023</b>An attempted general-<i>n</i> positive-mass proof is withdrawn; the four-body case remains open even for equal planar masses.</li>
   <li><b>2026 (Nov)</b>Zhou resolves the planar circular restricted <i>N</i>-body amended-potential counterpart for all <i>N</i> &ge; 3 <a class="cite-ref" href="#ref-11">[11]</a>.</li>
-  <li class="now"><b>2026 (Dec)</b><a href="https://ayanmitra.com/" target="_blank" rel="noopener">Ayan Mitra</a> and <a href="https://pcao3.web.engr.illinois.edu/" target="_blank" rel="noopener">Phuong Cao</a> release a proposed proof for the unrestricted planar four-body problem across all positive masses, plus a uniform jet cutoff; the four-equal-mass case is posted on arXiv and proved in Lean&nbsp;4 with no hypothesis <a class="cite-ref" href="#ref-1">[1]</a>, <a class="cite-ref" href="#ref-2">[2]</a>.</li>
+  <li class="now"><b>2026 (Dec)</b><a href="https://ayanmitra.com/" target="_blank" rel="noopener">Ayan Mitra</a> and <a href="https://pcao3.web.engr.illinois.edu/" target="_blank" rel="noopener">Phuong Cao</a> release their equal-mass preprint and complete Lean&nbsp;4 proof. A separate manuscript proposes an extension to all positive masses and a uniform derivative cutoff <a class="cite-ref" href="#ref-1">[1]</a>, <a class="cite-ref" href="#ref-2">[2]</a>.</li>
 </ul>
 
 <h2 id="other-four-body">How this differs from other four-body problems</h2>
@@ -1333,7 +1400,7 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
 
 <p>Three bodies form a triangle with three side lengths. Constant inertia and constant gravitational potential impose two algebraic conditions on those three lengths, which enabled Moeckel’s finite root-count proof <a class="cite-ref" href="#ref-9">[9]</a>. Adding a fourth body doubles the pairwise distances to six while adding only one planar Cayley–Menger coplanarity equation. In six-dimensional distance space, conservation of inertia and energy leaves continuous families of candidate shapes.</p>
 
-<h2 id="fakes">High-order impostors and the single-instant cutoff</h2>
+<h2 id="derivative-cutoff">High-order impostors and the single-instant cutoff</h2>
 
 <p>Newtonian gravity admits deforming orbits whose moment of inertia stays flat through many initial derivatives. Launching four equal masses from a centered equilateral triangle with chosen non-rigid velocities holds the first seven time derivatives of <i>I</i>(<i>t</i>) at zero. The spread breaks away only at order <i>t</i><sup>8</sup>. Unequal positive masses allow even higher-order tangency: using a certified 160-bit Krawczyk interval enclosure (rigorous ball arithmetic that tracks exact rounding bounds), <a href="https://ayanmitra.com/" target="_blank" rel="noopener">Mitra</a> and <a href="https://pcao3.web.engr.illinois.edu/" target="_blank" rel="noopener">Cao</a> construct a collision-free launch whose first 13 inertia derivatives vanish at one instant before the 14th derivative turns nonzero.</p>
 
@@ -1347,6 +1414,8 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
 <h2 id="proof">Stratifying the six distances by dimension</h2>
 
 <p>The proof maps each collision-free constant-inertia trajectory into six-dimensional complex squared-distance space <b>C</b><sup>6</sup> and studies its <b>Zariski closure</b> <i>Z</i> (the smallest complex algebraic variety containing the path). Polynomial-jet rank bounds up to order 59 restrict the complex dimension <i>d</i> of <i>Z</i> to three, two, one, or zero. Eliminating dimensions three, two, and one forces <i>d</i>&nbsp;=&nbsp;0, where the six mutual distances freeze.</p>
+
+<p>For equal masses, Lean checks all three exclusions. The table summarizes the broader manuscript’s approach to arbitrary positive masses, including the steps that rely on separate symbolic and interval calculations.</p>
 
 <div class="compare-wrap">
   <table class="compare-tbl dim-tbl" aria-label="Dimension-by-dimension elimination from d = 3 to d = 0">
@@ -1393,15 +1462,17 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
     <source src="press-kit/animations/saari_scifi_proof.webm" type="video/webm">
     <source src="press-kit/animations/saari_scifi_proof.mp4" type="video/mp4">
   </video>
-  <figcaption><b>Dimension-by-dimension elimination (74&nbsp;s loop).</b> Compares rigid rotation (<i>I</i>(<i>t</i>)&nbsp;=&nbsp;1) against a seventh-order launch drifting at <i>t</i><sup>8</sup>, followed by the <i>d</i>&nbsp;=&nbsp;3, 2, 1, 0 exclusions. <span class="noprint">(<a href="assets/story_figures/plate2_gravitational_telemetry.png" target="_blank" rel="noopener">Telemetry plot ↗</a>)</span></figcaption>
+  <figcaption><b>Dimension-by-dimension elimination (74&nbsp;s loop).</b> Compares rigid rotation (<i>I</i>(<i>t</i>)&nbsp;=&nbsp;1) against a seventh-order launch drifting at <i>t</i><sup>8</sup>, then illustrates how the argument rules out dimensions 3, 2 and 1. Dimension 0 remains. All six distances stay fixed, giving rigid rotation. <span class="noprint">(<a href="assets/story_figures/plate2_gravitational_telemetry.png" target="_blank" rel="noopener">Telemetry plot ↗</a>)</span></figcaption>
 </figure>
 
-<p>In the hardest curve stratum (<i>d</i>&nbsp;=&nbsp;1 for four equal masses), complexified trajectories approach a coincident-center singular branch parameterized by a rotation residue <i>&theta;</i>. Expanding the local orbit to fourth order in radius exposes an outright sign conflict on the radial coefficient <i>r</i><sub>4</sub>: conservation of inertia and potential forces <i>r</i><sub>4</sub>(&theta;)&nbsp;&gt;&nbsp;0, whereas Newton’s inverse-square binary force balance forces <i>r</i><sub>4</sub>(&theta;)&nbsp;&lt;&nbsp;0 across the interval.</p>
+<p>For four equal masses, one part of the manuscript’s curve analysis examines a coincident-center pole. Here two pairs of bodies have the same limiting center in the complexified equations. For a rotation residue <i>θ</i> between 3/4 and 1, two calculations give opposite signs for the fourth-order correction <i>r</i><sub>4</sub> to the longer pair’s distance.</p>
 
 <figure class="plate-fig">
   <img src="assets/story_figures/plate5_force_contradiction.png" alt="Plot of fourth-order radial series coefficient r4 against rotation residue theta: the upper cyan curve from conservation of inertia and potential stays strictly positive, while the lower coral curve from Newton's binary force law stays strictly negative." loading="lazy">
-  <figcaption><b>Fourth-order radial sign contradiction at <i>d</i>&nbsp;=&nbsp;1.</b> Conservation of inertia and potential requires <i>r</i><sub>4</sub>&nbsp;&gt;&nbsp;0 (cyan), while Newton’s binary force law requires <i>r</i><sub>4</sub>&nbsp;&lt;&nbsp;0 (coral), excluding equal-mass curves of arbitrary degree.</figcaption>
+  <figcaption><b>Fourth-order radial sign contradiction at <i>d</i>&nbsp;=&nbsp;1.</b> Conservation of inertia and potential requires <i>r</i><sub>4</sub>&nbsp;&gt;&nbsp;0 (cyan), while Newton’s binary force law requires <i>r</i><sub>4</sub>&nbsp;&lt;&nbsp;0 (coral), ruling out this branch for 3/4 &lt; <i>θ</i> &lt; 1.</figcaption>
 </figure>
+
+<p>Lean checks this local contradiction in <code>equal_mass_curve_r4_contradiction</code>. The <a href="https://github.com/am610/SAARI/blob/main/lean/Saari/EqualMassDimOne/Interface/NoDimOne.lean">complete equal-mass proof for dimension 1</a> shows that any candidate curve would have to reach a finite configuration where three signed distances vanish together in a triangle. It then rules out every possible leading form of that triangle.</p>
 
 <section class="noprint" id="visualizations">
 <h2>Companion visualization</h2>
@@ -1434,9 +1505,9 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
   <figcaption><b>Manuscript and verification dependency map (744 nodes, 1,226 edges).</b> Links the 73-section spine, 144 symbolic and ball-arithmetic verifiers, and 311 pruned search branches. Drag to pan, scroll to zoom, hover a node to see the manuscript lines or the verification script behind it. <a href="animations/saari_dependency_graph.html?v=compact-controls">Open full screen ↗</a></figcaption>
 </figure>
 
-<h2 id="people">Researchers and machine-auditable verification</h2>
+<h2 id="verification-workflow">How the proof was checked</h2>
 
-<p><a href="https://ayanmitra.com/" target="_blank" rel="noopener">Mitra</a> formulated the planar four-body attack and designed the complex squared-distance stratification. Guided by that decomposition, parallel AI agents searched candidate eliminations, identified the signed-potential conic section after direct Gröbner basis elimination stalled, and drafted symbolic and interval scripts for each mass chamber. <a href="https://pcao3.web.engr.illinois.edu/" target="_blank" rel="noopener">Cao</a> led the Lean&nbsp;4 formalization <a class="cite-ref" href="#ref-17">[17]</a>, which AI agents wrote under his direction (Google Antigravity produced the first version, and Anthropic Claude Fable&nbsp;5.2 completed the proof of the four-equal-mass theorem); he also used Google DeepMind’s LEAP framework <a class="cite-ref" href="#ref-18">[18]</a> to create the inspectable proof DAG, and replayed the symbolic and 160-bit interval certificates on NCSA computing systems.</p>
+<p>After direct Gröbner basis elimination stalled, AI agents identified a conic section on a signed-potential fiber and drafted symbolic and interval scripts for each mass chamber. Under Cao’s direction, Google Antigravity produced the first Lean&nbsp;4 formalization <a class="cite-ref" href="#ref-17">[17]</a> and Anthropic Claude Fable&nbsp;5.2 completed the four-equal-mass proof. Cao used Google DeepMind’s LEAP framework <a class="cite-ref" href="#ref-18">[18]</a> to build the interactive proof graph and replayed the symbolic and 160-bit interval certificates on NCSA computing systems.</p>
 
 <figure class="pipeline-fig">
   <img src="assets/story_figures/human_ai_pipeline.svg" width="1120" height="436" alt="Four-stage human-in-the-loop discovery and machine-verification pipeline: Human Architects (Mitra and Cao) formulate the squared-distance stratification, Parallel AI Agents explore 744 candidate lemmas and scripts, Go/No-Go Verifiers filter candidates through 32 Singular Gröbner scripts, 112 160-bit FLINT Arb ball enclosures, and 157,559 lines of Lean 4, and Human Audit synthesizes the 73-section spine and open referee suite.">
@@ -1501,9 +1572,15 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
   </details>
 </div>
 
-<h2 id="implications">Open problems</h2>
+<h2 id="implications">What the result means and what remains open</h2>
 
-<p>For isolated self-gravitating planar four-body systems, such as compact quadruple star systems modeled as Newtonian point masses, the theorem sets a dynamical rigidity law: collision-free quartets with constant center-of-mass moment of inertia rotate rigidly as relative equilibria, and checking finitely many derivatives at one instant suffices to detect non-rigid motion. Two classical generalizations remain open: the spatial three-dimensional (<b>R</b><sup>3</sup>) four-body constant-scalar-inertia conjecture and the unrestricted planar conjecture for <i>N</i>&nbsp;&ge;&nbsp;5 positive masses. Formalizing the remaining positive-dimension algebraic-geometry and interval-enclosure steps for unequal masses (<code>FourBodyPositiveDimClosure</code> and <code>FourBodyJetClosure</code>) directly inside Lean&nbsp;4 remains open work <a class="cite-ref" href="#ref-17">[17]</a>, <a class="cite-ref" href="#ref-18">[18]</a>; for four equal masses these steps are already proved in Lean&nbsp;4.</p>
+<p>For four equal Newtonian point masses moving in a plane without collisions, the Lean-checked theorem connects one measurement to the entire motion. If the moment of inertia about the center of mass stays constant, all six pairwise distances stay fixed and the four bodies rotate together at a constant angular speed. The authors propose the same conclusion for arbitrary positive masses in the full manuscript.</p>
+
+<p>The proposed derivative test asks how much information at a single instant would establish the same conclusion. The team’s example with 13 vanishing derivatives shows why checking just a few can mislead. The manuscript gives a <a href="#derivative-cutoff">finite upper bound</a> on how many consecutive derivatives must vanish. Applying that test requires exact values, so a sequence of nearly identical telescope measurements alone would not establish rigid rotation.</p>
+
+<p>Two questions remain open. Does constant moment of inertia force rigid rotation for four bodies moving in three dimensions? Does it do so for five or more bodies in a plane?</p>
+
+<p>For unequal masses, the team also has work left to do in Lean&nbsp;4. The <a href="#verification-workflow">verification notes</a> describe which algebraic geometry and interval arithmetic steps still rely on the manuscript and separate calculations, including the hypotheses <code>FourBodyPositiveDimClosure</code> and <code>FourBodyJetClosure</code>.</p>
 
 <h2 id="comparison-table">Comparison with related <i>N</i>-body results</h2>
 
@@ -1611,7 +1688,7 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
     </div>
   </div>
 
-  <div class="boiler-block">
+  <div class="boiler-block" id="researcher-profiles">
     <h3>About <a class="author-link" href="https://ayanmitra.com/" target="_blank" rel="noopener">Ayan Mitra, Ph.D.</a></h3>
     <p><a href="https://ayanmitra.com/" target="_blank" rel="noopener">Ayan Mitra, Ph.D.</a>, is an astrophysicist and computational scientist at the National Center for Supercomputing Applications (NCSA) at the University of Illinois Urbana-Champaign, where he is a Pipeline Scientist and recognized Builder for the National Science Foundation (NSF) and U.S. Department of Energy (DOE) Vera C. Rubin Observatory Legacy Survey of Space and Time Dark Energy Science Collaboration (LSST DESC) and a CAPS Fellow at the Center for AstroPhysical Surveys (CAPS). He holds a Ph.D. in Physics and Cosmology from Sorbonne University (Université Paris VI / UPMC), and his research spans observational cosmology, Type Ia supernovae, scientific machine learning, uncertainty quantification, and AI-assisted mathematical physics.</p>
   </div>
@@ -1621,7 +1698,7 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
     <p><a href="https://pcao3.web.engr.illinois.edu/" target="_blank" rel="noopener">Phuong Cao, Ph.D.</a>, is a Cybersecurity Research Specialist and Research Scientist at the National Center for Supercomputing Applications (NCSA) at the University of Illinois Urbana-Champaign, where he leads the <a href="https://www.linkedin.com/company/cyber-physical-assurance-operations" target="_blank" rel="noopener">Cyber-physical Assurance &amp; Operations (CAO)</a> lab. He is affiliated with the Coordinated Science Laboratory (CSL) and the Joint Laboratory for Extreme Scale Computing (JLESC), and he is a National Science Foundation (NSF) Trusted CI Fellow with the NSF Cybersecurity Center of Excellence. His research focuses on securing scientific networks, artificial intelligence, and large-scale supercomputing infrastructure against cyberattacks and emerging quantum threats.</p>
   </div>
 
-  <div class="boiler-block">
+  <div class="boiler-block" id="acknowledgments">
     <h3>Acknowledgments</h3>
     <p>This work was supported in part by Google Gemini for Science (Google AI), Google TPU Awards, a National Science Foundation (NSF) ACCESS allocation, the <a href="https://www.ncsa.illinois.edu/research/project-highlights/delta/" target="_blank" rel="noopener">Delta</a> (NSF award OAC&nbsp;2005572) and <a href="https://www.ncsa.illinois.edu/research/project-highlights/deltaai/" target="_blank" rel="noopener">DeltaAI</a> (NSF award OAC&nbsp;2320345) advanced computing and data resources supported by the NSF and the State of Illinois <a class="cite-ref" href="#ref-19">[19]</a>, and Lumen and the Illinois Computes Research Notebooks (ICRN) at the National Center for Supercomputing Applications (NCSA), University of Illinois Urbana-Champaign. Any opinions, findings, and conclusions or recommendations expressed in this material are those of the authors and do not necessarily reflect the views of the sponsors or the U.S. government.</p>
     <figure class="ack-fig">
@@ -1658,15 +1735,18 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
   <li id="ref-19"><span class="rnum">[19]</span><span>National Center for Supercomputing Applications (NCSA), “Delta and DeltaAI advanced computing and data resources (NSF awards OAC 2005572 and OAC 2320345),” University of Illinois Urbana-Champaign. [Online]. Available: <a href="https://www.ncsa.illinois.edu/research/project-highlights/deltaai/" target="_blank" rel="noopener">ncsa.illinois.edu/research/project-highlights/deltaai/</a> and <a href="https://www.ncsa.illinois.edu/research/project-highlights/delta/" target="_blank" rel="noopener">ncsa.illinois.edu/research/project-highlights/delta/</a>.</span></li>
 </ol>
 
+  </article>
   </main>
 
   <aside>
-    <h2>Quick Facts</h2>
+    <h2>Technical facts</h2>
     <dl class="aside-facts">
-      <dt>Scope</dt>
-      <dd>Planar <i>N</i>&nbsp;=&nbsp;4, arbitrary positive masses; uniform jet cutoff 14&ndash;2<sup>18</sup>&middot;81<sup>17</sup></dd>
+      <dt>Machine-checked theorem</dt>
+      <dd>Four equal masses in a plane. Constant moment of inertia forces rigid rotation under Newtonian gravity for collision-free motion.</dd>
       <dt>Formalization</dt>
-      <dd>Lean&nbsp;4.35.0 with Mathlib&nbsp;v4.35.0: complete proof for four equal masses (327 modules, 157,559 lines, no <code>sorry</code>, no custom axioms, no Lean warnings; axiom audit of 90 theorems passes); reductions for general masses, backed by 144 Singular/Arb scripts</dd>
+      <dd>Lean&nbsp;4.35.0 with Mathlib&nbsp;v4.35.0: complete proof for four equal masses (327 modules, 157,559 lines, no <code>sorry</code>, no custom axioms, no Lean warnings; axiom audit of 90 theorems passes)</dd>
+      <dt>Proposed extension</dt>
+      <dd>Arbitrary positive masses. Lean reductions and 144 Singular/Arb scripts support the argument. Uniform jet cutoff between 14 and 2<sup>18</sup>&middot;81<sup>17</sup>.</dd>
       <dt>Full Lean proof run</dt>
       <dd>About 2&nbsp;hours wall-clock on 8 cores, or 7 to 8&nbsp;hours on a single core (7.4&nbsp;h of CPU time in total); 17 to 18&nbsp;GiB peak memory for the heaviest module; source scan and axiom audit under a minute after the build; Mathlib from cache</dd>
       <dt>Test system</dt>
@@ -1680,17 +1760,17 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
       <a href="https://hexagonmath.org/2612.00496v2" target="_blank" rel="noopener">Hexagon Math (2612.00496v2)</a>
     </div>
     <a href="#spine">Proof Outline &amp; Lean 4 Tree</a>
-    <a href="deep-dive.html">Technical Deep Dive</a>
+    <a href="deep-dive.html">Extended Technical Deep Dive</a>
     <a href="#verify">Verification Prompt &amp; Code</a>
     <a href="press-kit/index.html">Media &amp; Press Kit</a>
   </aside>
-  </div>
+</div>
 </div>
 
 <div class="nsf-footer-meta">
   <ul>
     <li><strong>Publication date:</strong> <time datetime="2026-12-01">December 2026</time></li>
-    <li><strong>Last updated:</strong> <time datetime="2026-12-12">December 12, 2026</time></li>
+    <li><strong>Last updated:</strong> <time datetime="2026-12-13">December 13, 2026</time></li>
     <li><strong>Preprints:</strong> <a href="https://arxiv.org/abs/2612.01111">arXiv:2612.01111</a> &middot; <a href="https://hexagonmath.org/2612.00496v2" target="_blank" rel="noopener">Hexagon Math (2612.00496v2)</a></li>
   </ul>
 </div>
@@ -1755,6 +1835,8 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
   </div>
 </footer>
 
+<script src="animations/media/unequal-orbit.js"></script>
+<script src="animations/unequal-player.js"></script>
 <script>
 (() => {
   const cv = document.getElementById('sim');
@@ -1762,7 +1844,7 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
   const g = cv.getContext('2d');
   const W = cv.width, H = cv.height, PW = W / 2;
   const COL = ['#1a73e8', '#d93025', '#f9ab00', '#188038'];
-  const EPS2 = 0.0016, DT = 0.002, SUB = 9, RESET_T = 18;
+  const DT = 0.000125, SUB = 144, RESET_T = 18;
 
   // Four unit masses on a square of radius 1; w is the exact circular speed.
   const w = Math.sqrt(Math.SQRT1_2 + 0.25);
@@ -1779,7 +1861,7 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
     for (let i = 0; i < 4; i++) { d[4*i] = s[4*i+2]; d[4*i+1] = s[4*i+3]; }
     for (let i = 0; i < 4; i++) for (let j = i + 1; j < 4; j++) {
       const dx = s[4*j] - s[4*i], dy = s[4*j+1] - s[4*i+1];
-      const r2 = dx*dx + dy*dy + EPS2, k = 1 / (r2 * Math.sqrt(r2));
+      const r2 = dx*dx + dy*dy, k = 1 / (r2 * Math.sqrt(r2));
       d[4*i+2] += k*dx; d[4*i+3] += k*dy; d[4*j+2] -= k*dx; d[4*j+3] -= k*dy;
     }
     return d;
@@ -1806,7 +1888,7 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
   function draw() {
     g.fillStyle = '#f8f9fa'; g.fillRect(0, 0, W, H);
     panels.forEach((p, n) => {
-      const ox = n * PW, cx = ox + PW / 2, cy = 262, sc = 84;
+      const ox = n * PW, cx = ox + PW / 2, cy = 280, sc = 70;
       g.save(); g.beginPath(); g.rect(ox, 0, PW, H); g.clip();
       g.textAlign = 'left'; g.fillStyle = p.tone; g.font = "700 30px 'TeXGyreHeros', 'Helvetica Neue', Helvetica, Arial, sans-serif";
       g.fillText(p.title, ox + 34, 54);
@@ -1851,10 +1933,16 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
     });
     if (t > RESET_T) reset();
     draw();
-    requestAnimationFrame(frame);
+    animation = requestAnimationFrame(frame);
   }
 
-  requestAnimationFrame(frame);
+  // Stop integrating when the opening comparison is off screen.
+  let animation;
+  new IntersectionObserver(([entry]) => {
+    cancelAnimationFrame(animation);
+    if (entry.isIntersecting) animation = requestAnimationFrame(frame);
+  }).observe(cv);
+  draw();
 })();
 
 (() => {

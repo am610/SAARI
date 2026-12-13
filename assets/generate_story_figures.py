@@ -619,10 +619,10 @@ def make_plate5_force_contradiction():
         fig.subplots_adjust(left=0.11, right=0.95, top=0.82, bottom=0.13)
         style_dark_axis(ax)
 
-        fig.text(0.11, 0.925, "SEALING DIMENSION 1  ·  GRAVITY VS. CONSERVATION",
+        fig.text(0.11, 0.925, "A SIGN CONFLICT AT A COINCIDENT-CENTER POLE",
                  fontsize=20, fontweight="black", color=TEXT_WHITE)
         fig.text(0.11, 0.875,
-                 "At a coincident-center cycle, conservation of inertia demands a positive 4th-order correction,\n"
+                 "Conservation of inertia and potential requires a positive fourth-order correction,\n"
                  "while Newton's binary law demands a negative one. The two curves can never meet.",
                  fontsize=11.5, color=TEXT_MUTED)
 
@@ -640,7 +640,7 @@ def make_plate5_force_contradiction():
         # Vertical double-arrow highlighting the contradiction gap
         ax.annotate("", xy=(theta_star, c_star - 0.03), xytext=(theta_star, b_star + 0.03),
                     arrowprops=dict(arrowstyle="<->", color=GOLD, lw=2.2))
-        ax.text(0.855, 0.25, "IMPOSSIBLE GAP\nConservation pulls UP (+)\nNewton gravity pulls DOWN (−)\n⇒ Zero surviving orbits",
+        ax.text(0.855, 0.25, "Opposite signs rule out\nthis local branch",
                 fontsize=10.5, fontweight="bold", color=GOLD, ha="center",
                 bbox=dict(boxstyle="round,pad=0.45", fc="#1a1218", ec=GOLD, lw=1.2, alpha=0.92))
 
