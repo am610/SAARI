@@ -435,9 +435,9 @@ figcaption b { color: var(--ink); font-weight: 600; }
 .printonly { display: none; }
 
 .orbit-demo { margin: 24px 0; }
-.orbit-panels { display: grid; grid-template-columns: 58fr 42fr; gap: 24px; padding: 14px 12px 8px; background: #f6f8fb; border-top: 3px solid var(--navy); }
+.orbit-panels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; padding: 14px 12px 8px; background: #f6f8fb; border-top: 3px solid var(--navy); }
 .orbit-panels > div { min-width: 0; }
-.orbit-panels strong { display: block; font-size: 16px; color: var(--navy); }
+.orbit-panels strong { display: block; font-size: 16px; font-weight: 700; color: var(--navy); }
 .orbit-panels svg { display: block; width: 100%; }
 .orbit-panels svg text { fill: #455b70; font: 14px var(--mono); }
 .orbit-panels .axis-title { font: 15px var(--sans); }
@@ -472,7 +472,6 @@ figcaption b { color: var(--ink); font-weight: 600; }
 @media (max-width: 680px) {
   .orbit-panels { grid-template-columns: 1fr; }
   .orbit-panels > div { width: 100%; max-width: 366px; margin: auto; }
-  .orbit-panels > div:last-child svg { width: calc(100% * 42 / 58); margin: auto; }
   .orbit-panels strong { font-size: 14px; }
 }
 
@@ -1404,7 +1403,7 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
         <div class="orbit-panels">
           <div>
             <strong>Four unequal masses <span id="orbit-status"></span></strong>
-            <svg viewBox="79 58 178 160" role="img" aria-label="Four unequal masses move around the fixed center of mass marked by a cross. Dotted rings show starting positions. Arrows show velocity. Numbers match the mass key below.">
+            <svg viewBox="72 18 200 200" role="img" aria-label="Four unequal masses move around the fixed center of mass marked by a cross. Dotted rings show starting positions. Arrows show velocity. Numbers match the mass key below.">
               <g class="position-grid"></g>
               <path d="M165 118h14 M172 111v14" stroke="#183853" stroke-width="1.6"/>
               <g class="orbit-start"></g><g class="orbit-trails"></g>
@@ -1413,7 +1412,7 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
           </div>
           <div>
             <strong>Change in spread <span id="orbit-change"></span></strong>
-            <svg viewBox="0 0 320 397.22" role="img" aria-label="Percentage change in moment of inertia falls from zero to minus 2.64 percent over 0.8 model time units.">
+            <svg viewBox="0 0 320 320" role="img" aria-label="Percentage change in moment of inertia falls from zero to minus 2.64 percent over 0.8 model time units.">
               <g class="spread-grid"></g>
               <path class="orbit-curve" fill="none" stroke="#b63e10" stroke-width="3"/>
               <circle class="orbit-point" r="5" fill="#b63e10"/>

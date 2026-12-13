@@ -27,7 +27,7 @@
   const x = value => 172 + scale * value;
   const y = value => 118 - scale * value;
   const timeX = time => 44 + 256 * time / end;
-  const spreadY = percent => 18 - 332 * percent / 3;
+  const spreadY = percent => 18 - 256 * percent / 3;
 
   function grid(group, xs, ys, xLabel, yLabel, title) {
     const left = xs[0], right = xs.at(-1), top = ys[0], bottom = ys.at(-1);
