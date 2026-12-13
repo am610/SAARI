@@ -148,9 +148,45 @@ pre code { background: transparent; border: 0; padding: 0; }
   border-radius: 1px;
 }
 
+/* Roman telescope panorama fades into the article without altering the photograph. */
+.carina-cover {
+  position: relative;
+  margin: 0;
+  height: clamp(150px, 19vw, 310px);
+}
+.carina-cover img {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+  object-fit: cover;
+  object-position: 50% 51%;
+  mask-image: linear-gradient(to bottom, #000 35%, rgba(0,0,0,.9) 51%, transparent 100%);
+}
+.carina-cover figcaption {
+  position: absolute;
+  top: 0;
+  right: 0;
+  padding: 14px max(24px, (100% - 1152px) / 2);
+  margin: 0;
+  font: 13px/1.5 var(--sans);
+  background: radial-gradient(ellipse at top right, #07152bd9, transparent 73%);
+}
+.carina-cover a {
+  display: inline-block;
+  padding: 3px 8px;
+  background: rgba(7, 21, 43, .74);
+  color: white;
+  text-decoration: none;
+}
+.carina-cover a:hover { text-decoration: underline; }
+@media (max-width: 640px) {
+  .carina-cover figcaption { padding: 8px 12px; font-size: 11px; }
+}
+
 /* NSF Science Matters Breadcrumb + Full-Width Top Hero Banner */
 .nsf-breadcrumb {
-  padding: 18px 0 14px;
+  padding: 0 0 14px;
   font-size: 13.5px;
   font-weight: 700;
   color: var(--muted);
@@ -1239,7 +1275,13 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
   </nav>
 </header>
 
-<div class="page" id="top">
+<figure class="carina-cover noprint" id="top">
+  <img src="assets/story_figures/carina-cover.webp" width="2008" height="1478" fetchpriority="high"
+       alt="Blue and amber clouds of gas and dust surround a dense field of stars in the Carina Nebula.">
+  <figcaption><a href="#ref-3">Carina Nebula · NASA’s Roman Space Telescope</a></figcaption>
+</figure>
+
+<div class="page">
   <nav aria-label="Breadcrumb" class="nsf-breadcrumb">
     <a href="https://caps.ncsa.illinois.edu/" target="_blank" rel="noopener">CAPS</a>
     <span class="sep" aria-hidden="true">/</span>
