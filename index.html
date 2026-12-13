@@ -305,6 +305,8 @@ h1 {
 .story-close h2 { margin: 20px 0 10px; }
 .story-close h3 { margin: 18px 0 4px; font-size: 1em; }
 .story-close h3 + p { font-size: .92em; color: var(--soft); }
+.media-coverage img { width: 210px; height: auto; margin: 12px 0 6px; }
+.media-coverage span { display: block; font-size: 14px; color: var(--muted); }
 .boiler-block[id] { scroll-margin-top: 80px; }
 .technical-label {
   padding: 18px 0;
@@ -1435,8 +1437,13 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
         <p>For four equal masses orbiting in a plane without collisions, one constant quantity fixes the whole formation. If the spread stays constant, so do all six distances between the stars. Lean checked this result in full. The extension to unequal masses remains a proposal. <a href="#implications">What this means and what remains open</a></p>
 
         <h3>Media coverage</h3>
-        <p><i>The Daily Illini</i> · <time datetime="2026-12-11">December 11, 2026</time><br>
-          <a href="https://dailyillini.com/news-stories/science-technology/2026/12/11/ui-researchers-prove-56-year-old-math-conjecture-with-ai/">UI researchers prove 56-year old math conjecture with AI</a> by Anoushka Chakravarty</p>
+        <p class="media-coverage">
+          <a href="https://dailyillini.com/news-stories/science-technology/2026/12/11/ui-researchers-prove-56-year-old-math-conjecture-with-ai/">
+            <img src="assets/story_figures/daily-illini.png" width="2001" height="237" alt="The Daily Illini" loading="lazy">
+            UI researchers prove 56-year old math conjecture with AI
+          </a>
+          <span>By Anoushka Chakravarty · <time datetime="2026-12-11">December 11, 2026</time></span>
+        </p>
 
         <h3>About the researchers</h3>
         <p>At NCSA, Ayan Mitra studies the universe through observations of exploding stars. Phuong M. Cao leads a lab that studies how to protect scientific computing systems. <a href="#researcher-profiles">Read both profiles</a></p>
