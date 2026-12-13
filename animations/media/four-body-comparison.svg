@@ -1,21 +1,37 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1640 640" width="1640" height="640"
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1640 860" width="1640" height="860"
      role="img" aria-labelledby="title desc">
   <title id="title">Four equal masses under Newtonian gravity</title>
-  <desc id="desc">The left square rotates rigidly at constant spread. A small change in starting speeds on the right changes the shape and moment of inertia.</desc>
+  <desc id="desc">The first square rotates rigidly at constant spread. A small change in starting speeds in the second panel changes the shape and moment of inertia.</desc>
   <style>
     text { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #4e5863; }
     .heading { font-size: 32px; font-weight: bold; fill: currentColor; }
     .sub { font-size: 26px; }
-    .label { font-size: 24px; }
+    .label { font-size: 26px; text-anchor: middle; }
+    .ticks { font: 24px ui-monospace, Menlo, monospace; fill: #455b70; }
+    .grid { fill: none; stroke: #496e91; stroke-width: 2; }
+    .minor { stroke-opacity: .09; }
+    .major { stroke-opacity: .2; }
+    .zero { stroke-opacity: .48; stroke-dasharray: 8 6; }
+    .frame { stroke: #70869a; stroke-opacity: .35; }
+    .tick-marks { stroke: #70869a; }
     .links { stroke: #9ba5ae; stroke-width: 2; fill: none; }
     .curve { fill: none; stroke: currentColor; stroke-width: 4; stroke-linejoin: round; }
   </style>
-  <rect width="1640" height="640" fill="#f8f9fa"/>
-  <path d="M820 0V640" stroke="#dadce0" stroke-width="2"/>
+  <rect width="100%" height="100%" fill="#f6f8fb"/>
+  <path id="divider" d="M820 0V860" stroke="#c7d0da" stroke-width="2"/>
+  <defs>
+    <g id="axes">
+      <g id="position-grid"/>
+      <g id="spread-grid"/>
+      <text class="label" x="410" y="594">Spread relative to launch</text>
+      <text class="label" x="410" y="842">Model time</text>
+    </g>
+  </defs>
   <g class="panel" transform="translate(0 0)" color="#188038">
-    <text class="heading" x="34" y="48">RIGID PINWHEEL</text>
-    <text class="sub" x="34" y="84">Shape fixed. Spread constant.</text>
-    <g transform="rotate(68 410 285)">
+    <text class="heading" x="34" y="65">RIGID PINWHEEL</text>
+    <text class="sub" x="34" y="65" dx="290">Shape fixed. Spread constant.</text>
+    <use href="#axes"/>
+    <g transform="translate(0 25) rotate(68 410 285)">
       <g class="trails" fill="none" stroke-width="3" stroke-linecap="round"/>
       <path class="links" d="M481 214H339V356H481Z M481 214L339 356 M339 214L481 356"/>
       <g class="bodies">
@@ -25,14 +41,13 @@
         <circle cx="481" cy="356" r="20" fill="#188038"/>
       </g>
     </g>
-    <text class="label" x="34" y="504">Spread (moment of inertia) over time</text>
-    <path d="M34 596H786" stroke="#abb2bb" stroke-width="2" stroke-dasharray="6 7"/>
     <path class="curve"/>
   </g>
   <g class="panel" transform="translate(820 0)" color="#c93024">
-    <text class="heading" x="34" y="48">SHAPE-SHIFTING</text>
-    <text class="sub" x="34" y="84">Shape flexes. Spread drifts.</text>
-    <g transform="rotate(68 410 285)">
+    <text class="heading" x="34" y="65">SHAPE-SHIFTING</text>
+    <text class="sub" x="34" y="65" dx="290">Shape flexes. Spread drifts.</text>
+    <use href="#axes"/>
+    <g transform="translate(0 25) rotate(68 410 285)">
       <g class="trails" fill="none" stroke-width="3" stroke-linecap="round"/>
       <path class="links" d="M481 214H339V356H481Z M481 214L339 356 M339 214L481 356"/>
       <g class="bodies">
@@ -42,13 +57,64 @@
         <circle cx="481" cy="356" r="20" fill="#188038"/>
       </g>
     </g>
-    <text class="label" x="34" y="504">Spread (moment of inertia) over time</text>
-    <path d="M34 596H786" stroke="#abb2bb" stroke-width="2" stroke-dasharray="6 7"/>
     <path class="curve"/>
   </g>
   <script><![CDATA[
 (() => {
   const DT = 0.000125, SUB = 144, RESET_T = 18;
+
+  // Draw shared axes once. Both panels use one launch radius per 100 units.
+  const timeX = t => 110 + 600 * t / RESET_T;
+  const spreadY = ratio => 800 - 50 * ratio;
+  function grid(id, top, height, columns, rows, xTick, yTick) {
+    const group = document.getElementById(id);
+    const bottom = top + height;
+    function add(tag, attrs) {
+      const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
+      for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
+      group.append(node);
+      return node;
+    }
+    const paths = { minor: '', major: '', zero: '', 'tick-marks': '', frame: `M110 ${top}h600v${height}H110Z` };
+    function ticks(vertical, count, value) {
+      for (let i = 0; i <= count; i++) {
+        const v = vertical ? top + height * i / count : 110 + 600 * i / count;
+        const tick = value(i);
+        const major = tick !== null;
+        const size = major ? 12 : 6;
+        const kind = tick === 0 || (vertical && id === 'spread-grid' && tick === 1)
+          ? 'zero' : major ? 'major' : 'minor';
+        if (i && i < count) paths[kind] += vertical
+          ? `M110 ${v}H710` : `M${v} ${top}V${bottom}`;
+        paths['tick-marks'] += vertical ? `M110 ${v}h${size}M710 ${v}h-${size}`
+          : `M${v} ${top}v${size}M${v} ${bottom}v-${size}`;
+        if (major) {
+          const label = add('text', {class: 'ticks', x: vertical ? 96 : v,
+            y: vertical ? v + 8 : bottom + 32, 'text-anchor': vertical ? 'end' : 'middle'});
+          label.textContent = String(tick).replace('-', '−') +
+            (vertical && id === 'spread-grid' ? '×' : '');
+        }
+      }
+    }
+    ticks(false, columns, xTick);
+    ticks(true, rows, yTick);
+    for (const [kind, d] of Object.entries(paths)) add('path', {class: 'grid ' + kind, d});
+  }
+  grid('position-grid', 110, 400, 24, 16,
+       i => i % 4 ? null : i / 4 - 3, i => i % 4 ? null : 2 - i / 4);
+  grid('spread-grid', spreadY(3.5), 150, 18, 6,
+       i => i % 3 ? null : i, i => i % 2 ? 3.5 - i / 2 : null);
+
+  // The embedding page uses a taller viewport on narrow screens.
+  function layout() {
+    const stacked = innerHeight > innerWidth;
+    document.documentElement.setAttribute('viewBox', stacked ? '0 0 820 1720' : '0 0 1640 860');
+    document.querySelectorAll('.panel')[1].setAttribute('transform',
+      stacked ? 'translate(0 860)' : 'translate(820 0)');
+    document.getElementById('divider').setAttribute('d', stacked ? 'M0 860H820' : 'M820 0V860');
+  }
+  layout();
+  window.addEventListener('resize', layout);
 
   // Four unit masses on a square of radius 1; w is the exact circular speed.
   const w = Math.sqrt(Math.SQRT1_2 + 0.25);
@@ -113,8 +179,8 @@
     });
     const [a,b,c,d] = points;
     p.links.setAttribute('d', 'M' + points.join('L') + 'Z M' + a + 'L' + c + ' M' + b + 'L' + d);
-    const x = 34 + 752 * time / RESET_T;
-    const y = 596 - 36 * (inertia(p.s) / p.initial - 1);
+    const x = timeX(time);
+    const y = spreadY(inertia(p.s) / p.initial);
     p.graph += (time ? 'L' : 'M') + x.toFixed(2) + ',' + y.toFixed(2);
     p.curve.setAttribute('d', p.graph);
   }

@@ -54,7 +54,8 @@ def sample():
     print(f"Step difference {error:g}, energy drift {drift:g}, minimum sampled "
           f"separation {distances.min():g}, final change {change[-1]:.6f}%")
     return dict(masses=mass.tolist(), end=times[-1],
-                positions=q.round(7).tolist(), percent=change.round(8).tolist())
+                positions=q.round(7).tolist(), velocities=v.round(7).tolist(),
+                percent=change.round(8).tolist())
 
 
 if __name__ == "__main__":

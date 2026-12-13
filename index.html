@@ -227,11 +227,14 @@ pre code { background: transparent; border: 0; padding: 0; }
 }
 .nsf-hero-banner #live-sim { margin: 0; }
 .nsf-hero-banner #sim {
-  aspect-ratio: 1640 / 640;
+  aspect-ratio: 1640 / 860;
   width: 100%;
   height: auto;
   border: 0;
   border-radius: 0;
+}
+@media screen and (max-width: 680px) {
+  .nsf-hero-banner #sim { aspect-ratio: 820 / 1720; }
 }
 .nsf-hero-banner figcaption {
   margin: 0;
@@ -434,6 +437,32 @@ figcaption b { color: var(--ink); font-weight: 600; }
 .orbit-panels > div { padding: 14px 12px 8px; }
 .orbit-panels strong { display: block; font-size: 16px; color: var(--navy); }
 .orbit-panels svg { display: block; width: 100%; }
+.orbit-panels svg text { fill: #455b70; font: 12px var(--mono); }
+.orbit-panels .axis-title { font: 13px var(--sans); }
+.orbit-panels .grid-minor { stroke: #496e91; stroke-opacity: .09; }
+.orbit-panels .grid-major { stroke: #496e91; stroke-opacity: .2; }
+.orbit-panels .grid-zero { stroke: #496e91; stroke-opacity: .48; stroke-dasharray: 4 3; }
+.orbit-panels .grid-frame { stroke: #70869a; stroke-opacity: .35; }
+.orbit-panels .grid-tick-marks { stroke: #70869a; }
+.orbit-masses {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  padding: 10px;
+  border-bottom: 1px solid var(--line);
+  background: #f6f8fb;
+  font-size: 14px;
+}
+.orbit-masses span { display: inline-flex; align-items: center; gap: 5px; font: 13px var(--mono); }
+.orbit-masses b { color: white; font: bold 12px/20px var(--sans); width: 20px; text-align: center; border-radius: 50%; }
+.orbit-panels .body-number { fill: white; font: bold 11px var(--sans); text-anchor: middle; }
+@media (max-width: 680px) {
+  .orbit-masses { gap: 6px 10px; }
+  .orbit-masses strong { width: 100%; text-align: center; }
+}
+#orbit-status { float: right; color: var(--muted); font-size: .85em; }
 #orbit-change { float: right; color: #a33910; font-variant-numeric: tabular-nums; }
 .orbit-controls { display: flex; align-items: center; gap: 14px; padding: 12px; background: #edf1f6; font: 14px var(--mono); }
 .orbit-controls button { background: var(--navy); color: white; font: bold 14px var(--sans); border: none; border-radius: 3px; width: 76px; padding: 9px 0; cursor: pointer; }
@@ -1339,7 +1368,7 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
               aria-label="Animated comparison of a rigid square and a deforming four-body orbit, with plots of their spread over time.">
         <a href="animations/media/four-body-comparison.svg">Open the four-body animation</a>
       </object>
-      <figcaption><b>Watch the four dots.</b> Each group starts with four equal masses at the corners of a square. On the left, the square turns as a unit. On the right, a small change in starting speeds bends the square and the red line tracks its spread. Both panels use Newton’s inverse-square law. The square on the left rotates exactly, and the computer calculates the motion on the right in small time steps. <i>Simulation: University of Illinois Urbana-Champaign.</i></figcaption>
+      <figcaption><b>Watch the four dots.</b> Slightly different speeds bend the square and change its spread. <i>Simulation by UIUC.</i></figcaption>
     </figure>
   </div>
 
@@ -1366,39 +1395,38 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
       <h2 id="unequal">What if the stars have different masses?</h2>
       <p>A heavier star contributes more to the group’s spread than a lighter star at the same distance from the center. In a <a href="https://github.com/am610/SAARI/blob/main/manuscript/main.tex">separate manuscript</a>, Mitra and Cao propose that the same rule holds for any four positive masses. Lean checks part of that argument. Cao ran additional calculations on NCSA computers to check the remaining cases.</p>
 
-      <p>That work also turned up an orbit that looks remarkably steady. By the halfway point in the animation, the four stars have rearranged themselves, yet their spread has fallen by less than one hundredth of a percent. By the end, it has fallen by about 2.64%.</p>
+      <p>That work also turned up an orbit that looks remarkably steady. At model time 0.4, the four stars have rearranged themselves, yet their spread has fallen by less than one hundredth of a percent. At model time 0.8, it has fallen by about 2.64%.</p>
 
       <figure class="orbit-demo">
         <div class="orbit-panels">
           <div>
-            <strong>Four unequal masses</strong>
-            <svg viewBox="0 0 320 240" role="img" aria-label="Four unequal masses move around the fixed center of mass marked by a cross. Dotted rings show their starting positions.">
-              <path d="M153 120h14 M160 113v14" stroke="#586776" stroke-width="1.5"/>
-              <g class="orbit-start"></g><g class="orbit-trails"></g><g class="orbit-bodies"></g>
+            <strong>Four unequal masses <span id="orbit-status"></span></strong>
+            <svg viewBox="0 0 320 266" role="img" aria-label="Four unequal masses move around the fixed center of mass marked by a cross. Dotted rings show starting positions. Arrows show velocity. Numbers match the mass key below.">
+              <g class="position-grid"></g>
+              <path d="M165 118h14 M172 111v14" stroke="#183853" stroke-width="1.6"/>
+              <g class="orbit-start"></g><g class="orbit-trails"></g>
+              <g class="orbit-velocities"></g><g class="orbit-bodies"></g>
             </svg>
           </div>
           <div>
             <strong>Change in spread <span id="orbit-change"></span></strong>
-            <svg viewBox="0 0 320 240" role="img" aria-label="Percentage change in moment of inertia falls from zero to minus 2.64 percent over 0.8 model time units.">
-              <path d="M44 24H300 M44 80H300 M44 136H300 M44 192H300" fill="none" stroke="#c7d0da"/>
-              <g fill="#47566a" font-size="13">
-                <g text-anchor="end"><text x="37" y="29">0%</text><text x="37" y="85">−1%</text><text x="37" y="141">−2%</text><text x="37" y="197">−3%</text></g>
-                <g text-anchor="middle"><text x="44" y="213">0</text><text x="172" y="213">0.4</text><text x="300" y="213">0.8</text><text x="172" y="234">Model time</text></g>
-              </g>
+            <svg viewBox="0 0 320 266" role="img" aria-label="Percentage change in moment of inertia falls from zero to minus 2.64 percent over 0.8 model time units.">
+              <g class="spread-grid"></g>
               <path class="orbit-curve" fill="none" stroke="#b63e10" stroke-width="3"/>
               <circle class="orbit-point" r="5" fill="#b63e10"/>
             </svg>
           </div>
         </div>
+        <div class="orbit-masses"><strong>Relative mass</strong></div>
         <div class="orbit-controls noprint">
           <button type="button" id="orbit-toggle">Play</button>
           <input id="orbit-time" aria-label="Model time" type="range" min="0" max="0.8" step="0.001" value="0">
           <span id="orbit-clock">0.000</span>
         </div>
-        <figcaption>Each dotted ring marks a starting position. The cross marks the center of mass. Drag the slider to compare the four paths with the change in spread.</figcaption>
+        <figcaption>Arrows show velocity, with longer arrows indicating faster motion. The cross marks the center of mass. Dotted rings mark where each star starts when the clip repeats. Masses are relative to star 4.</figcaption>
       </figure>
 
-      <p>The spread starts falling immediately, even while the line looks flat. At launch, its rate of change is zero. So is the rate at which that rate changes. In fact, the first 13 derivatives are zero and the 14th is negative. The animation uses approximate starting values. A <a href="#derivative-cutoff">separate mathematical check</a> establishes the exact result.</p>
+      <p>The spread starts falling immediately. The change is initially too small to see at this scale. At launch, its rate of change is zero. So is the rate at which that rate changes. In fact, the first 13 derivatives are zero and the 14th is negative. The animation uses approximate starting values. A <a href="#derivative-cutoff">separate mathematical check</a> establishes the exact result.</p>
 
       <p>The work is undergoing peer review.</p>
 
