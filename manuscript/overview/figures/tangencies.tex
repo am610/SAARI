@@ -1,0 +1,33 @@
+% !TeX root = ../saari-overview.tex
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[paperfig]
+\foreach \off/\tag/\heading/\plusset/\minusset in {
+ 0/A/Triangle/{1/2,2/3,1/3}/{},
+ 107/B/Coincident pair/{1/2,2/3,1/3}/{1/2},
+ 228/C/Path/{1/2,3/4}/{2/3},
+ 335/D/Attached edge/{1/2,2/3,1/3}/{3/4}}{
+ \begin{scope}[xshift=\off pt]
+   \panel{0}{0}{\tag}{\heading}
+   \begin{scope}[shift={(51,-46)}]
+     \graphpoints
+     \foreach \i/\j in \plusset \draw[blueEdge] (g\i)--(g\j);
+     \ifx\minusset\empty\else
+       \foreach \i/\j in \minusset {
+        \ifnum\i=1
+         \draw[orangeEdge,densely dashed] (g\i) to[bend left=17] (g\j);
+        \else
+         \draw[orangeEdge,densely dashed] (g\i)--(g\j);
+        \fi}
+     \fi
+     \graphnumbers
+   \end{scope}
+ \end{scope}
+}
+\end{tikzpicture}
+\caption{\textbf{Four possible patterns at a finite tangent boundary.}
+Solid blue joins labels with the same $x+\mathrm{i}y$, dashed orange with
+the same $x-\mathrm{i}y$. In B both coordinates agree for bodies 1 and 2.
+The dots identify the four bodies. Their positions are schematic.}
+\label{fig:patterns}
+\end{figure}

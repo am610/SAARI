@@ -339,6 +339,14 @@ aside > a + h2 {
   margin: 2px 0 0;
   color: var(--ink);
 }
+.aside-facts a {
+  padding: 5px 0 0;
+  color: var(--accent);
+  font-size: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+}
+.aside-facts a:hover { color: var(--accent-hover); }
 
 /* Two-Column USWDS Layout (8-col main + 4-col sidebar) */
 .cols { display: grid; grid-template-columns: minmax(0, 780px) 320px; gap: 48px; align-items: start; }
@@ -1860,7 +1868,9 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
     <h2>Technical facts</h2>
     <dl class="aside-facts">
       <dt>Machine-checked theorem</dt>
-      <dd>Four equal masses in a plane. Constant moment of inertia forces rigid rotation under Newtonian gravity for collision-free motion.</dd>
+      <dd>Four equal masses in a plane. Constant moment of inertia forces rigid rotation under Newtonian gravity for collision-free motion.
+        <a href="manuscript/overview/saari-overview.pdf" type="application/pdf">Illustrated proof overview (6-page PDF)</a>
+      </dd>
       <dt>Formalization</dt>
       <dd>Lean&nbsp;4.35.0 with Mathlib&nbsp;v4.35.0: complete proof for four equal masses (327 modules, 157,559 lines, no <code>sorry</code>, no custom axioms, no Lean warnings; axiom audit of 90 theorems passes)</dd>
       <dt>Full Lean proof run</dt>
@@ -1875,7 +1885,7 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
 <div class="nsf-footer-meta">
   <ul>
     <li><strong>Publication date:</strong> <time datetime="2026-12-01">December 2026</time></li>
-    <li><strong>Last updated:</strong> <time datetime="2026-12-13">December 13, 2026</time></li>
+    <li><strong>Last updated:</strong> <time datetime="2026-12-18">December 18, 2026</time></li>
     <li><strong>Preprints:</strong> <a href="https://arxiv.org/abs/2612.01111">arXiv:2612.01111</a> &middot; <a href="https://hexagonmath.org/2612.00496v2" target="_blank" rel="noopener">Hexagon Math (2612.00496v2)</a></li>
   </ul>
 </div>

@@ -1,0 +1,376 @@
+% !TeX program = pdflatex
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,footskip=29pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[scale=.93]{tgheros}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{caption}
+\usepackage{titlesec}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{142D49}
+\definecolor{muted}{HTML}{41566C}
+\definecolor{blueInk}{HTML}{0069A7}
+\definecolor{orangeInk}{HTML}{BA470C}
+\definecolor{wash}{HTML}{DAECF5}
+\hypersetup{pdftitle={Saari's Conjecture for Four Equal Masses in the Plane},
+ pdfsubject={An illustrated overview of the proof},
+ pdfauthor={Ayan Mitra and Phuong M. Cao},
+ colorlinks=true,linkcolor=blueInk,citecolor=blueInk,urlcolor=blueInk}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\titleformat{\section}{\large\bfseries}{\thesection}{.65em}{}
+\titlespacing*{\section}{0pt}{13pt plus 2pt minus 1pt}{7pt}
+\captionsetup{font=small,labelfont=bf,labelsep=period,skip=7pt,
+  justification=justified,singlelinecheck=false}
+\renewcommand{\topfraction}{.89}
+\setcounter{topnumber}{1}
+\setlength{\textfloatsep}{16pt plus 2pt minus 2pt}
+\setlength{\parindent}{1.4em}
+\setlength{\parskip}{2.8pt plus .6pt minus .5pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\newcommand{\topic}[1]{\par\noindent\textbf{#1.}\enspace}
+\newcommand{\fig}[1]{Figure~\ref{fig:#1}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\commit}{c3041d247085eeef902f0a6b371d79aace944865}
+\newcommand{\projectfile}[2]{\href{https://github.com/am610/SAARI/blob/\commit/#1}{#2}}
+\newcommand{\projref}[1]{\href{https://saariproject.web.illinois.edu/}{#1}}
+\tikzset{
+  paperfig/.style={x=1pt,y=1pt,draw=ink,text=ink,font=\sffamily\small,
+      line join=round,line cap=round,>={Stealth[length=4pt]}},
+  body/.style={circle,inner sep=0pt,minimum size=12.8pt,
+               fill=ink,text=white,font=\sffamily\bfseries\footnotesize},
+  gridline/.style={draw=ink!14,line width=.42pt},
+  grayline/.style={draw=muted!70,line width=.82pt},
+  axisline/.style={draw=muted,line width=.56pt},
+  trail/.style={draw=ink!80,line width=1.8pt},
+  orangeEdge/.style={draw=orangeInk,line width=1.8pt},
+  blueEdge/.style={draw=blueInk,line width=1.8pt}}
+\newcommand{\panel}[4]{%
+  \node[anchor=west,inner sep=0pt,font=\sffamily\small\bfseries]
+     at (#1,#2) {\textcolor{blueInk}{#3}\hspace{6pt}#4};}
+\newcommand{\graphpoints}{%
+  \coordinate (g1) at (-27,17);
+  \coordinate (g2) at (27,17);
+  \coordinate (g3) at (27,-17);
+  \coordinate (g4) at (-27,-17);}
+\newcommand{\graphnumbers}{\foreach \n in {1,2,3,4} \node[body] at (g\n) {\n};}
+\input{figures/orbits-data}
+\begin{document}
+\begin{center}
+  {\Large\bfseries Saari's Conjecture for Four Equal Masses in the Plane\par}
+  {\normalsize\itshape An illustrated overview of the proof\par}
+  \vspace{5pt}
+  Ayan Mitra and Phuong M. Cao\par
+  {\small National Center for Supercomputing Applications\\
+  University of Illinois Urbana-Champaign\par}
+\end{center}
+\begin{abstract}
+Geometry allows four stars to change formation while their overall spread
+stays constant. Saari's conjecture asks whether Newtonian gravity rules out
+such a motion. We measure spread by the moment of inertia about the center
+of mass. For four equal masses moving in a plane without collisions, we prove
+that constant moment of inertia forces uniform rotation of a fixed shape.
+This overview explains how one scalar constraint fixes six distances. We
+first exhibit a changing configuration in which the first seven derivatives
+of the moment of inertia vanish at one instant. We then record the six
+squared distances as a single point and study the polynomial equations that
+hold as it moves. A changing shape would require a curve, a surface, or a
+three-dimensional algebraic set. We explain how Newton's equations rule out
+each possibility. We used AI to help develop the proof and formalized
+the theorem in Lean~4.
+\end{abstract}
+
+\section{Introduction}
+Imagine watching four stars in a plane through an instrument that reports
+one number. It squares the distance of each star from the center of mass,
+multiplies by the mass of that star, and adds the four contributions. A
+spinning square gives a steady reading. So would a motion in which two
+stars approach the center while the other two recede by just the right
+amount. The instrument alone cannot distinguish these motions.
+
+\textit{This paper explains why gravity rules out the second motion for
+four equal masses. We follow the six distances between the stars and ask
+what a change in any one of them would require of the other five.}
+\input{figures/orbits}
+
+Donald Saari conjectured that a constant reading forces a gravitational
+system to rotate as a rigid body~\cite{saari}. Richard Moeckel proved the
+three-body case for arbitrary positive masses~\cite{moeckel}. A triangle
+has three sides. Adding a fourth body doubles the number of distances, yet
+planarity supplies only one new equation among them. This leaves entire
+families of shapes with the same inertia and gravitational potential.
+
+The difficulty is visible even in a single experiment. Place three equal
+masses at the vertices of an equilateral triangle and a fourth at its center.
+Give the bodies velocities that make the triangle rotate. A second choice
+of velocities lets the central body leave its place while the instrument
+still reads the same to several decimal places (\fig{motion}).
+
+A related question concerns how much computation it takes to predict a
+distance. Doron-Arad and Mossel show that approximating even one future
+distance in the planar three-body problem is PSPACE-hard in general~\cite{mit}.
+A polynomial-time predictor would let us solve every polynomial-space
+decision problem in polynomial time. In our four-body problem, one extra
+fact changes the task. Given constant inertia throughout an interval, we
+can read all six distances for the entire interval from one configuration.
+
+Our proof~\cite{ours} tests shapes that the stars may never visit.
+We collect the polynomial equations that hold along a proposed orbit.
+Their common solutions can include extra shapes, much as a short arc
+determines a whole circle. If the equations of motion force a further
+polynomial relation that fails at one required shape, the proposed orbit
+is impossible.
+
+\section{Two motions with the same starting positions}
+Set the common mass and gravitational constant to one. The initial triangle
+has side one and radius $1/\sqrt{3}$. Its three vertices each contribute
+$1/3$ to the inertia $I$. The central body contributes zero.
+\input{figures/rectangle}
+
+\topic{A steady reading}
+At each outer vertex the two neighbors exert a combined inward acceleration
+of magnitude $\sqrt{3}$. The body at the center adds $3$. Choosing the
+angular speed $\omega$ so that $\omega^2/\sqrt{3}=3+\sqrt{3}$ gives the
+required circular acceleration. The three forces on the central body cancel.
+All six distances stay fixed.
+
+\topic{A changing shape}
+In the second launch, $r_{12}$, the distance between bodies 1 and 2, falls
+from one to $\shortDist$ by time $0.20$. That is a $\shrinkPct\%$ decrease.
+Over the same interval $I$ increases by only $\inertiaPct\%$. At time
+$0.10$ its change is less than one part per million.
+
+The second launch has a useful symmetry. Reflect the picture across
+the horizontal line through bodies 1 and 4, reverse time, and swap labels
+2 and 3. This restores the initial data. Thus $I(t)=I(-t)$, so all odd
+derivatives vanish at launch. We choose the velocities to cancel the second,
+fourth, and sixth derivatives too. The eighth is positive.
+\[
+ I(t)=1+\frac{I^{(8)}(0)}{8!}\,t^8+O(t^9).
+\]
+Halving the observation time reduces the leading term by a factor of $256$.
+We computed the derivatives from the \projectfile{verification/central_triangle_reversing_certificate.json}{exact launch velocities}~\cite{code}.
+The curves show a numerical integration of the same motion.
+
+\section{The theorem and two constraints on shape}
+Write $q_i(t)\in\R^2$ for the position of body $i$ relative to the center
+of mass and $r_{ij}=\lVert q_i-q_j\rVert$. In this frame $\sum_i q_i=0$.
+The four bodies obey Newton's equations
+\begin{equation}
+  \ddot q_i=\sum_{j\ne i}\frac{q_j-q_i}{r_{ij}^3},
+  \qquad I=\sum_{i=1}^4\lVert q_i\rVert^2.
+  \label{eq:newton}
+\end{equation}
+\begin{theorem}[Mitra and Cao~\cite{ours}]
+For four equal positive masses moving under Newtonian gravity in a plane
+without collisions on an open time interval, constant $I$ implies that
+for some constant $\omega$ and a time $t_0$ in the interval,
+\[
+ q_i(t)=R_{\omega(t-t_0)}\,q_i(t_0)\qquad (i=1,2,3,4),
+\]
+where $R_\theta$ rotates the plane through angle $\theta$.
+\end{theorem}
+\noindent We call this motion a \emph{relative equilibrium}. The theorem holds
+for every positive common mass and gravitational constant by a change of units.
+\input{figures/closure}
+
+\topic{The sum of six squares}
+Expanding each squared difference gives an identity. The last term
+vanishes because the origin is the center of mass.
+\begin{equation}
+  \sum_{i<j}r_{ij}^2
+    =4\sum_i\lVert q_i\rVert^2-\Big\lVert\sum_i q_i\Big\rVert^2=4I.
+    \label{eq:squares}
+\end{equation}
+Every rectangle inscribed in the circle in \fig{rectangle} satisfies this
+constraint. Sliding the corners around the circle lets the horizontal edges
+grow while the vertical edges shrink.
+
+\topic{The sum of six reciprocals}
+Let $T=\frac12\sum_i\lVert\dot q_i\rVert^2$ and
+$U=\sum_{i<j}1/r_{ij}$. The gravitational potential energy is $-U$.
+Differentiate $I$ twice. In the acceleration term, bodies $i$ and $j$
+together contribute $-\lVert q_i-q_j\rVert^2/r_{ij}^3=-1/r_{ij}$. Hence
+\begin{equation}
+ \tfrac12 I''=2T+\sum_i q_i\cdot\ddot q_i=2T-U.
+ \label{eq:virial}
+\end{equation}
+Constant $I$ gives $2T=U$. Conservation of energy then makes
+$E=T-U=-U/2$ constant, so $U$ is constant too. The square and the
+rectangle in \fig{rectangle} have $U=2+4\sqrt{2}$ and $U=47/6$,
+respectively. A constant-inertia orbit cannot pass through both.
+
+\section{The algebraic dimension of a changing shape}
+The six squared distances give a single point at each instant.
+\[
+ s(t)=(r_{12}^2,r_{13}^2,r_{14}^2,r_{23}^2,r_{24}^2,r_{34}^2).
+\]
+A rotation leaves this point fixed. Suppose instead that $s(t)$ moves.
+Take every polynomial that vanishes on the path, and let $V$ be the set
+of complex points where all those polynomials vanish. This is the
+\emph{Zariski closure} of the path. It contains every point the motion
+visits, and it can contain many more.
+\input{figures/pairs}
+
+\topic{Why the dimension can exceed one}
+A polynomial that vanishes on an arc $(t,t^2)$ becomes a polynomial in $t$
+with infinitely many roots. It therefore vanishes on the whole parabola.
+For $(t,e^t)$ the same substitution gives a sum of terms $p_k(t)e^{kt}$
+with polynomial coefficients. If the sum vanishes on an interval, analyticity
+makes it zero for all real $t$. As $t$ grows, the highest exponential
+outgrows all the lower ones. Its coefficient must vanish, and repeating
+the argument removes every term. No polynomial cuts the plane down to
+a smaller set in this case (\fig{closure}).
+
+\topic{Three restrictions in six coordinates}
+Three vectors in the plane are linearly dependent. The matrix $G$ of dot
+products of $q_1-q_4,q_2-q_4,q_3-q_4$ therefore has determinant zero, with
+\[
+ G_{ij}=\tfrac12(r_{i4}^2+r_{j4}^2-r_{ij}^2),\qquad
+ 1\le i,j\le3,\quad r_{ii}=0 .
+\]
+To handle $U$, we track the lengths themselves as well as their squares
+and clear denominators. Let $W$ denote the closure in length coordinates.
+Taking square roots gives only finitely many choices, so $\dim W=\dim V$.
+The determinant, inertia, and potential give three equations in six
+coordinates. One must still check that the three equations impose distinct
+restrictions. This step gives $\dim W\le3$~\cite{ours,code}.
+
+\topic{The three-dimensional case}
+Rescale to $I=1$. Only squares minimize $U$. Above this minimum,
+rectangles realize every value of $U$, since $U$ grows without bound
+as one side shrinks to zero (\fig{rectangle}). If $\dim W=3$, the
+closure fills a whole component of the fixed-$U$ level. A proper
+algebraic subset of that component would have smaller dimension.
+The proof in~\cite{ours} shows that relabeling the masses carries a
+nonsquare rectangle into each such component. The orbit need never visit it.
+
+The conditions $I'=U'=0$ constrain the velocities there. Differentiating
+further and using \eqref{eq:newton} gives a system with no admissible velocity
+at a nonsquare rectangle. Eliminating velocities gives a polynomial in the
+lengths that vanishes on the orbit but fails at the rectangle~\cite{code}.
+This contradicts the definition of $W$.
+
+\section{How a curve leads to a triangle}
+A curve or surface can miss every nonsquare rectangle. We look for
+points where lengths vanish. Each real $1/r_{ij}$ is positive and bounded
+by $U$. In the complex equations two terms may diverge while their sum
+stays finite. For example, $1/u$ and $1-1/u$ add to one as $u$ approaches
+zero. Each has a \emph{pole} there.
+\input{figures/tangencies}
+
+\topic{Zero length at distinct points}
+Over $\C$, a displacement $(1,\mathrm{i})$ has squared length
+$1+\mathrm{i}^2=0$. In general,
+\begin{equation}
+ r_{ij}^2=(z_i^+-z_j^+)(z_i^--z_j^-),
+ \qquad z_i^\pm=x_i\pm\mathrm{i}y_i .
+ \label{eq:circular}
+\end{equation}
+On the real orbit the two factors are conjugates. In the complex equations
+one can vanish while the other stays nonzero. These zeros belong to the
+algebraic set and imply no collision on the real orbit.
+
+\topic{A cancellation that matters}
+Each edge has one partner sharing neither endpoint. Write
+\[
+ C_1=\frac1{r_{12}}+\frac1{r_{34}},\qquad
+ C_2=\frac1{r_{13}}+\frac1{r_{24}},\qquad
+ C_3=\frac1{r_{14}}+\frac1{r_{23}} .
+\]
+If only $r_{12}$ and $r_{34}$ vanish, $C_2$ and $C_3$ stay finite. So
+$C_1=U-C_2-C_3$ stays finite as well. A triangle of zeros behaves
+differently. Each group has just one divergent term, so cancellation can
+occur only across the groups (\fig{pairs}).
+
+\topic{Why a curve fails}
+We also have to track velocities. After removing overall rotation, a
+generic shape in the proposed family allows only finitely many velocities
+consistent with constant inertia~\cite{ours}. This lets us test Newton's
+equations near a zero by following branches of the algebraic curve.
+
+Complete the curve by adding its missing points. The local equations rule
+out distance zeros at infinity and leave only the pair and triangle patterns
+at finite points~\cite{ours}. With pairs alone each $C_j$ would have no
+poles and hence be constant on the smooth complete curve. Further, the
+sums of opposite lengths would trace a conic on which the planar determinant
+forces a function with a simple zero to be a square~\cite{ours}. This is
+impossible since squares have zeros of even order.
+
+\topic{The leading terms of the triangle}
+Near the required triangle the three vanishing lengths have leading terms
+$\beta_e\tau$, where $\tau^2=t-t_*$ and $e$ runs over the three edges.
+Write $u_e=1/\beta_e$. The coefficient of $1/\tau$ in $U$ must vanish,
+so $u_1+u_2+u_3=0$. The local force equations also require
+\[
+ \frac{(u_1u_2+u_2u_3+u_3u_1)^3}{(u_1u_2u_3)^2}
+ \ \in\ \{0,-8,-4+\sqrt{7},-4-\sqrt{7}\}.
+\]
+This ratio is unchanged if all three lengths are rescaled together.
+Conservation laws exclude the zero case. For each remaining value, exact
+polynomial calculations show that the higher coefficients cannot satisfy
+all the equations~\cite{ours,code}.
+
+\section{The surface case and the return to rotation}
+On a surface a length can vanish along a whole curve. After removing common
+poles from the velocity field, the direction of motion can cross the curve
+or run along it. We call these directions \emph{transverse} and \emph{tangent},
+respectively.
+
+\topic{Why some partial sum must have a pole}
+Suppose none of the $C_j$ has a pole on the completed, normalized surface.
+They would be constants, positive on the real orbit. Write $a_j,b_j$ for
+the two lengths in group $j$ and $\sigma_j=a_j+b_j$. Then
+$a_jb_j=\sigma_j/C_j$. Substitution in \eqref{eq:squares} gives
+\[
+ \sum_{j=1}^3(\sigma_j-1/C_j)^2=4I+\sum_{j=1}^3 1/C_j^2 .
+\]
+Knowing the sum and product determines each pair up to order. The sums
+must therefore still have dimension two, so their algebraic closure fills
+this entire surface. The planar determinant forces $\prod_j(a_j-b_j)$ to
+be a rational function of the sums~\cite{ours}. Its square is
+$\prod_j \sigma_j(\sigma_j-4/C_j)$. Along $\sigma_1=0$ the first factor
+vanishes once and the others are generically nonzero. This contradicts
+the even order of every zero of a square.
+
+\topic{The last possibilities}
+At finite shape a transverse crossing with a vanishing length allows
+only the disjoint pair in \fig{pairs}B. No $C_j$ has a pole there. The analysis at infinity
+also excludes a transverse crossing with a pole. A tangent boundary must
+therefore occur. At finite shape at least three lengths must vanish,
+and \eqref{eq:circular} leaves four patterns (\fig{patterns}). For example,
+if $z_1^+=z_2^+$ and $z_2^+=z_3^+$, then $z_1^+=z_3^+$, closing a
+triangle. The path in C avoids this triangle by switching coordinates.
+For each pattern the full proof compares the leading terms of acceleration
+and force. It rules out all four and treats unbounded lengths separately
+\cite{ours}. This eliminates dimension two.
+
+\topic{Rigid rotation}
+A zero-dimensional algebraic set is finite, so the continuous path $s(t)$
+is a single point. Fixed distances fix the labeled shape up to an isometry.
+Centering removes translation. Follow the angle $\theta(t)$ of one edge.
+Every other edge keeps its angle relative to this one by continuity and
+the fixed side lengths. Conservation of angular momentum $L=I\dot\theta$
+then gives the constant speed $\dot\theta=L/I$. The Lean~4 theorem
+\projectfile{lean/Saari/EqualMassTheorem.lean}{\texttt{Saari.saari\_planar\_four\_equal\_mass}}
+combines the three exclusions~\cite{code}.
+
+\begingroup
+\footnotesize
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1.5pt}\setlength{\parskip}{0pt}
+\bibitem{saari} D. G. Saari. \href{https://doi.org/10.1007/978-94-010-3323-7_7}{On bounded solutions of the $n$-body problem}.
+\emph{Periodic Orbits, Stability and Resonances}, 1970.
+\bibitem{moeckel} R. Moeckel. \href{https://www.aimsciences.org/article/doi/10.3934/dcdss.2008.1.631}{A proof of Saari's conjecture for the three-body problem in $\R^d$}. \emph{DCDS-S} 1, 631--646, 2008.
+\bibitem{mit} I. Doron-Arad and E. Mossel. The three-body problem is computationally hard. \href{https://arxiv.org/abs/2612.22767}{arXiv:2612.22767}, 2026.
+\bibitem{ours} A. Mitra and P. M. Cao. Saari's conjecture for four equal masses in the plane. \href{https://arxiv.org/abs/2612.01111}{arXiv:2612.01111}, 2026.
+\bibitem{code} A. Mitra and P. M. Cao. \href{https://github.com/am610/SAARI/tree/\commit}{Lean 4 proof and computational certificates},
+\projectfile{lean/STATEMENT_MAP.md}{statement map}, and \projref{animations}, 2026.
+\end{thebibliography}
+\endgroup
+\end{document}

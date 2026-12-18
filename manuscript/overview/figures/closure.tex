@@ -1,0 +1,34 @@
+% !TeX root = ../saari-overview.tex
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[paperfig]
+\foreach \off/\tag/\heading/\d in {0/A/One point/0,154/B/A parabola/1,308/C/The entire plane/2}{
+ \begin{scope}[xshift=\off pt]
+  \panel{0}{0}{\tag}{\heading}
+  \begin{scope}[shift={(8,-96)},x=40pt,y=22pt]
+   \ifnum\d=2 \fill[wash] (-.05,-.08) rectangle (3.12,3.43);\fi
+   \draw[axisline,->] (0,0)--(3.21,0) node[right] {$x$};
+   \draw[axisline,->] (0,0)--(0,3.54) node[left] {$y$};
+   \ifcase\d
+     \fill[blueInk!40] (1.45,1.45) circle[radius=5.4pt];
+     \fill[orangeInk] (1.45,1.45) circle[radius=2.7pt];
+     \node[above=6pt] at (1.45,1.45) {$(1,1)$};
+   \or
+     \draw[blueInk!45,line width=3pt] plot[domain=0:1.82,variable=\t] ({\t*1.5},{\t*\t});
+     \draw[orangeEdge] plot[domain=.45:1.25,variable=\t] ({\t*1.5},{\t*\t});
+     \node at (1.10,2.63) {$y=x^2$};
+   \or
+     \draw[orangeEdge] plot[domain=.18:1.03,variable=\t] ({\t*2.5},{exp(\t)});
+     \node at (1,2.74) {$y=e^x$};
+   \fi
+   \node[below=6pt] at (1.53,0) {Dimension $\d$};
+  \end{scope}
+ \end{scope}
+}
+\end{tikzpicture}
+\caption{\textbf{One time parameter can give several algebraic dimensions.}
+Orange traces the data. Blue shows the real points of their algebraic
+closure. A short arc determines a whole parabola. An exponential arc
+satisfies no nonzero polynomial equation in $x$ and $y$.}
+\label{fig:closure}
+\end{figure}

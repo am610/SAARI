@@ -1,0 +1,45 @@
+% !TeX root = ../saari-overview.tex
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[paperfig]
+\foreach \off/\tag/\heading/\a/\b/\xlab/\ylab in {
+  0/A/Square/31.82/31.82/{1/\sqrt{2}}/{1/\sqrt{2}},
+  147/B/Rectangle/36/27/0.8/0.6}{
+  \begin{scope}[xshift=\off pt]
+    \panel{0}{0}{\tag}{\heading}
+    \begin{scope}[shift={(62,-68)}]
+      \draw[grayline,dashed] (0,0) circle[radius=45pt];
+      \draw[ink!50,line width=.9pt] (-\a,-\b)--(\a,\b) (-\a,\b)--(\a,-\b);
+      \draw[orangeEdge] (-\a,-\b)--(\a,-\b) node[midway,below=3pt,text=orangeInk,fill=white,inner sep=1.5pt] {$\xlab$}
+                              (-\a,\b)--(\a,\b);
+      \draw[blueEdge] (-\a,-\b)--(-\a,\b) (\a,-\b)--(\a,\b) node[midway,right=14pt,text=blueInk,fill=white,inner sep=1.5pt] {$\ylab$};
+      \foreach \i in {-1,1} \foreach \j in {-1,1}
+        \fill[ink] (\i*\a,\j*\b) circle[radius=3.6pt];
+      \fill[white] (0,0) circle[radius=8pt];
+      \node at (0,0) {$O$};
+    \end{scope}
+  \end{scope}
+}
+\begin{scope}[xshift=288pt]
+  \panel{0}{0}{C}{Reciprocal sum $U$}
+  \begin{scope}[shift={(28,-96)},x=160pt,y=35pt]
+    \foreach \y in {0,1,2}{\draw[gridline] (0,\y)--(.8,\y);
+      \node[muted,left=2pt] at (0,\y) {\the\numexpr\y+8\relax};}
+    \draw[axisline] (0,2.15)--(0,-.55)--(.82,-.55);
+    \foreach \x/\v in {0/0.4,.4/0.6,.8/0.8,1.2/1.0}{
+      \draw[axisline] (\x*2/3,-.55)--++(0,-.07) node[below,muted]{\v};}
+    \draw[blueEdge] plot[domain=0.4:1,samples=64,variable=\t]
+      ({(\t-.4)*4/3},{2*(sqrt(1+\t*\t)*(1+1/\t)+1)-8});
+    \fill[orangeInk] (.46667,-.16667) circle[radius=2.7pt] node[above=3pt,ink]{\bfseries B};
+    \fill[ink] (.8,-.343146) circle[radius=2.7pt] node[above=3pt]{\bfseries A};
+    \node[anchor=west] at (.245,1.43) {$U=2(1+1/a+1/b)$};
+    \node at (.4,-1.20) {Side ratio $b/a$};
+  \end{scope}
+\end{scope}
+\end{tikzpicture}
+\caption{\textbf{Different shapes can have the same inertia.} Every corner
+lies at radius $1/2$ from $O$. The width $a$ and height $b$ obey
+$a^2+b^2=1$ because both diagonals have length one. Narrowing the
+rectangle keeps $I=1$ but increases the sum $U$ of reciprocal distances.}
+\label{fig:rectangle}
+\end{figure}

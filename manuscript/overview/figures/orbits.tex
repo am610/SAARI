@@ -1,0 +1,77 @@
+% !TeX root = ../saari-overview.tex
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[paperfig]
+  % One panel spans 220 pt. Distances have the same scale in A and B.
+  \foreach \xoff/\tag/\heading in {0/A/Uniform rotation,238/B/Changing shape}{
+    \begin{scope}[xshift=\xoff pt]
+      \panel{0}{0}{\tag}{\heading}
+      \begin{scope}[shift={(110,-84)},x=103pt,y=103pt]
+        \foreach \x/\y/\n in \startPoints {\coordinate (s\n) at (\x,\y);}
+        \draw[grayline,dashed] (s1)--(s2)--(s3)--cycle;
+        \foreach \n in {1,2,3,4} \draw[grayline,fill=white] (s\n) circle[radius=2.6pt];
+        \ifnum\xoff=0
+          \let\finish\spinPoints
+          \foreach \series in {\spinOne,\spinTwo,\spinThree}{
+            \draw[trail] plot coordinates {\series};
+          }
+        \else
+          \let\finish\movePoints
+          \foreach \series in {\moveOne,\moveTwo,\moveThree,\moveFour}{
+            \draw[trail] plot coordinates {\series};
+          }
+        \fi
+        \foreach \x/\y/\n in \finish {\coordinate (f\n) at (\x,\y);}
+        \draw[ink!75,line width=.85pt] (f1)--(f3);
+        \draw[orangeEdge] (f1)--(f2);
+        \draw[blueEdge] (f2)--(f3);
+        \foreach \n in {1,2,3,4} \node[body] at (f\n) {\n};
+      \end{scope}
+    \end{scope}
+  }
+  \begin{scope}[yshift=-155pt]
+    \panel{0}{0}{C}{Two distances in B}
+    \panel{238}{0}{D}{Inertia increase in B (parts per million)}
+    \foreach \xoff in {26,264}{
+      \begin{scope}[xshift=\xoff pt,yshift=-105pt]
+        \foreach \x/\val in {0/0,45/0.05,90/0.10,135/0.15,180/0.20}{
+          \draw[gridline] (\x,0)--(\x,83);
+          \node[below=2pt,muted] at (\x,0) {\val};
+        }
+        \node[below] at (90,-17) {Model time};
+        \draw[axisline] (0,83)--(0,0)--(180,0);
+      \end{scope}
+    }
+    \begin{scope}[xshift=26pt,yshift=-105pt,x=900pt,y=207.5pt]
+      \begin{scope}[shift={(0,-.7)}]
+        \foreach \y in {.7,.8,.9,1.0,1.1}{
+          \draw[gridline] (0,\y)--(.2,\y);
+          \node[left=2pt,muted] at (0,\y) {\pgfmathprintnumber[fixed,precision=1,fixed zerofill]{\y}};
+        }
+        \draw[grayline,dashed] (0,1)--(.2,1);
+        \draw[orangeEdge] plot coordinates {\shorter};
+        \draw[blueEdge] plot coordinates {\longer};
+        \node[fill=white,inner sep=1pt,text=orangeInk] at (.153,.85) {$r_{12}$};
+        \node[fill=white,inner sep=1pt,text=blueInk] at (.14,1.072) {$r_{23}$};
+      \end{scope}
+    \end{scope}
+    \begin{scope}[xshift=264pt,yshift=-105pt,x=900pt,y=.553333pt]
+      \foreach \y in {0,50,100,150}{
+        \draw[gridline] (0,\y)--(.2,\y);
+        \node[left=2pt,muted] at (0,\y) {\y};
+      }
+      \draw[ink,line width=1.6pt] plot coordinates {\inertiaPlot};
+      \fill[ink] (.20,\ppmChange) circle[radius=2.4pt];
+      \node[left=4pt,ink] at (.2,\ppmChange) {\bfseries\ppmChange};
+      \fill[ink] (.1,\halfPpm) circle[radius=2pt];
+      \draw[ink,thin] (.1,5)--(.1,28);
+      \node[above,ink] at (.1,28) {\halfPpm};
+    \end{scope}
+  \end{scope}
+\end{tikzpicture}
+\caption{\textbf{Two launches from the same four points.} Trails connect each
+starting point (open) to the same body at $t=0.20$ (numbered). In A the
+triangle turns as a unit. In B body~4 leaves the center. Two edges change
+in opposite directions (C) while inertia rises by $\ppmChange$ parts per million (D).}
+\label{fig:motion}
+\end{figure}

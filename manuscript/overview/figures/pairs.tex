@@ -1,0 +1,25 @@
+% !TeX root = ../saari-overview.tex
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[paperfig]
+\foreach \off/\tag/\heading/\links/\formula in {
+ 0/A/One vanishing edge/{1/2}/{1/r_{12}},
+ 151/B/Two disjoint edges/{1/2,3/4}/{1/r_{12}+1/r_{34}},
+ 302/C/A triangle/{1/2,2/3,3/1}/{1/r_{12}+1/r_{23}+1/r_{13}}}{
+  \begin{scope}[xshift=\off pt]
+    \panel{0}{0}{\tag}{\heading}
+    \begin{scope}[shift={(72,-48)}]
+       \graphpoints
+       \foreach \i/\j in \links \draw[orangeEdge] (g\i)--(g\j);
+       \graphnumbers
+       \node at (0,-38) {$\formula$};
+    \end{scope}
+  \end{scope}
+}
+\end{tikzpicture}
+\caption{\textbf{Which terms could cancel?} Each colored edge marks a length
+that becomes zero at a complex boundary point. The expression below it
+lists the terms of $U$ that could diverge. A single pole cannot cancel. In B
+both terms belong to one opposite pair. In C each belongs to a different pair.}
+\label{fig:pairs}
+\end{figure}
