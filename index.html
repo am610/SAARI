@@ -456,6 +456,7 @@ article h3 { font-family: var(--sans); font-size: 1.25em; line-height: 1.35; fon
 figure { margin: 36px 0; }
 #live-sim { margin: 22px 0 28px; scroll-margin-top: 80px; }
 #animations { margin-top: 28px; scroll-margin-top: 80px; }
+#refuto { scroll-margin-top: 80px; }
 figure img, figure video { width: 100%; height: auto; border-radius: 2px; border: 1px solid var(--line); }
 figure.plate-fig img { background: #070a12; }
 figcaption {
@@ -1729,6 +1730,14 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
     </div>
   </details>
 </div>
+
+<h3 id="refuto">Do the theorem’s assumptions describe a real orbit?</h3>
+
+<p>Place four equal masses at the corners of a square and let the square rotate about its center. For every positive common mass and gravitational constant, the <a href="https://github.com/am610/SAARI/blob/main/verification/refuto/SaariChecks.lean">Lean construction</a> gives an angular speed that satisfies Newton’s equations. The bodies never collide, and the moment of inertia stays constant. This example shows that the theorem’s assumptions can all hold at once.</p>
+
+<p>We used <a href="https://github.com/pae-labs/Refuto">Refuto</a> to test the <a href="https://github.com/am610/SAARI/blob/main/lean/Saari/EqualMassDimBound.lean">reduction to three cases</a>. This step assumes that the Zariski closure of the squared-distance trajectory cannot have dimension one, two or three. With those assumptions, Refuto derived our reference statement of the equal-mass theorem from the reduction. Lean replayed the proof certificate. The full Lean proof establishes the three exclusions separately.</p>
+
+<p>Refuto found no issue in 25 checks of the reduction’s hypotheses. Its counterexample searches reached their time limits for three definition checks and the theorem statement. We proved those three definition claims directly in Lean. <a href="verification/refuto/SaariChecks.zip" download>Download the Lean checks, Refuto results and instructions (ZIP, 8 KB)</a>.</p>
 
 <h2 id="implications">What the result means and what remains open</h2>
 
