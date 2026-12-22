@@ -1,0 +1,102 @@
+% Build with "make pdf" in assets/story_figures.
+\documentclass[tikz,border=0pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{tgheros}
+\usetikzlibrary{arrows.meta,calc,backgrounds}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+
+\definecolor{pb3}{HTML}{A6BDDB}
+\definecolor{pb7}{HTML}{034E7B}
+
+\begin{document}
+\begin{tikzpicture}[
+  x=1pt,y=-1pt,
+  every node/.style={font=\sffamily\scriptsize,inner sep=0pt,align=center},
+  badge/.style={circle,fill=pb7,text=white,minimum size=10pt,
+                font=\sffamily\bfseries\scriptsize},
+  heading/.style={anchor=west,font=\sffamily\bfseries\footnotesize},
+  check/.style={draw,fill=white,line width=.8pt,inner sep=2.5pt,
+                minimum width=80pt,minimum height=39pt},
+  flow/.style={-{Latex[length=2mm,width=1.6mm]},line width=.9pt,
+               rounded corners=3pt}
+]
+  \newcommand{\stage}[4]{%
+    \node[badge] at (#2,#3) {#1};
+    \node[heading] at (#2+9,#3) {#4};
+  }
+
+  % Both layouts use the same labels, graph, and checks.
+  \ifdefined\phonefigure
+    \fill[white] (0,0) rectangle (186,264);
+    \fill[pb3!18!white] (0,72) rectangle (186,125);
+    \fill[pb3!18!white] (0,209) rectangle (186,264);
+    \stage{1}{9}{10}{Planar motion}
+    \stage{2}{9}{82}{AI drafts}
+    \stage{3}{9}{143}{Verification}
+    \stage{4}{9}{219}{Author review}
+    \coordinate (graph) at (4,-16);
+    \coordinate (problem) at (139,41);
+    \coordinate (lemmas) at (47,107);
+    \coordinate (scripts) at (139,107);
+    \coordinate (kernel) at (47,177);
+    \coordinate (algebra) at (139,177);
+    \coordinate (equal) at (47,245);
+    \coordinate (unequal) at (139,245);
+  \else
+    \fill[white] (0,0) rectangle (370,144);
+    \fill[pb3!18!white] (85,24) rectangle (370,70);
+    \stage{1}{8}{12}{Planar motion}
+    \stage{2}{105}{12}{AI drafts}
+    \stage{3}{196}{12}{Verification}
+    \stage{4}{290}{12}{Author review}
+    \coordinate (graph) at (0,0);
+    \coordinate (problem) at (42,107);
+    \coordinate (lemmas) at (135,47);
+    \coordinate (scripts) at (135,115);
+    \coordinate (kernel) at (228,47);
+    \coordinate (algebra) at (228,115);
+    \coordinate (equal) at (326,47);
+    \coordinate (unequal) at (326,115);
+  \fi
+
+  % The six edges are the six pairwise distances.
+  \begin{scope}[shift={(graph)}]
+    \coordinate (a) at (21,44);
+    \coordinate (b) at (59,36);
+    \coordinate (c) at (67,69);
+    \coordinate (d) at (14,78);
+    \draw[black!55,line width=.65pt] (a)--(b)--(c)--(d)--cycle (a)--(c) (b)--(d);
+    \foreach \p/\i/\side in {a/1/left,b/2/right,c/3/right,d/4/left}{
+      \fill[pb7] (\p) circle[radius=2.5pt];
+      \node[\side=4pt] at (\p) {$q_{\i}$};
+    }
+  \end{scope}
+  \node at (problem) {Mitra and Cao fix the\\moment of inertia and\\track six distances.};
+
+  \node at (lemmas) {\textbf{Lemmas}\\Rule out changes\\in shape.};
+  \node at (scripts) {\textbf{Scripts}\\Test ranges of\\mass ratios.};
+  \node[check,fill=pb3,line width=1.2pt] (lean) at (kernel)
+    {\textbf{Lean 4}\\327 proof modules\\90 theorems audited};
+  \node[check] (cas) at (algebra)
+    {\textbf{Singular and Arb}\\Exact algebra and\\interval arithmetic};
+  \node at (equal) {\textbf{Equal masses}\\Lean proves all six\\distances stay fixed.};
+  \node at (unequal) {\textbf{Unequal masses}\\The Lean proof needs\\extra assumptions.};
+
+  \ifdefined\phonefigure
+    \draw[flow,pb7] (174,143) -- (181,143) |- (170,107);
+    \node[text=pb7] at (134,143) {Revise if a check fails.};
+  \else
+    \draw[line width=.9pt] (80,81) -- (89,81);
+    \draw[flow] (89,81) |- (98,47);
+    \draw[flow] (89,81) |- (98,115);
+    \foreach \boxname in {lean,cas}{
+      \draw[flow] (173,0 |- \boxname.west) -- (\boxname.west);
+      \draw[flow] (\boxname.east) -- (283,0 |- \boxname.east);
+    }
+    \draw[flow,pb7] (lean.south) -- (228,81) -- (135,81) -- (135,65);
+    \draw[flow,pb7] (cas.north) -- (228,81) -- (135,81) -- (135,97);
+    \node[fill=white,text=pb7,inner sep=2pt] at (181.5,81) {Revise if a check fails.};
+  \fi
+\end{tikzpicture}
+\end{document}

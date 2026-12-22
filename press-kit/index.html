@@ -528,6 +528,9 @@ section.sec h2 {
   background: #ffffff;
   padding: 10px;
 }
+@media (max-width: 600px) {
+  .fig-card picture img.contain-wide { height: auto; }
+}
 .fig-body {
   padding: 16px 18px;
   display: flex;
@@ -1081,14 +1084,21 @@ table.fact-table tr:last-child td { border-bottom: 0; }
         </div>
 
         <div class="fig-card">
-          <img class="contain-wide" src="../assets/story_figures/human_ai_pipeline.svg" alt="Human-in-the-loop discovery and verification workflow diagram">
+          <a href="../assets/story_figures/human_ai_pipeline.svg" title="Open the diagram at full size">
+            <picture>
+              <source media="(max-width: 600px)" srcset="../assets/story_figures/human_ai_pipeline_phone.svg" width="558" height="792">
+              <img class="contain-wide" src="../assets/story_figures/human_ai_pipeline.svg" width="1120" height="436" alt="Mitra and Cao track the six distances between four bodies. AI tools helped draft lemmas and scripts. Lean checked 327 proof modules, and 90 theorems passed the axiom audit. Singular and Arb checked calculations for unequal masses.">
+            </picture>
+          </a>
           <div class="fig-body">
             <div>
-              <h4>Human-in-the-Loop Discovery &amp; Verification Pipeline</h4>
-              <p>Four-stage operational diagram showing human problem decomposition, parallel AI exploration across 744 nodes, deterministic Singular/Arb/Lean 4 verifiers, and human audit.</p>
+              <h4>Verification of the planar four-body proof</h4>
+              <p>Lean verified the proof for equal masses. For unequal masses, Mitra and Cao used Singular and Arb to check calculations. Some steps still require additional assumptions in Lean.</p>
             </div>
             <div class="dl-row">
               <a class="btn btn-primary btn-sm" href="../assets/story_figures/human_ai_pipeline.svg" download>Vector SVG</a>
+              <a class="btn btn-sm" href="../assets/story_figures/human_ai_pipeline.pdf" download>PDF</a>
+              <a class="btn btn-sm" href="../assets/story_figures/human_ai_pipeline.tex" download>TikZ source</a>
             </div>
           </div>
         </div>
