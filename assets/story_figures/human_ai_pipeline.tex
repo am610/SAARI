@@ -2,6 +2,7 @@
 \documentclass[tikz,border=0pt]{standalone}
 \usepackage[T1]{fontenc}
 \usepackage{tgheros}
+\usepackage{zi4}
 \usetikzlibrary{arrows.meta,calc,backgrounds}
 \hyphenpenalty=10000
 \exhyphenpenalty=10000
@@ -28,7 +29,7 @@
 
   % Both layouts use the same labels, graph, and checks.
   \ifdefined\phonefigure
-    \fill[white] (0,0) rectangle (186,264);
+    \fill[white] (0,0) rectangle (186,341);
     \fill[pb3!18!white] (0,72) rectangle (186,125);
     \fill[pb3!18!white] (0,209) rectangle (186,264);
     \stage{1}{9}{10}{Planar motion}
@@ -43,8 +44,12 @@
     \coordinate (algebra) at (139,177);
     \coordinate (equal) at (47,245);
     \coordinate (unequal) at (139,245);
+    \node[heading] at (5,277) {Checks for equal masses};
+    \draw[pb3,line width=.7pt] (109,277) -- (181,277);
+    \coordinate (replay) at (93,296);
+    \coordinate (refuto) at (93,326);
   \else
-    \fill[white] (0,0) rectangle (370,144);
+    \fill[white] (0,0) rectangle (370,185);
     \fill[pb3!18!white] (85,24) rectangle (370,70);
     \stage{1}{8}{12}{Planar motion}
     \stage{2}{105}{12}{AI drafts}
@@ -58,6 +63,10 @@
     \coordinate (algebra) at (228,115);
     \coordinate (equal) at (326,47);
     \coordinate (unequal) at (326,115);
+    \draw[pb3,line width=.7pt] (1,144) -- (369,144);
+    \node[heading,align=left] at (4,164) {Checks for\\equal masses};
+    \coordinate (replay) at (141,164);
+    \coordinate (refuto) at (292,164);
   \fi
 
   % The six edges are the six pairwise distances.
@@ -82,6 +91,10 @@
     {\textbf{Singular and Arb}\\Exact algebra and\\interval arithmetic};
   \node at (equal) {\textbf{Equal masses}\\Lean proves all six\\distances stay fixed.};
   \node at (unequal) {\textbf{Unequal masses}\\The Lean proof needs\\extra assumptions.};
+
+  % Refuto's timed searches apply to selected statements, not every module.
+  \node at (replay) {\textbf{\texttt{leanchecker-paranoid}}\\Replayed two modules covering\\the theorem and its reduction.};
+  \node at (refuto) {\textbf{Refuto}\\0 refutations in time-limited tests of\\two statements and five definition claims.};
 
   \ifdefined\phonefigure
     \draw[flow,pb7] (174,143) -- (181,143) |- (170,107);

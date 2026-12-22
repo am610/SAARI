@@ -1671,11 +1671,11 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
 <figure class="pipeline-fig">
   <a href="assets/story_figures/human_ai_pipeline.svg" title="Open the diagram at full size">
     <picture>
-      <source media="(max-width: 600px)" srcset="assets/story_figures/human_ai_pipeline_phone.svg" width="558" height="792">
-      <img src="assets/story_figures/human_ai_pipeline.svg" width="1120" height="436" alt="Mitra and Cao track the six distances between four bodies. AI tools helped draft lemmas and scripts. Lean checked 327 proof modules, and 90 theorems passed the axiom audit. Singular and Arb checked calculations for unequal masses.">
+      <source media="(max-width: 600px)" srcset="assets/story_figures/human_ai_pipeline_phone.svg" width="558" height="1023">
+      <img src="assets/story_figures/human_ai_pipeline.svg" width="1120" height="560" alt="Lean checked 327 proof modules. For equal masses, leanchecker-paranoid replayed the two modules containing the theorem and its reduction. Refuto found no refutations in time-limited tests of two statements and five claims about the definitions.">
     </picture>
   </a>
-  <figcaption><b>Lean verified the proof for four equal masses.</b> For motion in a plane without collisions, a constant moment of inertia fixes all six distances. The white box shows separate checks for unequal masses, where some assumptions remain unproved in Lean.</figcaption>
+  <figcaption><b>Lean verified the proof for four equal masses.</b> For motion in a plane without collisions, a constant moment of inertia fixes all six distances. The <a href="#refuto">checks at the bottom</a> cover the equal-mass theorem and its reduction to three cases.</figcaption>
 </figure>
 
 <div class="paper-quotes">
@@ -1739,6 +1739,8 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
 <h3 id="refuto">Verification results for four equal masses</h3>
 
 <p><strong>327 of 327 proof modules verified in Lean.</strong> On December 22, 2026, we rebuilt the <a href="https://github.com/am610/SAARI/tree/0e77c81cfc18ba0264e5f27020336df9182c03c0/lean">equal-mass proof</a> from source. All 90 theorems in the axiom audit passed, including the main theorem. Each used only standard Lean axioms.</p>
+
+<p>We also used <code>leanchecker-paranoid</code> to <a href="verification/leanchecker-paranoid.txt">replay two compiled modules</a> with Lean’s kernel. One reduces the proof to three cases. The other combines those cases to prove the equal-mass theorem. This replay used the modules’ existing imports.</p>
 
 <p><strong>0 refutations found by <a href="https://github.com/pae-labs/Refuto">Refuto</a>.</strong> We tested two statements, the <a href="https://github.com/am610/SAARI/blob/main/lean/Saari/EqualMassTheorem.lean">equal-mass theorem</a> and its <a href="https://github.com/am610/SAARI/blob/main/lean/Saari/EqualMassDimBound.lean">reduction to three dimension exclusions</a>. Refuto ran 46 checks on their hypotheses and tested five shared claims about the definitions. It derived each reference statement from the corresponding Lean theorem. Lean replayed both proof certificates successfully.</p>
 

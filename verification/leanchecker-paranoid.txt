@@ -1,0 +1,26 @@
+Kernel replay of the two SAARI modules containing the Refuto targets
+
+SAARI source revision 0e77c81cfc18ba0264e5f27020336df9182c03c0
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Mathlib 4.35.0
+leanchecker-paranoid SHA-256 ca74d1e9a856149ed05acb600d8931a574dd9f465745beeaf93e3de7b7cbe274
+Started 2026-12-22T12:56:55-06:00
+Finished 2026-12-22T12:57:58-06:00
+
+After building Saari, run this command in the lean directory.
+
+LEAN_NUM_THREADS=1 lake env "$(lean --print-prefix)/bin/leanchecker-paranoid" --verbose Saari.EqualMassTheorem Saari.EqualMassDimBound
+
+Lean's kernel replayed each target module's declarations against its existing
+imports. This check covers the two modules listed below. The separate Lean
+build verified 327 modules. See verification/refuto/summary.json for the build
+and Refuto results.
+
+Exit status 0
+Distinct modules replayed 2
+Both modules match the source hashes in verification/refuto/SaariChecks.zip.
+
+Checker output
+
+replaying Saari.EqualMassDimBound
+replaying Saari.EqualMassTheorem

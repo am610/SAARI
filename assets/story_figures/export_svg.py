@@ -22,6 +22,9 @@ def export(pdf, width):
     desc.text = """Mitra and Cao track six distances at constant moment of inertia.
 AI tools helped draft lemmas and scripts. The authors revised drafts after failed checks.
 Lean verified 327 proof modules, and 90 theorems passed an axiom audit.
+The leanchecker-paranoid tool replayed the two modules containing the equal-mass
+theorem and its reduction. Refuto found no refutations in time-limited tests of
+two statements and five claims about the definitions.
 For four equal masses moving without collisions, all six distances stay fixed.
 Singular and Arb check calculations for unequal masses. That case still requires
 additional assumptions in Lean."""
