@@ -1731,13 +1731,17 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
   </details>
 </div>
 
-<h3 id="refuto">Do the theorem’s assumptions describe a real orbit?</h3>
+<h3 id="refuto">Verification results for four equal masses</h3>
 
-<p>Place four equal masses at the corners of a square and let the square rotate about its center. For every positive common mass and gravitational constant, the <a href="https://github.com/am610/SAARI/blob/main/verification/refuto/SaariChecks.lean">Lean construction</a> gives an angular speed that satisfies Newton’s equations. The bodies never collide, and the moment of inertia stays constant. This example shows that the theorem’s assumptions can all hold at once.</p>
+<p><strong>327 of 327 proof modules verified in Lean.</strong> On December 22, 2026, we rebuilt the <a href="https://github.com/am610/SAARI/tree/0e77c81cfc18ba0264e5f27020336df9182c03c0/lean">equal-mass proof</a> from source. All 90 theorems in the axiom audit passed, including the main theorem. Each used only standard Lean axioms.</p>
 
-<p>We used <a href="https://github.com/pae-labs/Refuto">Refuto</a> to test the <a href="https://github.com/am610/SAARI/blob/main/lean/Saari/EqualMassDimBound.lean">reduction to three cases</a>. This step assumes that the Zariski closure of the squared-distance trajectory cannot have dimension one, two or three. With those assumptions, Refuto derived our reference statement of the equal-mass theorem from the reduction. Lean replayed the proof certificate. The full Lean proof establishes the three exclusions separately.</p>
+<p><strong>0 refutations found by <a href="https://github.com/pae-labs/Refuto">Refuto</a>.</strong> We tested two statements, the <a href="https://github.com/am610/SAARI/blob/main/lean/Saari/EqualMassTheorem.lean">equal-mass theorem</a> and its <a href="https://github.com/am610/SAARI/blob/main/lean/Saari/EqualMassDimBound.lean">reduction to three dimension exclusions</a>. Refuto ran 46 checks on their hypotheses and tested five shared claims about the definitions. It derived each reference statement from the corresponding Lean theorem. Lean replayed both proof certificates successfully.</p>
 
-<p>Refuto found no issue in 25 checks of the reduction’s hypotheses. Its counterexample searches reached their time limits for three definition checks and the theorem statement. We proved those three definition claims directly in Lean. <a href="verification/refuto/SaariChecks.zip" download>Download the Lean checks, Refuto results and instructions (ZIP, 8 KB)</a>.</p>
+<p>The counterexample searches reached their time limits on both statements and three of the five definition claims. We proved those three claims directly in Lean. The tests can still miss differences between the formal statements and the intended mathematics.</p>
+
+<p><strong>Can the assumptions all hold at once?</strong> Yes. For any positive common mass and gravitational constant, the <a href="https://github.com/am610/SAARI/blob/main/verification/refuto/SaariChecks.lean">Lean construction</a> gives an angular speed at which four masses at the corners of a square obey Newton’s equations. The square rotates uniformly, the bodies never collide, and the moment of inertia about their center of mass stays constant.</p>
+
+<p><a href="verification/refuto/SaariChecks.zip?v=20261222" download>Download the Lean checks, module list, audit logs and instructions (ZIP)</a> · <a href="verification/refuto/summary.json">View the results (JSON)</a></p>
 
 <h2 id="implications">What the result means and what remains open</h2>
 
@@ -1922,7 +1926,9 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
         <a href="manuscript/overview/saari-overview.pdf" type="application/pdf">Illustrated proof overview (6-page PDF)</a>
       </dd>
       <dt>Formalization</dt>
-      <dd>Lean&nbsp;4.35.0 with Mathlib&nbsp;v4.35.0: complete proof for four equal masses (327 modules, 157,559 lines, no <code>sorry</code>, no custom axioms, no Lean warnings; axiom audit of 90 theorems passes)</dd>
+      <dd>Lean&nbsp;4.35.0 with Mathlib&nbsp;v4.35.0 verified all 327 proof modules (157,559 lines). No <code>sorry</code>, custom axioms or Lean warnings. All 90 theorems passed the axiom audit.</dd>
+      <dt>Refuto checks</dt>
+      <dd><a href="#refuto">0 refutations found</a> across two theorem statements and five shared definition claims. Both certificates passed replay.</dd>
       <dt>Full Lean proof run</dt>
       <dd>About 2&nbsp;hours wall-clock on 8 cores, or 7 to 8&nbsp;hours on a single core (7.4&nbsp;h of CPU time in total); 17 to 18&nbsp;GiB peak memory for the heaviest module; source scan and axiom audit under a minute after the build; Mathlib from cache</dd>
       <dt>Proposed extension</dt>

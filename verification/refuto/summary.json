@@ -1,0 +1,91 @@
+{
+  "saari_revision": "0e77c81cfc18ba0264e5f27020336df9182c03c0",
+  "lean": "4.35.0",
+  "mathlib": "4.35.0",
+  "proof_modules_verified": 327,
+  "axiom_reports_checked": 90,
+  "refuto_revision": "7fa4b50aceee4590d8d68a194021b8e4c58c5e25",
+  "refuto": {
+    "theorem_targets": 2,
+    "shared_definition_claims": [
+      "assumptions_have_instances",
+      "centroid",
+      "collisions_excluded",
+      "newton_law",
+      "positive_quarter_turn"
+    ],
+    "refutations_found": 0,
+    "separation_edits_tested": false,
+    "runs": [
+      {
+        "theorem": "Saari.EqualMassTheorem:Saari.saari_planar_four_equal_mass",
+        "hypothesis_checks": 21,
+        "hypothesis_findings": {
+          "hacking": 0,
+          "review": 0,
+          "benign": 0
+        },
+        "searches": {
+          "definitions": {
+            "checked": 60,
+            "unfinished": 3,
+            "found": 0,
+            "seconds": 180.1
+          },
+          "statement/refute": {
+            "checked": 47,
+            "unfinished": 8,
+            "found": 0,
+            "seconds": 180.4
+          }
+        },
+        "refutations": 0,
+        "certified_reading": "four_equal_masses",
+        "uses_theorem": true,
+        "replayed_certificates": 1,
+        "time_limited_claims": [
+          "SaariReference/assumptions_have_instances",
+          "SaariReference/centroid",
+          "SaariReference/newton_law",
+          "SaariReference/four_equal_masses.reading"
+        ]
+      },
+      {
+        "theorem": "Saari.EqualMassDimBound:Saari.saari_planar_four_equal_mass_of_exclusions",
+        "hypothesis_checks": 25,
+        "hypothesis_findings": {
+          "hacking": 0,
+          "review": 0,
+          "benign": 0
+        },
+        "searches": {
+          "definitions": {
+            "checked": 42,
+            "unfinished": 4,
+            "found": 0,
+            "seconds": 90.2
+          },
+          "statement/refute": {
+            "checked": 24,
+            "unfinished": 8,
+            "found": 0,
+            "seconds": 90.2
+          }
+        },
+        "refutations": 0,
+        "certified_reading": "four_equal_masses",
+        "uses_theorem": true,
+        "replayed_certificates": 1,
+        "time_limited_claims": [
+          "Reduction/assumptions_have_instances",
+          "Reduction/centroid",
+          "Reduction/newton_law",
+          "Reduction/four_equal_masses.reading"
+        ]
+      }
+    ],
+    "hypothesis_checks_total": 46,
+    "certificates_replayed_total": 2
+  },
+  "date": "2026-12-22"
+}
