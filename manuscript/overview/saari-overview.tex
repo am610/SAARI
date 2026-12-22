@@ -101,7 +101,7 @@ what a change in any one of them would require of the other five.}
 Donald Saari conjectured that a constant reading forces a gravitational
 system to rotate as a rigid body~\cite{saari}. Richard Moeckel proved the
 three-body case for arbitrary positive masses~\cite{moeckel}. Fixing the
-inertia and gravitational potential leaves a one-parameter family of
+inertia and potential generally leaves a one-parameter family of
 triangles. A fourth body doubles the number of distances, yet planarity
 adds only one equation among them. Whole three-parameter families of
 four-body shapes then share one inertia and potential.
@@ -154,9 +154,10 @@ fourth, and sixth derivatives too. The eighth is positive.
 \[
  I(t)=1+\frac{I^{(8)}(0)}{8!}\,t^8+O(t^{10}).
 \]
-Halving the observation time divides the leading term by $256$; in
-\fig{motion}D the $t^{10}$ term lowers the factor to about $200$. The
-derivatives come from the
+Halving $t$ divides the leading term by $256$. From $0.20$ to $0.10$
+the increase in $I$ falls by a factor of about $205$ (\fig{motion}D)
+because higher powers still contribute.
+The derivatives come from the
 \projectfile{verification/central_triangle_reversing_certificate.json}{exact launch velocities}~\cite{code},
 and the curves integrate the same motion numerically.
 
@@ -238,44 +239,40 @@ products of $q_1-q_4,q_2-q_4,q_3-q_4$ therefore has determinant zero, with
  G_{ij}=\tfrac12(r_{i4}^2+r_{j4}^2-r_{ij}^2),\qquad
  1\le i,j\le3,\quad r_{ii}=0 .
 \]
-To handle $U$, we track the lengths themselves as well as their squares
-and clear denominators. Let $W$ denote the closure in length coordinates.
-Taking square roots gives only finitely many choices, so $\dim W=\dim V$.
-The determinant, inertia, and potential give three equations in six
-coordinates. Checking that they are independent gives
-$\dim W\le3$~\cite{ours,code}.
-
-So $\dim W$ is one, two, or three. In each case $W$ must contain a shape
-at or near which Newton's equations fail: a nonsquare rectangle (dimension
-three), a triangle of vanishing lengths (one), or a curve of them (two).
+Let $W$ be the closure of the path of the six lengths. Squaring gives a
+finite map onto $V$, so $\dim W=\dim V$. Clearing denominators in $U$
+gives a third equation alongside $\det G=0$ and \eqref{eq:squares}.
+A changing shape passes through a noncollinear point where these constraints
+are independent~\cite{ours}. Thus $1\le\dim W\le3$.
 
 \topic{The three-dimensional case}
-Rescale to $I=1$. Only squares minimize $U$, so an orbit at the minimum
-stays a square. Above it, rectangles realize every value of $U$, since
-$U$ grows without bound as one side shrinks to zero (\fig{rectangle}).
-If $\dim W=3$, the irreducible closure fills a whole component of the
-fixed-$U$ level, since a proper algebraic subset would have smaller
-dimension. Relabeling the masses carries a nonsquare rectangle into each
-such component~\cite{ours}. The orbit need never visit it.
+Rescale to $I=1$. Only squares minimize $U$. Every larger value occurs
+at a nonsquare rectangle, since $U$ grows without bound as one side
+shrinks to zero (\fig{rectangle}). At fixed $U$, each connected component
+of the regular noncollinear real shapes contains a relabeling of that
+rectangle~\cite[Sec.~2]{ours}. If $\dim W=3$, $W$ fills the complex
+component through a regular orbit point. This component is locally
+constant on the regular real level. Hence $W$ contains the rectangle
+in the same real component as that point.
 
-Along the orbit $I'=I''=\cdots=0$, polynomial equations in positions and
-velocities by \eqref{eq:newton}. Made homogeneous in the velocities with
-$2T=U$, the first ten have only zero velocity as a common solution at a
-nonsquare rectangle, even over~$\C$. Homogeneous solutions cannot escape
-to infinity, so eliminating velocities gives a polynomial in the lengths
-that vanishes on the orbit but not at the rectangle~\cite{code}. This
-contradicts the definition of $W$.
+In $I'=I''=\cdots=0$, we use \eqref{eq:newton} and clear distance
+denominators to obtain polynomials. We use $2T=U$ to make them
+homogeneous in the velocities. At the rectangle, the
+\projectfile{lean/Saari/EqualMassDimThree/RectElim.lean}{Lean proof}
+excludes every nonzero centered complex velocity through order ten.
+Since velocity directions form a projective space, the shapes admitting
+a solution direction form a closed set in each chart. Elimination gives
+a polynomial in the lengths that vanishes on the orbit and is nonzero
+at the rectangle~\cite{code}, contradicting the definition of $W$.
 
 \section{How a curve leads to a triangle}\label{sec:curve}
-A curve or surface can miss every nonsquare rectangle, so we need another
-required shape. Complete $W$ with its limit points, including points
-\emph{at infinity} where some lengths are unbounded. A function has a
-\emph{pole} where it becomes infinite. On the completed curve or
-normalized surface, a function without poles is constant, like a bounded
-entire function. Some length varies, so its reciprocal has a pole: the length vanishes
-somewhere. Each real
-$1/r_{ij}$ is positive and bounded by $U$, yet two complex terms may
-diverge with a finite sum, as $1/u$ and $1-1/u$ add to one when $u\to0$.
+A curve or surface can miss all nonsquare rectangles. We instead study
+limits of $W$, including points at infinity where lengths diverge.
+On the normalized projective closure a rational function without poles
+is constant. Some length varies, so its reciprocal must have a
+\emph{pole}, where the length vanishes.
+On the real orbit $1/r_{ij}$ is positive and bounded by $U$. Over $\C$,
+$1/u$ and $1-1/u$ each diverge as $u\to0$, yet their sum stays one.
 \input{figures/tangencies}
 
 \topic{Zero length at distinct points}
@@ -303,14 +300,13 @@ differently. Each group has just one divergent term, so cancellation can
 occur only across the groups (\fig{pairs}).
 
 \topic{Why pairs alone fail}
-Velocities matter too. After removing overall rotation, a generic shape
-allows only finitely many velocities consistent with constant
-inertia~\cite{ours}. We can then test Newton's equations near a zero
-along branches of the curve. The local equations rule out distance zeros
-at infinity and leave only pairs and triangles at finite points. They
-exclude, for example, two zero edges sharing a body~\cite{ours}. Suppose only
-pairs occur. Then no $C_j$ has a pole, so each is a constant, positive
-on the real orbit. Write $a_j,b_j$ for the lengths in group $j$ and
+After removing overall rotation, a generic shape on $W$ admits only
+finitely many velocities consistent with constant inertia~\cite{ours}.
+We can thus follow the motion on a finite cover of the curve. The local
+force equations exclude distance zeros at infinity. At finite points
+the only zero patterns are a disjoint pair and a triangle~\cite{ours}.
+If only disjoint pairs occur, no $C_j$ has a pole, so each is a positive
+constant. Write $a_j,b_j$ for the lengths in group $j$ and
 $\sigma_j=a_j+b_j$. Then $a_jb_j=\sigma_j/C_j$, and \eqref{eq:squares}
 becomes
 \begin{equation}
@@ -318,19 +314,21 @@ becomes
  \label{eq:quadric}
 \end{equation}
 The sum and product fix each pair up to order, and
-$(a_j-b_j)^2=\sigma_j(\sigma_j-4/C_j)$. The planar determinant makes
-$\prod_j(a_j-b_j)$ rational in the sums~\cite{ours}, so
-$\Delta=\prod_j\sigma_j(\sigma_j-4/C_j)$ is a square. On a curve,
-expansions at infinity make the $C_j$ equal and
-$\sigma_1+\sigma_2+\sigma_3$ constant~\cite{ours}. The sums then lie on
-a conic, where $\Delta$ has a simple zero. Squares have zeros of even
-order, so a triangle must occur.
+$(a_j-b_j)^2=\sigma_j(\sigma_j-4/C_j)$. The Gram determinant makes
+$\prod_j(a_j-b_j)$ rational in the sums~\cite{ours}. Thus
+$\Delta=\prod_j\sigma_j(\sigma_j-4/C_j)$ is a square in the field of the sums.
+Expansions at infinity force the $C_j$ to agree and $\sum_j\sigma_j$ to
+be constant. The sums then trace a conic. Positivity on the real arc
+implies that on the complex conic one factor has a simple zero where
+the other two are nonzero~\cite[Appendix~D.4]{ours}. A square has even
+order at every zero, so a triangle must occur.
 
 \topic{The leading terms of the triangle}
-Near the required triangle the three vanishing lengths have leading terms
-$\beta_e\tau$, where $\tau^2=t-t_*$ in complex time and $e$ runs over the
-three edges. Write $u_e=1/\beta_e$. The $1/\tau$ term in $U$ must vanish,
-so $u_1+u_2+u_3=0$. The local force equations also require
+Write $\tau^2=t-t_*$ in complex time. The three vanishing lengths start
+with $\beta_e\tau$. For $u_e=1/\beta_e$, the $1/\tau$ term in $U$ gives
+$u_1+u_2+u_3=0$.
+
+\noindent Newton's equations further restrict the leading coefficients~\cite[Appendix~C.3]{ours}.
 \[
  \frac{(u_1u_2+u_2u_3+u_3u_1)^3}{(u_1u_2u_3)^2}
  \ \in\ \{0,-8,-4+\sqrt{7},-4-\sqrt{7}\}.
@@ -340,44 +338,46 @@ polynomial calculations show the higher coefficients cannot satisfy all
 equations~\cite{ours,code}. This eliminates dimension one.
 
 \section{The surface case and the return to rotation}
-On a surface a length can vanish along a whole curve. After removing common
-poles from the velocity field, the motion can cross that curve
-(\emph{transverse}) or run along it (\emph{tangent}).
+On a surface, a length can vanish along an entire curve. We normalize the
+projective closure of $W$ in the field obtained by adjoining the reduced
+velocities. The map is finite, so each boundary curve maps to a curve~\cite[Sec.~4.6]{ours}.
 
-\topic{Why some partial sum must have a pole}
-Suppose no $C_j$ has a pole on the completed, normalized surface. As in
-Section~\ref{sec:curve}, the $C_j$ are positive constants and the sums
-satisfy \eqref{eq:quadric}. They still have dimension two, so they fill
-that quadric surface, where $\Delta$ must again be a square. Along
-$\sigma_1=0$ the first factor of $\Delta$ vanishes once and the others
-generically do not, which is impossible for a square.
+\topic{A partial sum must have a pole}
+Otherwise the $C_j$ are positive constants as in Section~\ref{sec:curve}.
+The sums $\sigma_j$ fix the lengths up to order, so their closure fills
+the quadric \eqref{eq:quadric}. There $\Delta$ must again be a square.
+Yet along $\sigma_1=0$ its first factor vanishes once and the other two
+are generically nonzero.
 
 \topic{The last possibilities}
-By the local analysis of Section~\ref{sec:curve}, a transverse crossing
-with a vanishing length at finite shape allows only the disjoint pair in
-\fig{pairs}B, so no $C_j$ has a pole there. The analysis at infinity also
-excludes a transverse crossing with a pole. A tangent boundary must
-therefore occur, with at least three lengths vanishing at finite shape.
-Since the boundary still traces a curve of shapes, few coordinates
-$z_i^\pm$ can coincide, and \eqref{eq:circular} leaves four patterns up
-to relabeling and swapping $z^+$ with $z^-$ (\fig{patterns}). For example,
-if $z_1^+=z_2^+$ and $z_2^+=z_3^+$, then $z_1^+=z_3^+$, closing a
-triangle. The path in C avoids this triangle by switching coordinates.
-The full proof rules out all four by comparing leading terms of
-acceleration and force, and treats unbounded lengths separately~\cite{ours}.
-This eliminates dimension two.
+Choose a curve where some $C_j$ has a pole. After removing common
+factors from the velocity field, the flow must be tangent to this curve.
+A transverse crossing at finite shape permits only two disjoint zeros
+(\fig{pairs}B), which give no pole of $C_j$. At infinity a transverse
+crossing permits no distance zero~\cite[Sec.~4.6]{ours}.
+
+If the curve lies at infinity, three or four lengths have maximal pole
+order. The full proof excludes both cases~\cite[Secs.~4.6--4.10]{ours}.
+At finite shape a single zero contradicts constant $U$, and two adjacent
+zeros alone are impossible~\cite[Sec.~4.5]{ours}. Thus at least three
+lengths vanish. Let $b_\pm$ count the distinct $z_i^\pm$. Centering, fixing $I$,
+and removing rotation leave at most $b_++b_--4$ dimensions. A curve
+requires $b_++b_-\ge5$. With at least three zero edges, \eqref{eq:circular} then
+leaves the four patterns in \fig{patterns} up to relabeling and
+exchange of $z^+$ and $z^-$. Comparing the leading terms of acceleration
+and force excludes all four~\cite[Secs.~4.11--4.17]{ours}.
 
 \topic{Rigid rotation}
-A zero-dimensional algebraic set is finite, so the continuous path $s(t)$
-is a single point. Fixed distances fix the labeled shape up to an isometry.
-Centering removes translation. Follow the angle $\theta(t)$ of one edge.
-Every other edge keeps its angle relative to this one by continuity and
-the fixed side lengths. Conservation of angular momentum $L=I\dot\theta$
-then gives the constant speed $\dot\theta=L/I$. The Lean~4 theorem
-\projectfile{lean/Saari/EqualMassTheorem.lean}{\texttt{Saari.saari\_planar\_four\_equal\_mass}}
-proves the dimension bound and all three exclusions, with no unfinished
-steps or added axioms. The statement map lists where its route differs
-from the written proof~\cite{code}.
+A zero-dimensional $V$ is finite, so $s(t)$ is constant by continuity.
+Fixed distances fix the labeled shape up to isometry. Centering removes
+translation. Let $\theta$ be the angle of one edge. By continuity all
+other edges keep their angles relative to it. Conservation of angular
+momentum gives $\dot\theta=L/I$, a constant. Since $I\dot\theta^2=2T=U>0$,
+the rotation rate is nonzero.
+
+The Lean~4 \projectfile{lean/Saari/EqualMassTheorem.lean}{proof of the theorem}
+combines the dimension bound and all three exclusions without added axioms
+or unfinished steps. The statement map compares the two proofs~\cite{code}.
 
 \begingroup
 \footnotesize
@@ -389,8 +389,10 @@ from the written proof~\cite{code}.
 \bibitem{moeckel} R. Moeckel. \href{https://www.aimsciences.org/article/doi/10.3934/dcdss.2008.1.631}{A proof of Saari's conjecture for the three-body problem in $\R^d$}. \emph{DCDS-S} 1, 631--646, 2008.
 \bibitem{mit} I. Doron-Arad and E. Mossel. The three-body problem is computationally hard. \href{https://arxiv.org/abs/2612.22767}{arXiv:2612.22767}, 2026.
 \bibitem{ours} A. Mitra and P. M. Cao. Saari's conjecture for four equal masses in the plane. \href{https://arxiv.org/abs/2612.01111}{arXiv:2612.01111}, 2026.
-\bibitem{code} A. Mitra and P. M. Cao. \href{https://github.com/am610/SAARI/tree/\commit}{Lean 4 proof and computational certificates},
-\projectfile{lean/STATEMENT_MAP.md}{statement map}, and \projref{animations}, 2026.
+\bibitem{code} A. Mitra and P. M. Cao. \href{https://github.com/am610/SAARI/tree/\commit}{Lean 4 proof and certificates},
+\projectfile{lean/STATEMENT_MAP.md}{statement map},
+\href{https://saariproject.web.illinois.edu/\#refuto}{verification records},
+and \projref{animations}, 2026.
 \end{thebibliography}
 \endgroup
 \end{document}
