@@ -17,7 +17,7 @@
 \title{\vspace{-1.5em}Saari's conjecture for four bodies:\\[2pt]
 \Large tracing and auditing an AI-assisted proof of a 56-year-old problem}
 \author{
-Ayan Mitra$^{1,2}$ and Phuong Cao$^{3}$\\[3pt]
+Ayan Mitra$^{1,2}$ and Phuong M. Cao$^{3}$\\[3pt]
 \small $^{1}$Center for AstroPhysical Surveys, National Center for Supercomputing Applications,
 Urbana, IL 61801, USA\\
 \small $^{2}$Department of Astronomy, University of Illinois at Urbana-Champaign,
@@ -34,8 +34,7 @@ Urbana-Champaign, Urbana, IL 61801, USA\\
 
 % ---------------------------------------------------------------------
 % AUTHOR CHECKS (search for "CHECK" in this file):
-%  1. The 65-test count: the public repository has 61 `def test_`
-%     functions in verification/test_*.py.
+%  1. The test count is 61, from a full run on December 24, 2026.
 %  2. The four commit hashes in Methods are not in the public history.
 %  3. The Navier--Stokes reference could not be verified by the editor
 %     of this condensed version.
@@ -54,8 +53,8 @@ than 14,000 lines, so we ask what evidence supports it. We trace three
 episodes. An AI agent replaced a stalled algebraic computation with a
 geometric argument. Symbolic calculations were rebuilt as exact certificates
 that anyone can replay. Reviews by other AI models made explicit the
-hypotheses linking one lemma to the next, which computation cannot check. A Lean~4 formalization verifies the
-mechanical foundations and selected steps, and the analytic core still
+hypotheses linking one lemma to the next, which computation cannot check. A Lean~4 formalization now
+proves the equal-mass theorem in full, and the written argument still
 awaits assessment by human experts. The record shows which parts of an
 AI-assisted proof can be checked mechanically today and which cannot.
 \end{abstract}
@@ -88,8 +87,8 @@ Newtonian motion of four equal masses with constant moment of inertia is a
 relative equilibrium.}
 \smallskip
 
-\noindent The mathematical article\citep{mitra2026} gives the proof and
-also treats unequal masses. Here we restrict attention to equal masses and
+\noindent The mathematical article\citep{mitra2026} gives the proof. A separate manuscript in the project repository
+proposes an extension to unequal masses. Here we restrict attention to equal masses and
 to how the proposed proof was made inspectable.
 
 \subsection*{The proof in outline}
@@ -151,18 +150,17 @@ checking the test requires.
 \node[chk] at (0,-2.2)
   {\textbf{Checked by:} Lean~4 kernel, in full};
 \node[chk] at (4.0,-2.2)
-  {\textbf{Checked by:} exact replayable resultant certificates};
+  {\textbf{Checked by:} exact replayable resultant certificates; Lean~4 kernel};
 \node[chk] at (8.0,-2.2)
-  {\textbf{Checked by:} written analytic proof and model review};
+  {\textbf{Checked by:} written analytic proof and model review; Lean~4 kernel};
 \node[chk] at (12.0,-2.2)
-  {\textbf{Checked by:} exact rectangle and interval certificates};
+  {\textbf{Checked by:} exact rectangle and interval certificates; Lean~4 kernel};
 \end{tikzpicture}
 \caption{\textbf{Structure of the proposed proof and of its evidence.}
 A changing shape would trace an algebraic set of dimension one, two or
 three. Each is excluded by a different mechanism (upper boxes), and each
-mechanism rests mainly on a different kind of check (lower boxes). Every
-positive-dimensional case also contains analytic steps that so far only
-the written proof and AI review support.}
+mechanism rests mainly on a different kind of check (lower boxes). The Lean~4 formalization now proves all three exclusions. Human expert
+review of the written analytic steps is pending.}
 \label{fig:map}
 \end{figure}
 
@@ -252,7 +250,7 @@ Layer of evidence & What it establishes & What it leaves open \\
 \midrule
 Exact replay &
 The stated polynomial identities, degrees, divisions and coprimality hold
-(65 tests and the rectangle, interval and triangular certificates). & % CHECK 1
+(61 tests and the rectangle, interval and triangular certificates). & % CHECK 1
 Whether these are the right identities for the case at hand. \\
 Hypothesis checks &
 Boundary factors, degree preservation and non-vanishing conditions tie
@@ -312,8 +310,10 @@ OpenAI Codex contributed mathematical reductions, local force arguments,
 exact verification code and drafting. Claude Code supplied a three-pass
 review of the equal-mass proof. Gemini supplied the later review that
 identified four local issues. Google Antigravity performed the end-to-end
-audit, reconstructed the modular resultant checks and wrote the Lean~4
-formalization. OpenAI Codex also assisted in drafting this account. The
+audit, reconstructed the modular resultant checks and wrote the first version of
+the Lean~4 formalization. Anthropic Claude Fable~5.2 completed the
+four-equal-mass proof in Lean. Google DeepMind's LEAP framework
+(\href{https://arxiv.org/abs/2606.03303}{arXiv: 2606.03303}) was used to build the interactive proof graph. OpenAI Codex also assisted in drafting this account. The
 reported numerical facts come from archived replays. The authors are
 responsible for the account and its references.
 
@@ -323,10 +323,14 @@ formalization are available at \url{https://github.com/am610/SAARI}. A
 versioned archive with a persistent identifier will be deposited on
 acceptance.
 
+{\footnotesize
+\paragraph{Acknowledgements.}
+This work was supported in part by Google Gemini for Science (Google AI), Google TPU Awards, a National Science Foundation (NSF) ACCESS allocation, the Delta (NSF award OAC 2005572) and DeltaAI (NSF award OAC 2320345) advanced computing and data resources supported by the NSF and the State of Illinois, and Lumen and the Illinois Computes Research Notebooks (ICRN) at the National Center for Supercomputing Applications (NCSA), University of Illinois Urbana-Champaign. Any opinions, findings, and conclusions or recommendations expressed in this material are those of the authors and do not necessarily reflect the views of the sponsors or the U.S. government.\par}
+
 \begingroup
-\small
+\footnotesize
 \begin{thebibliography}{9}
-\setlength{\itemsep}{1pt}
+\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
 \bibitem{saari1970}
 Saari, D. G. On bounded solutions of the $n$-body problem.
 In \textit{Periodic Orbits, Stability and Resonances}, 76--81 (1970).
@@ -348,7 +352,7 @@ OpenAI. \textit{Finite time blowup for Navier--Stokes} (2026).
 \href{https://cdn.openai.com/pdf/32d9f210-8b73-45e0-91bc-82a30aef8a9a/navier-stokes.pdf}{Research manuscript}.
 
 \bibitem{mitra2026}
-Mitra, A. Saari's conjecture for four bodies in the plane. Preprint at
+Mitra, A. \& Cao, P. M. Saari's conjecture for four equal masses in the plane. Preprint at
 \href{https://arxiv.org/abs/2612.01111}{arXiv:2612.01111} (2026).
 \end{thebibliography}
 \endgroup

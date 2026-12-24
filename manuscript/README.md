@@ -23,6 +23,12 @@ latexmk -cd -pdf manuscript/equal_mass_planar.tex
 latexmk -cd -pdf manuscript/equal_mass_supplement.tex
 ```
 
+After editing `saari_equal_mass.tex`, regenerate its web version, `main.html`. This needs latexmk and pandoc.
+
+```sh
+python3 manuscript/build_html.py
+```
+
 For standalone use, run `latexmk -pdf` with the chosen filename inside this directory.
 
 The equal-mass proofs come from the audited research revision `0943aa7`. If you renumber sections in the supplement, rebuild it and refresh the article's external labels from the repository root.

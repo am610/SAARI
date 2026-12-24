@@ -348,7 +348,7 @@ python3 configuration_pilot.py --geometry circle --masses 1 2 3 4 --order 8 --ma
 python3 -m unittest -v test_dynamics test_rectangles test_parallelograms test_configurations test_exceptional_triangle test_slice
 ~~~
 
-The complete suite has 52 passing tests. It includes direct pair formulas, independent Cartesian Taylor series, exact conservation controls, complete velocity kernels, rejection of an invalid modular lift, retries after a bad prime, the exceptional mass transition, the completed exact CAS basis, symbolic mass specialization, and complete real frame coverage. The full 49 test run took 179 seconds while CAS jobs were active; the two added frame continuation controls and the ninth and tenth derivative specialization control also pass. Saved full row minors for the general shape examples were reconstructed and verified separately.
+The complete suite has 61 passing tests. It includes direct pair formulas, independent Cartesian Taylor series, exact conservation controls, complete velocity kernels, rejection of an invalid modular lift, retries after a bad prime, the exceptional mass transition, the completed exact CAS basis, symbolic mass specialization, and complete real frame coverage. The full 49 test run took 179 seconds while CAS jobs were active; the two added frame continuation controls and the ninth and tenth derivative specialization control also pass. Saved full row minors for the general shape examples were reconstructed and verified separately.
 
 ## Search inside the exceptional set
 

@@ -1400,9 +1400,9 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
 
     <dl class="affiliations">
       <dt>Ayan Mitra</dt>
-      <dd>Vera C. Rubin Observatory’s Legacy Survey of Space and Time (LSST), supported by the National Science Foundation (NSF) and the U.S. Department of Energy (DOE)</dd>
+      <dd>Center for AstroPhysical Surveys (CAPS), National Center for Supercomputing Applications (NCSA); Department of Astronomy, University of Illinois Urbana-Champaign; Vera C. Rubin Observatory’s Legacy Survey of Space and Time (LSST), supported by the National Science Foundation (NSF) and the U.S. Department of Energy (DOE)</dd>
       <dt>Phuong M. Cao</dt>
-      <dd>National Center for Supercomputing Applications (NCSA)</dd>
+      <dd>National Center for Supercomputing Applications (NCSA); Coordinated Science Laboratory, University of Illinois Urbana-Champaign</dd>
     </dl>
 
   <div class="nsf-hero-banner">
@@ -1572,7 +1572,7 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
 
 <h2 id="proof">Stratifying the six distances by dimension</h2>
 
-<p>The proof maps each collision-free constant-inertia trajectory into six-dimensional complex squared-distance space <b>C</b><sup>6</sup> and studies its <b>Zariski closure</b> <i>Z</i> (the smallest complex algebraic variety containing the path). Polynomial-jet rank bounds up to order 59 restrict the complex dimension <i>d</i> of <i>Z</i> to three, two, one, or zero. Eliminating dimensions three, two, and one forces <i>d</i>&nbsp;=&nbsp;0, where the six mutual distances freeze.</p>
+<p>The proof maps each collision-free constant-inertia trajectory into six-dimensional complex squared-distance space <b>C</b><sup>6</sup> and studies its <b>Zariski closure</b> <i>Z</i> (the smallest complex algebraic variety containing the path). Constant inertia, constant potential and the planar Gram identity restrict the complex dimension <i>d</i> of <i>Z</i> to three, two, one, or zero. Inertia derivatives through order 59 then leave finitely many velocities over a generic shape. Eliminating dimensions three, two, and one forces <i>d</i>&nbsp;=&nbsp;0, where the six mutual distances freeze.</p>
 
 <p>For equal masses, Lean checks all three exclusions. The table summarizes the broader manuscript’s approach to arbitrary positive masses, including the steps that rely on separate symbolic and interval calculations.</p>
 
@@ -1596,12 +1596,12 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
       <tr>
         <td><code>d = 2</code></td>
         <td>Surfaces (double cover)</td>
-        <td>Symplectic isotropy and connectedness on a 14-vertex circular double cover force equal masses, where double-pair boundary series fail.</td>
+        <td>A closed momentum form and a comparison of orders along the boundary divisor force equal masses, where double-pair boundary series fail. Connectedness on a 14-vertex circular double cover gives a second proof.</td>
         <td class="cell-muted">Excluded</td>
       </tr>
       <tr>
         <td><code>d = 1</code></td>
-        <td>Curves (~75% of manuscript)</td>
+        <td>Curves (~73% of manuscript)</td>
         <td>Ruled out across mass-symmetry chambers via Newton–Puiseux boundary series, 32 Singular Gröbner scripts, and 160-bit FLINT Arb enclosures.</td>
         <td class="cell-muted">Excluded</td>
       </tr>
@@ -1649,7 +1649,7 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
 
 <h2 id="spine">Deductive spine and verification architecture</h2>
 
-<p>Constructing and auditing the proof produced 744 linked manuscript sections and computational verifiers joined by 1,226 explicit dependency edges, paired with a 157,559-line formalization in the Lean&nbsp;4 theorem prover <a class="cite-ref" href="#ref-17">[17]</a> that proves the four-equal-mass theorem in full. To create the proof directed acyclic graph (DAG), <a href="https://ayanmitra.com/" target="_blank" rel="noopener">Mitra</a> and <a href="https://pcao3.web.engr.illinois.edu/" target="_blank" rel="noopener">Cao</a> used LEAP from Google and Google DeepMind (“LEAP: Supercharging LLMs for Formal Mathematics with Agentic Frameworks”) <a class="cite-ref" href="#ref-18">[18]</a>. LEAP turns a mathematical derivation into a Lean proof that the kernel checks. Proposed lemmas, failed attempts, and repairs remain in a proof DAG that researchers can inspect, resume, and steer <a class="cite-ref" href="#ref-18">[18]</a>. The diagram below lets readers inspect each Lean&nbsp;4 theorem statement and its manuscript source.</p>
+<p>Constructing and auditing the proof produced 744 linked manuscript sections, paragraphs and computational verifiers joined by 1,226 explicit dependency edges, paired with a 157,559-line formalization in the Lean&nbsp;4 theorem prover <a class="cite-ref" href="#ref-17">[17]</a> that proves the four-equal-mass theorem in full. To create the proof directed acyclic graph (DAG), <a href="https://ayanmitra.com/" target="_blank" rel="noopener">Mitra</a> and <a href="https://pcao3.web.engr.illinois.edu/" target="_blank" rel="noopener">Cao</a> used LEAP from Google and Google DeepMind (“LEAP: Supercharging LLMs for Formal Mathematics with Agentic Frameworks”) <a class="cite-ref" href="#ref-18">[18]</a>. LEAP turns a mathematical derivation into a Lean proof that the kernel checks. Proposed lemmas, failed attempts, and repairs remain in a proof DAG that researchers can inspect, resume, and steer <a class="cite-ref" href="#ref-18">[18]</a>. The diagram below lets readers inspect each Lean&nbsp;4 theorem statement and its manuscript source.</p>
 
 <figure class="noprint">
   <iframe class="dag-embed" src="proof-outline.html?view=dag&amp;embed=1&amp;theme=light" title="Interactive 8-pillar proof DAG, hierarchical outline, and Lean 4 statement inspector"></iframe>
@@ -1661,7 +1661,7 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
 
 <figure class="noprint" id="verification-map">
   <iframe class="map-embed" src="animations/saari_dependency_graph.html?v=compact-controls" title="Interactive map of manuscript sections and verification checks"></iframe>
-  <figcaption><b>Manuscript and verification dependency map (744 nodes, 1,226 edges).</b> Links the 73-section spine, 144 symbolic and ball-arithmetic verifiers, and 311 pruned search branches. Drag to pan, scroll to zoom, hover a node to see the manuscript lines or the verification script behind it. <a href="animations/saari_dependency_graph.html?v=compact-controls">Open full screen ↗</a></figcaption>
+  <figcaption><b>Manuscript and verification dependency map (744 nodes, 1,226 edges).</b> Links the 73-node spine (21 sections and 52 paragraphs), 144 symbolic and ball-arithmetic verifiers, and 311 pruned search branches. Drag to pan, scroll to zoom, hover a node to see the manuscript lines or the verification script behind it. <a href="animations/saari_dependency_graph.html?v=compact-controls">Open full screen ↗</a></figcaption>
 </figure>
 
 <h2 id="verification-workflow">How the proof was checked</h2>
@@ -1691,7 +1691,7 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
 
 <div class="verification-note">
   <p><em>Note on verification.</em> <a href="https://ayanmitra.com/" target="_blank" rel="noopener">Mitra</a> and <a href="https://pcao3.web.engr.illinois.edu/" target="_blank" rel="noopener">Cao</a> give the proof for four equal masses in a preprint on arXiv (<a href="https://arxiv.org/abs/2612.01111">arXiv:2612.01111</a>) <a class="cite-ref" href="#ref-1">[1]</a>, also posted on Hexagon Math (<a href="https://hexagonmath.org/2612.00496v2" target="_blank" rel="noopener">2612.00496v2</a>) <a class="cite-ref" href="#ref-2">[2]</a>. The proposed proof for all positive masses is the <a href="https://github.com/am610/SAARI/blob/main/manuscript/main.tex" target="_blank" rel="noopener">full manuscript</a> (<code>manuscript/main.tex</code>, 32,154 lines) in the project repository; it has not been peer-reviewed.</p>
-  <p>The Lean&nbsp;4.35.0 library <a class="cite-ref" href="#ref-17">[17]</a> (157,559 lines in 327 modules) proves Saari’s conjecture for four equal masses in the plane with no hypothesis (<code>Saari.saari_planar_four_equal_mass</code>). Its sources contain no <code>sorry</code>, <code>admit</code>, <code>native_decide</code>, or <code>axiom</code>; the theorem depends only on <code>propext</code>, <code>Classical.choice</code>, and <code>Quot.sound</code>. A full build of all 327 modules passes with no Lean warnings, and an axiom audit of 90 theorems passes; the proof has been checked by the Lean kernel only, and no independent proof checker was run.</p>
+  <p>The Lean&nbsp;4.35.0 library <a class="cite-ref" href="#ref-17">[17]</a> (157,559 lines in 327 modules) proves Saari’s conjecture for four equal masses in the plane with no hypothesis (<code>Saari.saari_planar_four_equal_mass</code>). Its sources contain no <code>sorry</code>, <code>admit</code>, <code>native_decide</code>, or <code>axiom</code>; the theorem depends only on <code>propext</code>, <code>Classical.choice</code>, and <code>Quot.sound</code>. A full build of all 327 modules passes with no Lean warnings, and an axiom audit of 90 theorems passes; the proof has been checked by the Lean kernel only. The <code>leanchecker-paranoid</code> replay of two modules <a href="#refuto">described below</a> uses the same kernel, and no independent proof checker was run.</p>
   <p>The Lean&nbsp;4 library also proves unconditionally the Euclidean-to-complex reduction, similarity and body-permutation scaling, virial and Sundman bounds, weighted Jensen bounds, <i>K</i>&nbsp;=&nbsp;<i>I U</i><sup>2</sup>&nbsp;&ge;&nbsp;54, and global <b>R</b> gluing. Its kernel also checks Hilbert Nullstellensatz <i>d</i>&nbsp;&le;&nbsp;0 rigidity, global collinear rigidity for <i>n</i>&nbsp;&ge;&nbsp;2, square trajectory rigidity, the 14-vertex <i>d</i>&nbsp;=&nbsp;2 mass-equality and crossing-mechanics theorems, the five-stratum positive-mass classification and <i>d</i>&nbsp;=&nbsp;1 <i>r</i><sub>4</sub> sign contradiction, the 17-variable polynomial jet flow, and the uniform cutoff reduction.</p>
   <p>For unequal masses, the remaining positive-dimension complex algebraic-geometric and 160-bit FLINT Arb eliminations appear as explicit Lean&nbsp;4 hypotheses (<code>FourBodyPositiveDimClosure</code>, <code>StratifiedFourBodyPositiveDimClosure</code>, and <code>FourBodyJetClosure</code>), backed by <code>manuscript/main.tex</code> and 144 replayable verification scripts.</p>
   <details class="verify-details noprint" id="verify">
@@ -1705,7 +1705,7 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
           <a class="verify-mini-link" href="verify-prompt.html">Full Guide →</a>
         </div>
       </div>
-      <pre class="verify-pre" id="inline-verify-prompt">You are an independent, skeptical mathematical and formal-verification referee auditing the proposed planar four-body Saari conjecture proof (arXiv:2612.01111). Do not trust README claims or comments; verify each claim directly from source code, compiler output, and mathematical definitions.
+      <pre class="verify-pre" id="inline-verify-prompt">You are an independent, skeptical mathematical and formal-verification referee auditing the proposed planar four-body Saari conjecture proof (`manuscript/main.tex` in the repository; the preprint arXiv:2612.01111 covers four equal masses only). Do not trust README claims or comments; verify each claim directly from source code, compiler output, and mathematical definitions.
 
 1. Clone and inspect the repository:
    git clone https://github.com/am610/SAARI.git
@@ -1714,7 +1714,7 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
 2. Audit the Lean 4 formalization (lean/, Lean v4.35.0, Mathlib v4.35.0):
    - Read `lean/README.md` ("Resource requirements") before building: a full build takes about 7.4 hours of CPU time in total (about 2 hours wall-clock on 8 cores of a dual Xeon E5-2660 v4 with 125 GB RAM; about 7 to 8 hours on a single core), up to 18 GiB of resident memory for the heaviest module, and a 60 GB address-space allowance for seven modules; on a machine with less than 64 GB of RAM build the heavy modules one at a time. Then run `make lean-cache &amp;&amp; make lean-verify` (install elan first if `lake` is missing). If the machine cannot run the full build, run `make lean-light` and `make lean-sorry-check`, and state in the report exactly which modules were built.
    - Confirm that the 327 Lean modules (`Saari.lean` and every file below `Saari/`, 157,559 lines; `Saari/Audit.lean` and `Saari/AuditLight.lean` are not counted) compile with no errors and contain no `sorry`, `admit`, `native_decide`, or `axiom` declaration, and that `#print axioms` on `Saari.saari_planar_four_equal_mass` and on the other theorems listed in `lean/Saari/Audit.lean` reports only `{propext, Classical.choice, Quot.sound}`. The build should produce no Lean warnings (the only `warning:` lines are Lake advisories about Mathlib imports); record any Lean warning you see.
-   - Check that `Saari.saari_planar_four_equal_mass : SaariPlanarFourEqualMass` (`lean/Saari/EqualMassTheorem.lean`), Saari's conjecture for four equal masses in the plane, is proved with no hypothesis structure as an argument, and compare the paper `saari_equal_mass.tex` with the Lean declarations row by row using `lean/STATEMENT_MAP.md`. Note that the proof is checked by the Lean kernel only (no independent proof checker was run).
+   - Check that `Saari.saari_planar_four_equal_mass : SaariPlanarFourEqualMass` (`lean/Saari/EqualMassTheorem.lean`), Saari's conjecture for four equal masses in the plane, is proved with no hypothesis structure as an argument, and compare the paper `saari_equal_mass.tex` with the Lean declarations row by row using `lean/STATEMENT_MAP.md`. Note that the proof is checked by the Lean kernel only (`leanchecker-paranoid` replayed two top-level modules with the same kernel; no independent proof checker was run).
    - Read `lean/Saari/Definitions.lean` and `lean/Saari/Spine.lean` line by line. Check whether `SaariPlanarFourEqualMass`, `IsNewtonianSolution`, `HasConstantMomentOfInertia`, `IsRelativeEquilibrium`, their global-time variants `IsNewtonianSolutionGlobal`, `HasConstantMomentOfInertiaGlobal`, `IsRelativeEquilibriumGlobal`, and `SaariUniformJetCutoffFourBody` faithfully encode the genuine Newtonian planar N-body equations without vacuous hypotheses, degenerate mass constraints, or hidden tautologies.
    - For arbitrary positive masses the Lean theorems are reductions that take a hypothesis structure as an argument. Inspect `FourBodyPositiveDimClosure`, `StratifiedFourBodyPositiveDimClosure`, and `FourBodyJetClosure` in `lean/Saari/Spine.lean` and list the exact mathematical statements that remain outside the Lean 4 kernel.
 
@@ -1905,7 +1905,7 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
   <li id="ref-11"><span class="rnum">[11]</span><span>Q. Zhou, “Equilibrium finiteness and Saari’s conjecture for the planar circular restricted <i>N</i>-body problem,” <i>arXiv preprint</i>, Nov. 2026, <a href="https://arxiv.org/abs/2611.33570" target="_blank" rel="noopener">arXiv:2611.33570</a>.</span></li>
   <li id="ref-12"><span class="rnum">[12]</span><span>S. Smale, “Mathematical problems for the next century,” <i>Math. Intelligencer</i>, vol. 20, no. 2, pp. 7–15, 1998, doi: <a href="https://doi.org/10.1007/BF03025291" target="_blank" rel="noopener">10.1007/BF03025291</a>.</span></li>
   <li id="ref-13"><span class="rnum">[13]</span><span>M. Hampton and R. Moeckel, “Finiteness of relative equilibria of the four-body problem,” <i>Invent. Math.</i>, vol. 163, no. 2, pp. 289–312, Feb. 2006, doi: <a href="https://doi.org/10.1007/s00222-005-0461-0" target="_blank" rel="noopener">10.1007/s00222-005-0461-0</a>.</span></li>
-  <li id="ref-14"><span class="rnum">[14]</span><span>J. K. Lawson and C. Stoica, “Constant locked inertia tensor trajectories for simple mechanical systems with symmetry,” <i>J. Geom. Phys.</i>, vol. 57, no. 4, pp. 1247–1258, Mar. 2007, doi: <a href="https://doi.org/10.1016/j.geomphys.2006.12.007" target="_blank" rel="noopener">10.1016/j.geomphys.2006.12.007</a>.</span></li>
+  <li id="ref-14"><span class="rnum">[14]</span><span>J. K. Lawson and C. Stoica, “Constant locked inertia tensor trajectories for simple mechanical systems with symmetry,” <i>J. Geom. Phys.</i>, vol. 57, no. 4, pp. 1247–1258, Mar. 2007, doi: <a href="https://doi.org/10.1016/j.geomphys.2006.10.003" target="_blank" rel="noopener">10.1016/j.geomphys.2006.10.003</a>.</span></li>
   <li id="ref-15"><span class="rnum">[15]</span><span>J. Xue, “Non-collision singularities in a planar 4-body problem,” <i>Acta Math.</i>, vol. 224, no. 2, pp. 253–388, 2020, doi: <a href="https://doi.org/10.4310/ACTA.2020.v224.n2.a2" target="_blank" rel="noopener">10.4310/ACTA.2020.v224.n2.a2</a>.</span></li>
   <li id="ref-16"><span class="rnum">[16]</span><span>G. Binyamini, “Multiplicity estimates: A Morse-theoretic approach,” <i>Duke Math. J.</i>, vol. 165, no. 1, pp. 95–128, Jan. 2016, doi: <a href="https://doi.org/10.1215/00127094-3165220" target="_blank" rel="noopener">10.1215/00127094-3165220</a>.</span></li>
   <li id="ref-17"><span class="rnum">[17]</span><span>L. de Moura and S. Ullrich, “The Lean 4 theorem prover and programming language,” in <i>Automated Deduction – CADE 28</i>, A. Platzer and G. Sutcliffe, Eds., Lecture Notes in Computer Science, vol. 12699. Cham, Switzerland: Springer, 2021, pp. 625–635, doi: <a href="https://doi.org/10.1007/978-3-030-79876-5_37" target="_blank" rel="noopener">10.1007/978-3-030-79876-5_37</a>.</span></li>
@@ -1948,7 +1948,7 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
 <div class="nsf-footer-meta">
   <ul>
     <li><strong>Publication date:</strong> <time datetime="2026-12-01">December 2026</time></li>
-    <li><strong>Last updated:</strong> <time datetime="2026-12-18">December 18, 2026</time></li>
+    <li><strong>Last updated:</strong> <time datetime="2026-12-24">December 24, 2026</time></li>
     <li><strong>Preprints:</strong> <a href="https://arxiv.org/abs/2612.01111">arXiv:2612.01111</a> &middot; <a href="https://hexagonmath.org/2612.00496v2" target="_blank" rel="noopener">Hexagon Math (2612.00496v2)</a></li>
   </ul>
 </div>

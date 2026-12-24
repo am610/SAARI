@@ -10,9 +10,9 @@
 | **Mass regimes covered** | **All positive masses** ($m_1, m_2, m_3, m_4 > 0$) | All 5 symmetry strata: `[4]`, `[2+2]`, `[3+1]`, `[2+1+1]`, `[1+1+1+1]` |
 | **Single-instant derivative cutoff** | **$14 \le N_* \le 2^{18}\cdot 81^{17}$** | Lower bound certified by 160-bit `flint.arb` Krawczyk witness (`inertia_jet_witness.py`) |
 | **Equal-mass false-lead order** | **7 zero derivatives** ($I^{(8)}(0) > 0$) | Certified in `central_triangle_reversing_certificate.json` and animated in 1080p |
-| **Open-source verifier scripts** | **112 scripts** (`20,187` lines of code) | SymPy, FLINT/Arb (160–1,024 bit), Singular (`61/61` unit tests across `10` test suites) |
+| **Open-source verifier scripts** | **112 scripts** (`20,202` lines of code) | SymPy, FLINT/Arb (160–1,024 bit), Singular (`61/61` unit tests across `10` test suites) |
 | **Largest exact resultant degree** | **Degree `3,412`** over $\mathbb{Q}[A]/(P)$ (`deg 12`) | Reconstructed across `123` split primes (`7,258` CRT bits) + mod-`113` cross-check |
-| **Proof dependency graph** | **`744` nodes · `73` spine sections · `1,226` edges** | Extracted automatically via `animations/extract_proof_graph.py` |
+| **Proof dependency graph** | **`744` nodes · `73` spine nodes · `1,226` edges** | Extracted automatically via `animations/extract_proof_graph.py` |
 | **Lean 4 formalization** | **`157,559` lines · `327` modules · `0 sorry` · `0` custom axioms** | `leanprover/lean4:v4.35.0` + Mathlib `v4.35.0` (`lean/`); proves the four-equal-mass theorem with no hypothesis |
 
 ---
@@ -66,6 +66,6 @@ Yes, in three ways:
 
 ## Essential Fact-Checking Guardrails (Please Include in Coverage)
 
-1. **Spatial & $N \ge 5$ Scope:** This proof settles the **planar ($\mathbb{R}^2$) four-body** problem for all positive masses. The three-dimensional spatial ($\mathbb{R}^3$) four-body constant-scalar-inertia conjecture and the general $N \ge 5$ positive-mass conjecture remain open.
+1. **Spatial & $N \ge 5$ Scope:** The equal-mass **planar ($\mathbb{R}^2$) four-body** case is proved in Lean 4. The proof for all positive masses is proposed. The three-dimensional spatial ($\mathbb{R}^3$) four-body constant-scalar-inertia conjecture and the general $N \ge 5$ positive-mass conjecture remain open.
 2. **Peer-Review Status:** Released as an **open-source working preprint** with complete reproducible code certificates; independent human mathematical peer review by a journal is pending.
 3. **Exact Lean 4 Boundary:** Lean 4 (`157,559` lines, `0 sorry`) **unconditionally** proves Saari's conjecture for four equal masses in the plane (`Saari.saari_planar_four_equal_mass`, checked by the Lean kernel only), together with the $\mathbb{R}^2 \leftrightarrow \mathbb{C}$ equivalence, conservation laws, $J = K$ rigidity, $K = I U^2 \ge 54$, arbitrary-$n$ $d = 0$ mutual-distance rigidity, and selected $d = 1, 2, 3$ algebraic/symplectic lemmas, while for arbitrary positive masses `Saari/Spine.lean` proves a **conditional** top-level reduction modulo explicit structures (`FourBodyPositiveDimClosure` and `StratifiedFourBodyPositiveDimClosure`) representing the remaining positive-dimension complex-analytic and computer-algebra exclusions proved in the prose manuscript and Python/Singular/Arb verifiers.

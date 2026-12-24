@@ -39,7 +39,8 @@ vanish to the same order $(m+1)/2$ in $z$, so $m$ is
 odd. With unit masses, if $\beta$ is the first length
 coefficient in $\sqrt{t-t_*}$, constancy of potential
 gives leading coefficients $\beta,-\beta$ for the pair.
-The second length coefficients recorded above give
+The second length coefficients in
+Section~\supportref{sec:simple-finite-zeros} give
 \[
  \lim\left(\frac1{r_e}+\frac1{r_f}\right)
      =-\frac{16}{3\beta^4}.
@@ -199,7 +200,17 @@ divisor forced at every physical conserved pair.
 
 \subsection{Continuation of divided coefficients.}
 \label{sec:d2-coefficient-continuation}
-In a tangential flow box take $D=\partial_\xi$ and $D(z)=0$.
+Near a generic point of a tangential divisor, choose local
+coordinates $(z,w)$ with $D(z)=0$ and $X=z^{-m}D$ for the
+physical-time field $X$. Here $D=a(z,w)\partial_w$ with
+$a$ nonvanishing. Keeping $z$ fixed, set
+\[
+ \xi(z,w)=\int_0^w\frac{ds}{a(z,s)}.
+\]
+The map $(z,w)\mapsto(z,\xi)$ is holomorphically invertible
+since $\partial_w\xi=1/a$. It gives $D=\partial_\xi$ and
+$X=z^{-m}\partial_\xi$ exactly, so taking $D$ derivatives
+preserves the coefficient expansion at every order in $z$.
 Let $q=\sum_{j\ge0}z^j q_j(\xi)$ be the vector of position
 components after division by their known powers of $z$.
 Suppose the equations through order $N$ have the form
@@ -523,6 +534,9 @@ write the large components of $q_2-q_1$ and $q_3-q_1$ as $h,k$
 at the divisor. Their small components have order $2n$,
 where the signed lengths have common order $n$ and opposite
 leading coefficients. Put $\delta=2m-3n$ as before.
+Again $m>0$: a holomorphic $X$ would give bounded inertial
+accelerations, while the force of edge $12$ on body two
+diverges in its large component.
 
 The force from the other vanishing edge appears in the small
 component equation at order $\delta$ after multiplying the
@@ -804,13 +818,15 @@ two-zero pattern still capable of giving a pole of $C_j$
 is adjacent, and the adjacent tangential exclusion above
 rules it out. Thus at least three distances vanish. At
 infinite shape at least two distances have maximal pole
-order by inertia, and at least two others vanish by potential. In the case
+order by inertia. The pole of $C_j$ gives a zero in its pair,
+and potential then gives a zero outside that pair. In the case
 of two maximal poles, only their two coordinates survive
 in the projective distance image. Their ratio must be
 $\pm\mathrm i$ by the leading inertia equation. This gives
 a finite set of projective distance images, incompatible
-with a divisor of the finite model. Thus there are three
-or four maximal poles. With four, the two zeros must be
+with a divisor of the finite model. Thus there are at least
+three maximal poles, and at most four since two lengths vanish.
+With four, the two zeros must be
 adjacent by the partial-potential selection.
 
 \subsection{Four maximal poles with complementary zeros.}
@@ -1083,7 +1099,8 @@ with four maximal poles.
 \subsection{The critical fast system at a star of poles.}
 \label{sec:d2-tangent-star}
 The remaining infinite tangential case has three maximal
-pole lengths of order $n$. Their support is a star by the
+pole lengths of order $n$ and at least two vanishing lengths,
+by Section~\ref{sec:d2-forced-tangency}. Their support is a star by the
 leading Gram and inertia equations in
 Section~\supportref{sec:three-maximal-poles}. Its opposite triangle has
 three zeros of a common order $s$. On a divisor with a curve

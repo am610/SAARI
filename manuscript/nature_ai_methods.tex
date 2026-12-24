@@ -13,9 +13,13 @@
 Ayan Mitra\\[4pt]
 \small Center for AstroPhysical Surveys, National Center for Supercomputing Applications,\\
 \small Urbana, IL 61801, USA\\
-\small Department of Astronomy, University of Illinois at Urbana-Champaign,\\
-\small Urbana, IL 61801, USA\\[3pt]
-\small Correspondence: \texttt{ayan@illinois.edu}
+\small Department of Astronomy, University of Illinois Urbana-Champaign,\\
+\small Urbana, IL 61801, USA\\[10pt]
+Phuong M. Cao\\[4pt]
+\small National Center for Supercomputing Applications,\\
+\small Coordinated Science Laboratory,\\
+\small University of Illinois Urbana-Champaign, Urbana, IL 61801, USA\\[3pt]
+\small Correspondence: \texttt{ayan@illinois.edu}, \texttt{pcao3@illinois.edu}
 }
 \date{Presubmission draft}
 
@@ -169,7 +173,7 @@ Geometric reassessment & The boundary selection supplies a case split at every
 physical conserved pair covered by the equal-mass surface argument. \\
 Exact reconstruction & Characteristic-zero height bounds, split-prime CRT, boundary
 divisions and degree-preserving coprimality checks for triangular exclusions. \\
-Recorded replay & 65 tests plus the global rectangle, interval-Hessian and exact
+Recorded replay & 61 tests plus the global rectangle, interval-Hessian and exact
 triangular calculations passed in the integrated repository replay. \\
 Model criticism & The revisions address locality, holomorphic continuation,
 an affine degree bound and the hypotheses used in finite collision cases. \\
@@ -200,8 +204,7 @@ and \texttt{4b28e35} and \texttt{0943aa7} the model review and ensuing
 clarifications. The arithmetic replay used Python 3.12, SymPy 1.14,
 python-flint 0.9.0, NumPy 1.26.4 and Singular 4.4.1, and the formal
 verification used Lean 4 (\texttt{v4.35.0}) with Mathlib
-(\texttt{v4.35.0}). The 65 tests and
-extended replay were recorded in Slurm job 61984886 and re-verified
+(\texttt{v4.35.0}). The tests and extended replay were recorded in Slurm job 61984886 and re-verified
 independently alongside the finite-triangle and Lean~4 checks.
 
 \paragraph{Use of AI.}
@@ -211,15 +214,20 @@ mathematical article. Claude Code supplied a three-pass review of the
 equal-mass proof, Gemini supplied a subsequent review identifying the
 four local issues summarized here, and Google Antigravity performed an
 independent end-to-end audit of both manuscripts, reconstructed the
-modular resultant checks, and authored the Lean~4 formalization suite.
+modular resultant checks, and wrote the first version of the
+Lean~4 formalization. Anthropic Claude Fable~5.2 completed the
+four-equal-mass proof in Lean. Google DeepMind's LEAP framework (\href{https://arxiv.org/abs/2606.03303}{arXiv:2606.03303}) was used to build the interactive proof graph.
 OpenAI Codex also assisted in drafting
 this methods account. The reported numerical facts are based on archived
-replays. The author is responsible for the account and its references.
+replays. The authors are responsible for the account and its references.
 
 \paragraph{Code and data availability.}
 The equal-mass replay source, exact inputs and environment specifications
 are assembled in a versioned release bundle. The public deposit identifier
 and citation will be inserted after the release is approved.
+
+\paragraph{Acknowledgements.}
+This work was supported in part by Google Gemini for Science (Google AI), Google TPU Awards, a National Science Foundation (NSF) ACCESS allocation, the Delta (NSF award OAC 2005572) and DeltaAI (NSF award OAC 2320345) advanced computing and data resources supported by the NSF and the State of Illinois, and Lumen and the Illinois Computes Research Notebooks (ICRN) at the National Center for Supercomputing Applications (NCSA), University of Illinois Urbana-Champaign. Any opinions, findings, and conclusions or recommendations expressed in this material are those of the authors and do not necessarily reflect the views of the sponsors or the U.S. government.
 
 \begin{thebibliography}{9}
 \bibitem{saari1970}

@@ -37,7 +37,7 @@ The inertia, Newtonian potential, and planar Gram identities trap the complex al
 | Dimension | How the manuscript eliminates it |
 | --- | --- |
 | **3** | A smooth collar connects each component of a signed-potential level to a generic adjacent complex collision boundary, where rescaled Newton equations fail for all positive masses. |
-| **2** | A closed canonical momentum form and connectedness of the ample $(1,1)$ pairing divisor force equal masses ($m_1=m_2=m_3=m_4$); equal-mass binary equations then rule out all boundary profiles. |
+| **2** | A closed canonical momentum form and a comparison of orders along the boundary divisor force equal masses ($m_1=m_2=m_3=m_4$), with connectedness of the ample $(1,1)$ pairing divisor as a second proof; equal-mass binary equations then rule out all boundary profiles. |
 | **1** | At every pole place, two complementary distances stay finite. A fourth-order sign contradiction eliminates equal-mass curves, equal-frequency poles fail globally, and exact SymPy/Singular/Arb certificates close every remaining mass-tie stratum. |
 | **0** | All six pairwise distances stay constant in time, and conservation of angular momentum locks the system into uniform rigid rotation. |
 
@@ -47,7 +47,7 @@ The manuscript also proves that vanishing of a uniform finite number $N_*$ of in
 
 ## Key visuals & proof graph
 
-The interactive [**proof dependency graph**](https://saariproject.web.illinois.edu/animations/saari_dependency_graph.html) maps **744** nodes and **1,226** edges from the full manuscript and verification code. The core proof has **56** sections. Four figures from the exact arithmetic and interval certificates are shown below. [Verification files](verification/)
+The interactive [**proof dependency graph**](https://saariproject.web.illinois.edu/animations/saari_dependency_graph.html) maps **744** nodes and **1,226** edges from the full manuscript and verification code. The core spine has **73** nodes (21 sections and 52 paragraphs). Four figures from the exact arithmetic and interval certificates are shown below. [Verification files](verification/)
 
 <table>
   <tr>

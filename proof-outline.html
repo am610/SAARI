@@ -438,11 +438,11 @@ html.embed .side { height: 100%; max-height: none; }
           <span class="bdg">Celestial mechanics · Algebraic geometry</span>
           <span class="bdg">Classic problems</span>
           <span class="bdg acc">Mitra &amp; Cao · UIUC</span>
-          <span class="bdg leaf">Lean 4 + Arb/CAS verified</span>
+          <span class="bdg leaf">Equal masses in Lean 4 · Arb/CAS certificates</span>
         </div>
       </div>
       <div class="dstat">
-        <div class="loc" id="dLoc">~189.8K</div>
+        <div class="loc" id="dLoc">~189.7K</div>
         <div class="lbl" id="dLocL">lines of TeX &amp; Lean</div>
       </div>
     </div>
@@ -450,7 +450,7 @@ html.embed .side { height: 100%; max-height: none; }
     <div class="dbody">
       <div class="prob">
         <p>
-          In 1969, Donald Saari conjectured that every collision-free solution of the Newtonian <i>N</i>-body problem with constant center-of-mass polar moment of inertia must move as a rigid relative equilibrium. Moeckel settled the three-body case using BKK root bounds and computer algebra (2005, completed 2023), while the four-body problem remained open even for equal planar masses. Here we resolve the planar four-body conjecture for arbitrary positive masses by stratifying the complex Zariski closure of the six squared mutual distances across dimensions <i>d</i> &isin; {3, 2, 1, 0}, and establish a uniform single-instant derivative cutoff 14 &le; <i>N</i><sub>*</sub> &le; 2<sup>18</sup> &middot; 81<sup>17</sup>.
+          In 1969, Donald Saari conjectured that every collision-free solution of the Newtonian <i>N</i>-body problem with constant center-of-mass polar moment of inertia must move as a rigid relative equilibrium. Moeckel settled the three-body case using BKK root bounds and computer algebra (2005 in the plane, 2008 in any dimension), while the four-body problem remained open even for equal planar masses. For four equal masses the conjecture is proved in full in Lean 4 (arXiv:2612.01111). Here we outline a proposed proof of the planar four-body conjecture for arbitrary positive masses. It stratifies the complex Zariski closure of the six squared mutual distances across dimensions <i>d</i> &isin; {3, 2, 1, 0} and gives a uniform single-instant derivative cutoff 14 &le; <i>N</i><sub>*</sub> &le; 2<sup>18</sup> &middot; 81<sup>17</sup>.
         </p>
         <div class="stmt">Let m₁, m₂, m₃, m₄ &gt; 0 be four Newtonian point masses moving without collision in the Euclidean plane ℝ² with center of mass c(t) and polar moment of inertia I(t) = ∑ᵢ mᵢ ‖qᵢ(t) − c(t)‖². If I(t) is constant, then qᵢ(t) − c(t) = R(ω t)(qᵢ(0) − c(0)) for a fixed nonzero frequency ω ≠ 0 and central configuration q(0). Moreover, there exists a least integer N_* ∈ [14, 2¹⁸ · 81¹⁷] such that I′(t₀) = … = I⁽ᴺ*⁾(t₀) = 0 at a single collision-free instant t₀ already forces relative equilibrium uniformly across all positive masses.</div>
         <div class="note">
@@ -464,16 +464,16 @@ html.embed .side { height: 100%; max-height: none; }
       <aside class="dside">
         <h4>Result</h4>
         <dl class="kv">
-          <dt>Variant</dt><dd>all masses &gt; 0 (N = 4)</dd>
+          <dt>Variant</dt><dd>all masses &gt; 0 (N = 4), proposed</dd>
           <dt>Lean 4</dt><dd>157,559 lines (0 sorry)</dd>
           <dt>Manuscript</dt><dd>32,154 lines (main.tex)</dd>
           <dt>Verifiers</dt><dd>112 Python/Arb · 32 .sing</dd>
           <dt>Jet cutoff</dt><dd>14 ≤ N_* ≤ 2¹⁸ · 81¹⁷</dd>
           <dt>Root</dt><dd>saari_planar_four_body</dd>
-          <dt>arXiv</dt><dd>2612.01111 (2026-12)</dd>
+          <dt>arXiv</dt><dd>2612.01111 (equal masses)</dd>
           <dt>Hexagon</dt><dd>2612.00496v2</dd>
         </dl>
-        <a class="btn primary" href="https://arxiv.org/abs/2612.01111" target="_blank" rel="noopener">Paper · arXiv:2612.01111 ↗</a>
+        <a class="btn primary" href="https://arxiv.org/abs/2612.01111" target="_blank" rel="noopener">Equal-mass paper · arXiv:2612.01111 ↗</a>
         <a class="btn" href="https://hexagonmath.org/2612.00496v2" target="_blank" rel="noopener">Hexagon Math · 2612.00496v2 ↗</a>
         <a class="btn" href="lean/Saari/Spine.lean" download>Download the Lean spine</a>
       </aside>
@@ -501,7 +501,7 @@ html.embed .side { height: 100%; max-height: none; }
       <div class="doc-head">
         <span class="mono">manuscript/main.tex</span>
         <span>32,154 lines · 8 proof chapters</span>
-        <a href="https://arxiv.org/pdf/2612.01111" target="_blank" rel="noopener">Open arXiv preprint PDF ↗</a>
+        <a href="https://arxiv.org/pdf/2612.01111" target="_blank" rel="noopener">Open equal-mass arXiv PDF ↗</a>
       </div>
       <article class="prose" id="informalArticle">
         <h1>THE PLANAR FOUR-BODY SAARI CONJECTURE</h1>
@@ -525,7 +525,7 @@ html.embed .side { height: 100%; max-height: none; }
         </p>
         <div class="math-disp">2T(t) = U(t) = U₀ &gt; 0, &emsp; U′(t) = U″(t) = 0, &emsp; ‖zⱼ(t) − zᵢ(t)‖ ≥ (mᵢ mⱼ) / U₀</div>
         <p>
-          <strong>(1.2)</strong> Minimizing rotating-frame kinetic energy &Sigma;<sub><i>i</i></sub> <i>m<sub>i</sub></i> &Vert;<i>w<sub>i</sub></i> &minus; <i>i&omega;z<sub>i</sub></i>&Vert;<sup>2</sup> = 2<i>T</i> &minus; 2<i>&omega;L</i> + <i>&omega;</i><sup>2</sup><i>I</i> &ge; 0 at <i>&omega;</i> = <i>L</i> / <i>I</i><sub>0</sub> gives Sundman’s inequality <i>J</i> := <i>U</i><sub>0</sub><i>L</i><sup>2</sup> &le; <i>I</i><sub>0</sub><i>U</i><sub>0</sub><sup>2</sup> =: <i>K</i>, with equality <i>J</i> = <i>K</i> if and only if <i>z<sub>i</sub></i>(<i>t</i>) = <i>e</i><sup><i>i&omega;t</i></sup><i>z<sub>i</sub></i>(0) (<button type="button" class="jchip" data-jump="relativeEquilibrium_of_J_eq_K">relativeEquilibrium_of_J_eq_K</button>). Mapping <i>t</i> &mapsto; <i>s</i>(<i>t</i>) = (&Vert;<i>z<sub>j</sub></i>(<i>t</i>) &minus; <i>z<sub>i</sub></i>(<i>t</i>)&Vert;<sup>2</sup>)<sub><i>i&lt;j</i></sub> &isin; &Copf;<sup>6</sup>, its Zariski closure <i>Z</i> lies on the Lagrange inertia hyperplane (<button type="button" class="jchip" data-jump="lagrangeInertiaMvPoly_mem_vanishingIdeal">lagrangeInertiaMvPoly_mem_vanishingIdeal</button>) and the planar 3&times;3 Cayley–Menger Gram cubic (<button type="button" class="jchip" data-jump="planarGramMvPoly_mem_vanishingIdeal">planarGramMvPoly_mem_vanishingIdeal</button>), and order-59 polynomial-jet rank bounds force dim<sub>&Copf;</sub> <i>Z</i> &le; 3.
+          <strong>(1.2)</strong> Minimizing rotating-frame kinetic energy &Sigma;<sub><i>i</i></sub> <i>m<sub>i</sub></i> &Vert;<i>w<sub>i</sub></i> &minus; <i>i&omega;z<sub>i</sub></i>&Vert;<sup>2</sup> = 2<i>T</i> &minus; 2<i>&omega;L</i> + <i>&omega;</i><sup>2</sup><i>I</i> &ge; 0 at <i>&omega;</i> = <i>L</i> / <i>I</i><sub>0</sub> gives Sundman’s inequality <i>J</i> := <i>U</i><sub>0</sub><i>L</i><sup>2</sup> &le; <i>I</i><sub>0</sub><i>U</i><sub>0</sub><sup>2</sup> =: <i>K</i>, with equality <i>J</i> = <i>K</i> if and only if <i>z<sub>i</sub></i>(<i>t</i>) = <i>e</i><sup><i>i&omega;t</i></sup><i>z<sub>i</sub></i>(0) (<button type="button" class="jchip" data-jump="relativeEquilibrium_of_J_eq_K">relativeEquilibrium_of_J_eq_K</button>). Mapping <i>t</i> &mapsto; <i>s</i>(<i>t</i>) = (&Vert;<i>z<sub>j</sub></i>(<i>t</i>) &minus; <i>z<sub>i</sub></i>(<i>t</i>)&Vert;<sup>2</sup>)<sub><i>i&lt;j</i></sub> &isin; &Copf;<sup>6</sup>, its Zariski closure <i>Z</i> lies on the Lagrange inertia hyperplane (<button type="button" class="jchip" data-jump="lagrangeInertiaMvPoly_mem_vanishingIdeal">lagrangeInertiaMvPoly_mem_vanishingIdeal</button>) and the planar 3&times;3 Cayley–Menger Gram cubic (<button type="button" class="jchip" data-jump="planarGramMvPoly_mem_vanishingIdeal">planarGramMvPoly_mem_vanishingIdeal</button>). With the constant potential these force dim<sub>&Copf;</sub> <i>Z</i> &le; 3, and inertia derivatives through order 59 leave finitely many velocities over a generic shape.
         </p>
 
         <h2>2 Dimension <i>d</i> = 0: Hilbert’s Nullstellensatz and constant-distance rigidity</h2>
@@ -543,7 +543,7 @@ html.embed .side { height: 100%; max-height: none; }
 
         <h2>4 Dimension <i>d</i> = 2: Symplectic isotropy and the 14-vertex circular double cover</h2>
         <p>
-          <strong>(4.1)</strong> On any 2D orbit surface <i>S</i>, Hamiltonian radical vanishing forces <i>&omega;</i>|<sub><i>S</i></sub> &equiv; 0 (<button type="button" class="jchip" data-jump="skewSymmetric_2D_eq_zero_of_kernel">skewSymmetric_2D_eq_zero_of_kernel</button>). Connectedness of the ample (1,1) pairing divisor on the 14-vertex circular double cover forces all three double-pair orthogonality relations simultaneously:
+          <strong>(4.1)</strong> On any 2D orbit surface <i>S</i>, Hamiltonian radical vanishing forces <i>&omega;</i>|<sub><i>S</i></sub> &equiv; 0 (<button type="button" class="jchip" data-jump="skewSymmetric_2D_eq_zero_of_kernel">skewSymmetric_2D_eq_zero_of_kernel</button>). The manuscript’s main argument compares orders along the boundary divisor. In the second proof, formalized in part in Lean, connectedness of the ample (1,1) pairing divisor on the 14-vertex circular double cover forces all three double-pair orthogonality relations simultaneously:
         </p>
         <div class="math-disp">m₁ m₄ = m₂ m₃, &emsp; m₁ m₃ = m₂ m₄, &emsp; m₁ m₂ = m₃ m₄ &emsp;⇒&emsp; m₁ = m₂ = m₃ = m₄</div>
         <p>
@@ -612,7 +612,7 @@ html.embed .side { height: 100%; max-height: none; }
 
 <footer>
   <div class="wrap">
-    The Impossible Dance: Proving Saari’s four-body conjecture after 56 years (arXiv:2612.01111) · Ayan Mitra &amp; Phuong M. Cao · Built from <code>lean/Saari/*.lean</code>, <code>manuscript/main.tex</code>, and <code>animations/proof_graph.json</code>.<br>
+    The Impossible Dance: Proving Saari’s four-body conjecture after 56 years (equal-mass preprint arXiv:2612.01111) · Ayan Mitra &amp; Phuong M. Cao · Built from <code>lean/Saari/*.lean</code>, <code>manuscript/main.tex</code>, and <code>animations/proof_graph.json</code>.<br>
     <span style="opacity:0.85;">Although proofs are checked by the Lean&nbsp;4 kernel (without sorry), definitions and theorem statements can still misstate, oversimplify, specialize, or otherwise diverge from the intended informal mathematics.</span>
   </div>
   <div id="mmv-wrap" aria-hidden="true" style="display:none;"></div>
@@ -1617,7 +1617,7 @@ html.embed .side { height: 100%; max-height: none; }
 
     const st = d.stats;
     $("#nDag").textContent = fmt(st.lemmas) + " lemmas";
-    $("#dLoc").textContent = part === "lean" ? "157,559" : "~189.8K";
+    $("#dLoc").textContent = part === "lean" ? "157,559" : "~189.7K";
     $("#dLocL").textContent = part === "lean" ? "lines of Lean 4" : "lines of TeX & Lean";
     $("#xstats").innerHTML = `<span><b>${fmt(st.lemmas)}</b> lemmas</span><span><b>${fmt(st.leaves)}</b> closed directly</span><span><b>${fmt(st.shared)}</b> shared</span><span><b>${fmt(st.lean)}</b> verified in Lean</span><span>max depth <b>${st.depth}</b></span><span><b>${fmt(st.lines)}</b> source lines</span>`;
     bp.relayout(false);

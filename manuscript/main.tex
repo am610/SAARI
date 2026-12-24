@@ -7,7 +7,7 @@
 \usepackage[hidelinks]{hyperref}
 \graphicspath{{./}{manuscript/}}
 \title{Saari's conjecture for four bodies in the plane}
-\author{Ayan Mitra\\University of Illinois Urbana-Champaign, IL, USA}
+\author{Ayan Mitra and Phuong M. Cao\\University of Illinois Urbana-Champaign, IL, USA}
 \date{November 25, 2026}
 
 \begin{document}
@@ -18,7 +18,7 @@ For every choice of four positive masses, every collision-free
 planar Newtonian solution with constant moment of inertia about
 its center of mass is a relative equilibrium.
 
-\medskip
+\medskip\noindent\textbf{Status.} The case of four equal masses is proved in full in Lean~4. For other positive masses this manuscript gives a proposed proof. Parts of it rest on written arguments and on computations outside Lean, and it has not completed peer review.\par\medskip
 \noindent Saari formulated the constant-inertia conjecture for the
 Newtonian $n$-body problem~\cite{saari-1970,saari-reflections}.
 McCord proved the planar equal-mass three-body case~\cite{mccord}.
@@ -898,7 +898,7 @@ check the mass transition, critical endpoint, longer surviving
 velocities, and the completed exact CAS basis. Symbolic mass
 specializations agree with separate fixed mass dynamics, and the real
 mean velocity frame includes every angular direction. The complete
-suite has 52 passing tests.
+suite has 61 passing tests.
 
 \newpage
 \section{Continuation beyond rectangles}
@@ -31962,7 +31962,7 @@ masses, while for unequal masses the global positive-dimension closure
 ($d\in\{1,2,3\}$) and general $17$-variable Binyamini multiplicity
 estimate remain prose and computational-certificate arguments awaiting
 full formalization and independent human peer review.
-
+\par\bigskip\noindent\textbf{AI use declaration.} AI agents identified a conic section on a signed-potential fiber after direct Gr\"obner basis elimination stalled, and drafted symbolic and interval scripts for the mass cases. Google Antigravity produced the first Lean~4 formalization, and Anthropic Claude Fable~5.2 completed the four-equal-mass proof. Google DeepMind's LEAP framework (\href{https://arxiv.org/abs/2606.03303}{arXiv:2606.03303}) was used to build the interactive proof graph. \par\medskip\noindent\textbf{Acknowledgements.} This work was supported in part by Google Gemini for Science (Google AI), Google TPU Awards, a National Science Foundation (NSF) ACCESS allocation, the Delta (NSF award OAC 2005572) and DeltaAI (NSF award OAC 2320345) advanced computing and data resources supported by the NSF and the State of Illinois, and Lumen and the Illinois Computes Research Notebooks (ICRN) at the National Center for Supercomputing Applications (NCSA), University of Illinois Urbana-Champaign. Any opinions, findings, and conclusions or recommendations expressed in this material are those of the authors and do not necessarily reflect the views of the sponsors or the U.S. government.
 \newpage
 \appendix
 \section{Exact numerator polynomials}\label{sec:polynomials}

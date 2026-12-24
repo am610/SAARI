@@ -927,7 +927,7 @@ figcaption b { color: var(--ink); font-weight: 600; }
         <div class="tl-year">1995–1998</div>
         <div>
           <div class="tl-title">Mutual-distance reduction and four-equal-mass central configurations</div>
-          <div class="tl-desc">Alain Albouy and Alain Chenciner recast the <i>n</i>-body equations directly in mutual distances and Gram determinants, and Albouy classifies the four-equal-mass central configurations (square, equilateral triangle with center, concave/convex isosceles, and Moulton collinear) <a class="cite-ref" href="#ref-1">[1]</a>.</div>
+          <div class="tl-desc">Alain Albouy and Alain Chenciner recast the <i>n</i>-body equations directly in mutual distances and Gram determinants, and Albouy classifies the four-equal-mass central configurations (square, equilateral triangle with center, concave isosceles, and Moulton collinear) <a class="cite-ref" href="#ref-1">[1]</a>.</div>
         </div>
       </div>
 
@@ -964,8 +964,8 @@ figcaption b { color: var(--ink); font-weight: 600; }
     <div class="eq-box">
       <ul>
         <li><b>Lagrange–Jacobi virial locking:</b> <code>I''(t) = 4T(t) &minus; 2U(t) &equiv; 0</code> together with total energy conservation <code>H = T &minus; U</code> freezes kinetic energy <code>T(t) &equiv; &minus;H</code> and Newtonian potential <code>U(t) &equiv; &minus;2H</code> along the entire trajectory.</li>
-        <li><b>Planar Cayley–Menger coplanarity &amp; order-59 velocity-fiber trap:</b> Vanishing of the 4-body planar Gram determinant in <code><b>C</b><sup>6</sup></code> paired with homogenized polynomial-jet rank bounds up to derivative order 59 restricts the irreducible Zariski closure <code>Z &sube; <b>C</b><sup>6</sup></code> of the squared-distance curve to <code>dim<sub><b>C</b></sub>(Z) &isin; {0, 1, 2, 3}</code>.</li>
-        <li><b>Minimal-degree &amp; divisor geometry at <i>d</i> = 2 and <i>d</i> = 1:</b> On surfaces (<i>d</i>&nbsp;=&nbsp;2), closedness of the canonical rotational momentum 1-form and connectedness of the ample (1,1) pairing divisor on <code><b>P</b><sup>2</sup> &times; <b>P</b><sup>2</sup></code> force <code>m<sub>1</sub> = m<sub>2</sub> = m<sub>3</sub> = m<sub>4</sub></code>; on curves (<i>d</i>&nbsp;=&nbsp;1), variety-of-minimal-degree bounds <a class="cite-ref" href="#ref-5">[5]</a> and Newton–Puiseux boundary series classify every pole partition at infinity.</li>
+        <li><b>Planar Cayley–Menger coplanarity &amp; order-59 velocity fibers:</b> Vanishing of the 4-body planar Gram determinant in <code><b>C</b><sup>6</sup></code> together with constant inertia and constant potential restricts the irreducible Zariski closure <code>Z &sube; <b>C</b><sup>6</sup></code> of the squared-distance curve to <code>dim<sub><b>C</b></sub>(Z) &isin; {0, 1, 2, 3}</code>. Homogenized inertia derivatives through order 59 then leave finitely many velocities over a generic shape.</li>
+        <li><b>Minimal-degree &amp; divisor geometry at <i>d</i> = 2 and <i>d</i> = 1:</b> On surfaces (<i>d</i>&nbsp;=&nbsp;2), closedness of the canonical rotational momentum 1-form and a comparison of orders along the boundary divisor force <code>m<sub>1</sub> = m<sub>2</sub> = m<sub>3</sub> = m<sub>4</sub></code> (connectedness of the ample (1,1) pairing divisor on <code><b>P</b><sup>2</sup> &times; <b>P</b><sup>2</sup></code> gives a second proof); on curves (<i>d</i>&nbsp;=&nbsp;1), variety-of-minimal-degree bounds <a class="cite-ref" href="#ref-5">[5]</a> and Newton–Puiseux boundary series classify every pole partition at infinity.</li>
         <li><b>17-variable polynomial rotating-frame lift:</b> Auxiliary reciprocal-distance and angular-rate variables lift the planar rotating-frame equations to a polynomial vector field of total degree 5 in 17 variables (with quadratic inertia polynomial), enabling Binyamini’s Morse-theoretic multiplicity bound <code>N<sub>*</sub> &le; 2<sup>18</sup> &middot; 81<sup>17</sup></code>.</li>
       </ul>
     </div>
@@ -990,7 +990,7 @@ figcaption b { color: var(--ink); font-weight: 600; }
           <tr>
             <td>Polynomial clearing, Gröbner bases &amp; ODEs</td>
             <td>Square jet rigidity, 14-vertex <i>d</i>&nbsp;=&nbsp;2 mass forcing, <i>d</i>&nbsp;=&nbsp;2 half-harmonic mismatch, <i>d</i>&nbsp;=&nbsp;1 <i>r</i><sub>4</sub> sign conflict, finite-triangle cubic-root obstruction.</td>
-            <td>32 Singular 4.4 standard-basis eliminations (<code>verification/audit/*.sing</code>) across all mass chambers.</td>
+            <td>32 Singular 4.4 standard-basis scripts (<code>verification/audit/*.sing</code>), plus 12 generated inputs for a central-triangle mass sweep.</td>
           </tr>
           <tr>
             <td>Resultant real-root counting &amp; isolation</td>
@@ -1036,7 +1036,7 @@ figcaption b { color: var(--ink); font-weight: 600; }
             <button type="button" class="fig-zoom-btn" data-zoom="manuscript/figures/equal_mass_central_ranks.png">Inspect</button>
           </div>
           <h3>Central-Configuration Quotient Collapse</h3>
-          <p>Exact characteristic-zero Macaulay quotient-to-bound ratio from derivative order 4 down to 1 at order 9 for concave isosceles and collinear four-equal-mass central configurations.</p>
+          <p>Macaulay quotient dimensions computed over F<sub>107</sub> and F<sub>101</sub>, divided by proved characteristic-zero lower bounds. The ratio falls to 1 at derivative order 9 for concave isosceles and collinear four-equal-mass central configurations.</p>
         </div>
       </article>
 
@@ -1125,7 +1125,7 @@ python3 animations/extract_proof_graph.py</pre>
     <!-- SECTION 7: SUPPLEMENTAL REFERENCES -->
     <h2 id="references">Supplemental references</h2>
 
-    <p style="font-size:14.2px; color:var(--muted);">Additional works cited in this technical supplement; see the <a href="index.html#references">main article bibliography</a> for the primary 21-reference list.</p>
+    <p style="font-size:14.2px; color:var(--muted);">Additional works cited in this technical supplement; see the <a href="index.html#references">main article bibliography</a> for the primary 19-reference list.</p>
 
     <ol class="ieee-refs">
       <li id="ref-1"><span class="rnum">[1]</span><span>A. Albouy and A. Chenciner, “Le problème des <i>n</i> corps et les distances mutuelles,” <i>Invent. Math.</i>, vol. 131, pp. 151–184, 1998, doi: <a href="https://doi.org/10.1007/s002220050200" target="_blank" rel="noopener">10.1007/s002220050200</a>; A. Albouy, “The symmetric central configurations of four equal masses,” <i>Contemp. Math.</i>, vol. 198, pp. 131–135, 1996.</span></li>

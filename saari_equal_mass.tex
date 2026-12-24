@@ -2474,16 +2474,24 @@ $157{,}559$ lines) as \texttt{Saari.saari\_planar\_four\_equal\_mass},
 for an arbitrary gravitational constant, common mass and open time
 interval, with no hypothesis beyond those of the theorem, zero
 \texttt{sorry}s and zero custom axioms. The proof has been checked
-by the Lean kernel; no independent proof checker was run.
+by the Lean kernel. The tool \texttt{leanchecker-paranoid} replayed the two
+top-level modules with the same kernel. Refuto found no refutation of the
+main theorem or of its reduction to the three dimension exclusions, although
+its searches reached their time limits. No independent proof checker was run.
+Google DeepMind's LEAP framework
+(\href{https://arxiv.org/abs/2606.03303}{arXiv:2606.03303}) was used to build
+the interactive proof graph.
 
 \section*{Acknowledgement}
-The author acknowledges the substantial role of agentic AI in this work. The problem and initial approach were conceived by the author; thereafter, AI agents increasingly accelerated the investigation to a scale and pace that exceeded the author's capacity to follow every exploratory branch and intermediate step in real time. The resulting research record comprises approximately 31,000 lines of \LaTeX{} and 112 verification scripts containing approximately 20,200 lines of code, together with a 157,559-line Lean~4 formalization, including extensive exploratory and discarded analyses. Based on the scale and breadth of this record, the author estimates that reproducing the investigation from scratch by a single researcher could plausibly require on the order of 8--10 years of sustained work, of magnitude easily equal to that of someone's PhD thesis.
+The authors acknowledge the substantial role of agentic AI in this work. The problem and initial approach were conceived by Ayan Mitra; thereafter, AI agents increasingly accelerated the investigation to a scale and pace that exceeded the authors' capacity to follow every exploratory branch and intermediate step in real time. The resulting research record comprises approximately 32,000 lines of \LaTeX{} and 112 verification scripts containing approximately 20,200 lines of code, together with a 157,559-line Lean~4 formalization, including extensive exploratory and discarded analyses. Based on the scale and breadth of this record, the authors estimate that reproducing the investigation from scratch by a single researcher could plausibly require on the order of 8--10 years of sustained work, of magnitude easily equal to that of someone's PhD thesis.
 
-The experience of this study suggests that agentic AI is beginning to change not merely the speed of scientific research, but the nature of the research process itself, including the scale of exploration that can practically be undertaken by an individual researcher. The author believes that the evolving relationship between human scientific judgment and increasingly autonomous computational reasoning will require new conventions for attribution, verification, and responsibility. The author takes responsibility for the results presented in the final manuscript.
+The experience of this study suggests that agentic AI is beginning to change not merely the speed of scientific research, but the nature of the research process itself, including the scale of exploration that can practically be undertaken by an individual researcher. The authors believe that the evolving relationship between human scientific judgment and increasingly autonomous computational reasoning will require new conventions for attribution, verification, and responsibility. The authors take responsibility for the results presented in the final manuscript.
 
 \section*{Computational Resources}
 
 Computations were performed using high-performance computing resources provided by the National Center for Supercomputing Applications (NCSA) at the University of Illinois Urbana-Champaign.
+
+This work was supported in part by Google Gemini for Science (Google AI), Google TPU Awards, a National Science Foundation (NSF) ACCESS allocation, the Delta (NSF award OAC 2005572) and DeltaAI (NSF award OAC 2320345) advanced computing and data resources supported by the NSF and the State of Illinois, and Lumen and the Illinois Computes Research Notebooks (ICRN) at the National Center for Supercomputing Applications (NCSA), University of Illinois Urbana-Champaign. Any opinions, findings, and conclusions or recommendations expressed in this material are those of the authors and do not necessarily reflect the views of the sponsors or the U.S. government.
 
 The Lean~4 formalization (\path{lean/}), verification scripts (\path{verification/}), and computational certificates are maintained in the
 \href{https://github.com/am610/SAARI}{SAARI GitHub repository}. The \href{https://saariproject.web.illinois.edu/}{public project webpage}
