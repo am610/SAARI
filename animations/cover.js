@@ -12,7 +12,8 @@
 
   const CYCLE = 16, AIMED = 3.2, SHUTTER = 10.4, RETURN = 12.4, HOME = 15.6;
   const STAR = [0.3155, 0.451];            // bright star, as fractions of carina-cover.webp
-  const PHOTONS = 30, FLIGHT = 1.7;        // photons per exposure, seconds from star to mirror
+  const PHOTONS = 90, FLIGHT = 2.3;        // photons per exposure, seconds from star to mirror
+  const STRAY = 170, DRIFT = 3.4;           // photons that miss the telescope, seconds until they fade
   const clamp = x => Math.min(1, Math.max(0, x));
   const ease = x => { x = clamp(x); return x * x * x * (x * (6 * x - 15) + 10); };
   // Fixed pseudo-random numbers, so every cycle looks the same.
@@ -64,7 +65,8 @@
     }
     ctx.stroke();
     ctx.restore();
-    glow(x, y, 7 * size, '255,232,180', .9 * alpha);
+    glow(x, y, 20 * size, '255,205,130', .42 * alpha);
+    glow(x, y, 6.5 * size, '255,240,205', alpha);
   }
 
   function draw() {
@@ -81,23 +83,45 @@
     const size = Math.max(.72, Math.min(1.15, height / 270));
     ctx.globalCompositeOperation = 'lighter';
 
-    // Light leaves the star, narrows and reaches the mirror.
+    // Narrow screens get fewer photons.
+    const share = Math.min(1, Math.max(.4, width / 1000));
+    const photons = Math.round(PHOTONS * share), stray = Math.round(STRAY * share);
+
+    // A soft haze fills the space between the star and the mirror.
+    const haze = ease((t - AIMED) / 2) * (1 - ease((t - SHUTTER) / 1.2));
+    for (let i = 0; i <= 8; i++) {
+      const q = i / 8;
+      glow(sx + (mx - sx) * q, sy + (my - sy) * q, height * (.2 + .32 * Math.sin(Math.PI * q)), '255,205,135',
+        .08 * haze * (1 + .2 * Math.sin(t * 1.7 - i)));
+    }
+
+    // The star shines in every direction; most of its light misses the telescope.
+    for (let i = 0; i < stray; i++) {
+      const p = (t - AIMED + .6 - (SHUTTER - AIMED - .6) * (i + noise(i + 200)) / stray) / DRIFT;
+      if (p <= 0 || p >= 1) continue;
+      const angle = 2 * Math.PI * noise(i + 300), reach = height * (.5 + 1.5 * noise(i + 400)) * p;
+      const alpha = (.5 + .5 * noise(i + 500)) * Math.min(1, p * 5, (1 - p) * 2);
+      photon(sx + reach * Math.cos(angle), sy + reach * Math.sin(angle), angle, size * (.6 + .5 * noise(i + 600)), t * 11 + i, alpha);
+    }
+
+    // The rest spreads out, then narrows onto the mirror.
     let collected = 0;
     const span = SHUTTER - AIMED - FLIGHT;
-    for (let i = 0; i < PHOTONS; i++) {
-      const p = (t - AIMED - span * (i + .6 * noise(i)) / PHOTONS) / FLIGHT;
+    for (let i = 0; i < photons; i++) {
+      const p = (t - AIMED - span * (i + .6 * noise(i)) / photons) / FLIGHT;
       if (p >= 1) { collected++; continue; }
       if (p <= 0) continue;
-      const spread = (noise(i + 50) - .5) * height * .3, end = (noise(i + 90) - .5) * m.height * .6;
+      const spread = (noise(i + 50) - .5) * height * .95, end = (noise(i + 90) - .5) * m.height * .6;
       const at = q => [sx + (mx - sx) * q, sy + (my - sy) * q + spread * Math.sin(Math.PI * q) + end * q];
       const [x, y] = at(p), [bx, by] = at(p - .02);
-      photon(x, y, Math.atan2(y - by, x - bx), size, t * 14 + i, Math.min(1, p * 6, (1 - p) * 9));
+      photon(x, y, Math.atan2(y - by, x - bx), size * (.75 + .6 * noise(i + 130)), t * 14 + i,
+        (.65 + .35 * noise(i + 170)) * Math.min(1, p * 6, (1 - p) * 9));
     }
 
     // The mirror brightens as light collects, then flashes with the exposure.
     const after = t - SHUTTER;
     const flash = after < 0 ? 0 : Math.exp(-after * 3.2);
-    const charge = collected / PHOTONS * (after < 0 ? 1 : Math.exp(-after * 1.6));
+    const charge = collected / photons * (after < 0 ? 1 : Math.exp(-after * 1.6));
     glow(mx, my, m.width * (.75 + .5 * flash), '255,226,170', .5 * charge + .5 * flash);
     glow(sx, sy, height * .2, '255,226,170', .22 * aim * (1 + .25 * Math.sin(t * 2.4)) + .4 * flash);
     ctx.globalCompositeOperation = 'source-over';
