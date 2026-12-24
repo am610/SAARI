@@ -170,13 +170,48 @@ pre code { background: transparent; border: 0; padding: 0; }
 }
 .carina-panorama .roman-telescope {
   position: absolute;
+  aspect-ratio: 16 / 9;
   top: 46%;
   left: 58%;
   transform: translate(-50%, -45%);
   height: 132%;
   width: auto;
   max-width: none;
+}
+.carina-panorama .roman-background {
   mask-image: radial-gradient(ellipse 50% 65% at 50% 45%, #000 49%, rgba(0,0,0,.72) 63%, transparent 100%);
+}
+/* The telescope is a separate layer so animations/cover.js can turn it. */
+.roman-scope {
+  position: absolute;
+  left: 23.75%;
+  top: 13.333%;
+  width: 51.25%;
+  height: 63.333%;
+  transform-origin: 49% 54%;
+}
+.roman-mirror {
+  position: absolute;
+  left: 47%;
+  top: 41%;
+  width: 13%;
+  height: 30%;
+}
+.carina-panorama canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.cover-toggle {
+  margin-left: 6px;
+  padding: 3px 8px;
+  border: 0;
+  background: rgba(7, 21, 43, .74);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
 }
 .carina-cover figcaption {
   position: absolute;
@@ -199,7 +234,8 @@ pre code { background: transparent; border: 0; padding: 0; }
 }
 @media (max-width: 640px) {
   .carina-cover { height: 188px; }
-  .carina-panorama .roman-telescope { left: 50%; top: 52%; height: 118%; }
+  .carina-panorama .roman-telescope { left: 69%; top: 55%; height: 112%; }
+  .carina-panorama .roman-background { mask-image: radial-gradient(ellipse 37% 65% at 50% 45%, #000 40%, rgba(0,0,0,.72) 60%, transparent 100%); }
   .carina-cover figcaption { padding: 5px 8px; font-size: 11px; }
 }
 
@@ -1364,12 +1400,19 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
 
 <figure class="carina-cover noprint" id="top">
   <div class="carina-panorama">
-    <img src="assets/story_figures/carina-cover.webp" width="2008" height="1478" fetchpriority="high"
+    <img class="carina-nebula" src="assets/story_figures/carina-cover.webp" width="2008" height="1478" fetchpriority="high"
          alt="Blue and amber clouds of gas and dust in the Carina Nebula.">
-    <img class="roman-telescope" src="assets/story_figures/roman-telescope.webp" width="1600" height="900" fetchpriority="high"
-         alt="An illustration of the Nancy Grace Roman Space Telescope superimposed on the nebula.">
+    <div class="roman-telescope">
+      <img class="roman-background" src="assets/story_figures/roman-telescope-background.webp" width="1600" height="900" fetchpriority="high" alt="">
+      <div class="roman-scope">
+        <img src="assets/story_figures/roman-telescope-cutout.webp" width="820" height="570" fetchpriority="high"
+             alt="An illustration of the Nancy Grace Roman Space Telescope superimposed on the nebula.">
+        <span class="roman-mirror"></span>
+      </div>
+    </div>
+    <canvas aria-hidden="true"></canvas>
   </div>
-  <figcaption><span><a href="#ref-3">Carina Nebula</a> · NASA Roman telescope illustration</span></figcaption>
+  <figcaption><span><a href="#ref-3">Carina Nebula</a> · NASA Roman telescope illustration</span><button class="cover-toggle" type="button" hidden>Pause</button></figcaption>
 </figure>
 
 <div class="page">
@@ -2013,6 +2056,7 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
   </div>
 </footer>
 
+<script src="animations/cover.js"></script>
 <script src="animations/media/unequal-orbit.js"></script>
 <script src="animations/unequal-player.js"></script>
 <script>
