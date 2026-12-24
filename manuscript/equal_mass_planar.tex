@@ -5,6 +5,7 @@
 \usepackage{amsmath,amssymb,amsthm,microtype}
 %\usepackage[hidelinks]{hyperref}
 \usepackage[colorlinks=true, urlcolor=blue]{hyperref}
+\hypersetup{pdfauthor={Ayan Mitra and Phuong M. Cao}}
 \newtheorem{theorem}{Theorem}
 \newif\ifresearchnotes
 \makeatletter
@@ -18,9 +19,14 @@
 Ayan Mitra\\[4pt]
 \small Center for AstroPhysical Surveys, National Center for Supercomputing Applications,\\
 \small Urbana, IL 61801, USA\\
-\small Department of Astronomy, University of Illinois at Urbana-Champaign,\\
+\small Department of Astronomy, University of Illinois Urbana-Champaign,\\
 \small Urbana, IL 61801, USA\\[3pt]
-\small \texttt{ayan@illinois.edu}
+\small \texttt{ayan@illinois.edu}\\[10pt]
+Phuong M. Cao\\[4pt]
+\small National Center for Supercomputing Applications,\\
+\small Coordinated Science Laboratory,\\
+\small University of Illinois Urbana-Champaign, Urbana, IL 61801, USA\\[3pt]
+\small \texttt{pcao3@illinois.edu}
 }
 \date{\today}
 
@@ -72,6 +78,13 @@ together with finite triangular and tangential boundary strata.
 We use mutual distances and their Gram form as in the reduction
 of Albouy and Chenciner~\cite{albouy-chenciner}, and study the complex
 algebraic closure of the distance trajectory.
+
+Doron-Arad and Mossel~\cite[Theorem~1]{doron-arad-mossel} show that
+approximating a single mutual distance at a prescribed time is
+PSPACE-hard even for collision-free planar three-body motion.
+For four equal masses, we show that if the moment of inertia is
+constant on an interval, a single configuration determines all six
+mutual distances throughout that interval.
 
 \section{Setup and dimension reduction}
 
@@ -349,6 +362,12 @@ Q. Zhou,
 \emph{Equilibrium finiteness and Saari's conjecture for the planar
 circular restricted $N$-body problem}, arXiv:2611.33570 (2026).
 \href{https://arxiv.org/abs/2611.33570v1}{Preprint}.
+
+\bibitem{doron-arad-mossel}
+I. Doron-Arad and E. Mossel,
+\emph{The three-body problem is computationally hard},
+arXiv:2612.22767 (2026).
+\href{https://arxiv.org/abs/2612.22767v1}{Preprint}.
 \end{thebibliography}
 \endgroup
 
