@@ -1,4 +1,8 @@
-/* Homepage cover: Roman turns to a bright star, collects its light, takes an exposure and turns back.
+/* Homepage cover: Roman turns to a bright star, collects its light and takes a picture,
+   then pauses, re-aims and takes the next one, in an endless loop.
+   The light follows simple physics, not to scale: the star shines steadily in every direction, photons leave
+   at random times, move in straight lines at one speed, and only those that line up with the mirror are collected.
+   The photons freeze during the pause and then carry on from the same places.
    Without JavaScript, or with reduced motion, the cover is the still illustration. */
 (() => {
   const scene = document.querySelector('.carina-panorama');
@@ -10,24 +14,83 @@
   const ctx = canvas?.getContext('2d');
   if (!ctx || !nebula || !scope || !mirror || !button) return;
 
-  const CYCLE = 16, AIMED = 3.2, SHUTTER = 10.4, RETURN = 12.4, HOME = 15.6;
+  // Seconds within a cycle: on target, picture taken, pause over. The first cycle starts LEAD seconds early,
+  // so pictures come at 3, 6, 9 ... seconds.
+  const AIMED = .9, SHUTTER = 2, CYCLE = 3, LEAD = 1;
+  const PERIOD = 10;                       // each photon is emitted again after this long
   const STAR = [0.3155, 0.451];            // bright star, as fractions of carina-cover.webp
-  const PHOTONS = 90, FLIGHT = 2.3;        // photons per exposure, seconds from star to mirror
-  const STRAY = 170, DRIFT = 3.4;           // photons that miss the telescope, seconds until they fade
+  const PHOTONS = 7500;                    // emitted per period on a wide screen
+  // Color, relative wavelength and share of the photons. Color changes the wavelength, never the speed.
+  const COLORS = [['185,208,255', .8, .2], ['232,240,255', .95, .22], ['255,240,208', 1.05, .28], ['255,212,170', 1.25, .3]];
   const clamp = x => Math.min(1, Math.max(0, x));
   const ease = x => { x = clamp(x); return x * x * x * (x * (6 * x - 15) + 10); };
   // Fixed pseudo-random numbers, so every cycle looks the same.
   const noise = n => { const x = Math.sin(n * 127.1 + 11.7) * 43758.5453; return x - Math.floor(x); };
 
-  let width = 0, height = 0, clock = 0, last = 0, frame = 0;
+  // Photons that miss the mirror are drawn on a layer behind the telescope.
+  const back = document.createElement('canvas');
+  back.setAttribute('aria-hidden', 'true');
+  scope.before(back);
+  const behind = back.getContext('2d');
+
+  const photons = Array.from({ length: PHOTONS }, (_, i) => {
+    const angle = 2 * Math.PI * noise(i + .3), pick = noise(i + .7);
+    let color = 0, sum = COLORS[0][2];
+    while (pick > sum && color < COLORS.length - 1) sum += COLORS[++color][2];
+    return { emitted: PERIOD * noise(i + .1), cos: Math.cos(angle), sin: Math.sin(angle), color };
+  });
+
+  // A photon is drawn as a short transverse wave packet. Each color is drawn once and reused.
+  const SPRITE = { width: 14, height: 8, scale: 4 };
+  const sprites = COLORS.map(([color, wavelength]) => {
+    const sprite = document.createElement('canvas');
+    sprite.width = SPRITE.width * SPRITE.scale; sprite.height = SPRITE.height * SPRITE.scale;
+    const c = sprite.getContext('2d');
+    c.scale(SPRITE.scale, SPRITE.scale);
+    c.translate(SPRITE.width / 2, SPRITE.height / 2);
+    const halo = c.createRadialGradient(0, 0, 0, 0, 0, 3.6);
+    halo.addColorStop(0, `rgba(${color},.95)`); halo.addColorStop(.3, `rgba(${color},.4)`); halo.addColorStop(1, `rgba(${color},0)`);
+    c.fillStyle = halo; c.fillRect(-4, -4, 8, 8);
+    const fade = c.createLinearGradient(-6, 0, 6, 0);
+    fade.addColorStop(0, `rgba(${color},0)`); fade.addColorStop(.5, `rgba(${color},1)`); fade.addColorStop(1, `rgba(${color},0)`);
+    c.strokeStyle = fade; c.lineWidth = .7;
+    c.beginPath();
+    for (let x = -6; x <= 6; x += .1) c.lineTo(x, 1.7 * Math.exp(-x * x / 9) * Math.sin(2 * Math.PI * x / (2.6 * wavelength)));
+    c.stroke();
+    return sprite;
+  });
+
+  let aimed, width = 0, height = 0, clock = -LEAD, last = 0, frame = 0;
   let visible = true, paused = false;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+
+  // 0 is the resting pose, 1 points at the star.
+  function turn(aim) {
+    const mix = (a, b) => a + (b - a) * aim;
+    scope.style.transform =
+      `perspective(1100px) rotateY(${mix(24, -14)}deg) rotateX(${mix(-5, 4)}deg) rotate(${mix(-10, 6)}deg)`;
+  }
+
+  function mirrorPosition() {
+    const box = scene.getBoundingClientRect(), m = mirror.getBoundingClientRect();
+    return { x: m.left + m.width / 2 - box.left, y: m.top + m.height / 2 - box.top, width: m.width, height: m.height };
+  }
 
   function resize() {
     const ratio = Math.min(devicePixelRatio || 1, 2);
     width = scene.clientWidth; height = scene.clientHeight;
     canvas.width = Math.round(width * ratio); canvas.height = Math.round(height * ratio);
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    // The back layer sits inside the telescope's box, so shift it to line up with the cover.
+    const box = scene.getBoundingClientRect(), parent = back.parentElement.getBoundingClientRect();
+    back.width = canvas.width; back.height = canvas.height;
+    Object.assign(back.style, { left: `${box.left - parent.left}px`, top: `${box.top - parent.top}px`, width: `${width}px`, height: `${height}px` });
+    behind.setTransform(ratio, 0, 0, ratio, 0, 0);
+    // Photons are tested against the mirror as it points at the star, so none appear or vanish as it turns.
+    const pose = scope.style.transform;
+    turn(1);
+    aimed = mirrorPosition();
+    scope.style.transform = pose;
   }
 
   // Where object-fit: cover places the star.
@@ -47,87 +110,56 @@
     ctx.fillRect(x - r, y - r, 2 * r, 2 * r);
   }
 
-  // A photon is drawn as a short packet of waves with a bright front.
-  function photon(x, y, angle, size, phase, alpha) {
-    ctx.save();
-    ctx.translate(x, y);
-    ctx.rotate(angle);
-    const length = 26 * size;
-    const fade = ctx.createLinearGradient(-length, 0, 0, 0);
-    fade.addColorStop(0, 'rgba(255,214,140,0)');
-    fade.addColorStop(1, `rgba(255,240,205,${alpha})`);
-    ctx.strokeStyle = fade;
-    ctx.lineWidth = 1.5 * size;
-    ctx.beginPath();
-    for (let s = -length; s <= 0; s += 1) {
-      const envelope = Math.sin(Math.PI * (s + length) / length);
-      ctx.lineTo(s, 3.4 * size * envelope * Math.sin(s / (1.25 * size) + phase));
-    }
-    ctx.stroke();
-    ctx.restore();
-    glow(x, y, 20 * size, '255,205,130', .42 * alpha);
-    glow(x, y, 6.5 * size, '255,240,205', alpha);
-  }
-
   function draw() {
-    const t = clock % CYCLE;
-    const aim = ease(t / AIMED) * (1 - ease((t - RETURN) / (HOME - RETURN)));
-    const mix = (a, b) => a + (b - a) * aim;
-    scope.style.transform =
-      `perspective(1100px) rotateY(${mix(24, -14)}deg) rotateX(${mix(-5, 4)}deg) rotate(${mix(-10, 6)}deg)`;
+    const cycle = Math.max(0, Math.floor(clock / CYCLE)), t = clock - cycle * CYCLE;
+    // The first turn starts from the resting pose. Later ones are a smaller nudge away and back.
+    const aim = cycle === 0 ? ease((t + LEAD) / (AIMED + LEAD)) : 1 - .25 * ease(t / .5) * (1 - ease((t - .4) / (AIMED - .4)));
+    turn(aim);
 
     ctx.clearRect(0, 0, width, height);
+    behind.clearRect(0, 0, width, height);
     const [sx, sy] = starPosition();
-    const box = scene.getBoundingClientRect(), m = mirror.getBoundingClientRect();
-    const mx = m.left + m.width / 2 - box.left, my = m.top + m.height / 2 - box.top;
-    const size = Math.max(.72, Math.min(1.15, height / 270));
-    ctx.globalCompositeOperation = 'lighter';
+    const m = mirrorPosition(), mx = m.x, my = m.y;
+    const size = Math.max(.55, Math.min(.75, height / 400));
+    const w = SPRITE.width * size, h = SPRITE.height * size;
+    const speed = Math.max(.1 * width, .32 * height);        // one speed for all photons, in pixels per second
+    const count = Math.round(PHOTONS * Math.min(1, Math.max(.3, width * height / 385000)));
+    const dx = aimed.x - sx, dy = aimed.y - sy, radius = aimed.height * .42;
+    ctx.globalCompositeOperation = behind.globalCompositeOperation = 'lighter';
 
-    // Narrow screens get fewer photons.
-    const share = Math.min(1, Math.max(.4, width / 1000));
-    const photons = Math.round(PHOTONS * share), stray = Math.round(STRAY * share);
-
-    // A soft haze fills the space between the star and the mirror.
-    const haze = ease((t - AIMED) / 2) * (1 - ease((t - SHUTTER) / 1.2));
-    for (let i = 0; i <= 8; i++) {
-      const q = i / 8;
-      glow(sx + (mx - sx) * q, sy + (my - sy) * q, height * (.2 + .32 * Math.sin(Math.PI * q)), '255,205,135',
-        .08 * haze * (1 + .2 * Math.sin(t * 1.7 - i)));
-    }
-
-    // The star shines in every direction; most of its light misses the telescope.
-    for (let i = 0; i < stray; i++) {
-      const p = (t - AIMED + .6 - (SHUTTER - AIMED - .6) * (i + noise(i + 200)) / stray) / DRIFT;
-      if (p <= 0 || p >= 1) continue;
-      const angle = 2 * Math.PI * noise(i + 300), reach = height * (.5 + 1.5 * noise(i + 400)) * p;
-      const alpha = (.5 + .5 * noise(i + 500)) * Math.min(1, p * 5, (1 - p) * 2);
-      photon(sx + reach * Math.cos(angle), sy + reach * Math.sin(angle), angle, size * (.6 + .5 * noise(i + 600)), t * 11 + i, alpha);
-    }
-
-    // The rest spreads out, then narrows onto the mirror.
+    // The photon clock counts running time only, so it stops during each pause.
+    const start = cycle * SHUTTER, now = start + Math.min(t, SHUTTER);
     let collected = 0;
-    const span = SHUTTER - AIMED - FLIGHT;
-    for (let i = 0; i < photons; i++) {
-      const p = (t - AIMED - span * (i + .6 * noise(i)) / photons) / FLIGHT;
-      if (p >= 1) { collected++; continue; }
-      if (p <= 0) continue;
-      const spread = (noise(i + 50) - .5) * height * .95, end = (noise(i + 90) - .5) * m.height * .6;
-      const at = q => [sx + (mx - sx) * q, sy + (my - sy) * q + spread * Math.sin(Math.PI * q) + end * q];
-      const [x, y] = at(p), [bx, by] = at(p - .02);
-      photon(x, y, Math.atan2(y - by, x - bx), size * (.75 + .6 * noise(i + 130)), t * 14 + i,
-        (.65 + .35 * noise(i + 170)) * Math.min(1, p * 6, (1 - p) * 9));
+    for (let i = 0; i < count; i++) {
+      const { emitted, cos, sin, color } = photons[i];
+      const age = ((now - emitted) % PERIOD + PERIOD) % PERIOD, travelled = speed * age;
+      // Straight path: does it cross the mirror, and does it arrive during the exposure?
+      const along = dx * cos + dy * sin, miss = Math.abs(dx * sin - dy * cos);
+      const arrival = now - age + along / speed;
+      const blocked = along > 0 && miss < radius;
+      const hit = blocked && arrival > 0 && arrival % SHUTTER > AIMED;
+      if (hit && arrival > start && arrival <= now) collected++;
+      if (blocked && travelled >= along) continue;
+      const x = sx + travelled * cos, y = sy + travelled * sin;
+      if (x < -w || x > width + w || y < -w || y > height + w) continue;
+      const layer = hit ? ctx : behind;
+      layer.save();
+      layer.translate(x, y);
+      layer.transform(cos, sin, -sin, cos, 0, 0);
+      layer.drawImage(sprites[color], -w / 2, -h / 2, w, h);
+      layer.restore();
     }
 
-    // The mirror brightens as light collects, then flashes with the exposure.
+    // The mirror brightens with each photon collected and fades after the exposure is read out.
     const after = t - SHUTTER;
     const flash = after < 0 ? 0 : Math.exp(-after * 3.2);
-    const charge = collected / photons * (after < 0 ? 1 : Math.exp(-after * 1.6));
-    glow(mx, my, m.width * (.75 + .5 * flash), '255,226,170', .5 * charge + .5 * flash);
-    glow(sx, sy, height * .2, '255,226,170', .22 * aim * (1 + .25 * Math.sin(t * 2.4)) + .4 * flash);
+    const charge = Math.min(1, collected / (count * .024 * (SHUTTER - AIMED) / PERIOD)) * (after < 0 ? 1 : Math.exp(-after * 4));
+    glow(mx, my, m.width * .85, '255,232,195', .6 * charge);
     ctx.globalCompositeOperation = 'source-over';
+    scene.dataset.collected = collected;
 
-    // Viewfinder corners close on the star, then blink with the shutter.
-    const lock = ease((t - 1.8) / 1.6) * (1 - ease((t - RETURN) / .8));
+    // Viewfinder corners close on the star, blink with the shutter and hold through the pause.
+    const lock = Math.max(cycle === 0 ? 0 : 1 - ease(t / .35), ease((t - .4) / .5));
     if (lock > 0) {
       const r = height * (.165 + .1 * (1 - lock) - .02 * flash), c = r * .36;
       if (flash > .02) { ctx.fillStyle = `rgba(255,248,230,${.45 * flash})`; ctx.fillRect(sx - r, sy - r, 2 * r, 2 * r); }
@@ -156,6 +188,7 @@
     if (reduced.matches) {
       scope.style.transform = '';
       ctx.clearRect(0, 0, width, height);
+      behind.clearRect(0, 0, width, height);
     } else if (!paused && visible && !document.hidden) {
       last = performance.now();
       frame = requestAnimationFrame(tick);

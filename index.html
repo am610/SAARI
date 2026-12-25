@@ -368,6 +368,33 @@ h1 {
 .media-coverage img { width: 210px; height: 52px; object-fit: contain; object-position: left; margin-bottom: 6px; }
 .media-coverage span { display: block; font-size: 14px; color: var(--muted); }
 .media-coverage time { white-space: nowrap; }
+.media-video { max-width: 560px; margin: 20px 0 0; }
+.media-video a { position: relative; display: block; }
+.media-video img { display: block; width: 100%; height: auto; }
+.media-video a::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: 60px;
+  height: 60px;
+  margin: auto;
+  border-radius: 50%;
+  background: rgba(7, 21, 43, .8);
+}
+.media-video a::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  width: 18px;
+  height: 22px;
+  margin: auto;
+  transform: translateX(3px);
+  background: white;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+.media-video a:hover::before, .media-video a:focus-visible::before { background: var(--accent); }
 .boiler-block[id] { scroll-margin-top: 80px; }
 .technical-label {
   padding: 18px 0;
@@ -1448,6 +1475,12 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
       <dd>National Center for Supercomputing Applications (NCSA); Coordinated Science Laboratory, University of Illinois Urbana-Champaign</dd>
     </dl>
 
+    <div class="story-copy">
+      <p>Imagine four stars of equal mass at the corners of a spinning square. As the square turns, each star stays the same distance from the center. Now let two stars swing inward. Could the other two swing out just enough to keep the group’s overall spread exactly the same?</p>
+
+      <p>That balancing act is at the heart of a question mathematician Donald Saari posed in 1969. The measure of spread is called the moment of inertia. To calculate it, square each star’s distance from the group’s center of mass, multiply by that star’s mass and add up the four results.</p>
+    </div>
+
   <div class="nsf-hero-banner">
     <figure id="live-sim">
       <object id="sim" data="animations/media/four-body-comparison.svg" type="image/svg+xml"
@@ -1459,10 +1492,6 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
   </div>
 
     <div class="story-copy">
-      <p>Imagine four stars of equal mass at the corners of a spinning square. As the square turns, each star stays the same distance from the center. Now let two stars swing inward. Could the other two swing out just enough to keep the group’s overall spread exactly the same?</p>
-
-      <p>That balancing act is at the heart of a question mathematician Donald Saari posed in 1969. The measure of spread is called the moment of inertia. To calculate it, square each star’s distance from the group’s center of mass, multiply by that star’s mass and add up the four results.</p>
-
       <p>Astrophysicist Ayan Mitra and computer scientist Phuong M. Cao at Illinois’ National Center for Supercomputing Applications proved that Newton’s law of gravity rules out that trade-off for four equal masses. Their proof covers every collision-free arrangement in a plane, including ones that look nothing like a square.</p>
 
       <h2 id="people">How AI helped build the equal-mass proof</h2>
@@ -1537,6 +1566,13 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
             <span>By Ethan Holesha · <time datetime="2026-12-16">December 16, 2026</time></span>
           </li>
         </ul>
+        <figure class="media-video noprint">
+          <a href="https://www.yahoo.com/news/videos/u-researchers-solve-56-old-020435731.html">
+            <img src="assets/story_figures/wcia-poster.jpg" width="1200" height="672" loading="lazy"
+                 alt="Watch the WCIA 3 report on Yahoo News. Two researchers talk in an office above the headline “UIUC team cracks 56-year-old mystery.”">
+          </a>
+          <figcaption>WCIA 3’s one-minute video report, on Yahoo News. <time datetime="2026-12-16">December 16, 2026</time></figcaption>
+        </figure>
 
         <h3>About the researchers</h3>
         <p>At NCSA, Ayan Mitra studies the universe through observations of exploding stars. Phuong M. Cao leads a lab that studies how to protect scientific computing systems. <a href="#researcher-profiles">Read both profiles</a></p>
