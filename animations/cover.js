@@ -3,7 +3,8 @@
    The light follows simple physics, not to scale: the star shines steadily in every direction, photons leave
    at random times, move in straight lines at one speed, and only those that line up with the mirror are collected.
    The photons freeze during the pause and then carry on from the same places.
-   Without JavaScript, or with reduced motion, the cover is the still illustration. */
+   It plays for everyone, including when the system asks for reduced motion (Windows sends that request whenever
+   "Animation effects" is off), so the Pause button must stay visible. Without JavaScript the cover is a still. */
 (() => {
   const scene = document.querySelector('.carina-panorama');
   const nebula = scene?.querySelector('.carina-nebula');
@@ -62,7 +63,6 @@
 
   let aimed, width = 0, height = 0, clock = -LEAD, last = 0, frame = 0;
   let visible = true, paused = false;
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
   // 0 is the resting pose, 1 points at the star.
   function turn(aim) {
@@ -182,24 +182,19 @@
 
   function update() {
     cancelAnimationFrame(frame);
-    button.hidden = reduced.matches;
+    button.hidden = false;
     button.textContent = paused ? 'Play' : 'Pause';
     button.setAttribute('aria-label', `${paused ? 'Play' : 'Pause'} the telescope animation`);
-    if (reduced.matches) {
-      scope.style.transform = '';
-      ctx.clearRect(0, 0, width, height);
-      behind.clearRect(0, 0, width, height);
-    } else if (!paused && visible && !document.hidden) {
+    if (!paused && visible && !document.hidden) {
       last = performance.now();
       frame = requestAnimationFrame(tick);
     }
   }
 
   button.addEventListener('click', () => { paused = !paused; update(); });
-  reduced.addEventListener('change', update);
   document.addEventListener('visibilitychange', update);
   new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; update(); }).observe(scene);
-  new ResizeObserver(() => { resize(); if (!reduced.matches) draw(); }).observe(scene);
+  new ResizeObserver(() => { resize(); draw(); }).observe(scene);
   resize();
   update();
 })();
