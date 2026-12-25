@@ -33,8 +33,10 @@ Size: 327 modules, 157,559 lines (root module included; the two audit files are 
 > the angle `ω (t − t₀)` of the configuration at `t₀`. "Unconditional" means that this theorem has
 > no hypothesis beyond those in its statement: the Lean sources contain no `sorry`, `admit`,
 > `native_decide` or `axiom` declaration, and Lean reports that the theorem depends only on the
-> three standard axioms `propext`, `Classical.choice` and `Quot.sound`. Caveats: the proof has
-> been checked by the Lean 4 kernel only (no independent proof checker was run); several modules
+> three standard axioms `propext`, `Classical.choice` and `Quot.sound`. Lean's kernel
+> checked the proof, and `nanoda`, a second, separately written proof checker, accepts the theorem and
+> everything it depends on. Two other checkers, `con-leche` and Doppio, stopped at built-in limits
+> and gave no verdict (see [`proof-checkers.md`](../verification/proof-checkers.md)). Caveats: several modules
 > verify exact computational certificates inside the kernel (`decide`), and a full build needs
 > about 7.4 hours of CPU time in total (about 2 hours wall-clock on 8 cores; about 7 to 8 hours on
 > a single core), 18 GiB of resident memory for the heaviest module, and

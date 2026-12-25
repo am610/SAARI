@@ -1,12 +1,17 @@
 # Checking the Lean proof with Doppio
 
-[Doppio](https://github.com/leanprover/doppio) is a second, independent checker for Lean proofs. It is a small x86-64
+[Doppio](https://github.com/leanprover/doppio) is a separately written checker for Lean proofs. It is a small x86-64
 program with a Lean proof about its own machine code: if it accepts a file, the theorems and definitions in that file
 have a model in every set theory, and none of them proves `False`. Its authors call it an experimental, unsupported
 research preview.
 
 `lake build` checks the Saari proof with Lean's own kernel. Here the finished proof is exported to a file, with
 everything it rests on down to Lean's core library, and Doppio checks that file from the beginning.
+
+**Result (December 25, 2026): no verdict.** Doppio declined the main theorem because one multiplication in the proof is
+above its size limit, so `make lean-doppio` currently ends with `NOT ACCEPTED` and status 2. This is not an error found
+in the proof. The check of the 90 audited theorems did not run. Another checker, `nanoda`, accepts the main theorem; see
+[`proof-checkers.md`](../proof-checkers.md).
 
 ## Run it
 
