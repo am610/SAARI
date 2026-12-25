@@ -21,8 +21,25 @@ PEAK = [
 ]
 
 
+# About this much of each peak is Mathlib's compiled files, which all Lean processes share.
+SHARED = 1.5
+
+
 def peak(module):
-    return next(gib for pattern, gib in PEAK if re.search(pattern, module))
+    return next(gib for pattern, gib in PEAK if re.search(pattern, module)) - SHARED
+
+
+def preload(lean_dir):
+    """Read the compiled files once in sequence; loading them page by page from a disk is very slow."""
+    total = 0
+    for root in (os.path.join(lean_dir, ".lake", "packages"),):
+        for folder, _, files in os.walk(root):
+            for name in files:
+                if ".olean" in name:
+                    with open(os.path.join(folder, name), "rb") as fh:
+                        while chunk := fh.read(1 << 22):
+                            total += len(chunk)
+    return total / 2**30
 
 
 def import_graph(lean_dir):
@@ -51,8 +68,8 @@ def heights(graph):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("lean_dir", nargs="?", default=os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-    ap.add_argument("--mem", type=float, default=24, help="memory budget in GiB (default 24)")
-    ap.add_argument("--jobs", type=int, default=6, help="most modules at once (default 6)")
+    ap.add_argument("--mem", type=float, default=24, help="memory budget in GiB, beside about 4 GiB for Mathlib (default 24)")
+    ap.add_argument("--jobs", type=int, default=os.cpu_count() // 2, help="most modules at once (default: half the hardware threads)")
     ap.add_argument("--threads", type=int, default=4, help="LEAN_NUM_THREADS per module (default 4)")
     ap.add_argument("--log-dir", default="build-logs")
     args = ap.parse_args()
@@ -65,6 +82,8 @@ def main():
     if too_big:
         sys.exit("budget of %g GiB is too small for %s" % (args.mem, ", ".join(too_big)))
 
+    began = time.time()
+    print("read %.1f GiB of compiled Mathlib in %.0fs" % (preload(args.lean_dir), time.time() - began), flush=True)
     done, running, tried, times = set(), {}, {}, {}
     waiting, start = set(graph) - {"Saari"}, time.time()
 
