@@ -260,8 +260,9 @@ make lean-verify                      # from the repository root: build + both c
   only the light modules (`--file Saari/AuditLight.lean`); it does not cover the equal-mass
   theorem.
 
-What these checks do not cover: no independent re-checking of the compiled proofs outside
-`lake build` was performed, and the correspondence between the Lean statement and the paper's
+`nanoda` checked the headline theorem and its dependencies outside `lake build`; the other audited
+theorems were not checked this way (see [`proof-checkers.md`](../verification/proof-checkers.md)).
+What these checks do not cover: the correspondence between the Lean statement and the paper's
 theorem is a matter of reading the definitions in `Saari/Definitions.lean` (354 lines).
 
 ## Licence

@@ -4351,8 +4351,9 @@ and zero custom axioms. The proof has been checked by the Lean kernel.
 The tool <code>leanchecker-paranoid</code> replayed the two top-level
 modules with the same kernel. Refuto found no refutation of the main
 theorem or of its reduction to the three dimension exclusions, although
-its searches reached their time limits. No independent proof checker was
-run. Google DeepMind’s LEAP framework (<a
+its searches reached their time limits. A second, separately
+written proof checker, <code>nanoda</code>, also accepts the theorem and
+everything it depends on. Google DeepMind’s LEAP framework (<a
 href="https://arxiv.org/abs/2606.03303">arXiv:2606.03303</a>) was used
 to build the interactive proof graph.</p>
 <h1 class="unnumbered" id="acknowledgement">Acknowledgement</h1>

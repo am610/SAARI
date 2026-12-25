@@ -280,7 +280,9 @@ interval, with no hypothesis beyond those of the theorem, zero
 by the Lean kernel. The tool \texttt{leanchecker-paranoid} replayed the two
 top-level modules with the same kernel. Refuto found no refutation of the
 main theorem or of its reduction to the three dimension exclusions, although
-its searches reached their time limits. No independent proof checker was run.
+its searches reached their time limits. A second, separately written
+proof checker, \texttt{nanoda}, also accepts the theorem and everything it
+depends on.
 Google DeepMind's LEAP framework
 (\href{https://arxiv.org/abs/2606.03303}{arXiv:2606.03303}) was used to build
 the interactive proof graph.
