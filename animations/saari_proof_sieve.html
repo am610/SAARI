@@ -1460,7 +1460,7 @@
         <div class="gate-formula">Saari.saari_planar_four_equal_mass : SaariPlanarFourEqualMass</div>
         <div class="gate-foot">
           <span>Saari/EqualMassTheorem.lean · 327 modules · 157,559 L · Lean v4.35.0</span>
-          <span>Lean kernel only · all-masses theorem stays conditional in Lean</span>
+          <span>Checked by Lean and nanoda · all-masses theorem stays conditional in Lean</span>
         </div>
       </div>
     </section>
@@ -1555,7 +1555,7 @@ const SPECS = {
   eq_theorem: {
     kicker: "FOUR EQUAL MASSES · LEAN 4 KERNEL-VERIFIED, NO HYPOTHESIS",
     title: "Saari's Conjecture for Four Equal Masses in the Plane",
-    desc: "Proved in Lean 4 (v4.35.0, Mathlib v4.35.0) with no hypothesis beyond those in the statement: for every G, common mass m₀ and open time interval, a collision-free planar Newtonian solution with constant moment of inertia is a relative equilibrium. The sources contain no sorry, admit, native_decide or axiom; the theorem depends only on propext, Classical.choice and Quot.sound. Checked by the Lean kernel only (no independent proof checker was run). The theorem for arbitrary positive masses is not proved in Lean: it stays conditional on FourBodyPositiveDimClosure.",
+    desc: "Proved in Lean 4 (v4.35.0, Mathlib v4.35.0) with no hypothesis beyond those in the statement: for every G, common mass m₀ and open time interval, a collision-free planar Newtonian solution with constant moment of inertia is a relative equilibrium. The sources contain no sorry, admit, native_decide or axiom; the theorem depends only on propext, Classical.choice and Quot.sound. Checked by the Lean kernel; a second, separately written proof checker, nanoda, also accepts it. The theorem for arbitrary positive masses is not proved in Lean: it stays conditional on FourBodyPositiveDimClosure.",
     formula: "theorem Saari.saari_planar_four_equal_mass : SaariPlanarFourEqualMass\n  d ≤ 3,  d ≠ 3,  d ≠ 2,  d ≠ 1  ⇒  d ≤ 0  ⇒  relative equilibrium",
     files: ["lean/Saari/EqualMassTheorem.lean (32L) L29", "lean/ total: 327 modules, 157,559L", "Saari.lean 119L", "EqualMassDimBound.lean 1,122L", "EqualMassHaar.lean 1,367L", "EqualMassJetFlow.lean 1,730L", "EqualMassDimThree(.lean + /) 24,216L", "EqualMassDimOne/ 74,943L (incl. Interface/ 4,441L)", "EqualMassDimTwo(.lean + /) 45,446L", "Definitions.lean 354L", "Conservation.lean 1,691L", "DimensionZero.lean 417L", "Collinear.lean 659L", "AlgebraicPillars.lean 1,578L", "MassStrata.lean 1,219L", "SurfaceAndRankOne.lean 429L", "JetFlow.lean 966L", "Spine.lean 1,271L", "lean/STATEMENT_MAP.md"]
   },

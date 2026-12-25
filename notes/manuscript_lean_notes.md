@@ -17,7 +17,7 @@ Lean~\texttt{v4.35.0} and Mathlib~\texttt{v4.35.0} with zero
 at \href{https://github.com/am610/SAARI}{\texttt{github.com/am610/SAARI}}).
 For four equal masses Lean~4 proves Saari's conjecture with no
 hypothesis (\texttt{Saari.saari\_planar\_four\_equal\_mass}), checked by
-the Lean kernel only. Lean~4 also unconditionally proves the equivalence between the Euclidean
+the Lean kernel and by \texttt{nanoda}, a second proof checker. Lean~4 also unconditionally proves the equivalence between the Euclidean
 ($\mathbb{R}^2$) and complex ($\mathbb{C}$) formulations of Saari's
 conjecture, center-of-mass and unit-gravity reductions, conservation of
 energy and angular momentum, the Lagrange--Jacobi identity, Sundman's
@@ -56,7 +56,7 @@ the audited theorems depend only on \texttt{propext},
 \texttt{Classical.choice}, and \texttt{Quot.sound}). For four equal
 masses it proves Saari's conjecture with no hypothesis
 (\texttt{Saari.saari\_planar\_four\_equal\_mass}), checked by the Lean
-kernel only. Its supporting modules include:
+kernel and by \texttt{nanoda}, a second proof checker. Its supporting modules include:
 \begin{enumerate}
 \item \emph{Problem specification (\path{Saari/Definitions.lean}):}
   Formalizes collision-free planar Newtonian $n$-body solutions in
