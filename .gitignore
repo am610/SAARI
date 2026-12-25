@@ -22,3 +22,5 @@ __pycache__/
 /saari_equal_mass.pdf
 /saari_equal_mass.synctex.gz
 /lean/.lake/
+/verification/doppio/out/
+build-logs/

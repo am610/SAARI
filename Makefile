@@ -20,7 +20,7 @@ PYTHON ?= python3
         lean-sorry-check lean-axioms lean-purity lean-light lean-stats \
         lean-definitions lean-conservation lean-d0 lean-collinear lean-pillars \
         lean-mass-strata lean-surface-rank1 lean-jetflow lean-spine \
-        lean-clean lean-rebuild
+        lean-clean lean-rebuild lean-build-limited lean-doppio
 
 help:
 	@echo "Saari Planar Four-Body (four equal masses) — Lean 4 Verification Makefile"
@@ -35,6 +35,8 @@ help:
 	@echo "  make lean-light    Build only the supporting modules (minutes, < 4 GB); no certificate modules"
 	@echo "NOTE: the full build needs a large-memory machine and hours of CPU; see lean/README.md."
 	@echo "  make lean-rebuild  Clean Saari build artifacts and re-verify from scratch against Mathlib"
+	@echo "  make lean-build-limited MEM=24  Full build within a memory budget in GiB"
+	@echo "  make lean-doppio   Check the built proof with Doppio (x86-64 Linux)"
 	@echo "  make lean-stats    Print module line counts across lean/"
 	@echo "  make lean-clean    Remove Saari build outputs (preserves downloaded Mathlib cache)"
 	@echo ""
@@ -66,6 +68,15 @@ lean-cache: check-lake
 lean-build: check-lake
 	@echo "==> Kernel-compiling Saari Lean 4 library ..."
 	cd "$(LEAN_DIR)" && "$(LAKE)" build
+
+# The same library, one `lake build <Module>` at a time within MEM GiB (for machines with about 30 GB of RAM).
+MEM ?= 24
+lean-build-limited: check-lake
+	LAKE="$(LAKE)" $(PYTHON) "$(LEAN_DIR)/scripts/build_limited.py" --mem $(MEM) "$(LEAN_DIR)"
+
+# Export the built proof and check it with Doppio (x86-64 Linux); see verification/doppio/README.md.
+lean-doppio: check-lake
+	PATH="$(dir $(LAKE)):$$PATH" verification/doppio/run.sh
 
 # Supporting modules only (no certificate-heavy module): what hosted CI can build.
 lean-light: check-lake
