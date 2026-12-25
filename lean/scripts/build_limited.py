@@ -17,7 +17,7 @@ PEAK = [
     (r"TriangleMarchIndepOkR$", 14.5), (r"TriangleElimMem", 14), (r"RuppertCerts$", 14),
     (r"RectCerts[PQ]$", 12.5), (r"TriangleMarchIndepYNode\d+$", 9.2),
     (r"TriangleMarchGoldenYOkR$|TriangleElimGoldenHeavy|FastCert$", 9),
-    (r"\.EqualMassDimTwo", 4.2), (r".", 7),
+    (r"\.EqualMassDimTwo", 4.2), (r".", 6),
 ]
 
 
