@@ -148,7 +148,7 @@ pre code { background: transparent; border: 0; padding: 0; }
   border-radius: 1px;
 }
 
-/* Blend the Roman illustration over the Carina photograph, then fade both into the page. */
+/* Blend Orion and the Roman illustration into the Carina photograph. */
 .carina-cover {
   position: relative;
   margin: 0;
@@ -167,6 +167,29 @@ pre code { background: transparent; border: 0; padding: 0; }
   border-radius: 0;
   object-fit: cover;
   object-position: 50% 51%;
+}
+.carina-panorama .orion-trapezium {
+  position: absolute;
+  left: 31.55%;
+  top: 43%;
+  transform: translate(-50%, -50%);
+  width: auto;
+  max-width: none;
+  height: 126%;
+  aspect-ratio: 1;
+  background: url("assets/story_figures/orion_trapezium_f106_f158_f213.webp") center / cover no-repeat;
+  mask-image: radial-gradient(closest-side, #000 56%, rgba(0,0,0,.8) 66%, transparent 99%);
+}
+/* Cover E and its label with sky from just to their right in the same photograph. */
+.orion-trapezium::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: inherit;
+  transform: translateX(-12%);
+  mask-image:
+    radial-gradient(ellipse 6.6% 5.6% at 79.4% 40.4%, #000 52%, transparent),
+    radial-gradient(ellipse 5.9% 5.8% at 83.7% 38%, #000 55%, transparent);
 }
 .carina-panorama .roman-telescope {
   position: absolute;
@@ -228,13 +251,22 @@ pre code { background: transparent; border: 0; padding: 0; }
   background: rgba(7, 21, 43, .74);
 }
 .carina-cover a { color: inherit; }
+.carina-cover small { font: inherit; }
+.carina-cover small::before { content: ' · '; }
 @media (min-width: 641px) and (max-width: 1320px) {
-  .carina-cover figcaption { left: 0; right: auto; padding: 8px 12px; font-size: 11px; }
+  .carina-cover figcaption { padding: 8px 12px; font-size: 11px; }
   .carina-panorama .roman-telescope { left: 62%; }
+}
+@media (min-width: 641px) and (max-width: 1140px) {
+  .carina-cover figcaption { text-align: right; }
+  .carina-cover figcaption span, .carina-cover figcaption small { display: block; }
+  .carina-cover figcaption small::before { content: none; }
+  .cover-toggle { margin-top: 5px; }
 }
 @media (max-width: 640px) {
   .carina-cover { height: 188px; }
-  .carina-panorama .roman-telescope { left: 69%; top: 55%; height: 112%; }
+  .carina-panorama .orion-trapezium { left: 26%; top: 48%; height: min(120%, 60vw); }
+  .carina-panorama .roman-telescope { left: 71%; top: 55%; height: min(112%, 50vw); }
   .carina-panorama .roman-background { mask-image: radial-gradient(ellipse 37% 65% at 50% 45%, #000 40%, rgba(0,0,0,.72) 60%, transparent 100%); }
   .carina-cover figcaption { padding: 5px 8px; font-size: 11px; }
 }
@@ -1429,6 +1461,8 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
   <div class="carina-panorama">
     <img class="carina-nebula" src="assets/story_figures/carina-cover.webp" width="2008" height="1478" fetchpriority="high"
          alt="Blue and amber clouds of gas and dust in the Carina Nebula.">
+    <div class="orion-trapezium" role="img"
+         aria-label="Four stars of the Orion Trapezium, labeled A through D, superimposed on Carina."></div>
     <div class="roman-telescope">
       <img class="roman-background" src="assets/story_figures/roman-telescope-background.webp" width="1600" height="900" fetchpriority="high" alt="">
       <div class="roman-scope">
@@ -1439,7 +1473,7 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
     </div>
     <canvas aria-hidden="true"></canvas>
   </div>
-  <figcaption><span><a href="#ref-3">Carina Nebula</a> · NASA Roman telescope illustration</span><button class="cover-toggle" type="button" hidden>Pause</button></figcaption>
+  <figcaption><span><a href="#ref-3">Carina</a> · <a href="https://demo.astralsecure.com/figures/orion_trapezium_f106_f158_f213.webp">Orion Trapezium</a><small>Roman illustration</small></span><button class="cover-toggle" type="button" hidden>Pause</button></figcaption>
 </figure>
 
 <div class="page">
@@ -2092,7 +2126,7 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
   </div>
 </footer>
 
-<script src="animations/cover.js"></script>
+<script src="animations/cover.js?v=dea1d0a6"></script>
 <script src="animations/media/unequal-orbit.js"></script>
 <script src="animations/unequal-player.js"></script>
 <script>
