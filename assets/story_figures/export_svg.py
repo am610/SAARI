@@ -23,7 +23,7 @@ def export(pdf, width):
 The drawing shows four bodies moving from an equilateral triangle with one body
 at its center to a different shape. Open circles mark their starting points.
 AI tools helped draft lemmas and scripts. The authors revised drafts after failed checks.
-Lean verified 327 proof modules, and 90 theorems passed an axiom audit.
+Lean verified 342 proof modules, and 90 theorems passed an axiom audit.
 The leanchecker-paranoid tool replayed the two modules containing the equal-mass
 theorem and its reduction. Refuto found no refutations in time-limited tests of
 two statements and five claims about the definitions.

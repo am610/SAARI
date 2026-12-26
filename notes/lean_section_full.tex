@@ -2,14 +2,14 @@
 
 To complement the $112$ exact symbolic and ball-arithmetic scripts in
 \path{verification/} ($20{,}187$ lines of Python, Singular, and
-FLINT/Arb code), the repository includes a $157{,}559$-line Lean~4
+FLINT/Arb code), the repository includes a $159{,}446$-line Lean~4
 formalization in \path{lean/} (\texttt{leanprover/lean4:v4.35.0},
-Mathlib~\texttt{v4.35.0}, $327$ modules, zero \texttt{sorry}s, zero custom axioms;
+Mathlib~\texttt{v4.35.0}, $342$ modules, zero \texttt{sorry}s, zero custom axioms;
 the audited theorems depend only on \texttt{propext},
 \texttt{Classical.choice}, and \texttt{Quot.sound}). For four equal
 masses it proves Saari's conjecture with no hypothesis
 (\texttt{Saari.saari\_planar\_four\_equal\_mass}), checked by the Lean
-kernel and by \texttt{nanoda}, a second proof checker. Its supporting modules include:
+kernel and by three other proof checkers, Doppio, \texttt{nanoda} and \texttt{con-leche}. Its supporting modules include:
 \begin{enumerate}
 \item \emph{Problem specification (\path{Saari/Definitions.lean}):}
   Formalizes collision-free planar Newtonian $n$-body solutions in

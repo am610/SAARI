@@ -1,13 +1,13 @@
 \paragraph{Note on Lean~4 formal verification.}
 Alongside the $112$ exact symbolic and interval-arithmetic verification
 scripts in \path{verification/}, this work is accompanied by an
-$157{,}559$-line kernel-verified Lean~4 library (\path{lean/}, built on
+$159{,}446$-line kernel-verified Lean~4 library (\path{lean/}, built on
 Lean~\texttt{v4.35.0} and Mathlib~\texttt{v4.35.0} with zero
 \texttt{sorry}s and zero custom axioms, reproducible via \texttt{make}
 at \href{https://github.com/am610/SAARI}{\texttt{github.com/am610/SAARI}}).
 For four equal masses Lean~4 proves Saari's conjecture with no
 hypothesis (\texttt{Saari.saari\_planar\_four\_equal\_mass}), checked by
-the Lean kernel and by \texttt{nanoda}, a second proof checker. Lean~4 also unconditionally proves the equivalence between the Euclidean
+the Lean kernel and by three other proof checkers, Doppio, \texttt{nanoda} and \texttt{con-leche}. Lean~4 also unconditionally proves the equivalence between the Euclidean
 ($\mathbb{R}^2$) and complex ($\mathbb{C}$) formulations of Saari's
 conjecture, center-of-mass and unit-gravity reductions, conservation of
 energy and angular momentum, the Lagrange--Jacobi identity, Sundman's

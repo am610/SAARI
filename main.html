@@ -4341,9 +4341,9 @@ Fable 5.2 completed the formalization by proving those hypotheses in
 Lean: the dimension bound and the exclusions of dimensions one, two and
 three. The main theorem is thereby fully formalized in Lean 4
 (<code>v4.35.0</code>, Mathlib <code>v4.35.0</code>;
-<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mn>327</mn><annotation encoding="application/x-tex">327</annotation></semantics></math>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mn>342</mn><annotation encoding="application/x-tex">342</annotation></semantics></math>
 modules,
-<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mn>157</mn><mo>,</mo><mn>559</mn></mrow><annotation encoding="application/x-tex">157{,}559</annotation></semantics></math>
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mn>159</mn><mo>,</mo><mn>446</mn></mrow><annotation encoding="application/x-tex">159{,}446</annotation></semantics></math>
 lines) as <code>Saari.saari_planar_four_equal_mass</code>, for an
 arbitrary gravitational constant, common mass and open time interval,
 with no hypothesis beyond those of the theorem, zero <code>sorry</code>s
@@ -4351,9 +4351,9 @@ and zero custom axioms. The proof has been checked by the Lean kernel.
 The tool <code>leanchecker-paranoid</code> replayed the two top-level
 modules with the same kernel. Refuto found no refutation of the main
 theorem or of its reduction to the three dimension exclusions, although
-its searches reached their time limits. A second, separately
-written proof checker, <code>nanoda</code>, also accepts the theorem and
-everything it depends on. Google DeepMind’s LEAP framework (<a
+its searches reached their time limits. Three separately
+written proof checkers, Doppio, <code>nanoda</code> and <code>con-leche</code>,
+also accept the theorem and everything it depends on. Google DeepMind’s LEAP framework (<a
 href="https://arxiv.org/abs/2606.03303">arXiv:2606.03303</a>) was used
 to build the interactive proof graph.</p>
 <h1 class="unnumbered" id="acknowledgement">Acknowledgement</h1>
@@ -4364,7 +4364,7 @@ scale and pace that exceeded the authors’ capacity to follow every
 exploratory branch and intermediate step in real time. The resulting
 research record comprises approximately 32,000 lines of LaTeX and 112
 verification scripts containing approximately 20,200 lines of code,
-together with a 157,559-line Lean 4 formalization, including extensive
+together with a 159,446-line Lean 4 formalization, including extensive
 exploratory and discarded analyses. Based on the scale and breadth of
 this record, the authors estimate that reproducing the investigation
 from scratch by a single researcher could plausibly require on the order

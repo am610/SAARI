@@ -893,7 +893,7 @@
   <div class="brand">
     <span class="blueprint-tag">Architectural Proof Cross-Section</span>
     <h1>The Dimensional Sieve — Saari’s Conjecture (N = 4)</h1>
-    <span class="subtitle">32,154 manuscript lines · 744 nodes · 112 verifiers · 157,559 Lean 4 lines</span>
+    <span class="subtitle">32,154 manuscript lines · 744 nodes · 112 verifiers · 159,446 Lean 4 lines</span>
   </div>
 
   <div class="toolbar">
@@ -926,7 +926,7 @@
         <div class="metric-lbl">23,500 / 32,154 TeX Lines</div>
       </div>
       <div class="metric-box lean">
-        <div class="metric-val">157,559 Lines</div>
+        <div class="metric-val">159,446 Lines</div>
         <div class="metric-lbl">Lean 4 (0 sorry · Four Equal Masses Proved)</div>
       </div>
       <div class="metric-box cas">
@@ -1061,7 +1061,7 @@
                 </div>
                 <div class="gate-title">d = 3 Excluded in Lean for Four Equal Masses</div>
                 <div class="gate-formula">equal_mass_no_dim_three : d ≠ 3</div>
-                <div class="gate-foot"><span>EqualMassDimThree/</span><span>20 modules · 24,219 L</span></div>
+                <div class="gate-foot"><span>EqualMassDimThree/</span><span>20 modules · 24,216 L</span></div>
               </div>
             </div>
 
@@ -1146,7 +1146,7 @@
                   </div>
                   <div class="gate-title">d = 2 Excluded in Lean for Four Equal Masses</div>
                   <div class="gate-formula">equal_mass_no_dim_two : d ≠ 2</div>
-                  <div class="gate-foot"><span>EqualMassDimTwo/</span><span>113 modules · 45,404 L</span></div>
+                  <div class="gate-foot"><span>EqualMassDimTwo/</span><span>113 modules · 45,446 L</span></div>
                 </div>
               </div>
             </div>
@@ -1242,7 +1242,7 @@
                   </div>
                   <div class="step-connector"></div>
                   <div class="gate-card" data-engine="lean" data-inspect="eq_d1">
-                    <div class="gate-top"><span class="gate-code">75,051 L</span><span class="engine-badge lean">Lean 4</span></div>
+                    <div class="gate-top"><span class="gate-code">76,830 L</span><span class="engine-badge lean">Lean 4</span></div>
                     <div class="gate-title">d = 1 Excluded in Lean (Equal Masses)</div>
                     <div class="gate-formula">equal_mass_no_dim_one · EqualMassDimOne/</div>
                   </div>
@@ -1459,8 +1459,8 @@
         <div class="gate-title">Saari’s Conjecture for Four Equal Masses in the Plane</div>
         <div class="gate-formula">Saari.saari_planar_four_equal_mass : SaariPlanarFourEqualMass</div>
         <div class="gate-foot">
-          <span>Saari/EqualMassTheorem.lean · 327 modules · 157,559 L · Lean v4.35.0</span>
-          <span>Checked by Lean and nanoda · all-masses theorem stays conditional in Lean</span>
+          <span>Saari/EqualMassTheorem.lean · 342 modules · 159,446 L · Lean v4.35.0</span>
+          <span>Checked by Lean, Doppio, nanoda and con-leche · all-masses theorem stays conditional in Lean</span>
         </div>
       </div>
     </section>
@@ -1493,7 +1493,7 @@ d = 0          ══▶  SO(2) Relative Equilibrium (✓)</div>
       <div class="pill-list" id="insp-files">
         <span class="file-pill">manuscript/main.tex (L1–L32154)</span>
         <span class="file-pill">lean/Saari/Spine.lean (1,271L)</span>
-        <span class="file-pill">lean/ (327 modules, 157,559L)</span>
+        <span class="file-pill">lean/ (342 modules, 159,446L)</span>
         <span class="file-pill">animations/proof_graph.json (744 nodes)</span>
       </div>
     </div>
@@ -1503,7 +1503,7 @@ d = 0          ══▶  SO(2) Relative Equilibrium (✓)</div>
       <table class="legend-table">
         <tr>
           <td><span class="engine-badge lean">Lean 4</span></td>
-          <td>Kernel-checked with Mathlib v4.35.0 (327 modules, 157,559L, 0 sorry)</td>
+          <td>Kernel-checked with Mathlib v4.35.0 (342 modules, 159,446L, 0 sorry)</td>
         </tr>
         <tr>
           <td><span class="engine-badge prose">Alg. Geom.</span></td>
@@ -1550,14 +1550,14 @@ const SPECS = {
     title: "Exclusion of Dimension One for Four Equal Masses",
     desc: "Proved in Lean 4 with no hypothesis beyond 54 ≤ U² (supplied by the reduction), for four equal masses only: Laurent phase arcs, shape infinity, local collision analysis, true-triple collisions, the nontrue-triangle classification, and the elimination and march certificates checked inside the kernel. For unequal masses the d = 1 chambers 1D–1H remain hypothesis fields of StratifiedFourBodyPositiveDimClosure.",
     formula: "equal_mass_no_dim_one :  sqDistZariskiDim a b z ≠ 1\nFiniteInertialLaurentModel.no_three_or_more_zeros",
-    files: ["lean/Saari/EqualMassDimOne/ (174 modules, 70,502L)", "lean/Saari/EqualMassDimOne/Interface/ (6 modules, 4,441L)", "Interface/NoDimOne.lean L26"]
+    files: ["lean/Saari/EqualMassDimOne/ (189 modules, 72,389L)", "lean/Saari/EqualMassDimOne/Interface/ (6 modules, 4,441L)", "Interface/NoDimOne.lean L26"]
   },
   eq_theorem: {
     kicker: "FOUR EQUAL MASSES · LEAN 4 KERNEL-VERIFIED, NO HYPOTHESIS",
     title: "Saari's Conjecture for Four Equal Masses in the Plane",
-    desc: "Proved in Lean 4 (v4.35.0, Mathlib v4.35.0) with no hypothesis beyond those in the statement: for every G, common mass m₀ and open time interval, a collision-free planar Newtonian solution with constant moment of inertia is a relative equilibrium. The sources contain no sorry, admit, native_decide or axiom; the theorem depends only on propext, Classical.choice and Quot.sound. Checked by the Lean kernel; a second, separately written proof checker, nanoda, also accepts it. The theorem for arbitrary positive masses is not proved in Lean: it stays conditional on FourBodyPositiveDimClosure.",
+    desc: "Proved in Lean 4 (v4.35.0, Mathlib v4.35.0) with no hypothesis beyond those in the statement: for every G, common mass m₀ and open time interval, a collision-free planar Newtonian solution with constant moment of inertia is a relative equilibrium. The sources contain no sorry, admit, native_decide or axiom; the theorem depends only on propext, Classical.choice and Quot.sound. Checked by the Lean kernel; three separately written proof checkers, Doppio, nanoda and con-leche, also accept it. The theorem for arbitrary positive masses is not proved in Lean: it stays conditional on FourBodyPositiveDimClosure.",
     formula: "theorem Saari.saari_planar_four_equal_mass : SaariPlanarFourEqualMass\n  d ≤ 3,  d ≠ 3,  d ≠ 2,  d ≠ 1  ⇒  d ≤ 0  ⇒  relative equilibrium",
-    files: ["lean/Saari/EqualMassTheorem.lean (32L) L29", "lean/ total: 327 modules, 157,559L", "Saari.lean 119L", "EqualMassDimBound.lean 1,122L", "EqualMassHaar.lean 1,367L", "EqualMassJetFlow.lean 1,730L", "EqualMassDimThree(.lean + /) 24,216L", "EqualMassDimOne/ 74,943L (incl. Interface/ 4,441L)", "EqualMassDimTwo(.lean + /) 45,446L", "Definitions.lean 354L", "Conservation.lean 1,691L", "DimensionZero.lean 417L", "Collinear.lean 659L", "AlgebraicPillars.lean 1,578L", "MassStrata.lean 1,219L", "SurfaceAndRankOne.lean 429L", "JetFlow.lean 966L", "Spine.lean 1,271L", "lean/STATEMENT_MAP.md"]
+    files: ["lean/Saari/EqualMassTheorem.lean (32L) L29", "lean/ total: 342 modules, 159,446L", "Saari.lean 119L", "EqualMassDimBound.lean 1,122L", "EqualMassHaar.lean 1,367L", "EqualMassJetFlow.lean 1,730L", "EqualMassDimThree(.lean + /) 24,216L", "EqualMassDimOne/ 76,830L (incl. Interface/ 4,441L)", "EqualMassDimTwo(.lean + /) 45,446L", "Definitions.lean 354L", "Conservation.lean 1,691L", "DimensionZero.lean 417L", "Collinear.lean 659L", "AlgebraicPillars.lean 1,578L", "MassStrata.lean 1,219L", "SurfaceAndRankOne.lean 429L", "JetFlow.lean 966L", "Spine.lean 1,271L", "lean/STATEMENT_MAP.md"]
   },
   cap_intake: {
     kicker: "INTAKE CAP · L65–L2873",

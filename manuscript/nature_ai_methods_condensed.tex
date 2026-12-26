@@ -236,7 +236,7 @@ other cases, including equal-mass square rigidity, the Gram square
 obstruction, $d=2$ seven-point pairing-divisor mass equality, and the
 exclusion of one $d=1$ profile. It also proves that the theorem follows
 \emph{if} the normalized positive-dimensional cases are excluded. Those
-exclusions entered that version as explicit hypotheses. They have since been proved in Lean: the current formalization (327 modules, 157,559 lines) proves the equal-mass theorem with no hypothesis, checked by the Lean kernel and by \texttt{nanoda}, a second proof checker. Table~\ref{tab:evidence} summarizes what each layer of
+exclusions entered that version as explicit hypotheses. They have since been proved in Lean: the current formalization (342 modules, 159,446 lines) proves the equal-mass theorem with no hypothesis, checked by the Lean kernel, Doppio, \texttt{nanoda} and \texttt{con-leche}. Table~\ref{tab:evidence} summarizes what each layer of
 evidence does and does not show.
 
 \begin{table}[t]
@@ -263,7 +263,7 @@ Model review &
 Missing hypotheses on locality, continuation and collision cases were
 found and repaired. &
 Completeness: a review can miss a gap. \\
-Lean~4 kernel, and \texttt{nanoda}, a second checker &
+Lean~4 kernel, Doppio, \texttt{nanoda}, \texttt{con-leche} &
 The equal-mass theorem as stated in Lean, with no hypothesis: mechanics,
 $d=0$ rigidity and the exclusions for $d=1,2,3$. &
 Whether the Lean statement matches the intended theorem. \\
