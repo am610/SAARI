@@ -36,7 +36,7 @@
 \newcommand{\fig}[1]{Figure~\ref{fig:#1}}
 \newcommand{\R}{\mathbb R}
 \newcommand{\C}{\mathbb C}
-\newcommand{\commit}{c3041d247085eeef902f0a6b371d79aace944865}
+\newcommand{\commit}{cb62a3256fa76252019502cced98e5d752eb11fd}
 \newcommand{\projectfile}[2]{\href{https://github.com/am610/SAARI/blob/\commit/#1}{#2}}
 \newcommand{\projref}[1]{\href{https://saariproject.web.illinois.edu/}{#1}}
 \tikzset{
@@ -377,7 +377,10 @@ the rotation rate is nonzero.
 
 The Lean~4 \projectfile{lean/Saari/EqualMassTheorem.lean}{proof of the theorem}
 combines the dimension bound and all three exclusions without added axioms
-or unfinished steps. The statement map compares the two proofs~\cite{code}.
+or unfinished steps. Three separately written
+\projectfile{verification/proof-checkers.md}{proof checkers}, Doppio,
+\texttt{nanoda} and \texttt{con-leche}, also accept the theorem.
+The statement map compares the two proofs~\cite{code}.
 
 \begingroup
 \footnotesize
