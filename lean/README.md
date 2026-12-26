@@ -34,9 +34,8 @@ Size: 342 modules, 159,446 lines (root module included; the two audit files are 
 > no hypothesis beyond those in its statement: the Lean sources contain no `sorry`, `admit`,
 > `native_decide` or `axiom` declaration, and Lean reports that the theorem depends only on the
 > three standard axioms `propext`, `Classical.choice` and `Quot.sound`. Lean's kernel
-> checked the proof, and Doppio, a second, separately written proof checker, accepts the theorem and
-> everything it depends on, together with all 90 audited theorems. A third checker, `nanoda`, accepted the
-> theorem before some certificates were rewritten for Doppio. A fourth, `con-leche`, stopped at a built-in limit and gave no verdict (see
+> checked the proof. Three separately written proof checkers, Doppio, `nanoda` and `con-leche`, also accept
+> the theorem and everything it depends on (see
 > [`proof-checkers.md`](../verification/proof-checkers.md)). Caveats: several modules
 > verify exact computational certificates inside the kernel (`decide`), and a full build needs
 > an estimated 8.6 hours of CPU time in total (7.4 hours measured before the certificates were rewritten,

@@ -1,20 +1,20 @@
 # Other proof checkers on the Lean proof
 
 Lean's own kernel accepts the proof of `Saari.saari_planar_four_equal_mass`. On December 25, 2026 we ran three other
-checkers on the same theorem, with everything it rests on down to Lean's core library. Doppio accepted the current version of the proof, and
-`nanoda` accepted the version before it. The third, `con-leche`, stopped at a limit built into it and gave no verdict.
+checkers on the same theorem, with everything it rests on down to Lean's core library. All three accept the current version of the proof.
 
 The proof has two versions here. Doppio could not finish the first one, so we rewrote some of its certificates to use
 shorter numbers. The statement of the theorem did not change.
 
 | Checker | First version (commit `77e387a`) | Current version |
 |---|---|---|
-| Doppio | No verdict: declined a multiplication above its size limit, exit status 2 | **Accepted**: `verdict 0`, exit status 0 |
-| `nanoda` 0.4.19 | **Accepted**: `Checked 85544 declarations with no errors`, exit status 0 | Not finished yet |
-| `con-leche` | No verdict: ran out of its step limit, exit status 3 | Not run |
+| Doppio | No verdict: declined a multiplication above its size limit | **Accepted**: `verdict 0` |
+| `nanoda` 0.4.19 | **Accepted**: `Checked 85544 declarations with no errors` | **Accepted**: `Checked 85792 declarations with no errors` |
+| `con-leche` | No verdict: ran out of its step limit (build from Lean 4.35.0) | **Accepted**: `accepted 83356 declarations (--verified)` (newer build, one option changed) |
 
-We ran the checkers ourselves. The table is about the theorem for four equal masses. Doppio also accepted all 90 theorems
-of `lean/Saari/Audit.lean` in one file.
+Every accepted run ended with exit status 0. We ran the checkers ourselves. The table is about the theorem for four equal
+masses. Doppio and `con-leche` also accepted all 90 theorems of `lean/Saari/Audit.lean` in one file; we did not run
+`nanoda` on that file.
 
 ## Input
 
@@ -50,28 +50,37 @@ The checker is `nanoda_bin` from the Lean 4.35.0 toolchain, SHA-256
  "pp_declars": ["Saari.saari_planar_four_equal_mass"], "pp_to_stdout": true, "print_success_message": true}
 ```
 
-Output, without the three axioms it also prints:
+Output on the current version, without the three axioms it also prints:
 
 ```
 theorem Saari.saari_planar_four_equal_mass : Saari.SaariPlanarFourEqualMass := _
-Checked 85544 declarations with no errors
+Checked 85792 declarations with no errors
 ```
 
-This output is from the first version. The run took 1 h 22 min with two threads and about 25 GB of memory. An earlier run with four threads ran out of memory
-on a machine with 31 GB. With `nat_extension` on, `nanoda` does large whole-number calculations with its own built-in
-arithmetic, which is trusted here.
+The run took 1 h 25 min with two threads and 20 GB of memory. An earlier run with four threads, on the first version, ran
+out of memory on a machine with 31 GB. With `nat_extension` on, `nanoda` does large whole-number calculations with its own
+built-in arithmetic, which is trusted here.
 
-## `con-leche`: no verdict
+## `con-leche`: accepted
 
-The checker is `con-leche` from the same toolchain, SHA-256
-`23a32522ea2c79f4ec8b48916272b37a423bda171e57cd83cfcf142eec50e621`. We ran `--verified` on two machines and `--trusted` on
-one, on the first version. All three runs stopped at the same place after 13 to 15 minutes:
+The `con-leche` in the Lean 4.35.0 toolchain (SHA-256
+`23a32522ea2c79f4ec8b48916272b37a423bda171e57cd83cfcf142eec50e621`) stops at a fixed step limit, at
+`Saari.EqualMass.RP.GoldenY.gnode00._proof_1_1`. Newer versions no longer have that limit. We built commit
+`542178dc` of [con-leche](https://github.com/leanprover/con-leche) with Lean 4.37.0 and ran it with its loop optimizer off:
 
+```sh
+git clone https://github.com/leanprover/con-leche && cd con-leche && git checkout 542178dc && lake build con-leche
+.lake/build/bin/con-leche --verified --jobs=4 --no-loop-partial-evaluation headline.ndjson
 ```
-con-leche: internal error: fuel exhausted: defeq loop [at theorem Saari.EqualMass.RP.GoldenY.gnode00._proof_1_1, fold position 70870]
-```
 
-No command-line option changes this limit.
+With the optimizer on, which is the default, the node checks `gnode00` and `ynode00`, run at the same time,
+exceeded a 55 GB memory limit. With it off, they take 13 and 30 seconds and at most 7 GB. Con-leche's theorem `model_exists` covers both settings. We did not rebuild
+con-leche's own proof.
+
+| Run on the current version | Declarations | Time | Memory |
+|---|---:|---:|---:|
+| Main theorem | 83356 | 34 min | 49 GB |
+| 90 audited theorems | 83926 | 33 min | 46 GB |
 
 ## Doppio: accepted
 
