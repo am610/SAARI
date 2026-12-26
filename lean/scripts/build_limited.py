@@ -14,7 +14,7 @@ import argparse, json, os, re, resource, subprocess, sys, time
 # Expected peak resident memory in GiB, from lean/README.md with a small margin. First match wins.
 PEAK = [
     (r"EqualMassDimOne\.TTUnifP0$", 19), (r"EqualMassDimOne\.TTGen$", 15),
-    (r"TriangleMarchIndepOkR$", 14.5), (r"TriangleElimMem", 14), (r"RuppertCerts$", 14),
+    (r"TriangleMarchIndepOkR$", 14.5), (r"TriangleElimMem(P|K)\d", 17.5), (r"TriangleElimGoldenHeavy[45]", 18), (r"RuppertCerts$", 14),
     (r"RectCerts[PQ]$", 12.5), (r"TriangleMarchIndepYNode\d+$", 9.2),
     (r"TriangleMarchGoldenYOkR$|TriangleElimGoldenHeavy|FastCert$", 9),
     (r"\.EqualMassDimTwo", 4.2), (r".", 6),

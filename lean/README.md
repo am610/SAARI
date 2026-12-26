@@ -19,12 +19,12 @@ def SaariPlanarFourEqualMass : Prop :=
 
 Toolchain: `leanprover/lean4:v4.35.0`, Mathlib `v4.35.0`
 (commit `56a005855ea17e0b0958f73ec801ae140b0a1679`).
-Size: 327 modules, 157,559 lines (root module included; the two audit files are not counted).
+Size: 342 modules, 159,446 lines (root module included; the two audit files are not counted).
 
 ## For the paper: what is proved, in one paragraph
 
-> The theorem is formalized in Lean 4 (v4.35.0) with Mathlib (v4.35.0): 327 modules, about
-> 158,000 lines. The Lean statement `Saari.saari_planar_four_equal_mass` says: for every
+> The theorem is formalized in Lean 4 (v4.35.0) with Mathlib (v4.35.0): 342 modules, about
+> 159,000 lines. The Lean statement `Saari.saari_planar_four_equal_mass` says: for every
 > gravitational constant `G > 0`, every common mass `m₀ > 0`, every open time interval `(a, b)`
 > and every pair of functions `q, v : ℝ → (ℝ²)⁴` such that on `(a, b)` the four positions are
 > pairwise distinct, `q' = v` and `v'` is the Newtonian acceleration, if the moment of inertia
@@ -34,12 +34,13 @@ Size: 327 modules, 157,559 lines (root module included; the two audit files are 
 > no hypothesis beyond those in its statement: the Lean sources contain no `sorry`, `admit`,
 > `native_decide` or `axiom` declaration, and Lean reports that the theorem depends only on the
 > three standard axioms `propext`, `Classical.choice` and `Quot.sound`. Lean's kernel
-> checked the proof, and `nanoda`, a second, separately written proof checker, accepts the theorem and
-> everything it depends on. Two other checkers, `con-leche` and Doppio, stopped at built-in limits
-> and gave no verdict (see [`proof-checkers.md`](../verification/proof-checkers.md)). Caveats: several modules
+> checked the proof, and Doppio, a second, separately written proof checker, accepts the theorem and
+> everything it depends on, together with all 90 audited theorems. A third checker, `nanoda`, accepted the
+> theorem before some certificates were rewritten for Doppio. A fourth, `con-leche`, stopped at a built-in limit and gave no verdict (see
+> [`proof-checkers.md`](../verification/proof-checkers.md)). Caveats: several modules
 > verify exact computational certificates inside the kernel (`decide`), and a full build needs
-> about 7.4 hours of CPU time in total (about 2 hours wall-clock on 8 cores; about 7 to 8 hours on
-> a single core), 18 GiB of resident memory for the heaviest module, and
+> an estimated 8.6 hours of CPU time in total (7.4 hours measured before the certificates were rewritten,
+> plus 1.2 hours for the new ones), 18 GiB of resident memory for the heaviest module, and
 > a 60 GB address-space allowance for seven modules (see "Resource requirements").
 
 The Lean statement is local in time (an arbitrary open interval; completeness of the orbit is not
@@ -98,11 +99,11 @@ made by this release. These modules stay because the equal-mass proof imports th
 | `Saari/EqualMassDimBound.lean` | 1 | 1,122 | `d ≤ 3`; the interface `EqualMassExclusions` |
 | `Saari/EqualMassHaar.lean`, `Saari/EqualMassJetFlow.lean` | 2 | 3,097 | Shared base of the exclusions: Haar coordinates, rectangle family, 17-variable polynomial jet flow, Lie-derivative tower |
 | `Saari/EqualMassDimThree.lean` + `Saari/EqualMassDimThree/` | 1 + 19 | 53 + 24,163 | Exclusion of dimension three |
-| `Saari/EqualMassDimOne/` | 174 | 70,502 | Algebraic core of the exclusion of dimension one |
+| `Saari/EqualMassDimOne/` | 189 | 72,389 | Algebraic core of the exclusion of dimension one |
 | `Saari/EqualMassDimOne/Interface/` | 6 | 4,441 | From a trajectory to the algebraic model; `equal_mass_no_dim_one` |
 | `Saari/EqualMassDimTwo.lean` + `Saari/EqualMassDimTwo/` | 1 + 112 | 48 + 45,398 | Exclusion of dimension two |
 | Supporting modules (below) | 9 | 8,584 | Mechanics, dimension zero, reductions |
-| **Total** | **327** | **157,559** | |
+| **Total** | **342** | **159,446** | |
 
 Not counted: `Saari/Audit.lean` (138 lines) and `Saari/AuditLight.lean` (91 lines), which are not
 imported by the root.
@@ -121,7 +122,7 @@ imported by the root.
 | `Irred` | 4,390 | `irreducible_gKPoly`: the complex potential level is irreducible |
 | `Closure` | 1,323 | `EqualMass.no_dim_three` |
 
-### `Saari/EqualMassDimOne/` (174 modules, 70,502 lines; `namespace Saari.EqualMass`)
+### `Saari/EqualMassDimOne/` (189 modules, 72,389 lines; `namespace Saari.EqualMass`)
 
 | Modules | Count | Lines | Content |
 |---|---:|---:|---|
@@ -130,7 +131,7 @@ imported by the root.
 | `LocalBase`, `Local`, `ThreeFive` | 3 | 11,768 | Local finite-time collision analysis: exclusion of four and five vanishing distances, reduction of three |
 | `TrueTriple`, `TrueTripleJets`, `TTBase`, `TTGen`, `TTUnifP0`, `TTUnifQ0` | 6 | 11,519 | Exclusion of finite complex true-triple collisions |
 | `Triangle*` except `TriangleElim*`, `TriangleMarch*` | 33 | 9,970 | Nontrue triangles: charts, gauges, the two profiles, coprimality, classification (`TrianglesCore`, `TriangleNoDimOneCondCore`) |
-| `TriangleElim*` | 37 | 8,323 | Elimination link for both profiles (resultants, packed-integer certificates) |
+| `TriangleElim*` | 52 | 10,210 | Elimination link for both profiles (resultants, packed-integer certificates; `TriangleElimQuot3/4/5` hold 10 MB of stored quotients) |
 | `TriangleMarch*` | 86 | 14,680 | The march certificates: generic checker, golden profile (27 node modules), independent profile (27 node modules) |
 | `NoThreeOrMoreZeros` | 1 | 33 | `FiniteInertialLaurentModel.no_three_or_more_zeros` |
 
@@ -179,7 +180,9 @@ Saari.EqualMassHaar`.
 ### Resource requirements
 
 Measured on one Linux x86-64 host (56 cores, 125 GB RAM, shared with other jobs), one
-`lake build <Module>` per module, `LEAN_NUM_THREADS=4`. Mathlib itself was not built (cache).
+`lake build <Module>` per module, `LEAN_NUM_THREADS=4`. Mathlib itself was not built (cache). The times are for the version before the
+certificates `TriangleElim*` were rewritten for Doppio (327 modules). The rewrite adds about 1.2 hours of build time
+on one core, mostly in `TriangleElimMemP3`, `P4a..c` and `P5a..c` (8 to 9 minutes each).
 
 - **Time.** The per-module build times add up to about 19,500 s (5.4 h): dimension one 12,600 s,
   dimension two 3,500 s, dimension three 3,100 s, the rest under 300 s. Slowest modules:
@@ -199,11 +202,11 @@ Measured on one Linux x86-64 host (56 cores, 125 GB RAM, shared with other jobs)
   page-faults Mathlib's compiled files from disk; reading the `.olean` files once sequentially
   (`cat` to `/dev/null`) removes the stall.
 - **Memory (peak resident set of one Lean process).** `EqualMassDimOne.TTUnifP0` 18.0 GiB;
-  `TTGen` 14.0; `TriangleMarchIndepOkR` 13.5; `TriangleElimMemK5b` 13.0, `K5a` 12.7, `K4a`/`K4b`
-  12.0; `EqualMassDimThree.RuppertCerts` 13.0; `RectCertsQ` 11.4; `RectCertsP` 11.3; the 27
-  modules `TriangleMarchIndepYNode00..26` 8.6–8.7 each; `TriangleElimMemK3` 8.3;
+  `TTGen` 14.0; `TriangleMarchIndepOkR` 13.5; `TriangleElimMemP4a..c`, `P5a..c`, `K4a`, `K4b`, `K5a`, `K5b`
+  15–17.5; `EqualMassDimThree.RuppertCerts` 13.0; `RectCertsQ` 11.4; `RectCertsP` 11.3; the 27
+  modules `TriangleMarchIndepYNode00..26` 8.6–8.7 each; `TriangleElimMemP3` and `K3` about 10;
   `TriangleMarchGoldenYOkR` 8.2; `EqualMassDimThree.FastCert` 8.0;
-  `TriangleElimGoldenHeavy5` 8.0. Every other module stays below 8 GiB, and all of
+  `TriangleElimGoldenHeavy4`/`5` 17. Every other module stays below 8 GiB, and all of
   `EqualMassDimTwo/` below 4 GiB. A plain `lake build` runs several modules at once: three of
   the certificate modules together can exceed 36 GiB. On a machine with less than 64 GB build
   the heavy modules one at a time (`lake build Saari.EqualMassDimOne.TTUnifP0`, …).

@@ -8,10 +8,12 @@ research preview.
 `lake build` checks the Saari proof with Lean's own kernel. Here the finished proof is exported to a file, with
 everything it rests on down to Lean's core library, and Doppio checks that file from the beginning.
 
-**Result (December 25, 2026): no verdict.** Doppio declined the main theorem because one multiplication in the proof is
-above its size limit, so `make lean-doppio` currently ends with `NOT ACCEPTED` and status 2. This is not an error found
-in the proof. The check of the 90 audited theorems did not run. Another checker, `nanoda`, accepts the main theorem; see
-[`proof-checkers.md`](../proof-checkers.md).
+**Result (December 25, 2026): accepted.** Doppio ends with `verdict 0` and status 0 on the main theorem and on all 90
+audited theorems. See [`proof-checkers.md`](../proof-checkers.md) for the runs and for the other checkers.
+
+An earlier version of the proof got no verdict: Doppio declines a multiplication when the lengths of the two numbers,
+in 64-bit words, have a product above `2^30`. The certificates of `lean/Saari/EqualMassDimOne/TriangleElim*` were
+rewritten to use only shorter numbers. The theorems they prove did not change.
 
 ## Run it
 
