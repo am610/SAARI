@@ -272,8 +272,8 @@ make lean-con-leche                   # 49 GB
   only the light modules (`--file Saari/AuditLight.lean`); it does not cover the equal-mass
   theorem.
 
-Outside `lake build`, Doppio, `nanoda` and `con-leche` checked the headline theorem and its dependencies. Doppio and
-`con-leche` also checked all 90 audited theorems; `nanoda` was not run on those (see [`proof-checkers.md`](../verification/proof-checkers.md)).
+Outside `lake build`, Doppio, `nanoda` and `con-leche` checked the headline theorem and its dependencies, and all 90
+audited theorems (see [`proof-checkers.md`](../verification/proof-checkers.md)).
 What these checks do not cover: the correspondence between the Lean statement and the paper's
 theorem is a matter of reading the definitions in `Saari/Definitions.lean` (354 lines).
 

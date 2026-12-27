@@ -1774,7 +1774,7 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
 
 <figure class="noprint" id="verification-map">
   <iframe class="map-embed" src="animations/saari_dependency_graph.html?v=compact-controls" title="Interactive map of manuscript sections and verification checks"></iframe>
-  <figcaption><b>Manuscript and verification dependency map (744 nodes, 1,226 edges).</b> Links the 73-node spine (21 sections and 52 paragraphs), 144 symbolic and ball-arithmetic verifiers, and 311 pruned search branches. Drag to pan, scroll to zoom, hover a node to see the manuscript lines or the verification script behind it. <a href="animations/saari_dependency_graph.html?v=compact-controls">Open full screen ↗</a></figcaption>
+  <figcaption><b>Manuscript and verification dependency map (744 nodes, 1,226 edges).</b> Links the 73-node spine (21 sections and 52 paragraphs), 360 supporting nodes, and 311 nodes the main proof does not use. Of the 744 nodes, 144 are Python and Singular scripts. Drag to pan, scroll to zoom, hover a node to see the manuscript lines or the verification script behind it. <a href="animations/saari_dependency_graph.html?v=compact-controls">Open full screen ↗</a></figcaption>
 </figure>
 
 <h2 id="verification-workflow">How the proof was checked</h2>
@@ -1804,9 +1804,9 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
 
 <div class="verification-note">
   <p><em>Note on verification.</em> <a href="https://ayanmitra.com/" target="_blank" rel="noopener">Mitra</a> and <a href="https://pcao3.web.engr.illinois.edu/" target="_blank" rel="noopener">Cao</a> give the proof for four equal masses in a preprint on arXiv (<a href="https://arxiv.org/abs/2612.01111">arXiv:2612.01111</a>) <a class="cite-ref" href="#ref-1">[1]</a>, also posted on Hexagon Math (<a href="https://hexagonmath.org/2612.00496v2" target="_blank" rel="noopener">2612.00496v2</a>) <a class="cite-ref" href="#ref-2">[2]</a>. The proposed proof for all positive masses is the <a href="https://github.com/am610/SAARI/blob/main/manuscript/main.tex" target="_blank" rel="noopener">full manuscript</a> (<code>manuscript/main.tex</code>, 32,154 lines) in the project repository; it has not been peer-reviewed.</p>
-  <p>The Lean&nbsp;4.35.0 library <a class="cite-ref" href="#ref-17">[17]</a> (159,446 lines in 342 modules) proves Saari’s conjecture for four equal masses in the plane with no hypothesis (<code>Saari.saari_planar_four_equal_mass</code>). Its sources contain no <code>sorry</code>, <code>admit</code>, <code>native_decide</code>, or <code>axiom</code>; the theorem depends only on <code>propext</code>, <code>Classical.choice</code>, and <code>Quot.sound</code>. A full build of all 342 modules passes with no Lean warnings, and an axiom audit of 90 theorems passes; the Lean kernel checked the proof. Three separately written proof checkers, Doppio, <code>nanoda</code> and <code>con-leche</code>, <a href="https://github.com/am610/SAARI/blob/main/verification/proof-checkers.md">also accept the theorem and everything it depends on</a>. The <code>leanchecker-paranoid</code> replay of two modules <a href="#refuto">described below</a> uses Lean’s own kernel.</p>
+  <p>The Lean&nbsp;4.35.0 library <a class="cite-ref" href="#ref-17">[17]</a> (159,446 lines in 342 modules) proves Saari’s conjecture for four equal masses in the plane with no hypothesis (<code>Saari.saari_planar_four_equal_mass</code>). Its sources contain no <code>sorry</code>, <code>admit</code>, <code>native_decide</code>, or <code>axiom</code>; the theorem depends only on <code>propext</code>, <code>Classical.choice</code>, and <code>Quot.sound</code>. A full build of all 342 modules passes with no Lean warnings, and an axiom audit of 90 theorems passes; the Lean kernel checked the proof. Three separately written proof checkers, Doppio, <code>nanoda</code> and <code>con-leche</code>, <a href="https://github.com/am610/SAARI/blob/main/verification/proof-checkers.md">also accept the theorem and everything it depends on</a>, and all 90 audited theorems. The <code>leanchecker-paranoid</code> replay of two modules <a href="#refuto">described below</a> uses Lean’s own kernel.</p>
   <p>The Lean&nbsp;4 library also proves unconditionally the Euclidean-to-complex reduction, similarity and body-permutation scaling, virial and Sundman bounds, weighted Jensen bounds, <i>K</i>&nbsp;=&nbsp;<i>I U</i><sup>2</sup>&nbsp;&ge;&nbsp;54, and global <b>R</b> gluing. Its kernel also checks Hilbert Nullstellensatz <i>d</i>&nbsp;&le;&nbsp;0 rigidity, global collinear rigidity for <i>n</i>&nbsp;&ge;&nbsp;2, square trajectory rigidity, the 14-vertex <i>d</i>&nbsp;=&nbsp;2 mass-equality and crossing-mechanics theorems, the five-stratum positive-mass classification and <i>d</i>&nbsp;=&nbsp;1 <i>r</i><sub>4</sub> sign contradiction, the 17-variable polynomial jet flow, and the uniform cutoff reduction.</p>
-  <p>For unequal masses, the remaining positive-dimension complex algebraic-geometric and 160-bit FLINT Arb eliminations appear as explicit Lean&nbsp;4 hypotheses (<code>FourBodyPositiveDimClosure</code>, <code>StratifiedFourBodyPositiveDimClosure</code>, and <code>FourBodyJetClosure</code>), backed by <code>manuscript/main.tex</code> and 144 replayable verification scripts.</p>
+  <p>For unequal masses, the remaining positive-dimension complex algebraic-geometric and 160-bit FLINT Arb eliminations appear as explicit Lean&nbsp;4 hypotheses (<code>FourBodyPositiveDimClosure</code>, <code>StratifiedFourBodyPositiveDimClosure</code>, and <code>FourBodyJetClosure</code>), backed by <code>manuscript/main.tex</code> and 144 replayable Python and Singular scripts.</p>
   <details class="verify-details noprint" id="verify">
     <summary>Verification materials and instructions (Lean&nbsp;4, Singular, Arb)</summary>
     <div class="verify-inline">
@@ -1854,9 +1854,9 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
 
 <p><strong>342 of 342 proof modules verified in Lean.</strong> On December 25, 2026, we compiled the <a href="https://github.com/am610/SAARI/tree/5d93e5a/lean">equal-mass proof</a> from source. All 90 theorems in the axiom audit passed, including the main theorem. Each used only standard Lean axioms.</p>
 
-<p>We also used <code>leanchecker-paranoid</code> to <a href="verification/leanchecker-paranoid.txt">replay two compiled modules</a> with Lean’s kernel. One reduces the proof to three cases. The other combines those cases to prove the equal-mass theorem. This replay used the modules’ existing imports.</p>
+<p>On December 22, 2026, we also used <code>leanchecker-paranoid</code> to <a href="verification/leanchecker-paranoid.txt">replay two compiled modules</a> with Lean’s kernel. One reduces the proof to three cases. The other combines those cases to prove the equal-mass theorem. This replay used the modules’ existing imports, from the earlier 327-module version. The two replayed files have not changed since then.</p>
 
-<p><strong>0 refutations found by <a href="https://github.com/pae-labs/Refuto">Refuto</a>.</strong> We tested two statements, the <a href="https://github.com/am610/SAARI/blob/main/lean/Saari/EqualMassTheorem.lean">equal-mass theorem</a> and its <a href="https://github.com/am610/SAARI/blob/main/lean/Saari/EqualMassDimBound.lean">reduction to three dimension exclusions</a>. Refuto ran 46 checks on their hypotheses and tested five shared claims about the definitions. It derived each reference statement from the corresponding Lean theorem. Lean replayed both proof certificates successfully.</p>
+<p><strong>0 refutations found by <a href="https://github.com/pae-labs/Refuto">Refuto</a>.</strong> On December 22, 2026, we tested two statements, the <a href="https://github.com/am610/SAARI/blob/main/lean/Saari/EqualMassTheorem.lean">equal-mass theorem</a> and its <a href="https://github.com/am610/SAARI/blob/main/lean/Saari/EqualMassDimBound.lean">reduction to three dimension exclusions</a>. Refuto ran 46 checks on their hypotheses and tested five shared claims about the definitions. It derived each reference statement from the corresponding Lean theorem. Lean replayed both proof certificates successfully.</p>
 
 <p>The counterexample searches reached their time limits on both statements and three of the five definition claims. We proved those three claims directly in Lean. The tests can still miss differences between the formal statements and the intended mathematics.</p>
 
@@ -1944,7 +1944,7 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
         <td class="c">All <i>m<sub>i</sub></i>&nbsp;&gt;&nbsp;0</td>
         <td class="c">Yes (proposed)</td>
         <td class="c">14&ndash;2<sup>18</sup>&middot;81<sup>17</sup></td>
-        <td class="c">Lean&nbsp;4 (equal masses: complete proof; all masses: reductions) + 144 CAS/Arb</td>
+        <td class="c">Lean&nbsp;4 (equal masses: complete proof; all masses: reductions) + 144 Python and Singular scripts</td>
       </tr>
     </tbody>
   </table>
@@ -2053,7 +2053,7 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
       <dt>Full Lean proof run</dt>
       <dd>About 8.6&nbsp;hours of CPU time in total (estimate: 7.4&nbsp;h measured for the earlier 327-module version, plus 1.2&nbsp;h for the rewritten certificates). The earlier version took about 2&nbsp;hours on 8 cores; 17 to 18&nbsp;GiB peak memory for the heaviest module; source scan and axiom audit under a minute after the build; Mathlib from cache</dd>
       <dt>Proposed extension</dt>
-      <dd>Arbitrary positive masses. Lean reductions and 144 Singular/Arb scripts support the argument. Uniform jet cutoff between 14 and 2<sup>18</sup>&middot;81<sup>17</sup>.</dd>
+      <dd>Arbitrary positive masses. Lean reductions and 144 Python and Singular scripts support the argument. Uniform jet cutoff between 14 and 2<sup>18</sup>&middot;81<sup>17</sup>.</dd>
     </dl>
   </aside>
 </div>
@@ -2062,7 +2062,7 @@ a.cite-ref:hover { text-decoration: underline; color: var(--navy); }
 <div class="nsf-footer-meta">
   <ul>
     <li><strong>Publication date:</strong> <time datetime="2026-12-01">December 2026</time></li>
-    <li><strong>Last updated:</strong> <time datetime="2026-12-24">December 24, 2026</time></li>
+    <li><strong>Last updated:</strong> <time datetime="2026-12-27">December 27, 2026</time></li>
     <li><strong>Preprints:</strong> <a href="https://arxiv.org/abs/2612.01111">arXiv:2612.01111</a> &middot; <a href="https://hexagonmath.org/2612.00496v2" target="_blank" rel="noopener">Hexagon Math (2612.00496v2)</a></li>
   </ul>
 </div>

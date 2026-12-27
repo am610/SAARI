@@ -12,9 +12,9 @@ shorter numbers. The statement of the theorem did not change.
 | `nanoda` 0.4.19 | **Accepted**: `Checked 85544 declarations with no errors` | **Accepted**: `Checked 85792 declarations with no errors` |
 | `con-leche` | No verdict: ran out of its step limit (build from Lean 4.35.0) | **Accepted**: `accepted 83356 declarations (--verified)` (newer build, one option changed) |
 
-Every accepted run ended with exit status 0. We ran the checkers ourselves. The table is about the theorem for four equal
-masses. Doppio and `con-leche` also accepted all 90 theorems of `lean/Saari/Audit.lean` in one file; we did not run
-`nanoda` on that file.
+Every accepted run ended with exit status 0. On December 26 we ran the current version
+again with the commands below, and all three accepted it again. We ran the checkers ourselves. The table is about the theorem for
+four equal masses. All three checkers also accepted the 90 theorems of `lean/Saari/Audit.lean`, exported to one file.
 
 ## Run them yourself
 
@@ -93,7 +93,12 @@ theorem Saari.saari_planar_four_equal_mass : Saari.SaariPlanarFourEqualMass := _
 Checked 85792 declarations with no errors
 ```
 
-The run took 1 h 25 min with two threads and 20 GB of memory. An earlier run with four threads, on the first version, ran
+| Run on the current version | Declarations | Time | Memory |
+|---|---:|---:|---:|
+| Main theorem | 85792 | 1 h 25 min | 20 GB |
+| 90 audited theorems | 86379 | 1 h 22 min | 20 GB |
+
+Both runs used two threads. An earlier run with four threads, on the first version, ran
 out of memory on a machine with 31 GB. With `nat_extension` on, `nanoda` does large whole-number calculations with its own
 built-in arithmetic, which is trusted here.
 
