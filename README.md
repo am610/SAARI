@@ -99,7 +99,13 @@ latexmk -cd -pdf manuscript/main.tex
 latexmk -pdf saari_equal_mass.tex
 
 # Build and audit the Lean 4 suite (hours; needs a large-memory machine, see lean/README.md)
+make lean-cache     # precompiled Mathlib, once
 make
+
+# Check the built proof with three other proof checkers (15 to 49 GB of memory, see verification/proof-checkers.md)
+make lean-doppio    # x86-64 Linux only
+make lean-nanoda
+make lean-con-leche
 
 # Replay the mass-stratum and equal-mass finite-triangle exclusion certificates
 cd verification

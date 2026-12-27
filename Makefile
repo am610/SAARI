@@ -20,7 +20,8 @@ PYTHON ?= python3
         lean-sorry-check lean-axioms lean-purity lean-light lean-stats \
         lean-definitions lean-conservation lean-d0 lean-collinear lean-pillars \
         lean-mass-strata lean-surface-rank1 lean-jetflow lean-spine \
-        lean-clean lean-rebuild lean-build-limited lean-doppio
+        lean-clean lean-rebuild lean-build-limited \
+        lean-doppio lean-nanoda lean-con-leche lean-checkers
 
 help:
 	@echo "Saari Planar Four-Body (four equal masses) — Lean 4 Verification Makefile"
@@ -36,7 +37,10 @@ help:
 	@echo "NOTE: the full build needs a large-memory machine and hours of CPU; see lean/README.md."
 	@echo "  make lean-rebuild  Clean Saari build artifacts and re-verify from scratch against Mathlib"
 	@echo "  make lean-build-limited MEM=24  Full build within a memory budget in GiB"
+	@echo "  make lean-checkers Check the built proof with Doppio, nanoda and con-leche, one after the other"
 	@echo "  make lean-doppio   Check the built proof with Doppio (x86-64 Linux)"
+	@echo "  make lean-nanoda   Check the built proof with nanoda"
+	@echo "  make lean-con-leche  Check the built proof with con-leche"
 	@echo "  make lean-stats    Print module line counts across lean/"
 	@echo "  make lean-clean    Remove Saari build outputs (preserves downloaded Mathlib cache)"
 	@echo ""
@@ -74,9 +78,12 @@ MEM ?= 24
 lean-build-limited: check-lake
 	LAKE="$(LAKE)" $(PYTHON) "$(LEAN_DIR)/scripts/build_limited.py" --mem $(MEM) "$(LEAN_DIR)"
 
-# Export the built proof and check it with Doppio (x86-64 Linux); see verification/doppio/README.md.
-lean-doppio: check-lake
-	PATH="$(dir $(LAKE)):$$PATH" verification/doppio/run.sh
+# Export the built proof and check it with another proof checker; see verification/proof-checkers.md.
+lean-doppio lean-nanoda lean-con-leche: check-lake
+	PATH="$(dir $(LAKE)):$$PATH" verification/checkers/run.sh $(@:lean-%=%)
+
+lean-checkers: check-lake
+	for c in doppio nanoda con-leche; do PATH="$(dir $(LAKE)):$$PATH" verification/checkers/run.sh $$c || exit 1; done
 
 # Supporting modules only (no certificate-heavy module): what hosted CI can build.
 lean-light: check-lake

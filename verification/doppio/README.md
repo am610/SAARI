@@ -17,27 +17,15 @@ rewritten to use only shorter numbers. The theorems they prove did not change.
 
 ## Run it
 
-You need x86-64 Linux, `git`, `python3`, [elan](https://github.com/leanprover/elan) and a built library.
+On x86-64 Linux, with the library built:
 
 ```sh
-cd lean && lake exe cache get && cd ..      # Mathlib v4.35.0, once
-make lean-build-limited MEM=24              # the full build, on a machine with about 30 GB of RAM
-make lean-purity                            # source scan and axiom audit
-make lean-doppio                            # export and check with Doppio
+make lean-doppio
 ```
 
-With 64 GB of RAM or more, `make lean-build` works in place of `make lean-build-limited`.
-
-## What `run.sh` checks
-
-1. The Doppio binary has the SHA-256 that its soundness theorem names. The commit and hash are pinned in `doppio.conf`.
-2. Controls: Doppio accepts a small true theorem and refuses a `sorry`, an extra axiom and a false proof.
-3. `Saari.saari_planar_four_equal_mass` is exported alone. `check_export.py` confirms that the theorem is in the file
-   and that the file has no axioms beyond `propext`, `Classical.choice` and `Quot.sound`. Doppio then checks the file.
-4. The same for all 90 theorems of `lean/Saari/Audit.lean`.
-
-Step 3 matters because `leanexport` exits with 0 for a misspelled name and writes a nearly empty file, which Doppio
-accepts.
+[`proof-checkers.md`](../proof-checkers.md#run-them-yourself) has the full instructions, from the Mathlib download to the result, for
+Doppio and the two other checkers. The script first confirms that the Doppio binary has the SHA-256 that its soundness theorem
+names. The commit and hash are pinned in [`doppio.conf`](doppio.conf).
 
 ## Versions
 

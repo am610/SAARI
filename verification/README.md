@@ -42,6 +42,10 @@ python finite_triangle_independent_audit.py
 
 For the kernel-verified Lean 4 formalization of the mechanical foundations, dimension-zero rigidity, algebraic pillars, and dimension-stratified proof spine, see [`../lean/README.md`](../lean/README.md).
 
+## Check the Lean proof
+
+From the root of the repository, `make lean-cache && make lean-verify` builds the proof with Lean and audits its axioms. `make lean-doppio`, `make lean-nanoda` and `make lean-con-leche` then check the built proof with three other proof checkers. See [`proof-checkers.md`](proof-checkers.md#run-them-yourself) for the requirements and results.
+
 ## Regenerate figures
 
 Use `requirements-plots.txt` for the plotting dependencies. The plot scripts write PDFs and PNGs to [the manuscript’s figure directory](../manuscript/figures/) by default. Each accepts an alternate output directory.

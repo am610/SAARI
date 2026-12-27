@@ -16,6 +16,42 @@ Every accepted run ended with exit status 0. We ran the checkers ourselves. The 
 masses. Doppio and `con-leche` also accepted all 90 theorems of `lean/Saari/Audit.lean` in one file; we did not run
 `nanoda` on that file.
 
+## Run them yourself
+
+You need `git`, `python3`, [elan](https://github.com/leanprover/elan) and, for Doppio, x86-64 Linux. From the root of the repository:
+
+```sh
+make lean-cache                     # precompiled Mathlib v4.35.0, once
+make lean-build-limited MEM=24      # build within 24 GiB; with 64 GB of RAM or more, `make lean-build` also works
+make lean-purity                    # source scan and axiom audit
+
+make lean-doppio                    # x86-64 Linux only
+make lean-nanoda
+make lean-con-leche
+make lean-checkers                  # or all three, one after the other
+```
+
+| Command | Checker | Where it comes from | Memory | Time for the main theorem |
+|---|---|---|---:|---:|
+| `make lean-doppio` | Doppio | downloaded; commit and SHA-256 pinned in [`doppio.conf`](doppio/doppio.conf) | 15 GB | 70 min |
+| `make lean-nanoda` | `nanoda` 0.4.19 | part of the Lean 4.35.0 toolchain | 20 GB | 1 h 25 min |
+| `make lean-con-leche` | `con-leche` | commit `542178dc`, downloaded and built with Lean 4.37.0 | 49 GB | 34 min |
+
+Each command runs [`checkers/run.sh`](checkers/run.sh), which stops at the first failure:
+
+1. It confirms that the built library is up to date with the sources.
+2. It tries the checker on small test proofs. The checker has to accept two true theorems and refuse a `sorry`, an extra axiom and
+   a false proof.
+3. It exports the main theorem with everything it rests on. [`check_export.py`](doppio/check_export.py) confirms that the theorem
+   is in the file and that the file has no axioms beyond `propext`, `Classical.choice` and `Quot.sound`. This matters because
+   `leanexport` exits with 0 for a misspelled name and writes a nearly empty file, which a checker accepts.
+4. It runs the checker on that file, then does the same for all 90 theorems of `lean/Saari/Audit.lean`, which takes about as long
+   again.
+
+A run that ends with `CHECKED:` and exit status 0 passed. Exports and logs (about 6 GB) go to `verification/checkers/out/`, and the
+three checkers share the exports. To check only the main theorem, put `SETS=headline` before the command. `JOBS` sets the number of threads for
+`nanoda` (2 by default) and `con-leche` (4 by default); more threads need more memory.
+
 ## Input
 
 We built all modules from the sources with Lean and Mathlib v4.35.0, using the precompiled Mathlib. The source scan
@@ -36,7 +72,7 @@ lake env leanexport Saari.EqualMassTheorem -- Saari.saari_planar_four_equal_mass
 `leanexport` needs the Lean toolchain's `bin` folder on `PATH`.
 
 Before the main run, each checker was given small test proofs. Each accepted a true theorem and refused a `sorry`, an
-extra axiom and a false proof. [`doppio/run.sh`](doppio/run.sh) generates these tests.
+extra axiom and a false proof. [`checkers/run.sh`](checkers/run.sh) generates these tests.
 
 ## `nanoda`: accepted
 
@@ -98,8 +134,8 @@ Doppio declines products of whole numbers above a fixed size. On the first versi
 | Main theorem | `verdict 0`, exit status 0 | 70 min | 15 GB |
 | 90 audited theorems | `verdict 0`, exit status 0 | 70 min | 15 GB |
 
-We ran the two files at the same time on one machine, with Doppio's default work limit. [`doppio/`](doppio/) has the
-setup.
+We ran the two files at the same time on one machine, with Doppio's default work limit. [`doppio/`](doppio/) has
+more about Doppio.
 
 ## What this does not show
 

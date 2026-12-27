@@ -250,6 +250,16 @@ python3 scripts/audit_axioms.py       # after `lake build`
 make lean-verify                      # from the repository root: build + both checks
 ```
 
+With the library built, three other proof checkers can check it, also from the repository root:
+
+```sh
+make lean-doppio                      # x86-64 Linux, 15 GB of memory
+make lean-nanoda                      # 20 GB
+make lean-con-leche                   # 49 GB
+```
+
+[`proof-checkers.md`](../verification/proof-checkers.md#run-them-yourself) has the requirements, times and results.
+
 - `scripts/purity_scan.py` scans `Saari.lean` and every `.lean` file below `Saari/`, in all
   subdirectories, with comments and string literals removed, for `sorry`, `admit`,
   `native_decide` and `axiom`, and fails if it finds one.
